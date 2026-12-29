@@ -1,2 +1,34 @@
     .text       start:0x01ff8000 end:0x01ff889c kind:code align:32
     .bss        start:0x01ff88a0 end:0x01ff88a0 kind:bss align:32
+
+src/main/itcm/OSi_ReadCardRom32.c:
+    complete
+    .text start:0x01ff8444 end:0x01ff8574
+
+src/main/itcm/OSi_ReloadRomData.c:
+    complete
+    .text start:0x01ff8574 end:0x01ff8654
+
+src/main/itcm/OSi_DoResetSystem.c:
+    complete
+    .text start:0x01ff8654 end:0x01ff8694
+
+src/main/itcm/MIi_DmaSetParams_wait_noInt.c:
+    complete
+    .text start:0x01ff8694 end:0x01ff86f4
+
+src/main/itcm/MIi_DmaSetParams_noInt.c:
+    complete
+    .text start:0x01ff86f4 end:0x01ff872c
+
+src/main/itcm/MIi_DmaSetParams_wait.c:
+    complete
+    .text start:0x01ff872c end:0x01ff87a0
+
+src/main/itcm/MIi_DmaSetParams.c:
+    complete
+    .text start:0x01ff87a0 end:0x01ff87f0
+
+src/main/itcm/MI_SendGXCommand.c:
+    complete
+    .text start:0x01ff87f0 end:0x01ff889c

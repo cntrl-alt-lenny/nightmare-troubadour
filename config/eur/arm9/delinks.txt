@@ -3,3 +3,3595 @@
     .ctor       start:0x02067bec end:0x02067bec kind:rodata align:4
     .data       start:0x02067c00 end:0x02093dc0 kind:data align:32
     .bss        start:0x02093dc0 end:0x021b6420 kind:bss align:32
+
+src/main/Text_GetWidthWithSpaces.c:
+    complete
+    .text start:0x02000cf4 end:0x02000d5c
+
+src/main/Text_DrawWithOutline.c:
+    complete
+    .text start:0x0200155c end:0x02001664
+
+src/main/Text_DrawMixed4bpp.c:
+    complete
+    .text start:0x02001664 end:0x02001698
+
+src/main/Text_Draw.c:
+    complete
+    .text start:0x020016cc end:0x02001700
+
+src/main/Text_Layout.c:
+    complete
+    .text start:0x02001700 end:0x0200176c
+
+src/main/Text_IsForbiddenLineStart.c:
+    complete
+    .text start:0x02001be4 end:0x02001ec0
+
+src/main/Text_SkipGlyph.c:
+    complete
+    .text start:0x02003394 end:0x02003398
+
+src/main/Text_DrawGlyph.c:
+    complete
+    .text start:0x02003398 end:0x020033f4
+
+src/main/Text_BlitOutlineMask.c:
+    complete
+    .text start:0x02004f54 end:0x020052d8
+
+src/main/Text_SetPadding.c:
+    complete
+    .text start:0x020058fc end:0x02005928
+
+src/main/Text_WriteMap.c:
+    complete
+    .text start:0x02005928 end:0x02005994
+
+src/main/Text_IsFull.c:
+    complete
+    .text start:0x02005994 end:0x020059a4
+
+src/main/Text_IsFinished.c:
+    complete
+    .text start:0x020059a4 end:0x020059d0
+
+src/main/Text_StartTyping.c:
+    complete
+    .text start:0x020059d8 end:0x02005a54
+
+src/main/Text_SetSpacing.c:
+    complete
+    .text start:0x02005a88 end:0x02005a9c
+
+src/main/Text_SetWidthModeForLanguage.c:
+    complete
+    .text start:0x02005a9c end:0x02005ab8
+
+src/main/Palette_MakeGradient.c:
+    complete
+    .text start:0x02005b10 end:0x02005be4
+
+src/main/Screen_Reset.c:
+    complete
+    .text start:0x02005df8 end:0x02005eb4
+
+src/main/Main_SetTransferPoll.c:
+    complete
+    .text start:0x02005eb4 end:0x02005ef4
+
+src/main/VBlank_ClearCallback.c:
+    complete
+    .text start:0x02005ef4 end:0x02005f3c
+
+src/main/VBlank_SetSoundCallback.c:
+    complete
+    .text start:0x02005f3c end:0x02005f7c
+
+src/main/VBlank_SetWirelessCallback.c:
+    complete
+    .text start:0x02005f7c end:0x02005fbc
+
+src/main/VBlank_SetCallback.c:
+    complete
+    .text start:0x02005fbc end:0x02005ffc
+
+src/main/Touch_GetStartPoint.c:
+    complete
+    .text start:0x020065c0 end:0x020065dc
+
+src/main/Touch_GetPoint.c:
+    complete
+    .text start:0x020065dc end:0x020065f8
+
+src/main/Overlay_Request.c:
+    complete
+    .text start:0x02006c74 end:0x02006c98
+
+src/main/String_Find.c:
+    complete
+    .text start:0x02006c98 end:0x02006d48
+
+src/main/String_GetLength.c:
+    complete
+    .text start:0x02006d48 end:0x02006d70
+
+src/main/File_Exists.c:
+    complete
+    .text start:0x020070d0 end:0x02007110
+
+src/main/Recipe_Delete.c:
+    complete
+    .text start:0x02007810 end:0x0200787c
+
+src/main/Recipe_Save.c:
+    complete
+    .text start:0x020078e0 end:0x02007944
+
+src/main/Recipe_DoNothing.c:
+    complete
+    .text start:0x02007ef4 end:0x02007ef8
+
+src/main/Scene_RequestByMode.c:
+    complete
+    .text start:0x0200a140 end:0x0200a1b8
+
+src/main/Object3d_SetPaletteBase.c:
+    complete
+    .text start:0x0200c980 end:0x0200c9a4
+
+src/main/Object3d_SetZeroAlphaMask.c:
+    complete
+    .text start:0x0200d174 end:0x0200d1c0
+
+src/main/Object3d_SetAlphaScaleMask.c:
+    complete
+    .text start:0x0200d1c0 end:0x0200d20c
+
+src/main/Object3d_CopyDrawIndices.c:
+    complete
+    .text start:0x0200e654 end:0x0200e67c
+
+src/main/Object3d_CopyNodeIndices.c:
+    complete
+    .text start:0x0200e774 end:0x0200e7a0
+
+src/main/Object3d_CopyDisplayLists.c:
+    complete
+    .text start:0x0200e7a0 end:0x0200e7f0
+
+src/main/Object3d_CopyMaterials.c:
+    complete
+    .text start:0x0200e7f0 end:0x0200e824
+
+src/main/TextureVram_FindTextureSpace.c:
+    complete
+    .text start:0x0200f818 end:0x0200fa20
+
+src/main/TextureVram_FindTextureBySource.c:
+    complete
+    .text start:0x02010034 end:0x020100e8
+
+src/main/TextureVram_FindReusableTexture.c:
+    complete
+    .text start:0x020100e8 end:0x020101bc
+
+src/main/List_Unlink.c:
+    complete
+    .text start:0x020101bc end:0x020101dc
+
+src/main/TextureVram_InsertByAddress.c:
+    complete
+    .text start:0x020101dc end:0x02010240
+
+src/main/Object3d_GetView.c:
+    complete
+    .text start:0x020104b8 end:0x020104e4
+
+src/main/Object3d_InitView.c:
+    complete
+    .text start:0x020104e4 end:0x02010604
+
+src/main/Object3d_SetOrthographicView.c:
+    complete
+    .text start:0x02010604 end:0x020106d4
+
+src/main/Object3d_MakeRotationZ.c:
+    complete
+    .text start:0x020106d4 end:0x02010738
+
+src/main/Object3d_MakeRotationY.c:
+    complete
+    .text start:0x02010738 end:0x0201079c
+
+src/main/Object3d_MakeTranslationMatrix.c:
+    complete
+    .text start:0x02010810 end:0x0201085c
+
+src/main/Object3d_MakeScaleMatrix.c:
+    complete
+    .text start:0x0201085c end:0x02010894
+
+src/main/Object3d_MultiplyMatrices.c:
+    complete
+    .text start:0x02010894 end:0x02010c64
+
+src/main/Object3d_CopyMatrix.c:
+    complete
+    .text start:0x02010c64 end:0x02010cd0
+
+src/main/Object3d_ShiftMatrixBasis.c:
+    complete
+    .text start:0x02010cd0 end:0x02010d48
+
+src/main/Object3d_SetIdentityMatrix.c:
+    complete
+    .text start:0x02010d48 end:0x02010d84
+
+src/main/Wireless_Shutdown.c:
+    complete
+    .text start:0x02019b04 end:0x02019b74
+
+src/main/Wireless_Close.c:
+    complete
+    .text start:0x02019b74 end:0x02019ba8
+
+src/main/Wireless_Search.c:
+    complete
+    .text start:0x02019c2c end:0x02019c38
+
+src/main/Wireless_IsBusy.c:
+    complete
+    .text start:0x02019c38 end:0x02019c5c
+
+src/main/Wireless_CountParents.c:
+    complete
+    .text start:0x02019f9c end:0x02019fc8
+
+src/main/Wireless_GetParent.c:
+    complete
+    .text start:0x02019fc8 end:0x02019ffc
+
+src/main/Wireless_HasActivity.c:
+    complete
+    .text start:0x0201a030 end:0x0201a04c
+
+src/main/Wireless_SetActivity.c:
+    complete
+    .text start:0x0201a04c end:0x0201a05c
+
+src/main/Wireless_GetActivity.c:
+    complete
+    .text start:0x0201a05c end:0x0201a06c
+
+src/main/Wireless_GetState.c:
+    complete
+    .text start:0x0201a06c end:0x0201a07c
+
+src/main/Wireless_GetLinkLevel.c:
+    complete
+    .text start:0x0201a07c end:0x0201a0ac
+
+src/main/Wireless_GetChildCount.c:
+    complete
+    .text start:0x0201a0ac end:0x0201a0cc
+
+src/main/Wireless_IsParent.c:
+    complete
+    .text start:0x0201a0cc end:0x0201a0f0
+
+src/main/Wireless_IsConnected.c:
+    complete
+    .text start:0x0201a0f0 end:0x0201a14c
+
+src/main/Wireless_IsRunning.c:
+    complete
+    .text start:0x0201a14c end:0x0201a170
+
+src/main/Wireless_OnReceive.c:
+    complete
+    .text start:0x0201a170 end:0x0201a1b8
+
+src/main/Wireless_SendNext.c:
+    complete
+    .text start:0x0201a1b8 end:0x0201a29c
+
+src/main/Wireless_Send.c:
+    complete
+    .text start:0x0201a29c end:0x0201a42c
+
+src/main/Wireless_QueueReceived.c:
+    complete
+    .text start:0x0201a598 end:0x0201a6d0
+
+src/main/Wireless_ClearReceived.c:
+    complete
+    .text start:0x0201a6d0 end:0x0201a710
+
+src/main/Wireless_AddParent.c:
+    complete
+    .text start:0x0201a710 end:0x0201a7f4
+
+src/main/Wireless_OnIndication.c:
+    complete
+    .text start:0x0201a7f4 end:0x0201a7f8
+
+src/main/Wireless_OnSent.c:
+    complete
+    .text start:0x0201a7f8 end:0x0201a80c
+
+src/main/GraphicsLoad_CopyMap.c:
+    complete
+    .text start:0x0201b3f4 end:0x0201b54c
+
+src/main/GraphicsFile_GetSpriteTiles.c:
+    complete
+    .text start:0x0201b70c end:0x0201b740
+
+src/main/GraphicsFile_GetBackgroundTiles.c:
+    complete
+    .text start:0x0201b740 end:0x0201b774
+
+src/main/GraphicsFile_GetMap.c:
+    complete
+    .text start:0x0201b774 end:0x0201b798
+
+src/main/GraphicsFile_FindBlock.c:
+    complete
+    .text start:0x0201b7c4 end:0x0201b860
+
+src/main/Layer_GetTiles.c:
+    complete
+    .text start:0x0201b910 end:0x0201b9fc
+
+src/main/Layer_GetMap.c:
+    complete
+    .text start:0x0201b9fc end:0x0201bac4
+
+src/main/Layer_GetSpriteLayer.c:
+    complete
+    .text start:0x0201c16c end:0x0201c198
+
+src/main/SpriteList_SetAffine.c:
+    complete
+    .text start:0x0201c198 end:0x0201c208
+
+src/main/SpriteList_MakeMatrix.c:
+    complete
+    .text start:0x0201c208 end:0x0201c2c4
+
+src/main/CellAnimation_GetFrameCount.c:
+    complete
+    .text start:0x0201c2c4 end:0x0201c2d0
+
+src/main/CellAnimation_SetFrame.c:
+    complete
+    .text start:0x0201c2d0 end:0x0201c2dc
+
+src/main/CellAnimation_GetFrame.c:
+    complete
+    .text start:0x0201c2dc end:0x0201c2e8
+
+src/main/CellAnimation_SetActive.c:
+    complete
+    .text start:0x0201c2e8 end:0x0201c2f0
+
+src/main/CellAnimation_IsPlaying.c:
+    complete
+    .text start:0x0201c2f0 end:0x0201c2f8
+
+src/main/Wh_SetGameInfo.c:
+    complete
+    .text start:0x0201c2fc end:0x0201c390
+
+src/main/Wh_OnGameInfoSet.c:
+    complete
+    .text start:0x0201c390 end:0x0201c3c4
+
+src/main/Wh_End.c:
+    complete
+    .text start:0x0201c3c4 end:0x0201c424
+
+src/main/WH_Finalize.c:
+    complete
+    .text start:0x0201c424 end:0x0201c590
+
+src/main/Wh_Reset.c:
+    complete
+    .text start:0x0201c590 end:0x0201c5c0
+
+src/main/Wh_SendData.c:
+    complete
+    .text start:0x0201c5c0 end:0x0201c5cc
+
+src/main/Wh_SetReceiver.c:
+    complete
+    .text start:0x0201c5cc end:0x0201c640
+
+src/main/Wh_StartAsParent.c:
+    complete
+    .text start:0x0201c758 end:0x0201c898
+
+src/main/Wh_OnManagerStarted.c:
+    complete
+    .text start:0x0201c898 end:0x0201c904
+
+src/main/Wh_StartManager.c:
+    complete
+    .text start:0x0201c904 end:0x0201c95c
+
+src/main/Wh_OnIndication.c:
+    complete
+    .text start:0x0201c95c end:0x0201c990
+
+src/main/Wh_Init.c:
+    complete
+    .text start:0x0201c990 end:0x0201ca20
+
+src/main/Wh_PickRandomChannel.c:
+    complete
+    .text start:0x0201ca20 end:0x0201cb08
+
+src/main/Wh_ChooseChannel.c:
+    complete
+    .text start:0x0201cb08 end:0x0201cb84
+
+src/main/Wh_StartMeasuring.c:
+    complete
+    .text start:0x0201cb84 end:0x0201cbb0
+
+src/main/Wh_OnChannelMeasured.c:
+    complete
+    .text start:0x0201cbb0 end:0x0201cca0
+
+src/main/Wh_ParentStub.c:
+    complete
+    .text start:0x0201ce34 end:0x0201ce38
+
+src/main/Wh_GetRole.c:
+    complete
+    .text start:0x0201ce38 end:0x0201ce48
+
+src/main/Wh_GetState.c:
+    complete
+    .text start:0x0201ce48 end:0x0201ce58
+
+src/main/Wh_GetPresentPlayers.c:
+    complete
+    .text start:0x0201ce58 end:0x0201ce68
+
+src/main/Wh_SetLog.c:
+    complete
+    .text start:0x0201ce68 end:0x0201ce8c
+
+src/main/Wh_SetGameGroup.c:
+    complete
+    .text start:0x0201ce8c end:0x0201ce9c
+
+src/main/Wh_OnEnded.c:
+    complete
+    .text start:0x0201ce9c end:0x0201ced8
+
+src/main/Wh_OnPortEvent.c:
+    complete
+    .text start:0x0201ced8 end:0x0201cf70
+
+src/main/Wh_OnDataSent.c:
+    complete
+    .text start:0x0201cf70 end:0x0201cfd0
+
+src/main/WH_StateInSetMPData.c:
+    complete
+    .text start:0x0201cfd0 end:0x0201d088
+
+src/main/Wh_OnReset.c:
+    complete
+    .text start:0x0201d088 end:0x0201d0c4
+
+src/main/Wh_StartReset.c:
+    complete
+    .text start:0x0201d0c4 end:0x0201d108
+
+src/main/Wh_OnParentLeft.c:
+    complete
+    .text start:0x0201d108 end:0x0201d140
+
+src/main/Wh_LeaveParent.c:
+    complete
+    .text start:0x0201d140 end:0x0201d18c
+
+src/main/Wh_OnChildPacketsEnded.c:
+    complete
+    .text start:0x0201d18c end:0x0201d1dc
+
+src/main/Wh_EndChildPackets.c:
+    complete
+    .text start:0x0201d1dc end:0x0201d220
+
+src/main/WH_StateOutStartChildMP.c:
+    complete
+    .text start:0x0201d330 end:0x0201d4e4
+
+src/main/Wh_EndScan.c:
+    complete
+    .text start:0x0201d860 end:0x0201d89c
+
+src/main/Wh_StopScan.c:
+    complete
+    .text start:0x0201d89c end:0x0201d8dc
+
+src/main/Wh_ScanNextChannel.c:
+    complete
+    .text start:0x0201dafc end:0x0201dc04
+
+src/main/Wh_OnParentEnded.c:
+    complete
+    .text start:0x0201dca8 end:0x0201dce0
+
+src/main/WH_StateInEndParent.c:
+    complete
+    .text start:0x0201dce0 end:0x0201dd1c
+
+src/main/Wh_OnParentPacketsEnded.c:
+    complete
+    .text start:0x0201dd1c end:0x0201dd88
+
+src/main/WH_StateInEndParentMP.c:
+    complete
+    .text start:0x0201dd88 end:0x0201ddcc
+
+src/main/Wh_OnParentPackets.c:
+    complete
+    .text start:0x0201def4 end:0x0201e06c
+
+src/main/Wh_StartParent.c:
+    complete
+    .text start:0x0201e2f0 end:0x0201e370
+
+src/main/Wh_SetParentParameters.c:
+    complete
+    .text start:0x0201e3c4 end:0x0201e418
+
+src/main/Wh_SetError.c:
+    complete
+    .text start:0x0201e418 end:0x0201e43c
+
+src/main/Wh_SetState.c:
+    complete
+    .text start:0x0201e43c end:0x0201e4b4
+
+src/main/Wh_GetErrorName.c:
+    complete
+    .text start:0x0201e4d0 end:0x0201e4f8
+
+src/main/ScriptObject_GetValueThunk.c:
+    complete
+    .text start:0x0201ecfc end:0x0201ed08
+
+src/main/ScriptObject_SetValue.c:
+    complete
+    .text start:0x0201ed08 end:0x0201ed14
+
+src/main/Script_FindObject.c:
+    complete
+    .text start:0x0201ed14 end:0x0201ed6c
+
+src/main/Script_SetCloseCallback.c:
+    complete
+    .text start:0x0201ed6c end:0x0201ed7c
+
+src/main/Script_Start.c:
+    complete
+    .text start:0x0201ef48 end:0x0201ef74
+
+src/main/ScriptPlayer_PauseUpdates.c:
+    complete
+    .text start:0x0201ef74 end:0x0201efbc
+
+src/main/ScriptPlayer_Draw.c:
+    complete
+    .text start:0x0201f24c end:0x0201f28c
+
+src/main/ScriptPlayer_Update.c:
+    complete
+    .text start:0x0201f28c end:0x0201f2cc
+
+src/main/Script_ComputeDampedShake.c:
+    complete
+    .text start:0x0201f974 end:0x0201fa00
+
+src/main/Vector_Interpolate.c:
+    complete
+    .text start:0x0201fa00 end:0x0201fa80
+
+src/main/ScriptObject_ReadOperand.c:
+    complete
+    .text start:0x0201ffe4 end:0x0202003c
+
+src/main/ScriptObject_Compare.c:
+    complete
+    .text start:0x0202003c end:0x0202010c
+
+src/main/ScriptObject_GetValue.c:
+    complete
+    .text start:0x020202cc end:0x020202d8
+
+src/main/ScriptObject_WriteLocalValue.c:
+    complete
+    .text start:0x020202d8 end:0x020202e8
+
+src/main/Script_CountFrame.c:
+    complete
+    .text start:0x02020974 end:0x02020990
+
+src/main/Script_SetClearColour.c:
+    complete
+    .text start:0x020209f0 end:0x02020a2c
+
+src/main/Script_SetCameraLayerPriority.c:
+    complete
+    .text start:0x02020a2c end:0x02020a50
+
+src/main/Script_UpdateCameraPlanes.c:
+    complete
+    .text start:0x02020a50 end:0x02020ac0
+
+src/main/Script_FreeCameraMotions.c:
+    complete
+    .text start:0x02020ac0 end:0x02020b2c
+
+src/main/Script_GetCameraVectors.c:
+    complete
+    .text start:0x02020c08 end:0x02020c50
+
+src/main/Script_ReleaseCamera.c:
+    complete
+    .text start:0x02021430 end:0x0202146c
+
+src/main/Script_ResetLights.c:
+    complete
+    .text start:0x020216f4 end:0x020217b8
+
+src/main/Script_SendSpriteLists.c:
+    complete
+    .text start:0x02025cd0 end:0x02025d18
+
+src/main/Script_UpdateWindowPlanes.c:
+    complete
+    .text start:0x02025f40 end:0x02026050
+
+src/main/Script_DisableWindowEffect.c:
+    complete
+    .text start:0x02026050 end:0x02026090
+
+src/main/Script_EnableWindowEffect.c:
+    complete
+    .text start:0x02026090 end:0x020260d0
+
+src/main/Script_FreeEffectMotions.c:
+    complete
+    .text start:0x020260d0 end:0x0202613c
+
+src/main/Script_ApplyEffect.c:
+    complete
+    .text start:0x020262e4 end:0x0202658c
+
+src/main/Script_ReleaseEffect.c:
+    complete
+    .text start:0x02026970 end:0x020269ac
+
+src/main/GameText_GetCardAttribute.c:
+    complete
+    .text start:0x02026cf8 end:0x02026d34
+
+src/main/GameText_GetCardType.c:
+    complete
+    .text start:0x02026d34 end:0x02026d68
+
+src/main/Card_GetDefenceOrUnknown.c:
+    complete
+    .text start:0x02027640 end:0x02027680
+
+src/main/Card_GetAttackOrUnknown.c:
+    complete
+    .text start:0x02027680 end:0x020276c0
+
+src/main/Card_GetDefence.c:
+    complete
+    .text start:0x020276c0 end:0x020276fc
+
+src/main/Card_GetAttack.c:
+    complete
+    .text start:0x020276fc end:0x02027738
+
+src/main/Card_GetKind.c:
+    complete
+    .text start:0x02027738 end:0x0202775c
+
+src/main/Card_GetIcon.c:
+    complete
+    .text start:0x0202775c end:0x02027780
+
+src/main/Card_GetLevel.c:
+    complete
+    .text start:0x02027780 end:0x020277a4
+
+src/main/Card_GetAttribute.c:
+    complete
+    .text start:0x020277a4 end:0x020277c8
+
+src/main/Card_GetType.c:
+    complete
+    .text start:0x020277c8 end:0x020277ec
+
+src/main/Card_GetIconName.c:
+    complete
+    .text start:0x020277ec end:0x02027828
+
+src/main/Card_GetAttributeName.c:
+    complete
+    .text start:0x02027828 end:0x02027864
+
+src/main/Card_GetKindName.c:
+    complete
+    .text start:0x02027864 end:0x020278a0
+
+src/main/Card_GetTypeName.c:
+    complete
+    .text start:0x020278a0 end:0x020278d4
+
+src/main/DialogText_Get.c:
+    complete
+    .text start:0x020278d4 end:0x020278f4
+
+src/main/Card_GetPack.c:
+    complete
+    .text start:0x02027a00 end:0x02027a24
+
+src/main/Card_GetRarity.c:
+    complete
+    .text start:0x02027a24 end:0x02027a48
+
+src/main/Card_GetSortOrder.c:
+    complete
+    .text start:0x02027a48 end:0x02027a78
+
+src/main/Card_GetData.c:
+    complete
+    .text start:0x02027a78 end:0x02027aa4
+
+src/main/Card_GetName.c:
+    complete
+    .text start:0x02027b58 end:0x02027b88
+
+src/main/Card_GetId.c:
+    complete
+    .text start:0x02027b88 end:0x02027ba8
+
+src/main/CardText_GetState.c:
+    complete
+    .text start:0x020290b4 end:0x020290c0
+
+src/main/Layer_SetScroll.c:
+    complete
+    .text start:0x020290c0 end:0x02029218
+
+src/main/Layer_GetBackgroundPlaneBit.c:
+    complete
+    .text start:0x02029218 end:0x02029290
+
+src/main/Layer_IsSubBackground.c:
+    complete
+    .text start:0x02029290 end:0x020292d0
+
+src/main/Card_IsPlacedByEffectOnly.c:
+    complete
+    .text start:0x0202a2e0 end:0x0202a340
+
+src/main/Card_IsNegationException12D3Or147E.c:
+    complete
+    .text start:0x0202a340 end:0x0202a370
+
+src/main/Card_CannotChangeControl.c:
+    complete
+    .text start:0x0202a370 end:0x0202a3b0
+
+src/main/Card_IsResponseTargetFor12DA.c:
+    complete
+    .text start:0x0202a4c4 end:0x0202a61c
+
+src/main/Card_IsNinja.c:
+    complete
+    .text start:0x0202bee4 end:0x0202bf88
+
+src/main/Card_IsGravekeeper.c:
+    complete
+    .text start:0x0202c118 end:0x0202c180
+
+src/main/Card_HasToonName.c:
+    complete
+    .text start:0x0202c30c end:0x0202c410
+
+src/main/Card_IsUnion.c:
+    complete
+    .text start:0x0202c410 end:0x0202c434
+
+src/main/Card_IsSpirit.c:
+    complete
+    .text start:0x0202c434 end:0x0202c458
+
+src/main/Card_IsToon.c:
+    complete
+    .text start:0x0202c458 end:0x0202c47c
+
+src/main/Card_IsToken.c:
+    complete
+    .text start:0x0202c47c end:0x0202c4a0
+
+src/main/Card_IsFusion.c:
+    complete
+    .text start:0x0202c4a0 end:0x0202c4c4
+
+src/main/Card_IsRitualMonster.c:
+    complete
+    .text start:0x0202c4c4 end:0x0202c4e8
+
+src/main/Card_IsEffectMonster.c:
+    complete
+    .text start:0x0202c4e8 end:0x0202c554
+
+src/main/Card_HasSameName.c:
+    complete
+    .text start:0x0202c578 end:0x0202c8a8
+
+src/main/Sound_StepLinearRamp.c:
+    complete
+    .text start:0x0202ca60 end:0x0202cae4
+
+src/main/Sound_LoadGroup.c:
+    complete
+    .text start:0x0202fb84 end:0x0202fc64
+
+src/main/Sound_LoadSequenceArchive.c:
+    complete
+    .text start:0x0202fc64 end:0x0202fca8
+
+src/main/Sound_LoadSequence.c:
+    complete
+    .text start:0x0202fca8 end:0x0202fd10
+
+src/main/Sound_LoadBank.c:
+    complete
+    .text start:0x0202fd10 end:0x0202fd70
+
+src/main/Sound_LoadBankWaveArchives.c:
+    complete
+    .text start:0x0202fd70 end:0x0202fe44
+
+src/main/Sound_FillStreamBuffer.c:
+    complete
+    .text start:0x020325e0 end:0x020326c8
+
+src/main/NNS_FndGetPrevListObject.c:
+    complete
+    .text start:0x020331d0 end:0x020331e4
+
+src/main/NNS_FndGetNextListObject.c:
+    complete
+    .text start:0x020331e4 end:0x020331fc
+
+src/main/NNS_FndRemoveListObject.c:
+    complete
+    .text start:0x020331fc end:0x02033268
+
+src/main/NNS_FndInsertListObject.c:
+    complete
+    .text start:0x02033268 end:0x020332e8
+
+src/main/NNS_FndPrependListObject.c:
+    complete
+    .text start:0x020332e8 end:0x0203334c
+
+src/main/NNS_FndAppendListObject.c:
+    complete
+    .text start:0x0203334c end:0x020333b4
+
+src/main/SetFirstObject.c:
+    complete
+    .text start:0x020333b4 end:0x020333e0
+
+src/main/NNS_FndInitList.c:
+    complete
+    .text start:0x020333e0 end:0x020333f8
+
+src/main/NNSi_FndFinalizeHeap.c:
+    complete
+    .text start:0x020333f8 end:0x02033414
+
+src/main/FindListContainHeap.c:
+    complete
+    .text start:0x020334a4 end:0x020334d0
+
+src/main/FindContainHeap.c:
+    complete
+    .text start:0x020334d0 end:0x02033540
+
+src/main/Heap_SetBestFit.c:
+    complete
+    .text start:0x02033540 end:0x02033570
+
+src/main/Heap_GetLargestAlignedSpace.c:
+    complete
+    .text start:0x02033570 end:0x020335f8
+
+src/main/NNS_FndFreeToExpHeap.c:
+    complete
+    .text start:0x020335f8 end:0x02033638
+
+src/main/NNS_FndAllocFromExpHeapEx.c:
+    complete
+    .text start:0x020337c0 end:0x02033804
+
+src/main/NNS_FndCreateExpHeapEx.c:
+    complete
+    .text start:0x02033804 end:0x02033850
+
+src/main/RecycleRegion.c:
+    complete
+    .text start:0x02033850 end:0x02033948
+
+src/main/AllocFromTail_expheap.c:
+    complete
+    .text start:0x02033948 end:0x02033a0c
+
+src/main/AllocFromHead_expheap.c:
+    complete
+    .text start:0x02033a0c end:0x02033ad4
+
+src/main/InitExpHeap.c:
+    complete
+    .text start:0x02033c68 end:0x02033cec
+
+src/main/InitMBlock.c:
+    complete
+    .text start:0x02033cec end:0x02033d1c
+
+src/main/InsertMBlock.c:
+    complete
+    .text start:0x02033d1c end:0x02033d4c
+
+src/main/RemoveMBlock.c:
+    complete
+    .text start:0x02033d4c end:0x02033d74
+
+src/main/GetRegionOfMBlock.c:
+    complete
+    .text start:0x02033d74 end:0x02033da0
+
+src/main/Heap_TrimUnusedTail.c:
+    complete
+    .text start:0x02033da0 end:0x02033dd4
+
+src/main/NNS_FndFreeToFrmHeap.c:
+    complete
+    .text start:0x02033dd4 end:0x02033e14
+
+src/main/NNS_FndAllocFromFrmHeapEx.c:
+    complete
+    .text start:0x02033e14 end:0x02033e5c
+
+src/main/NNS_FndDestroyFrmHeap.c:
+    complete
+    .text start:0x02033e5c end:0x02033e68
+
+src/main/NNS_FndCreateFrmHeapEx.c:
+    complete
+    .text start:0x02033e68 end:0x02033eb4
+
+src/main/FreeTail.c:
+    complete
+    .text start:0x02033eb4 end:0x02033ee4
+
+src/main/FreeHead.c:
+    complete
+    .text start:0x02033ee4 end:0x02033efc
+
+src/main/InitFrameHeap.c:
+    complete
+    .text start:0x02033ff8 end:0x02034048
+
+src/main/Archive_Unmount.c:
+    complete
+    .text start:0x0203409c end:0x020340cc
+
+src/main/IsValidArchiveBinary.c:
+    complete
+    .text start:0x02034228 end:0x0203426c
+
+src/main/NNS_FndInitAllocatorForExpHeap.c:
+    complete
+    .text start:0x0203426c end:0x0203428c
+
+src/main/AllocatorFreeForExpHeap.c:
+    complete
+    .text start:0x0203428c end:0x0203429c
+
+src/main/AllocatorAllocForExpHeap.c:
+    complete
+    .text start:0x0203429c end:0x020342b4
+
+src/main/NNS_GfdFreeFrmTexVram.c:
+    complete
+    .text start:0x020342d4 end:0x020342dc
+
+src/main/NNS_GfdAllocFrmTexVram.c:
+    complete
+    .text start:0x020342dc end:0x02034470
+
+src/main/NNS_GfdResetFrmTexVramState.c:
+    complete
+    .text start:0x02034470 end:0x020344f0
+
+src/main/NNS_GfdInitFrmTexVramManager.c:
+    complete
+    .text start:0x020344f0 end:0x02034598
+
+src/main/NNSi_GfdSetTexNrmSearchArray.c:
+    complete
+    .text start:0x02034598 end:0x020345ec
+
+src/main/NNS_GfdResetFrmPlttVramState.c:
+    complete
+    .text start:0x020345ec end:0x02034608
+
+src/main/NNS_GfdFreeFrmPlttVram.c:
+    complete
+    .text start:0x02034608 end:0x02034610
+
+src/main/NNS_GfdAllocFrmPlttVram.c:
+    complete
+    .text start:0x02034610 end:0x02034750
+
+src/main/NNS_GfdInitFrmPlttVramManager.c:
+    complete
+    .text start:0x02034750 end:0x020347a4
+
+src/main/NNS_G2dGetAnimSequenceByIdx.c:
+    complete
+    .text start:0x020350d8 end:0x020350f0
+
+src/main/G2d_UnpackAnimationBank.c:
+    complete
+    .text start:0x020351b4 end:0x020351c0
+
+src/main/GetUnpackedAnimBankImpl_.c:
+    complete
+    .text start:0x020351c0 end:0x02035210
+
+src/main/NNS_G2dGetCellDataByIdx.c:
+    complete
+    .text start:0x020352a0 end:0x020352cc
+
+src/main/NNS_G2dGetUnpackedCellBank.c:
+    complete
+    .text start:0x020352cc end:0x0203531c
+
+src/main/GetPtrOamArrayHead_.c:
+    complete
+    .text start:0x0203531c end:0x02035340
+
+src/main/G2d_ResolvePictureData.c:
+    complete
+    .text start:0x02035340 end:0x02035350
+
+src/main/G2d_UnpackPictureBlock.c:
+    complete
+    .text start:0x02035350 end:0x020353a0
+
+src/main/NNS_G2dUnpackNCL.c:
+    complete
+    .text start:0x020353a0 end:0x020353b0
+
+src/main/NNS_G2dGetUnpackedPaletteData.c:
+    complete
+    .text start:0x020353b0 end:0x02035400
+
+src/main/NNS_G2dFindBinaryBlock.c:
+    complete
+    .text start:0x02035400 end:0x02035460
+
+src/main/NNS_G2dBindAnimCtrl.c:
+    complete
+    .text start:0x02035460 end:0x02035470
+
+src/main/NNS_G2dInitAnimCallBackFunctor.c:
+    complete
+    .text start:0x020354c8 end:0x020354e0
+
+src/main/NNS_G2dInitAnimCtrl.c:
+    complete
+    .text start:0x020354e0 end:0x02035520
+
+src/main/NNS_G2dGetAnimCtrlCurrentFrame.c:
+    complete
+    .text start:0x02035520 end:0x0203553c
+
+src/main/NNS_G2dSetAnimCtrlCurrentFrame.c:
+    complete
+    .text start:0x0203553c end:0x0203555c
+
+src/main/NNS_G2dTickAnimCtrl.c:
+    complete
+    .text start:0x0203555c end:0x02035710
+
+src/main/NNS_G2dGetAnimCtrlCurrentElement.c:
+    complete
+    .text start:0x02035710 end:0x0203571c
+
+src/main/SetAnimCtrlCurrentFrameImpl_.c:
+    complete
+    .text start:0x0203571c end:0x02035740
+
+src/main/SequenceEdgeHandle_.c:
+    complete
+    .text start:0x02035740 end:0x02035868
+
+src/main/NNS_G2dApplyOamManagerToHW.c:
+    complete
+    .text start:0x02035978 end:0x02035b8c
+
+src/main/NNS_G2dEntryOamManagerAffine.c:
+    complete
+    .text start:0x02035b8c end:0x02035c60
+
+src/main/NNS_G2dEntryOamManagerOam.c:
+    complete
+    .text start:0x02035c60 end:0x02035d44
+
+src/main/G2d_CopyMainSpriteAttributes.c:
+    complete
+    .text start:0x02036000 end:0x02036010
+
+src/main/G2d_CopySubSpriteAttributes.c:
+    complete
+    .text start:0x02036010 end:0x02036028
+
+src/main/NNS_G2dLoadImage1DMapping.c:
+    complete
+    .text start:0x02036028 end:0x0203626c
+
+src/main/NNS_G2dSetImagePaletteLocation.c:
+    complete
+    .text start:0x0203626c end:0x02036278
+
+src/main/G2d_SetImageAddress.c:
+    complete
+    .text start:0x02036298 end:0x020362a0
+
+src/main/NNS_G2dInitImageProxy.c:
+    complete
+    .text start:0x020362a0 end:0x020362bc
+
+src/main/NNSi_G2dSrtcInitControl.c:
+    complete
+    .text start:0x020362f8 end:0x02036308
+
+src/main/NNSi_G2dSrtcSetSRTScale.c:
+    complete
+    .text start:0x02036308 end:0x02036328
+
+src/main/NNSi_G2dSrtcSetSRTRotZ.c:
+    complete
+    .text start:0x02036328 end:0x02036344
+
+src/main/NNSi_G2dSrtcSetTrans.c:
+    complete
+    .text start:0x02036344 end:0x02036364
+
+src/main/NNS_G2dMakeCellToOams.c:
+    complete
+    .text start:0x02036364 end:0x02036714
+
+src/main/G2d_ApplyCellFrame.c:
+    complete
+    .text start:0x02036714 end:0x0203673c
+
+src/main/NNS_G2dTickCellAnimation.c:
+    complete
+    .text start:0x0203673c end:0x02036764
+
+src/main/NNS_G2dSetCellAnimationSequence.c:
+    complete
+    .text start:0x02036764 end:0x02036780
+
+src/main/NNS_G2dInitCellAnimation.c:
+    complete
+    .text start:0x02036780 end:0x020367c8
+
+src/main/ApplyCurrentAnimResult_.c:
+    complete
+    .text start:0x020367c8 end:0x020368dc
+
+src/main/NNS_G2dSetCellTransferStateRequested.c:
+    complete
+    .text start:0x020368dc end:0x0203690c
+
+src/main/NNSi_G2dGetCellTransferState.c:
+    complete
+    .text start:0x0203690c end:0x02036924
+
+src/main/NNS_G3dBindMdlSet.c:
+    complete
+    .text start:0x02036990 end:0x02036a10
+
+src/main/NNS_G3dBindMdlPltt.c:
+    complete
+    .text start:0x02036ae4 end:0x02036b94
+
+src/main/bindMdlPltt_Internal_.c:
+    complete
+    .text start:0x02036b94 end:0x02036c2c
+
+src/main/NNS_G3dBindMdlTex.c:
+    complete
+    .text start:0x02036d08 end:0x02036dc0
+
+src/main/bindMdlTex_Internal_.c:
+    complete
+    .text start:0x02036e4c end:0x02036f68
+
+src/main/NNS_G3dPlttLoad.c:
+    complete
+    .text start:0x02036f88 end:0x02036ff4
+
+src/main/NNS_G3dPlttSetPlttKey.c:
+    complete
+    .text start:0x02036ff4 end:0x02036ffc
+
+src/main/NNS_G3dPlttGetRequiredSize.c:
+    complete
+    .text start:0x02036ffc end:0x02037008
+
+src/main/NNS_G3dTexLoad.c:
+    complete
+    .text start:0x02037040 end:0x0203711c
+
+src/main/NNS_G3dTexSetTexKey.c:
+    complete
+    .text start:0x0203711c end:0x02037130
+
+src/main/NNS_G3dTex4x4GetRequiredSize.c:
+    complete
+    .text start:0x02037130 end:0x0203713c
+
+src/main/NNS_G3dTexGetRequiredSize.c:
+    complete
+    .text start:0x0203713c end:0x02037148
+
+src/main/G3d_GetInverseModelViewMatrix.c:
+    complete
+    .text start:0x02037558 end:0x0203759c
+
+src/main/G3d_GetModelViewMatrix.c:
+    complete
+    .text start:0x0203759c end:0x020375e0
+
+src/main/calcSrtCameraMtx_.c:
+    complete
+    .text start:0x020375e0 end:0x02037644
+
+src/main/NNS_G3dGlbGetInvV.c:
+    complete
+    .text start:0x02037644 end:0x02037694
+
+src/main/G3d_SetDefaultPolygonAttributes.c:
+    complete
+    .text start:0x02037694 end:0x020376c0
+
+src/main/NNS_G3dGlbMaterialColorSpecEmi.c:
+    complete
+    .text start:0x020376c0 end:0x020376e4
+
+src/main/NNS_G3dGlbMaterialColorDiffAmb.c:
+    complete
+    .text start:0x020376e4 end:0x02037708
+
+src/main/NNS_G3dGlbLightColor.c:
+    complete
+    .text start:0x02037708 end:0x0203771c
+
+src/main/NNS_G3dGlbLightVector.c:
+    complete
+    .text start:0x0203771c end:0x02037754
+
+src/main/NNS_G3dGlbFlushP.c:
+    complete
+    .text start:0x020377a4 end:0x020377e4
+
+src/main/NNS_G3dGlbInit.c:
+    complete
+    .text start:0x020377e4 end:0x02037950
+
+src/main/NNSi_G3dAnmBlendVis.c:
+    complete
+    .text start:0x02037950 end:0x020379c4
+
+src/main/blendScaleVec_.c:
+    complete
+    .text start:0x02037cc8 end:0x02037d38
+
+src/main/NNSi_G3dAnmBlendMat.c:
+    complete
+    .text start:0x02037d38 end:0x02037d94
+
+src/main/NNSi_G3dFuncSbc_PRJMAP.c:
+    complete
+    .text start:0x02037d94 end:0x02038128
+
+src/main/NNSi_G3dFuncSbc_ENVMAP.c:
+    complete
+    .text start:0x02038128 end:0x0203844c
+
+src/main/NNSi_G3dFuncSbc_POSSCALE.c:
+    complete
+    .text start:0x0203844c end:0x020384b8
+
+src/main/NNSi_G3dFuncSbc_CALLDL.c:
+    complete
+    .text start:0x020384b8 end:0x0203859c
+
+src/main/NNSi_G3dFuncSbc_SHP.c:
+    complete
+    .text start:0x02039728 end:0x020397a0
+
+src/main/G3d_SendDisplayList.c:
+    complete
+    .text start:0x020397a0 end:0x0203987c
+
+src/main/NNSi_G3dFuncSbc_MAT.c:
+    complete
+    .text start:0x0203987c end:0x02039900
+
+src/main/G3d_ApplyMaterial.c:
+    complete
+    .text start:0x02039900 end:0x02039d68
+
+src/main/NNSi_G3dFuncSbc_MTX.c:
+    complete
+    .text start:0x02039d68 end:0x02039e40
+
+src/main/NNSi_G3dFuncSbc_NODE.c:
+    complete
+    .text start:0x02039e40 end:0x02039fcc
+
+src/main/NNSi_G3dFuncSbc_RET.c:
+    complete
+    .text start:0x02039fcc end:0x02039ff8
+
+src/main/NNSi_G3dFuncSbc_NOP.c:
+    complete
+    .text start:0x02039ff8 end:0x0203a024
+
+src/main/G3dDrawInternal_Loop_.c:
+    complete
+    .text start:0x0203a32c end:0x0203a37c
+
+src/main/NNS_G3dGeBufferOP_N.c:
+    complete
+    .text start:0x0203a37c end:0x0203a478
+
+src/main/NNS_G3dGeSendDL.c:
+    complete
+    .text start:0x0203a478 end:0x0203a544
+
+src/main/simpleUnlock_.c:
+    complete
+    .text start:0x0203a544 end:0x0203a550
+
+src/main/NNS_G3dGeWaitSendDL.c:
+    complete
+    .text start:0x0203a550 end:0x0203a568
+
+src/main/NNS_G3dGeFlushBuffer.c:
+    complete
+    .text start:0x0203a568 end:0x0203a5e8
+
+src/main/G3d_InstallCommandBuffer.c:
+    complete
+    .text start:0x0203a5e8 end:0x0203a608
+
+src/main/NNS_G3dResDefaultSetup.c:
+    complete
+    .text start:0x0203a794 end:0x0203a9fc
+
+src/main/NNS_G3dInit.c:
+    complete
+    .text start:0x0203a9fc end:0x0203aa30
+
+src/main/NNS_G3dGetCurrentMtx.c:
+    complete
+    .text start:0x0203aa30 end:0x0203aad4
+
+src/main/G3d_SetAllCullModes.c:
+    complete
+    .text start:0x0203ab64 end:0x0203abac
+
+src/main/G3d_SetAllLightMasks.c:
+    complete
+    .text start:0x0203abac end:0x0203abf4
+
+src/main/NNS_G3dMdlSetMdlCullMode.c:
+    complete
+    .text start:0x0203accc end:0x0203ad14
+
+src/main/NNS_G3dMdlSetMdlLightEnableFlag.c:
+    complete
+    .text start:0x0203ad14 end:0x0203ad5c
+
+src/main/NNS_G3dGetTex.c:
+    complete
+    .text start:0x0203ada4 end:0x0203ade4
+
+src/main/NNS_G3dGetMdlSet.c:
+    complete
+    .text start:0x0203ade4 end:0x0203adf4
+
+src/main/NNS_G3dGetResDataByName.c:
+    complete
+    .text start:0x0203af68 end:0x0203b0e4
+
+src/main/NNSi_G3dGetJointScaleBasic.c:
+    complete
+    .text start:0x0203d4b4 end:0x0203d4f0
+
+src/main/NNSi_G3dSendJointSRTBasic.c:
+    complete
+    .text start:0x0203d4f0 end:0x0203d574
+
+src/main/G3d_SendTextureMatrix0.c:
+    complete
+    .text start:0x0203d574 end:0x0203d6c0
+
+src/main/G3d_MakeTextureIdentity0.c:
+    complete
+    .text start:0x0203d6c0 end:0x0203d6e4
+
+src/main/texmtxCalc_flagTR_.c:
+    complete
+    .text start:0x0203d6e4 end:0x0203d728
+
+src/main/texmtxCalc_flagTS_.c:
+    complete
+    .text start:0x0203d728 end:0x0203d7ec
+
+src/main/texmtxCalc_flagT_.c:
+    complete
+    .text start:0x0203d7ec end:0x0203d8d8
+
+src/main/texmtxCalc_flagRS_.c:
+    complete
+    .text start:0x0203d8d8 end:0x0203d920
+
+src/main/texmtxCalc_flagR_.c:
+    complete
+    .text start:0x0203d920 end:0x0203d9a0
+
+src/main/texmtxCalc_flagS_.c:
+    complete
+    .text start:0x0203d9a0 end:0x0203da7c
+
+src/main/texmtxCalc_flag_.c:
+    complete
+    .text start:0x0203da7c end:0x0203db94
+
+src/main/NNSi_G3dSendJointSRTMaya.c:
+    complete
+    .text start:0x0203dce8 end:0x0203ddc4
+
+src/main/NNSi_G3dSendTexSRTSi3d.c:
+    complete
+    .text start:0x0203ddc4 end:0x0203df8c
+
+src/main/NNSi_G3dSendJointSRTSi3d.c:
+    complete
+    .text start:0x0203e1c4 end:0x0203e2fc
+
+src/main/G3d_SendTextureMatrix2.c:
+    complete
+    .text start:0x0203e2fc end:0x0203e448
+
+src/main/G3d_MakeTextureIdentity2.c:
+    complete
+    .text start:0x0203e448 end:0x0203e46c
+
+src/main/G3d_MakeTextureScale2.c:
+    complete
+    .text start:0x0203e46c end:0x0203e4bc
+
+src/main/G3d_MakeTextureRotate2.c:
+    complete
+    .text start:0x0203e4bc end:0x0203e5a0
+
+src/main/G3d_MakeTextureScaleRotate2.c:
+    complete
+    .text start:0x0203e5a0 end:0x0203e6a4
+
+src/main/G3d_MakeTextureTranslate2.c:
+    complete
+    .text start:0x0203e6a4 end:0x0203e6ec
+
+src/main/G3d_MakeTextureScaleTranslate2.c:
+    complete
+    .text start:0x0203e6ec end:0x0203e774
+
+src/main/G3d_MakeTextureRotateTranslate2.c:
+    complete
+    .text start:0x0203e774 end:0x0203e86c
+
+src/main/G3d_MakeTextureScaleRotateTranslate2.c:
+    complete
+    .text start:0x0203e86c end:0x0203e984
+
+src/main/G3d_SendTextureMatrix3.c:
+    complete
+    .text start:0x0203e984 end:0x0203eb14
+
+src/main/G3d_MakeTextureIdentity3.c:
+    complete
+    .text start:0x0203eb14 end:0x0203eb38
+
+src/main/G3d_MakeTextureScale3.c:
+    complete
+    .text start:0x0203eb38 end:0x0203eb78
+
+src/main/G3d_MakeTextureRotate3.c:
+    complete
+    .text start:0x0203eb78 end:0x0203ec28
+
+src/main/G3d_MakeTextureScaleRotate3.c:
+    complete
+    .text start:0x0203ec28 end:0x0203ed00
+
+src/main/G3d_MakeTextureTranslate3.c:
+    complete
+    .text start:0x0203ed00 end:0x0203ed60
+
+src/main/G3d_MakeTextureScaleTranslate3.c:
+    complete
+    .text start:0x0203ed60 end:0x0203ede8
+
+src/main/G3d_MakeTextureRotateTranslate3.c:
+    complete
+    .text start:0x0203ede8 end:0x0203eed4
+
+src/main/G3d_MakeTextureScaleRotateTranslate3.c:
+    complete
+    .text start:0x0203eed4 end:0x0203f034
+
+src/main/EndSleep_nns_snd_main.c:
+    complete
+    .text start:0x0203f034 end:0x0203f040
+
+src/main/BeginSleep_nns_snd_main.c:
+    complete
+    .text start:0x0203f040 end:0x0203f07c
+
+src/main/NNS_SndSetMonoFlag.c:
+    complete
+    .text start:0x0203f07c end:0x0203f0b0
+
+src/main/NNS_SndMain.c:
+    complete
+    .text start:0x0203f0b0 end:0x0203f0e4
+
+src/main/NNS_SndInit.c:
+    complete
+    .text start:0x0203f0e4 end:0x0203f18c
+
+src/main/NNSi_SndInitResourceMgr.c:
+    complete
+    .text start:0x0203f18c end:0x0203f1b8
+
+src/main/NNS_SndFreeAlarm.c:
+    complete
+    .text start:0x0203f1b8 end:0x0203f1d8
+
+src/main/NNS_SndAllocAlarm.c:
+    complete
+    .text start:0x0203f1d8 end:0x0203f21c
+
+src/main/NNS_SndUnlockCapture.c:
+    complete
+    .text start:0x0203f21c end:0x0203f238
+
+src/main/NNS_SndUnlockChannel.c:
+    complete
+    .text start:0x0203f238 end:0x0203f270
+
+src/main/NNS_SndLockChannel.c:
+    complete
+    .text start:0x0203f270 end:0x0203f2c4
+
+src/main/Snd_WaitForChannelStop.c:
+    complete
+    .text start:0x0203f2c4 end:0x0203f350
+
+src/main/NNS_SndWaveOutIsPlaying.c:
+    complete
+    .text start:0x0203f350 end:0x0203f3c0
+
+src/main/NNS_SndWaveOutSetPan.c:
+    complete
+    .text start:0x0203f3c0 end:0x0203f3f8
+
+src/main/NNS_SndWaveOutSetVolume.c:
+    complete
+    .text start:0x0203f3f8 end:0x0203f434
+
+src/main/NNS_SndWaveOutStop.c:
+    complete
+    .text start:0x0203f434 end:0x0203f478
+
+src/main/NNS_SndWaveOutFreeChannel.c:
+    complete
+    .text start:0x0203f478 end:0x0203f490
+
+src/main/SetPlayerPriority.c:
+    complete
+    .text start:0x0203f490 end:0x0203f4f4
+
+src/main/ShutdownPlayer.c:
+    complete
+    .text start:0x0203f4f4 end:0x0203f584
+
+src/main/AllocSeqPlayer.c:
+    complete
+    .text start:0x0203f584 end:0x0203f600
+
+src/main/ForceStopSeq.c:
+    complete
+    .text start:0x0203f600 end:0x0203f63c
+
+src/main/InsertPrioList.c:
+    complete
+    .text start:0x0203f63c end:0x0203f69c
+
+src/main/InsertPlayerList.c:
+    complete
+    .text start:0x0203f69c end:0x0203f6f8
+
+src/main/InitPlayer.c:
+    complete
+    .text start:0x0203f6f8 end:0x0203f744
+
+src/main/NNSi_SndPlayerAllocHeap.c:
+    complete
+    .text start:0x0203f744 end:0x0203f7a0
+
+src/main/NNSi_SndPlayerPause.c:
+    complete
+    .text start:0x0203f7a0 end:0x0203f7e8
+
+src/main/NNSi_SndPlayerStopSeq.c:
+    complete
+    .text start:0x0203f7e8 end:0x0203f848
+
+src/main/NNSi_SndPlayerStartSeq.c:
+    complete
+    .text start:0x0203f848 end:0x0203f8a4
+
+src/main/NNSi_SndPlayerFreeSeqPlayer.c:
+    complete
+    .text start:0x0203f8a4 end:0x0203f8b0
+
+src/main/NNSi_SndPlayerAllocSeqPlayer.c:
+    complete
+    .text start:0x0203f8b0 end:0x0203f96c
+
+src/main/NNSi_SndPlayerInit.c:
+    complete
+    .text start:0x0203fae0 end:0x0203fb98
+
+src/main/NNS_SndPlayerSetSeqArcNo.c:
+    complete
+    .text start:0x0203fb98 end:0x0203fbc0
+
+src/main/NNS_SndPlayerSetSeqNo.c:
+    complete
+    .text start:0x0203fbc0 end:0x0203fbdc
+
+src/main/Snd_SetTempoRatio.c:
+    complete
+    .text start:0x0203fbdc end:0x0203fc0c
+
+src/main/Snd_SetHandleTrackParam25.c:
+    complete
+    .text start:0x0203fc0c end:0x0203fc3c
+
+src/main/Snd_SetHandleTrackParam26.c:
+    complete
+    .text start:0x0203fc3c end:0x0203fc6c
+
+src/main/Snd_SetHandleTrackPan.c:
+    complete
+    .text start:0x0203fc6c end:0x0203fc9c
+
+src/main/NNS_SndPlayerSetTrackPitch.c:
+    complete
+    .text start:0x0203fc9c end:0x0203fccc
+
+src/main/Snd_SetChannelPriority.c:
+    complete
+    .text start:0x0203fccc end:0x0203fcfc
+
+src/main/NNS_SndPlayerMoveVolume.c:
+    complete
+    .text start:0x0203fcfc end:0x0203fd44
+
+src/main/NNS_SndPlayerSetInitialVolume.c:
+    complete
+    .text start:0x0203fd44 end:0x0203fd54
+
+src/main/NNS_SndHandleReleaseSeq.c:
+    complete
+    .text start:0x0203fd6c end:0x0203fd84
+
+src/main/Snd_ClearHandle.c:
+    complete
+    .text start:0x0203fd84 end:0x0203fd90
+
+src/main/NNS_SndPlayerPause.c:
+    complete
+    .text start:0x0203fd90 end:0x0203fda0
+
+src/main/EndSleep_stream.c:
+    complete
+    .text start:0x0203fdb0 end:0x0203fe28
+
+src/main/BeginSleep_stream.c:
+    complete
+    .text start:0x0203fe28 end:0x0203fe7c
+
+src/main/StrmCallback.c:
+    complete
+    .text start:0x0203fe7c end:0x0203ff34
+
+src/main/AlarmCallback_stream.c:
+    complete
+    .text start:0x0203ff34 end:0x0203ff44
+
+src/main/ShutdownStrm.c:
+    complete
+    .text start:0x0203ff44 end:0x0203ff78
+
+src/main/ForceStopStrm.c:
+    complete
+    .text start:0x0203ff78 end:0x0203fff8
+
+src/main/NNS_SndStrmSetChannelPan.c:
+    complete
+    .text start:0x0203fff8 end:0x0204003c
+
+src/main/NNS_SndStrmStop.c:
+    complete
+    .text start:0x020400b0 end:0x020400e0
+
+src/main/NNS_SndStrmStart.c:
+    complete
+    .text start:0x020400e0 end:0x0204013c
+
+src/main/NNS_SndStrmSetup.c:
+    complete
+    .text start:0x0204013c end:0x0204030c
+
+src/main/NNS_SndStrmFreeChannel.c:
+    complete
+    .text start:0x0204030c end:0x0204033c
+
+src/main/NNS_SndStrmInit.c:
+    complete
+    .text start:0x020403a0 end:0x02040424
+
+src/main/NNSi_SndCaptureBeginSleep.c:
+    complete
+    .text start:0x020404c4 end:0x02040524
+
+src/main/NNSi_SndCaptureStop.c:
+    complete
+    .text start:0x02040524 end:0x02040620
+
+src/main/NNSi_SndCaptureMain.c:
+    complete
+    .text start:0x02040620 end:0x020406d0
+
+src/main/NNSi_SndCaptureInit.c:
+    complete
+    .text start:0x020406d0 end:0x020406f0
+
+src/main/NNS_SndArcGetCurrent.c:
+    complete
+    .text start:0x02040aa4 end:0x02040ab4
+
+src/main/NNS_SndArcSetCurrent.c:
+    complete
+    .text start:0x02040ab4 end:0x02040acc
+
+src/main/EraseSync.c:
+    complete
+    .text start:0x02040d70 end:0x02040d94
+
+src/main/NewSection.c:
+    complete
+    .text start:0x02040d94 end:0x02040de4
+
+src/main/InitHeap.c:
+    complete
+    .text start:0x02040de4 end:0x02040e24
+
+src/main/InitHeapSection.c:
+    complete
+    .text start:0x02040e24 end:0x02040e34
+
+src/main/NNS_SndHeapAlloc.c:
+    complete
+    .text start:0x02040e34 end:0x02040ea4
+
+src/main/NNS_SndHeapClear.c:
+    complete
+    .text start:0x02040ea4 end:0x02040f64
+
+src/main/NNS_SndHeapCreate.c:
+    complete
+    .text start:0x02040f64 end:0x02041000
+
+src/main/LoadSingleWaves.c:
+    complete
+    .text start:0x02041000 end:0x020410d0
+
+src/main/LoadSingleWave.c:
+    complete
+    .text start:0x020410d0 end:0x020411c4
+
+src/main/SingleWaveDisposeCallback.c:
+    complete
+    .text start:0x020411c4 end:0x02041218
+
+src/main/WaveArcTableDisposeCallback.c:
+    complete
+    .text start:0x02041218 end:0x0204123c
+
+src/main/Snd_DisposeWaveArchive.c:
+    complete
+    .text start:0x0204123c end:0x02041278
+
+src/main/Snd_DisposeBank.c:
+    complete
+    .text start:0x02041278 end:0x020412b4
+
+src/main/SeqDisposeCallback.c:
+    complete
+    .text start:0x020412b4 end:0x020412e8
+
+src/main/DisposeCallback.c:
+    complete
+    .text start:0x020412e8 end:0x02041354
+
+src/main/LoadWaveArcTable.c:
+    complete
+    .text start:0x02041354 end:0x02041488
+
+src/main/Snd_GetOrLoadWaveArchive.c:
+    complete
+    .text start:0x02041488 end:0x02041504
+
+src/main/Snd_GetOrLoadBank.c:
+    complete
+    .text start:0x02041504 end:0x02041580
+
+src/main/Snd_GetOrLoadSequence.c:
+    complete
+    .text start:0x02041580 end:0x020415fc
+
+src/main/NNSi_SndArcLoadFile.c:
+    complete
+    .text start:0x020415fc end:0x020416b0
+
+src/main/NNSi_SndArcLoadWaveArc.c:
+    complete
+    .text start:0x020416b0 end:0x02041758
+
+src/main/NNSi_SndArcLoadBank.c:
+    complete
+    .text start:0x02041758 end:0x020418b8
+
+src/main/NNSi_SndArcLoadSeq.c:
+    complete
+    .text start:0x020418b8 end:0x02041964
+
+src/main/StartSeqArc.c:
+    complete
+    .text start:0x02041964 end:0x02041a34
+
+src/main/StartSeq.c:
+    complete
+    .text start:0x02041a34 end:0x02041b40
+
+src/main/NNS_SndArcPlayerStartSeqArcEx.c:
+    complete
+    .text start:0x02041b40 end:0x02041bfc
+
+src/main/NNS_SndArcPlayerStartSeqEx.c:
+    complete
+    .text start:0x02041bfc end:0x02041c74
+
+src/main/FreeCommandBuffer.c:
+    complete
+    .text start:0x02041c74 end:0x02041cac
+
+src/main/NNSi_SndSeqArcGetSeqInfo.c:
+    complete
+    .text start:0x02041fcc end:0x0204200c
+
+src/main/NNSi_SndFaderIsFinished.c:
+    complete
+    .text start:0x0204200c end:0x02042024
+
+src/main/NNSi_SndFaderUpdate.c:
+    complete
+    .text start:0x02042024 end:0x0204203c
+
+src/main/NNSi_SndFaderGet.c:
+    complete
+    .text start:0x0204203c end:0x02042078
+
+src/main/NNSi_SndFaderSet.c:
+    complete
+    .text start:0x02042078 end:0x020420a8
+
+src/main/NNSi_SndFaderInit.c:
+    complete
+    .text start:0x020420a8 end:0x020420c8
+
+src/main/MTX_ScaleApply22.c:
+    complete
+    .text start:0x020420e0 end:0x02042144
+
+src/main/MTX_ScaleApply33.c:
+    complete
+    .text start:0x020421b8 end:0x0204227c
+
+src/main/MTX_Concat43.c:
+    complete
+    .text start:0x02042304 end:0x02042524
+
+src/main/MTX_Inverse43.c:
+    complete
+    .text start:0x02042524 end:0x020428b8
+
+libs/nitro/MTX_ScaleApply43.c:
+    complete
+    .text start:0x020428b8 end:0x020428f8
+
+src/main/MTX_Concat44.c:
+    complete
+    .text start:0x02042958 end:0x02042c7c
+
+src/main/FX_DivAsync.c:
+    complete
+    .text start:0x02042c7c end:0x02042cb4
+
+src/main/FX_GetSqrtResult.c:
+    complete
+    .text start:0x02042cb4 end:0x02042ce0
+
+src/main/FX_InvAsync.c:
+    complete
+    .text start:0x02042ce0 end:0x02042d1c
+
+src/main/FX_GetDivResult.c:
+    complete
+    .text start:0x02042d1c end:0x02042d58
+
+src/main/FX_GetDivResultFx64c.c:
+    complete
+    .text start:0x02042d58 end:0x02042d80
+
+src/main/FX_Sqrt.c:
+    complete
+    .text start:0x02042d80 end:0x02042dd0
+
+src/main/Fx_GetReciprocal.c:
+    complete
+    .text start:0x02042dd0 end:0x02042dec
+
+src/main/Fx_Divide.c:
+    complete
+    .text start:0x02042dec end:0x02042e08
+
+src/main/VEC_Distance.c:
+    complete
+    .text start:0x02042e08 end:0x02042e90
+
+src/main/VEC_Fx16Normalize.c:
+    complete
+    .text start:0x02042e90 end:0x02042fe4
+
+src/main/VEC_Normalize.c:
+    complete
+    .text start:0x02042fe4 end:0x02043124
+
+src/main/VEC_Mag.c:
+    complete
+    .text start:0x02043124 end:0x0204318c
+
+src/main/VEC_CrossProduct.c:
+    complete
+    .text start:0x0204318c end:0x02043228
+
+src/main/VEC_DotProduct.c:
+    complete
+    .text start:0x02043228 end:0x0204326c
+
+src/main/VEC_Subtract.c:
+    complete
+    .text start:0x0204326c end:0x020432a0
+
+src/main/FX_Atan2Idx.c:
+    complete
+    .text start:0x020432a0 end:0x02043474
+
+src/main/GXx_SetMasterBrightness_.c:
+    complete
+    .text start:0x02043478 end:0x020434a4
+
+src/main/GXS_SetGraphicsMode.c:
+    complete
+    .text start:0x020434a4 end:0x020434c0
+
+src/main/GX_SetGraphicsMode.c:
+    complete
+    .text start:0x020434c0 end:0x02043534
+
+src/main/GX_DispOn.c:
+    complete
+    .text start:0x02043534 end:0x02043580
+
+src/main/GX_DispOff.c:
+    complete
+    .text start:0x02043580 end:0x020435c8
+
+src/main/GX_VBlankIntr.c:
+    complete
+    .text start:0x020435c8 end:0x020435f8
+
+src/main/GX_InitGXState.c:
+    complete
+    .text start:0x02043790 end:0x02043810
+
+src/main/Vram_GetBgExtPaletteBanks.c:
+    complete
+    .text start:0x02043810 end:0x02043820
+
+src/main/disableBankForX_.c:
+    complete
+    .text start:0x02043834 end:0x02043918
+
+src/main/GX_ResetBankForSubOBJExtPltt.c:
+    complete
+    .text start:0x02043918 end:0x02043940
+
+src/main/GX_ResetBankForSubBGExtPltt.c:
+    complete
+    .text start:0x02043940 end:0x02043968
+
+src/main/Vram_ResetSubObjBanks.c:
+    complete
+    .text start:0x02043968 end:0x0204397c
+
+src/main/Vram_ResetSubBgBanks.c:
+    complete
+    .text start:0x0204397c end:0x02043990
+
+src/main/Vram_ResetClearImageBanks.c:
+    complete
+    .text start:0x02043990 end:0x020439a4
+
+src/main/Vram_ResetTexturePaletteBanks.c:
+    complete
+    .text start:0x020439a4 end:0x020439b8
+
+src/main/Vram_ResetTextureBanks.c:
+    complete
+    .text start:0x020439b8 end:0x020439cc
+
+src/main/Vram_ResetObjExtPaletteBanks.c:
+    complete
+    .text start:0x020439cc end:0x020439f0
+
+src/main/Vram_ResetBgExtPaletteBanks.c:
+    complete
+    .text start:0x020439f0 end:0x02043a14
+
+src/main/Vram_ResetObjBanks.c:
+    complete
+    .text start:0x02043a14 end:0x02043a28
+
+src/main/Vram_ResetBgBanks.c:
+    complete
+    .text start:0x02043a28 end:0x02043a3c
+
+src/main/resetBankForX_.c:
+    complete
+    .text start:0x02043a3c end:0x02043a74
+
+src/main/GX_SetBankForSubOBJExtPltt.c:
+    complete
+    .text start:0x02043a74 end:0x02043b00
+
+src/main/GX_SetBankForSubBGExtPltt.c:
+    complete
+    .text start:0x02043b00 end:0x02043b8c
+
+src/main/GX_SetBankForSubOBJ.c:
+    complete
+    .text start:0x02043b8c end:0x02043c08
+
+src/main/GX_SetBankForSubBG.c:
+    complete
+    .text start:0x02043c08 end:0x02043cb4
+
+src/main/GX_SetBankForLCDC.c:
+    complete
+    .text start:0x02043cb4 end:0x02043cd4
+
+src/main/GX_SetBankForTexPltt.c:
+    complete
+    .text start:0x02043cd4 end:0x02043dc8
+
+src/main/GX_SetBankForTex.c:
+    complete
+    .text start:0x02043dc8 end:0x02043fcc
+
+src/main/GX_SetBankForOBJExtPltt.c:
+    complete
+    .text start:0x02043fcc end:0x02044084
+
+src/main/GX_SetBankForBGExtPltt.c:
+    complete
+    .text start:0x02044084 end:0x02044198
+
+src/main/GX_SetBankForOBJ.c:
+    complete
+    .text start:0x02044198 end:0x02044304
+
+src/main/GX_SetBankForBG.c:
+    complete
+    .text start:0x02044304 end:0x020445bc
+
+src/main/GX_VRAMCNT_SetLCDC_.c:
+    complete
+    .text start:0x020445bc end:0x02044674
+
+src/main/G2S_GetBG3CharPtr.c:
+    complete
+    .text start:0x02044674 end:0x020446c4
+
+src/main/G2_GetBG3CharPtr.c:
+    complete
+    .text start:0x020446c4 end:0x02044724
+
+src/main/G2S_GetBG2CharPtr.c:
+    complete
+    .text start:0x02044724 end:0x0204476c
+
+src/main/G2_GetBG2CharPtr.c:
+    complete
+    .text start:0x0204476c end:0x020447c4
+
+src/main/Vram_GetSubBg1TileBase.c:
+    complete
+    .text start:0x020447c4 end:0x020447e4
+
+src/main/G2_GetBG1CharPtr.c:
+    complete
+    .text start:0x020447e4 end:0x02044818
+
+src/main/Vram_GetSubBg0TileBase.c:
+    complete
+    .text start:0x02044818 end:0x02044838
+
+src/main/G2_GetBG0CharPtr.c:
+    complete
+    .text start:0x02044838 end:0x0204486c
+
+src/main/G2S_GetBG3ScrPtr.c:
+    complete
+    .text start:0x0204486c end:0x020448ec
+
+src/main/G2_GetBG3ScrPtr.c:
+    complete
+    .text start:0x020448ec end:0x02044978
+
+src/main/G2S_GetBG2ScrPtr.c:
+    complete
+    .text start:0x02044978 end:0x020449f8
+
+src/main/G2_GetBG2ScrPtr.c:
+    complete
+    .text start:0x020449f8 end:0x02044a84
+
+src/main/G2S_GetBG1ScrPtr.c:
+    complete
+    .text start:0x02044a84 end:0x02044aa4
+
+src/main/G2_GetBG1ScrPtr.c:
+    complete
+    .text start:0x02044aa4 end:0x02044ad8
+
+src/main/G2S_GetBG0ScrPtr.c:
+    complete
+    .text start:0x02044ad8 end:0x02044af8
+
+src/main/G2_GetBG0ScrPtr.c:
+    complete
+    .text start:0x02044af8 end:0x02044b2c
+
+libs/nitro/Blend_SetWeightsAndBrightness.c:
+    complete
+    .text start:0x02044b2c end:0x02044b84
+
+libs/nitro/G2x_SetPlaneBrightness.c:
+    complete
+    .text start:0x02044b84 end:0x02044ba8
+
+src/main/G2x_SetBlendAlpha_.c:
+    complete
+    .text start:0x02044ba8 end:0x02044bc4
+
+libs/nitro/G2x_SetBGyAffine_.c:
+    complete
+    .text start:0x02044bc4 end:0x02044c78
+
+src/main/G3_MultMtx33.c:
+    complete
+    .text start:0x02044e0c end:0x02044e28
+
+src/main/G3_MultMtx43.c:
+    complete
+    .text start:0x02044e28 end:0x02044e44
+
+src/main/G3_LoadMtx43.c:
+    complete
+    .text start:0x02044e44 end:0x02044e60
+
+src/main/G3X_SetOneDotDepth.c:
+    complete
+    .text start:0x02044ef4 end:0x02044f10
+
+src/main/G3X_GetMtxStackLevelPJ.c:
+    complete
+    .text start:0x02044f10 end:0x02044f3c
+
+src/main/G3X_GetMtxStackLevelPV.c:
+    complete
+    .text start:0x02044f3c end:0x02044f68
+
+src/main/G3X_SetClearColor.c:
+    complete
+    .text start:0x02045020 end:0x02045050
+
+src/main/G3X_GetVectorMtx.c:
+    complete
+    .text start:0x02045064 end:0x020450ac
+
+src/main/G3X_GetClipMtx.c:
+    complete
+    .text start:0x020450ac end:0x020450f4
+
+src/main/G3X_SetFog.c:
+    complete
+    .text start:0x020450f4 end:0x02045148
+
+src/main/G3d_ResetMatrixStacks.c:
+    complete
+    .text start:0x02045148 end:0x020451f4
+
+src/main/G3X_InitMtxStack.c:
+    complete
+    .text start:0x020451f4 end:0x020452a4
+
+src/main/G3X_ClearFifo.c:
+    complete
+    .text start:0x020452a4 end:0x020452d8
+
+src/main/G3d_ResetDrawingState.c:
+    complete
+    .text start:0x020452d8 end:0x02045360
+
+src/main/G3X_Init.c:
+    complete
+    .text start:0x02045360 end:0x020454bc
+
+src/main/G3i_LookAt_.c:
+    complete
+    .text start:0x020454bc end:0x02045654
+
+src/main/G3i_OrthoW_.c:
+    complete
+    .text start:0x02045654 end:0x02045950
+
+src/main/G3i_PerspectiveW_.c:
+    complete
+    .text start:0x02045950 end:0x02045b40
+
+src/main/Vram_EndSubSpritePaletteLoad.c:
+    complete
+    .text start:0x02045e30 end:0x02045e7c
+
+src/main/GXS_LoadOBJExtPltt.c:
+    complete
+    .text start:0x02045e7c end:0x02045ef0
+
+src/main/Vram_BeginSubSpritePaletteLoad.c:
+    complete
+    .text start:0x02045ef0 end:0x02045f14
+
+src/main/Vram_EndSubBgPaletteLoad.c:
+    complete
+    .text start:0x02045f14 end:0x02045f60
+
+src/main/GXS_LoadBGExtPltt.c:
+    complete
+    .text start:0x02045f60 end:0x02045fd4
+
+src/main/Vram_BeginSubBgPaletteLoad.c:
+    complete
+    .text start:0x02045fd4 end:0x02045ff8
+
+src/main/Vram_EndSpritePaletteLoad.c:
+    complete
+    .text start:0x02045ff8 end:0x02046050
+
+src/main/GX_LoadOBJExtPltt.c:
+    complete
+    .text start:0x02046050 end:0x020460c4
+
+src/main/GX_BeginLoadOBJExtPltt.c:
+    complete
+    .text start:0x020460c4 end:0x02046134
+
+src/main/GX_EndLoadBGExtPltt.c:
+    complete
+    .text start:0x02046134 end:0x02046198
+
+src/main/GX_LoadBGExtPltt.c:
+    complete
+    .text start:0x02046198 end:0x02046218
+
+src/main/GX_BeginLoadBGExtPltt.c:
+    complete
+    .text start:0x02046218 end:0x0204631c
+
+src/main/Vram_LoadSubBg3Tiles.c:
+    complete
+    .text start:0x0204631c end:0x02046384
+
+src/main/GX_LoadBG3Char.c:
+    complete
+    .text start:0x02046384 end:0x020463ec
+
+src/main/Vram_LoadSubBg2Tiles.c:
+    complete
+    .text start:0x020463ec end:0x02046454
+
+src/main/GX_LoadBG2Char.c:
+    complete
+    .text start:0x02046454 end:0x020464bc
+
+src/main/GXS_LoadBG1Char.c:
+    complete
+    .text start:0x020464bc end:0x02046524
+
+src/main/GX_LoadBG1Char.c:
+    complete
+    .text start:0x02046524 end:0x0204658c
+
+src/main/Vram_LoadSubBg0Tiles.c:
+    complete
+    .text start:0x0204658c end:0x020465f4
+
+src/main/Vram_LoadBg0Tiles.c:
+    complete
+    .text start:0x020465f4 end:0x0204665c
+
+src/main/Vram_LoadSubBg3Map.c:
+    complete
+    .text start:0x0204665c end:0x020466c4
+
+src/main/GX_LoadBG3Scr.c:
+    complete
+    .text start:0x020466c4 end:0x0204672c
+
+src/main/Vram_LoadSubBg2Map.c:
+    complete
+    .text start:0x0204672c end:0x02046794
+
+src/main/GX_LoadBG2Scr.c:
+    complete
+    .text start:0x02046794 end:0x020467fc
+
+src/main/GXS_LoadBG1Scr.c:
+    complete
+    .text start:0x020467fc end:0x02046864
+
+src/main/GX_LoadBG1Scr.c:
+    complete
+    .text start:0x02046864 end:0x020468cc
+
+src/main/GXS_LoadBG0Scr.c:
+    complete
+    .text start:0x020468cc end:0x02046934
+
+src/main/Vram_LoadBg0Map.c:
+    complete
+    .text start:0x02046934 end:0x0204699c
+
+src/main/GXS_LoadOBJ.c:
+    complete
+    .text start:0x0204699c end:0x020469fc
+
+src/main/GX_LoadOBJ.c:
+    complete
+    .text start:0x020469fc end:0x02046a5c
+
+src/main/GXS_LoadOAM.c:
+    complete
+    .text start:0x02046a5c end:0x02046ac4
+
+src/main/GX_LoadOAM.c:
+    complete
+    .text start:0x02046ac4 end:0x02046b20
+
+src/main/GXS_LoadOBJPltt.c:
+    complete
+    .text start:0x02046b20 end:0x02046b88
+
+src/main/GX_LoadOBJPltt.c:
+    complete
+    .text start:0x02046b88 end:0x02046bf0
+
+src/main/GXS_LoadBGPltt.c:
+    complete
+    .text start:0x02046bf0 end:0x02046c58
+
+src/main/GX_LoadBGPltt.c:
+    complete
+    .text start:0x02046c58 end:0x02046cb4
+
+src/main/GX_EndLoadTexPltt.c:
+    complete
+    .text start:0x02046cb4 end:0x02046d0c
+
+src/main/GX_LoadTexPltt.c:
+    complete
+    .text start:0x02046d0c end:0x02046d80
+
+src/main/GX_BeginLoadTexPltt.c:
+    complete
+    .text start:0x02046d80 end:0x02046dc8
+
+src/main/GX_EndLoadTex.c:
+    complete
+    .text start:0x02046dc8 end:0x02046e38
+
+src/main/GX_LoadTex.c:
+    complete
+    .text start:0x02046e38 end:0x02046f9c
+
+src/main/OSi_IrqHandlerTimer3.c:
+    complete
+    .text start:0x02047110 end:0x02047120
+
+src/main/OSi_IrqHandlerTimer2.c:
+    complete
+    .text start:0x02047120 end:0x02047130
+
+src/main/OSi_IrqHandlerTimer1.c:
+    complete
+    .text start:0x02047130 end:0x02047140
+
+src/main/OSi_IrqHandlerTimer0.c:
+    complete
+    .text start:0x02047140 end:0x02047150
+
+src/main/OSi_IrqHandlerDma3.c:
+    complete
+    .text start:0x02047150 end:0x02047160
+
+src/main/OSi_IrqHandlerDma2.c:
+    complete
+    .text start:0x02047160 end:0x02047170
+
+src/main/OSi_IrqHandlerDma1.c:
+    complete
+    .text start:0x02047170 end:0x02047180
+
+src/main/OSi_IrqHandlerDma0.c:
+    complete
+    .text start:0x02047180 end:0x02047190
+
+src/main/OS_ResetRequestIrqMask.c:
+    complete
+    .text start:0x02047230 end:0x02047264
+
+src/main/OS_DisableIrqMask.c:
+    complete
+    .text start:0x02047264 end:0x020472ac
+
+src/main/OS_EnableIrqMask.c:
+    complete
+    .text start:0x020472ac end:0x020472e4
+
+src/main/OS_SetIrqMask.c:
+    complete
+    .text start:0x020472e4 end:0x02047318
+
+src/main/OS_GetIrqFunction.c:
+    complete
+    .text start:0x020473b0 end:0x0204743c
+
+src/main/OS_SetIrqFunction.c:
+    complete
+    .text start:0x0204743c end:0x020474cc
+
+src/main/OS_ReadOwnerOfLockWord.c:
+    complete
+    .text start:0x02047584 end:0x0204758c
+
+src/main/OSi_FreeCardBus.c:
+    complete
+    .text start:0x0204758c end:0x020475a4
+
+src/main/OSi_AllocateCardBus.c:
+    complete
+    .text start:0x020475a4 end:0x020475bc
+
+src/main/Os_UnlockCardBus.c:
+    complete
+    .text start:0x020475bc end:0x020475d8
+
+src/main/Os_LockCardBus.c:
+    complete
+    .text start:0x020475d8 end:0x020475f4
+
+src/main/OSi_FreeCartridgeBus.c:
+    complete
+    .text start:0x020475f4 end:0x0204760c
+
+src/main/OSi_AllocateCartridgeBus.c:
+    complete
+    .text start:0x0204760c end:0x02047624
+
+src/main/OS_TryLockCartridge.c:
+    complete
+    .text start:0x02047624 end:0x02047644
+
+src/main/Os_UnlockCartridgeBus.c:
+    complete
+    .text start:0x02047644 end:0x02047664
+
+src/main/OSi_DoTryLockByWord.c:
+    complete
+    .text start:0x02047664 end:0x020476e4
+
+src/main/Os_UnlockWord.c:
+    complete
+    .text start:0x020476e4 end:0x020476f4
+
+src/main/OSi_DoUnlockByWord.c:
+    complete
+    .text start:0x020476f4 end:0x02047784
+
+src/main/Os_LockWord.c:
+    complete
+    .text start:0x02047784 end:0x02047794
+
+src/main/Os_FormatTextToBuffer.c:
+    complete
+    .text start:0x020478dc end:0x020481a4
+
+src/main/Os_FormatText.c:
+    complete
+    .text start:0x020481a4 end:0x020481bc
+
+libs/nitro/OS_SPrintf.c:
+    complete
+    .text start:0x020481bc end:0x020481ec
+
+src/main/string_put_string.c:
+    complete
+    .text start:0x020481ec end:0x0204824c
+
+src/main/string_fill_char.c:
+    complete
+    .text start:0x0204824c end:0x020482b4
+
+libs/nitro/string_put_char.c:
+    complete
+    .text start:0x020482b4 end:0x020482e0
+
+src/main/OS_WakeupThreadDirect.c:
+    complete
+    .text start:0x0204856c end:0x020485a0
+
+src/main/OS_IsRunOnEmulator.c:
+    complete
+    .text start:0x02048cb4 end:0x02048cbc
+
+src/main/OS_AllocFromArenaLo.c:
+    complete
+    .text start:0x020491fc end:0x02049284
+
+src/main/OS_SetArenaLo.c:
+    complete
+    .text start:0x02049284 end:0x02049298
+
+src/main/OS_SetArenaHi.c:
+    complete
+    .text start:0x02049298 end:0x020492ac
+
+src/main/OS_GetArenaLo.c:
+    complete
+    .text start:0x020494c0 end:0x020494d4
+
+src/main/OS_GetArenaHi.c:
+    complete
+    .text start:0x020494d4 end:0x020494e8
+
+src/main/OS_InitArena.c:
+    complete
+    .text start:0x0204957c end:0x02049694
+
+src/main/Os_ReserveTimer.c:
+    complete
+    .text start:0x020498f4 end:0x02049910
+
+src/main/OSi_CountUpTick.c:
+    complete
+    .text start:0x020499c0 end:0x02049a48
+
+src/main/OS_InitTick.c:
+    complete
+    .text start:0x02049a48 end:0x02049ae4
+
+src/main/OSi_ArrangeTimer.c:
+    complete
+    .text start:0x02049af4 end:0x02049c0c
+
+src/main/OS_SetAlarm.c:
+    complete
+    .text start:0x02049c0c end:0x02049c84
+
+src/main/OSi_InsertAlarm.c:
+    complete
+    .text start:0x02049c84 end:0x02049dc4
+
+src/main/OS_CreateAlarm.c:
+    complete
+    .text start:0x02049dc4 end:0x02049dd4
+
+src/main/OSi_SetTimer.c:
+    complete
+    .text start:0x02049dd4 end:0x02049e70
+
+src/main/OS_InitVAlarm.c:
+    complete
+    .text start:0x02049e70 end:0x02049ee0
+
+libs/nitro/OS_HaltForever.c:
+    complete
+    .text start:0x02049f70 end:0x02049f84
+
+src/main/OS_ResetSystem.c:
+    complete
+    .text start:0x02049f84 end:0x0204a004
+
+src/main/OSi_SendToPxi.c:
+    complete
+    .text start:0x0204a004 end:0x0204a034
+
+src/main/OSi_CommonCallback.c:
+    complete
+    .text start:0x0204a034 end:0x0204a078
+
+src/main/OS_InitReset.c:
+    complete
+    .text start:0x0204a078 end:0x0204a0e0
+
+src/main/OS_GetOwnerInfo.c:
+    complete
+    .text start:0x0204a0e0 end:0x0204a15c
+
+libs/nitro/OS_GetMacAddress.c:
+    complete
+    .text start:0x0204a15c end:0x0204a178
+
+src/main/OSi_UnlockVram.c:
+    complete
+    .text start:0x0204a180 end:0x0204a208
+
+src/main/OSi_InitVramExclusive.c:
+    complete
+    .text start:0x0204a208 end:0x0204a23c
+
+src/main/OS_SetWramAllocation.c:
+    complete
+    .text start:0x0204a23c end:0x0204a24c
+
+libs/nitro/MIi_CheckDma0SourceAddress.c:
+    complete
+    .text start:0x0204a24c end:0x0204a2bc
+
+src/main/MIi_CheckAnotherAutoDMA.c:
+    complete
+    .text start:0x0204a2bc end:0x0204a370
+
+src/main/MI_StopDma.c:
+    complete
+    .text start:0x0204a370 end:0x0204a3f4
+
+src/main/MI_WaitDma.c:
+    complete
+    .text start:0x0204a3f4 end:0x0204a464
+
+src/main/MI_DmaCopy32Async.c:
+    complete
+    .text start:0x0204a464 end:0x0204a50c
+
+src/main/MI_DmaFill32Async.c:
+    complete
+    .text start:0x0204a50c end:0x0204a5e4
+
+src/main/MI_DmaCopy16.c:
+    complete
+    .text start:0x0204a5e4 end:0x0204a65c
+
+src/main/MI_DmaCopy32.c:
+    complete
+    .text start:0x0204a65c end:0x0204a6d8
+
+src/main/MI_DmaFill32.c:
+    complete
+    .text start:0x0204a6d8 end:0x0204a768
+
+src/main/MIi_DMAFastCallback.c:
+    complete
+    .text start:0x0204a768 end:0x0204a7a8
+
+src/main/MI_SendGXCommandAsyncFast.c:
+    complete
+    .text start:0x0204a7a8 end:0x0204a868
+
+src/main/MIi_DMACallback.c:
+    complete
+    .text start:0x0204a868 end:0x0204a8dc
+
+src/main/MIi_FIFOCallback.c:
+    complete
+    .text start:0x0204a8dc end:0x0204a9a4
+
+src/main/MI_SendGXCommandAsync.c:
+    complete
+    .text start:0x0204a9a4 end:0x0204aab8
+
+src/main/MIi_CardDmaCopy32.c:
+    complete
+    .text start:0x0204aeac end:0x0204af38
+
+src/main/Compression_InitLzUnpacker.c:
+    complete
+    .text start:0x0204b038 end:0x0204b068
+
+src/main/OS_GiveWramToArm7AndStopDma0.c:
+    complete
+    .text start:0x0204b2c0 end:0x0204b2e4
+
+src/main/PushCommand_impl.c:
+    complete
+    .text start:0x0204b2e4 end:0x0204b33c
+
+src/main/SNDi_SetTrackParam.c:
+    complete
+    .text start:0x0204b33c end:0x0204b370
+
+src/main/SNDi_SetPlayerParam.c:
+    complete
+    .text start:0x0204b370 end:0x0204b3a4
+
+src/main/SND_ResetMasterPan.c:
+    complete
+    .text start:0x0204b3a4 end:0x0204b3d0
+
+src/main/SND_SetMasterPan.c:
+    complete
+    .text start:0x0204b3d0 end:0x0204b3fc
+
+src/main/SND_SetOutputSelector.c:
+    complete
+    .text start:0x0204b3fc end:0x0204b430
+
+src/main/SND_InvalidateWaveData.c:
+    complete
+    .text start:0x0204b430 end:0x0204b45c
+
+src/main/SND_InvalidateBankData.c:
+    complete
+    .text start:0x0204b45c end:0x0204b488
+
+src/main/SND_InvalidateSeqData.c:
+    complete
+    .text start:0x0204b488 end:0x0204b4b4
+
+src/main/SND_SetupChannelPcm.c:
+    complete
+    .text start:0x0204b4b4 end:0x0204b50c
+
+src/main/SND_SetChannelPan.c:
+    complete
+    .text start:0x0204b50c end:0x0204b538
+
+src/main/SND_SetChannelVolume.c:
+    complete
+    .text start:0x0204b538 end:0x0204b56c
+
+src/main/SND_UnlockChannel.c:
+    complete
+    .text start:0x0204b56c end:0x0204b598
+
+src/main/SND_LockChannel.c:
+    complete
+    .text start:0x0204b598 end:0x0204b5c4
+
+src/main/SND_SetupAlarm.c:
+    complete
+    .text start:0x0204b5c4 end:0x0204b608
+
+src/main/SND_StopTimer.c:
+    complete
+    .text start:0x0204b608 end:0x0204b678
+
+src/main/SND_StartTimer.c:
+    complete
+    .text start:0x0204b678 end:0x0204b6ac
+
+src/main/SND_SetTrackAllocatableChannel.c:
+    complete
+    .text start:0x0204b6ac end:0x0204b6e0
+
+src/main/Snd_WriteTrackParam25.c:
+    complete
+    .text start:0x0204b6e0 end:0x0204b708
+
+src/main/Snd_WriteTrackParam26.c:
+    complete
+    .text start:0x0204b708 end:0x0204b730
+
+libs/nitro/Snd_WriteTrackPan.c:
+    complete
+    .text start:0x0204b730 end:0x0204b758
+
+libs/nitro/Snd_WriteTrackPitch.c:
+    complete
+    .text start:0x0204b758 end:0x0204b780
+
+src/main/SND_SetPlayerChannelPriority.c:
+    complete
+    .text start:0x0204b780 end:0x0204b798
+
+src/main/SND_SetPlayerVolume.c:
+    complete
+    .text start:0x0204b798 end:0x0204b7b0
+
+src/main/SND_SetPlayerTempoRatio.c:
+    complete
+    .text start:0x0204b7b0 end:0x0204b7c8
+
+src/main/SND_PauseSeq.c:
+    complete
+    .text start:0x0204b7c8 end:0x0204b7f4
+
+src/main/SND_StartPreparedSeq.c:
+    complete
+    .text start:0x0204b7f4 end:0x0204b820
+
+src/main/SND_PrepareSeq.c:
+    complete
+    .text start:0x0204b820 end:0x0204b854
+
+src/main/SND_StopSeq.c:
+    complete
+    .text start:0x0204b854 end:0x0204b880
+
+src/main/Snd_UnlockMutex.c:
+    complete
+    .text start:0x0204b880 end:0x0204b894
+
+src/main/Snd_LockMutex.c:
+    complete
+    .text start:0x0204b894 end:0x0204b8a8
+
+src/main/SND_Init.c:
+    complete
+    .text start:0x0204b8a8 end:0x0204b8f4
+
+src/main/IsCommandAvailable.c:
+    complete
+    .text start:0x0204b8f4 end:0x0204b93c
+
+src/main/AllocCommand.c:
+    complete
+    .text start:0x0204b93c end:0x0204b994
+
+src/main/RequestCommandProc.c:
+    complete
+    .text start:0x0204b994 end:0x0204b9c8
+
+src/main/InitPXI.c:
+    complete
+    .text start:0x0204b9c8 end:0x0204ba34
+
+src/main/PxiFifoCallback.c:
+    complete
+    .text start:0x0204ba34 end:0x0204ba64
+
+src/main/SND_CountWaitingCommand.c:
+    complete
+    .text start:0x0204ba64 end:0x0204ba84
+
+src/main/Snd_CountUnsentCommands.c:
+    complete
+    .text start:0x0204ba84 end:0x0204bac4
+
+src/main/Snd_CountFreeCommands.c:
+    complete
+    .text start:0x0204bac4 end:0x0204bb04
+
+src/main/SND_IsFinishedCommandTag.c:
+    complete
+    .text start:0x0204bb04 end:0x0204bb58
+
+src/main/SND_GetCurrentCommandTag.c:
+    complete
+    .text start:0x0204bb58 end:0x0204bb98
+
+src/main/SND_WaitForCommandProc.c:
+    complete
+    .text start:0x0204bb98 end:0x0204bc28
+
+src/main/SND_FlushCommand.c:
+    complete
+    .text start:0x0204bc28 end:0x0204bde8
+
+src/main/SND_PushCommand.c:
+    complete
+    .text start:0x0204bde8 end:0x0204be30
+
+src/main/SND_AllocCommand.c:
+    complete
+    .text start:0x0204be30 end:0x0204becc
+
+src/main/SND_RecvCommandReply.c:
+    complete
+    .text start:0x0204becc end:0x0204c000
+
+src/main/SNDi_CallAlarmHandler.c:
+    complete
+    .text start:0x0204c118 end:0x0204c178
+
+src/main/SNDi_SetAlarmHandler.c:
+    complete
+    .text start:0x0204c178 end:0x0204c1a8
+
+src/main/SNDi_IncAlarmId.c:
+    complete
+    .text start:0x0204c1a8 end:0x0204c1c8
+
+src/main/SND_AlarmInit.c:
+    complete
+    .text start:0x0204c1c8 end:0x0204c1f8
+
+src/main/SNDi_InitSharedWork.c:
+    complete
+    .text start:0x0204c1f8 end:0x0204c278
+
+src/main/SND_CalcChannelVolume.c:
+    complete
+    .text start:0x0204c314 end:0x0204c388
+
+src/main/SND_GetWaveDataAddress.c:
+    complete
+    .text start:0x0204c388 end:0x0204c3d0
+
+src/main/SND_SetWaveDataAddress.c:
+    complete
+    .text start:0x0204c3d0 end:0x0204c408
+
+src/main/SND_GetWaveDataCount.c:
+    complete
+    .text start:0x0204c408 end:0x0204c410
+
+src/main/SND_GetNextInstData.c:
+    complete
+    .text start:0x0204c410 end:0x0204c5e8
+
+src/main/SND_DestroyWaveArc.c:
+    complete
+    .text start:0x0204c608 end:0x0204c654
+
+src/main/SND_DestroyBank.c:
+    complete
+    .text start:0x0204c654 end:0x0204c6f4
+
+src/main/SND_AssignWaveArc.c:
+    complete
+    .text start:0x0204c6f4 end:0x0204c7d0
+
+src/main/PXI_Init.c:
+    complete
+    .text start:0x0204c7d0 end:0x0204c7dc
+
+src/main/PXIi_HandlerRecvFifoNotEmpty.c:
+    complete
+    .text start:0x0204c7dc end:0x0204c900
+
+src/main/PXI_SendWordByFifo.c:
+    complete
+    .text start:0x0204c900 end:0x0204c9b4
+
+src/main/PXI_IsCallbackReady.c:
+    complete
+    .text start:0x0204c9b4 end:0x0204c9dc
+
+src/main/PXI_SetFifoRecvCallback.c:
+    complete
+    .text start:0x0204c9dc end:0x0204ca48
+
+src/main/PXI_InitFifo.c:
+    complete
+    .text start:0x0204ca48 end:0x0204cb54
+
+src/main/FSi_ExecuteSyncCommand.c:
+    complete
+    .text start:0x0204de68 end:0x0204deb0
+
+src/main/FSi_ExecuteAsyncCommand.c:
+    complete
+    .text start:0x0204deb0 end:0x0204df54
+
+src/main/FS_FindArchive.c:
+    complete
+    .text start:0x0204e17c end:0x0204e1cc
+
+src/main/FSi_ReadMemoryCore.c:
+    complete
+    .text start:0x0204e1cc end:0x0204e1f0
+
+src/main/FSi_GetPackedName.c:
+    complete
+    .text start:0x0204e244 end:0x0204e2a8
+
+src/main/Fs_OpenDirectoryByPath.c:
+    complete
+    .text start:0x0204e2a8 end:0x0204e2ec
+
+src/main/FS_WaitAsync.c:
+    complete
+    .text start:0x0204e3fc end:0x0204e4cc
+
+src/main/FS_CloseFile.c:
+    complete
+    .text start:0x0204e4cc end:0x0204e514
+
+src/main/FS_OpenFile.c:
+    complete
+    .text start:0x0204e514 end:0x0204e564
+
+libs/nitro/FS_Init.c:
+    complete
+    .text start:0x0204e88c end:0x0204e8c8
+
+src/main/FS_TryLoadTable.c:
+    complete
+    .text start:0x0204e93c end:0x0204e95c
+
+src/main/FS_SetDefaultDMA.c:
+    complete
+    .text start:0x0204e95c end:0x0204e9b0
+
+src/main/Fs_InitRomArchive.c:
+    complete
+    .text start:0x0204e9b0 end:0x0204eb50
+
+src/main/FSi_EmptyArchiveProc.c:
+    complete
+    .text start:0x0204eb50 end:0x0204eb58
+
+src/main/Fs_RejectEmptyArchiveRead.c:
+    complete
+    .text start:0x0204eb58 end:0x0204eb60
+
+src/main/FSi_RomArchiveProc.c:
+    complete
+    .text start:0x0204eb60 end:0x0204ebf0
+
+src/main/Fs_RejectRomWrite.c:
+    complete
+    .text start:0x0204ebf0 end:0x0204ebf8
+
+src/main/FSi_ReadRomCallback.c:
+    complete
+    .text start:0x0204ebf8 end:0x0204ec44
+
+src/main/FS_UnloadOverlay.c:
+    complete
+    .text start:0x0204ec54 end:0x0204eca8
+
+src/main/FS_StopOverlay.c:
+    complete
+    .text start:0x0204ed04 end:0x0204ed20
+
+src/main/FS_StartOverlay.c:
+    complete
+    .text start:0x0204ee28 end:0x0204ef28
+
+src/main/FSi_CompareDigest.c:
+    complete
+    .text start:0x0204ef28 end:0x0204efcc
+
+src/main/FS_GetOverlayFileID.c:
+    complete
+    .text start:0x0204f290 end:0x0204f2b8
+
+src/main/FS_ClearOverlayImage.c:
+    complete
+    .text start:0x0204f2b8 end:0x0204f2fc
+
+src/main/FSi_GetOverlayBinarySize.c:
+    complete
+    .text start:0x0204f2fc end:0x0204f318
+
+src/main/TP_WaitBusy.c:
+    complete
+    .text start:0x0204fbe0 end:0x0204fbf8
+
+src/main/TP_GetCalibratedPoint.c:
+    complete
+    .text start:0x0204fbf8 end:0x0204fd28
+
+src/main/TP_CalcCalibrateParam.c:
+    complete
+    .text start:0x0204fd28 end:0x0204ff98
+
+src/main/TP_WaitRawResult.c:
+    complete
+    .text start:0x0204ff98 end:0x0204fff0
+
+src/main/TP_RequestSamplingAsync.c:
+    complete
+    .text start:0x0204fff0 end:0x02050090
+
+src/main/TP_SetCalibrateParam.c:
+    complete
+    .text start:0x02050090 end:0x020501d8
+
+src/main/TP_GetUserInfo.c:
+    complete
+    .text start:0x020501d8 end:0x02050284
+
+src/main/TP_Init.c:
+    complete
+    .text start:0x02050284 end:0x02050314
+
+src/main/TPi_TpCallback.c:
+    complete
+    .text start:0x02050314 end:0x020505d4
+
+src/main/Pm_RemoveWakeCallback.c:
+    complete
+    .text start:0x020505d4 end:0x020505ec
+
+src/main/Pm_RemoveSleepCallback.c:
+    complete
+    .text start:0x020505ec end:0x02050604
+
+src/main/Pm_AppendWakeCallback.c:
+    complete
+    .text start:0x02050604 end:0x0205061c
+
+src/main/Pm_PrependSleepCallback.c:
+    complete
+    .text start:0x0205061c end:0x02050634
+
+src/main/PMi_ExecuteList.c:
+    complete
+    .text start:0x02050634 end:0x02050664
+
+src/main/PMi_DeleteList.c:
+    complete
+    .text start:0x02050664 end:0x020506b0
+
+src/main/PMi_AppendList.c:
+    complete
+    .text start:0x020506b0 end:0x020506f8
+
+src/main/PMi_PrependList.c:
+    complete
+    .text start:0x020506f8 end:0x0205070c
+
+src/main/PM_GetLCDPower.c:
+    complete
+    .text start:0x0205070c end:0x02050728
+
+src/main/PM_SetLCDPower.c:
+    complete
+    .text start:0x02050728 end:0x02050748
+
+src/main/PMi_SetLCDPower.c:
+    complete
+    .text start:0x02050748 end:0x02050838
+
+src/main/PMi_SendPxiData.c:
+    complete
+    .text start:0x02050a70 end:0x02050aa0
+
+src/main/PM_GetBackLight.c:
+    complete
+    .text start:0x02050aa0 end:0x02050b18
+
+src/main/PM_ForceToPowerOff.c:
+    complete
+    .text start:0x02050b18 end:0x02050b54
+
+src/main/Pm_SetBacklight.c:
+    complete
+    .text start:0x02050b6c end:0x02050ba8
+
+src/main/PM_SetBackLightAsync.c:
+    complete
+    .text start:0x02050ba8 end:0x02050c38
+
+src/main/Pm_SetLed.c:
+    complete
+    .text start:0x02050c38 end:0x02050c74
+
+src/main/PMi_SetLEDAsync.c:
+    complete
+    .text start:0x02050c74 end:0x02050cdc
+
+src/main/Pm_ReadRegister.c:
+    complete
+    .text start:0x02050cdc end:0x02050d18
+
+src/main/PM_SendUtilityCommandAsync.c:
+    complete
+    .text start:0x02050d90 end:0x02050e04
+
+src/main/PMi_SendSleepStart.c:
+    complete
+    .text start:0x02050e04 end:0x02050ebc
+
+src/main/PMi_CallCallbackAndUnlock.c:
+    complete
+    .text start:0x0205106c end:0x020510c0
+
+src/main/PMi_DummyCallback.c:
+    complete
+    .text start:0x020510c0 end:0x020510c8
+
+src/main/PMi_Lock.c:
+    complete
+    .text start:0x020510e0 end:0x02051130
+
+src/main/RtcGetResultCallback.c:
+    complete
+    .text start:0x02051148 end:0x02051158
+
+src/main/RtcBCD2HEX.c:
+    complete
+    .text start:0x02051158 end:0x020511dc
+
+src/main/RTC_GetTime.c:
+    complete
+    .text start:0x0205176c end:0x020517b0
+
+src/main/RTC_GetTimeAsync.c:
+    complete
+    .text start:0x020517b0 end:0x0205182c
+
+src/main/RTC_Init.c:
+    complete
+    .text start:0x0205182c end:0x020518b4
+
+src/main/RtcSendPxiCommand.c:
+    complete
+    .text start:0x020518b4 end:0x020518e8
+
+src/main/RTCi_WriteRawStatus2Async.c:
+    complete
+    .text start:0x020518e8 end:0x020518f8
+
+src/main/RTCi_ReadRawTimeAsync.c:
+    complete
+    .text start:0x020518f8 end:0x02051908
+
+src/main/Cartridge_UnlockBackup.c:
+    complete
+    .text start:0x02051908 end:0x02051918
+
+src/main/Cartridge_LockBackup.c:
+    complete
+    .text start:0x02051918 end:0x02051928
+
+src/main/CARD_UnlockRom.c:
+    complete
+    .text start:0x02051928 end:0x02051948
+
+src/main/CARD_LockRom.c:
+    complete
+    .text start:0x02051948 end:0x02051968
+
+src/main/CARD_Enable.c:
+    complete
+    .text start:0x020519c4 end:0x020519d4
+
+src/main/CARD_CheckEnabled.c:
+    complete
+    .text start:0x020519d4 end:0x02051a00
+
+src/main/CARD_IsEnabled.c:
+    complete
+    .text start:0x02051a00 end:0x02051a10
+
+src/main/CARDi_SetRomOp.c:
+    complete
+    .text start:0x020528f0 end:0x02052990
+
+src/main/Cartridge_SendPxiWord.c:
+    complete
+    .text start:0x02052be4 end:0x02052c48
+
+src/main/CARD_InitPulledOutCallback.c:
+    complete
+    .text start:0x02052cf4 end:0x02052d2c
+
+src/main/WmClearFifoRecvFlag.c:
+    complete
+    .text start:0x02052d2c end:0x02052d48
+
+src/main/WMi_CheckStateEx.c:
+    complete
+    .text start:0x020530e8 end:0x02053190
+
+src/main/WMi_CheckIdle.c:
+    complete
+    .text start:0x02053190 end:0x020531ec
+
+src/main/WMi_CheckInitialized.c:
+    complete
+    .text start:0x020531ec end:0x02053208
+
+src/main/WMi_GetSystemWork.c:
+    complete
+    .text start:0x02053208 end:0x02053218
+
+src/main/WMi_SetCallbackTable.c:
+    complete
+    .text start:0x0205336c end:0x02053384
+
+src/main/WM_GetDispersionScanPeriod.c:
+    complete
+    .text start:0x02053614 end:0x020536b8
+
+src/main/WM_GetDispersionBeaconPeriod.c:
+    complete
+    .text start:0x020536b8 end:0x0205375c
+
+src/main/WM_GetAllowedChannel.c:
+    complete
+    .text start:0x02053804 end:0x02053830
+
+src/main/WM_EndScan.c:
+    complete
+    .text start:0x02053c20 end:0x02053c68
+
+src/main/WM_EndParent.c:
+    complete
+    .text start:0x02053d6c end:0x02053db4
+
+src/main/WM_StartParent.c:
+    complete
+    .text start:0x02053db4 end:0x02053dc4
+
+src/main/WmCheckParentParameter.c:
+    complete
+    .text start:0x02053e20 end:0x02053e70
+
+src/main/WM_SetParentParameter.c:
+    complete
+    .text start:0x02053e70 end:0x02053f78
+
+src/main/WM_End.c:
+    complete
+    .text start:0x02053f78 end:0x02053fc0
+
+src/main/WM_Reset.c:
+    complete
+    .text start:0x02053fc0 end:0x02054000
+
+src/main/WM_Initialize.c:
+    complete
+    .text start:0x02054000 end:0x02054068
+
+src/main/WM_EndMP.c:
+    complete
+    .text start:0x02054068 end:0x020540f4
+
+src/main/WmGetSharedDataAddress.c:
+    complete
+    .text start:0x020543fc end:0x02054438
+
+src/main/WM_SetGameInfo.c:
+    complete
+    .text start:0x02054f40 end:0x02055008
+
+src/main/Cartridge_SendFifoWord.c:
+    complete
+    .text start:0x02055008 end:0x0205506c
+
+src/main/CTRDGi_UnlockByProcessor.c:
+    complete
+    .text start:0x0205506c end:0x02055094
+
+src/main/Cartridge_WaitForLock.c:
+    complete
+    .text start:0x02055094 end:0x02055114
+
+src/main/CTRDGi_RestoreAccessCycle.c:
+    complete
+    .text start:0x02055114 end:0x02055148
+
+src/main/CTRDGi_ChangeLatestAccessCycle.c:
+    complete
+    .text start:0x02055148 end:0x02055190
+
+src/main/Cartridge_CheckIdentity.c:
+    complete
+    .text start:0x02055190 end:0x020552ac
+
+src/main/Cartridge_GetNonOptionBit.c:
+    complete
+    .text start:0x0205534c end:0x02055364
+
+src/main/Cartridge_InitLock.c:
+    complete
+    .text start:0x020553a0 end:0x020553e0
+
+src/main/CTRDG_TerminateForPulledOut.c:
+    complete
+    .text start:0x020553e0 end:0x02055400
+
+src/main/CTRDGi_CallbackForInitModuleInfo.c:
+    complete
+    .text start:0x02055460 end:0x0205549c
+
+libs/nitro/Math_CountSetBits.c:
+    complete
+    .text start:0x02055704 end:0x02055748
+
+src/main/Wm_IsPictochatBeacon.c:
+    complete
+    .text start:0x02055748 end:0x020557f4
+
+src/main/nan.c:
+    complete
+    .text start:0x020557f4 end:0x0205580c
+
+src/main/Runtime_AbsoluteInt.c:
+    complete
+    .text start:0x0205580c end:0x02055818
+
+src/main/wctomb.c:
+    complete
+    .text start:0x020558dc end:0x02055904
+
+src/main/__wctomb_noconv.c:
+    complete
+    .text start:0x02055904 end:0x02055918
+
+src/main/mbtowc.c:
+    complete
+    .text start:0x02055950 end:0x02055978
+
+src/main/memcmp.c:
+    complete
+    .text start:0x02055978 end:0x020559b8
+
+src/main/memchr.c:
+    complete
+    .text start:0x020559b8 end:0x020559e4
+
+src/main/memset.c:
+    complete
+    .text start:0x020559e4 end:0x020559fc
+
+src/main/sprintf.c:
+    complete
+    .text start:0x02055ac8 end:0x02055afc
+
+src/main/vsnprintf.c:
+    complete
+    .text start:0x02055afc end:0x02055b70
+
+src/main/__StringWrite.c:
+    complete
+    .text start:0x02055b70 end:0x02055bc0
+
+src/main/Runtime_SetRandomSeed.c:
+    complete
+    .text start:0x02057c44 end:0x02057c54
+
+src/main/rand.c:
+    complete
+    .text start:0x02057c54 end:0x02057c88
+
+src/main/sscanf.c:
+    complete
+    .text start:0x02057c88 end:0x02057cb8
+
+src/main/strncmp.c:
+    complete
+    .text start:0x02058dec end:0x02058e20
+
+src/main/__strtoull.c:
+    complete
+    .text start:0x0205a400 end:0x0205a848
+
+src/main/__strtoul.c:
+    complete
+    .text start:0x0205a848 end:0x0205ac2c
+
+src/main/Runtime_CopyDoubleSign.c:
+    complete
+    .text start:0x0205be60 end:0x0205be88
+
+src/main/Runtime_AbsoluteDouble.c:
+    complete
+    .text start:0x0205be88 end:0x0205beac
+
+src/main/__num2dec.c:
+    complete
+    .text start:0x0205c9b0 end:0x0205ca78
+
+src/main/__equals_dec.c:
+    complete
+    .text start:0x0205d0ac end:0x0205d1a4
+
+src/main/__two_exp.c:
+    complete
+    .text start:0x0205d1a4 end:0x0205d584
+
+src/main/__timesdec.c:
+    complete
+    .text start:0x0205d648 end:0x0205d7f0
+
+src/main/__rounddec.c:
+    complete
+    .text start:0x0205d8c0 end:0x0205d924
+
+src/main/__must_round.c:
+    complete
+    .text start:0x0205d974 end:0x0205d9e4
+
+src/main/__call_static_initializers.c:
+    complete
+    .text start:0x020608d0 end:0x02060908

@@ -1,0 +1,25 @@
+#include "game/sound_player_data.h"
+#include "game/sound_players.h"
+#include "game/sequence_player.h"
+#include "game/sound_commands.h"
+#include "game/library_objects.h"
+#include "game/prototypes.h"
+
+void NNS_SndInit(void) {
+    if (gSndInitialized != 0) {
+        return;
+    }
+    gSndInitialized = 1;
+    SND_Init();
+    gSndBeginSleepCallback.func = BeginSleep_nns_snd_main;
+    gSndBeginSleepCallback.arg = 0;
+    gSndWakeCallbackInfo.func = EndSleep_nns_snd_main;
+    gSndWakeCallbackInfo.arg = 0;
+    Pm_PrependSleepCallback(&gSndBeginSleepCallback);
+    Pm_AppendWakeCallback(&gSndWakeCallbackInfo);
+    NNSi_SndInitResourceMgr();
+    NNSi_SndCaptureInit();
+    NNSi_SndPlayerInit();
+    data_021b1850 = -1;
+    data_021b1854 = 1;
+}
