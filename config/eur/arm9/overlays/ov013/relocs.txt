@@ -20,8 +20,8 @@ from:0x0225e494 kind:arm_call to:0x0200622c module:main
 from:0x0225e498 kind:arm_call to:0x021b77d0 module:overlay(0)
 from:0x0225e4ac kind:load to:0x0225e940 module:overlay(13)
 from:0x0225e4ec kind:arm_call to:0x0225e58c module:overlay(13)
-from:0x0225e4f8 kind:arm_call to:0x021b7dd8 module:overlays(0,7)
-from:0x0225e504 kind:arm_call to:0x021b7dd8 module:overlays(0,7)
+from:0x0225e4f8 kind:arm_call to:0x021b7dd8 module:overlay(0)
+from:0x0225e504 kind:arm_call to:0x021b7dd8 module:overlay(0)
 from:0x0225e540 kind:arm_call to:0x0201b8e4 module:main
 from:0x0225e54c kind:arm_call to:0x0201b8e4 module:main
 from:0x0225e550 kind:arm_call to:0x02043534 module:main
