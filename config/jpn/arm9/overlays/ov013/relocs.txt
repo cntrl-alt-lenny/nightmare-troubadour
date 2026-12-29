@@ -12,7 +12,7 @@ from:0x02273238 kind:arm_call to:0x021b5bdc module:overlay(0)
 from:0x02273268 kind:arm_call to:0x021b5b80 module:overlay(0)
 from:0x02273274 kind:arm_call to:0x021b5b80 module:overlay(0)
 from:0x02273290 kind:arm_call to:0x022733cc module:overlay(13)
-from:0x022732ac kind:arm_call to:0x021b5a90 module:overlays(0,7)
+from:0x022732ac kind:arm_call to:0x021b5a90 module:overlay(0)
 from:0x022732bc kind:arm_call to:0x02005f18 module:main
 from:0x022732c4 kind:arm_call to:0x02005f18 module:main
 from:0x022732cc kind:arm_call to:0x02006124 module:main

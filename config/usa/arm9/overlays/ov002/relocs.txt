@@ -3,14 +3,14 @@ from:0x0227533c kind:load to:0x02278bd4 module:overlay(2)
 from:0x0227535c kind:arm_call to:0x020061d0 module:main
 from:0x02275364 kind:arm_call to:0x020061d0 module:main
 from:0x02275368 kind:arm_call to:0x020073dc module:main
-from:0x022753ac kind:arm_call to:0x021b5b90 module:overlays(0,7)
+from:0x022753ac kind:arm_call to:0x021b5b90 module:overlay(0)
 from:0x022753c4 kind:arm_call to:0x021b6bbc module:overlay(0)
 from:0x022753e0 kind:arm_call to:0x0202d568 module:main
 from:0x022753ec kind:arm_call to:0x021b6bbc module:overlay(0)
 from:0x0227540c kind:arm_call to:0x0202d568 module:main
 from:0x02275414 kind:arm_call to:0x021b6c04 module:overlay(0)
 from:0x0227542c kind:arm_call to:0x021b5acc module:overlay(0)
-from:0x02275434 kind:arm_call to:0x021b5b90 module:overlays(0,7)
+from:0x02275434 kind:arm_call to:0x021b5b90 module:overlay(0)
 from:0x022754bc kind:arm_call to:0x0201c140 module:main
 from:0x022754f4 kind:arm_call to:0x0201be68 module:main
 from:0x02275500 kind:arm_call to:0x02034608 module:main

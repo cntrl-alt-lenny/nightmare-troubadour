@@ -251,7 +251,6 @@ data_ov011_0226cc9c kind:bss addr:0x0226cc9c
 data_ov011_0226d02c kind:bss addr:0x0226d02c
 data_ov011_0226d068 kind:bss addr:0x0226d068
 data_ov011_0226d06c kind:bss addr:0x0226d06c
-data_ov011_02270fdb kind:bss addr:0x02270fdb
 data_ov011_0227269c kind:bss addr:0x0227269c
 data_ov011_0227906c kind:bss addr:0x0227906c
 data_ov011_02279088 kind:bss addr:0x02279088
