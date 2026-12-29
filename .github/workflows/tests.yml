@@ -1,0 +1,160 @@
+name: Tests
+
+# Runs the Python unit-test suite on every PR and every push to main.
+# Zero baserom / toolchain dependency — tests use stdlib unittest and
+# synthetic fixtures only.
+#
+# Orthogonal to .github/workflows/analyzer.yml (tier-delta comments):
+# this workflow just verifies that the analyzer itself still parses
+# and classifies correctly. If this fails, the analyzer workflow would
+# be dropping garbage into PR comments.
+
+# UNFILTERED on pull_request since 2026-08-22 (owner decision, round 0822b):
+# `unittest` is now a REQUIRED status check in the `main-protection` ruleset,
+# and tools/check_ci_contract.py forbids a required check whose workflow is
+# paths-filtered — a filtered-out workflow never reports a conclusion, so the
+# PR blocks forever (the PR #1365 deadlock). Running on every PR (~1 min on a
+# public repo) is the price of the gate; do NOT re-add a `paths:` filter to
+# `pull_request` without first removing `unittest` from
+# .github/required-checks.txt AND the live ruleset (two-sided edit; see that
+# file's header). This also supersedes the old load-bearing `.github/**`
+# paths-list rationale — the suite now runs on every PR unconditionally.
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/**'
+      - 'tools/**.py'
+      - '.github/workflows/tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # test_ship_coverage_history_is_not_vacuous derives rounds from
+          # round-labelled commits, so this job needs the history it asserts
+          # over — same reason drift-check pins it.
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: tools/requirements.txt
+
+      - name: Check unittest import + collection parity
+        run: python tools/check_test_imports.py
+
+      - name: Install Python deps
+        run: pip install -r tools/requirements.txt
+
+      - name: Run unittest suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Fake-match lint (round 004)
+        # Fails source that reaches identical bytes by something other than
+        # real C; tolerates only tools/fake_match_baseline.txt, never growth.
+        run: python tools/check_fake_matches.py
+
+      - name: No new name through an open relocation
+        # `module:overlays(0,5)` in relocs.txt means that nobody has proved
+        # which overlay the original means, and dsd takes the first. A source
+        # that names a symbol there is a warning while it stands in
+        # tools/open_relocs_baseline.txt, and a failure otherwise.
+        run: python tools/check_open_relocs.py
+
+      - name: Baselines only shrink (round 005)
+        # `--write-baseline` records whatever a check finds today, so on its
+        # own it launders a new finding. Compare each baseline with the pull
+        # request's merge base and fail on any entry it ADDS. Removing an
+        # entry (a fixed finding) always passes. On a push to main there is
+        # no base to compare with.
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python tools/check_baseline_growth.py --base "origin/$BASE_REF"
+
+      - name: No relocation of the original disappears
+        # check_references.py believes relocs.txt, so deleting a line there
+        # hides a flaw. A lost line needs its evidence in
+        # tools/relocs_exceptions.txt. Needs no ROM.
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python tools/check_relocs_kept.py --base "origin/$BASE_REF"
+
+  configure-windows:
+    # Windows-only smoke gate added with brief 058 / PR #393.
+    #
+    # Why: Ninja on Windows calls CreateProcess directly (no shell),
+    # so `&&`-chained rule bodies in tools/configure.py die at build
+    # time with `unexpected argument '&&' found`. The fix wraps the
+    # three affected rules (`delink`, `lcf`, `mwasm`) in
+    # `cmd /c "..."` via `_wrap_chain_for_windows()`. This job
+    # regenerates `build.ninja` on a real Windows runner so that
+    # regression can't slip back in silently.
+    #
+    # Scope is intentionally narrow: configure-only. Full `ninja rom`
+    # would need the baserom (not redistributable) and the mwccarm /
+    # dsd binaries downloaded at first build, which the Linux job
+    # doesn't pay for either. The end-to-end "ninja rom + dsd check
+    # modules" smoke test is brain's job pre-merge.
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: tools/requirements.txt
+
+      - name: Install Python deps
+        run: pip install -r tools/requirements.txt
+
+      - name: Generate build.ninja (configure-only)
+        run: python tools/configure.py eur --skip-sha1
+
+      - name: Assert cmd /c wrap on the three Windows-fragile rules
+        shell: pwsh
+        run: |
+          # Each Windows-fragile rule's `command = ` line must start
+          # with `cmd /c "` so cmd.exe processes the `&&` chain.
+          # Ninja calls CreateProcess directly on Windows (no shell),
+          # so an un-wrapped chain dies at build time with
+          # `dsd.exe error: unexpected argument '&&' found`.
+          # If brief 058's `_wrap_chain_for_windows` regresses (e.g.,
+          # a fourth chained rule gets added without the wrap), this
+          # gate catches it before merge.
+          $matches = Select-String -Path build.ninja `
+              -Pattern '^\s*command = cmd /c "' -AllMatches
+          $count = ($matches | Measure-Object).Count
+          Write-Host "Found $count rule(s) wrapped in cmd /c"
+          if ($count -lt 3) {
+            Write-Host "::error::expected at least 3 'cmd /c' wraps (delink, lcf, mwasm), got $count"
+            exit 1
+          }
+
+      - name: Run wrap-helper unit tests
+        # The full unittest discover surfaces unrelated path-separator
+        # assumptions on Windows (pre-existing, not in scope for brief
+        # 058). Run just the targeted helper + its callers' module
+        # so we don't import a noisy mixed signal here.
+        run: python -m unittest tests.test_configure_asm.TestWrapChainForWindows -v
+
+      - name: Run patch_objects_legacy path-separator tests
+        # Brief 059 / PR #395: dsd on Windows emits backslash paths in
+        # objects.txt; the pre-fix patcher silently no-op'd for every
+        # legacy-routed TU. Run the new `TestPathSeparatorHandling`
+        # class on a real Windows host so the assertions exercise
+        # genuine Windows-form `r"..."` strings, not test-author-
+        # crafted backslash literals.
+        run: python -m unittest tests.test_patch_objects_legacy.TestPathSeparatorHandling -v

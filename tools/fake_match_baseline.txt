@@ -1,0 +1,5 @@
+# Fake-match lint baseline: findings on main that CI tolerates, one per line.
+# rule<TAB>path<TAB>ordinal<TAB>text. It may only shrink: `--prune-baseline` removes
+# stale lines, and tools/check_baseline_growth.py fails CI on any added line.
+# format: 2
+volatile-local	src/main/Snd_ResetInstrumentCursor.legacy.c	1	volatile Obj02096040 tmp;

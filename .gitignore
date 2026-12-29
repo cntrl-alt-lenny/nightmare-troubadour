@@ -1,0 +1,80 @@
+# Build outputs
+build/
+build.ninja
+.ninja_log*
+.ninja_lock
+
+# Downloaded tools
+/dsd
+/dsd.exe
+/dsd.pdb
+/objdiff-cli
+/objdiff-cli.exe
+/wibo
+/ninja.exe
+/tools/mwccarm/
+
+# Brief 614: per-worktree WINEPREFIX default (tools/configure.py) —
+# each worktree's own wine prefix (registry + drive_c), auto-created on
+# first compile. Never commit; can be multiple GB.
+/.wine-lane*/
+# arm-none-eabi binutils (objdump/as) for the .s + permuter lanes (brief 369).
+# Downloaded on demand via `download_tool.py arm-binutils`; never committed.
+/tools/arm-none-eabi/
+/tools/_dl/
+
+# ROMs and BIOS dumps — never commit copyrighted binaries
+*.nds
+*bios.bin
+
+# dsd extraction artifacts
+extract/
+
+# Cross-project source-mining cache. Vendored upstream decomp
+# repos for brief 066 research; see tools/vendor_external_sources.py
+# for the clone script + pinned commits. Never committed to history.
+tools/_vendor/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Misc
+objdiff.json
+*.sav
+*.xMAP
+
+# Permuter runs: stdout-streamed log files under permute_log/<func>.log
+# (brief 063). The `perm_work/` directory is the wrapper's staging
+# area (already ignored implicitly since nothing has ever checked it
+# in). The auto-runner creates `permute_log/` when invoked with
+# `--run`; keep those out of the repo.
+permute_log/
+perm_work/
+
+# Python venv
+.venv/
+
+# Local scratch / review notes — not part of the project
+Files to be Reviewed/
+
+# Brief 198 permuter venv (macOS externally-managed Python workaround)
+.venv_permuter/
+
+# pycparser tables (decomp-permuter leaves these in CWD)
+/parser.out
+/yacctab.py
+
+# Ephemeral per-agent worktrees created by parallel sweeps (never tracked).
+.claude/worktrees/
+
+# wall_aware_headroom scratch output (accidentally committed 2026-07-24)
+wah_out.json
+wah_err.txt
+.worktrees/

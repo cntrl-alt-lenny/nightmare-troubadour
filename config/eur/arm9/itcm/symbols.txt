@@ -1,0 +1,14 @@
+func_01ff8000 kind:function(arm,size=0x104) addr:0x01ff8000
+func_01ff8104 kind:function(arm,size=0xd0) addr:0x01ff8104
+func_01ff81d4 kind:function(arm,size=0x58) addr:0x01ff81d4
+func_01ff822c kind:function(arm,size=0x154) addr:0x01ff822c
+func_01ff8380 kind:function(arm,size=0xb0) addr:0x01ff8380
+func_01ff8430 kind:function(arm,size=0x14) addr:0x01ff8430
+func_01ff8444 kind:function(arm,size=0x130) addr:0x01ff8444
+func_01ff8574 kind:function(arm,size=0xe0) addr:0x01ff8574
+func_01ff8654 kind:function(arm,size=0x40) addr:0x01ff8654
+func_01ff8694 kind:function(arm,size=0x60) addr:0x01ff8694
+func_01ff86f4 kind:function(arm,size=0x38) addr:0x01ff86f4
+func_01ff872c kind:function(arm,size=0x74) addr:0x01ff872c
+func_01ff87a0 kind:function(arm,size=0x50) addr:0x01ff87a0
+func_01ff87f0 kind:function(arm,size=0xac) addr:0x01ff87f0
