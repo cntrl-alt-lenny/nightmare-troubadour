@@ -1,0 +1,104 @@
+"""tools/match.py must never call a wrong draft a match. The cases come from an independent review of its
+first version, which accepted several of them. They need the unpacked game and the compilers, so GitHub skips them."""
+from __future__ import annotations
+
+import struct
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import match  # noqa: E402
+
+READY = (ROOT / "extract/eur/arm9/arm9.bin").exists() and (ROOT / "tools/mwccarm/1.2/sp2p3/mwccarm.exe").exists()
+
+
+def asm(f: match.Func, g: match.Game, changes: dict[int, str], extra: str = "") -> str:
+    """The original function as assembly, some words replaced."""
+    code = g.code(f)
+    words, names = [], set()
+    for i in range(0, f.size, 4):
+        w, ref = struct.unpack_from("<I", code, i)[0], g.refs.get((f.module, f.addr + i))
+        text = f"dcd {w:#010x}"
+        if ref:
+            name = g.at[ref.modules[0], ref.base]
+            names.add(name)
+            text = f"dcd {name}" if ref.kind == "load" else f"bl {name}"
+        words.append(changes.get(i, text))
+    decl = "".join(f"extern void {n}(void);\n" for n in sorted(names) if f"{n}(void)" not in extra)
+    return f"{decl}{extra}\nasm void {f.name}(void) {{\n" + "\n".join(words) + "\n}\n"
+
+
+@unittest.skipUnless(READY, "needs the unpacked game and the compilers")
+class MatchTest(unittest.TestCase):
+    def setUp(self):
+        self.g = match.game("eur")
+
+    def result(self, func: str, source: str) -> match.Result:
+        with tempfile.TemporaryDirectory() as t:
+            c = Path(t) / "d.c"
+            c.write_text(source)
+            obj, msg = match.compile_c(c)
+            self.assertTrue(obj, msg)
+            return match.compare(self.g, self.g.funcs[func], match.object_functions(obj)[func])
+
+    def check(self, exact: bool, func: str, changes: dict[int, str], extra: str = ""):
+        r = self.result(func, asm(self.g.funcs[func], self.g, changes, extra))
+        self.assertEqual(r.exact, exact, r.problems)
+
+    def near(self, module: str, addr: int) -> str:
+        return self.g.at[module, addr]
+
+    def test_every_original_reference_links_to_the_original_word(self):
+        kinds = {"load": 2, "arm_call": 1, "arm_call_thumb": 1}
+        for (m, at), ref in self.g.refs.items():
+            base, data = self.g.image[m]
+            w = struct.unpack_from("<I", data, at - base)[0]
+            name = self.g.at.get((ref.modules[0], ref.base), "")
+            thumb = name in self.g.funcs and self.g.funcs[name].thumb
+            before = 0xEB000000 if w >> 28 == 0xF else w
+            self.assertEqual(match.linked(kinds[ref.kind], before, at, ref.base, ref.add, thumb), w, (m, hex(at)))
+
+    def test_unchanged_original(self):
+        self.check(True, self.near("main", 0x020553A0), {})
+        self.check(True, self.near("ov011", 0x022662D0), {})
+
+    def test_blx_written_out_is_refused(self):
+        self.check(False, self.near("main", 0x020553A0), {0x1C: "blx CpuSet"})
+
+    def test_callee_defined_in_the_draft_in_the_wrong_state(self):
+        f = self.g.funcs[self.near("main", 0x02049AE4)]
+        callee = next(self.g.at["main", self.g.refs["main", f.addr + i].base] for i in range(0, f.size, 4) if ("main", f.addr + i) in self.g.refs)
+        self.check(False, f.name, {}, f"#pragma thumb on\nstatic void {callee}(void) {{}}\n#pragma thumb off")
+
+    def test_callee_of_another_overlay_defined_in_the_draft(self):
+        self.check(False, self.near("ov011", 0x022662D0), {}, f"static void {self.near('ov000', 0x021B6458)}(void) {{}}")
+
+    def test_neighbour_plus_offset_is_refused(self):
+        f, n = self.near("main", 0x02019A88), self.near("main", 0x02096FA9)
+        self.assertFalse(self.result(f, f"extern char {n}[]; char *{f}(void) {{ return {n} + 7; }}").exact)
+        n = self.near("main", 0x02096FB0)
+        self.assertTrue(self.result(f, f"extern char {n}[]; char *{f}(void) {{ return {n}; }}").exact)
+
+    def test_word_only_the_linker_knows(self):
+        f = self.near("main", 0x020608D0)
+        self.check(False, f, {0x34: "dcd 0x02067bec"})
+        self.check(True, f, {0x34: "dcd ARM9_CTOR_START"}, "extern void ARM9_CTOR_START(void);")
+
+    def test_raw_address_for_a_name(self):
+        self.check(False, self.near("main", 0x020553A0), {0x38: "dcd 0x021b6320"})
+
+
+class LinkedTest(unittest.TestCase):
+    def test_thumb_pointer_has_its_low_bit_set(self):
+        self.assertEqual(match.linked(2, 0, 0x02000000, 0x0200000C, 0, True), 0x0200000D)
+
+    def test_unknown_types_are_refused(self):
+        self.assertIsNone(match.linked(1, 0xFA000000, 0x02000000, 0x02000010, 0, True))
+        self.assertIsNone(match.linked(3, 0, 0, 0, 0, False))
+
+
+if __name__ == "__main__":
+    unittest.main()
