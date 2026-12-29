@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -29,19 +30,28 @@ LINES = (CALL, OPEN, EITHER, CONST)
 
 
 class TestRelocsKept(unittest.TestCase):
+    _start: Path | None = None  # the repository as committed; each test gets a copy, which saves git calls
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.root = Path(tmp.name)
+        self.root = Path(tmp.name) / "repo"
+        if self._start is not None:
+            shutil.copytree(self._start, self.root)
+            return
+        self.root.mkdir()
         self._write(MAIN, *LINES)
         self._write(OVERLAY, CALL)
         self._write(YAML, "main_module:", "  hash: 0123456789abcdef", "  relocations: relocs.txt")
         for n in (1, 2, 3):
             self._write(f"config/eur/arm9/overlays/ov{n:03}/symbols.txt",
                         "func_x kind:function(arm,size=0x4) addr:0x021b0000" if n < 3 else "")
-        self._git("init", "-q")
+        self._git("init", "-q", "--template=")
         self._git("config", "core.autocrlf", "false")
         self._commit()
+        kept = tempfile.TemporaryDirectory()
+        unittest.addModuleCleanup(kept.cleanup)
+        type(self)._start = Path(shutil.copytree(self.root, Path(kept.name) / "start"))
 
     def _git(self, *args: str) -> None:
         subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args],
@@ -208,7 +218,8 @@ class TestRelocsKept(unittest.TestCase):
 class TestRealFiles(unittest.TestCase):
     def test_every_committed_line_is_in_the_known_form(self):
         files = sorted((_ROOT / "config").rglob("relocs.txt"))
-        self.assertEqual(len(files), 81)
+        self.assertEqual(len(files), len(list((_ROOT / "config").rglob("delinks.txt"))))
+        self.assertTrue(files)
         now = {p.relative_to(_ROOT).as_posix(): crk.parse(p.read_bytes().decode(), p.name) for p in files}
         for (name, old), (new, _reason) in crk.read_exceptions(_ROOT / crk.EXCEPTIONS).items():
             place = crk._LINE_RE.fullmatch(old)[1]

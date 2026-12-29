@@ -25,8 +25,11 @@ import tempfile
 from pathlib import Path
 from typing import NamedTuple
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from compilers import compiler_of  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_CC = "1.2/sp2p3"
+DEFAULT_CC = compiler_of("draft.c")
 COMPILERS = ["1.2/base", "1.2/b56", "1.2/sp2", "1.2/sp2p3", "1.2/sp3", "1.2/sp4", "2.0/base", "2.0/sp1", "2.0/sp1p2", "2.0/sp1p5"]
 FLAGS = ("-O4,p -enum int -char signed -str noreuse -proc arm946e -gccext,on -fp soft -inline noauto -Cpp_exceptions off "
          "-RTTI off -interworking -w off -gccinc -nolink -msgstyle gcc").split()
@@ -311,7 +314,7 @@ def disasm(g: Game, f: Func, o: ObjFunc | None = None) -> list[str]:
                 r = o.relocs.get(p) if o else g.refs.get((f.module, f.addr + p))
                 v = (r[1] + (f"+{r[2]:#x}" if r[2] else "") if o else _label(g, r)) if r else f"{struct.unpack_from('<I', code.ljust(p + 4, bytes(1)), p)[0]:#x}"
                 t = t.replace(m[0], f"={v}")
-        elif ins.mnemonic[0] == "b" and "#" in ins.op_str:
+        elif ins.mnemonic[0] == "b" and ins.op_str.startswith("#"):  # not bic
             if ref and (o or ref.kind != "load"):
                 t = f"{ins.mnemonic} {ref[1] if o else _label(g, ref)}"
             else:

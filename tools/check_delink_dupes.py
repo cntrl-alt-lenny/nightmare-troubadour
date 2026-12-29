@@ -35,6 +35,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from parsers import no_source_yet  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 _FILE_RE = re.compile(r"^((?:src|libs)/\S+):\s*$")
 _TEXT_RE = re.compile(r"\.text\s+start:(0x[0-9a-fA-F]+)\s+end:")
@@ -92,6 +95,9 @@ def main(argv: list[str]) -> int:
             print(f"DUPLICATE .text {addr} in {rel}:")
             for f in sorted(set(files)):
                 print(f"    {f}")
+    if not claims and not args and all(no_source_yet(ROOT, region) for region in ("eur", "usa", "jpn")):
+        print(f"check_delink_dupes: OK ({len(paths)} delinks.txt, no source yet)")
+        return 0
     if not claims:
         print(
             "check_delink_dupes: no source-block .text claims found — "

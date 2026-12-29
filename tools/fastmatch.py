@@ -114,8 +114,9 @@ except ImportError:
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from analyze_symbols import ModuleData, Symbol, load_all  # noqa: E402
+from compilers import compiler_of  # noqa: E402
 from progress import parse_delinks_file  # noqa: E402
-from routing_suffixes import ROUTING_SUFFIXES, split_routing_suffix  # noqa: E402
+from routing_suffixes import ROUTING_SUFFIXES, split_routing_suffix, strip_routing_suffix  # noqa: E402
 
 try:
     from get_platform import get_platform  # type: ignore[import-not-found]
@@ -192,17 +193,8 @@ def _resolve_obj_bytes(path: Path) -> bytes:
 # ---------------------------------------------------------------------------
 
 def _tier_for(c_path: Path) -> str:
-    """Infer which compiler tier ninja will use, based on the filename suffix."""
-    name = str(c_path)
-    if name.endswith(".legacy_sp3.c"):
-        return "sp3"
-    if name.endswith(".sp1p2.c"):
-        return "2.0/sp1p2"
-    if name.endswith(".legacy.c"):
-        return "legacy"
-    if name.endswith(".thumb.c"):
-        return "thumb"
-    return "2.0"
+    """The compiler ninja uses for this file, from the table in tools/compilers.py."""
+    return compiler_of(c_path)
 
 
 # ---------------------------------------------------------------------------
@@ -296,15 +288,7 @@ def summarize_compile_error(combined: str, n: int | None = None) -> str:
     return "\n".join(signal[-n:]) if n is not None else "\n".join(signal)
 
 
-# A .s has no routing-tier concept (a tier only selects which mwcc
-# invocation compiles a .c); longest-suffix-first because each tier
-# suffix also ends in plain ".c", so a bare ".c" strip tried first would
-# leave "func_X.legacy" as the stem for a "func_X.legacy.c" input.
-# Mirrors batch_sha1.py's _c_to_s_rel / _TIER_SUFFIXES exactly.
-_TIER_SUFFIXES = (".legacy_sp3.c", ".legacy.c", ".sp1p2.c", ".thumb.c")
-
-# Same regexes as batch_sha1.py's own stale-sibling self-heal, reused
-# rather than re-derived: ninja's own fatal-configuration-error line
+# Ninja's own fatal-configuration-error line
 # (distinct by construction from a real compile error's output -- this
 # prefix only appears when ninja refused to even start the build), and
 # the specific "two source files target the same object" shape.
@@ -317,11 +301,7 @@ def _sibling_s_path(c_path: Path) -> Path:
     collides with if that `.s` is still on disk (still the active
     delinks.txt entry -- fastmatch never edits delinks.txt, so this is
     the common case for any candidate being test-compiled)."""
-    name = c_path.name
-    for suffix in _TIER_SUFFIXES:
-        if name.endswith(suffix):
-            return c_path.with_name(name[: -len(suffix)] + ".s")
-    return c_path.with_suffix(".s")
+    return c_path.with_name(strip_routing_suffix(c_path.stem) + ".s")
 
 
 def _ninja_config_error(output: str) -> str | None:
@@ -335,7 +315,7 @@ def _displace_stale_sibling(s_path: Path) -> bytes | None:
     """Move s_path out of the way (delete, return its exact bytes so the
     caller can restore it byte-for-byte). None if there was nothing to
     displace. Uses read_bytes/write_bytes, not text, so line endings and
-    encoding round-trip exactly (same reasoning as batch_sha1.py)."""
+    encoding round-trip exactly."""
     if not s_path.is_file():
         return None
     data = s_path.read_bytes()
@@ -346,7 +326,7 @@ def _displace_stale_sibling(s_path: Path) -> bytes | None:
 def _restore_stale_sibling(s_path: Path, data: bytes | None) -> None:
     """Undo _displace_stale_sibling. No-op if nothing was displaced --
     fastmatch must never leave delinks.txt's active .s entry missing,
-    since (unlike batch_sha1) it never flips delinks.txt to compensate."""
+    since it never edits delinks.txt to compensate."""
     if data is not None:
         s_path.write_bytes(data)
 
@@ -412,27 +392,14 @@ def ninja_compile_one(out_o: Path, c_path: Path, region: str) -> tuple[bool, str
     AND every .s file it finds under src/, regardless of delinks.txt --
     so a candidate .c draft sitting beside its own still-`.s`-routed
     sibling makes ninja refuse to build ANYTHING with "multiple rules
-    generate <output>.o". This is the SAME root cause batch_sha1.py's
-    _displace_stale_sibling/_reconfigure already fixed for its own
-    (multi-candidate, permanent-flip) use case (brief q-toolbugs-round2,
-    #1351) -- ported here rather than reinvented. Adapted for fastmatch's
-    read-only, single-file use: every displaced sibling is ALWAYS
+    generate <output>.o". Every displaced sibling is ALWAYS
     restored byte-for-byte afterward (success or failure), since
     fastmatch never touches delinks.txt and must leave the tree exactly
     as it found it.
 
     Heals EVERY stale .c/.s collision in c_path's own directory in one
-    pass, not just one matching c_path's own sibling (q-fastmatch-
-    selfheal-inflight): the original narrower check failed outright
-    whenever a DIFFERENT in-flight candidate's pair was what ninja's
-    parser hit first, which 4 of 5 worktree batches in cm-ov002-
-    unknown-sweep-2 (#1372) independently hit while multiple candidates
-    were mid-draft in the same module at once -- exactly what a
-    parallel sweep batch does. Fixing every collision in the directory
-    together (rather than reactively one at a time) also avoids one
-    report's sharper finding: restoring a single sibling and
-    reconfiguring can reintroduce the SAME fatal for whichever other
-    candidate is still mid-draft at that moment.
+    pass, not just one matching c_path's own sibling: with several drafts in
+    one folder, ninja may stop at another draft's pair first.
     """
     target = str(out_o.relative_to(ROOT))
     source = c_path.relative_to(ROOT).as_posix() if c_path.is_absolute() else c_path.as_posix()

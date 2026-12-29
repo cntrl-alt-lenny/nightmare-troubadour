@@ -50,7 +50,7 @@ from generate_heatmap import (  # noqa: E402
 from progress import c_code_bytes_by_class, c_code_total_bytes  # noqa: E402
 
 # (config dir name, display label, game code)
-REGIONS = [("eur", "EUR", "AYXP"), ("usa", "USA", "AYXE"), ("jpn", "JPN", "AYXJ")]
+REGIONS = [("eur", "EUR", "AYGP"), ("usa", "USA", "AYGE"), ("jpn", "JPN", "AYGJ")]
 
 WIDTH = 760
 HEADER_H = 46

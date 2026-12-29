@@ -215,7 +215,7 @@ class TestRenderSvg(unittest.TestCase):
         self.assertTrue(svg.startswith("<svg "))
         self.assertTrue(svg.endswith("</svg>"))
         # Header elements.
-        self.assertIn("GX Spirit Caller", svg)
+        self.assertIn("Nightmare Troubadour", svg)
         self.assertIn("(eur)", svg)
         # At least one cell per unit.
         self.assertGreaterEqual(svg.count("<rect "), 2)
