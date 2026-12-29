@@ -87,6 +87,36 @@ class MatchTest(unittest.TestCase):
         self.check(False, f, {0x34: "dcd 0x02067bec"})
         self.check(True, f, {0x34: "dcd ARM9_CTOR_START"}, "extern void ARM9_CTOR_START(void);")
 
+    def test_linker_word_defined_in_the_draft(self):
+        self.check(False, self.near("main", 0x020608D0), {0x34: "dcd ARM9_CTOR_START"}, "static int ARM9_CTOR_START[1];")
+
+    def test_function_in_place_of_data(self):
+        f, n = self.near("main", 0x02019A88), self.near("main", 0x02096FB0)
+        self.assertFalse(self.result(f, f"static void {n}(void) {{}} void *{f}(void) {{ return {n}; }}").exact)
+
+    def test_arm_function_with_thumb_bytes(self):
+        code = struct.unpack("<I", self.g.code(self.g.funcs["BitUnPack"]))[0]
+        self.assertFalse(self.result("BitUnPack", f"asm void BitUnPack(void) {{\ndcd {code:#010x}\n}}").exact)
+
+    def test_string_is_compared_and_reported(self):
+        g, f = self.g, None
+        for f in g.funcs.values():  # a small function that loads a string
+            hits = [(i, g.refs[f.module, f.addr + i]) for i in range(0, f.size, 4) if (f.module, f.addr + i) in g.refs]
+            hits = [(i, r) for i, r in hits if r.kind == "load" and r.add == 0 and len(r.modules) == 1 and r.modules[0] in g.image]
+            for i, ref in hits:
+                base, image = g.image[ref.modules[0]]
+                text = image[ref.to - base:].split(b"\0")[0] if 0 <= ref.to - base < len(image) else b""
+                if f.size < 400 and not f.thumb and 6 < len(text) < 40 and all(32 < c < 127 and c not in b'"\\%' for c in text):
+                    for word, exact in ((text.decode(), True), ("X" + text.decode()[1:], False)):
+                        r = self.result(f.name, asm(f, g, {i: "dcd msg"}, f'static const char msg_[] = "{word}";').replace("dcd msg", "dcd msg_"))
+                        self.assertFalse(r.exact)  # a chosen name still has to be the original's
+                        o = match.ObjFunc(f.name, g.code(f), {i: (2, "@5", 0)}, False, {"@5": "data"}, {"@5": word.encode() + b"\0"})
+                        found: dict = {}
+                        self.assertEqual(match._reference(g, f, o, i, {}, found) == "", exact)
+                        self.assertEqual(found, {"@5": (ref.modules[0], ref.to, len(text) + 1)} if exact else {})
+                    return
+        self.fail("no function with a string found")
+
     def test_raw_address_for_a_name(self):
         self.check(False, self.near("main", 0x020553A0), {0x38: "dcd 0x021b6320"})
 
