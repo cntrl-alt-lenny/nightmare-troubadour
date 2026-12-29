@@ -1409,8 +1409,6 @@ from:0x02269f84 kind:load to:0x0226a00c module:overlay(15)
 from:0x02269f88 kind:load to:0x0226a028 module:overlay(15)
 from:0x0226a0b8 kind:load to:0x0226a0d8 module:overlay(15)
 from:0x0226a0bc kind:load to:0x0226a0c0 module:overlay(15)
-from:0x0226a108 kind:load to:0x02080411 module:main
-from:0x0226a110 kind:load to:0x02080411 module:main
 from:0x0226a1a8 kind:load to:0x0226a204 module:overlay(15)
 from:0x0226a1ac kind:load to:0x0226a21c module:overlay(15)
 from:0x0226a1b0 kind:load to:0x0226a234 module:overlay(15)

@@ -10,7 +10,6 @@ from:0x020008cc kind:arm_call to:0x0205fba4 module:main
 from:0x020008dc kind:load to:0x027e0000 module:dtcm
 from:0x020008f4 kind:load to:0x01ff8000 module:itcm
 from:0x020008f8 kind:load to:0x02000b24 module:main
-from:0x02000ad8 kind:load to:0x027e0021 module:dtcm
 from:0x02000ae0 kind:load to:0x027e0000 module:dtcm
 from:0x02000b00 kind:load to:0x02092be0 module:main
 from:0x02000b04 kind:load to:0x02092bf8 module:main
@@ -7467,17 +7466,6 @@ from:0x02062624 kind:load to:0x02068fb0 module:main
 from:0x020626b8 kind:load to:0x02032200 module:main
 from:0x020626bc kind:load to:0x020321f0 module:main
 from:0x020627c0 kind:load to:0x022001ee module:overlay(0)
-from:0x020636bc kind:load to:0x02270fdb module:overlay(0)
-from:0x020636c0 kind:load to:0x02210fdc module:overlay(0)
-from:0x020636c4 kind:load to:0x021b0fdc module:main
-from:0x020636c8 kind:load to:0x02150fdd module:main
-from:0x020636cc kind:load to:0x020e0fde module:main
-from:0x020636d0 kind:load to:0x02080fdf module:main
-from:0x02065968 kind:load to:0x0208f021 module:main
-from:0x0206596c kind:load to:0x020ef022 module:main
-from:0x02065970 kind:load to:0x0215f023 module:main
-from:0x02065978 kind:load to:0x0221f024 module:overlay(0)
-from:0x0206597c kind:load to:0x0227f025 module:overlays(1,15,20,22)
 from:0x02066d60 kind:load to:0x0204c754 module:main
 from:0x02066d64 kind:load to:0x0204c71c module:main
 from:0x02066d68 kind:load to:0x0204c684 module:main
@@ -7955,7 +7943,6 @@ from:0x0206a24c kind:load to:0x0206a2b4 module:main
 from:0x0206a258 kind:load to:0x0206a21c module:main
 from:0x0206a264 kind:load to:0x02069910 module:main
 from:0x0206a29c kind:load to:0x02069910 module:main
-from:0x0206a910 kind:load to:0x0202127c module:main
 from:0x0206dd74 kind:load to:0x0206de18 module:main
 from:0x0206dd7c kind:load to:0x0206de18 module:main
 from:0x0206dd84 kind:load to:0x0206de18 module:main

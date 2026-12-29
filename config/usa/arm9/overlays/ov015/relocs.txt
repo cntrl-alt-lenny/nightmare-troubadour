@@ -1403,8 +1403,6 @@ from:0x02280f18 kind:load to:0x02280f20 module:overlay(15)
 from:0x02280f1c kind:load to:0x02280eac module:overlay(15)
 from:0x02281014 kind:load to:0x02281034 module:overlay(15)
 from:0x02281018 kind:load to:0x0228101c module:overlay(15)
-from:0x02281058 kind:load to:0x02080411 module:main
-from:0x02281068 kind:load to:0x02080411 module:main
 from:0x02281110 kind:load to:0x0228114c module:overlay(15)
 from:0x02281114 kind:load to:0x02281164 module:overlay(15)
 from:0x02281118 kind:load to:0x0228117c module:overlay(15)

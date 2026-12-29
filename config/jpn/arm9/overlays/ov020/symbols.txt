@@ -3009,7 +3009,6 @@ data_ov020_0227ec64 kind:bss addr:0x0227ec64
 data_ov020_0227eda4 kind:bss addr:0x0227eda4
 data_ov020_0227ede0 kind:bss addr:0x0227ede0
 data_ov020_0227ef5c kind:bss addr:0x0227ef5c
-data_ov020_0227f025 kind:bss addr:0x0227f025 ambiguous
 data_ov020_0227f0d8 kind:bss addr:0x0227f0d8
 data_ov020_0227f1d0 kind:bss addr:0x0227f1d0
 data_ov020_0227f974 kind:bss addr:0x0227f974
