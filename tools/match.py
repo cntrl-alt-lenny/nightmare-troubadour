@@ -311,7 +311,7 @@ def disasm(g: Game, f: Func, o: ObjFunc | None = None) -> list[str]:
                 r = o.relocs.get(p) if o else g.refs.get((f.module, f.addr + p))
                 v = (r[1] + (f"+{r[2]:#x}" if r[2] else "") if o else _label(g, r)) if r else f"{struct.unpack_from('<I', code.ljust(p + 4, bytes(1)), p)[0]:#x}"
                 t = t.replace(m[0], f"={v}")
-        elif ins.mnemonic[0] == "b" and "#" in ins.op_str:
+        elif ins.mnemonic[0] == "b" and ins.op_str.startswith("#"):  # not bic
             if ref and (o or ref.kind != "load"):
                 t = f"{ins.mnemonic} {ref[1] if o else _label(g, ref)}"
             else:
