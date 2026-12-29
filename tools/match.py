@@ -125,7 +125,9 @@ class ObjFunc(NamedTuple):
     name: str
     code: bytes
     relocs: dict[int, tuple[int, str, int]]  # offset -> type, symbol, addend
-    defined: dict[str, bool] = {}  # functions and data this object defines itself -> is Thumb code
+    thumb: bool = False
+    defined: dict[str, str] = {}  # what this object defines itself -> "arm", "thumb" or "data"
+    data: dict[str, bytes | None] = {}  # its own data without references; None if it has any or has no bytes
 
 
 def object_functions(obj: bytes) -> dict[str, ObjFunc]:
@@ -160,12 +162,15 @@ def object_functions(obj: bytes) -> dict[str, ObjFunc]:
         before = [t for i, a, t in marks if i == ix and a <= v & ~1]
         return bool(v & 1) or bool(before and before[-1])
 
-    defined = {x[0]: x[3] == 2 and is_thumb(x[1], x[4]) for x in syms if x[0] and x[3] in (0, 1, 2) and 0 < x[4] < n and x[0][0] != "$"}
+    own = [x for x in syms if x[0] and x[3] in (0, 1, 2) and 0 < x[4] < n and x[0][0] != "$"]
+    defined = {x[0]: "data" if x[3] != 2 else "thumb" if is_thumb(x[1], x[4]) else "arm" for x in own}
+    data = {name: obj[sec[ix][4] + v:sec[ix][4] + v + sz] if sz and sec[ix][1] == 1 and not any(v <= a < v + sz for a in rel.get(ix, {})) else None
+            for name, v, sz, kind, ix in own if kind != 2}
     for name, v, sz, kind, ix in syms:
         if kind == 2 and 0 < ix < n and sz:
             v &= ~1
             o = sec[ix][4] + v
-            out[name] = ObjFunc(name, obj[o:o + sz], {a - v: r for a, r in rel[ix].items() if v <= a < v + sz}, defined)
+            out[name] = ObjFunc(name, obj[o:o + sz], {a - v: r for a, r in rel[ix].items() if v <= a < v + sz}, defined[name] == "thumb", defined, data)
     return out
 
 
@@ -174,6 +179,7 @@ class Result(NamedTuple):
     score: float  # share of words alike once both sides are lined up
     problems: list[str]
     unknown: dict[str, tuple[str, int]]  # name the config lacks -> module, address the original has there
+    owned: dict[str, tuple[str, int, int]] = {}  # string or static local -> module, address, size: the file must own that range
 
 
 def _target(word: int, at: int) -> int:
@@ -197,14 +203,14 @@ def linked(kind: int, word: int, at: int, to: int, add: int, to_thumb: bool) -> 
     return None
 
 
-def _reference(g: Game, f: Func, o: ObjFunc, i: int, unknown: dict) -> str:
+def _reference(g: Game, f: Func, o: ObjFunc, i: int, unknown: dict, owned: dict) -> str:
     """What is wrong with the draft's relocation at offset i; empty if nothing is."""
     kind, name, add = o.relocs[i]
     at, code = f.addr + i, g.code(f)
     want, word = struct.unpack_from("<I", code, i)[0], struct.unpack_from("<I", o.code, i)[0]
     const = g.consts.get((f.module, at))
     if const:
-        return "" if (kind, name, add) == (2, const, 0) else f"`{name}`, the original has the linker's {const}"
+        return "" if (kind, name, add) == (2, const, 0) and name not in o.defined else f"`{name}`, the original has the linker's {const}"
     ref = g.refs.get((f.module, at))
     if not ref:
         return f"`{name}` where the original holds the plain word {want:#x}"
@@ -217,12 +223,19 @@ def _reference(g: Game, f: Func, o: ObjFunc, i: int, unknown: dict) -> str:
         if name not in o.defined:
             unknown[name] = (ref.modules[0], (ref.to - add) & 0xFFFFFFFF)
             return ""
+        if kind == 2 and ref.modules[0] in g.image and o.data.get(name) and re.match(r"@\d+$|\w+\$\d+$", name):
+            base, image = g.image[ref.modules[0]]  # a string or static local: compare what it holds
+            place, held = ref.to - add - base, o.data[name]
+            if len(ref.modules) == 1 and place >= 0 and image[place:place + len(held)] == held:
+                owned[name] = (ref.modules[0], ref.to - add, len(held))
+                return ""
+            return f"`{name}` (data of the draft) holds something else than {_name(g, ref.modules, ref.to - add)}"
         return f"`{name}` is defined in the draft but is no known name; the original has {_name(g, ref.modules, ref.to)}"
     if len(places) > 1:
         return f"`{name}` stands for {len(places)} places"
     (mod, to), = places
-    thumb = g.funcs[name].thumb if name in g.funcs else False
-    if name in o.defined and (mod != f.module or o.defined[name] != thumb):
+    thumb = name in g.funcs and g.funcs[name].thumb
+    if name in o.defined and (mod != f.module or o.defined[name] != ("data" if name not in g.funcs else "thumb" if thumb else "arm")):
         return f"the draft defines `{name}` itself, not as the original does"
     if mod not in ref.modules and ref.modules[0] not in ("none", "autoload"):
         return f"`{name}` is in {mod}, the original reaches {_name(g, ref.modules, ref.to)}"
@@ -237,13 +250,15 @@ def _reference(g: Game, f: Func, o: ObjFunc, i: int, unknown: dict) -> str:
 
 
 def compare(g: Game, f: Func, o: ObjFunc) -> Result:
-    code, problems, unknown = g.code(f), [], {}
+    code, problems, unknown, owned = g.code(f), [], {}, {}
 
     def norm(b: bytes, is_ref) -> list:
         ws = struct.unpack(f"<{len(b) // 4}I", b[:len(b) // 4 * 4])
         return [("ref", w >> 24 if w >> 25 & 7 == 5 else 0) if is_ref(4 * i) else w for i, w in enumerate(ws)] + [b[len(ws) * 4:]]
 
-    a = norm(code, lambda i: (f.module, f.addr + i) in g.refs)
+    if o.thumb != f.thumb:
+        problems.append(f"the original is {'Thumb' if f.thumb else 'ARM'} code, the draft is not")
+    a = norm(code, lambda i: (f.module, f.addr + i) in g.refs or (f.module, f.addr + i) in g.consts)
     b = norm(o.code, lambda i: i in o.relocs)
     score = 100.0 if a == b else 100 * difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
     if len(code) != len(o.code):
@@ -254,7 +269,7 @@ def compare(g: Game, f: Func, o: ObjFunc) -> Result:
             if i in o.relocs:
                 if i + 4 > len(code):
                     problems.append(f"+{i:#x}: a relocation beyond the end")
-                elif p := _reference(g, f, o, i, unknown):
+                elif p := _reference(g, f, o, i, unknown, owned):
                     problems.append(f"+{i:#x}: {p}")
                 i += 4
                 continue
@@ -267,7 +282,7 @@ def compare(g: Game, f: Func, o: ObjFunc) -> Result:
         problems += [f"+{k:#x}: a relocation between two instructions" for k in o.relocs if k % step]
     if unknown:
         problems += [f"`{n}` is no known name; the original has {_name(g, (m,), a)} there" for n, (m, a) in unknown.items()]
-    return Result(not problems, score, problems, unknown)
+    return Result(not problems, score, problems, unknown, owned)
 
 
 def _name(g: Game, mods: tuple[str, ...], addr: int) -> str:
@@ -348,7 +363,11 @@ def main() -> int:
     ap.add_argument("--dis", action="store_true", help="only print the original")
     ap.add_argument("--limit", type=int, default=60)
     a = ap.parse_args()
-    g = game(a.region)
+    try:
+        g = game(a.region)
+    except (OSError, ValueError) as e:
+        print(e)
+        return 2
     f = g.funcs.get(a.func)
     if not f:
         print(f"no function {a.func} in config/{a.region}")
@@ -374,6 +393,8 @@ def main() -> int:
                 fh.write(f"{f.name}\t{cc}\t{100.0 if r.exact else min(r.score, 99.9):.1f}\n")
         if r.exact:
             print(f"[{cc}] 100% MATCH")
+            for name, (m, at, size) in r.owned.items():
+                print(f"  the file must also own {m} {at:#010x}..{at + size:#010x} ({name})")
             best = 0
             continue
         print(f"[{cc}] {min(r.score, 99.9):.1f}% alike, {len(r.problems)} differences")
