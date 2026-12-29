@@ -1,2 +1,2 @@
 module	start	end	compiler	confidence
-*	-	-	1.2/base	default: fits all 1437 functions found so far, 1.2/sp2 and later fail on 8, 1.2/b56 on 81; per-module rows follow
+*	-	-	1.2/base or 1.2/sp2 or 1.2/sp2p3	certain that it is one of these three; which one is still open, use 1.2/sp2p3 as the working default
