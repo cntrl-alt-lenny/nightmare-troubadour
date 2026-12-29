@@ -1307,7 +1307,6 @@ data_ov000_0224ee80 kind:data(any) addr:0x0224ee80
 data_ov000_0224fdf8 kind:data(any) addr:0x0224fdf8
 data_ov000_02250e60 kind:data(any) addr:0x02250e60
 data_ov000_0225233c kind:data(any) addr:0x0225233c
-data_ov000_0225424c kind:data(any) addr:0x0225424c ambiguous
 data_ov000_02254920 kind:data(any) addr:0x02254920
 data_ov000_02254984 kind:data(any) addr:0x02254984
 data_ov000_02254a20 kind:data(any) addr:0x02254a20

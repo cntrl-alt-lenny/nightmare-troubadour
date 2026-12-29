@@ -324,7 +324,7 @@ from:0x021bdbe4 kind:arm_call to:0x021b7b0c module:overlay(3)
 from:0x021bdbec kind:arm_call to:0x021b7c5c module:overlay(3)
 from:0x021bdbf4 kind:arm_call to:0x0201eda0 module:main
 from:0x021bdc04 kind:arm_call to:0x020202e8 module:main
-from:0x021bdc18 kind:arm_call to:0x021b7e5c module:overlays(0,3)
+from:0x021bdc18 kind:arm_call to:0x021b7e5c module:overlay(3)
 from:0x021bdc24 kind:arm_call to:0x021b7af0 module:overlay(3)
 from:0x021bdc30 kind:arm_call to:0x021b7a10 module:overlay(3)
 from:0x021bdc3c kind:arm_call to:0x021b7a7c module:overlay(3)
