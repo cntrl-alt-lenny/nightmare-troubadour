@@ -344,7 +344,10 @@ class Solver:
         for name, add, mods, addr in h.refs:
             if name.startswith(("@", "<", ".")):
                 continue
-            yield name, self.gx.key(name, h.body.path), [(m, addr) for m in mods]
+            k = self.gx.key(name, h.body.path)
+            if not k and name in h.body.data:  # a variable that only this file knows
+                k = (h.body.path, name)
+            yield name, k, [(m, addr) for m in mods]
 
     def clash(self, h: Hit) -> list[str]:
         out = []
@@ -517,6 +520,9 @@ PLACEHOLDER = re.compile(r"(?:func|data)_(?:ov\d{3}_)?[0-9a-f]{8}$")
 IDENT = re.compile(r"[A-Za-z_]\w*")
 
 
+ALIGNMENT = r"\s*\bALIGNED\s*\(\w+\)|\s*__attribute__\s*\(\(\s*aligned.*?\)\)(?=\s*[;=])"
+
+
 class Chunk(NamedTuple):
     kind: str  # "pre", "comment", "blank", "decl", "function"
     text: str
@@ -582,7 +588,7 @@ def chunks(text: str) -> list[Chunk]:
 
 def defines(c: Chunk) -> set[str]:
     """Names that a piece makes known: types, tags, enum constants, macros, variables, functions."""
-    code = c.code
+    code = c.code if c.kind == "pre" else re.sub(ALIGNMENT, "", c.code)
     if c.kind == "pre":
         m = re.match(r"\s*#\s*define\s+(\w+)", code)
         return {m[1]} if m else set()
@@ -602,7 +608,7 @@ def defines(c: Chunk) -> set[str]:
     if m := re.search(r"\(\s*\*\s*(?:const\s+|volatile\s+)?(\w+)", flat):  # pointer to a function
         if "typedef" in flat or not re.match(r"[^(]*\b\w+\s*\(\s*\w", flat):
             out.add(m[1])
-    if m := re.match(r"[^(=]*?(\w+)\s*\(", flat):
+    if m := re.match(r"[^(=]*?(\w+)\s*\((?!\s*\*)", flat):
         if m[1] not in ("void", "int"):
             out.add(m[1])
     if "(" not in flat:
@@ -619,9 +625,11 @@ class Names:
         self.s, self.final, self.rename, self.trouble = s, {}, {}, []
         gxat = s.gx.g.at
         taken = {n: p for p, n in s.g.at.items()}
-        self.status = {}
+        self.status, self.local = {}, {}
         for k, p, status, why in s.names():
             old, here = gxat.get(k), s.g.at.get(p)
+            if not old and isinstance(k[1], str):
+                self.own_variable(k, p, here, taken)
             if not old:
                 continue
             if not here:
@@ -641,13 +649,27 @@ class Names:
                 self.rename[p] = here, new
         self.symbols = {n for n in s.gx.g.names if not n.startswith((".", "$"))}
 
+    def own_variable(self, k: Key, p: Key, here: str | None, taken: dict) -> None:
+        """A `static` of a GX file: with one file per function here it needs a name of its own."""
+        subject = Path(k[0]).name.split("_")[0]
+        new = self.words(k[1]) if not re.match(r"s[A-Z]", k[1]) else f"g{subject}{k[1][1:]}"
+        if here and (not PLACEHOLDER.match(here) or taken.get(new, p) != p):
+            new = here
+        if here:
+            taken[new] = p
+            self.local.setdefault(k[0], {})[k[1]] = new
+            if new != here:
+                self.rename[p] = here, new
+
     @staticmethod
     def words(t: str) -> str:
         return re.sub(r"(?<![A-Za-z])((?:g|s)?[oO][vV]|OV|overlay)(\d{3})(?!\d)", lambda m: m[1] + OVERLAYS.get(m[2], m[2]), t)
 
-    def text(self, t: str) -> str:
+    def text(self, t: str, path: str = "") -> str:
+        own = self.local.get(path, {})
+
         def word(w: str) -> str:
-            return self.final.get(w) or (w if PLACEHOLDER.match(w) else self.words(w))
+            return own.get(w) or self.final.get(w) or (w if PLACEHOLDER.match(w) else self.words(w))
         return re.sub(r"[A-Za-z_]\w*", lambda m: word(m[0]), self.prose(t))
 
     @staticmethod
@@ -670,6 +692,8 @@ def drop_unknown(cs: list[Chunk], names: Names, gone: set[str]) -> list[Chunk]:
                 continue
             words = set(IDENT.findall(c.code))
             own = defines(c)
+            if c.kind == "function" and not re.match(r"[^{(]*\binline\b", c.code):
+                continue
             if c.kind == "decl" and re.match(r"\s*typedef|\s*(struct|union|enum)\b[^()]*\{[^;]*\}\s*;", c.code):
                 continue
             bad = names.unknown(c) | (words - own) & gone
@@ -717,7 +741,7 @@ def extract(cs: list[Chunk], wanted: str) -> list[Chunk]:
                     if x not in need:
                         need.add(x)
                         todo.append(x)
-    out = []
+    out, declared = [], {wanted}
     for i, c in enumerate(cs):
         if c.kind == "pre" and re.match(r"\s*#\s*(include|pragma)", c.text):
             out.append(c)
@@ -726,11 +750,18 @@ def extract(cs: list[Chunk], wanted: str) -> list[Chunk]:
         elif c.kind == "comment" and i + 1 < len(cs) and i + 1 in keep and cs[i + 1].kind != "decl":
             out.append(c)
         elif i in keep:
-            if c.kind == "decl" and not re.match(r"\s*(typedef|extern|struct\s+\w+\s*[{;]|union\s+\w+\s*[{;]|enum)", c.code) and "(" not in c.code:
+            plain = re.sub(ALIGNMENT, "", c.code)
+            if c.kind == "decl" and not re.match(r"\s*(typedef|extern|struct\s+\w+\s*[{;]|union\s+\w+\s*[{;]|enum)", plain) and ("(" not in plain or "=" in plain):
                 t = re.sub(r"^\s*(static\s+)?", "extern ", c.code)  # data that stands in its own place here
-                c = Chunk("decl", re.sub(r"\s*=.*;", ";", t, flags=re.S).rstrip() + "\n")
-            out.append(c)
+                c = Chunk("decl", re.sub(r"\s*=.*;", ";", re.sub(ALIGNMENT, "", t), flags=re.S).rstrip() + "\n")
+            if c.kind != "decl" or not made[i] or not made[i] <= declared:
+                out.append(c)
+            declared |= made[i] if c.kind == "decl" else set()
     return out
+
+
+# Kept out although exact: the source needs a trick that this project does not take.
+HOLD = {"Snd_ResetInstrumentCursor": "a volatile local"}
 
 
 class Writer:
@@ -738,6 +769,7 @@ class Writer:
         self.s, self.names = s, Names(s)
         self.headers: dict[str, str] = {}  # path here -> text
         self.files: dict[str, tuple[str, Hit]] = {}
+        self.extracted: set[str] = set()
 
     def path(self, gx: str) -> str:
         return self.names.words(gx)
@@ -766,9 +798,9 @@ class Writer:
         name = self.names.final[h.body.name]
         gx = h.body.path
         cs = chunks(for_old_compiler(gx, (GX / gx).read_text(encoding="utf-8")))
-        folder, stem = gx.rsplit("/", 1)
+        folder, whole = gx.rsplit("/", 1)[0], True
         if len([c for c in cs if c.kind == "function"]) > 1 or any(b[0] and not b[2] for n, b in h.body.data.items() if n not in self.s.gx.g.funcs):
-            cs = extract(cs, h.body.name)
+            cs, whole = extract(cs, h.body.name), False
         cs = drop_unknown(cs, self.names, set())
         self.includes(cs, gx)
         module = h.key[0]
@@ -778,7 +810,9 @@ class Writer:
             folder = "src/main"
         elif folder.startswith("src/overlay"):
             folder = "src/main" if module == "main" else f"src/main/{module}"
-        self.files[f"{folder}/{name}.c"] = "".join(self.names.text(c.text) for c in cs), h
+        if not whole:
+            self.extracted.add(f"{folder}/{name}.c")
+        self.files[f"{folder}/{name}.c"] = "".join(self.names.text(c.text, gx) for c in cs), h
 
 
 def cmd_find(a) -> None:
@@ -861,15 +895,33 @@ def read_units(mod: str) -> tuple[str, list[tuple[int, str]]]:
     return head.rstrip("\n") + "\n", [(int(re.search(r"start:(0x\w+)", u)[1], 16), u.strip("\n") + "\n") for u in units]
 
 
+def fewer_includes(path: Path, text: str, cc: str, obj: bytes) -> str:
+    """Without the headers that the one function taken from a file with several does not need."""
+    want = match.object_functions(obj)
+    cs = chunks(text)
+    trial = OUT / "trial" / path.name
+    spare = [c for c in cs if c.kind == "pre" and re.match(r"\s*#\s*(include|pragma)", c.text)]
+    pragmas = [c for c in spare if "pragma" in c.text]  # they come in pairs
+    for group in [pragmas] + [[c] for c in spare if c not in pragmas]:
+        fewer = [x for x in cs if x not in group]
+        put(trial, "".join(x.text for x in fewer))
+        got, _ = match.compile_c(trial, cc)
+        if got and match.object_functions(got) == want:
+            cs = fewer
+    trial.unlink()
+    return re.sub(r"\n{3,}", "\n\n", "".join(c.text for c in cs)).strip("\n") + "\n"
+
+
 def cmd_write(a) -> None:
     s = pickle.load(open(OUT / "solved.pickle", "rb"))
     w = Writer(s)
     taken = {}
     for mod in s.g.image:
-        for _, u in read_units(mod):
+        for _, u in read_units(mod)[1]:
             for m in re.finditer(r"\.text\s+start:(0x\w+) end:(0x\w+)", u):
                 taken[mod, int(m[1], 16)] = u.split(":")[0]
-    hold = set(a.hold)
+    hold = set(a.hold) | set(HOLD)
+    assembly = []
     for k, h in sorted(s.done.items()):
         f = s.here.get(h.key)
         if h.key in taken or not h.body.path.startswith(a.only) or h.body.name in hold:
@@ -877,7 +929,11 @@ def cmd_write(a) -> None:
         if not f or f.size != len(h.body.code):
             print(f"{h.body.name}: the function here has another size")
             continue
+        if re.search(r"\basm\b", strip_comments((GX / h.body.path).read_text(encoding="utf-8"))):
+            assembly.append(h.body.name)
+            continue
         w.add(k, h)
+    print("assembly, not written:", *assembly)
     print(f"{len(w.files)} files, {len(w.headers)} headers, {len(w.names.rename)} new names")
     print("\n".join(w.names.trouble))
     rename_symbols(w.names.rename)
@@ -890,14 +946,17 @@ def cmd_write(a) -> None:
     g = match.Game("eur")
 
     def check(item):
-        path, (_, h) = item
+        path, (text, h) = item
         obj, msg = match.compile_c(ROOT / path, h.body.cc)
         if not obj:
             return path, "does not compile: " + " ".join(msg.split())[:400]
         funcs = match.object_functions(obj)
-        name = Path(path).stem
-        if set(funcs) != {name}:
-            return path, f"defines {', '.join(funcs)}"
+        name, own = Path(path).stem, parse_object(obj)[1]
+        if set(funcs) != {name} or own:
+            return path, f"defines {', '.join([*funcs, *own])}"
+        if len([c for c in chunks(text) if c.kind == "pre" and re.match(r"\s*#\s*(include|pragma)", c.text)]) > 0 and path in w.extracted:
+            text = fewer_includes(ROOT / path, text, h.body.cc, obj)
+            put(ROOT / path, text)
         r = match.compare(g, g.funcs[name], funcs[name])
         return path, "" if r.exact else "; ".join(r.problems[:4])
 

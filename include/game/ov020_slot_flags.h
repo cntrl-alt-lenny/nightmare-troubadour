@@ -1,0 +1,4 @@
+#ifndef GAME_OV020_SLOT_FLAGS_H_
+#define GAME_OV020_SLOT_FLAGS_H_
+
+#endif /* GAME_OV020_SLOT_FLAGS_H_ */
