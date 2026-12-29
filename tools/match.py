@@ -36,6 +36,8 @@ class Ref(NamedTuple):
     kind: str
     to: int  # address, offset included
     modules: tuple[str, ...]
+    base: int = 0  # the symbol's own address
+    add: int = 0
 
 
 class Func(NamedTuple):
@@ -56,6 +58,7 @@ class Game:
         self.funcs: dict[str, Func] = {}
         self.at: dict[tuple[str, int], str] = {}
         self.refs: dict[tuple[str, int], Ref] = {}
+        self.consts: dict[tuple[str, int], str] = {}  # words only the linker knows, such as ARM9_CTOR_START
         arm9 = root / "extract" / region / "arm9"
         self.image["main"] = (0x02000000, (arm9 / "arm9.bin").read_bytes())
         for tcm in ("itcm", "dtcm"):
@@ -83,11 +86,19 @@ class Game:
                 if m:
                     o = re.match(r"overlays?\(([\d,]+)\)", m[5])
                     mods = tuple(f"ov{int(x):03d}" for x in o[1].split(",")) if o else (m[5],)
-                    self.refs[mod, int(m[1], 16)] = Ref(m[2], int(m[3], 16) + int(m[4] or "0", 16), mods)
+                    base, add = int(m[3], 16), int(m[4] or "0", 16)
+                    self.refs[mod, int(m[1], 16)] = Ref(m[2], base + add, mods, base, add)
+                elif m := re.match(r"from:(0x[0-9a-f]+) kind:link_time_const\((\w+)\)\s*$", line):
+                    self.consts[mod, int(m[1], 16)] = m[2]
+                elif line.strip():
+                    raise ValueError(f"config/{region} {mod}: cannot read the reference `{line}`")
 
     def code(self, f: Func) -> bytes:
         base, data = self.image[f.module]
-        return data[f.addr - base:f.addr - base + f.size]
+        code = data[f.addr - base:f.addr - base + f.size]
+        if f.addr < base or len(code) != f.size:
+            raise ValueError(f"{f.name} lies outside the bytes of {f.module}")
+        return code
 
 
 @functools.lru_cache(None)
@@ -103,7 +114,10 @@ def compile_c(source: Path, cc: str = DEFAULT_CC, region: str = "eur", extra: tu
         out = Path(t) / "o.o"
         cmd = [str(root / "tools/mwccarm" / cc / "mwccarm.exe"), *FLAGS, *(x for i in inc for x in ("-i", str(i))),
                f"-lang={lang}", "-d", region, *extra, "-c", str(source), "-o", str(out)]
-        p = subprocess.run(cmd, cwd=root, capture_output=True, text=True, errors="replace", timeout=120)
+        try:
+            p = subprocess.run(cmd, cwd=root, capture_output=True, text=True, errors="replace", timeout=60)
+        except subprocess.TimeoutExpired:
+            return b"", "the compiler did not finish within 60 s"
         return (out.read_bytes() if out.exists() and p.returncode == 0 else b""), (p.stdout + p.stderr).strip()
 
 
@@ -111,6 +125,7 @@ class ObjFunc(NamedTuple):
     name: str
     code: bytes
     relocs: dict[int, tuple[int, str, int]]  # offset -> type, symbol, addend
+    defined: dict[str, bool] = {}  # functions and data this object defines itself -> is Thumb code
 
 
 def object_functions(obj: bytes) -> dict[str, ObjFunc]:
@@ -139,11 +154,18 @@ def object_functions(obj: bytes) -> dict[str, ObjFunc]:
                     name, add = (hit[0], add - hit[1]) if hit else (f"<section {ix}>", add)
                 rel[s[7]][off] = (info & 255, name, add)
     out = {}
+    marks = sorted((x[4], x[1], x[0][:2] == "$t") for x in syms if x[0][:2] in ("$a", "$t", "$d"))  # ARM or Thumb from here on
+
+    def is_thumb(v: int, ix: int) -> bool:
+        before = [t for i, a, t in marks if i == ix and a <= v & ~1]
+        return bool(v & 1) or bool(before and before[-1])
+
+    defined = {x[0]: x[3] == 2 and is_thumb(x[1], x[4]) for x in syms if x[0] and x[3] in (0, 1, 2) and 0 < x[4] < n and x[0][0] != "$"}
     for name, v, sz, kind, ix in syms:
         if kind == 2 and 0 < ix < n and sz:
             v &= ~1
             o = sec[ix][4] + v
-            out[name] = ObjFunc(name, obj[o:o + sz], {a - v: r for a, r in rel[ix].items() if v <= a < v + sz})
+            out[name] = ObjFunc(name, obj[o:o + sz], {a - v: r for a, r in rel[ix].items() if v <= a < v + sz}, defined)
     return out
 
 
@@ -160,59 +182,89 @@ def _target(word: int, at: int) -> int:
     return (at + 8 + off + ((word >> 23 & 2) if word >> 28 == 0xF else 0)) & 0xFFFFFFFF
 
 
+def linked(kind: int, word: int, at: int, to: int, add: int, to_thumb: bool) -> int | None:
+    """The word mwldarm writes for one relocation; None for one this tool does not know."""
+    if kind == 2:  # ABS32
+        return (to + add + to_thumb) & 0xFFFFFFFF
+    if kind == 1 and word >> 25 & 7 == 5 and word >> 28 != 0xF:  # ARM b, bl
+        off = to - at - 8
+        if to_thumb:
+            return 0xFA000000 | (off >> 1 & 1) << 24 | off >> 2 & 0xFFFFFF if word >> 24 == 0xEB else None
+        return word & 0xFF000000 | off >> 2 & 0xFFFFFF
+    if kind == 10 and word & 0xF800F800 == 0xF800F000:  # Thumb bl
+        off = to - ((at + 4) & (~0 if to_thumb else ~3))
+        return 0xF000 | off >> 12 & 0x7FF | ((0xF800 if to_thumb else 0xE800) | off >> 1 & 0x7FF) << 16
+    return None
+
+
+def _reference(g: Game, f: Func, o: ObjFunc, i: int, unknown: dict) -> str:
+    """What is wrong with the draft's relocation at offset i; empty if nothing is."""
+    kind, name, add = o.relocs[i]
+    at, code = f.addr + i, g.code(f)
+    want, word = struct.unpack_from("<I", code, i)[0], struct.unpack_from("<I", o.code, i)[0]
+    const = g.consts.get((f.module, at))
+    if const:
+        return "" if (kind, name, add) == (2, const, 0) else f"`{name}`, the original has the linker's {const}"
+    ref = g.refs.get((f.module, at))
+    if not ref:
+        return f"`{name}` where the original holds the plain word {want:#x}"
+    if (kind == 2) != (ref.kind == "load"):
+        return f"relocation type {kind} for `{name}`, the original has {ref.kind}"
+    if kind != 2:
+        add = 0
+    places = g.names.get(name, [])
+    if not places:
+        if name not in o.defined:
+            unknown[name] = (ref.modules[0], (ref.to - add) & 0xFFFFFFFF)
+            return ""
+        return f"`{name}` is defined in the draft but is no known name; the original has {_name(g, ref.modules, ref.to)}"
+    if len(places) > 1:
+        return f"`{name}` stands for {len(places)} places"
+    (mod, to), = places
+    thumb = g.funcs[name].thumb if name in g.funcs else False
+    if name in o.defined and (mod != f.module or o.defined[name] != thumb):
+        return f"the draft defines `{name}` itself, not as the original does"
+    if mod not in ref.modules and ref.modules[0] not in ("none", "autoload"):
+        return f"`{name}` is in {mod}, the original reaches {_name(g, ref.modules, ref.to)}"
+    if to + add != ref.to:
+        return f"`{name}`{f'+{add:#x}' if add else ''}, the original has {_name(g, ref.modules, ref.to)}"
+    if kind == 2 and (to, add) != (ref.base, ref.add):
+        return f"`{name}`+{add:#x} is the right address, but the original names {_name(g, ref.modules, ref.base)}"
+    got = linked(kind, word, at, to, add, thumb)
+    if got is None:
+        return f"relocation type {kind} on {word:#010x} for `{name}` cannot be linked here"
+    return "" if got == want else f"`{name}` links to {got:#010x}, the original has {want:#010x}"
+
+
 def compare(g: Game, f: Func, o: ObjFunc) -> Result:
     code, problems, unknown = g.code(f), [], {}
-    size_ok = len(code) == len(o.code)
-    if not size_ok:
-        problems.append(f"size: original {len(code):#x}, draft {len(o.code):#x}")
 
     def norm(b: bytes, is_ref) -> list:
         ws = struct.unpack(f"<{len(b) // 4}I", b[:len(b) // 4 * 4])
-        return [("ref", w >> 24 if w >> 25 & 7 == 5 else 0) if is_ref(4 * i) else w for i, w in enumerate(ws)]
+        return [("ref", w >> 24 if w >> 25 & 7 == 5 else 0) if is_ref(4 * i) else w for i, w in enumerate(ws)] + [b[len(ws) * 4:]]
 
     a = norm(code, lambda i: (f.module, f.addr + i) in g.refs)
     b = norm(o.code, lambda i: i in o.relocs)
     score = 100.0 if a == b else 100 * difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
-    if size_ok:
-        for i in sorted({*range(0, len(code), 4 if not f.thumb else 2), *o.relocs}):
-            at, r = f.addr + i, o.relocs.get(i)
-            ref = g.refs.get((f.module, at))
-            if r is None:
-                step = 2 if f.thumb else 4
-                if any(i - k in o.relocs for k in range(1, 4)):
-                    continue
-                if code[i:i + step] != o.code[i:i + step]:
-                    problems.append(f"+{i:#x}: other bytes")
-                elif ref and ref.kind != "load" and not f.thumb:
-                    problems.append(f"+{i:#x}: the draft has no reference, the original reaches {ref.to:#010x}")
-                elif ref and ref.kind == "load":
-                    problems.append(f"+{i:#x}: raw number, the original names {_label(g, ref)}")
+    if len(code) != len(o.code):
+        problems.append(f"size: original {len(code):#x}, draft {len(o.code):#x}")
+    else:
+        i, step = 0, 2 if f.thumb else 4
+        while i < len(code):
+            if i in o.relocs:
+                if i + 4 > len(code):
+                    problems.append(f"+{i:#x}: a relocation beyond the end")
+                elif p := _reference(g, f, o, i, unknown):
+                    problems.append(f"+{i:#x}: {p}")
+                i += 4
                 continue
-            kind, name, add = r
-            if kind == 2:
-                want = struct.unpack_from("<I", code, i)[0]
-                mods = ref.modules if ref else (f.module,)
-                if not ref:
-                    problems.append(f"+{i:#x}: `{name}` where the original holds the plain number {want:#x}")
-                    continue
-            elif f.thumb:
-                if not ref:
-                    problems.append(f"+{i:#x}: reference `{name}` the original has not")
-                    continue
-                want, mods, add = ref.to, ref.modules, 0
-            else:
-                w, m = struct.unpack_from("<I", code, i)[0], struct.unpack_from("<I", o.code, i)[0]
-                if w >> 24 != m >> 24 and not (w >> 25 == 0x7D and m >> 24 == 0xEB):
-                    problems.append(f"+{i:#x}: call `{name}` against another instruction")
-                    continue
-                want, mods, add = _target(w, at), ref.modules if ref else (f.module,), 0
-            places = g.names.get(name, [])
-            if name == f.name:
-                places = [(f.module, f.addr)]
-            if not places:
-                unknown[name] = (mods[0], (want - add) & 0xFFFFFFFF)
-            elif not any((p + add) & 0xFFFFFFFF == want and (m in mods or mods[0] in ("none", "autoload")) for m, p in places):
-                problems.append(f"+{i:#x}: `{name}`{f'+{add:#x}' if add else ''}, the original has {_name(g, mods, want)}")
+            at = f.module, f.addr + i
+            if at in g.refs or at in g.consts:
+                problems.append(f"+{i:#x}: no reference, the original names {_label(g, g.refs[at]) if at in g.refs else g.consts[at]}")
+            elif code[i:i + step] != o.code[i:i + step]:
+                problems.append(f"+{i:#x}: other bytes")
+            i += step
+        problems += [f"+{k:#x}: a relocation between two instructions" for k in o.relocs if k % step]
     if unknown:
         problems += [f"`{n}` is no known name; the original has {_name(g, (m,), a)} there" for n, (m, a) in unknown.items()]
     return Result(not problems, score, problems, unknown)
@@ -327,7 +379,10 @@ def main() -> int:
         print(f"[{cc}] {min(r.score, 99.9):.1f}% alike, {len(r.problems)} differences")
         if a.cc != "all":
             print("\n".join(r.problems[:12]))
-            print("O = original, D = draft\n" + show(g, f, o, a.limit))
+            try:
+                print("O = original, D = draft\n" + show(g, f, o, a.limit))
+            except ImportError:
+                print("(no listing: the Python package capstone is missing)")
     return best
 
 
