@@ -38,10 +38,10 @@ and keeps the reason of each line that is still there; a new line gets
 game really does this, or that it is no fault. Lines of the kind "unproved" are
 written by hand. Only their definition and file can be checked automatically.
 
-`--check` compares EUR with the ledger in both directions. USA and JPN still
-have hundreds of differences fixed in EUR. Instead of two more ledgers, scan
-each port at the merge base with origin/main and reject additions to that
-port. This also covers calls carried over from EUR under other names.
+`--check` compares EUR with the ledger in both directions. Instead of two
+more ledgers for USA and JPN, scan each port at the merge base with origin/main
+(or main, where there is no origin/main) and reject additions to that port. This
+also covers calls carried over from EUR under other names.
 `--base REF` selects the merge base with REF and checks the entire ledger for
 growth too, even when checking just one region. Reasons may be edited.
 Plain Python 3.9+ and local git: no ROM, no build.
@@ -67,6 +67,7 @@ from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baseline_renames as renames  # noqa: E402
+from parsers import no_source_yet  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER = Path("docs") / "ledger" / "call-mismatches.tsv"
@@ -370,7 +371,7 @@ def source_files(root: Path, region: str) -> dict[str, bytes]:
     """The C and C++ files and headers of a region, with libs/, which all regions share, and with
     include/ for EUR: its names are the EUR ones."""
     top = root / "src" if region == "eur" else root / "src" / region
-    if not top.is_dir():
+    if not top.is_dir() and not no_source_yet(root, region):
         raise FileNotFoundError(f"{top} is missing")
     sources = {}
     for folder in (top, root / "libs", *([root / "include"] if region == "eur" else [])):
@@ -473,11 +474,22 @@ def report(label: str, keys: set[Key]) -> int:
     return len(keys)
 
 
+def default_base(root: Path) -> str:
+    """origin/main, or main where nothing has been fetched yet."""
+    for ref in ("origin/main", "main"):
+        try:
+            git(root, "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}")
+        except subprocess.CalledProcessError:
+            continue
+        return ref
+    raise ValueError("neither origin/main nor main is here to compare with; name a commit with --base")
+
+
 def check(root: Path, regions: list[str], base: str | None, listing: bool) -> int:
     ledger = parse_ledger((root / LEDGER).read_text(encoding="utf-8"), LEDGER.as_posix())
     failures = 0
     if base is not None or any(r != "eur" for r in regions):
-        ref = base if base is not None else "origin/main"
+        ref = base if base is not None else default_base(root)
         commit = git(root, "merge-base", ref, "HEAD").decode().strip()
         if not commit:
             raise ValueError("no merge base")

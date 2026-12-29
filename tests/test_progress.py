@@ -33,7 +33,6 @@ from progress import (  # noqa: E402
     c_code_bytes,
     c_code_bytes_by_class,
     c_code_total_bytes,
-    canary_reconciliation,
     count_functions_in_symbols,
     count_total_functions,
     done_class,
@@ -41,7 +40,6 @@ from progress import (  # noqa: E402
     summarize_by_module,
     summarize_data_readability,
     summarize_delinks,
-    three_region_module_gaps,
     tractable_ceiling_bytes,
 )
 
@@ -957,20 +955,11 @@ class TestReportJsonRoundtrip(unittest.TestCase):
             self.assertEqual(singleton_struct["typed_array_bytes"], 0)
             self.assertEqual(singleton_struct["named_struct_bytes"], 0x10)
 
-    def test_named_struct_subtier_matches_real_bare_typedef_canary_declarations(self):
-        # Regression test for q-data-metric-fix-v2: v1 (#1326) required the
-        # literal `struct` keyword, so it scored 0 for both of these
-        # already-shipped arrays (cm-data-canary, #1328) since this repo
-        # declares struct types by bare typedef name, never `struct Name`
-        # at the array declaration site. Reads the REAL on-disk files
-        # rather than a synthetic `struct Foo` stand-in, since that literal
-        # spelling is exactly what v1's regex already handled correctly —
-        # only a bare-typedef declaration exercises the actual bug.
-        repo_root = Path(__file__).resolve().parent.parent
-        charparam_src = (repo_root / "src" / "main" / "gDuelistParams.c").read_text(encoding="utf-8")
-        presentcard_src = (repo_root / "src" / "main" / "gDuelistGiftCards.c").read_text(encoding="utf-8")
-        self.assertIn("const CharParam gDuelistParams[96]", charparam_src)
-        self.assertIn("const PresentCardEntry gDuelistGiftCards[71]", presentcard_src)
+    def test_named_struct_subtier_counts_arrays_of_a_typedef_name(self):
+        # A struct array is usually declared by its typedef name, without the word
+        # `struct`, so the subtier must not look for that word.
+        charparam_src = "const CharParam gDuelistParams[96] = {\n    { 1, 2, 3 },\n};\n"
+        presentcard_src = "const PresentCardEntry gDuelistGiftCards[71] = {\n    { 0 },\n};\n"
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -1420,95 +1409,6 @@ class TestProgressMainFailClosed(unittest.TestCase):
                 rc = progress_module.main()
 
             self.assertEqual(rc, 0)
-
-
-class TestCanaryReconciliation(unittest.TestCase):
-    """The mandatory ov004=36.2%-of-3-region-gap reconciliation (brief
-    615/583). canary_reconciliation() is pure -- these pin the
-    tolerance-check MATH on fixture gap dicts, independent of the live
-    (and constantly drifting) repo tree; the live check itself is
-    exercised separately (not pinned, since it's expected to drift) via
-    `python tools/progress.py --canary`."""
-
-    def test_exact_ledger_snapshot_reconciles(self):
-        # The endgame-ledger.md 2026-07-16 snapshot's own numbers,
-        # verbatim (ov004 20,110 of 55,540 total = 36.2...%).
-        gaps = {"ov004": 20110, "main": 11474, "itcm": 6252, "ov019": 3000,
-                "ov014": 2712, "ov003": 2704, "ov001": 1356, "ov006": 968,
-                "ov020": 952, "ov015": 748, "ov010": 736, "ov018": 696,
-                "ov002": 608, "ov017": 568, "ov005": 448, "ov016": 440,
-                "ov007": 440, "ov022": 320, "ov009": 272, "ov008": 216,
-                "ov023": 200, "ov021": 176, "ov011": 104, "ov013": 40}
-        self.assertEqual(sum(gaps.values()), 55540)
-        result = canary_reconciliation(gaps)
-        self.assertTrue(result["ok"])
-        self.assertAlmostEqual(result["actual_pct"], 36.2, places=1)
-
-    def test_mismatch_outside_tolerance_flagged_not_silently_passed(self):
-        # ov004 at half its ledger share -- a real regression shape
-        # (e.g. a section-set or gap-tu-exclusion bug half-counting it).
-        gaps = {"ov004": 10000, "everything_else": 45540}
-        result = canary_reconciliation(gaps)
-        self.assertFalse(result["ok"])
-        self.assertLess(result["actual_pct"], 36.2 - result["tolerance_pct"])
-
-    def test_missing_module_is_zero_gap_not_a_crash(self):
-        gaps = {"main": 100, "ov004": 0}
-        result = canary_reconciliation(gaps, module="nonexistent_module")
-        self.assertEqual(result["module_gap"], 0)
-        self.assertFalse(result["ok"])
-
-    def test_empty_gaps_no_zero_division(self):
-        result = canary_reconciliation({})
-        self.assertEqual(result["actual_pct"], 0.0)
-        self.assertFalse(result["ok"])
-
-    def test_tolerance_is_a_hard_boundary(self):
-        # 36.2% target, default 1.0pp tolerance -> 37.2% must pass,
-        # 37.21% must not (delta computed on the RAW float, not rounded
-        # display text).
-        total = 1000000
-        just_inside = round(total * 0.372)
-        just_outside = round(total * 0.3721)
-        ok_result = canary_reconciliation({"ov004": just_inside, "rest": total - just_inside})
-        bad_result = canary_reconciliation({"ov004": just_outside, "rest": total - just_outside})
-        self.assertTrue(ok_result["ok"])
-        self.assertFalse(bad_result["ok"])
-
-
-class TestThreeRegionModuleGaps(unittest.TestCase):
-    """three_region_module_gaps() sums summarize_by_module()'s per-module
-    gap across eur/usa/jpn config dirs -- the live-data half of the
-    CANARY check (canary_reconciliation covers the pure-math half)."""
-
-    def _write_region(self, root: Path, region: str, main_gap: int) -> None:
-        arm9 = root / "config" / region / "arm9"
-        arm9.mkdir(parents=True)
-        matched_end = 0x1000 - main_gap
-        (arm9 / "delinks.txt").write_text(
-            "    .text       start:0x0 end:0x1000 kind:code\n"
-            "\n"
-            "src/main/func_a.c:\n"
-            "    complete\n"
-            f"    .text start:0x0 end:0x{matched_end:x}\n"
-        )
-
-    def test_sums_gap_across_all_three_regions(self):
-        tmp = tempfile.mkdtemp()
-        root = Path(tmp)
-        self._write_region(root, "eur", main_gap=0x10)
-        self._write_region(root, "usa", main_gap=0x20)
-        self._write_region(root, "jpn", main_gap=0x30)
-        gaps = three_region_module_gaps(root)
-        self.assertEqual(gaps["main"], 0x10 + 0x20 + 0x30)
-
-    def test_missing_region_dir_contributes_nothing(self):
-        tmp = tempfile.mkdtemp()
-        root = Path(tmp)
-        self._write_region(root, "eur", main_gap=0x10)
-        # usa/jpn config dirs simply don't exist.
-        gaps = three_region_module_gaps(root)
-        self.assertEqual(gaps["main"], 0x10)
 
 
 if __name__ == "__main__":

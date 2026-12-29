@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -14,6 +16,7 @@ from cross_region_aliases import (  # noqa: E402
     derive_aliases,
     load_entries,
 )
+import port_to_region  # noqa: E402
 from port_to_region import (  # noqa: E402
     Resolution,
     SymbolRef,
@@ -21,22 +24,38 @@ from port_to_region import (  # noqa: E402
 )
 
 
+BLOCKED = ("main", 0x02102C64)
+
+
+@mock.patch.object(port_to_region, "CROSS_REGION_ALIAS_ADDRESSES", frozenset({BLOCKED}))
 class CrossRegionAliasGuardTests(unittest.TestCase):
     def test_committed_blocklist_matches_reproducible_derivation(self):
-        derived = derive_aliases(ROOT)
+        self.assertEqual(load_entries(), derive_aliases(ROOT))
+
+    def test_derivation_finds_an_address_that_means_another_object(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for region, second in (("eur", 0x02100010), ("usa", 0x02100020), ("jpn", 0x02100020)):
+                arm9 = Path(tmp) / "config" / region / "arm9"
+                arm9.mkdir(parents=True)
+                (arm9 / "symbols.txt").write_text(
+                    "gFirst kind:bss addr:0x02100000\n"
+                    f"gSecond kind:bss addr:{second:#010x}\n"
+                    "gThird kind:bss addr:0x02100040\n", encoding="utf-8")
+                (arm9 / "delinks.txt").write_text(
+                    "    .bss start:0x02100000 end:0x02100080 kind:bss align:32\n\n"
+                    "src/main/data.s:\n    .bss start:0x02100000 end:0x02100080\n", encoding="utf-8")
+            derived = derive_aliases(Path(tmp))
         _assert_alias_shape(derived)
-        self.assertEqual(load_entries(), derived)
+        self.assertEqual([row["name"] for row in derived], ["gFirst"])
 
     def test_alias_shape_rejects_empty_snapshot(self):
         with self.assertRaises(AssertionError):
             _assert_alias_shape([])
 
     def test_blocked_exact_address_fallback_refuses_loudly(self):
-        row = next(row for row in load_entries() if row["module"] == "main")
-        module = str(row["module"])
-        address = int(str(row["addr"]), 16)
+        module, address = BLOCKED
         ref = SymbolRef(
-            text=str(row["name"]), kind="data", module=module, addr=address,
+            text=f"data_{address:08x}", kind="data", module=module, addr=address,
         )
         result = resolve_symbol(
             ref, "usa", {}, {},
@@ -51,12 +70,10 @@ class CrossRegionAliasGuardTests(unittest.TestCase):
         ))
 
     def test_primary_reloc_pairing_bypasses_blocklist(self):
-        row = next(row for row in load_entries() if row["module"] == "main")
-        module = str(row["module"])
-        address = int(str(row["addr"]), 16)
+        module, address = BLOCKED
         mapped_address = address + 0x10
         ref = SymbolRef(
-            text=str(row["name"]), kind="data", module=module, addr=address,
+            text=f"data_{address:08x}", kind="data", module=module, addr=address,
         )
         result = resolve_symbol(
             ref, "usa", {}, {},
@@ -69,11 +86,9 @@ class CrossRegionAliasGuardTests(unittest.TestCase):
         self.assertIn("parallel-reloc map", result.notes)
 
     def test_blocked_d3_fallback_refuses_before_shift_resolution(self):
-        row = next(row for row in load_entries() if row["module"] == "main")
-        module = str(row["module"])
-        address = int(str(row["addr"]), 16)
+        module, address = BLOCKED
         ref = SymbolRef(
-            text=str(row["name"]), kind="data", module=module, addr=address,
+            text=f"data_{address:08x}", kind="data", module=module, addr=address,
         )
         result = resolve_symbol(
             ref, "usa", {}, {},

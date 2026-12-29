@@ -49,6 +49,7 @@ _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
 
 import fastmatch  # noqa: E402
+from compilers import COMPILERS  # noqa: E402
 
 
 def _mvk_capability_banner(n_extensions: int = 153) -> list[str]:
@@ -371,10 +372,8 @@ class TestSiblingSPath(unittest.TestCase):
             fastmatch._sibling_s_path(Path("src/main/func_X.sp1p2.c")),
             Path("src/main/func_X.s"),
         )
-        self.assertEqual(fastmatch._tier_for(Path("src/main/func_X.sp1p2.c")), "2.0/sp1p2")
-        self.assertEqual(fastmatch._tier_for(Path("src/main/func_X.thumb.c")), "thumb")
-        self.assertEqual(fastmatch._tier_for(Path("src/main/func_X.legacy.c")), "legacy")
-        self.assertEqual(fastmatch._tier_for(Path("src/main/func_X.c")), "2.0")
+        for suffix, compiler in COMPILERS.items():
+            self.assertEqual(fastmatch._tier_for(Path(f"src/main/func_X{suffix}")), compiler)
 
     def test_thumb_tier(self):
         self.assertEqual(

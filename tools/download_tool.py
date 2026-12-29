@@ -36,7 +36,7 @@ def mwccarm_url(tag: str, host: Platform) -> str:
 
 def wibo_url(tag: str, host: Platform) -> str:
     del host
-    return f"https://github.com/decompals/wibo/releases/download/{tag}/wibo"
+    return f"https://github.com/decompals/wibo/releases/download/{tag}/wibo-i686"
 
 
 def objdiff_url(tag: str, host: Platform) -> str:
@@ -281,7 +281,7 @@ def _stage(tool: str, source: Path | bytes, expected: dict[str, str] | None,
             _extract_arm_binutils(source, url, staged, host)
     else:
         if isinstance(source, Path):
-            filename = {"objdiff": "objdiff-cli", "dsd": "dsd", "wibo": "wibo"}[tool]
+            filename = {"objdiff": "objdiff-cli", "dsd": "dsd", "wibo": "wibo-i686"}[tool]
             source = (source / (filename + host.exe)).read_bytes()
         if expected:
             _checked_files(expected, lambda name: source)

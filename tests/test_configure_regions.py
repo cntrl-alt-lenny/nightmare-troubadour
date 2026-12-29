@@ -131,8 +131,8 @@ class TestIsRegionSourceExcluded(unittest.TestCase):
                 message = err.getvalue()
         finally:
             configure.orig_path = old_orig_path
-        self.assertIn("AYXP", message)
-        self.assertNotIn("AYXE", message)
+        self.assertIn("AYGP", message)
+        self.assertNotIn("AYGE", message)
         self.assertIn(configure.BASEROM_SHA1["eur"], message)
 
 

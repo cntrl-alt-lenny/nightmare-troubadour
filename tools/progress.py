@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 """
-Reports decomp progress for Yu-Gi-Oh! GX Spirit Caller.
+Reports decomp progress for Yu-Gi-Oh! Nightmare Troubadour.
 
 Three sources, in order of preference (descending fidelity):
 
@@ -961,7 +961,7 @@ def print_by_module(version: str, rows: list[dict]) -> None:
     def attainment_str(row: dict) -> str:
         return f"{row['attainment'] * 100.0:6.2f}%" if row["attainment"] is not None else "    n/a"
 
-    print(f"Yu-Gi-Oh! GX Spirit Caller ({version}) — per-module code% / C% "
+    print(f"Yu-Gi-Oh! Nightmare Troubadour ({version}) — per-module code% / C% "
           "/ honest metric (brief 615)")
     print()
     hdr = (f"  {'module':<8} {'code %':>7}  {'matched/total code (B)':>24}  "
@@ -999,82 +999,13 @@ def print_by_module(version: str, rows: list[dict]) -> None:
           "2026-07-25.md.")
 
 
-# --------------------------------------------------------------------------- #
-# CANARY: reconcile the by-module gap against the endgame ledger (brief 615)
-# --------------------------------------------------------------------------- #
-#
-# docs/research/campaign-analytics/endgame-ledger.md (brief 583) is an
-# independently-derived byte ledger: ov004's 3-region gap is 36.2% of the
-# 3-region total (20,110 / 55,540 B at its 2026-07-16 snapshot, commit
-# a9c4772d). It uses the SAME parse_delinks_file + CODE_SECTIONS method
-# this module already implements (summarize_by_module's matched_code /
-# total_code), so the two should reconcile near-exactly -- if they don't,
-# either this file's byte accounting or the ledger's has drifted from
-# reality, and the new honest-metric columns (built on this same data)
-# would be silently wrong too. This function is the mandatory check for
-# that, not merely a nice-to-have cross-reference.
-
-
-def three_region_module_gaps(root: Path, regions: tuple[str, ...] = ("eur", "usa", "jpn")) -> dict[str, int]:
-    """{module: 3-region-summed (total_code - matched_code)}, via the same
-    `summarize_by_module` this file already uses for its per-region
-    dashboard -- i.e. the SAME method (`parse_delinks_file` +
-    `CODE_SECTIONS`) `docs/research/campaign-analytics/endgame-ledger.md`
-    (brief 583) independently used, just called once per region and
-    summed here instead of walked directly. Build-free."""
-    gaps: dict[str, int] = {}
-    for region in regions:
-        for row in summarize_by_module(root / "config" / region):
-            gaps[row["module"]] = gaps.get(row["module"], 0) + (row["total_code"] - row["matched_code"])
-    return gaps
-
-
-def canary_reconciliation(gaps: dict[str, int], module: str = "ov004",
-                           expected_pct: float = 36.2, tolerance_pct: float = 1.0) -> dict:
-    """Pure comparison: does `module`'s share of `gaps` fall within
-    `tolerance_pct` percentage points of `expected_pct`? `gaps` is
-    whatever `three_region_module_gaps()` (live) or a test fixture
-    (pinned) produces -- kept separate from that I/O so the tolerance
-    check itself is unit-testable without a real config/ tree.
-
-    Returns {"module", "module_gap", "total_gap", "actual_pct",
-    "expected_pct", "tolerance_pct", "delta_pct", "ok"}. `ok` is False
-    (not an exception) on mismatch -- callers decide whether that's a
-    hard stop (the CLI does) or just a warning to log.
-    """
-    total_gap = sum(gaps.values())
-    module_gap = gaps.get(module, 0)
-    actual_pct = (module_gap / total_gap * 100.0) if total_gap else 0.0
-    delta = actual_pct - expected_pct
-    return {
-        "module": module, "module_gap": module_gap, "total_gap": total_gap,
-        "actual_pct": actual_pct, "expected_pct": expected_pct,
-        "tolerance_pct": tolerance_pct, "delta_pct": delta,
-        "ok": abs(delta) <= tolerance_pct,
-    }
-
-
-def print_canary(result: dict) -> None:
-    status = "OK" if result["ok"] else "MISMATCH"
-    print(f"CANARY [{status}]: {result['module']} = {result['module_gap']} / "
-          f"{result['total_gap']} B = {result['actual_pct']:.2f}% of the "
-          f"3-region gap (ledger: {result['expected_pct']:.1f}%, "
-          f"tolerance +/-{result['tolerance_pct']:.1f}pp, "
-          f"delta {result['delta_pct']:+.2f}pp)")
-    if not result["ok"]:
-        print("  STOP: denominator does not reconcile with the endgame "
-              "ledger (brief 583) within tolerance -- the honest-metric "
-              "columns below rest on this same data and should not be "
-              "trusted until this is root-caused.", file=sys.stderr)
-
-
 def print_stub(version: str, total: int) -> None:
     if total == 0:
         print(f"{version}: no symbols.txt files found yet.")
         print("  run: python tools/configure.py <version> && ninja delink")
         return
     pct = 0.0
-    print(f"Yu-Gi-Oh! GX Spirit Caller ({version}) — decomp progress")
+    print(f"Yu-Gi-Oh! Nightmare Troubadour ({version}) — decomp progress")
     print()
     print(f"  functions matched:  0 / {total}  ({pct:5.2f}%)")
     print("  data matched:       (no report yet)")
@@ -1083,7 +1014,7 @@ def print_stub(version: str, total: int) -> None:
 
 
 def print_report(version: str, report: dict, config_dir: Path | None = None) -> None:
-    print(f"Yu-Gi-Oh! GX Spirit Caller ({version}) — decomp progress")
+    print(f"Yu-Gi-Oh! Nightmare Troubadour ({version}) — decomp progress")
     print()
     measures = report.get("measures", {})
 
@@ -1153,11 +1084,6 @@ def main() -> int:
                          "delinks.txt tier only — brief 587), plus the "
                          "tractable-ceiling/attainment/done-class honest-"
                          "metric columns (brief 615)")
-    ap.add_argument("--canary", action="store_true",
-                    help="Reconcile the 3-region per-module gap against "
-                         "the endgame ledger's ov004=36.2%% anchor "
-                         "(brief 583/615); ignores --version, exits 1 "
-                         "on mismatch")
     args = ap.parse_args()
 
     report_path = ROOT / "build" / args.version / "report.json"
@@ -1176,16 +1102,6 @@ def main() -> int:
             print(f"  of those, C/C++ definitions without address names, argN or asm: "
                   f"{counts['without_placeholders']} (readability estimate only)")
         return 0
-
-    if args.canary:
-        gaps = three_region_module_gaps(ROOT)
-        result = canary_reconciliation(gaps)
-        if args.json:
-            json.dump(result, sys.stdout, indent=2)
-            print()
-        else:
-            print_canary(result)
-        return 0 if result["ok"] else 1
 
     if args.by_module:
         rows = summarize_by_module(config_dir)

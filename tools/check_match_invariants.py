@@ -54,7 +54,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from analyze_symbols import ROOT, ModuleData, load_all  # noqa: E402
-from parsers import parse_delinks_file  # noqa: E402
+from parsers import no_source_yet, parse_delinks_file  # noqa: E402
 from progress import _strip_c_comments_and_literals  # noqa: E402
 
 
@@ -697,6 +697,14 @@ def main() -> int:
             file=sys.stderr,
         )
         return 2
+
+    if no_source_yet(ROOT, args.version):
+        if args.json:
+            json.dump(to_json([]), sys.stdout, indent=2)
+            print()
+        else:
+            print(f"check_match_invariants: OK ({args.version} has no source yet)")
+        return 0
 
     delinks_paths = sorted(config_dir.rglob("delinks.txt"))
     has_delink_tu = any(

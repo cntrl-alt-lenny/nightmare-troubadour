@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -35,7 +36,7 @@ class RepoCase(unittest.TestCase):
         root = Path(tmp.name)
         (root / "tools").mkdir()
         (root / NAME).write_text(base_text, encoding="utf-8", newline="\n")
-        for cmd in (["init", "-q"], ["add", "."],
+        for cmd in (["init", "-q", "--template="], ["add", "."],
                     ["-c", "user.name=t", "-c", "user.email=t@example.invalid",
                      "commit", "-q", "-m", "base"]):
             subprocess.run(["git", *cmd], cwd=root, check=True, capture_output=True)
@@ -163,12 +164,22 @@ LINES = {
 class ConfigCase(RepoCase):
     """Three files and seven symbols in arm9, and the list LINES at the base."""
 
+    _start: Path | None = None  # the repository as committed; each test gets a copy, which saves five git calls
+
     def setUp(self):
-        self.root = self._repo(V2)
         self.symbols = dict(SYMBOLS)
         self.units = {unit: dict(sections) for unit, sections in UNITS.items()}
-        self._config()
-        self._commit(V2 + "".join(LINES.values()))
+        if ConfigCase._start is None:
+            folder = tempfile.TemporaryDirectory()
+            unittest.addModuleCleanup(folder.cleanup)
+            self.root = self._repo(V2)
+            self._config()
+            self._commit(V2 + "".join(LINES.values()))
+            ConfigCase._start = Path(shutil.copytree(self.root, Path(folder.name) / "start"))
+            return
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(shutil.copytree(ConfigCase._start, Path(folder.name) / "repo"))
 
     def _config(self, region: str = "eur", module: str = "arm9") -> None:
         """Write today's names as one module; the region's other modules start empty."""

@@ -6,6 +6,7 @@ import contextlib
 import io
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -58,8 +59,8 @@ class TestExitStatusSurvives(unittest.TestCase):
         "import gate3\n"
         "gate3.check_dsd_binary = lambda: True\n"
         "gate3.run = lambda cmd: gate3.CommandResult(\n"
-        "    1 if cmd == ['ninja', 'sha1'] else 0,\n"
-        "    'gx-spirit-caller_eur.nds: FAILED\\n' if cmd == ['ninja', 'sha1'] else '')\n"
+        "    1 if cmd[-1] == 'sha1' else 0,\n"
+        "    'nightmare-troubadour_eur.nds: FAILED\\n' if cmd[-1] == 'sha1' else '')\n"
         "sys.exit(gate3.main(sys.argv[2:]))\n"
     )
 
@@ -119,7 +120,7 @@ class TestInfrastructureAttribution(unittest.TestCase):
             ["ninja", "sha1"], output, 1))
 
     def test_sha1_divergence_is_not_infrastructure(self):
-        output = "gx-spirit-caller_eur.nds: FAILED\n"
+        output = "nightmare-troubadour_eur.nds: FAILED\n"
         self.assertFalse(gate3.is_infrastructure_failure(
             ["ninja", "sha1"], output, 1))
 
@@ -146,7 +147,7 @@ class TestInfrastructureAttribution(unittest.TestCase):
             (root / "tools" / "configure.py").write_text("# fixture\n")
 
             def fake_run(cmd):
-                if cmd == ["ninja", "sha1"]:
+                if cmd[0] == "ninja" and cmd[-1] == "sha1":
                     return gate3.CommandResult(1, ninja_output, infrastructure)
                 return gate3.CommandResult(0)
 
@@ -169,7 +170,7 @@ class TestInfrastructureAttribution(unittest.TestCase):
 
     def test_gate_exits_one_and_reports_real_sha1_divergence(self):
         exit_code, output = self._run_synthetic_gate(
-            "gx-spirit-caller_eur.nds: FAILED\n", False)
+            "nightmare-troubadour_eur.nds: FAILED\n", False)
         self.assertEqual(exit_code, 1)
         self.assertIn("SHA1 FAIL", output)
         self.assertIn("GATE FAIL", output)
@@ -426,6 +427,106 @@ class TestCheckersDecideTheVerdict(unittest.TestCase):
                 code = gate3.main(["--scope", "eur", "--no-tests"])
         self.assertEqual(code, 1)
         self.assertFalse(any("check_references" in " ".join(c) for c in calls))
+
+
+class TestSideBySide(unittest.TestCase):
+    def test_output_stays_in_one_piece_and_in_order(self):
+        first_may_end = threading.Event()
+
+        def first():
+            gate3.say("a1")
+            self.assertTrue(first_may_end.wait(10))
+            gate3.say("a2")
+            return 1
+
+        def second():
+            gate3.say("b1")
+            first_may_end.set()
+            return 2
+
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            self.assertEqual(gate3.side_by_side([first, second]), [1, 2])
+            gate3.say("after")
+        self.assertEqual(stdout.getvalue(), "a1\na2\nb1\nafter\n")
+
+    def test_an_error_is_not_lost(self):
+        def broken():
+            gate3.say("before")
+            raise RuntimeError("broken")
+
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout), self.assertRaisesRegex(RuntimeError, "broken"):
+            gate3.side_by_side([broken, lambda: 1])
+        self.assertIn("before", stdout.getvalue())
+
+    def test_each_region_uses_its_own_build_file(self):
+        calls = []
+
+        def fake_run(cmd):
+            calls.append(cmd)
+            return gate3.CommandResult(0)
+
+        with tempfile.TemporaryDirectory() as directory, patch.object(gate3, "ROOT", Path(directory)), \
+                patch.object(gate3, "run", side_effect=fake_run), contextlib.redirect_stdout(io.StringIO()):
+            rom = Path(directory) / "nightmare-troubadour_usa.nds"
+            rom.write_bytes(b"old")
+            self.assertTrue(gate3.gate_region("usa", False).ok)
+            self.assertFalse(rom.exists())
+        self.assertEqual(calls[0][1:], ["tools/configure.py", "usa", "--only-region-file"])
+        self.assertEqual(calls[1][:3], ["ninja", "-f", "build/usa/build.ninja"])
+
+
+class TestDividedTests(unittest.TestCase):
+    """The tests run in several processes; none may be lost and no failure hidden."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        (self.root / "tests").mkdir()
+        self.enterContext(patch.object(gate3, "ROOT", self.root))
+        self.enterContext(patch.object(gate3, "TEST_PROCESSES", 3))
+        self.enterContext(patch.object(gate3, "SPLIT_BYTES", 200))
+        self.write("test_small.py", "def test_one():\n    pass\n")
+        self.write("test_large.py", "import unittest\n\n\ndef test_alone():\n    pass\n\n\n" + "".join(
+            f"class Test{name}(unittest.TestCase):\n    def test_a(self):\n        pass\n\n    def test_b(self):\n"
+            "        pass\n\n\n" for name in "XYZ"))
+
+    def write(self, name, text):
+        (self.root / "tests" / name).write_text(text, encoding="utf-8")
+
+    def run_tests(self):
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            return gate3.run_tests(False), stdout.getvalue()
+
+    def test_every_test_runs_once(self):
+        for processes in (1, 2, 3, 8):
+            with self.subTest(processes), patch.object(gate3, "TEST_PROCESSES", processes):
+                ok, output = self.run_tests()
+                self.assertTrue(ok, output)
+                self.assertRegex(output, r"(?m)^8 passed in ")
+                self.assertIn("[pytest] OK", output)
+
+    def test_one_failure_anywhere_fails_and_is_shown(self):
+        self.write("test_small.py", "def test_one():\n    assert 'left' == 'right'\n")
+        ok, output = self.run_tests()
+        self.assertFalse(ok)
+        self.assertRegex(output, r"(?m)^(7 passed, 1 failed|1 failed, 7 passed) in ")
+        self.assertIn("test_small.py::test_one", output)
+        self.assertIn("[pytest] FAIL", output)
+
+    def test_a_file_that_cannot_be_imported_fails(self):
+        self.write("test_small.py", "import no_such_module\n")
+        ok, output = self.run_tests()
+        self.assertFalse(ok, output)
+        self.assertIn("no_such_module", output)
+
+    def test_a_process_without_a_summary_fails(self):
+        self.assertIsNone(gate3.add_summaries(["3 passed in 0.10s", "Fatal Python error"]))
+        with patch.object(gate3, "run", return_value=gate3.CommandResult(0, "nothing")):
+            self.assertFalse(self.run_tests()[0])
 
 
 if __name__ == "__main__":
