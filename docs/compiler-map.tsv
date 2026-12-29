@@ -1,0 +1,2 @@
+module	start	end	compiler	confidence
+*	-	-	1.2/base	default: fits all 1437 functions found so far, 1.2/sp2 and later fail on 8, 1.2/b56 on 81; per-module rows follow
