@@ -796,7 +796,6 @@ Ov020_AiRepliesWithDestructionRing	1	value	strong strong	p1
 Ov020_AiRepliesWithDivineWrath	2	value	strong strong	p1 p2
 Ov020_AiRepliesWithEarthshaker	1	value	strong strong	p1
 Ov020_AiRepliesWithEmergencyProvisions	2	value	strong strong	p1 p2
-Ov020_AiRepliesWithExchangeOfTheSpirit	1	value	strong strong	p1
 Ov020_AiRepliesWithFiendComedian	1	value	strong strong	p1
 Ov020_AiRepliesWithFormationUnion	2	value	strong strong	p1 p2
 Ov020_AiRepliesWithGiftOfTheMysticalElf	1	value	strong strong	p1
@@ -808,6 +807,7 @@ Ov020_AiRepliesWithJustDesserts	1	value	strong strong	p1
 Ov020_AiRepliesWithMaskOfRestrict	1	value	strong strong	p1
 Ov020_AiRepliesWithNonAggressionArea	1	value	strong strong	p1
 Ov020_AiRepliesWithOjamaTrio	2	value	strong strong	p1 p2
+Ov020_AiRepliesWithReversalOfGraves	1	value	strong strong	p1
 Ov020_AiRepliesWithRingOfDestruction	1	value	strong strong	p1
 Ov020_AiRepliesWithRopeOfLife	1	value	strong strong	p1
 Ov020_AiRepliesWithRoyalDecree	2	value	strong strong	p1 p2
@@ -910,7 +910,7 @@ Ov020_AppendDialogNumber	2	void	strong likely	p1
 Ov020_AppendDialogText	2	void	strong likely	p1 max=2
 Ov020_AppendEffectChoice	2	void	strong likely	p1 max=2
 Ov020_AppendStoredCommand	4	void	strong likely	
-Ov020_ApplyCrushCardVirus	0	value	likely strong	max=1
+Ov020_ApplyCrushCard	0	value	likely strong	max=1
 Ov020_ApplyDeckDevastationVirus	0	value	likely strong	max=1
 Ov020_AreBoardCardsAnimating	1	value	strong strong	p1
 Ov020_AskForCoinChoice	1	?	strong unknown	max=2
@@ -965,6 +965,7 @@ Ov020_CanActivateDiceReRoll	1	value	strong strong	p1
 Ov020_CanActivateDiffusionWaveMotion	1	value	strong strong	p1
 Ov020_CanActivateDimensionDistortion	2	value	strong strong	p1
 Ov020_CanActivateDimensionFusion	1	value	strong strong	p1
+Ov020_CanActivateDimensionMagic	1	value	strong strong	p1
 Ov020_CanActivateDimensionhole	1	value	strong strong	p1
 Ov020_CanActivateDiscardSpellOnce	2	value	strong strong	p1
 Ov020_CanActivateDiscardSpellOrPlay	1	value	strong strong	p1
@@ -1003,7 +1004,7 @@ Ov020_CanActivateGroundCollapse	?	value	unknown strong
 Ov020_CanActivateHeavySlump	1	value	strong strong	p1
 Ov020_CanActivateHelpoemer	1	value	strong strong	p1
 Ov020_CanActivateHiddenBookOfSpell	1	value	strong strong	p1
-Ov020_CanActivateHiddenSoldiers	2	value	strong strong	p1
+Ov020_CanActivateHiddenSoldier	2	value	strong strong	p1
 Ov020_CanActivateHornOfHeaven	1	value	strong strong	p1
 Ov020_CanActivateHumanWaveTactics	2	value	strong strong	p1
 Ov020_CanActivateInAttackPosition	1	value	strong strong	p1
@@ -1014,7 +1015,7 @@ Ov020_CanActivateInjectionFairyLily	1	value	strong strong	p1
 Ov020_CanActivateInspection	1	value	strong strong	p1
 Ov020_CanActivateJigenBakudan	1	value	strong strong	p1
 Ov020_CanActivateJowgenTheSpiritualist	1	value	strong strong	p1
-Ov020_CanActivateJudgmentOfPharaoh	1	value	strong strong	p1
+Ov020_CanActivateJudgementOfPharaoh	1	value	strong strong	p1
 Ov020_CanActivateKingTigerWanghu	1	value	strong strong	p1
 Ov020_CanActivateKunaiWithChain	1	value	strong strong	p1
 Ov020_CanActivateKuriboh	2	value	strong strong	p1
@@ -1026,8 +1027,7 @@ Ov020_CanActivateLifePointChange	1	value	strong strong	p1
 Ov020_CanActivateLightOfJudgment	1	value	strong strong	p1
 Ov020_CanActivateLightenTheLoad	2	value	strong strong	p1
 Ov020_CanActivateListWithDiscard	2	value	strong strong	p1
-Ov020_CanActivateMagicalArmShield	1	value	strong strong	p1
-Ov020_CanActivateMagicalDimension	1	value	strong strong	p1
+Ov020_CanActivateMagicArmShield	1	value	strong strong	p1
 Ov020_CanActivateMagicalLabyrinth	1	value	strong strong	p1
 Ov020_CanActivateMagiciansCircle	1	value	strong strong	p1
 Ov020_CanActivateMagiciansUnite	1	value	strong strong	p1
@@ -1416,7 +1416,7 @@ Ov020_EffectFitsSlot	3	value	strong strong	p1 max=3
 Ov020_EffectStillFitsSlot	3	value	strong likely	p1 max=3
 Ov020_EndEventGroup	0	?	likely unknown	max=1
 Ov020_EndPhaseCard5255	1	?	strong unknown	
-Ov020_EndPhaseCrushCardVirus	1	?	strong unknown	
+Ov020_EndPhaseCrushCard	1	?	strong unknown	
 Ov020_EndPhaseDeckDevastationVirus	1	?	strong unknown	
 Ov020_EndPhaseDestinyBoard	1	?	strong unknown	
 Ov020_EndPhaseDestroyMatchingSlots	1	value	strong strong	
@@ -1486,6 +1486,7 @@ Ov020_FitsSlotDestroyOpposingSpellTrapTarget	3	value	strong strong	p1
 Ov020_FitsSlotDestroyOtherCardTarget	3	value	strong strong	p1
 Ov020_FitsSlotDestroyOtherFaceUpLowAtk	3	value	strong strong	p1
 Ov020_FitsSlotDestroyOtherFaceUpSpellTrap	3	value	strong strong	
+Ov020_FitsSlotDimensionMagic	3	value	strong strong	p1
 Ov020_FitsSlotDimensionhole	3	value	strong strong	p1
 Ov020_FitsSlotDoubleSnare	3	value	strong strong	p1
 Ov020_FitsSlotEarthquake	3	value	strong strong	p1
@@ -1511,8 +1512,7 @@ Ov020_FitsSlotGuardianSphinx	3	value	strong strong	p1
 Ov020_FitsSlotHammerShot	3	value	strong strong	p1
 Ov020_FitsSlotLevelUp	3	value	strong strong	p1
 Ov020_FitsSlotLowAtkSummonOrMachine	3	value	strong strong	
-Ov020_FitsSlotMagicalArmShield	3	value	strong strong	p1
-Ov020_FitsSlotMagicalDimension	3	value	strong strong	p1
+Ov020_FitsSlotMagicArmShield	3	value	strong strong	p1
 Ov020_FitsSlotMagicalHats	3	value	strong strong	p1
 Ov020_FitsSlotMaliceDispersion	3	value	strong strong	
 Ov020_FitsSlotMaskOfDispel	3	value	strong strong	p1
@@ -1691,6 +1691,7 @@ Ov020_ListCardsForDeckSummonByExactId	2	?	strong unknown
 Ov020_ListCardsForDeckWarriorsUpToLevelFour	1	?	strong unknown	
 Ov020_ListCardsForDeckZombiesUpTo1200Def	1	?	strong unknown	
 Ov020_ListCardsForDeclaredDeckKind	3	void	strong likely	
+Ov020_ListCardsForDimensionMagic	3	?	strong unknown	
 Ov020_ListCardsForDinosaurHandSummon	3	?	strong unknown	
 Ov020_ListCardsForDirectFusionSummons	1	?	strong unknown	
 Ov020_ListCardsForDoubleAttack	3	?	strong unknown	
@@ -1714,7 +1715,7 @@ Ov020_ListCardsForGraveTraps	1	?	strong unknown
 Ov020_ListCardsForGraverobber	1	?	strong unknown	
 Ov020_ListCardsForHandOrFieldFusion	1	?	strong unknown	
 Ov020_ListCardsForHandSummonUpToLevelFour	3	?	strong unknown	
-Ov020_ListCardsForHiddenSoldiers	3	?	strong unknown	
+Ov020_ListCardsForHiddenSoldier	3	?	strong unknown	
 Ov020_ListCardsForHumanWaveTactics	1	?	strong unknown	
 Ov020_ListCardsForInsectImitation	3	?	strong unknown	
 Ov020_ListCardsForJadeInsectWhistle	1	?	strong unknown	
@@ -1724,7 +1725,6 @@ Ov020_ListCardsForLevelConversionLab	3	?	strong unknown
 Ov020_ListCardsForLevelFourHandSummon	3	?	strong unknown	
 Ov020_ListCardsForLightOrDarkGraveCost	3	?	strong unknown	
 Ov020_ListCardsForLightenTheLoad	3	?	strong unknown	
-Ov020_ListCardsForMagicalDimension	3	?	strong unknown	
 Ov020_ListCardsForMagicalHats	1	?	strong unknown	
 Ov020_ListCardsForMagicalScientist	1	?	strong unknown	
 Ov020_ListCardsForMagiciansCircle	1	?	strong unknown	
@@ -1982,6 +1982,7 @@ Ov020_ResolveDestroyUpToTwoTargets	1	value	strong strong	p1
 Ov020_ResolveDifferentDimensionCapsule	1	value	strong strong	p1
 Ov020_ResolveDiffusionWaveMotion	1	value	strong strong	p1
 Ov020_ResolveDimensionFusion	1	value	strong strong	p1
+Ov020_ResolveDimensionMagic	1	value	strong strong	p1
 Ov020_ResolveDimensionhole	1	value	strong strong	p1
 Ov020_ResolveDiscardDeclaredNameOrRandom	2	value	strong strong	p1
 Ov020_ResolveDiscardFromChosenHand	1	value	strong strong	p1
@@ -2004,7 +2005,6 @@ Ov020_ResolveEquipSelfFromGrave	1	value	strong strong	p1
 Ov020_ResolveEquipTarget	1	value	strong strong	p1
 Ov020_ResolveEquipTargetToSelf	1	value	strong strong	p1
 Ov020_ResolveExchange	1	value	strong strong	p1
-Ov020_ResolveExchangeOfTheSpirit	?	value	unknown strong	
 Ov020_ResolveExhaustingSpell	?	value	unknown strong	
 Ov020_ResolveExtraDeckChoiceToGraveOrRemove	1	value	strong strong	p1
 Ov020_ResolveFairyBox	1	value	strong strong	p1
@@ -2018,6 +2018,7 @@ Ov020_ResolveFlipFittingSlots	1	value	strong strong	p1
 Ov020_ResolveFoolishBurial	1	value	strong strong	p1
 Ov020_ResolveForcedRequisition	1	value	strong strong	p1
 Ov020_ResolveFormationUnion	1	value	strong strong	p1
+Ov020_ResolveFriendship	1	value	strong strong	p1
 Ov020_ResolveFrozenSoul	1	value	strong strong	p1
 Ov020_ResolveFuhRinKaZan	1	value	strong strong	p1
 Ov020_ResolveFusionSummon	1	value	strong strong	p1
@@ -2053,9 +2054,8 @@ Ov020_ResolveLinkSelfToBattleSlot	2	value	strong strong	p1
 Ov020_ResolveLinkTargetToActiveMonster	1	value	strong strong	p1
 Ov020_ResolveLinkTargetToSource	1	value	strong strong	p1
 Ov020_ResolveLittleWinguard	1	value	strong strong	p1
+Ov020_ResolveMagicArmShield	2	value	strong strong	p1
 Ov020_ResolveMagicDrain	2	value	strong strong	p1 p2
-Ov020_ResolveMagicalArmShield	2	value	strong strong	p1
-Ov020_ResolveMagicalDimension	1	value	strong strong	p1
 Ov020_ResolveMagicalHats	1	value	strong strong	p1
 Ov020_ResolveMagiciansCircle	1	value	strong strong	p1
 Ov020_ResolveMagiciansUnite	1	value	strong strong	p1
@@ -2129,6 +2129,7 @@ Ov020_ResolveReturnTargetToHand	1	value	strong strong	p1
 Ov020_ResolveRevealAndTestEffectMonster	1	value	strong strong	p1
 Ov020_ResolveRevealAndTestForDestruction	1	value	strong strong	p1
 Ov020_ResolveRevealHiddenCards	1	value	strong strong	p1
+Ov020_ResolveReversalOfGraves	?	value	unknown strong	
 Ov020_ResolveReversalQuiz	1	value	strong strong	p1
 Ov020_ResolveReverseTrap	1	value	strong strong	p1
 Ov020_ResolveRevivalJam	2	value	strong strong	p1
@@ -2230,7 +2231,6 @@ Ov020_ResolveUseAttackerAttackForLifePoints	1	value	strong strong	p1
 Ov020_ResolveVirusDestruction	1	value	strong strong	p1
 Ov020_ResolveWaboku	1	value	strong strong	p1
 Ov020_ResolveXingZhenHu	1	value	strong strong	p1
-Ov020_ResolveYuJoFriendship	1	value	strong strong	p1
 Ov020_ResolveZeroAttackerAttack	1	value	strong strong	p1
 Ov020_ReturnGraveCardToHandOrExtra	3	value	strong strong	p1 p3 max=3
 Ov020_ReturnSlotToDeck	3	value	strong strong	p1 max=3

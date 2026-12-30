@@ -6,7 +6,7 @@
 #include "game/ov020_activation_summon.h"
 
 /* After the opponent's Normal or Flip Summon: needs a hand card that can be listed. */
-int Ov020_CanActivateHiddenSoldiers(Ov020Effect *effect, Ov020Effect *context) {
+int Ov020_CanActivateHiddenSoldier(Ov020Effect *effect, Ov020Effect *context) {
     u32 i;
 
     if (effect->event == EVENT_NORMAL_SUMMON || effect->event == EVENT_FLIP_SUMMON) {

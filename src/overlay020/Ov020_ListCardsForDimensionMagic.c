@@ -6,7 +6,7 @@ extern int func_0202ab44(int card);
 extern int Card_IsSpecialSummonOnly(int card);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForMagicalDimension(int player, int unused, int index) {
+void Ov020_ListCardsForDimensionMagic(int player, int unused, int index) {
     int id = gOv020_Duel.players[player & 1].hand[index].id;
 
     if (Card_IsMonster(id) == 0) {

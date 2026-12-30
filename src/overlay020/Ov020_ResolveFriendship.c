@@ -12,7 +12,7 @@ extern void Ov020_FormatText(char *destination, int format, const char *replacem
 extern void Ov020_QueueShowHandCard(int player, int copy);
 extern void Ov020_QueueSetLifePoints(int player, int lifePoints);
 
-int Ov020_ResolveYuJoFriendship(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
+int Ov020_ResolveFriendship(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     char text[0x100];
     int handIndex;
     int lifePoints;

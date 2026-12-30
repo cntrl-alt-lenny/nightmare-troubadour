@@ -355,7 +355,7 @@ extern int Ov020_CanActivateHiddenBookOfSpell(Ov020Effect *effect, Ov020Effect *
 extern int Ov020_CanActivateMiracleRestoring(Ov020Effect *effect, Ov020Effect *previous);
 extern int Ov020_CanActivateListWithDiscard(Ov020Effect *effect, Ov020Effect *context);
 extern int Ov020_CanActivateOjamaTrio(Ov020Effect *effect, Ov020Effect *unusedContext);
-extern int Ov020_CanActivateJudgmentOfPharaoh(Ov020Effect *self, Ov020Effect *unusedContext);
+extern int Ov020_CanActivateJudgementOfPharaoh(Ov020Effect *self, Ov020Effect *unusedContext);
 extern int Ov020_CanActivateDiceReRoll(Ov020Effect *self, Ov020Effect *unusedContext);
 extern int Ov020_CanActivateWithTwoOrMoreListableCards(Ov020Effect *effect, Ov020Effect *unusedContext);
 extern int Ov020_CanActivateOnceIfNotAttacked(Ov020Effect *effect, Ov020Effect *previous);
@@ -402,7 +402,7 @@ extern int Ov020_ResolveApplyKindFourPlayerEffect(Ov020Effect *effect, Ov020Effe
 extern int Ov020_ResolveLifeAbsorbingMachine(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 extern int Ov020_ResolveApplyTurnPlayerEffect(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 extern int Ov020_ResolveDragonsGunfire(Ov020Effect *self, Ov020Effect *arg);
-extern int Ov020_ResolveExchangeOfTheSpirit(Ov020Effect *unusedEffect, Ov020Effect *unusedPrevious);
+extern int Ov020_ResolveReversalOfGraves(Ov020Effect *unusedEffect, Ov020Effect *unusedPrevious);
 extern int Ov020_ResolveBottomlessTrapHole(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 extern int Ov020_ResolveDropOff(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 extern int Ov020_ResolveSetSelfFaceDownDefence(Ov020Effect *effect, Ov020Effect *unusedPrevious);
@@ -429,7 +429,7 @@ extern int Ov020_ChooseFieldTargetForOptionOne(Ov020Effect *effect, Ov020Effect 
 extern int Ov020_ChooseUnionEquipTarget(Ov020Effect *effect, Ov020Effect *previous);
 extern int Ov020_CanActivateRitualSummon(Ov020Effect *effect, Ov020Effect *unusedContext);
 extern void Ov020_ListCardsForOpponentDeckTop(int player, int unusedEffectId, int unusedFilter);
-extern void Ov020_ListCardsForMagicalDimension(int player, int unused, int index);
+extern void Ov020_ListCardsForDimensionMagic(int player, int unused, int index);
 extern void Ov020_ListCardsForDinosaurHandSummon(int player, int unused, int index);
 extern void Ov020_ListCardsForLevelConversionLab(int player, int unusedCard, int handIndex);
 extern int Ov020_CanActivateNever(Ov020Effect *unusedEffect, Ov020Effect *unusedContext);

@@ -34,3 +34,4 @@ that also match here, with their names; then match the rest in rounds, until the
 
 - The repository has been public since 30 December 2026.
 - The names in [port-names.tsv](ledger/port-names.tsv) came from matching code and references in GX Spirit Caller.
+  Fifteen were changed since, to the card titles of this game.

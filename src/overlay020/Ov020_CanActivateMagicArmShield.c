@@ -3,7 +3,7 @@
 extern int Ov020_CountMonsters(int player);
 extern int Ov020_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 
-int Ov020_CanActivateMagicalArmShield(Ov020Effect *effect, Ov020Effect *unusedContext) {
+int Ov020_CanActivateMagicArmShield(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (effect->event != 0x12) {
         return 0;
     }

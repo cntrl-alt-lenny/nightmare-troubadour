@@ -11,7 +11,7 @@ int Ov020_FitsSlotDestroyOtherFaceUpSpellTrap(Ov020Effect *unusedEffect, int pla
 int Ov020_FitsSlotEquipTarget(Ov020Effect *effect, int player, int slot);
 int Ov020_FitsSlotExchangeControl(Ov020Effect *effect, int player, int slot);
 int Ov020_FitsSlotFaceUpGroupEffect(Ov020Effect *effect, int player, int slot);
-int Ov020_FitsSlotMagicalDimension(Ov020Effect *effect, int player, int slot);
+int Ov020_FitsSlotDimensionMagic(Ov020Effect *effect, int player, int slot);
 int Ov020_FitsSlotOpposingAffectedCard(Ov020Effect *effect, int player, int slot);
 int Ov020_FitsSlotOpposingFaceUpGroupEffect(Ov020Effect *effect, int player, int slot);
 int Ov020_FitsSlotOtherAffectedCard(Ov020Effect *effect, int player, int slot);

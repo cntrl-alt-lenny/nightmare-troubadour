@@ -5,7 +5,7 @@
 #include "game/types.h"
 #include "ov020_effect.h"
 
-int Ov020_ApplyCrushCardVirus(void);
+int Ov020_ApplyCrushCard(void);
 int Ov020_ApplyDeckDevastationVirus(void);
 /* On a remote turn, starting or ending a group can send a link message. */
 void Ov020_BeginEventGroup(void);

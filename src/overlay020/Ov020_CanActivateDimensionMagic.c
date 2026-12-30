@@ -10,7 +10,7 @@ enum { TYPE_SPELLCASTER = 18 };
 
 /* Needs a face-up Spellcaster and a hand card that can be listed. The list filter is the index of the
  * hand card to test. */
-int Ov020_CanActivateMagicalDimension(Ov020Effect *effect, Ov020Effect *unusedContext) {
+int Ov020_CanActivateDimensionMagic(Ov020Effect *effect, Ov020Effect *unusedContext) {
     u32 handIndex;
 
     if (!Ov020_CountFaceUpMonstersOfType(effect->player, TYPE_SPELLCASTER)) {

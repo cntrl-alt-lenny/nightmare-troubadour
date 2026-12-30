@@ -13,11 +13,11 @@ extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern int Ov020_TributeOwnSlot(int player, int slot);
 extern int Ov020_DestroySlot(Ov020Effect *effect, int player, int slot);
-extern int Ov020_FitsSlotMagicalDimension(Ov020Effect *effect, int player, int slot);
+extern int Ov020_FitsSlotDimensionMagic(Ov020Effect *effect, int player, int slot);
 extern int func_ov020_021fbca4(int player, int area, int filter);
 extern int Ov020_FitsSlotDestroyAllMonsters(Ov020Effect *effect, int player, int slot);
 
-int Ov020_ResolveMagicalDimension(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
+int Ov020_ResolveDimensionMagic(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     u32 i;
     u32 count;
 
@@ -39,7 +39,7 @@ int Ov020_ResolveMagicalDimension(Ov020Effect *effect, Ov020Effect *unusedPrevio
         return 0;
     case 0x7f:
         Ov020_ShowPrompt(effect->player, 0x12);
-        func_ov020_0222c508(Ov020_FitsSlotMagicalDimension);
+        func_ov020_0222c508(Ov020_FitsSlotDimensionMagic);
         return 0x7e;
     case 0x7e:
         if (Ov020_IsTargetPicked() == 0) {

@@ -9,7 +9,7 @@
 #include "game/ov020_queue.h"
 #include "game/ov020_slot_effects.h"
 
-int Ov020_ApplyCrushCardVirus(void) {
+int Ov020_ApplyCrushCard(void) {
     int changed = 0;
     int player;
     u32 nodeIndex;

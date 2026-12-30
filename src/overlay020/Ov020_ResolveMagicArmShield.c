@@ -10,7 +10,7 @@ extern int func_ov020_021c2248(int player, int slot, int mode);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov020_RequestDamageStep(int arg0);
 
-int Ov020_ResolveMagicalArmShield(Ov020Effect *effect, Ov020Effect *previous) {
+int Ov020_ResolveMagicArmShield(Ov020Effect *effect, Ov020Effect *previous) {
     u16 owner;
     int destination;
     int target = Ov020_GetTargetSlot(effect, 0);

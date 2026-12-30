@@ -5,7 +5,7 @@ extern int func_ov020_021c0274(int player, int slot);
  * the parameter list is left empty because the two do not agree. */
 extern int Ov020_CanChangeControl(int player, int slot, int unused);
 
-int Ov020_FitsSlotMagicalArmShield(Ov020Effect *effect, int player, int slot) {
+int Ov020_FitsSlotMagicArmShield(Ov020Effect *effect, int player, int slot) {
     if (slot >= 5) {
         return 0;
     }

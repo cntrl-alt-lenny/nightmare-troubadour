@@ -1,7 +1,7 @@
 #include <nitro/os_thread.h>
 
-extern int gWirelessTimer;
+extern int gWirelessActivity;
 
 BOOL Wireless_HasActivity(void) {
-    return gWirelessTimer > 0;
+    return gWirelessActivity > 0;
 }
