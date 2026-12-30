@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import io
+import os
 import sys
 import tempfile
 import unittest
@@ -1236,6 +1237,51 @@ class TestFunctionProgress(unittest.TestCase):
             self.assertEqual(json.loads(out.getvalue()), {
                 "total_functions": 8, "named_functions": 6, "without_placeholders": 1,
             })
+
+
+class TestOldReport(unittest.TestCase):
+    """`ninja report` is no part of the gate, so its file may be from another day."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        arm9 = self.root / "config/eur/arm9"
+        for path, text in (
+            (arm9 / "delinks.txt", "    .text start:0x0 end:0x40 kind:code align:32\n\n"
+                                   "libs/a.c:\n    complete\n    .text start:0x0 end:0x10\n"),
+            (arm9 / "symbols.txt", "f kind:function(arm,size=0x10) addr:0x0\n"),
+            (self.root / "libs/a.c", "int f(void);\n"),
+            (self.root / "build/eur/report.json", '{"measures": {"total_code": 999999, "matched_code": 999999}}'),
+        ):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+            os.utime(path, (1000, 1000))
+        os.utime(self.root / "build/eur/report.json", (2000, 2000))
+
+    def total(self) -> tuple[int, str]:
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(progress_module, "ROOT", self.root), \
+                mock.patch.object(sys, "argv", ["progress.py", "--version", "eur", "--json"]), \
+                redirect_stdout(out), redirect_stderr(err):
+            self.assertEqual(progress_module.main(), 0)
+        return int(json.loads(out.getvalue())["measures"]["total_code"]), err.getvalue()
+
+    def test_a_current_report_is_used(self):
+        self.assertEqual(self.total(), (999999, ""))
+
+    def test_an_older_report_is_not(self):
+        for name in ("config/eur/arm9/delinks.txt", "config/eur/arm9/symbols.txt", "libs/a.c"):
+            with self.subTest(name):
+                os.utime(self.root / name, (3000, 3000))
+                total, note = self.total()
+                self.assertEqual(total, 0x40)
+                self.assertIn(f"older than {name}", note)
+                os.utime(self.root / name, (1000, 1000))
+
+    def test_a_report_about_a_source_that_is_gone_is_not(self):
+        (self.root / "libs/a.c").unlink()
+        self.assertEqual(self.total()[0], 0x40)
 
 
 class TestProgressMainFailClosed(unittest.TestCase):

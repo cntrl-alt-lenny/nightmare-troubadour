@@ -664,6 +664,12 @@ def add_tool_downloads(n: ninja_syntax.Writer):
             variables={"tool": download.tool, "tag": download.tag, "path": download.path},
         )
         n.newline()
+    # What the ROM needs. gate3.py asks for it before it builds several regions at once, so that
+    # no two of them download into the same place.
+    needed = [d.outputs for d in tool_downloads() if d.tool != "objdiff"]
+    n.build(outputs="downloads", rule="phony",
+            inputs=[o for outputs in needed for o in ([outputs] if isinstance(outputs, (str, Path)) else outputs)])
+    n.newline()
 
 
 def add_extract_build(n: ninja_syntax.Writer, project: Project):

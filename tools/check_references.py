@@ -36,6 +36,11 @@ its checks), a built `base + offset` equals the original's inner label at that
 same address. Every other wrong-target is unchanged, a listed object that no
 reference needs is a failure, and `--list` prints each reference accepted so.
 
+The check also reads the functions of each built object: at each address of the unit's
+ranges it must have the function name that `symbols.txt` has there, no more and no fewer
+functions. A function that nothing refers to has no other proof of its name. There is no
+baseline for these.
+
 Existing differences are listed in `tools/reference_baseline.txt`, ONE LINE PER
 DIFFERENCE (format 2, `tools/baseline_file.py`): `region<TAB>unit<TAB>kind<TAB>detail`,
 the detail naming the section offset and both relocations. The check fails on a
@@ -66,7 +71,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baseline_file  # noqa: E402
 import proven_objects  # noqa: E402
-from progress import parse_delinks_file  # noqa: E402
+from parsers import parse_delinks_file, parse_symbols_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = Path("tools") / "reference_baseline.txt"
@@ -265,6 +270,10 @@ def check_region(root: Path, region: str) -> tuple[list[Difference], list[str]]:
     diffs: list[Difference] = []
     problems: list[str] = []
     for unit in built_units(root, region):
+        if not (root / unit).is_file():
+            # An object without its source is left over from an earlier build and proves nothing.
+            problems.append(f"[{region}] {unit}: delinks.txt names it, but the source is missing")
+            continue
         rel = Path(unit).with_suffix(".o")
         original_path, built_path = build / "delinks" / rel, build / rel
         if not original_path.is_file() or not built_path.is_file():
@@ -276,6 +285,50 @@ def check_region(root: Path, region: str) -> tuple[list[Difference], list[str]]:
         except (ElfError, struct.error, IndexError) as exc:
             problems.append(f"[{region}] {unit}: unreadable object ({exc})")
     return diffs, problems
+
+
+def wrong_names(ranges: list[tuple[str, int, int]], known: dict[int, set[str]], built: ObjectRelocs) -> list[str]:
+    """Where the functions of one built unit are not those of symbols.txt.
+
+    `ranges` are the (section, start, end) of the unit in delinks.txt, `known` the function
+    names at each address of its module.
+    """
+    starts = {section: start for section, start, _end in ranges}
+    found: dict[int, set[str]] = {}
+    problems = []
+    for section, functions in built.functions.items():
+        for offset, _end, name in functions:
+            if section in starts:
+                found.setdefault(starts[section] + (offset & ~1), set()).add(name)  # bit 0: Thumb
+            else:
+                problems.append(f"{name} is in {section}, which delinks.txt does not give this unit")
+    expected = {address: names for address, names in known.items()
+                if any(start <= address < end for _section, start, end in ranges)}
+    for address in sorted(expected.keys() | found.keys()):
+        ours, theirs = found.get(address, set()), expected.get(address, set())
+        if ours != theirs:
+            problems.append(f"at {address:#010x} the build has {', '.join(sorted(ours)) or 'no function'}, "
+                            f"symbols.txt {', '.join(sorted(theirs)) or 'no function'}")
+    return problems
+
+
+def check_names(root: Path, region: str) -> list[str]:
+    """wrong_names() for every unit whose object is there; check_region() reports the others."""
+    problems = []
+    for delinks in sorted((root / "config" / region).rglob("delinks.txt")):
+        units = [tu for tu in parse_delinks_file(delinks)[1] if tu["source"].endswith(SOURCE_SUFFIXES)]
+        if not units:
+            continue
+        known: dict[int, set[str]] = {}
+        for symbol in parse_symbols_file(delinks.with_name("symbols.txt"), delinks.parent.name):
+            if symbol.is_function:
+                known.setdefault(symbol.addr, set()).add(symbol.name)
+        for tu in units:
+            path = root / "build" / region / Path(tu["source"]).with_suffix(".o")
+            if path.is_file():
+                problems += [f"[{region}] {tu['source']}: wrong-name: {problem}"
+                             for problem in wrong_names(tu["sections"], known, read_object(path))]
+    return problems
 
 
 def load_baseline(path: Path, regions: tuple[str, ...]) -> set[tuple[str, ...]]:
@@ -365,6 +418,10 @@ def main(argv: list[str] | None = None) -> int:
     print(f"check_references: {', '.join(regions)}: {len(units)} units compared; "
           + ", ".join(f"{k} {per_kind.get(k, 0)}" for k in KINDS)
           + f" (baseline entries {len(baseline)})")
+    names = [problem for region in regions for problem in check_names(root, region)]
+    for problem in names:
+        print(f"  {problem}")
+    print(f"  function names against symbols.txt: {len(names)} wrong")
     described = {d.key(): d for d in diffs}
     for key in new:
         print(f"  NEW: {described[key].describe()}")
@@ -377,7 +434,7 @@ def main(argv: list[str] | None = None) -> int:
               f"{len(accepted)} references accepted as base + offset")
     for r, base in unused:
         print(f"  UNUSED: [{r}] {base} in {proven_objects.FILE_NAME} - no reference needs it, delete the line")
-    if new or stale or unused:
+    if new or stale or unused or names:
         print("check_references: FAIL")
         return 1
     print("check_references: OK")

@@ -288,6 +288,13 @@ class TestCheckOrphanExterns(unittest.TestCase):
 
 
 class TestCheckMissingTuSources(unittest.TestCase):
+    def test_missing_library_source_flagged(self):
+        with tempfile.TemporaryDirectory() as td:
+            config = Path(td) / "config" / "eur"
+            _write(config, "arm9/delinks.txt", ".text start:0x100 end:0x200 kind:code align:4\n\n"
+                   "libs/nitro/nonexistent_file.c:\n    .text start:0x100 end:0x200\n")
+            self.assertEqual([i.path for i in check_missing_tu_sources(config)], ["libs/nitro/nonexistent_file.c"])
+
     def test_missing_source_flagged(self):
         # delinks.txt claims a TU but the .c file doesn't exist.
         # Uses absolute ROOT-relative paths to match the tool's

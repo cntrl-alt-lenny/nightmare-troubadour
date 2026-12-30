@@ -38,6 +38,57 @@ class _Base(unittest.TestCase):
         return cc.resolve_contexts(cc.load_workflows(self.dir))
 
 
+class TestTheRequiredJobIsReal(_Base):
+    """The real workflow, changed so that it would report green without checking."""
+
+    def problems(self, change) -> list[str]:
+        docs = cc.load_workflows()
+        change(docs["checks.yml"], docs["checks.yml"]["jobs"]["checks"])
+        required = cc.load_contract()
+        return cc.check(required, cc.resolve_contexts(docs)) + cc.missing_essentials(required, docs)
+
+    def step(self, job: dict, text: str) -> dict:
+        return next(step for step in job["steps"] if text in str(step.get("run")))
+
+    def test_as_it_is(self):
+        self.assertEqual(self.problems(lambda doc, job: None), [])
+
+    def test_a_job_that_may_be_skipped_or_ignored(self):
+        for key, value in (("if", "false"), ("if", "${{ github.actor == 'x' }}"), ("needs", ["other"]),
+                           ("continue-on-error", True)):
+            with self.subTest(key=key, value=value):
+                self.assertIn(key, " ".join(self.problems(lambda doc, job, k=key, v=value: job.update({k: v}))))
+
+    def test_only_some_events(self):
+        for types in (["closed"], "opened", ["opened", "reopened"]):
+            with self.subTest(types):
+                self.assertTrue(self.problems(
+                    lambda doc, job, t=types: doc[True].update(pull_request={"types": t})))
+        self.assertEqual(self.problems(lambda doc, job: doc[True].update(
+            pull_request={"types": ["opened", "synchronize", "reopened", "ready_for_review"]})), [])
+
+    def test_a_job_that_does_nothing(self):
+        found = self.problems(lambda doc, job: job.update(steps=[{"run": "true"}]))
+        self.assertEqual(len(found), len(cc.ESSENTIAL))
+
+    def test_each_essential_command_is_missed(self):
+        for command in cc.ESSENTIAL:
+            def remove(doc, job, script=command.removeprefix("npx --yes ").split(" --")[0]):
+                step = self.step(job, script)
+                step["run"] = step["run"].replace(script, "echo")
+            with self.subTest(command):
+                self.assertTrue(any(repr(command) in p for p in self.problems(remove)))
+
+    def test_a_step_that_cannot_fail_the_job_does_not_count(self):
+        for change in ({"continue-on-error": True}, {"if": "false"}, {"if": "${{ failure() }}"},
+                       {"run": "python -m pytest -q tests || true"}, {"run": "python -m pytest -q tests | tail -1"},
+                       {"run": "python -m pytest -q tests ; true"}, {"run": "# python -m pytest -q tests"}):
+            with self.subTest(change):
+                found = self.problems(lambda doc, job, c=change: self.step(job, "pytest").update(c))
+                self.assertEqual(len(found), 1, found)
+                self.assertIn("pytest", found[0])
+
+
 class TestFilterDetection(_Base):
     def test_paths_filtered_required_check_is_an_error(self):
         # PR #1365 regression anchor. A required check whose workflow is

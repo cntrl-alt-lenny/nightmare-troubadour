@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Add one row to docs/ledger/attempts.tsv: a function that matched, or a try that did not.
+"""Add one row to docs/ledger/attempts.tsv: a try that did not match.
 
-    python tools/record_attempt.py func_02001234 --result shipped --brief round-1
     python tools/record_attempt.py ov003:0x02260000 --result parked --pct 96.4 \\
         --why reg-alloc --shape loop --tries 12 --brief round-1
+
+A match needs no row: its source file and its range in delinks.txt say it. `--result shipped`
+is only for correcting an earlier row, and is refused unless both are there.
 
 The function is a name from config/eur, or module:address. Address, module and size come from
 symbols.txt; the compiler is the default of tools/compilers.py for ARM or Thumb unless --cc
@@ -19,7 +21,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from compilers import COMPILERS  # noqa: E402
 from parsers import Symbol, parse_symbols_file  # noqa: E402
-from validate_attempts import FIELDS, LEDGER, RESULTS, ROOT, UNKNOWN, row_errors  # noqa: E402
+from validate_attempts import (  # noqa: E402
+    FIELDS,
+    LEDGER,
+    RESULTS,
+    ROOT,
+    UNKNOWN,
+    matched_functions,
+    row_errors,
+)
 
 
 def find_function(root: Path, name: str) -> Symbol:
@@ -49,7 +59,8 @@ def record(root: Path, name: str, *, result: str, percent: str | None = None, co
     ), strict=True))
     if any(set(value) & set('\t\r\n') for value in row.values()):
         raise ValueError("a tab or a line break in a field")
-    if errors := row_errors(row, {(symbol.module, row["addr"]): symbol.size}):
+    matched = matched_functions(root) if result == "shipped" else set()
+    if errors := row_errors(row, {(symbol.module, row["addr"]): symbol.size}, matched=matched):
         raise ValueError("; ".join(errors))
     path = root / LEDGER
     if path.read_text(encoding="utf-8").splitlines()[:1] != ["\t".join(FIELDS)]:

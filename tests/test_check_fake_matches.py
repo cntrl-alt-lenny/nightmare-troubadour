@@ -5,15 +5,17 @@ from __future__ import annotations
 
 import contextlib
 import io
+import struct
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 _TOOLS = Path(__file__).resolve().parent.parent / "tools"
-sys.path.insert(0, str(_TOOLS))
+sys.path[:0] = [str(_TOOLS), str(_TOOLS.parent)]
 
 import check_fake_matches as cfm  # noqa: E402
+from tests.test_check_references import make_elf  # noqa: E402
 
 BAD = {
     "raw-data-directive": (
@@ -91,6 +93,54 @@ class TestRules(unittest.TestCase):
     def test_findings_carry_the_source_line(self):
         [finding] = [f for f in cfm.scan_source("x.c", BAD["volatile-local"])]
         self.assertEqual((finding.line, finding.text), (2, "volatile int spill;"))
+
+
+class TestDataThatRuns(unittest.TestCase):
+    """A `$d` word may be loaded, but the code around it may not run it."""
+
+    def words(self, words, marks, kind="I", **options):
+        text = struct.pack(f"<{len(words)}{kind}", *words)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "a.o"
+            path.write_bytes(make_elf(options.pop("relocs", []), text=text, marks=marks, **options))
+            return [offset for _section, offset in cfm.data_words_in_code(path)]
+
+    LOAD = 0xE59F0000     # ldr r0, [pc, #0]: the word two further on
+    RETURN = 0xE12FFF1E   # bx lr
+
+    def test_a_loaded_word_that_is_the_next_instruction(self):
+        # ldr r0, [pc, #-4] loads the word behind it, which is a `bx lr` written as a number.
+        self.assertEqual(self.words([0xE51F0004, self.RETURN], [(0, "$a"), (4, "$d")]), [4])
+
+    def test_honest_pools(self):
+        for last in (self.RETURN, 0xE8BD8010, 0xEA000000, 0xE1A0F00E, 0xE49DF004, 0xE08FF001):
+            with self.subTest(hex(last)):
+                self.assertEqual(self.words([self.LOAD, last, 7], [(0, "$a"), (8, "$d")]), [])
+
+    def test_code_that_goes_on_into_its_pool(self):
+        # a conditional return, a call, a compare, msr cpsr
+        for last in (0x012FFF1E, 0xEB000000, 0xE3500000, 0xE129F000):
+            with self.subTest(hex(last)):
+                self.assertEqual(self.words([self.LOAD, last, self.RETURN], [(0, "$a"), (8, "$d")]), [8])
+
+    def test_a_branch_into_the_pool(self):
+        load = 0xE59F0004  # of the word at 12
+        marks = [(0, "$a"), (12, "$d")]
+        self.assertEqual(self.words([load, 0x0AFFFFFF, self.RETURN, self.RETURN], marks), [])    # beq to 8
+        self.assertEqual(self.words([load, 0x0A000000, self.RETURN, self.RETURN], marks), [12])  # beq to 12
+        self.assertEqual(self.words([load, 0x0A000000, self.RETURN, 7], marks, relocs=[(4, 1, "g")]), [])
+
+    def test_a_function_that_begins_in_data(self):
+        self.assertEqual(self.words([self.LOAD, self.RETURN, self.RETURN], [(0, "$a"), (8, "$d")],
+                                    functions=[("f", 0, 8), ("g", 8, 4)]), [8])
+
+    def test_thumb(self):
+        load, back, nop = 0x4800, 0x4770, 0x46C0  # ldr r0, [pc, #0] / bx lr / padding
+        marks = [(0, "$t"), (4, "$d")]
+        self.assertEqual(self.words([load, back, 7, 0], marks, "H"), [])
+        self.assertEqual(self.words([load, nop, back, nop], marks, "H"), [4])
+        self.assertEqual(self.words([load, 0xD000, back, nop], marks, "H"), [4])
+        self.assertEqual(self.words([0x4801, back, nop, nop, 7, 0], [(0, "$t"), (8, "$d")], "H"), [])
 
 
 class TestTree(unittest.TestCase):
