@@ -496,6 +496,10 @@ src/main/func_020085dc.c:
     complete
     .text start:0x020085dc end:0x02008664
 
+src/main/func_02009154.c:
+    complete
+    .text start:0x02009154 end:0x02009190
+
 src/main/func_02009190.c:
     complete
     .text start:0x02009190 end:0x020091c8
@@ -1336,6 +1340,10 @@ src/main/func_020191d8.c:
     complete
     .text start:0x020191d8 end:0x02019208
 
+src/main/func_02019208.c:
+    complete
+    .text start:0x02019208 end:0x02019240
+
 src/main/func_020192dc.c:
     complete
     .text start:0x020192dc end:0x020192f8
@@ -1383,6 +1391,10 @@ src/main/func_020199b0.c:
 src/main/func_020199d4.c:
     complete
     .text start:0x020199d4 end:0x020199fc
+
+src/main/func_020199fc.c:
+    complete
+    .text start:0x020199fc end:0x02019a28
 
 src/main/func_02019a28.c:
     complete
@@ -2016,6 +2028,10 @@ src/main/func_0201ed7c.c:
     complete
     .text start:0x0201ed7c end:0x0201eda0
 
+src/main/func_0201eda0.c:
+    complete
+    .text start:0x0201eda0 end:0x0201edb0
+
 src/main/func_0201edb0.c:
     complete
     .text start:0x0201edb0 end:0x0201edf0
@@ -2348,6 +2364,10 @@ src/main/func_0202522c.c:
     complete
     .text start:0x0202522c end:0x02025240
 
+src/main/func_020252d8.c:
+    complete
+    .text start:0x020252d8 end:0x020253c8
+
 src/main/func_020253c8.c:
     complete
     .text start:0x020253c8 end:0x0202542c
@@ -2455,6 +2475,10 @@ src/main/func_02026d68.c:
 src/main/func_02026d90.c:
     complete
     .text start:0x02026d90 end:0x02026db4
+
+src/main/func_02026db4.c:
+    complete
+    .text start:0x02026db4 end:0x02026e80
 
 src/main/func_02026e80.c:
     complete
@@ -3699,6 +3723,10 @@ src/main/bindMdlPltt_Internal_.c:
 src/main/func_02036c2c.c:
     complete
     .text start:0x02036c2c end:0x02036c94
+
+src/main/func_02036c94.c:
+    complete
+    .text start:0x02036c94 end:0x02036d08
 
 src/main/NNS_G3dBindMdlTex.c:
     complete
