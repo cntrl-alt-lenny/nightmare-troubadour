@@ -21,8 +21,8 @@ Only `.text start:` lines that sit inside a `src/...:` or `libs/...:` source blo
 the module's top-of-file section headers (`.text/.rodata/...`) are ignored.
 
 Usage:
-    python3.13 tools/check_delink_dupes.py                 # scan all config/**/delinks.txt
-    python3.13 tools/check_delink_dupes.py path/to/delinks.txt ...   # specific files
+    python tools/check_delink_dupes.py                 # scan all config/**/delinks.txt
+    python tools/check_delink_dupes.py path/to/delinks.txt ...   # specific files
 
 Exit codes:
     0   no duplicate .text addresses
@@ -34,6 +34,9 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from parsers import no_source_yet  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 _FILE_RE = re.compile(r"^((?:src|libs)/\S+):\s*$")
@@ -92,6 +95,9 @@ def main(argv: list[str]) -> int:
             print(f"DUPLICATE .text {addr} in {rel}:")
             for f in sorted(set(files)):
                 print(f"    {f}")
+    if not claims and not args and all(no_source_yet(ROOT, region) for region in ("eur", "usa", "jpn")):
+        print(f"check_delink_dupes: OK ({len(paths)} delinks.txt, no source yet)")
+        return 0
     if not claims:
         print(
             "check_delink_dupes: no source-block .text claims found — "

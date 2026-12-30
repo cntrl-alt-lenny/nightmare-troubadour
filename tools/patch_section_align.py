@@ -557,8 +557,7 @@ def main() -> int:
              "--source-path, the patcher looks up the intended "
              "`.text` slot size for the TU and suppresses "
              "false-positive trims when mwasm emitted exactly that "
-             "many bytes (literal-tail case — see "
-             "docs/research/first-wave-wall-literal-tail-trim.md).",
+             "many bytes (literal-tail case).",
     )
     ap.add_argument(
         "--source-path", type=str, default=None,

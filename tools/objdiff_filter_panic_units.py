@@ -419,8 +419,7 @@ def filter_objdiff_json(
             reasons.append((
                 unit.get("name", "?"),
                 ".text exists but no symbol covers it — "
-                "upstream objdiff-cli ARM crash trigger "
-                "(see docs/research/objdiff-arm-crash-workaround.md)",
+                "upstream objdiff-cli ARM crash trigger",
             ))
             continue
         kept_units.append(unit)

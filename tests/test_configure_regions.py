@@ -131,9 +131,15 @@ class TestIsRegionSourceExcluded(unittest.TestCase):
                 message = err.getvalue()
         finally:
             configure.orig_path = old_orig_path
-        self.assertIn("AYXP", message)
-        self.assertNotIn("AYXE", message)
+        self.assertIn("AYGP", message)
+        self.assertNotIn("AYGE", message)
         self.assertIn(configure.BASEROM_SHA1["eur"], message)
+
+
+class TestLibrarySourceFolder(unittest.TestCase):
+    def test_a_src_folder_inside_a_library_is_for_every_region(self):
+        for region in configure.KNOWN_REGIONS:
+            self.assertFalse(configure._is_region_source_excluded(Path("libs/nitro/src/mi.c"), region))
 
 
 class TestGetCCppFilesRegion(unittest.TestCase):

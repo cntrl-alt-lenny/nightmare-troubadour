@@ -127,7 +127,8 @@ def _tree(files: dict[str, bytes]) -> Tree:
     for path, content in files.items():
         m = _CONFIG_RE.fullmatch(path)
         if not m:
-            if path == "config/.gitkeep":
+            # Not dsd's: config/pairs.tsv is our own table (tools/pair_regions.py).
+            if path in ("config/.gitkeep", "config/pairs.tsv"):
                 continue
             raise ConfigError(f"{path}: a file this check does not know")
         if path.endswith(("symbols.txt", "delinks.txt", "config.yaml")):

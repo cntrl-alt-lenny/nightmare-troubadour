@@ -4,9 +4,29 @@
     .data       start:0x02067c00 end:0x02093dc0 kind:data align:32
     .bss        start:0x02093dc0 end:0x021b6420 kind:bss align:32
 
+src/main/AutoloadCallback.c:
+    complete
+    .text start:0x02000a10 end:0x02000a14
+
+src/main/func_02000afc.c:
+    complete
+    .text start:0x02000afc end:0x02000b00
+
+src/main/main.c:
+    complete
+    .text start:0x02000b24 end:0x02000b40
+
 src/main/Text_GetWidthWithSpaces.c:
     complete
     .text start:0x02000cf4 end:0x02000d5c
+
+src/main/func_020012b8.c:
+    complete
+    .text start:0x020012b8 end:0x020012ec
+
+src/main/func_020012ec.c:
+    complete
+    .text start:0x020012ec end:0x02001320
 
 src/main/Text_DrawWithOutline.c:
     complete
@@ -15,6 +35,10 @@ src/main/Text_DrawWithOutline.c:
 src/main/Text_DrawMixed4bpp.c:
     complete
     .text start:0x02001664 end:0x02001698
+
+src/main/func_02001698.c:
+    complete
+    .text start:0x02001698 end:0x020016cc
 
 src/main/Text_Draw.c:
     complete
@@ -55,6 +79,10 @@ src/main/Text_IsFull.c:
 src/main/Text_IsFinished.c:
     complete
     .text start:0x020059a4 end:0x020059d0
+
+src/main/func_020059d0.c:
+    complete
+    .text start:0x020059d0 end:0x020059d8
 
 src/main/Text_StartTyping.c:
     complete
@@ -120,6 +148,22 @@ src/main/File_Exists.c:
     complete
     .text start:0x020070d0 end:0x02007110
 
+src/main/func_020075e4.c:
+    complete
+    .text start:0x020075e4 end:0x02007610
+
+src/main/func_02007610.c:
+    complete
+    .text start:0x02007610 end:0x0200761c
+
+src/main/func_02007704.c:
+    complete
+    .text start:0x02007704 end:0x02007720
+
+src/main/func_02007720.c:
+    complete
+    .text start:0x02007720 end:0x02007754
+
 src/main/Recipe_Delete.c:
     complete
     .text start:0x02007810 end:0x0200787c
@@ -128,9 +172,25 @@ src/main/Recipe_Save.c:
     complete
     .text start:0x020078e0 end:0x02007944
 
+src/main/func_02007cc0.c:
+    complete
+    .text start:0x02007cc0 end:0x02007cd0
+
+src/main/func_02007cd0.c:
+    complete
+    .text start:0x02007cd0 end:0x02007d04
+
+src/main/func_02007e48.c:
+    complete
+    .text start:0x02007e48 end:0x02007e64
+
 src/main/Recipe_DoNothing.c:
     complete
     .text start:0x02007ef4 end:0x02007ef8
+
+src/main/func_020091d8.c:
+    complete
+    .text start:0x020091d8 end:0x020091e4
 
 src/main/Scene_RequestByMode.c:
     complete
@@ -163,6 +223,10 @@ src/main/Object3d_CopyDisplayLists.c:
 src/main/Object3d_CopyMaterials.c:
     complete
     .text start:0x0200e7f0 end:0x0200e824
+
+src/main/func_0200ed30.c:
+    complete
+    .text start:0x0200ed30 end:0x0200ed34
 
 src/main/TextureVram_FindTextureSpace.c:
     complete
@@ -227,6 +291,34 @@ src/main/Object3d_ShiftMatrixBasis.c:
 src/main/Object3d_SetIdentityMatrix.c:
     complete
     .text start:0x02010d48 end:0x02010d84
+
+src/main/func_02012c0c.c:
+    complete
+    .text start:0x02012c0c end:0x02012c1c
+
+src/main/func_02012c3c.c:
+    complete
+    .text start:0x02012c3c end:0x02012c4c
+
+src/main/func_02012ef4.c:
+    complete
+    .text start:0x02012ef4 end:0x02012f04
+
+src/main/func_02012fd8.c:
+    complete
+    .text start:0x02012fd8 end:0x02012ff4
+
+src/main/func_02012ff4.c:
+    complete
+    .text start:0x02012ff4 end:0x02013010
+
+src/main/func_02013010.c:
+    complete
+    .text start:0x02013010 end:0x0201302c
+
+src/main/func_02019af8.c:
+    complete
+    .text start:0x02019af8 end:0x02019b04
 
 src/main/Wireless_Shutdown.c:
     complete
@@ -379,6 +471,10 @@ src/main/CellAnimation_SetActive.c:
 src/main/CellAnimation_IsPlaying.c:
     complete
     .text start:0x0201c2f0 end:0x0201c2f8
+
+src/main/func_0201c2f8.c:
+    complete
+    .text start:0x0201c2f8 end:0x0201c2fc
 
 src/main/Wh_SetGameInfo.c:
     complete
@@ -588,6 +684,10 @@ src/main/ScriptPlayer_PauseUpdates.c:
     complete
     .text start:0x0201ef74 end:0x0201efbc
 
+src/main/ScriptPlayer_GetOption.c:
+    complete
+    .text start:0x0201f228 end:0x0201f238
+
 src/main/ScriptPlayer_Draw.c:
     complete
     .text start:0x0201f24c end:0x0201f28c
@@ -611,6 +711,10 @@ src/main/ScriptObject_ReadOperand.c:
 src/main/ScriptObject_Compare.c:
     complete
     .text start:0x0202003c end:0x0202010c
+
+src/main/func_020202a8.c:
+    complete
+    .text start:0x020202a8 end:0x020202b8
 
 src/main/ScriptObject_GetValue.c:
     complete
@@ -651,6 +755,10 @@ src/main/Script_ReleaseCamera.c:
 src/main/Script_ResetLights.c:
     complete
     .text start:0x020216f4 end:0x020217b8
+
+src/main/func_02022ef0.c:
+    complete
+    .text start:0x02022ef0 end:0x02022ef8
 
 src/main/Script_SendSpriteLists.c:
     complete
@@ -867,6 +975,38 @@ src/main/Sound_LoadBank.c:
 src/main/Sound_LoadBankWaveArchives.c:
     complete
     .text start:0x0202fd70 end:0x0202fe44
+
+src/main/func_0202fe44.c:
+    complete
+    .text start:0x0202fe44 end:0x0202fe50
+
+src/main/func_0203130c.c:
+    complete
+    .text start:0x0203130c end:0x020313ac
+
+src/main/func_02031418.c:
+    complete
+    .text start:0x02031418 end:0x020314e4
+
+src/main/func_02031558.c:
+    complete
+    .text start:0x02031558 end:0x020315ec
+
+src/main/func_020315ec.c:
+    complete
+    .text start:0x020315ec end:0x02031688
+
+src/main/func_02031958.c:
+    complete
+    .text start:0x02031958 end:0x02031a38
+
+src/main/func_02032130.c:
+    complete
+    .text start:0x02032130 end:0x020321c8
+
+src/main/func_020321c8.c:
+    complete
+    .text start:0x020321c8 end:0x02032268
 
 src/main/Sound_FillStreamBuffer.c:
     complete
@@ -2040,6 +2180,10 @@ src/main/FX_Atan2Idx.c:
     complete
     .text start:0x020432a0 end:0x02043474
 
+src/main/func_02043474.c:
+    complete
+    .text start:0x02043474 end:0x02043478
+
 src/main/GXx_SetMasterBrightness_.c:
     complete
     .text start:0x02043478 end:0x020434a4
@@ -2520,6 +2664,10 @@ src/main/OSi_IrqHandlerDma0.c:
     complete
     .text start:0x02047180 end:0x02047190
 
+src/main/func_0204722c.c:
+    complete
+    .text start:0x0204722c end:0x02047230
+
 src/main/OS_ResetRequestIrqMask.c:
     complete
     .text start:0x02047230 end:0x02047264
@@ -2619,6 +2767,14 @@ src/main/string_fill_char.c:
 libs/nitro/string_put_char.c:
     complete
     .text start:0x020482b4 end:0x020482e0
+
+src/main/func_02048328.c:
+    complete
+    .text start:0x02048328 end:0x02048334
+
+src/main/func_020483a4.c:
+    complete
+    .text start:0x020483a4 end:0x020483ac
 
 src/main/OS_WakeupThreadDirect.c:
     complete
@@ -3352,6 +3508,10 @@ src/main/CARD_IsEnabled.c:
     complete
     .text start:0x02051a00 end:0x02051a10
 
+src/main/func_02052468.c:
+    complete
+    .text start:0x02052468 end:0x02052474
+
 src/main/CARDi_SetRomOp.c:
     complete
     .text start:0x020528f0 end:0x02052990
@@ -3568,6 +3728,10 @@ src/main/Runtime_AbsoluteDouble.c:
     complete
     .text start:0x0205be88 end:0x0205beac
 
+src/main/func_0205c250.c:
+    complete
+    .text start:0x0205c250 end:0x0205c25c
+
 src/main/__num2dec.c:
     complete
     .text start:0x0205c9b0 end:0x0205ca78
@@ -3588,9 +3752,17 @@ src/main/__rounddec.c:
     complete
     .text start:0x0205d8c0 end:0x0205d924
 
+src/main/func_0205d970.c:
+    complete
+    .text start:0x0205d970 end:0x0205d974
+
 src/main/__must_round.c:
     complete
     .text start:0x0205d974 end:0x0205d9e4
+
+src/main/func_020608bc.c:
+    complete
+    .text start:0x020608bc end:0x020608c0
 
 src/main/__call_static_initializers.c:
     complete

@@ -1,0 +1,22 @@
+/* func_0205df44, _dflt. 1.2 does not know `nofralloc`; its asm functions have no frame anyway, so leave it out. */
+asm double func_0205df44(int x) {
+#ifdef OTHER
+    nofralloc
+#endif
+    ands r2, r0, #-2147483648
+    rsbmi r0, r0, #0x0
+    cmp r0, #0x0
+    mov r1, #0x0
+    bxeq lr
+    mov r3, #0x400
+    add r3, r3, #0x1e
+    clz ip, r0
+    movs r0, r0, lsl ip
+    sub r3, r3, ip
+    movs r1, r0
+    mov r0, r1, lsl #0x15
+    add r1, r1, r1
+    orr r1, r2, r1, lsr #0xc
+    orr r1, r1, r3, lsl #0x14
+    bx lr
+}

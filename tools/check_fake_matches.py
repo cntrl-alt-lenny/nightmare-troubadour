@@ -99,6 +99,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baseline_file  # noqa: E402
 from check_references import built_units  # noqa: E402
+from parsers import no_source_yet  # noqa: E402
 from progress import _strip_c_comments_and_literals, parse_delinks_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -700,7 +701,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     root = args.root.resolve()
-    if not any((root / d).is_dir() for d in SOURCE_DIRS):
+    if not any((root / d).is_dir() for d in SOURCE_DIRS) and not all(no_source_yet(root, r) for r in REGIONS):
         print(f"check_fake_matches: no src/ or libs/ under {root}", file=sys.stderr)
         return 2
     baseline_path = args.baseline or root / BASELINE
