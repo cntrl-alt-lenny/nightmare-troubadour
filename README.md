@@ -1,0 +1,98 @@
+<p align="center">
+  <img src="assets/github-banner.png" alt="Yu-Gi-Oh! Nightmare Troubadour, decompilation: gold and violet letters over a duel field and binary code" width="100%">
+</p>
+
+<h1 align="center">Nightmare Troubadour Decomp</h1>
+
+<p align="center">
+  <strong>A Nintendo DS game, turned back into C code that rebuilds it byte for byte.</strong>
+</p>
+
+<p align="center">
+  <a href="#progress"><img src="https://img.shields.io/badge/ROMs_matched-3_of_3-7a4fd0?style=for-the-badge&labelColor=1f2429" alt="3 of 3 ROMs matched"></a>
+  <a href="#progress"><img src="https://img.shields.io/badge/code_in_C-0%25-c43a8c?style=for-the-badge&labelColor=1f2429" alt="No code is in C on this page yet"></a>
+  <a href="#progress"><img src="https://img.shields.io/badge/functions_named-under_1%25-d9a520?style=for-the-badge&labelColor=1f2429" alt="Under 1% of the functions have a name"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-5b6675?style=for-the-badge&labelColor=1f2429" alt="MIT licence"></a>
+</p>
+
+<p align="center">
+  <a href="#progress">Progress</a> ·
+  <a href="#build-it">Build it</a> ·
+  <a href="#contribute">Contribute</a> ·
+  <a href="docs/overlays.md">Map of the game</a>
+</p>
+
+*Yu-Gi-Oh! Nightmare Troubadour* shipped as machine code only. This project rewrites it in readable C,
+one function at a time. A function counts as matched when it compiles to exactly the same bytes as the original.
+AI models do most of the work, and a different model reviews it.
+
+It is the older sister of the *GX Spirit Caller* decompilation: that game grew out of this one,
+so what was learned there is checked here and put to use again.
+
+## Progress
+
+<p align="center">
+  <img src="https://github.com/cntrl-alt-lenny/nightmare-troubadour/raw/progress-visuals/assets/progress-combined.svg" alt="Decompilation progress for the European, USA and Japanese versions" width="760">
+</p>
+
+<div align="center">
+
+| | Europe | USA | Japan |
+|---|:---:|:---:|:---:|
+| **ROM rebuilds byte for byte** | ✅ | ✅ | ✅ |
+| **Code in C** | 0% | 0% | 0% |
+| **Functions named** | 0.3% | 0.3% | 0.3% |
+
+</div>
+
+<sub>30 December 2026. The project is one day old: the games, tools and checks are in place, and the first C functions
+are being checked before they come in. Until a function is in C, the build takes it from your own copy of the game,
+which is why the ROMs already match in full. The chart above updates itself.</sub>
+
+<p align="center">
+  <img src="assets/game-map.svg" alt="What the game code is made of: the duel 51%, engine and libraries 25%, decks and cards 9%, story and map 9%, menus and the rest 4%, wireless 2%" width="760">
+</p>
+
+<details>
+<summary><strong>Heatmaps</strong>: every source file as one cell, sized by bytes</summary>
+<br>
+<p align="center"><strong>Europe</strong><br><img src="https://github.com/cntrl-alt-lenny/nightmare-troubadour/raw/progress-visuals/assets/progress-heatmap-eur.svg" alt="Heatmap of the European version" width="100%"></p>
+<p align="center"><strong>USA</strong><br><img src="https://github.com/cntrl-alt-lenny/nightmare-troubadour/raw/progress-visuals/assets/progress-heatmap-usa.svg" alt="Heatmap of the USA version" width="100%"></p>
+<p align="center"><strong>Japan</strong><br><img src="https://github.com/cntrl-alt-lenny/nightmare-troubadour/raw/progress-visuals/assets/progress-heatmap-jpn.svg" alt="Heatmap of the Japanese version" width="100%"></p>
+</details>
+
+## More to explore
+
+<div align="center">
+
+| Read this | To find out |
+|---|---|
+| 🗺️ [What each part does](docs/overlays.md) | Where the duel, the kiosk and everything else live |
+| 🔧 [How the compiler thinks](docs/compiler-quirks.md) | Why the same C can give different machine code |
+| 📐 [How our C is written](docs/source-style.md) | What makes a matched function readable as well |
+| 📌 [Decisions](docs/state.md) | What was decided, and why |
+
+</div>
+
+## Build it
+
+You need your own dump of the game: this repository contains no ROMs.
+Put it in `orig/` as [BUILD.md](BUILD.md) explains, then:
+
+```bash
+python tools/configure.py eur   # or usa, jpn
+ninja sha1                      # builds the ROM and compares it with yours
+```
+
+## Contribute
+
+One matched function, or one name you can explain, is a good pull request.
+Start with [BUILD.md](BUILD.md), the [source style](docs/source-style.md) and the [review rules](AGENTS.md).
+
+## Credits
+
+Built with [ds-decomp](https://github.com/AetiasHax/ds-decomp), [objdiff](https://github.com/encounter/objdiff)
+and [wibo](https://github.com/decompals/wibo), from the [dqix](https://github.com/StanHash/dqix) template.
+
+Konami made the game. This is an unofficial fan project for education and research, not affiliated with Konami.
+Our work is under the [MIT licence](LICENSE); some files contain text under [other terms](THIRD-PARTY.md).
