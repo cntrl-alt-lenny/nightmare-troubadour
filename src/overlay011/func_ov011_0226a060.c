@@ -7,7 +7,7 @@ typedef struct {
 extern Offsets data_ov011_0226c0bc;
 extern int data_ov011_0227b6c4;
 
-extern void func_ov000_021bb6b4(Ov000Object *obj, unsigned int value);
+extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
 extern int func_ov000_021bb228(Ov000Object *obj);
 extern u32 func_ov000_021bb6e8(Ov000Object *self);
 extern void func_ov000_021bb654(Ov000Object *self, int x, int y);

@@ -1,11 +1,5 @@
-typedef unsigned char u8;
+#include "game/ov020_shared.h"
 
-typedef struct {
-    u8 pad0[0x40];
-    int unk40;
-} Ov020AiState;
-
-extern Ov020AiState data_ov020_0227f858;
 extern int data_ov020_0227f890;
 extern int func_ov020_022496a8(int player, int attackerSlot, int checkCost, int *attack, int mandatory);
 

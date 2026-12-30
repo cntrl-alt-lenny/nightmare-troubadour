@@ -1,33 +1,8 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_chain_state.h"
+#include "game/ov020_list_actions.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Ov020CardWord;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int resolveResult;
-} UnkState;
-
-extern UnkState gOv020_Chain;
 extern int Ov020_RunCanActivateTest(Ov020Effect *effect, Ov020Effect *context);
-extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void Ov020_ShowPrompt(int player, int text);
-extern void Ov020_OpenCardList(int player, int mode, int card, int filter);
-extern Ov020CardWord *Ov020_GetChosenListCard(void);
 extern void func_ov020_021dbd6c(int player, u16 card, int arg2, int arg3);
 extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
 extern void Ov020_RequestShowOtherDeck(int player);

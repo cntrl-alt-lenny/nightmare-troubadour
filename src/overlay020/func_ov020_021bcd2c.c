@@ -1,27 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_duel.h"
 
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u16 unk10;
-    u16 unk12;
-    u32 unk14;
-} Unk_021ca8b8;
-
-typedef struct {
-    u16 unk0;
-    u16 unk2 : 4;
-    u16 unk2_4 : 12;
-    u16 unk4;
-    u16 unk6;
-} Unk_022821f4;
-
-extern Unk_022821f4 data_ov020_022821f4[];
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern u32 Card_GetType(int id);
 extern int Ov020_IsUnaffectedBySpell(int player, int slot, int arg2);
 
@@ -34,21 +12,21 @@ int func_ov020_021bcd2c(int player, int slot, int sourceId, int sourcePlayer) {
             return 0;
         }
     }
-    index = Ov020_GetSlot(player, slot)->unk12;
+    index = Ov020_GetSlot(player, slot)->chain;
     while (index != 0) {
-        Unk_022821f4 *node = &data_ov020_022821f4[index];
-        u32 kind = node->unk2;
-        u32 source = data_ov020_022821f4[index].unk0;
+        Ov020Node *node = &data_ov020_022821f4[index];
+        u32 kind = node->kind;
+        u32 source = data_ov020_022821f4[index].pair;
 
-        index = node->unk6;
+        index = node->next;
         if (kind >= 6 && kind <= 11) {
             u16 place = source;
             int fromPlayer = source & 0xff;
             int fromSlot = (place >> 8) & 0xff;
-            int id = Ov020_GetSlot(fromPlayer, fromSlot)->unk0;
+            int id = Ov020_GetSlot(fromPlayer, fromSlot)->card.id;
 
             if (sourcePlayer == fromPlayer) {
-                if (((Ov020_GetSlot(fromPlayer, fromSlot)->unk14 >> 5) & 1) == 0 && id == sourceId) {
+                if (((Ov020_GetSlot(fromPlayer, fromSlot)->flags >> 5) & 1) == 0 && id == sourceId) {
                     count++;
                 }
             }

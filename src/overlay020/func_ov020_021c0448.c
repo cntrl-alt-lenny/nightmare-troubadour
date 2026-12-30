@@ -1,21 +1,11 @@
-typedef unsigned int u32;
+#include "game/ov020_player.h"
 
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int func_ov020_021c2d98(int cardId);
 extern int Ov020_CountActiveCards(int id);
 extern int func_ov020_021be9b8(int player, int slot);
 
 int func_ov020_021c0448(int player, int slot) {
-    int id = Ov020_GetSlot(player, slot)->id;
+    int id = Ov020_GetSlot(player, slot)->card.id;
     int result = 0;
 
     if (id == 0) {
@@ -24,17 +14,17 @@ int func_ov020_021c0448(int player, int slot) {
     if (slot >= 5) {
         return result;
     }
-    if (Ov020_GetSlot(player, slot)->unkC == 0) {
+    if (Ov020_GetSlot(player, slot)->faceUp == 0) {
         return result;
     }
-    if (((Ov020_GetSlot(player, slot)->unk14 >> 5) & 1) == 0) {
+    if (((Ov020_GetSlot(player, slot)->flags >> 5) & 1) == 0) {
         switch (id) {
         case 0x12a8:
         case 0x13cd:
         case 0x1706:
         case 0x1709:
             if (func_ov020_021c2d98(0x10f4) != 0) {
-                if (((Ov020_GetSlot(player, slot)->unk14 >> 5) & 1) == 0) {
+                if (((Ov020_GetSlot(player, slot)->flags >> 5) & 1) == 0) {
                     return 3;
                 }
             }

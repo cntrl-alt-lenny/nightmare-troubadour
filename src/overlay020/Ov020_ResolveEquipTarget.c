@@ -1,36 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4_0 : 2;
-    u16 effectNegated : 1;
-    u16 sendToGrave : 1;
-    u16 unk4_4 : 1;
-    u16 copy : 8;
-    u16 unk4_13 : 3;
-    u16 unk6;
-    u16 targets[4];
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
-extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
 extern int func_ov020_021e78d0(Ov020Effect *effect, int player, int slot);
 extern u32 Card_GetType(int id);
 extern void Ov020_QueueEquipLink(int player, u16 equip, u16 target);
@@ -39,8 +9,8 @@ extern void Ov020_QueueSetSlotCounter(int player, int slot, int value);
 int Ov020_ResolveEquipTarget(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int target;
 
-    if (effect->copy != Ov020_GetSlot(effect->player, effect->slot)->player +
-            (Ov020_GetSlot(effect->player, effect->slot)->index << 1)) {
+    if (effect->copy != Ov020_GetSlot(effect->player, effect->slot)->card.player +
+            (Ov020_GetSlot(effect->player, effect->slot)->card.index << 1)) {
         return 0;
     }
     if (Ov020_IsTargetStillThere(effect, 0, &target) == 0 ||

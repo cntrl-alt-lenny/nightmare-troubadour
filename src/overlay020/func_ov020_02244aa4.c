@@ -1,17 +1,7 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-    u8 pad4[8];
-    int unkc;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
+#include "game/ov020_player.h"
 
 int func_ov020_02244aa4(int player, int slot, int excludeConditional) {
-    switch (Ov020_GetSlot(player, slot)->id) {
+    switch (Ov020_GetSlot(player, slot)->card.id) {
     case 0x1466:
     case 0x1522:
     case 0x1645:

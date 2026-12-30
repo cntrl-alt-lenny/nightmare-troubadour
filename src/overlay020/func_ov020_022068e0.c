@@ -1,53 +1,20 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_chain_state.h"
+#include "game/ov020_duel.h"
+#include "game/ov020_player_types.h"
+#include "game/ov020_turn_view.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} UnkCard;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-    int unk4a4;
-} UnkState;
-
-typedef struct {
-    u8 pad0[0xa34];
-    int selectedIndex;
-} Unk_0228204c;
-
-typedef struct {
-    u8 pad0[0x158];
-    UnkCard unk158[(0x7cc - 0x158) / 4];
-} UnkPlayer;
-
-extern int gOv020_PlayerTypes[];
-extern UnkState gOv020_Chain;
-extern Unk_0228204c data_ov020_0228204c;
-extern UnkPlayer gOv020_Duel[];
-
-extern int func_ov020_0222b798(Ov020Effect *effect, Ov020Effect *previous);
 extern int func_ov020_021fbca4(int player, int slot, int index);
 extern void func_ov020_0224dcf4(int player, int id, int (*filter)(int player, int slot, int index));
 extern char *Card_GetAttributeName(int attribute);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
 extern void Ov020_ShowPrompt(int player, int text);
 extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
-extern int Ov020_IsTargetPicked(void);
-extern void Ov020_StartSpecialSummonAskPosition(int player, UnkCard *card, int arg2, u32 arg3);
+extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 
 int func_ov020_022068e0(Ov020Effect *effect, Ov020Effect *previous) {
     char text[0x100];
 
-    switch (gOv020_Chain.unk4a0) {
+    switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (func_ov020_0222b798(effect, previous) != 0) {
             if (gOv020_PlayerTypes[effect->player] == 1) {
@@ -64,11 +31,11 @@ int func_ov020_022068e0(Ov020Effect *effect, Ov020Effect *previous) {
         if (Ov020_IsTargetPicked() == 0) {
             return 0x80;
         }
-        gOv020_Chain.unk4a4 = data_ov020_0228204c.selectedIndex;
+        gOv020_Chain.resolveValue = data_ov020_0228204c.selectedIndex;
         return 0x7e;
     case 0x7e:
         Ov020_StartSpecialSummonAskPosition(effect->player,
-                &gOv020_Duel[effect->player & 1].unk158[gOv020_Chain.unk4a4], 1, 0);
+                &gOv020_Duel.players[effect->player & 1].hand[gOv020_Chain.resolveValue], 1, 0);
         return 0;
     }
     return 0;

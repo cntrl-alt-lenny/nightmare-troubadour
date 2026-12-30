@@ -1,35 +1,16 @@
 #include "game/ov000_object.h"
+#include "game/ov011_shared.h"
 
-typedef struct {
-    Ov000Object unk0;
-    Ov000Object unkdc;
-    Ov000Object unk1b8;
-    u8 pad294[4];
-    u16 unk298;
-    u8 pad29a[2];
-    u32 unk29c_0 : 4;
-    u32 unk29c_4 : 8;
-    u32 unk29c_12 : 8;
-    u32 unk29c_20 : 12;
-} Work;
-
-typedef struct {
-    u8 pad0[0x9d8];
-    int unk9d8;
-    int unk9dc;
-} Ov011_0227906c;
-
-extern Ov011_0227906c data_ov011_0227906c;
 extern u8 data_ov011_0226bb84[];
 
-extern void func_ov000_021bb6b4(Ov000Object *obj, u32 value);
+extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
 extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
 /* Its definition names only the first parameter; r1 and r2 are set for it here. */
 extern void func_ov000_021bb670(Ov000Object *obj, int x, int y);
 extern int func_02027604(int id);
 extern void func_ov000_021b9fdc(Ov000Object *obj);
 
-int func_ov011_02262328(Work *work, int message)
+int func_ov011_02262328(Ov011_02262328 *work, int message)
 {
     int x = work->unk29c_4 + data_ov011_0227906c.unk9d8;
     int y = work->unk29c_12 + data_ov011_0227906c.unk9dc;

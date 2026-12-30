@@ -1,16 +1,6 @@
-typedef unsigned int u32;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
+#include "game/ov020_player.h"
 
 extern unsigned int Ov020_Random(unsigned int upperBound);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern u32 Card_GetIcon(int id);
 
 int func_ov020_022504d4(int player, u32 mask) {
@@ -35,8 +25,8 @@ int func_ov020_022504d4(int player, u32 mask) {
     }
     for (i = 0; i < count; i++) {
         int slot = candidates[i];
-        if ((Ov020_GetSlot(player, slot)->unk14 >> 1) & 1) {
-            switch (Card_GetIcon(Ov020_GetSlot(player, slot)->unk0)) {
+        if ((Ov020_GetSlot(player, slot)->flags >> 1) & 1) {
+            switch (Card_GetIcon(Ov020_GetSlot(player, slot)->card.id)) {
             case 2:
             case 3:
             case 4:
@@ -46,16 +36,16 @@ int func_ov020_022504d4(int player, u32 mask) {
     }
     for (i = 0; i < count; i++) {
         int slot = candidates[i];
-        if (Ov020_GetSlot(player, slot)->unkC != 0) {
-            if (!((Ov020_GetSlot(player, slot)->unk14 >> 1) & 1)) {
+        if (Ov020_GetSlot(player, slot)->faceUp != 0) {
+            if (!((Ov020_GetSlot(player, slot)->flags >> 1) & 1)) {
                 return slot;
             }
         }
     }
     for (i = 0; i < count; i++) {
         int slot = candidates[i];
-        if (Ov020_GetSlot(player, slot)->unkC == 0) {
-            if ((Ov020_GetSlot(player, slot)->unk14 >> 19) & 1) {
+        if (Ov020_GetSlot(player, slot)->faceUp == 0) {
+            if ((Ov020_GetSlot(player, slot)->flags >> 19) & 1) {
                 return slot;
             }
         }

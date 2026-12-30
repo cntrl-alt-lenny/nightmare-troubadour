@@ -1,16 +1,4 @@
-typedef unsigned short u16;
-
-typedef struct {
-    u16 id;
-    u16 unk2_0 : 1;
-    u16 unk2_1 : 5;
-    u16 unk2_6 : 6;
-    u16 unk2_12 : 2;
-    u16 unk2_14 : 2;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8[3];
-} Ov020Effect;
+#include "game/ov020_effect.h"
 
 extern int func_020292d0(int id);
 
@@ -27,12 +15,12 @@ int func_ov020_021bec00(Ov020Effect *effect) {
         case 0x1457:
         case 0x1549:
         case 0x179a:
-            return effect->unk2_12 == 2;
+            return effect->category == 2;
         case 0x1534:
         case 0x187f:
-            return effect->unk2_12 == 1;
+            return effect->category == 1;
         case 0x1686:
-            return effect->unk8[2] == 2;
+            return effect->targets[2] == 2;
         }
         break;
     }

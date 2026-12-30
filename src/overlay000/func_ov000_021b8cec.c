@@ -1,24 +1,7 @@
-typedef struct {
-    char pad0[4];
-    unsigned short frameCount;
-} AnimationData;
+#include "game/ov000_shared.h"
 
-typedef struct {
-    int unk0;
-    char pad4[4];
-    AnimationData *unk8;
-} Animation;
-
-typedef struct {
-    Animation *unk0;
-    unsigned int unk4_0 : 1;
-    unsigned int unk4_1 : 2;
-    unsigned int unk4_3 : 1;
-    int unk8;
-} Unk021b8cec;
-
-void func_ov000_021b8cec(Unk021b8cec *obj) {
-    Animation *animation = obj->unk0;
+void func_ov000_021b8cec(Ov000Unk *obj) {
+    Ov000Animation *animation = obj->unk0;
     unsigned int state = obj->unk4_1;
 
     switch (state) {

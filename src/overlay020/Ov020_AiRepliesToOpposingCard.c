@@ -1,30 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020Effect;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-typedef struct {
-    int unk0;
-    u8 pad4[0x7c8];
-} UnkPlayer;
-
-extern UnkPlayer gOv020_Duel[];
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
+#include "game/ov020_duel.h"
+#include "game/ov020_effect.h"
 
 int Ov020_AiRepliesToOpposingCard(Ov020Effect *effect, Ov020Effect *previous) {
     int target;
@@ -45,7 +20,7 @@ int Ov020_AiRepliesToOpposingCard(Ov020Effect *effect, Ov020Effect *previous) {
     case 0x137c:
     case 0x149b:
         target = Ov020_GetTargetSlot(previous, 0);
-        switch (Ov020_GetSlot((u8)target, (u8)((u16)target >> 8))->unk0) {
+        switch (Ov020_GetSlot((u8)target, (u8)((u16)target >> 8))->card.id) {
         case 0x10dd:
         case 0x12fe:
             return 0;
@@ -65,7 +40,7 @@ int Ov020_AiRepliesToOpposingCard(Ov020Effect *effect, Ov020Effect *previous) {
     case 0x1101:
     case 0x12e9:
     case 0x1307:
-        if (gOv020_Duel[effect->player & 1].unk0 > 1000) {
+        if (gOv020_Duel.players[effect->player & 1].lifePoints > 1000) {
             return 0;
         }
         break;

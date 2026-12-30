@@ -1,18 +1,13 @@
+#include "game/main_shared.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    char pad8[0xa4];
-    u16 unkAC[];
-} Object;
 
 extern int func_ov000_021bc994(int id);
 extern int func_ov000_021bcdf0(int id, int index);
 extern u32 func_ov000_021bc8bc(int id, int index);
 
-void func_ov000_021bd108(Object *obj) {
+void func_ov000_021bd108(Main_02094d80 *obj) {
     int i;
     int j;
     int card;

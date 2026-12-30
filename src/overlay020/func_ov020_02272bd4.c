@@ -1,13 +1,10 @@
-typedef struct {
-    short id;
-    char pad2[0x16];
-} Unk_0206c0e0;
+#include "game/main_shared.h"
 
-extern Unk_0206c0e0 *func_ov020_022764bc(int cardId);
+extern Main_0206c0e0 *func_ov020_022764bc(int cardId);
 extern int Card_IsMonster(int id);
 
-Unk_0206c0e0 *func_ov020_02272bd4(void *unused, int id, int allowFallback) {
-    Unk_0206c0e0 *result = func_ov020_022764bc(id);
+Main_0206c0e0 *func_ov020_02272bd4(void *unused, int id, int allowFallback) {
+    Main_0206c0e0 *result = func_ov020_022764bc(id);
 
     if (allowFallback == 0) {
         return result;

@@ -1,49 +1,22 @@
-typedef unsigned short u16;
+#include "game/main_shared.h"
+#include "game/ov021_shared.h"
+#include "game/shared_scene.h"
 
 typedef struct {
     int x;
     int y;
 } Point;
 
-typedef struct {
-    int step;
-    int unk4;
-    int unk8;
-    char padc[0x48];
-    int unk54;
-    int unk58;
-    char pad5c[4];
-    int unk60;
-    char pad64[0x18];
-    int unk7c;
-} Unk_ov021_022622e0;
-
-typedef struct {
-    char pad0[0xc10];
-    int unkC10;
-} SharedState;
-
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-    u16 unk46;
-} Unk02094c60;
-
-extern Unk_ov021_022622e0 data_ov021_022622e0;
 extern int data_02094d74[];
-extern SharedState gSharedState;
-extern Unk02094c60 data_02094c60;
 
 extern int rand(void);
 extern void func_ov021_022604c0(int arg0, int arg1);
-extern unsigned int Touch_IsHeld(void);
 extern int func_02006590(void);
-extern void Touch_GetPoint(int *x, int *y);
 extern Point func_ov021_02260574(int arg0);
 
 int func_ov021_022602c8(void) {
-    Unk_ov021_022622e0 *work = &data_ov021_022622e0;
-    int kind = data_02094d74[gSharedState.unkC10 ^ (work->unk58 < 0 ? 1 : 0)];
+    Ov021SceneState *work = &data_ov021_022622e0;
+    int kind = data_02094d74[gSharedState.player ^ (work->unk58 < 0 ? 1 : 0)];
     int i;
 
     if (kind == 1) {

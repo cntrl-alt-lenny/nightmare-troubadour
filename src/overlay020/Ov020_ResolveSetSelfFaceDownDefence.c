@@ -1,0 +1,8 @@
+#include "game/ov020_effect.h"
+
+extern void func_ov020_021d595c(int player, int slot, u16 id, int opposing);
+
+int Ov020_ResolveSetSelfFaceDownDefence(Ov020Effect *effect) {
+    func_ov020_021d595c(effect->player, effect->slot, effect->id, 0);
+    return 0;
+}

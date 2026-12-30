@@ -1,29 +1,16 @@
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-} Entry;
+#include "game/ov000_shared.h"
 
-typedef struct {
-    Entry *unk0;
-    int unk4;
-    int unk8;
-} Script;
+typedef int (*Handler)(Ov000_021c36e8 *entry);
 
-typedef int (*Handler)(Entry *entry);
-
-extern Script data_ov000_0225d1d4;
-extern Entry *func_ov000_021c3e48(void);
-extern Handler func_ov000_021c36e8(Entry *entry);
+extern Ov000_021c36e8 *func_ov000_021c3e48(void);
+extern Handler func_ov000_021c36e8(Ov000_021c36e8 *entry);
 extern void func_ov000_021c3e64(int count);
 extern void func_ov000_021c2848(void);
 extern int func_ov000_021c33a0(void);
 
 void func_ov000_021c3668(void) {
-    Script *script = &data_ov000_0225d1d4;
-    Entry *entry;
+    Ov000State *script = &data_ov000_0225d1d4;
+    Ov000_021c36e8 *entry;
 
     if (func_ov000_021c3e48() == 0) {
         return;

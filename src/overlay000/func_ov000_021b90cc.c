@@ -1,22 +1,12 @@
-typedef unsigned int u32;
+#include <nnsys/fnd_heap.h>
+#include "game/main_shared.h"
+#include "game/ov000_object.h"
 
-typedef struct {
-    void *unk0;
-    void *unk4;
-} Ov000Texture;
-
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
-
-extern HeapInfo data_02096f64;
 extern int (*gGfdFreeTexVramFunc)(u32 key);
 extern int (*gGfdFreePlttVram)(u32 key);
 extern void func_02037008(void *tex, u32 *texKey, u32 *tex4x4Key);
 extern u32 func_02036f68(void *tex);
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
 
 static inline void FreeBlock(void *block) {
     func_02007320(block);

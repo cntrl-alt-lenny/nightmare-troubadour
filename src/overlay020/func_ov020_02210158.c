@@ -1,11 +1,4 @@
-typedef unsigned short u16;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 pad2_6 : 10;
-} Ov020Effect;
+#include "game/ov020_effect.h"
 
 extern void Ov020_SendDeckTopToGrave(int player, int count, int opposingEffect);
 

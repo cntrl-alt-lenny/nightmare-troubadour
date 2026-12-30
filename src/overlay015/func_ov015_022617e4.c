@@ -1,12 +1,7 @@
 #include "game/ov015_entry.h"
+#include "game/ov000_shared.h"
 
-typedef struct {
-    u8 pad0[0x4d5];
-    u8 unk4D5;
-} Ov015State;
-
-extern Ov015State data_ov015_0226b4a8;
-extern unsigned int func_ov015_02264838(Ov015Entry *entry);
+extern u8 func_ov015_02264838(Ov015Entry *entry);
 extern void func_ov015_0226481c(Ov015Entry *self, u32 value);
 extern int func_020189c8(int id);
 

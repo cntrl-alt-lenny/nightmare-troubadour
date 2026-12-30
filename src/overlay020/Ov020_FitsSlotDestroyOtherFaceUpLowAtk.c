@@ -1,44 +1,20 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-    u16 unk4_0 : 5;
-    u16 unk4_5 : 8;
-    u16 unk4_13 : 3;
-} Ov020Effect;
-
-/* unk0_13 and unk0_22 together are compared with the 8 bits at unk4_5. */
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 1;
-    u32 unk0_14 : 8;
-    u32 unk0_22 : 7;
-    u32 unk0_29 : 3;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Ov020_GetSlotAttack(int player, int slot);
-extern int Ov020_CanEffectDestroySlot(Ov020Effect *card, int side, int slot, int check);
 extern int func_ov020_021c0274(int player, int slot);
 
 int Ov020_FitsSlotDestroyOtherFaceUpLowAtk(Ov020Effect *effect, int player, int slot) {
-    if (Ov020_GetSlot(player, slot)->unk0 == 0) {
+    if (Ov020_GetSlot(player, slot)->card.id == 0) {
         return 0;
     }
-    if (Ov020_GetSlot(player, slot)->unkC == 0) {
+    if (Ov020_GetSlot(player, slot)->faceUp == 0) {
         return 0;
     }
     if (Ov020_GetSlotAttack(player, slot) > 1000) {
         return 0;
     }
-    if (effect->unk4_5 == Ov020_GetSlot(player, slot)->unk0_13 + Ov020_GetSlot(player, slot)->unk0_22 * 2) {
+    if (effect->copy == Ov020_GetSlot(player, slot)->card.player + Ov020_GetSlot(player, slot)->card.index * 2) {
         return 0;
     }
     if (Ov020_CanEffectDestroySlot(effect, player, slot, 1) == 0) {

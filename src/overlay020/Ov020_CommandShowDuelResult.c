@@ -1,43 +1,16 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov020_command.h"
+#include "game/ov020_duel.h"
+#include "game/ov020_duel_info.h"
 
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u8 pad8[0x804];
-    int unk80c;
-    int unk810;
-} UnkCommandQueue;
-
-typedef struct {
-    int unk0;
-    int unk4;
-} Ov020DuelInfo;
-
-typedef struct {
-    u8 pad0[0x24];
-    int unk24;
-    int unk28;
-    int pad2c;
-    int unk30;
-    int unk34;
-    u8 pad38[0x794];
-} UnkPlayer;
-
-extern UnkCommandQueue gOv020_CommandQueue;
-extern Ov020DuelInfo gOv020_DuelInfo;
-extern UnkPlayer gOv020_Duel[];
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_IsScreenCommandBusy(int kind);
 
 void Ov020_CommandShowDuelResult(void) {
-    int sender = (gOv020_CommandQueue.unk0 & 0x8000) ? 1 : 0;
-    int winner = gOv020_CommandQueue.unk2;
+    int sender = (gOv020_CommandQueue.current.p & 0x8000) ? 1 : 0;
+    int winner = gOv020_CommandQueue.current.a;
 
-    if (gOv020_CommandQueue.unk810 == 0) {
-        if (sender == (gOv020_DuelInfo.unk4 ^ 1)) {
+    if (gOv020_CommandQueue.step == 0) {
+        if (sender == (gOv020_DuelInfo.localPlayer ^ 1)) {
             int flags[2];
             int i;
 
@@ -49,22 +22,22 @@ void Ov020_CommandShowDuelResult(void) {
                 winner = 1;
                 break;
             }
-            flags[0] = gOv020_CommandQueue.unk4;
-            flags[1] = gOv020_CommandQueue.unk6;
+            flags[0] = gOv020_CommandQueue.current.b;
+            flags[1] = gOv020_CommandQueue.current.c;
             for (i = 0; i < 2; i++) {
                 int value = flags[i];
 
-                gOv020_Duel[i & 1].unk24 = value & 1;
-                gOv020_Duel[i & 1].unk28 = (value >> 1) & 1;
-                gOv020_Duel[i & 1].unk30 = (value >> 2) & 1;
-                gOv020_Duel[i & 1].unk34 = (value >> 3) & 1;
+                gOv020_Duel.players[i & 1].unk24 = value & 1;
+                gOv020_Duel.players[i & 1].unk28 = (value >> 1) & 1;
+                gOv020_Duel.players[i & 1].unk30[0] = (value >> 2) & 1;
+                gOv020_Duel.players[i & 1].unk30[1] = (value >> 3) & 1;
             }
         }
         Ov020_StartScreenCommand(2, winner, 0, 0);
-        gOv020_CommandQueue.unk810++;
+        gOv020_CommandQueue.step++;
         return;
     }
     if (Ov020_IsScreenCommandBusy(2) == 0) {
-        gOv020_CommandQueue.unk80c = 0;
+        gOv020_CommandQueue.active = 0;
     }
 }

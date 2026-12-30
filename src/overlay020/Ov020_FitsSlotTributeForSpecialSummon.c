@@ -1,23 +1,6 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-    u32 unk4;
-    int unk8;
-    int unkC;
-    u32 unk10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Ov020_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_IsZoneUsable(int player, int slot);
@@ -30,7 +13,7 @@ int Ov020_FitsSlotTributeForSpecialSummon(Ov020Effect *effect, int player, int s
     int level;
     int id;
 
-    id = Ov020_GetSlot(player, slot)->id;
+    id = Ov020_GetSlot(player, slot)->card.id;
     if (id == 0) {
         return 0;
     }
@@ -38,7 +21,7 @@ int Ov020_FitsSlotTributeForSpecialSummon(Ov020Effect *effect, int player, int s
         return 0;
     }
     if (effect->player != player) {
-        if (Ov020_GetSlot(player, slot)->unkC == 0) {
+        if (Ov020_GetSlot(player, slot)->faceUp == 0) {
             return 0;
         }
     }

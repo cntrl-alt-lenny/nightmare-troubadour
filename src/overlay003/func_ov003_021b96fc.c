@@ -1,15 +1,9 @@
-typedef struct Script Script;
+#include "game/ov003_shared.h"
 
-typedef struct {
-    Script *script;
-    int state;
-    int timer;
-} ScriptHolder;
+extern int func_ov003_021b9674(Ov003_021bb3a8 *holder);
+extern int func_ov003_021b92a8(Ov003_021bb3a8 *holder);
 
-extern int func_ov003_021b9674(ScriptHolder *holder);
-extern int func_ov003_021b92a8(ScriptHolder *holder);
-
-int func_ov003_021b96fc(ScriptHolder *holder) {
+int func_ov003_021b96fc(Ov003_021bb3a8 *holder) {
     switch (holder->state) {
     case 0:
         if (holder->timer == 3) {

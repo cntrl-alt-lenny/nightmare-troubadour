@@ -1,51 +1,20 @@
-typedef short s16;
-typedef unsigned short u16;
-
-typedef struct Script Script;
-
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-} Entry_021be730;
-
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-} Unk02094c60;
-
-typedef struct {
-    Script *script;
-    char pad4[0x10];
-    int unk14;
-    int unk18;
-    char pad1c[0x10];
-    int unk2c;
-} Unk021bc0e0;
-
-extern Unk02094c60 data_02094c60;
-extern Entry_021be730 data_ov004_021be730[][5];
+#include "game/main_shared.h"
+#include "game/ov004_shared.h"
+#include "game/script_player.h"
 
 extern unsigned int Touch_IsHeld(void);
 extern int func_02006590(void);
 extern void Touch_GetPoint(int *x, int *y);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern int Script_GetSharedValue(int index);
 extern int func_020202fc(int, int);
-extern void *Script_FindObject(Script *script, int type, int index);
-extern int ScriptObject_GetValueThunk(void *object, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
 
-int func_ov004_021bc0e0(Unk021bc0e0 *self) {
+int func_ov004_021bc0e0(Ov004_021bb7d0 *self) {
     int pressed = 0;
     int x;
     int y;
     int column;
     int row;
-    Entry_021be730 *entry;
+    Ov004_021be730 *entry;
     void *object;
     int flags;
 
@@ -70,7 +39,7 @@ int func_ov004_021bc0e0(Unk021bc0e0 *self) {
         }
     }
     if (pressed) {
-        self->unk2c = 1;
+        self->unk2C = 1;
         Sound_PlayEffect(0x42, -1, 0, 1);
         func_020202fc(0, Script_GetSharedValue(0) | 0x2000);
         entry = &data_ov004_021be730[self->unk18][self->unk14];

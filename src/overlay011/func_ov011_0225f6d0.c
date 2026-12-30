@@ -1,13 +1,5 @@
 #include "game/ov000_object.h"
-
-typedef struct {
-    Ov000Object unk0[4];
-    char pad370[4];
-    int unk374;
-    int unk378;
-    int unk37c;
-    int unk380;
-} ObjGroup;
+#include "game/ov011_work.h"
 
 typedef struct {
     int unk0[8];
@@ -20,7 +12,7 @@ extern int func_ov000_021bb228(Ov000Object *obj);
 extern u32 func_ov000_021bb6e8(Ov000Object *self);
 extern void func_ov000_021bb654(Ov000Object *self, int x, int y);
 
-void func_ov011_0225f6d0(ObjGroup *group) {
+void func_ov011_0225f6d0(Ov011ObjectGroup *group) {
     Offsets offsets = data_ov011_0226bc58;
     int x = group->unk374;
     int y = group->unk378;

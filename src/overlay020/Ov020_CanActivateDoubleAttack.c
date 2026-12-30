@@ -1,36 +1,7 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 category : 2;
-    u16 swapPlayer : 1;
-    u16 startOK : 1;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x9b8];
-    int unk9B8;
-} Unk_0228204c;
-
-typedef struct {
-    u32 unk0;
-    u8 pad4[0x7c8];
-} UnkCount;
-
-typedef struct {
-    u8 pad0[0xc];
-    u32 unkC;
-    u8 pad10[0x7cc - 0x10];
-} UnkPlayer;
-
-extern Unk_0228204c data_ov020_0228204c;
-extern UnkCount gOv020_HandCounts[];
-extern UnkPlayer gOv020_Duel[];
+#include "game/ov020_duel.h"
+#include "game/ov020_effect.h"
+#include "game/ov020_player_fields.h"
+#include "game/ov020_turn_view.h"
 
 extern int Ov020_CountActiveCards(int id);
 extern int Ov020_CountListableCards(int player, int card, int filter);
@@ -38,20 +9,20 @@ extern int Ov020_CountListableCards(int player, int card, int filter);
 int Ov020_CanActivateDoubleAttack(Ov020Effect *effect) {
     u32 i;
 
-    if (data_ov020_0228204c.unk9B8 != 2) {
+    if (data_ov020_0228204c.phase != 2) {
         return 0;
     }
     if (Ov020_CountActiveCards(0x1332) > 0) {
         return 0;
     }
     i = 0;
-    if (i < gOv020_HandCounts[effect->player & 1].unk0) {
+    if (i < gOv020_HandCounts[effect->player & 1].value) {
         do {
             if (Ov020_CountListableCards(effect->player, effect->id, i) != 0) {
                 return 2;
             }
             i++;
-        } while (i < gOv020_Duel[effect->player & 1].unkC);
+        } while (i < gOv020_Duel.players[effect->player & 1].handCount);
     }
     return 0;
 }

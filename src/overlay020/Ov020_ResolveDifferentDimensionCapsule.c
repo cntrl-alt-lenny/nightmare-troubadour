@@ -1,57 +1,19 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_list_actions.h"
+#include "game/ov020_prompt.h"
+#include "game/ov020_chain_state.h"
+#include "game/ov020_effect_steps.h"
+#include "game/ov020_player.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4_0 : 3;
-    u16 unk4_3 : 1;
-    u16 unk4_4 : 1;
-    u16 copy : 8;
-    u16 unk4_13 : 3;
-} Ov020Effect;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 1;
-    u32 unk0_14 : 8;
-    u32 unk0_22 : 7;
-    u32 unk0_29 : 3;
-} Ov020CardWord;
-
-typedef struct {
-    Ov020CardWord card;
-    u32 pad4;
-    int unk8;
-    int unkC;
-    u32 pad10;
-} Unk_021ca8b8;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-} UnkState;
-
-extern UnkState gOv020_Chain;
-extern int Ov020_CountListableCards(int player, int card, int filter);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void Ov020_OpenCardList(int player, int mode, int card, int filter);
-extern Ov020CardWord *Ov020_GetChosenListCard(void);
 extern void func_ov020_021dbb04(int player, int copy, int flags);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
-extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 extern void Ov020_QueueDeckShuffle(int player);
 
 int Ov020_ResolveDifferentDimensionCapsule(Ov020Effect *effect) {
     int copy;
 
-    switch (gOv020_Chain.unk4a0) {
+    switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (Ov020_CountListableCards(effect->player, effect->id, 0) == 0) {
-            effect->unk4_3 = 1;
+            effect->sendToGrave = 1;
             return 0;
         }
         Ov020_ShowPrompt(effect->player, 0x5e);
@@ -60,10 +22,10 @@ int Ov020_ResolveDifferentDimensionCapsule(Ov020Effect *effect) {
         Ov020_OpenCardList(effect->player, 6, effect->id, 0);
         return 0x7e;
     case 0x7e:
-        copy = Ov020_GetChosenListCard()->unk0_13 + Ov020_GetChosenListCard()->unk0_22 * 2;
+        copy = Ov020_GetChosenListCard()->player + Ov020_GetChosenListCard()->index * 2;
         func_ov020_021dbb04(effect->player, copy, 0x80);
-        if (effect->copy == Ov020_GetSlot(effect->player, effect->slot)->card.unk0_13
-                        + Ov020_GetSlot(effect->player, effect->slot)->card.unk0_22 * 2) {
+        if (effect->copy == Ov020_GetSlot(effect->player, effect->slot)->card.player
+                        + Ov020_GetSlot(effect->player, effect->slot)->card.index * 2) {
             Ov020_QueueAddSlotEffect(effect->player, effect->slot, effect->id, 3, copy);
         }
         return 0x64;

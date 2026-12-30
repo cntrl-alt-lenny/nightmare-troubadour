@@ -1,22 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_player.h"
+#include "game/ov020_turn_view.h"
 
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Unk_021ca8b8;
-
-typedef struct {
-    u8 pad0[0x9e8];
-    u32 unk9E8;
-} Unk_0228204c;
-
-extern Unk_0228204c data_ov020_0228204c;
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 extern int Ov020_GetEquippedSlot(int player, int slot);
 extern int Ov020_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
@@ -25,9 +9,9 @@ extern int Ov020_GetSlotAttack(int player, int slot);
 extern void Ov020_QueueGainLifePoints(int side, int amount);
 
 int func_ov020_02237cac(int player) {
-    while (data_ov020_0228204c.unk9E8 < 5) {
-        int slot = data_ov020_0228204c.unk9E8 + 5;
-        int id = Ov020_GetSlot(1 - player, slot)->id;
+    while (data_ov020_0228204c.scanIndex < 5) {
+        int slot = data_ov020_0228204c.scanIndex + 5;
+        int id = Ov020_GetSlot(1 - player, slot)->card.id;
         if (Ov020_IsCardActiveAt(1 - player, slot, 0x1370) != 0) {
             int equipped = Ov020_GetEquippedSlot(1 - player, slot);
             int targetPlayer = (u8)equipped;
@@ -38,11 +22,11 @@ int func_ov020_02237cac(int player) {
                 func_ov020_021ddc08(1 - player, id, slot);
                 amount = (Ov020_GetSlotAttack(targetPlayer, targetSlot) + 1) >> 1;
                 Ov020_QueueGainLifePoints(1 - player, amount);
-                data_ov020_0228204c.unk9E8++;
+                data_ov020_0228204c.scanIndex++;
                 return 0;
             }
         }
-        data_ov020_0228204c.unk9E8++;
+        data_ov020_0228204c.scanIndex++;
     }
     return 1;
 }

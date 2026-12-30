@@ -1,16 +1,4 @@
-typedef unsigned int u32;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 8;
-    u32 used : 1;
-    u32 unk0_22 : 10;
-    u32 pad4;
-    int unk8;
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
+#include "game/ov020_player.h"
 
 struct NegationFlags {
     int trapsNegated[2];
@@ -25,7 +13,6 @@ struct NegationFlags {
 };
 
 extern void func_ov020_021ee6d4(struct NegationFlags *state);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Card_IsNegationException12D3Or147E(int card);
 extern int Card_IsEffectMonster(int id);
 extern int Ov020_IsSlotProhibited(int player, int slot);
@@ -45,16 +32,16 @@ int func_ov020_021ee454(void) {
     func_ov020_021ee6d4(&state);
     for (player = 0; player < 2; player++) {
         for (slot = 0; slot <= 10; slot++) {
-            int id = Ov020_GetSlot(player, slot)->id;
+            int id = Ov020_GetSlot(player, slot)->card.id;
             int negated = 0;
-            if (id && Ov020_GetSlot(player, slot)->unkC
-                && !((Ov020_GetSlot(player, slot)->unk14 >> 1) & 1)
+            if (id && Ov020_GetSlot(player, slot)->faceUp
+                && !((Ov020_GetSlot(player, slot)->flags >> 1) & 1)
                 && !Card_IsNegationException12D3Or147E(id)) {
                 if (slot <= 4 && Card_IsEffectMonster(id)) {
                     if (state.monsterEffectsNegated[player]) negated = 1;
                     if (Ov020_IsSlotProhibited(player, slot)) negated = 1;
-                    if (Ov020_GetSlot(player, slot)->used) negated = 1;
-                    if (state.defenceMonstersNegated && Ov020_GetSlot(player, slot)->unk8) negated = 1;
+                    if (Ov020_GetSlot(player, slot)->card.used) negated = 1;
+                    if (state.defenceMonstersNegated && Ov020_GetSlot(player, slot)->battlePosition) negated = 1;
                     if (state.flipEffectsNegated && Card_GetFlipKind(id) == 1) negated = 1;
                 }
                 if (slot >= 5 || Ov020_IsTrapMonster(player, slot)) {
@@ -72,9 +59,9 @@ int func_ov020_021ee454(void) {
                     if (state.equipsNegated && func_ov020_021bfe00(player, slot, id)) negated = 1;
                     if (state.fieldSpellsNegated && slot == 10) negated = 1;
                 }
-                if ((Ov020_GetSlot(player, slot)->unk14 >> 6) & 1) negated = 1;
+                if ((Ov020_GetSlot(player, slot)->flags >> 6) & 1) negated = 1;
             }
-            if (negated != ((Ov020_GetSlot(player, slot)->unk14 >> 5) & 1)) {
+            if (negated != ((Ov020_GetSlot(player, slot)->flags >> 5) & 1)) {
                 func_ov020_021d3e7c(player, slot, negated);
                 changed = 1;
             }

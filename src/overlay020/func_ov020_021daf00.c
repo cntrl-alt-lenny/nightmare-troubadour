@@ -1,49 +1,21 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_duel.h"
 
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} UnkCard;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-typedef struct {
-    u8 pad0[0x158];
-    UnkCard hand[0x19d];
-} UnkPlayer;
-
-typedef struct {
-    u32 copy : 8;
-    u32 player : 1;
-    u32 slot : 4;
-    u32 unk0_13 : 1;
-    u32 unk0_14 : 1;
-    u32 unk0_15 : 1;
-    u32 unk0_16 : 16;
+typedef union {
+    struct {
+        u32 copy : 8;
+        u32 player : 1;
+        u32 slot : 4;
+        u32 unk0_13 : 1;
+        u32 unk0_14 : 1;
+        u32 unk0_15 : 1;
+        u32 unk0_16 : 16;
+    };
+    u32 raw;
 } SummonEvent;
-
-typedef struct {
-    UnkPlayer players[2];
-} Unk_0228104c;
-
-extern Unk_0228104c gOv020_Duel;
 
 extern int Ov020_FindFreeSpellZone(int player);
 extern u32 Card_GetType(int id);
 extern u32 Card_GetIcon(int id);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Ov020_DestroySlotBySourceId(int player, int slot, int opposing, int sourceCardId);
 extern void Ov020_PayChainEnergyCost(int player);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
@@ -56,7 +28,7 @@ int func_ov020_021daf00(int player, int idx, int flag) {
 
     id = gOv020_Duel.players[player & 1].hand[idx].id;
     if (Card_GetType(id) == 0x16 && Card_GetIcon(id) == 2) {
-        if (Ov020_GetSlot(player, 10)->unk0 != 0) {
+        if (Ov020_GetSlot(player, 10)->card.id != 0) {
             Ov020_DestroySlotBySourceId(player, 10, 0, 0);
         }
         r = 10;
@@ -74,7 +46,7 @@ int func_ov020_021daf00(int player, int idx, int flag) {
         out.unk0_13 = 0;
         out.unk0_14 = 0;
         out.unk0_15 = 0;
-        func_ov020_02220e5c(10, *(u32 *)&out);
+        func_ov020_02220e5c(10, out.raw);
     }
     return r;
 }

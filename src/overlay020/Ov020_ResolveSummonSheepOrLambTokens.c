@@ -1,46 +1,10 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4_0 : 2;
-    u16 effectNegated : 1;
-    u16 unk4_3 : 13;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-    int unk4a4;
-} UnkState;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-typedef struct {
-    u32 id : 13;
-    u32 copyLow : 1;
-    u32 unk0_14 : 8;
-    u32 copyHigh : 7;
-    u32 unk0_29 : 3;
-} Ov020CardWord;
+#include "game/ov020_chain_state.h"
+#include "game/ov020_player.h"
 
 extern const int data_ov020_0227674c[];
 extern const int data_ov020_02276754[];
-extern UnkState gOv020_Chain;
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern void Ov020_BeginEventGroup(void);
 extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
 extern void Ov020_EndEventGroup(void);
@@ -61,7 +25,7 @@ int Ov020_ResolveSummonSheepOrLambTokens(Ov020Effect *effect) {
         break;
     }
     if (!effect->effectNegated) {
-        switch (gOv020_Chain.unk4a0) {
+        switch (gOv020_Chain.resolveResult) {
         case 0x80:
             if (Ov020_CountFreeMonsterZones(effect->player) < count) {
                 return 0;
@@ -69,23 +33,23 @@ int Ov020_ResolveSummonSheepOrLambTokens(Ov020Effect *effect) {
             if (Ov020_CanSpecialSummon(effect->player) == 0) {
                 return 0;
             }
-            if ((Ov020_GetSlot(effect->player, 0xb)->unk14 >> 16) & 1) {
+            if ((Ov020_GetSlot(effect->player, 0xb)->flags >> 16) & 1) {
                 return 0;
             }
             Ov020_BeginEventGroup();
-            gOv020_Chain.unk4a4 = 0;
+            gOv020_Chain.resolveValue = 0;
             return 0x7f;
         case 0x7f:
-            if (gOv020_Chain.unk4a4 >= count) {
+            if (gOv020_Chain.resolveValue >= count) {
                 return 0x7e;
             } else {
                 Ov020CardWord record = {0};
 
-                record.id = cards[gOv020_Chain.unk4a4];
-                record.copyLow = effect->player;
+                record.id = cards[gOv020_Chain.resolveValue];
+                record.player = effect->player;
                 func_ov020_02241118(effect->player, &record, 1, 1, 1);
             }
-            gOv020_Chain.unk4a4++;
+            gOv020_Chain.resolveValue++;
             return 0x7f;
         case 0x7e:
             Ov020_EndEventGroup();

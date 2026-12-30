@@ -1,17 +1,10 @@
-typedef struct Script Script;
+#include "game/ov010_shared.h"
+#include "game/script_player.h"
 
-typedef struct {
-    Script *script;
-    int state;
-    int timer;
-} ScriptHolder;
+extern int func_ov010_021bea8c(Ov010_021bea8c *holder);
+extern int func_ov010_021be908(Ov010_021bea8c *holder);
 
-extern int Script_GetSharedValue(int index);
-extern int func_ov010_021bea8c(ScriptHolder *holder);
-extern int func_ov010_021be908(ScriptHolder *holder);
-extern int Script_IsOpen(Script *script);
-
-int func_ov010_021beb34(ScriptHolder *holder) {
+int func_ov010_021beb34(Ov010_021bea8c *holder) {
     Script_GetSharedValue(0);
     switch (holder->state) {
     case 0:

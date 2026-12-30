@@ -1,15 +1,5 @@
-typedef unsigned int u32;
+#include "game/ov020_player.h"
 
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int func_ov020_021c1980(int player, int slot, int mode);
 extern void func_ov020_02248210(int player, int slot, int *stats);
 
@@ -22,7 +12,7 @@ int func_ov020_02248140(int player, int skipSlot) {
         if (slot == skipSlot) {
             continue;
         }
-        if (Ov020_GetSlot(player, slot)->unk0 == 0) {
+        if (Ov020_GetSlot(player, slot)->card.id == 0) {
             continue;
         }
         if (func_ov020_021c1980(player, slot, 1) == 0) {

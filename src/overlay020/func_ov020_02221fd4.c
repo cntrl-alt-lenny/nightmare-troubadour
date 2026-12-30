@@ -1,4 +1,4 @@
-#include "game/card_data.h"
+#include "game/card_text.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 

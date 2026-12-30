@@ -1,34 +1,16 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_player.h"
+#include "game/ov020_turn_view.h"
 
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-    u32 pad4;
-    int unk8;
-    int unkC;
-    u32 pad10;
-} Unk_021ca8b8;
-
-typedef struct {
-    u8 pad0[0x9a8];
-    u32 unk9A8;
-} Unk_0228204c;
-
-extern Unk_0228204c data_ov020_0228204c;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 
 void func_ov020_021d4470(int player, u32 mask) {
     int i;
     int count = 0;
-    u32 seed = data_ov020_0228204c.unk9A8;
+    u32 seed = data_ov020_0228204c.randomSeed;
 
     for (i = 0; i < 5; i++) {
-        if (Ov020_GetSlot(player, i)->id != 0 && Ov020_GetSlot(player, i)->unkC == 0 &&
-                Ov020_GetSlot(player, i)->unk8 != 0) {
+        if (Ov020_GetSlot(player, i)->card.id != 0 && Ov020_GetSlot(player, i)->faceUp == 0 &&
+                Ov020_GetSlot(player, i)->battlePosition != 0) {
             count++;
         } else {
             mask &= ~(1 << i);

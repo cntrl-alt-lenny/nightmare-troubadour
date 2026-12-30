@@ -1,13 +1,10 @@
-typedef unsigned int u32;
+#include "game/ov006_shared.h"
 
-typedef struct {
-    char pad0[0xc];
-    int unkc;
-} UnkStruct;
+typedef unsigned int u32;
 
 #define REG_DISPCNT (*(volatile u32 *)0x04000000)
 
-int func_ov006_021beb94(UnkStruct *self, int show) {
+int func_ov006_021beb94(Ov006_021c03f4 *self, int show) {
     self->unkc = show;
     if (self->unkc) {
         u32 planes = (REG_DISPCNT & 0x1f00) >> 8;

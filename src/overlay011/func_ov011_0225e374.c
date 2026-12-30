@@ -1,31 +1,11 @@
+#include "game/memory.h"
+#include "game/ov011_shared.h"
 #include "game/ov011_work.h"
-
-typedef int BOOL;
+#include "game/save.h"
+#include "game/shared_scene.h"
 
 #define REG_BLDCNT (*(volatile u16 *)0x04000050)
 #define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
-
-typedef int (*SceneStep)(void);
-
-typedef struct {
-    u8 pad0[0x9ec];
-    u32 unk9ec_0 : 16;
-    u32 unk9ec_16 : 4;
-    u32 unk9ec_20 : 12;
-} Ov011_0227906c;
-
-typedef struct {
-    char pad0[4];
-    u32 language : 3;
-    u32 unk4_3 : 1;
-    u32 unk4_4 : 1;
-    u32 unk4_5 : 27;
-} Struct_02096fa8;
-
-typedef struct {
-    char pad0[0x30];
-    int unk30;
-} Struct_02094160;
 
 typedef struct {
     int unk0;
@@ -38,18 +18,12 @@ typedef struct {
     char unk0[0x100];
 } UnkRequest;
 
-extern Ov011_0227906c data_ov011_0227906c;
-extern Struct_02096fa8 data_02096fa8;
-extern Struct_02094160 gSharedState;
 extern char data_020975a8[];
 extern Object data_02094d80;
-
-extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness);
-extern void Main_SetTransferPoll(int value);
+extern void Main_SetTransferPoll(int (*poll)(void));
 extern void func_ov000_021ba5b0(void);
 extern void func_ov000_021bda24(void);
 extern void func_02005be4(void);
-extern void func_020062a8(int);
 extern u32 func_ov011_0226bb24(void);
 extern void func_ov000_021bd22c(char *dst);
 extern void func_ov011_022654d0(char *dst);
@@ -57,11 +31,10 @@ extern void func_020120bc(int arg0, UnkRequest *request);
 extern BOOL Wireless_HasActivity(void);
 extern BOOL Wireless_IsParent(void);
 extern int func_020119d4(void);
-extern void Scene_SetFunction(void (*callback)(void));
+extern void Scene_SetFunction(int (*scene)(void));
 extern void func_ov000_021bd108(Object *obj);
 extern void func_ov011_0225e2c0(void);
 extern void func_02006c74(int first, int second, SceneStep start);
-extern void func_020074b8(void);
 
 int func_ov011_0225e374(void) {
     u32 result;
@@ -74,9 +47,9 @@ int func_ov011_0225e374(void) {
     func_02005be4();
     func_020062a8(1);
     func_020062a8(2);
-    data_02096fa8.unk4_4 = data_ov011_0227906c.unk9ec_16 == 2 ? 1 : 0;
+    gSave.unk4_4 = data_ov011_0227906c.unk9ec_16 == 2 ? 1 : 0;
     result = func_ov011_0226bb24();
-    gSharedState.unk30 = result;
+    gSharedState.result = result;
     switch (data_ov011_0226c2e4.unkd40) {
     case 0:
         if (result != 0) {
@@ -102,7 +75,7 @@ int func_ov011_0225e374(void) {
         func_ov000_021bd22c(request.unk0);
         func_ov011_022654d0(request.unk0);
         func_020120bc(isChild, &request);
-        Scene_SetFunction((void (*)(void))func_020119d4);
+        Scene_SetFunction(func_020119d4);
         break;
     }
     case 2:

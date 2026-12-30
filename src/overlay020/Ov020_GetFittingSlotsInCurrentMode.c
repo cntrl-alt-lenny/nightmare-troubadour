@@ -1,17 +1,5 @@
-typedef struct Ov020Effect Ov020Effect;
+#include "game/ov020_chain.h"
 
-typedef struct {
-    unsigned int card;
-    int (*resolve)(Ov020Effect *effect, Ov020Effect *previous);
-    int (*fitsSlot)(Ov020Effect *effect, int player, int slot);
-    void *canActivate;              /* functions that are not called here */
-    void *start;
-    void *choose;
-} CardEffect;
-
-typedef int (*Ov020SlotTest)(Ov020Effect *effect, int player, int slot);
-
-extern const CardEffect *Ov020_FindEffectRecord(Ov020Effect *effect);
 extern int func_ov020_0222ba00(Ov020Effect *effect, Ov020SlotTest test);
 
 int Ov020_GetFittingSlotsInCurrentMode(Ov020Effect *effect) {

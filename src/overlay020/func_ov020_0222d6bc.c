@@ -1,34 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_player.h"
+#include "game/ov020_turn_view.h"
 
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-typedef struct {
-    u8 pad0[0xa08];
-    u32 selectedId;
-    u32 selectedCopy;
-    u8 padA10[8];
-    int selectionDone;
-    u8 padA1C[8];
-    int actionState;
-    int selectionPlayer;
-    int selectedPlayer;
-    int selectedArea;
-    int selectedIndex;
-    int actionSlot;
-} Unk_0228204c;
-
-extern Unk_0228204c data_ov020_0228204c;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern void func_ov020_021d5e10(int player, int slot);
 extern void func_ov020_021dffbc(u32 effect, u16 copy, void *previous);
 extern void func_ov020_021e0254(u32 effect, u16 copy);
@@ -38,7 +10,7 @@ void func_ov020_0222d6bc(void *previous) {
     int slot = data_ov020_0228204c.selectedArea + data_ov020_0228204c.selectedIndex;
     u32 category = 3;
 
-    if (Ov020_GetSlot(player, slot)->unkC == 0) {
+    if (Ov020_GetSlot(player, slot)->faceUp == 0) {
         category = 0;
         func_ov020_021d5e10(player, slot);
     }

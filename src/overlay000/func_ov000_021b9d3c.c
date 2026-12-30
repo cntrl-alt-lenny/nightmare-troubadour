@@ -1,9 +1,6 @@
+#include <nnsys/fnd_heap.h>
 #include "game/ov000_object.h"
-
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
+#include "game/main_shared.h"
 
 typedef struct {
     char pad0[8];
@@ -26,13 +23,12 @@ typedef struct {
     int unkc;
 } File;
 
-extern HeapInfo data_02096f64;
 extern char *func_ov000_021b9db8(Ov000TextureArea *src, int *size);
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
 
-char *func_ov000_021b9d3c(File *file, Ov000TextureArea *src)
+char *func_ov000_021b9d3c(void *record, Ov000TextureArea *src)
 {
+    File *file = record;
     int size;
     char *data;
     char *old;

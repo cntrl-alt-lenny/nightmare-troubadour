@@ -1,21 +1,10 @@
-typedef unsigned int u32;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4;
-    int unk8;
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
+#include "game/ov020_player.h"
 
 extern int data_ov020_0227f87c[];
 
 extern int func_ov020_02248fa8(int player);
 extern int func_ov020_02247b6c(int player, int slot);
 extern int func_ov020_021c27a8(int player, int slot);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int func_ov020_021c9eec(int player);
 extern int Card_IsToon(int id);
 extern int Ov020_CanSpecialSummon(int player);
@@ -39,9 +28,9 @@ int func_ov020_02255680(int player, int slot, int ignoreAttackScores) {
         return 0;
     }
     if (position == 0) {
-        if (Ov020_GetSlot(player, slot)->unkC == 0) {
+        if (Ov020_GetSlot(player, slot)->faceUp == 0) {
             if (func_ov020_021c9eec(player) != 0) {
-                if (Card_IsToon(Ov020_GetSlot(player, slot)->unk0) != 0) {
+                if (Card_IsToon(Ov020_GetSlot(player, slot)->card.id) != 0) {
                     if (Ov020_CanSpecialSummon(player) == 0 ||
                             Ov020_HasFaceUpToonWorld(player) == 0) {
                         return 0;
@@ -50,7 +39,7 @@ int func_ov020_02255680(int player, int slot, int ignoreAttackScores) {
                 func_ov020_0224124c(player, slot);
                 return 1;
             }
-        } else if (Ov020_GetSlot(player, slot)->unk8 != 0) {
+        } else if (Ov020_GetSlot(player, slot)->battlePosition != 0) {
             if (func_ov020_021c44b4(0x17a6, player, slot) != 0) {
                 if (func_ov020_021c6c60(player, slot) >= 4) {
                     return 0;
@@ -60,7 +49,7 @@ int func_ov020_02255680(int player, int slot, int ignoreAttackScores) {
             return 1;
         }
     } else if (position == 1) {
-        if (Ov020_GetSlot(player, slot)->unk8 == 0) {
+        if (Ov020_GetSlot(player, slot)->battlePosition == 0) {
             if (func_ov020_021c44b4(0x15fb, player, slot) != 0) {
                 return 0;
             }

@@ -1,14 +1,13 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov000_shared.h"
 
 typedef struct {
     int x;
     int y;
     int z;
-} Vec3;
+} Vec3View;
 
 typedef struct Ov015Object {
-    void (*unk0)(struct Ov015Object *obj, Vec3 *pos, int arg2);
+    void (*unk0)(struct Ov015Object *obj, Vec3View *pos, int arg2);
     int unk4;
     int unk8;
     u8 padC[0x10];
@@ -21,13 +20,6 @@ typedef struct Ov015Object {
     u8 unk21;
 } Ov015Object;
 
-typedef struct {
-    u8 pad0[0x448];
-    int unk448;
-    int unk44C;
-} Ov015State;
-
-extern Ov015State data_ov015_0226b4a8;
 extern void func_ov015_02264bac(int arg0);
 
 void func_ov015_02263a34(Ov015Object *obj) {
@@ -55,7 +47,7 @@ void func_ov015_02263a34(Ov015Object *obj) {
         break;
     }
     if ((visible || always) && active) {
-        Vec3 pos;
+        Vec3View pos;
 
         pos.x = obj->unk4;
         pos.y = obj->unk8;

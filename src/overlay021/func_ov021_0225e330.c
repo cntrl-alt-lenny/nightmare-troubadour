@@ -1,6 +1,7 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
+#include <nitro/gx.h>
+#include "game/memory.h"
+#include "game/ov021_shared.h"
+#include "game/shared_scene.h"
 
 #define REG_DISPCNT (*(volatile u32 *)0x04000000)
 #define REG_BG1OFS (*(volatile u32 *)0x04000014)
@@ -27,36 +28,17 @@ typedef struct {
     char padc[0x58];
 } Unk_ov021_0225f894;
 
-typedef struct {
-    char pad0[0xc10];
-    int unkC10;
-    char padC14[8];
-    int unkC1C;
-} SharedState;
-
-typedef struct {
-    char pad0[0x54];
-    int unk54;
-} Unk_ov021_022622e0;
-
 extern Unk_021c7b80 data_ov021_02262474;
 extern Unk_021c7b80 data_ov021_02262494;
 extern Unk_021c7b80 data_ov021_022624b4;
 extern Unk_ov021_0225f894 data_ov021_022623ac;
 extern Unk_ov021_0225f894 data_ov021_02262410;
-extern SharedState gSharedState;
-extern Unk_ov021_022622e0 data_ov021_022622e0;
 
 extern void func_ov021_02262028(Unk_021c7b80 *arg0);
 extern void func_ov021_0225f894(Unk_ov021_0225f894 *arg0);
-extern void func_020062a8(int);
 extern void func_02005be4(void);
 extern void func_02027bd4(void);
-extern void func_020074b8(void);
-extern void GX_SetGraphicsMode(u32 displayMode, u32 bgMode, u32 bg0Is3d);
-extern void GXS_SetGraphicsMode(unsigned int v);
-extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness);
-extern void Scene_SetFunction(void (*callback)(void));
+extern void Scene_SetFunction(int (*scene)(void));
 extern int func_020119d4(void);
 
 int func_ov021_0225e330(void) {
@@ -83,7 +65,7 @@ int func_ov021_0225e330(void) {
     REG_DB_BG3OFS = 0;
     G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
     G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
-    gSharedState.unkC1C = gSharedState.unkC10 ^ data_ov021_022622e0.unk54;
-    Scene_SetFunction((void (*)(void))func_020119d4);
+    gSharedState.firstPlayer = gSharedState.player ^ data_ov021_022622e0.unk54;
+    Scene_SetFunction(func_020119d4);
     return 1;
 }

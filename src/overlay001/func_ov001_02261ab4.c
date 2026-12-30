@@ -1,28 +1,13 @@
-typedef unsigned short u16;
-
-typedef struct {
-    char pad0[0x34];
-} TextState;
-
-typedef struct {
-    int unk0;
-    char pad4[0xbe48];
-    TextState unkbe4c;
-} UnkOv001;
+#include <nitro/g2.h>
+#include "game/ov001_shared.h"
+#include "game/scene2d.h"
 
 extern TextState data_ov001_0226ef94;
-extern UnkOv001 data_ov001_022631e8;
-extern void *Vram_GetSubBg1TileBase(void);
-extern char *GameText_Get(int id);
-extern unsigned short *G2S_GetBG1ScrPtr(void);
-extern void Text_InitArea(TextState *text, int width, int height);
-extern void Text_Draw(TextState *text, const char *string, char *tiles, int x, int y, int size);
-extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 
 void func_ov001_02261ab4(void) {
     char *tiles;
     TextState *text = &data_ov001_0226ef94;
-    UnkOv001 *work = &data_ov001_022631e8;
+    Ov001_022631e8 *work = &data_ov001_022631e8;
     TextState *area;
     int id;
 

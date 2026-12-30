@@ -1,5 +1,7 @@
-typedef unsigned int u32;
+#include "game/ov020_oam.h"
+#include "game/shared_scene.h"
 
+#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
 /* 32 bits at a time: PA with PB, PC with PD */
 #define REG_DB_BG2PA (*(volatile u32 *)0x04001020)
 #define REG_DB_BG2PC (*(volatile u32 *)0x04001024)
@@ -24,12 +26,6 @@ typedef struct {
     int unkac;
 } Unk_02282ac8;
 
-typedef struct {
-    char pad0[0x28];
-    int unk28;
-    int unk2c;
-} Struct_02094160;
-
 typedef struct Unk_02282b80 Unk_02282b80;
 typedef struct Ov020Banner Ov020Banner;
 typedef struct Unk_02282c80 Unk_02282c80;
@@ -40,10 +36,8 @@ typedef struct Ov020StatusPanel Ov020StatusPanel;
 typedef struct Ov020CardText Ov020CardText;
 typedef struct Unk_022835d4 Unk_022835d4;
 typedef struct Ov020SpriteEffect Ov020SpriteEffect;
-typedef struct OamManager OamManager;
 
 extern Unk_02282ac8 data_ov020_02282ac8;
-extern Struct_02094160 gSharedState;
 extern Unk_02282b80 data_ov020_02282b80;
 extern Ov020Banner data_ov020_02282eb4;
 extern Unk_02282c80 data_ov020_02282c80;
@@ -55,7 +49,6 @@ extern Ov020CardText data_ov020_022835c4;
 extern Unk_022835d4 data_ov020_022835d4;
 extern Ov020SpriteEffect data_ov020_02284280;
 extern OamManager data_ov020_02282b14;
-extern OamManager gOv020_BoardOamManager;
 extern u32 data_02067c84;
 extern u32 data_02093e54;
 
@@ -66,7 +59,7 @@ extern void func_ov020_02264160(Ov020Banner *banner);
 extern void func_ov020_0225cf54(Unk_02282c80 *self);
 extern void func_ov020_0226a28c(Unk_022834ac *self);
 extern void func_ov020_02266fe4(Unk_02282ec4 *self);
-extern void func_ov020_0226b620(Unk_02283540 *self);
+extern void func_ov020_0226b620(void *self);
 extern void func_ov020_0226dcf4(Ov020StatusPanel *self);
 extern void Ov020_UpdateCardText(Ov020CardText *view);
 extern void func_ov020_02273c68(Unk_022835d4 *self);
@@ -81,7 +74,7 @@ extern void func_ov020_02266f90(Unk_02282ec4 *self);
 extern void func_ov020_0226adf0(Unk_02283540 *self);
 extern void func_ov020_0226c340(Ov020StatusPanel *self);
 extern void func_ov020_0226e9c4(Ov020CardText *view);
-extern void func_ov020_02273c64(Unk_022835d4 *self);
+extern void func_ov020_02273c64(void *self);
 extern void func_ov020_022763f8(Ov020SpriteEffect *effects);
 extern int ScriptPlayer_Draw(void);
 extern void func_0200aec4(void);
@@ -107,11 +100,11 @@ int func_ov020_02256660(void) {
         REG_DB_BG3Y = data_ov020_02282ac8.unka0;
         data_ov020_02282ac8.unk94 = 0;
     }
-    for (i = 0; i <= (gSharedState.unk28 < 4 ? gSharedState.unk28 : 4); i++) {
+    for (i = 0; i <= (gSharedState.extraFrames < 4 ? gSharedState.extraFrames : 4); i++) {
         if (i > 0) {
             func_02005d1c();
             func_020065f8();
-            gSharedState.unk2c++;
+            gSharedState.frame++;
         }
         if (data_ov020_02282ac8.unkac != 0) {
             data_ov020_02282ac8.unkac--;
@@ -148,7 +141,7 @@ int func_ov020_02256660(void) {
     NNS_G2dApplyOamManagerToHW(&gOv020_BoardOamManager);
     func_02035868(&data_ov020_02282b14);
     func_02035868(&gOv020_BoardOamManager);
-    *(volatile u32 *)0x04000540 = (data_02067c84 << 1) | data_02093e54;
+    REG_SWAP_BUFFERS = (data_02067c84 << 1) | data_02093e54;
     if (result != 0) {
         return func_0202d420() < 0x29;
     }

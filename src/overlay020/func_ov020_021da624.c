@@ -1,14 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 unk0_0 : 13;
-    u32 unk0_13 : 1;
-    u32 unk0_14 : 8;
-    u32 unk0_22 : 7;
-    u32 unk0_29 : 3;
-} Unk_021ca8b8;
+#include "game/ov020_player.h"
 
 typedef struct Ov020Node {
     u16 unk0;
@@ -28,7 +18,6 @@ typedef union {
     } bits;
 } UnkEvent;
 
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 
 int func_ov020_021da624(Ov020Node *node, UnkEvent *event) {
@@ -37,10 +26,10 @@ int func_ov020_021da624(Ov020Node *node, UnkEvent *event) {
         int slot = (node->unk0 >> 8) & 0xff;
 
         if (player != event->bits.unk0_8) {
-            if (Ov020_GetSlot(player, slot)->unk0_0 == 0x18d1) {
+            if (Ov020_GetSlot(player, slot)->card.id == 0x18d1) {
                 func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | 0x2c4e18d1,
-                                    (u16)(Ov020_GetSlot(player, slot)->unk0_22 * 2 +
-                                          Ov020_GetSlot(player, slot)->unk0_13),
+                                    (u16)(Ov020_GetSlot(player, slot)->card.index * 2 +
+                                          Ov020_GetSlot(player, slot)->card.player),
                                     event->raw);
             }
         }

@@ -1,10 +1,4 @@
-typedef unsigned short u16;
-
-typedef struct {
-    char pad0[0xc];
-    int unkc;
-    int unk10;
-} Unk021beb4c;
+#include "game/ov008_shared.h"
 
 typedef struct {
     u16 colors[16][16];
@@ -14,7 +8,7 @@ typedef struct {
 
 extern u16 data_ov008_021b6dc0[];
 
-int func_ov008_021b69e8(Unk021beb4c *arg0) {
+int func_ov008_021b69e8(Ov008_021b6980 *arg0) {
     u16 colors[16];
     int i;
     int level = arg0->unk10;

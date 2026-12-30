@@ -1,49 +1,17 @@
 #include "game/ov000_object.h"
+#include "game/ov011_shared.h"
 
-typedef struct {
-    Ov000Object unk0[25];
-    void *unk157c;
-    void *unk1580;
-    u16 unk1584;
-    u16 unk1586;
-    u8 unk1588;
-    u8 unk1589;
-    u8 pad158a[2];
-} Obj;
-
-typedef struct {
-    u8 pad0[0x9f0];
-    u32 unk9f0_0 : 4;
-    u32 unk9f0_4 : 12;
-    u32 unk9f0_16 : 3;
-    u32 unk9f0_19 : 13;
-} Ov011_0227906c;
-
-typedef struct {
-    Obj unk0[4];
-    u8 pad5630[0x73c0];
-    u32 unkc9f0_0 : 4;
-    u32 unkc9f0_4 : 12;
-    u32 unkc9f0_16 : 3;
-    u32 unkc9f0_19 : 13;
-    u32 unkc9f4_0 : 16;
-    u32 unkc9f4_16 : 3;
-    u32 unkc9f4_19 : 11;
-    u32 unkc9f4_30 : 2;
-} Ov011_0226d06c;
-
-extern Ov011_0227906c data_ov011_0227906c;
 extern Ov011_0226d06c data_ov011_0226d06c;
 
 extern u16 func_ov011_02262fd0(void);
 extern int func_ov000_021bc994(int id);
 extern int func_ov000_021bcdf0(int id, int index);
-extern int func_ov011_02263f34(Obj *obj, int step);
-extern int func_ov011_0226401c(Obj *obj, int step);
-extern int func_ov011_022636a0(Obj *obj, int step);
+extern int func_ov011_02263f34(Ov011Row *obj, int step);
+extern int func_ov011_0226401c(Ov011Row *obj, int step);
+extern int func_ov011_022636a0(Ov011Row *obj, int step);
 extern void func_ov000_021bb68c(Ov000Object *self, u32 value);
-extern void func_ov011_02262cfc(Obj *obj, int value);
-extern void func_ov011_02263c94(Obj *obj, int all);
+extern void func_ov011_02262cfc(Ov011Row *obj, u32 value);
+extern void func_ov011_02263c94(Ov011Row *obj, int all);
 
 void func_ov011_02262958(void) {
     Ov011_0226d06c *work = &data_ov011_0226d06c;
@@ -56,7 +24,7 @@ void func_ov011_02262958(void) {
     int flags;
     int shift;
     int done;
-    Obj *obj;
+    Ov011Row *obj;
     int count;
     int first;
 

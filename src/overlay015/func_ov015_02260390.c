@@ -1,26 +1,12 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-} Unk02264150Sub;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    Unk02264150Sub unkC;
-    u32 unk18_0 : 1;
-} Unk02264150;
+#include "game/ov015_entry.h"
+#include "game/ov015_shared.h"
 
 extern const short gSinCosTable[];
 extern int rand(void);
-extern void func_ov015_02264150(Unk02264150 *obj, Unk02264150Sub *src);
+extern void func_ov015_02264150(Ov015Entry *obj, Ov015_02264150 *src);
 
-void func_ov015_02260390(Unk02264150 *obj) {
-    Unk02264150Sub pos;
+void func_ov015_02260390(Ov015Entry *obj) {
+    Ov015_02264150 pos;
     int angle = rand() * 0x8000 / 0x8000 + 0x8000;
     int sin = gSinCosTable[(angle >> 4) * 2];
     int cos = gSinCosTable[(angle >> 4) * 2 + 1];

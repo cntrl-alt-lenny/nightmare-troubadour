@@ -1,22 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 category : 2;
-    u16 unk2_14 : 2;
-    u8 pad4[0x14 - 0x4];
-    u16 stats[2];
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x9b0];
-    int turnPlayer;
-} Unk_0228204c;
+#include "game/ov020_effect.h"
+#include "game/ov020_turn_view.h"
 
 typedef struct {
     u8 pad0[0x8];
@@ -24,7 +7,6 @@ typedef struct {
     u8 padC[0x28 - 0xc];
 } Unk_0227f948;
 
-extern Unk_0228204c data_ov020_0228204c;
 extern Unk_0227f948 data_ov020_0227f948[];
 
 int Ov020_CanActivateOnDefenceExceedingAttack(Ov020Effect *effect) {

@@ -1,25 +1,17 @@
-typedef unsigned int u32;
+#include "game/ov006_shared.h"
 
-typedef struct {
-    char pad0[0xc];
-    int unkC;
-    char pad10[0x14];
-    int unk24;
-    char pad28[0x1c];
-    int unk44;
-    int unk48;
-} UnkStruct;
+typedef unsigned int u32;
 
 #define REG_DB_BG3OFS (*(volatile u32 *)0x0400101c)
 
-extern int func_ov006_021bc970(UnkStruct *self, int show);
-extern int func_ov006_021bc8c0(UnkStruct *self);
-extern int func_ov006_021bc7d0(UnkStruct *self);
-extern int func_ov006_021bc138(UnkStruct *self);
-extern int func_ov006_021bba3c(UnkStruct *self);
-extern int func_ov006_021bb9bc(UnkStruct *self);
+extern int func_ov006_021bc970(Ov006_021bb7dc *self, int show);
+extern int func_ov006_021bc8c0(Ov006_021bb7dc *self);
+extern int func_ov006_021bc7d0(Ov006_021bb7dc *self);
+extern int func_ov006_021bc138(Ov006_021bb7dc *self);
+extern int func_ov006_021bba3c(Ov006_021bb7dc *self);
+extern int func_ov006_021bb9bc(Ov006_021bb7dc *self);
 
-int func_ov006_021be1b0(UnkStruct *self) {
+int func_ov006_021be1b0(Ov006_021bb7dc *self) {
     if (self->unkC == 0x3c) {
         func_ov006_021bc970(self, 1);
         func_ov006_021bc8c0(self);

@@ -1,33 +1,11 @@
-typedef struct Script Script;
+#include "game/ov010_shared.h"
+#include "game/script_player.h"
 
-typedef struct {
-    short unk0;
-    short unk2;
-    short unk4;
-    short unk6;
-    int unk8;
-    int unkc;
-} Unk021bfb20;
-
-typedef struct {
-    Script *script;
-    char pad4[0x14];
-    int unk18;
-    char pad1c[0x24];
-    int unk40;
-    char pad44[8];
-    int unk4c;
-} Unk021bbeb0;
-
-extern Unk021bfb20 data_ov010_021bfb20[];
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
-
-int func_ov010_021bbeb0(Unk021bbeb0 *arg0) {
+int func_ov010_021bbeb0(Ov010_021bbeb0 *arg0) {
     void *object;
     int value;
     int i;
-    Unk021bfb20 *entry = data_ov010_021bfb20;
+    Ov010_021bfb20 *entry = data_ov010_021bfb20;
 
     for (i = 0; i < 7; entry++, i++) {
         if (entry->unk8 >= 0) {

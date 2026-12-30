@@ -1,22 +1,6 @@
-typedef unsigned short u16;
+#include "game/background_load.h"
 
-typedef struct GraphicsLoadRequest {
-    void *file;
-    int unk4;
-    int map;
-    int tileOffset;
-    short paletteOffset;
-    unsigned short spriteCount;
-    unsigned short layer : 4;
-    unsigned short unk14_4 : 1;
-    unsigned short unk14_5 : 11;
-    unsigned short unk16;
-    unsigned int unk18_0 : 14;
-    unsigned int unk18_14 : 3;
-    unsigned int unk18_17 : 15;
-    int unk1c;
-    int unk20;
-} GraphicsLoadRequest;
+typedef unsigned short u16;
 
 typedef struct {
     u16 player : 1;
@@ -41,8 +25,6 @@ typedef struct {
 extern const char data_ov020_0227ef28[];
 extern const char data_ov020_0227ef40[];
 extern void *func_02006d98(const char *path, int mode);
-extern int func_0201bafc(GraphicsLoadRequest *load);
-extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern void func_02006d70(void *arg0);
 
 void func_ov020_02267cf0(Ov020BoardMarkers *self, int player, int area, int index, int fusion) {
@@ -57,7 +39,7 @@ void func_ov020_02267cf0(Ov020BoardMarkers *self, int player, int area, int inde
         load.layer = 9;
         load.file = file;
         load.tileOffset = 0x8200;
-        load.unk14_4 = 1;
+        load.useExtendedPalette = 1;
         load.paletteOffset = -1;
         GraphicsLoad_Run(&load);
         func_02006d70(file);

@@ -1,28 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-    u16 unk4_0 : 13;
-    u16 targetCount : 3;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-    u32 unk4;
-    int unk8;
-    int unkC;
-    u32 unk10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
-extern int Ov020_EffectFitsSlot(Ov020Effect *effect, int player, int slot);
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
 
 int Ov020_AiCanEvadeTargetBySetting(Ov020Effect *effect, Ov020Effect *previous) {
     int pair, side, slot;
@@ -40,13 +17,13 @@ int Ov020_AiCanEvadeTargetBySetting(Ov020Effect *effect, Ov020Effect *previous) 
         side = (u8)pair;
         slot = (u8)((u16)pair >> 8);
         if (Ov020_EffectFitsSlot(effect, side, slot) != 0) {
-            savedC = Ov020_GetSlot(side, slot)->unkC;
-            saved8 = Ov020_GetSlot(side, slot)->unk8;
-            Ov020_GetSlot(side, slot)->unkC = 0;
-            Ov020_GetSlot(side, slot)->unk8 = 1;
+            savedC = Ov020_GetSlot(side, slot)->faceUp;
+            saved8 = Ov020_GetSlot(side, slot)->battlePosition;
+            Ov020_GetSlot(side, slot)->faceUp = 0;
+            Ov020_GetSlot(side, slot)->battlePosition = 1;
             result = Ov020_EffectFitsSlot(previous, side, slot);
-            Ov020_GetSlot(side, slot)->unkC = savedC;
-            Ov020_GetSlot(side, slot)->unk8 = saved8;
+            Ov020_GetSlot(side, slot)->faceUp = savedC;
+            Ov020_GetSlot(side, slot)->battlePosition = saved8;
             if (result == 0) {
                 return 1;
             }

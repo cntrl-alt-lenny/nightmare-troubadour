@@ -1,11 +1,4 @@
-typedef unsigned short u16;
-
-typedef struct {
-    u16 id;
-    u16 unk2_0 : 12;
-    u16 category : 2;
-    u16 unk2_14 : 2;
-} Ov020Effect;
+#include "game/ov020_effect.h"
 
 int func_ov020_021dfee0(Ov020Effect *effect) {
     switch (effect->id) {

@@ -1,46 +1,12 @@
 #include "game/ov000_object.h"
-
-typedef struct {
-    int unk0;
-    Ov000Object unk4;
-    int unke0;
-} Owner;
-
-typedef struct {
-    u8 pad0[8];
-    u8 unk8;
-    u8 pad9[0xb];
-} Ov000Button;
-
-typedef struct {
-    Ov000Object unk0;
-    u8 paddc[8];
-} Entry;
-
-typedef struct {
-    Ov000Object unk0;
-    u8 paddc[4];
-    Ov000Object unke0;
-    u8 pad1bc[0x18];
-    Owner unk1d4[5];
-    Ov000Button unk648[5];
-    Entry unk6ac[5];
-    Ov000Object unkb20;
-    u32 unkbfc_0 : 4;
-    u32 unkbfc_4 : 4;
-    u32 unkbfd : 8;
-    u32 unkbfe : 8;
-    u32 unkbff : 8;
-    u32 unkc00_0 : 16;
-    u32 unkc00_16 : 1;
-    u32 unkc00_17 : 4;
-} Ov011_0227da00;
+#include "game/ov000_core.h"
+#include "game/ov000_shared.h"
+#include "game/ov011_shared.h"
 
 typedef struct {
     int unk0[5];
 } Offsets;
 
-extern Ov011_0227da00 data_ov011_0227da00;
 extern const Offsets data_ov011_0226c248;
 extern int func_ov011_0226b39c(void);
 extern void func_ov011_0226b214(void);
@@ -49,11 +15,9 @@ extern int func_ov000_021bb228(Ov000Object *obj);
 extern int func_ov011_0226afc0(void);
 extern void func_ov011_0226b1c8(void);
 extern int func_ov011_0226b08c(u32 index);
-extern void func_ov000_021bb6b4(Ov000Object *obj, u32 value);
-extern int Ov000_IsFadeOver(void);
+extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
 extern void func_ov000_021b64ac(Ov000Button *button);
-extern void Ov000_DrawButton(Ov000Button *button);
-extern int func_ov000_021bb0e0(Owner *owner);
+extern int func_ov000_021bb0e0(Ov000_021bb0d0 *owner);
 
 int func_ov011_0226add4(void) {
     Ov011_0227da00 *ptr = &data_ov011_0227da00;
@@ -76,26 +40,26 @@ int func_ov011_0226add4(void) {
     func_ov000_021bb228(&ptr->unk0);
     func_ov000_021bb228(&ptr->unkb20);
     func_ov000_021bb228(&ptr->unke0);
-    switch (ptr->unkbfe) {
+    switch (ptr->unkBFC_16) {
     case 0:
         if (func_ov011_0226afc0()) {
-            ptr->unkbfe++;
+            ptr->unkBFC_16++;
         }
         break;
     case 1:
-        ptr->unkbff++;
-        if (ptr->unkbff >= 0x20) {
+        ptr->unkBFC_24++;
+        if (ptr->unkBFC_24 >= 0x20) {
             func_ov011_0226b1c8();
             func_ov011_0226b08c(ptr->unkbfc_0);
-            ptr->unkbfe++;
+            ptr->unkBFC_16++;
         }
-        func_ov000_021bb6b4(&ptr->unke0, (ptr->unkbff & 8) != 0);
+        func_ov000_021bb6b4(&ptr->unke0, (ptr->unkBFC_24 & 8) != 0);
         break;
     case 2:
         break;
     }
     for (i = 0; i < 5; i++) {
-        if (Ov000_IsFadeOver() && ptr->unkbfe == 0) {
+        if (Ov000_IsFadeOver() && ptr->unkBFC_16 == 0) {
             func_ov000_021b64ac(&ptr->unk648[i]);
         }
         Ov000_DrawButton(&ptr->unk648[i]);

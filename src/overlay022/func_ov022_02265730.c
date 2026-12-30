@@ -1,32 +1,4 @@
-typedef int BOOL;
-typedef unsigned short u16;
-
-typedef struct {
-    char pad0[0x40];
-    int unk40;
-    char pad44[4];
-    int unk48;
-    char pad4c[0x24];
-    int unk70;
-    char pad74[0xc];
-    int unk80;
-    int unk84;
-    char pad88[0x113c];
-    int unk11c4;
-    char pad11c8[4];
-    int unk11cc[16];
-    int unk120c[2];
-    int unk1214[2];
-} UnkOv022_02267e44;
-
-typedef struct {
-    char pad0[0x220];
-    int unk220;
-    int unk224;
-} UnkOv022_02268e44;
-
-extern UnkOv022_02267e44 data_ov022_02267e44;
-extern UnkOv022_02268e44 data_ov022_02268e44;
+#include "game/ov022_shared.h"
 
 extern BOOL Wireless_IsConnected(void);
 extern BOOL Wireless_IsBusy(void);
@@ -38,7 +10,7 @@ extern void func_ov022_02266a28(int arg0);
 extern void func_ov022_02265ae0(void);
 
 int func_ov022_02265730(void) {
-    UnkOv022_02267e44 *scene = &data_ov022_02267e44;
+    Ov022_02267e44 *scene = &data_ov022_02267e44;
     u16 packet[9];
     int i;
 
@@ -76,10 +48,10 @@ int func_ov022_02265730(void) {
             func_ov022_0226623c();
             break;
         case 15:
-            if (scene->unk11c4 != 0) {
+            if (scene->unk11c4[0] != 0) {
                 packet[0] = 12;
-                packet[1] = scene->unk11c4;
-                for (i = 0; i < scene->unk11c4; i++) {
+                packet[1] = scene->unk11c4[0];
+                for (i = 0; i < scene->unk11c4[0]; i++) {
                     packet[i + 2] = scene->unk11cc[i];
                 }
                 Wireless_Send(6, packet, sizeof(packet));

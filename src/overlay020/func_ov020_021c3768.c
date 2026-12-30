@@ -1,22 +1,9 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_player.h"
 
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4;
-    int unk8;
-    int unkC;
-    u16 unk10;
-    u16 pad12;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Ov020_CanTribute(int tributingPlayer, int player, int slot);
 
 int func_ov020_021c3768(int tributingPlayer, int player, int slot) {
-    switch (Ov020_GetSlot(player, slot)->unk0) {
+    switch (Ov020_GetSlot(player, slot)->card.id) {
     case 0x1422:
     case 0x14f8:
     case 0x14f9:

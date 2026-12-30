@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/save.h"
 
 typedef struct {
     char pad0[0x34];
@@ -23,14 +22,7 @@ typedef struct {
     u32 unk12c_25 : 7;
 } Story;
 
-typedef struct {
-    char pad0[4];
-    u32 language : 3;
-    u32 unk4_3 : 29;
-} Struct_02096fa8;
-
 extern Story data_ov000_0225cf5c;
-extern Struct_02096fa8 data_02096fa8;
 
 extern u16 *Layer_GetMap(int layer);
 extern void *Layer_GetTiles(int layer);
@@ -58,7 +50,7 @@ void func_ov000_021c0c8c(char *string, int waits) {
         }
         memory = tiles + (int)Layer_GetTiles(8);
         Text_InitArea(text, 28, 6);
-        Text_SetWidthModeForLanguage(data_02096fa8.language);
+        Text_SetWidthModeForLanguage(gSave.language);
         Text_SetSpacing(text, 0, 14);
         func_02005a54(text, 0);
         func_ov000_021c0edc();

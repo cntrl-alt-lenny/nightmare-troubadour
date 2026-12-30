@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov000_object.h"
+#include "game/ov000_shared.h"
 
 typedef struct {
     u16 unk0;
@@ -20,15 +20,7 @@ typedef struct {
 typedef struct {
     char pad0[8];
     Animation **unk8;
-} Sprite;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkc;
-    int unk10;
-} Rect;
+} SpriteView;
 
 typedef union {
     struct {
@@ -55,8 +47,9 @@ typedef union {
     } b;
 } OamAttr;
 
-void func_ov000_021bad70(Sprite *sprite, int index, Rect *rect)
+void func_ov000_021bad70(Ov000_021bad70 *record, int index, Ov000TextureArea *rect)
 {
+    SpriteView *sprite = (SpriteView *)record;
     OamAttr attr;
     int width;
     int height;
@@ -120,7 +113,7 @@ void func_ov000_021bad70(Sprite *sprite, int index, Rect *rect)
         height = 0x40;
         break;
     }
-    rect->unkc = width << 12;
+    rect->unkC = width << 12;
     rect->unk10 = height << 12;
 
     switch (colorMode) {

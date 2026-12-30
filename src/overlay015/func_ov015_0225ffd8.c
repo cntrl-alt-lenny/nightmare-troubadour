@@ -1,18 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov015_shared.h"
 
-typedef struct {
-    u8 pad0[0xa4];
-    u16 unkA4;
-} Ov015Scroll;
-
-typedef struct {
-    u8 pad0[0x14a4];
-    u16 unk14A4;
-} Ov015Work;
-
-extern Ov015Work data_ov015_0226a4a8;
-extern Ov015Scroll data_ov015_0226b8a8;
 extern int func_02018ba4(void);
 
 void func_ov015_0225ffd8(void) {

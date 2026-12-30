@@ -1,21 +1,6 @@
-typedef unsigned char u8;
-
-typedef struct {
-    u8 pad0[0x80c];
-    int unk80c;
-} UnkCommandQueue;
-
-typedef struct {
-    int randomSeed;
-    int localPlayer;
-} Ov020DuelInfo;
-
-typedef struct {
-    u8 pad0[0x9b0];
-    int turnPlayer;
-    u8 pad9B4[0x14];
-    int unk9C8;
-} Unk_0228204c;
+#include "game/ov020_command.h"
+#include "game/ov020_duel_info.h"
+#include "game/ov020_turn_view.h"
 
 typedef struct {
     u8 pad0[0x300];
@@ -24,16 +9,13 @@ typedef struct {
     int unk300_24 : 8;
 } Unk_0227ff30;
 
-extern UnkCommandQueue gOv020_CommandQueue;
-extern Unk_0228204c data_ov020_0228204c;
-extern Ov020DuelInfo gOv020_DuelInfo;
 extern Unk_0227ff30 data_ov020_0227ff30;
 
 int func_ov020_021bb1f8(void) {
     int remoteTurn;
 
-    if (gOv020_CommandQueue.unk80c == 0) {
-        if (data_ov020_0228204c.unk9C8 != 0
+    if (gOv020_CommandQueue.active == 0) {
+        if (data_ov020_0228204c.linked != 0
             && data_ov020_0228204c.turnPlayer == (gOv020_DuelInfo.localPlayer ^ 1)) {
             remoteTurn = 1;
         } else {

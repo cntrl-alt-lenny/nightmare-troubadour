@@ -1,16 +1,7 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct GraphicsFile GraphicsFile;
-
-typedef struct {
-    GraphicsFile *file;
-    u16 width;
-    u16 height;
-    u32 unk8_0 : 1;
-    u32 unk8_1 : 1;
-} Struct_0226ba38;
+#include <nnsys/fnd_heap.h>
+#include "game/graphics_file.h"
+#include "game/main_shared.h"
+#include "game/ov015_shared.h"
 
 typedef struct {
     char pad0[8];
@@ -18,23 +9,14 @@ typedef struct {
     char pad9[0xb];
     u16 unk14;
     u16 unk16;
-} BackgroundBlock;
+} BackgroundBlockView;
 
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
-
-extern Struct_0226ba38 data_ov015_0226ba38;
-extern HeapInfo data_02096f64;
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
 extern void *func_02006d98(const char *path, int mode);
-extern void *GraphicsFile_FindBlock(GraphicsFile *file, u32 tag);
 
 void func_ov015_02266344(const char *path) {
-    Struct_0226ba38 *image = &data_ov015_0226ba38;
-    BackgroundBlock *block;
+    Ov015_0226ba38 *image = &data_ov015_0226ba38;
+    BackgroundBlockView *block;
 
     if (image->file != 0) {
         GraphicsFile *file = image->file;

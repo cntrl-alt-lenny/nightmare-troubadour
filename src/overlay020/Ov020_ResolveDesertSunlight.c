@@ -1,33 +1,8 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_chain_state.h"
+#include "game/ov020_player.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int resolveResult;
-} UnkState;
-
-typedef struct {
-    u32 unk0;
-    u32 pad4;
-    int unk8;
-    int unkC;
-    u32 pad10;
-} Unk_021ca8b8;
-
-extern UnkState gOv020_Chain;
 extern void Ov020_BeginEventGroup(void);
 extern void Ov020_EndEventGroup(void);
-extern int Ov020_EffectStillFitsSlot(Ov020Effect *effect, int player, int slot);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
-extern void Ov020_FlipCardByEffect(const Ov020Effect *effect, int player, int slot, int checkFlip);
 extern int Ov020_TryChangePosition(Ov020Effect *effect, int player, int slot, int toggleFace, int minFlipKind);
 
 int Ov020_ResolveDesertSunlight(Ov020Effect *effect) {
@@ -40,10 +15,10 @@ int Ov020_ResolveDesertSunlight(Ov020Effect *effect) {
     case 0x7f:
         for (i = 0; i <= 4; i++) {
             if (Ov020_EffectStillFitsSlot(effect, effect->player, i)) {
-                if (Ov020_GetSlot(effect->player, i)->unkC == 0) {
+                if (Ov020_GetSlot(effect->player, i)->faceUp == 0) {
                     Ov020_FlipCardByEffect(effect, effect->player, i, 1);
                 }
-                if (Ov020_GetSlot(effect->player, i)->unk8 == 0) {
+                if (Ov020_GetSlot(effect->player, i)->battlePosition == 0) {
                     Ov020_TryChangePosition(effect, effect->player, i, 0, 1);
                 }
             }

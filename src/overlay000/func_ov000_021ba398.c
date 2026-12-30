@@ -1,8 +1,10 @@
-extern unsigned int func_ov000_021bacec(int index);
-typedef struct Ov000Texture Ov000Texture;
-typedef void (*DrawText)(void *context, const char *text, char *tiles, int x, int y, int size);
+#include "game/ov000_object.h"
+#include "game/scene2d.h"
 
-extern void func_02000db4(void *context, const char *text, char *tiles, int x, int y, int size);
+extern unsigned int func_ov000_021bacec(int index);
+typedef void (*DrawText)(TextState *text, const char *string, char *tiles, int x, int y, int size);
+
+extern void func_02000db4(TextState *text, const char *string, char *tiles, int x, int y, int size);
 extern Ov000Texture *func_ov000_021ba414(int, int, const char *, int, int, int, int, unsigned int, unsigned int, int, DrawText);
 
 Ov000Texture *func_ov000_021ba398(int a, int b, int index, const char *text, int d, int e, int f)

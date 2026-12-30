@@ -1,42 +1,16 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4_0 : 2;
-    u16 unk4_2 : 1;
-    u16 unk4_3 : 13;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} Ov020CardWord;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int resolveResult;
-    int unk4a4;
-} UnkState;
-
-extern UnkState gOv020_Chain;
+#include "game/ov020_card_word.h"
+#include "game/ov020_list_actions.h"
+#include "game/ov020_slot_stats.h"
+#include "game/ov020_prompt.h"
+#include "game/ov020_chain_state.h"
+#include "game/ov020_effect_steps.h"
 
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountFreeMonsterZones(int player);
-extern int Ov020_CountListableCards(int player, int card, int filter);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void Ov020_OpenCardList(int player, int mode, int card, int filter);
-extern int Ov020_FindFreeMonsterZone(int player);
-extern Ov020CardWord *Ov020_GetChosenListCard(void);
 extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
-extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 
 int Ov020_ResolveSummonFusionWithEffectId(Ov020Effect *effect) {
-    if (effect->unk4_2) {
+    if (effect->effectNegated) {
         return 0;
     }
     switch (gOv020_Chain.resolveResult) {
@@ -56,11 +30,11 @@ int Ov020_ResolveSummonFusionWithEffectId(Ov020Effect *effect) {
         Ov020_OpenCardList(effect->player, 6, effect->id, 0);
         return 0x7e;
     case 0x7e:
-        gOv020_Chain.unk4a4 = Ov020_FindFreeMonsterZone(effect->player);
+        gOv020_Chain.resolveValue = Ov020_FindFreeMonsterZone(effect->player);
         Ov020_StartSpecialSummonAskPosition(effect->player, Ov020_GetChosenListCard(), 1, 0);
         return 0x7d;
     case 0x7d:
-        Ov020_QueueAddSlotEffect(effect->player, gOv020_Chain.unk4a4, effect->id, 2, 0);
+        Ov020_QueueAddSlotEffect(effect->player, gOv020_Chain.resolveValue, effect->id, 2, 0);
         return 0;
     }
     return 0;

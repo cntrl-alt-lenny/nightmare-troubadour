@@ -1,24 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u8 pad0[0xc2b8];
-    u8 unkc2b8[0x734];
-    u32 unkc9ec_0 : 16;
-    u32 unkc9ec_16 : 4;
-    u32 unkc9ec_20 : 12;
-    u32 unkc9f0_0 : 4;
-    u32 unkc9f0_4 : 4;
-    u32 unkc9f0_8 : 24;
-    u32 unkc9f4_0 : 16;
-    u32 unkc9f4_16 : 3;
-    u32 unkc9f4_19 : 3;
-    u32 unkc9f4_22 : 3;
-    u32 unkc9f4_25 : 4;
-    u32 unkc9f4_29 : 1;
-    u32 unkc9f4_30 : 2;
-} Ov011_0226d06c;
+#include "game/ov011_shared.h"
 
 struct SoundEntry;
 
@@ -31,7 +11,6 @@ extern u32 func_ov011_02263058(void);
 extern void func_ov011_022630c8(void);
 extern int func_ov011_022658f0(void);
 extern void func_ov011_0226472c(int index, int value);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_ov011_0226303c(void);
 extern void func_ov011_02264cec(void);
 extern int func_ov000_021b6bc8(void *);

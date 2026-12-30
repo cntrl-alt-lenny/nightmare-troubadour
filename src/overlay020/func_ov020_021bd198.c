@@ -1,48 +1,26 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_duel.h"
 
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u16 unk10;
-    u16 unk12;
-    u32 unk14;
-} Unk_021ca8b8;
-
-typedef struct {
-    u16 unk0;
-    u16 unk2 : 4;
-    u16 unk2_4 : 12;
-    u16 unk4;
-    u16 unk6;
-} Unk_022821f4;
-
-extern Unk_022821f4 data_ov020_022821f4[];
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern void Ov020_DeleteEffectNode(int index);
 extern void func_ov020_021bd6a4(int player, int slot, u16 effect, int all);
 
 void func_ov020_021bd198(int player, int slot) {
-    Unk_021ca8b8 *entry;
+    Ov020Slot *entry;
     int index;
     int next;
     int id;
     int j;
     int i;
 
-    if (Ov020_GetSlot(player, slot)->unk0 == 0) {
+    if (Ov020_GetSlot(player, slot)->card.id == 0) {
         return;
     }
     entry = Ov020_GetSlot(player, slot);
-    index = Ov020_GetSlot(player, slot)->unk12;
+    index = Ov020_GetSlot(player, slot)->chain;
     while (index != 0) {
-        Unk_022821f4 *node = &data_ov020_022821f4[index];
+        Ov020Node *node = &data_ov020_022821f4[index];
 
-        next = node->unk6;
-        switch (node->unk2) {
+        next = node->next;
+        switch (node->kind) {
         case 2:
         case 3:
         case 7:
@@ -52,7 +30,7 @@ void func_ov020_021bd198(int player, int slot) {
         }
         index = next;
     }
-    id = Ov020_GetSlot(player, slot)->unk0;
+    id = Ov020_GetSlot(player, slot)->card.id;
     if (id == 0x1343 || id == 0x1743) {
         for (i = 0; i < 2; i++) {
             for (j = 0; j < 5; j++) {
@@ -60,6 +38,6 @@ void func_ov020_021bd198(int player, int slot) {
             }
         }
     }
-    entry->unk10 = 0;
-    Ov020_GetSlot(player, slot)->unk14 &= ~0x10;
+    entry->counter = 0;
+    Ov020_GetSlot(player, slot)->flags &= ~0x10;
 }

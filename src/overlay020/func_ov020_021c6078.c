@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_player.h"
 
 typedef struct {
     u16 unk0;
@@ -14,22 +13,11 @@ typedef struct {
     int unk4;
 } Unk_021c61e8_b;
 
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern int Ov020_GetCopyCardId(int copy);
 extern u32 Card_GetLevel(int id);
 extern Ov020Node *Ov020_FindSlotNodeWhere(
         int player, int slot, int (*test)(Ov020Node *, void *), void *context);
 extern int func_ov020_021c61e8(Ov020Node *a, void *b);
 extern int Ov020_CardHasAttribute(int id, int attribute);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int func_ov020_021c2d98(int cardId);
 extern int func_ov020_021bc3bc(int player, int slot, int effectId);
 
@@ -50,11 +38,11 @@ int func_ov020_021c6078(int player, int copy) {
     level = context.unk4;
     if (Ov020_CardHasAttribute(id, 3) != 0) {
         for (i = 0; i < 2; i++) {
-            if (Ov020_GetSlot(i, 0xa)->unk0 == 0x150b &&
-                (Ov020_GetSlot(i, 0xa)->unkC &
-                 ~((Ov020_GetSlot(i, 0xa)->unk14 >> 5) & 1) &
-                 ~((Ov020_GetSlot(i, 0xa)->unk14 >> 1) & 1)) != 0) {
-                if (func_ov020_021c2d98(Ov020_GetSlot(i, 0xa)->unk0) != 0) {
+            if (Ov020_GetSlot(i, 0xa)->card.id == 0x150b &&
+                (Ov020_GetSlot(i, 0xa)->faceUp &
+                 ~((Ov020_GetSlot(i, 0xa)->flags >> 5) & 1) &
+                 ~((Ov020_GetSlot(i, 0xa)->flags >> 1) & 1)) != 0) {
+                if (func_ov020_021c2d98(Ov020_GetSlot(i, 0xa)->card.id) != 0) {
                     level--;
                     if (level < 1) {
                         level = 1;

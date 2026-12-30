@@ -1,28 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4_0 : 13;
-    u16 targetCount : 3;
-    u16 choiceCount : 3;
-    u16 unk6_3 : 13;
-    u16 targets[6];
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4b0];
-    int choiceState;
-} UnkState;
-
-typedef struct {
-    int lifePoints;
-    u8 pad4[0x7cc - 4];
-} UnkPlayer;
+#include "game/ov020_chain_state.h"
+#include "game/ov020_duel.h"
 
 typedef struct {
     u8 pad0[0x6c];
@@ -30,11 +7,8 @@ typedef struct {
     u16 unk6E;
 } Unk_02282a4c;
 
-extern UnkState gOv020_Chain;
-extern UnkPlayer gOv020_Duel[];
 extern Unk_02282a4c data_ov020_02282a4c;
 extern int Ov020_ChooseFieldTarget(Ov020Effect *effect, Ov020Effect *previous);
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
 extern void Ov020_ComputeCardStats(int player, int slot, int *stats);
 extern void Ov020_RequestNumber(int player, int effectId, int selection);
 extern void Ov020_QueueLoseLifePointsAsCost(int player, int amount);
@@ -55,7 +29,7 @@ int Ov020_ChooseBarkOfDarkRuler(Ov020Effect *effect, Ov020Effect *previous) {
         Ov020_ComputeCardStats((u8)location, (u8)(location >> 8), stats);
         amount = stats[4] > stats[5] ? stats[4] : stats[5];
         player = effect->player;
-        limit = gOv020_Duel[player & 1].lifePoints - 1;
+        limit = gOv020_Duel.players[player & 1].lifePoints - 1;
         if (amount >= limit) {
             amount = limit;
         }

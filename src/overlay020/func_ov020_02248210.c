@@ -1,23 +1,13 @@
-typedef unsigned int u32;
+#include "game/ov020_player.h"
 
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern void Ov020_ComputeCardStats(int player, int slot, int *stats);
 extern u32 Card_GetLevel(int id);
 
 void func_ov020_02248210(int player, int slot, int *stats) {
     int id;
 
-    if (Ov020_GetSlot(player, slot)->unkC == 0) {
-        id = Ov020_GetSlot(player, slot)->unk0;
+    if (Ov020_GetSlot(player, slot)->faceUp == 0) {
+        id = Ov020_GetSlot(player, slot)->card.id;
         switch (id) {
         case 0x1527:
         case 0x1528:

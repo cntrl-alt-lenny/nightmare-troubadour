@@ -1,16 +1,6 @@
-typedef unsigned int u32;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
+#include "game/ov020_player.h"
 
 extern unsigned int Ov020_Random(unsigned int upperBound);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int func_ov020_02244aa4(int player, int slot, int unk2);
 extern int func_ov020_022507fc(int player, u32 mask, int unk2, int unk3);
 extern int func_ov020_022504d4(int player, u32 mask);
@@ -38,7 +28,7 @@ int func_ov020_022503c0(int player, u32 mask, int unk2) {
     }
     for (i = 0; i < count; i++) {
         slot = candidates[i];
-        if (Ov020_GetSlot(player, slot)->unkC != 0) {
+        if (Ov020_GetSlot(player, slot)->faceUp != 0) {
             if (func_ov020_02244aa4(player, slot, unk2) != 0) {
                 return slot;
             }

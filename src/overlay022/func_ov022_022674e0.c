@@ -1,12 +1,7 @@
+#include "game/main_shared.h"
+
 typedef int BOOL;
 typedef unsigned short u16;
-
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-} Unk02094c60;
-
-extern Unk02094c60 data_02094c60;
 
 extern BOOL CardText_Update(void);
 extern void func_02028be4(void);

@@ -1,20 +1,5 @@
-typedef struct GraphicsLoadRequest {
-    void *file;
-    int unk4;
-    int map;
-    int tileOffset;
-    short paletteOffset;
-    unsigned short spriteCount;
-    unsigned short layer : 4;
-    unsigned short unk14_4 : 1;
-    unsigned short unk14_5 : 11;
-    unsigned short unk16;
-    unsigned int unk18_0 : 14;
-    unsigned int unk18_14 : 3;
-    unsigned int unk18_17 : 15;
-    int unk1c;
-    int unk20;
-} GraphicsLoadRequest;
+#include "game/background_load.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     int mode;
@@ -22,16 +7,7 @@ typedef struct {
     int step;
 } Ov020Banner;
 
-typedef struct {
-    char pad0[0xa4];
-    int unkA4;
-    int unkA8;
-    int unkAC;
-} Unk_02282ac8;
-
 struct SoundEntry;
-
-extern Unk_02282ac8 data_ov020_02282ac8;
 extern const char *data_ov020_0227ed48[];
 extern const char data_ov020_0227ed60[];
 extern const char data_ov020_0227ed78[];
@@ -42,8 +18,6 @@ extern void func_ov020_02264694(Ov020Banner *banner);
 extern void Ov020_SetCardTextView(int view);
 extern int OS_SPrintf(char *dst, const char *format, ...);
 extern void *func_02006d98(const char *path, int mode);
-extern int func_0201bafc(GraphicsLoadRequest *load);
-extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern void func_02006d70(void *arg0);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 

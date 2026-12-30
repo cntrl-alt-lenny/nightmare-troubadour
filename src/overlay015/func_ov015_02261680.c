@@ -1,21 +1,6 @@
-typedef unsigned char u8;
+#include "game/ov000_shared.h"
+
 typedef long long s64;
-
-typedef struct {
-    u8 pad0[0x450];
-    int unk450;
-    int unk454;
-    int unk458;
-    int unk45C;
-    int unk460;
-    int unk464;
-    int unk468;
-    int unk46C;
-    u8 pad470[0x48];
-    int unk4B8;
-} Ov015State;
-
-extern Ov015State data_ov015_0226b4a8;
 extern int FX_Sqrt(int x);
 extern int Fx_Divide(int numerator, int denominator);
 

@@ -1,26 +1,6 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    unsigned short from, to, current;
-} OamArea;
-
-typedef struct {
-    int index;
-    OamArea sprites, matrices;
-    unsigned short id, pad12;
-    int copyWholeRange;
-} OamManager;
-
-typedef struct {
-    u32 attr;
-    u16 tile;
-} Sprite;
-
-typedef struct {
-    int x;
-    int y;
-} Ov020Point;
+#include "game/oam_manager.h"
+#include "game/ov020_shared.h"
+#include "game/sprite_cell.h"
 
 typedef struct {
     u16 player : 1;
@@ -36,11 +16,11 @@ typedef struct {
 } Ov020Board;
 
 extern OamManager gOv020_BoardOamManager;
-extern void func_ov020_02268c9c(Ov020Point *out, void *board, int player, int area, int index);
+extern void func_ov020_02268c9c(Ov020_02268c9c *out, void *board, int player, int area, int index);
 extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
 
-static inline void getPoint(Ov020Point *result, Ov020Board *board, int player, int area, int index) {
-    Ov020Point point;
+static inline void getPoint(Ov020_02268c9c *result, Ov020Board *board, int player, int area, int index) {
+    Ov020_02268c9c point;
 
     func_ov020_02268c9c(&point, board, player, area, index);
     *result = point;
@@ -51,23 +31,23 @@ static inline int placeSprite(int x, int y, int shape) {
 }
 
 /* The rotation parameter only counts for the two affine effects. */
-static inline void setSprite(Sprite *sprite, const Ov020Point *center, int radius, int priority,
+static inline void setSprite(Sprite *sprite, const Ov020_02268c9c *center, int radius, int priority,
         int effect, int shape, int tile, int palette, u32 rotation) {
     int y = center->y - radius;
 
     if (effect == 0x100 || effect == 0x300) {
-        sprite->attr = (rotation << 25) | placeSprite(center->x - radius, y, shape) | effect;
+        sprite->attr01 = (rotation << 25) | placeSprite(center->x - radius, y, shape) | effect;
     } else {
-        sprite->attr = placeSprite(center->x - radius, y, shape) | effect;
+        sprite->attr01 = placeSprite(center->x - radius, y, shape) | effect;
     }
-    sprite->tile = tile | (priority << 10) | (palette << 12);
+    sprite->attr2 = tile | (priority << 10) | (palette << 12);
 }
 
 void func_ov020_02266c38(Ov020Board *board) {
     int i = board->unk5c8 - 1 - (board->unk5cc > 0 ? 1 : 0);
 
     if (board->unk5cc != 0) {
-        Ov020Point start;
+        Ov020_02268c9c start;
         Sprite animation;
         int frame;
         int flip;
@@ -86,7 +66,7 @@ void func_ov020_02266c38(Ov020Board *board) {
         NNS_G2dEntryOamManagerOam(&gOv020_BoardOamManager, &animation, 1);
     }
     for (; i >= 0; i--) {
-        Ov020Point position;
+        Ov020_02268c9c position;
         Sprite sprite;
 
         getPoint(&position, board, board->unk5a8[i].player, board->unk5a8[i].area,

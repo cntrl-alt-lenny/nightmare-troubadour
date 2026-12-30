@@ -1,9 +1,6 @@
-typedef struct {
-    char pad0[0x20];
-    unsigned short unk20;
-} Data;
+#include "game/library_objects.h"
 
-int func_ov000_021b9640(Data **p)
+int func_ov000_021b9640(G3dTex **p)
 {
-    return (*p)->unk20 & 1;
+    return (*p)->tex4x4Flags & 1;
 }

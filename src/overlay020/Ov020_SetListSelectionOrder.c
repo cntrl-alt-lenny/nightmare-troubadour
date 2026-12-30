@@ -1,6 +1,4 @@
-typedef unsigned short u16;
-
-extern u16 gOv020_CardListAreas[];
+#include "game/ov020_list_entries.h"
 
 void Ov020_SetListSelectionOrder(int index, int order) {
     if (index < 0x80) {

@@ -1,15 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct {
-    int unk0;
-    int unk4;
-} Unk_02283560;
-
-typedef struct {
-    int unk0;
-    int unk4;
-} Unk_02284280;
+#include "game/ov020_board.h"
+#include "game/ov020_status.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     int unk0;
@@ -31,10 +22,10 @@ typedef struct {
 
 struct SoundEntry;
 
-extern Unk_02283560 data_ov020_02283560;
-extern Unk_02284280 data_ov020_02284280[16];
+extern Ov020StatusPanel data_ov020_02283560;
+extern Ov020SpriteEffect data_ov020_02284280[16];
 
-extern void *func_ov020_022761e8(Unk_02284280 *slots, int id, int value, Unk_be4 *position, int arg4);
+extern void *func_ov020_022761e8(Ov020SpriteEffect *slots, int id, int value, Ov020EffectPoint *position, int arg4);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int clamp(int value, int low, int high) {
@@ -54,11 +45,11 @@ static inline u16 pack(int high, int low) {
     return (a << 8) | b;
 }
 
-static inline int contains(Unk_02284280 *slots, int id) {
+static inline int contains(Ov020SpriteEffect *slots, int id) {
     int i;
 
     for (i = 0; i < 16; i++, slots++) {
-        if (slots->unk0 != 0 && slots->unk4 == id) {
+        if (slots->script != 0 && slots->effectId == id) {
             return 1;
         }
     }
@@ -72,7 +63,7 @@ int func_ov020_022704e8(Ov020Animation *self) {
         int decrease;
         int magnitude;
         int total;
-        Unk_02284280 *slots;
+        Ov020SpriteEffect *slots;
 
         if (self->unkbcc < 15) {
             break;
@@ -87,14 +78,14 @@ int func_ov020_022704e8(Ov020Animation *self) {
         if (decrease != 0) {
             magnitude += 100;
         }
-        func_ov020_022761e8(slots, 15, pack(total, magnitude), &self->unkbe4, 0);
-        data_ov020_02283560.unk4 = 0;
+        func_ov020_022761e8(slots, 15, pack(total, magnitude), (Ov020EffectPoint *)&self->unkbe4, 0);
+        data_ov020_02283560.visible = 0;
         self->unkbc8 = 1;
         self->unkbcc = 0;
         break;
     }
     case 1: {
-        Unk_02284280 *slots = data_ov020_02284280;
+        Ov020SpriteEffect *slots = data_ov020_02284280;
 
         if ((((u16)self->unkbc0 >> 8) & 0xff) != 0) {
             if (self->unkbcc == 57) {
@@ -112,7 +103,7 @@ int func_ov020_022704e8(Ov020Animation *self) {
         break;
     }
     case 2:
-        data_ov020_02283560.unk4 = 1;
+        data_ov020_02283560.visible = 1;
         self->unkc24 = 12;
         self->unkbbc = 0;
         return 0;

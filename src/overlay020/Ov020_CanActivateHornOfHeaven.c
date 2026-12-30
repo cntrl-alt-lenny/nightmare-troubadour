@@ -1,32 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 category : 2;
-    u16 unk2_14 : 2;
-    u8 pad4[0x10];
-    u32 unk14_0 : 8;
-    u32 eventPlayer : 1;
-    u32 eventSlot : 4;
-    u32 unk14_13 : 19;
-} Ov020Effect;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4;
-    int unk8;
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Ov020_CountTributableMonstersExcept(int tributingPlayer, int excludeKey);
 
 int Ov020_CanActivateHornOfHeaven(Ov020Effect *effect) {
@@ -39,7 +13,7 @@ int Ov020_CanActivateHornOfHeaven(Ov020Effect *effect) {
     if (slot > 10) {
         return 0;
     }
-    if (Ov020_GetSlot(player, slot)->unk0 == 0) {
+    if (Ov020_GetSlot(player, slot)->card.id == 0) {
         return 0;
     }
     return Ov020_CountTributableMonstersExcept(effect->player,

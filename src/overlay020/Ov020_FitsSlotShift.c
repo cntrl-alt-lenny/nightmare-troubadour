@@ -1,21 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020Effect;
-
-typedef struct {
-    int player;
-    int other;
-    u8 pad8[0x1c - 0x8];
-    int slot;
-    int otherSlot;
-} Ov020Battle;
-
-extern Ov020Battle gOv020_Battle;
+#include "game/ov020_battle.h"
 
 extern int func_ov020_021c0274(int player, int slot);
 extern int Ov020_CanAttackMonster(int player, int slot, int other, int otherSlot, int arg4);

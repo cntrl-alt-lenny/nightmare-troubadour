@@ -1,11 +1,10 @@
+#include "game/angle_tables.h"
 #include "game/ov000_object.h"
-
-extern const short gSinCosTable[];
 
 extern u32 func_ov000_021bb6a4(Ov000Object *obj);
 extern void func_ov000_021ba384(Ov000Object *obj, int x, int y);
 extern int func_ov000_021bb6f0(void);
-extern int func_ov000_021bb6c0(Ov000Object *obj);
+extern u32 func_ov000_021bb6c0(Ov000Object *obj);
 extern int func_ov000_021bb434(Ov000Object *obj);
 extern int func_ov000_021ba1c8(Ov000Object *obj);
 

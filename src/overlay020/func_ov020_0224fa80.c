@@ -1,42 +1,21 @@
-typedef unsigned int u32;
+#include "game/ov020_battle.h"
 
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4;
-    int unk8;
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-typedef struct {
-    int player;
-    int other;
-    int direct;
-    int padC[4];
-    int slot;
-    int otherSlot;
-} Ov020Battle;
-
-extern Ov020Battle gOv020_Battle;
 extern int Ov020_GetSlotAttack(int player, int slot);
 extern void Ov020_ComputeCardStats(int player, int slot, int *stats);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 
 int func_ov020_0224fa80(int player, int slot) {
     int stats[6];
     int attack = Ov020_GetSlotAttack(gOv020_Battle.player, gOv020_Battle.slot);
 
     Ov020_ComputeCardStats(player, slot, stats);
-    if (Ov020_GetSlot(player, slot)->unk8 != 0) {
+    if (Ov020_GetSlot(player, slot)->battlePosition != 0) {
         int margin = stats[5] + 1 - attack;
         int otherCard;
 
         if (margin > 0) {
             margin = 0;
         }
-        otherCard = Ov020_GetSlot(player, slot)->unk0 != 0x139c;
+        otherCard = Ov020_GetSlot(player, slot)->card.id != 0x139c;
         return otherCard + (margin + 1);
     }
     return (stats[4] - attack) * 2;

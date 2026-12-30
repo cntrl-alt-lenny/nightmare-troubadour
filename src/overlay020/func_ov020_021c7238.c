@@ -1,17 +1,6 @@
-typedef unsigned int u32;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 unk4;
-    int unk8;
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
+#include "game/ov020_player.h"
 
 extern const short data_ov020_022765a8[7][8];
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern void Ov020_ComputeCardStats(int player, int slot, int *stats);
 extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 
@@ -21,14 +10,14 @@ int func_ov020_021c7238(int player, int slot, int otherPlayer, int otherSlot) {
     int j;
     int mask;
 
-    if (otherSlot < 5 && Ov020_GetSlot(otherPlayer, otherSlot)->unkC != 0 &&
-        slot < 5 && Ov020_GetSlot(player, slot)->unkC != 0) {
+    if (otherSlot < 5 && Ov020_GetSlot(otherPlayer, otherSlot)->faceUp != 0 &&
+        slot < 5 && Ov020_GetSlot(player, slot)->faceUp != 0) {
         Ov020_ComputeCardStats(player, slot, stats);
         switch (stats[1]) {
         case 0xd:
             if (player == otherPlayer &&
                 Ov020_IsCardActiveAt(otherPlayer, otherSlot, 0x13a0) != 0 &&
-                Ov020_GetSlot(otherPlayer, otherSlot)->unk8 != 0) {
+                Ov020_GetSlot(otherPlayer, otherSlot)->battlePosition != 0) {
                 return 1;
             }
             break;

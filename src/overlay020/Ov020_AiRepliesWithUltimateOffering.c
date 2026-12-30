@@ -1,34 +1,7 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_duel.h"
+#include "game/ov020_effect.h"
+#include "game/ov020_player_fields.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 unk2_12 : 4;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} Ov020CardWord;
-
-typedef struct {
-    u32 unk0;
-    u8 pad4[0x7c8];
-} UnkCount;
-
-typedef struct {
-    u8 pad0[0xc];
-    u32 unkC;
-    u8 pad10[0x158 - 0x10];
-    Ov020CardWord unk158[(0x7cc - 0x158) / 4];
-} UnkPlayer;
-
-extern UnkCount gOv020_HandCounts[];
-extern UnkPlayer gOv020_Duel[];
 extern int Ov020_CountMonsters(int player);
 extern int Card_GetFlipKind(int id);
 
@@ -47,12 +20,12 @@ int Ov020_AiRepliesWithUltimateOffering(Ov020Effect *effect, Ov020Effect *previo
         }
         break;
     case 0x17:
-        count = gOv020_HandCounts[effect->player & 1].unk0;
+        count = gOv020_HandCounts[effect->player & 1].value;
         for (i = 0; i < count; i++) {
-            if (Card_GetFlipKind(gOv020_Duel[effect->player & 1].unk158[i].id) != 0) {
+            if (Card_GetFlipKind(gOv020_Duel.players[effect->player & 1].hand[i].id) != 0) {
                 return 1;
             }
-            count = gOv020_Duel[effect->player & 1].unkC;
+            count = gOv020_Duel.players[effect->player & 1].handCount;
         }
         break;
     }

@@ -1,13 +1,4 @@
-typedef unsigned short u16;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-    u16 unk4_0 : 2;
-    u16 effectNegated : 1;
-    u16 unk4_3 : 13;
-} Ov020Effect;
+#include "game/ov020_effect.h"
 
 extern int func_ov020_021dc4f0(int player, int count, int reason);
 

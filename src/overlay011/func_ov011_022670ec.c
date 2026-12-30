@@ -1,23 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    u8 pad0[0xd74];
-    u32 unkd74_0 : 1;
-    u32 unkd74_1 : 4;
-    u32 unkd74_5 : 4;
-    int unkd74_9 : 8;
-    u32 unkd74_17 : 15;
-} UnkStruct_0227c6c8;
-
-typedef struct {
-    u8 pad0[0x1d74];
-    u32 unk1d74_0 : 1;
-    u32 unk1d74_1 : 4;
-    u32 unk1d74_5 : 4;
-    int unk1d74_9 : 8;
-    u32 unk1d74_17 : 15;
-} UnkStruct_0227b6c8;
+#include "game/ov011_shared.h"
 
 typedef struct {
     u8 columns;
@@ -28,15 +9,12 @@ typedef struct {
     GridSize unk0[4];
 } UnkStruct_0226c00c;
 
-extern UnkStruct_0227c6c8 data_ov011_0227c6c8;
-extern UnkStruct_0227b6c8 data_ov011_0227b6c8;
 extern const UnkStruct_0226c00c data_ov011_0226c00c;
 extern void func_ov011_0226a324(int row, int column, int *x, int *y, int *width, int *height);
-extern void Touch_GetPoint(int *x, int *y);
 extern u32 func_ov000_021bda0c(void);
 
 int func_ov011_022670ec(void) {
-    UnkStruct_0227b6c8 *ptr = &data_ov011_0227b6c8;
+    Ov011_0227b6c8 *ptr = &data_ov011_0227b6c8;
     u32 row = data_ov011_0227c6c8.unkd74_1;
     u32 column = data_ov011_0227c6c8.unkd74_5;
 

@@ -1,20 +1,12 @@
-typedef struct {
-    void *frame;
-    int backwards;
-    int active;
-} AnimationControl;
+#include "game/ov000_shared.h"
+#include "game/scene2d.h"
 
 typedef struct {
     AnimationControl control;
-} CellAnimation;
-
-typedef struct {
-    char pad0[8];
-    CellAnimation **unk8;
-} Object;
+} CellAnimationView;
 
 extern unsigned int NNS_G2dGetAnimCtrlCurrentFrame(AnimationControl *control);
 
-unsigned int func_ov000_021bafdc(Object *obj, int index) {
+unsigned int func_ov000_021bafdc(Ov000_021bad70 *obj, int index) {
     return NNS_G2dGetAnimCtrlCurrentFrame(&obj->unk8[index]->control);
 }

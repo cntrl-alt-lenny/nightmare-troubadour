@@ -1,22 +1,12 @@
-typedef struct {
-    char pad0[0xc9ea];
-    short unkc9ea;
-    short unkc9ec;
-} Ov011_0226d06c;
+#include "game/ov011_shared.h"
+#include "game/ov000_shared.h"
 
-typedef struct {
-    char pad0[0xea];
-    short unkea;
-} Ov011_0227996c;
-
-extern char data_ov011_02279324[];
 extern Ov011_0226d06c data_ov011_0226d06c;
-extern Ov011_0227996c data_ov011_0227996c;
 extern int func_ov000_021b6bc8(void *);
 
 void func_ov011_0226111c(void)
 {
-    char *list = data_ov011_02279324;
+    Ov000_02279324 *list = &data_ov011_02279324;
     Ov011_0226d06c *work = &data_ov011_0226d06c;
 
     if (data_ov011_0227996c.unkea < func_ov000_021b6bc8(list)) {

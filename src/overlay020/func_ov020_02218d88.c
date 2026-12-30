@@ -1,19 +1,12 @@
-typedef struct {
-    char pad0[0x594];
-    int unk594;
-    int unk598;
-    char pad59c[8];
-    int unk5a4[3];
-} UnkState;
+#include "game/ov020_chain_state.h"
 
-extern UnkState gOv020_Chain;
 extern int Card_HasSameName(int first, int second);
 
 int func_ov020_02218d88(int card) {
     int i;
 
-    for (i = 0; i < gOv020_Chain.unk598; i++) {
-        if (Card_HasSameName(card, gOv020_Chain.unk5a4[i])) {
+    for (i = 0; i < gOv020_Chain.materialCount; i++) {
+        if (Card_HasSameName(card, gOv020_Chain.materialCodes[i])) {
             return 1;
         }
     }

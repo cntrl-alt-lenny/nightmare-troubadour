@@ -1,25 +1,10 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov020_chain_state.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 13;
-    u16 swapPlayer : 1;
-    u16 unk2_15 : 1;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-} UnkState;
-
-extern UnkState gOv020_Chain;
 extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern int Ov020_ResolveSummonNamedListChoice(Ov020Effect *effect, Ov020Effect *previous);
 
 int Ov020_ResolveMarkPlayerAndSummonFromList(Ov020Effect *effect, Ov020Effect *previous) {
-    if (gOv020_Chain.unk4a0 != 1) {
+    if (gOv020_Chain.resolveResult != 1) {
         return Ov020_ResolveSummonNamedListChoice(effect, previous);
     }
     Ov020_QueueAddPlayerEffect(effect->player ^ effect->swapPlayer, effect->id, 1, 0);

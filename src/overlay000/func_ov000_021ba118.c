@@ -1,21 +1,18 @@
-#include "game/model_globals.h"
-#include "game/model_matrices.h"
 #include "game/ov000_object.h"
-#include <nitro/mi.h>
+#include "game/library_objects.h"
+#include "game/model_matrices.h"
 
-typedef struct {
-    int x, y, z;
-} Vec;
-
-extern void func_02037754(Vec *);
-extern void func_0203777c(Vec *);
+extern G3dGlobal gG3dGlobal;
+extern void func_02037754(Vec3 *);
+extern void func_0203777c(Vec3 *);
+extern void MI_Copy36B(const void *, void *);
 extern void NNS_G3dGlbFlushP(void);
 extern void NNS_G3dGeFlushBuffer(void);
 extern void func_ov000_021b8cc0(Ov000Object *);
 
 void func_ov000_021ba118(Ov000Object *obj)
 {
-    Vec scale, pos;
+    Vec3 scale, pos;
     if (!obj->unkB4_1)
         return;
     scale.x = obj->unk5c;

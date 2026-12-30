@@ -1,19 +1,5 @@
-typedef struct {
-    char pad0[0x9f4];
-    unsigned int unk9f4_0 : 16;
-    unsigned int unk9f4_16 : 3;
-    unsigned int unk9f4_19 : 13;
-} Ov011_0227906c;
+#include "game/ov011_shared.h"
 
-typedef struct {
-    char pad0[0xc9ea];
-    short unkc9ea;
-    unsigned int unkc9ec_0 : 16;
-    unsigned int unkc9ec_16 : 4;
-    unsigned int unkc9ec_20 : 12;
-} Ov011_0226d06c;
-
-extern Ov011_0227906c data_ov011_0227906c;
 extern Ov011_0226d06c data_ov011_0226d06c;
 extern int func_ov000_021bcdf0(int id, int index);
 extern int func_ov000_021bc994(int id);

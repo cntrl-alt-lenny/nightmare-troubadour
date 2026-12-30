@@ -1,10 +1,5 @@
-typedef unsigned short u16;
+#include "game/ov020_effect.h"
 
-typedef struct {
-    u16 id;
-} Ov020Effect;
-
-extern int Ov020_EffectStillFitsSlot(Ov020Effect *effect, int player, int slot);
 extern int Ov020_TryAddSlotEffect(Ov020Effect *effect, int player, int slot, u16 keyOrSource,
         u16 kindAndParameter, u16 value);
 

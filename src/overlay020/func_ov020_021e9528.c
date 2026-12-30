@@ -1,19 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov020_chain_state.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x484];
-    Ov020Effect *unk484;
-} UnkState;
-
-extern UnkState gOv020_Chain;
 extern int Ov020_GetRawCardIdAt(int player, int slot, int index);
 extern int Card_IsToken(int id);
 extern u32 Card_GetType(int id);
@@ -21,7 +7,7 @@ extern u32 Card_GetType(int id);
 int func_ov020_021e9528(int player, int slot, int index) {
     int id;
 
-    if (player != gOv020_Chain.unk484->player) {
+    if (player != gOv020_Chain.effect->player) {
         return 0;
     }
     if (slot <= 4 || slot == 11) {

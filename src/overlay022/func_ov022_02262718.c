@@ -1,25 +1,5 @@
-typedef unsigned short u16;
-typedef int BOOL;
-
-typedef struct {
-    char pad0[0x40];
-    int unk40;
-    char pad44[4];
-    int unk48;
-    char pad4c[0x1a4];
-    int unk1f0;
-    int unk1f4;
-    int unk1f8;
-    int unk1fc;
-    int unk200;
-} UnkOv022_02267e44;
-
-typedef struct {
-    char pad0[0x2c];
-    int unk2c;
-    char pad30[0xbdc];
-    int unkc0c;
-} Struct_02094160;
+#include "game/ov022_shared.h"
+#include "game/shared_scene.h"
 
 typedef struct {
     char unk0[0x100];
@@ -27,18 +7,14 @@ typedef struct {
 
 struct SoundEntry;
 
-extern UnkOv022_02267e44 data_ov022_02267e44;
-extern Struct_02094160 gSharedState;
-
 extern BOOL func_0201a42c(int channel, void *buffer);
 extern void func_ov022_0225f590(int arg0);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern void func_020120bc(int arg0, UnkRequest *request);
 extern void func_02012060(int arg0, UnkRequest *request);
 extern BOOL Wireless_Send(int channel, void *buffer, int size);
 
 int func_ov022_02262718(void) {
-    UnkOv022_02267e44 *scene = &data_ov022_02267e44;
+    Ov022_02267e44 *scene = &data_ov022_02267e44;
     u16 packet[256];
     u16 ready;
 
@@ -70,12 +46,12 @@ int func_ov022_02262718(void) {
     case 7:
         func_020120bc(1, (UnkRequest *)&packet[2]);
         packet[0] = 8;
-        gSharedState.unkc0c = gSharedState.unk2c & 0xffff;
-        packet[1] = gSharedState.unkc0c;
+        gSharedState.random = gSharedState.frame & 0xffff;
+        packet[1] = gSharedState.random;
         Wireless_Send(3, packet, 4);
         break;
     case 8:
-        gSharedState.unkc0c = packet[1];
+        gSharedState.random = packet[1];
         packet[0] = 9;
         Wireless_Send(3, packet, 2);
         scene->unk40 = 5;

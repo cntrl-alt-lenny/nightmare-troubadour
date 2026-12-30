@@ -1,16 +1,10 @@
-typedef struct Script Script;
+#include "game/ov004_shared.h"
+#include "game/script_player.h"
 
-typedef struct {
-    Script *script;
-    int state;
-    int timer;
-} Unk021bda0c;
+extern int func_ov004_021bd7c8(Ov004_021bd310 *self);
+extern int func_ov004_021bd4e0(Ov004_021bd310 *self);
 
-extern int func_ov004_021bd7c8(Unk021bda0c *self);
-extern int func_ov004_021bd4e0(Unk021bda0c *self);
-extern int Script_IsOpen(Script *script);
-
-int func_ov004_021bda0c(Unk021bda0c *self) {
+int func_ov004_021bda0c(Ov004_021bd310 *self) {
     switch (self->state) {
     case 0:
         if (self->timer == 3) {

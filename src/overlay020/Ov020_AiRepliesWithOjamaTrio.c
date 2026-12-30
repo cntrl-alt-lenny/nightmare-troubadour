@@ -1,12 +1,4 @@
-typedef unsigned short u16;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-    u16 unk4_0 : 13;
-    u16 unk4_13 : 3;
-} Ov020Effect;
+#include "game/ov020_effect.h"
 
 extern int Ov020_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 
@@ -17,7 +9,7 @@ int Ov020_AiRepliesWithOjamaTrio(Ov020Effect *effect, Ov020Effect *previous) {
     if (previous->player == effect->player) {
         return 0;
     }
-    if (previous->unk4_13 != 0) {
+    if (previous->targetCount != 0) {
         return 0;
     }
     return Ov020_CountFreeMonsterZonesFor(effect, 1 - effect->player) == 3;

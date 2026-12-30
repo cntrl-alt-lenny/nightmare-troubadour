@@ -1,21 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 1;
-    u32 unk0_14 : 8;
-    u32 unk0_22 : 7;
-    u32 unk0_29 : 3;
-    u32 pad4[2];
-    int unkC;
-    u16 unk10;
-    u16 unk12;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
+#include "game/ov020_player.h"
 
 int func_ov020_021bdef8(int copy) {
     int player;
@@ -23,9 +6,9 @@ int func_ov020_021bdef8(int copy) {
 
     for (player = 0; player < 2; player++) {
         for (slot = 0; slot <= 10; slot++) {
-            if (Ov020_GetSlot(player, slot)->unk0 != 0
-                && copy == Ov020_GetSlot(player, slot)->unk0_13
-                              + Ov020_GetSlot(player, slot)->unk0_22 * 2) {
+            if (Ov020_GetSlot(player, slot)->card.id != 0
+                && copy == Ov020_GetSlot(player, slot)->card.player
+                              + Ov020_GetSlot(player, slot)->card.index * 2) {
                 return (u16)((u8)player | ((u8)slot << 8));
             }
         }

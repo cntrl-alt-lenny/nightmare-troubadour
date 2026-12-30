@@ -1,4 +1,5 @@
-typedef struct Script Script;
+#include "game/script_player.h"
+#include "game/ov010_shared.h"
 
 typedef struct {
     Script *unk0;
@@ -13,14 +14,13 @@ typedef struct {
     int unk80;
 } Unk021bf370;
 
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
 extern int func_ov010_021bf118(Unk021bf370 *self);
 extern int func_ov010_021beff4(Unk021bf370 *self);
 extern int func_ov010_021bec68(Unk021bf370 *self);
 extern int func_ov010_021beeac(Unk021bf370 *self, int value);
 
-int func_ov010_021bf370(Unk021bf370 *self, int value) {
+int func_ov010_021bf370(Ov010_021bf204 *record, int value) {
+    Unk021bf370 *self = (Unk021bf370 *)record;
     void *object;
     int flags;
 

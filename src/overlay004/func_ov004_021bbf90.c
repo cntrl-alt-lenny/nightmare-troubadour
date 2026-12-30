@@ -1,19 +1,12 @@
-typedef unsigned short u16;
-
-#define OBJ_PALETTE ((u16 *)0x05000600)
+#include "game/ov004_shared.h"
 
 #define OBJ_PALETTE ((u16 *)0x05000600)
 
 #define OBJ_PALETTE_ROW_1 ((u16 *)0x05000620)
 
-typedef struct {
-    char pad0[0x1c];
-    int unk1C;
-} Unk021bbf90;
-
 extern const u16 data_ov004_021bdd14[];
 
-int func_ov004_021bbf90(Unk021bbf90 *self) {
+int func_ov004_021bbf90(Ov004_021bb7d0 *self) {
     u16 colors[16];
     int t;
     int i;

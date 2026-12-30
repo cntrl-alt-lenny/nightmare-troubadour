@@ -5,6 +5,10 @@ src/itcm/func_01ff8000.c:
     complete
     .text start:0x01ff8000 end:0x01ff8104
 
+src/itcm/func_01ff8104.c:
+    complete
+    .text start:0x01ff8104 end:0x01ff81d4
+
 src/main/itcm/OSi_ReadCardRom32.c:
     complete
     .text start:0x01ff8444 end:0x01ff8574

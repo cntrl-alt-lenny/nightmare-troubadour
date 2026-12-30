@@ -1,38 +1,11 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} CardWord;
-
-typedef struct {
-    u32 unk0;
-    char pad4[0x7c8];
-} UnkCount;
-
-typedef struct {
-    char pad0[0xc];
-    u32 handCount;
-    char pad10[0x148];
-    CardWord hand[1];
-    char pad15c[0x670];
-} UnkPlayer;
-
-typedef struct {
-    char pad0[0x9b8];
-    int phase;
-} Unk_0228204c;
+#include "game/ov020_duel.h"
+#include "game/ov020_player_fields.h"
+#include "game/ov020_turn_view.h"
 
 typedef int (*Filter)(int player, int slot, int index);
 
-extern UnkCount gOv020_HandCounts[];
-extern UnkPlayer gOv020_Duel[];
-extern Unk_0228204c data_ov020_0228204c;
-
 extern u32 Card_GetLevel(int id);
 extern int func_ov020_02246d1c(int player, int flag, u16 id);
-extern unsigned int Ov020_Random(unsigned int upperBound);
 extern int func_ov020_021c5f0c(int player, u32 cardId);
 extern int func_ov020_0224da28(int player, int targetId);
 extern int Ov020_CountInGraveByExactId(int side, u32 id);
@@ -47,16 +20,16 @@ int func_ov020_0224fd68(int player, Filter filter) {
     int id;
 
     index = 0;
-    if (index < gOv020_HandCounts[player & 1].unk0) {
+    if (index < gOv020_HandCounts[player & 1].value) {
         do {
             if (!filter(player, 11, index)) {
                 continue;
             }
-            id = gOv020_Duel[player & 1].hand[index].id;
+            id = gOv020_Duel.players[player & 1].hand[index].id;
             if ((int)Card_GetLevel(id) > 4) {
                 if (highestLevelIndex < 0 ||
                         (int)Card_GetLevel(id) > (int)Card_GetLevel(
-                                gOv020_Duel[player & 1].hand[highestLevelIndex].id)) {
+                                gOv020_Duel.players[player & 1].hand[highestLevelIndex].id)) {
                     highestLevelIndex = index;
                 }
             }
@@ -77,7 +50,7 @@ int func_ov020_0224fd68(int player, Filter filter) {
                     fallback = index;
                 }
             }
-        } while (++index < gOv020_Duel[player & 1].handCount);
+        } while (++index < gOv020_Duel.players[player & 1].handCount);
     }
     if (func_ov020_021c5f0c(player, 0x12ea) > -1 || func_ov020_021c5f0c(player, 0x1366) > -1 ||
             func_ov020_0224da28(player, 0x137d)) {

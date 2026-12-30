@@ -168,9 +168,9 @@ func_02009f3c kind:function(arm,size=0x30) addr:0x02009f3c
 func_02009f6c kind:function(arm,size=0x48) addr:0x02009f6c
 func_02009fb4 kind:function(arm,size=0x90) addr:0x02009fb4
 func_0200a044 kind:function(arm,size=0x5c) addr:0x0200a044
-func_0200a0a0 kind:function(arm,size=0x44) addr:0x0200a0a0
-func_0200a0e4 kind:function(arm,size=0x4c) addr:0x0200a0e4
-func_0200a130 kind:function(arm,size=0x10) addr:0x0200a130
+Scene_RecordCurrent kind:function(arm,size=0x44) addr:0x0200a0a0
+Scene_Push kind:function(arm,size=0x4c) addr:0x0200a0e4
+Scene_GetMode kind:function(arm,size=0x10) addr:0x0200a130
 Scene_RequestByMode kind:function(arm,size=0x78) addr:0x0200a140
 func_0200a1b8 kind:function(arm,size=0x8) addr:0x0200a1b8
 func_0200a1c0 kind:function(arm,size=0xb8) addr:0x0200a1c0
@@ -1632,12 +1632,12 @@ MI_SendGXCommandAsyncFast kind:function(arm,size=0xc0) addr:0x0204a7a8
 MIi_DMACallback kind:function(arm,size=0x74) addr:0x0204a868
 MIi_FIFOCallback kind:function(arm,size=0xc8) addr:0x0204a8dc
 MI_SendGXCommandAsync kind:function(arm,size=0x114) addr:0x0204a9a4
-func_0204aab8 kind:function(arm,size=0x18) addr:0x0204aab8
+MIi_CpuClear16 kind:function(arm,size=0x18) addr:0x0204aab8
 MIi_CpuCopy16 kind:function(arm,size=0x1c) addr:0x0204aad0
-func_0204aaec kind:function(arm,size=0x14) addr:0x0204aaec
+MIi_CpuClear32 kind:function(arm,size=0x14) addr:0x0204aaec
 Copy32 kind:function(arm,size=0x18) addr:0x0204ab00
 MIi_CpuSend32 kind:function(arm,size=0x18) addr:0x0204ab18
-func_0204ab30 kind:function(arm,size=0x4c) addr:0x0204ab30
+MIi_CpuClearFast kind:function(arm,size=0x4c) addr:0x0204ab30
 MIi_CpuCopyFast kind:function(arm,size=0x38) addr:0x0204ab7c
 func_0204abb4 kind:function(arm,size=0x1c) addr:0x0204abb4
 MI_Copy36B kind:function(arm,size=0x1c) addr:0x0204abd0
@@ -6583,7 +6583,7 @@ data_02096f80 kind:bss addr:0x02096f80
 data_02096f90 kind:bss addr:0x02096f90
 data_02096f98 kind:bss addr:0x02096f98
 data_02096f9c kind:bss addr:0x02096f9c
-data_02096fa8 kind:bss addr:0x02096fa8
+gSave kind:bss addr:0x02096fa8
 data_02096fa9 kind:bss addr:0x02096fa9
 data_02096fb0 kind:bss addr:0x02096fb0
 data_02097470 kind:bss addr:0x02097470

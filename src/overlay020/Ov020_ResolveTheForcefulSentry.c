@@ -1,30 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 category : 2;
-    u16 swapPlayer : 1;
-    u16 startOK : 1;
-    u16 choiceOK : 1;
-    u16 activationNegated : 1;
-    u16 effectNegated : 1;
-    u16 sendToGrave : 1;
-    u16 trapsProtected : 1;
-    u16 copy : 8;
-    u16 unk4_13 : 3;
-    u16 unk6;
-    u16 targets[2];
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-} UnkState;
+#include "game/ov020_chain_state.h"
 
 typedef struct {
     u8 pad0[0x6c];
@@ -39,7 +13,6 @@ typedef struct {
     u32 unk0_29 : 3;
 } Unk_Card;
 
-extern UnkState gOv020_Chain;
 extern Unk_02282a4c data_ov020_02282a4c;
 
 extern void Ov020_RequestChooseHandCard(int player, int effectId);
@@ -56,7 +29,7 @@ int Ov020_ResolveTheForcefulSentry(Ov020Effect *effect) {
     if (effect->effectNegated) {
         return 0;
     }
-    switch (gOv020_Chain.unk4a0) {
+    switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (handPlayer == effect->player) {
             Ov020_RequestChooseHandCard(effect->player, effect->id);

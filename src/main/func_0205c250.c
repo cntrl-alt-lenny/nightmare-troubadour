@@ -1,5 +1,5 @@
-extern int func_0205ac2c(int a, int b, int c, int d);
+extern double func_0205ac2c(double left, double right);
 
-int func_0205c250(int a, int b, int c, int d) {
-    return func_0205ac2c(a, b, c, d);
+double func_0205c250(double left, double right) {
+    return func_0205ac2c(left, right);
 }

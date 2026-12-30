@@ -1,17 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_player.h"
 
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Card_CannotChangeControl(int x);
 extern int func_ov020_021c06bc(int player, int slot, int a);
 extern int Ov020_FindFreeMonsterZone(int player);
@@ -24,14 +12,14 @@ int func_ov020_021d6c40(int player, int slot) {
     int controller;
     int freeSlot;
 
-    if ((~((Ov020_GetSlot(player, slot)->unk14 >> 1) & 1) &
-            (Ov020_GetSlot(player, slot)->unkC &
-             ~((Ov020_GetSlot(player, slot)->unk14 >> 5) & 1))) != 0) {
-        if (Card_CannotChangeControl(Ov020_GetSlot(player, slot)->unk0) != 0) {
+    if ((~((Ov020_GetSlot(player, slot)->flags >> 1) & 1) &
+            (Ov020_GetSlot(player, slot)->faceUp &
+             ~((Ov020_GetSlot(player, slot)->flags >> 5) & 1))) != 0) {
+        if (Card_CannotChangeControl(Ov020_GetSlot(player, slot)->card.id) != 0) {
             return 0;
         }
     }
-    if (Ov020_GetSlot(player, slot)->unk0 != 0) {
+    if (Ov020_GetSlot(player, slot)->card.id != 0) {
         controller = func_ov020_021c06bc(player, slot, 0);
         if (controller != player) {
             freeSlot = Ov020_FindFreeMonsterZone(controller);

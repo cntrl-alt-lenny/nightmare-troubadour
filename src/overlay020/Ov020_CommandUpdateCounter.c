@@ -1,39 +1,15 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_command.h"
+#include "game/ov020_player.h"
 
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4;
-    int unk8;
-    int unkC;
-    u16 unk10;
-    u16 pad12;
-    u32 unk14;
-} Unk_021ca8b8;
-
-typedef struct {
-    u16 command;
-    u16 a;
-    u16 b;
-    u16 c;
-    u8 pad8[0x80c - 0x8];
-    int active;
-    int step;
-} UnkCommandQueue;
-
-extern UnkCommandQueue gOv020_CommandQueue;
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int func_0202a7f8(int id);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_IsScreenCommandBusy(int kind);
 
 void Ov020_CommandUpdateCounter(void) {
-    int player = (gOv020_CommandQueue.command & 0x8000) ? 1 : 0;
-    int slotOrId = gOv020_CommandQueue.a;
-    int increment = gOv020_CommandQueue.b;
-    int amount = gOv020_CommandQueue.c;
+    int player = (gOv020_CommandQueue.current.p & 0x8000) ? 1 : 0;
+    int slotOrId = gOv020_CommandQueue.current.a;
+    int increment = gOv020_CommandQueue.current.b;
+    int amount = gOv020_CommandQueue.current.c;
 
     if (amount > 0) {
         if (gOv020_CommandQueue.step == 0) {
@@ -45,14 +21,14 @@ void Ov020_CommandUpdateCounter(void) {
             return;
         }
     } else {
-        int cardId = Ov020_GetSlot(player, slotOrId)->unk0;
+        int cardId = Ov020_GetSlot(player, slotOrId)->card.id;
 
         if (cardId != 0 && func_0202a7f8(cardId) != 0) {
             if (increment != 0) {
                 if (gOv020_CommandQueue.step == 0) {
-                    Ov020_GetSlot(player, slotOrId)->unk10++;
+                    Ov020_GetSlot(player, slotOrId)->counter++;
                     Ov020_StartScreenCommand(0x24, (u16)((u8)player | ((u8)slotOrId << 8)),
-                            Ov020_GetSlot(player, slotOrId)->unk10, cardId);
+                            Ov020_GetSlot(player, slotOrId)->counter, cardId);
                     gOv020_CommandQueue.step++;
                     return;
                 }
@@ -60,7 +36,7 @@ void Ov020_CommandUpdateCounter(void) {
                     return;
                 }
             } else {
-                Ov020_GetSlot(player, slotOrId)->unk10 = 0;
+                Ov020_GetSlot(player, slotOrId)->counter = 0;
             }
         }
     }

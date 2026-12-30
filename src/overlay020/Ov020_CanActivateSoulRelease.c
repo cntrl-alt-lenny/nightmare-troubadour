@@ -1,19 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov020_duel.h"
+#include "game/ov020_effect.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x14];
-    int unk14;
-    u8 pad18[0x7cc - 0x18];
-} UnkPlayer;
-
-extern UnkPlayer gOv020_Duel[];
 extern int func_ov020_021c9d34(int player);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov020_CountMonsters(int player);
@@ -25,8 +12,8 @@ int Ov020_CanActivateSoulRelease(Ov020Effect *effect) {
     if (Ov020_SlotHasEffect(effect->player, 11, 0x14a0) != 0) {
         return Ov020_CountMonsters(effect->player) > 0;
     }
-    if (gOv020_Duel[0].unk14 != 0) {
+    if (gOv020_Duel.players[0].graveCount != 0) {
         return 1;
     }
-    return gOv020_Duel[1].unk14 != 0;
+    return gOv020_Duel.players[1].graveCount != 0;
 }

@@ -1,34 +1,13 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/main_shared.h"
+#include "game/ov022_shared.h"
 
-typedef struct {
-    u32 unk0;
-    int unk4;
-    char pad8[0xe0];
-} UnkOv022Deck;
-
-typedef struct {
-    u8 unk0;
-    char unk1[0x17];
-    UnkOv022Deck unk18;
-} UnkOv022Entry;
-
-typedef struct {
-    char pad0[0x204];
-    int unk204;
-    UnkOv022Entry unk208[15];
-    int unk1108;
-    int unk110c[30];
-} UnkOv022_02267e44;
-
-extern UnkOv022_02267e44 data_ov022_02267e44;
-extern int func_02012118(UnkOv022Deck *deck);
+extern int func_02012118(void *deck);
 extern void *func_02012c3c(int index);
-extern int func_02012b20(UnkOv022Deck *deck, void *id);
+extern int func_02012b20(Main_02094d80 *deck, void *id);
 
 int func_ov022_02264a38(int row) {
-    UnkOv022_02267e44 *scene = &data_ov022_02267e44;
-    UnkOv022Deck deck;
+    Ov022_02267e44 *scene = &data_ov022_02267e44;
+    Main_02094d80 deck;
 
     if (row < 2) {
         return 100;

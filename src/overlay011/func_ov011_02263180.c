@@ -1,35 +1,9 @@
 #include "game/ov011_work.h"
+#include "game/ov011_shared.h"
 
-typedef struct {
-    u8 pad0[0x9f4];
-    u32 unk9f4_0 : 16;
-    u32 unk9f4_16 : 3;
-    u32 unk9f4_19 : 3;
-    u32 unk9f4_22 : 3;
-    u32 unk9f4_25 : 3;
-    u32 unk9f4_28 : 1;
-    u32 unk9f4_29 : 3;
-} Ov011_0227906c;
-
-typedef struct {
-    u8 pad0[0xc9f4];
-    u32 unkc9f4_0 : 16;
-    u32 unkc9f4_16 : 3;
-    u32 unkc9f4_19 : 3;
-    u32 unkc9f4_22 : 3;
-    u32 unkc9f4_25 : 3;
-    u32 unkc9f4_28 : 1;
-    u32 unkc9f4_29 : 3;
-} Ov011_0226d06c;
-
-extern Ov011_0227906c data_ov011_0227906c;
 extern Ov011_0226d06c data_ov011_0226d06c;
 
-extern int Ov000_IsFadeOver(void);
-extern unsigned int Touch_IsHeld(void);
 extern int func_02006590(void);
-extern void Touch_GetPoint(int *x, int *y);
-extern unsigned int Touch_IsPressed(void);
 
 void func_ov011_02263180(void) {
     Ov011_0226d06c *work = &data_ov011_0226d06c;

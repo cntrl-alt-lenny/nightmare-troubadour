@@ -1,24 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-} Ov020Effect;
-
-typedef struct {
-    int player;
-    int other;
-    u8 pad8[0x1c - 0x8];
-    int slot;
-} Ov020Battle;
+#include "game/ov020_battle.h"
 
 #define LOCATION(player, slot) ((u16)((u8)(player) | ((u8)(slot) << 8)))
-
-extern Ov020Battle gOv020_Battle;
 extern int Ov020_FindFreeSpellZone(int player);
 extern void Ov020_QueueMoveSlot(u16 source, u16 destination);
 extern void Ov020_QueueEquipLink(int player, u16 equip, u16 target);

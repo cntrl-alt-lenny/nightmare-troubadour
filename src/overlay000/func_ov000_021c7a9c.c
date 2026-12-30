@@ -1,12 +1,5 @@
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkc;
-    char unk10[0x80];
-    void *unk90;
-    void *unk94;
-} Unk_021c7b80;
+#include <nitro/os_format.h>
+#include "game/ov000_shared.h"
 
 typedef struct {
     const char *unk0[4];
@@ -15,11 +8,10 @@ typedef struct {
 extern const Unk_0225a494 data_ov000_0225a494;
 extern const char data_ov000_0225a690[];
 
-extern void func_ov000_021c7b80(Unk_021c7b80 *arg0);
-extern int OS_SPrintf(char *dst, const char *format, ...);
+extern void func_ov000_021c7b80(Ov000_021c7b80 *arg0);
 extern void func_0201bb2c(int *arg0, int *arg1, void *arg2, int arg3, int arg4, int arg5, char **arg6, int arg7, int arg8, void **arg9);
 
-void func_ov000_021c7a9c(Unk_021c7b80 *arg0, const char *arg1, int arg2, int arg3, int arg4) {
+void func_ov000_021c7a9c(Ov000_021c7b80 *arg0, const char *arg1, int arg2, int arg3, int arg4) {
     char names[4][0x20];
     char *files[4];
     Unk_0225a494 suffixes;

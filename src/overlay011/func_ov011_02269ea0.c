@@ -1,20 +1,9 @@
-typedef struct {
-    unsigned char pad0[0x370];
-    unsigned int unk370_0 : 1;
-    unsigned int unk370_1 : 4;
-    unsigned int unk370_5 : 4;
-    int unk370_9 : 8;
-    unsigned int unk370_17 : 15;
-    int unk374;
-    int unk378;
-    int unk37c;
-    int unk380;
-} UnkStruct_0227d0cc;
+#include "game/ov011_shared.h"
 
 extern void func_ov011_0226a324(int row, int column, int *x, int *y, int *width, int *height);
-extern void func_ov011_0226a498(UnkStruct_0227d0cc *self, int x, int y, int width, int height, int);
+extern void func_ov011_0226a498(Ov011_0226a278 *self, int x, int y, int width, int height, int);
 
-void func_ov011_02269ea0(UnkStruct_0227d0cc *self) {
+void func_ov011_02269ea0(Ov011_0226a278 *self) {
     int x;
     int y;
     int width;

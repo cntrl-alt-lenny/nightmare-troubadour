@@ -1,34 +1,17 @@
-typedef unsigned char u8;
-
-typedef struct {
-    u8 pad0[0x9b0];
-    int unk9B0;
-} Unk_0228204c;
+#include "game/ov020_duel.h"
+#include "game/ov020_turn_view.h"
 
 typedef struct {
     int unk0;
     u8 pad4[0x7c8];
 } UnkPlayerField;
 
-typedef struct {
-    int unk0;
-    u8 pad4[0x7c8];
-} UnkPlayer;
-
-typedef struct {
-    UnkPlayer players[2];
-    u8 padF98[0xc];
-    int unkFA4;
-} Unk_0228104c;
-
-extern Unk_0228104c gOv020_Duel;
 extern UnkPlayerField data_ov020_0228106c[];
 extern UnkPlayerField data_ov020_02281070[];
 extern UnkPlayerField data_ov020_02281074[];
 extern UnkPlayerField data_ov020_02281078[];
 extern UnkPlayerField data_ov020_0228107c[];
 extern UnkPlayerField data_ov020_02281080[];
-extern Unk_0228204c data_ov020_0228204c;
 extern int Ov020_HasExodiaInHand(int player);
 extern int func_ov020_021ba860(int player);
 /* Callers pass a fourth argument that the definition does not take. */
@@ -47,9 +30,9 @@ int func_ov020_021ba6e4(int player) {
         data_ov020_02281074[player & 1].unk0 = 1;
         return 1;
     }
-    if (Ov020_SlotHasEffectKind(data_ov020_0228204c.unk9B0, 0xb, 0x151e, 5) != 0) {
+    if (Ov020_SlotHasEffectKind(data_ov020_0228204c.turnPlayer, 0xb, 0x151e, 5) != 0) {
         data_ov020_0228107c[player & 1].unk0 = Ov020_CountMonsters(player) > 0;
-        gOv020_Duel.unkFA4 = 1;
+        gOv020_Duel.over = 1;
         return data_ov020_0228107c[player & 1].unk0;
     }
     if (Ov020_SlotHasEffectKind(player, 0xb, 0x169c, 1) != 0) {
@@ -59,5 +42,5 @@ int func_ov020_021ba6e4(int player) {
     if (data_ov020_0228106c[(1 - player) & 1].unk0 != 0) {
         return 2;
     }
-    return gOv020_Duel.players[(1 - player) & 1].unk0 == 0;
+    return gOv020_Duel.players[(1 - player) & 1].lifePoints == 0;
 }

@@ -1,28 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov020_duel.h"
+#include "game/ov020_player_fields.h"
 
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} UnkCard;
-
-typedef struct {
-    u8 pad0[0xc];
-    u32 unkC;
-    u8 pad10[0x158 - 0x10];
-    UnkCard unk158[(0x7cc - 0x158) / 4];
-} UnkPlayer;
-
-typedef struct {
-    u32 unk0;
-    u8 pad4[0x7c8];
-} UnkCount;
-
-extern UnkPlayer gOv020_Duel[];
-extern UnkCount gOv020_HandCounts[];
 extern int Ov020_CountActiveCards(int id);
 extern int Card_IsMonster(int id);
 extern u32 Card_GetType(int id);
@@ -37,12 +15,12 @@ int func_ov020_021f38d4(int player, int remaining, int excluded, int check, int 
         return 0;
     }
     i = 0;
-    if (i < gOv020_HandCounts[player & 1].unk0) {
+    if (i < gOv020_HandCounts[player & 1].value) {
         do {
-            id = gOv020_Duel[player & 1].unk158[i].id;
+            id = gOv020_Duel.players[player & 1].hand[i].id;
             allowed = id > 0;
-            if (excluded == gOv020_Duel[player & 1].unk158[i].player +
-                    gOv020_Duel[player & 1].unk158[i].index * 2) {
+            if (excluded == gOv020_Duel.players[player & 1].hand[i].player +
+                    gOv020_Duel.players[player & 1].hand[i].index * 2) {
                 allowed = 0;
             }
             if (check != 0 && Card_IsMonster(id) == 0) {
@@ -52,15 +30,15 @@ int func_ov020_021f38d4(int player, int remaining, int excluded, int check, int 
                 allowed = 0;
             }
             if (Ov020_SlotHasEffectValue(player, 0xb, 0x12a1,
-                    gOv020_Duel[player & 1].unk158[i].player +
-                    gOv020_Duel[player & 1].unk158[i].index * 2) != 0) {
+                    gOv020_Duel.players[player & 1].hand[i].player +
+                    gOv020_Duel.players[player & 1].hand[i].index * 2) != 0) {
                 allowed = 0;
             }
             if (allowed) {
                 remaining--;
             }
             i++;
-        } while (i < gOv020_Duel[player & 1].unkC);
+        } while (i < gOv020_Duel.players[player & 1].handCount);
     }
     return remaining <= 0;
 }

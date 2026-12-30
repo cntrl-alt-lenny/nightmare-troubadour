@@ -1,4 +1,8 @@
 #include "game/ov000_object.h"
+#include "game/save.h"
+#include "game/text.h"
+
+typedef void (*DrawText)(TextState *text, const char *string, char *tiles, int x, int y, int size);
 
 typedef struct {
     Ov000Object unk0;
@@ -12,29 +16,20 @@ typedef struct {
     int unk1c30;
 } Ov011_02279a78;
 
-typedef struct {
-    char pad0[4];
-    u32 language : 3;
-    u32 unk4_3 : 1;
-    u32 unk4_4 : 28;
-} Struct_02096fa8;
-
 extern Ov011_02279a78 data_ov011_02279a78;
-extern Struct_02096fa8 data_02096fa8;
 
 extern Ov000Texture *func_ov000_021ba390(Ov000Object *self);
 extern void func_ov000_021b9fdc(Ov000Object *obj);
 extern int func_ov000_021b90cc(Ov000Texture *texture);
-extern void Text_SetWidthModeForLanguage(int language);
 extern unsigned int func_ov000_021bacec(int index);
-extern Ov000Texture *func_ov000_021ba414(int, int, char *, int, int, int, int, unsigned int, unsigned int, int, void (*)(void *, char *, int, int, int, int));
+extern Ov000Texture *func_ov000_021ba414(int, int, const char *, int, int, int, int, unsigned int, unsigned int, int, DrawText);
 extern int func_ov000_021b92ac(Ov000Texture *arg0);
 extern void func_ov000_021ba0c0(Ov000Object *model, Ov000Texture *res);
 extern void func_ov000_021bb654(Ov000Object *self, int x, int y);
 extern void func_ov000_021bb5d8(Ov000Object *model, int value);
 extern void func_ov000_021bb6b4(Ov000Object *model, unsigned int value);
 extern void func_0203abf4(void *obj, int value);
-extern void func_0200125c(void *context, char *text, int tiles, int x, int y, int size);
+extern void func_0200125c(TextState *text, const char *string, char *tiles, int x, int y, int size);
 
 int func_ov011_02265b90(int value) {
     Ov011_02279a78 *data = &data_ov011_02279a78;
@@ -54,7 +49,7 @@ int func_ov011_02265b90(int value) {
                                       func_ov000_021bacec(2), 0x40, func_0200125c);
         func_ov000_021b92ac(texture);
         data->unkdc = texture;
-        Text_SetWidthModeForLanguage(data_02096fa8.language);
+        Text_SetWidthModeForLanguage(gSave.language);
         break;
     case 2:
         func_ov000_021ba390(&data->unk0);

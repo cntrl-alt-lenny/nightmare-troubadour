@@ -1,4 +1,4 @@
-typedef unsigned int u32;
+#include "game/ov000_shared.h"
 
 typedef struct Entry Entry;
 typedef int (*EntryFunc)(Entry *entry);
@@ -11,14 +11,7 @@ struct Entry {
     int unk10;
 };
 
-typedef struct {
-    u32 unk0_0 : 1;
-    u32 unk0_1 : 8;
-    u32 unk0_9 : 23;
-} Flags;
-
-extern Flags data_ov000_0225d1ec;
-extern Entry *func_ov000_021c3e48(void);
+extern Ov000_021c36e8 *func_ov000_021c3e48(void);
 extern int func_ov000_021c3bd0(int *args, int arg1, int arg2, int arg3);
 extern void func_ov000_021c3e64(int count);
 

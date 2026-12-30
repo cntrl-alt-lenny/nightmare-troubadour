@@ -1,7 +1,6 @@
-typedef unsigned int u32;
-typedef short s16;
+#include "game/ov005_shared.h"
 
-typedef struct Script Script;
+typedef short s16;
 
 typedef struct {
     Script *unk0;
@@ -25,10 +24,8 @@ extern u32 data_02097b0c[];
 extern UnkPos data_ov005_021c0418[];
 extern char *data_ov005_021c0468[];
 extern char data_ov005_021c05e8[];
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern int func_ov005_021bbba8(UnkStruct *self);
+extern int func_ov005_021bbba8(Ov005_021bbba8 *self);
 extern int func_ov005_021bba00(UnkStruct *self);
 
 int func_ov005_021bccc0(UnkStruct *self) {
@@ -64,7 +61,7 @@ int func_ov005_021bccc0(UnkStruct *self) {
         ScriptObject_SetValue(object, 0, value);
     }
     sprintf(self->unk14, data_ov005_021c05e8, data_ov005_021c0468[self->unkb4[self->unk1ac]]);
-    func_ov005_021bbba8(self);
+    func_ov005_021bbba8((Ov005_021bbba8 *)self);
     func_ov005_021bba00(self);
     return 1;
 }

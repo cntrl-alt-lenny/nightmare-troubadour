@@ -1,14 +1,9 @@
-typedef unsigned short u16;
-typedef int s32;
+#include <nnsys/fnd_heap.h>
+#include "game/ov020_duel_info.h"
+#include "game/shared_scene.h"
 
 #define REG_BLDCNT (*(volatile u16 *)0x04000050)
 #define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
-
-typedef struct {
-    int unk0;
-    int localPlayer;
-    char pad8[0x1ec - 8];
-} Ov020DuelInfo;
 
 typedef struct {
     char pad0[0xa4];
@@ -30,17 +25,6 @@ typedef struct {
 } Ov020Banner;
 
 typedef struct {
-    char pad0[0x24];
-    int unk24;
-    char pad28[0xb70 - 0x28];
-    int unkB70;
-    int unkB74;
-    char padB78[0xb98 - 0xb78];
-    int unkB98;
-    int unkB9C;
-} SharedState;
-
-typedef struct {
     char pad0[0x2c];
     char *unk2c;
 } HeapInfo;
@@ -55,7 +39,6 @@ typedef struct Unk_022834ac Unk_022834ac;
 typedef struct Unk_02282c80 Unk_02282c80;
 
 extern char data_02094d6c[];
-extern Ov020DuelInfo gOv020_DuelInfo;
 extern Unk_02282ac8 data_ov020_02282ac8;
 extern Unk_022835c4 data_ov020_022835c4;
 extern Unk_022835d4 data_ov020_022835d4;
@@ -67,7 +50,6 @@ extern Unk_02282ec4 data_ov020_02282ec4;
 extern Unk_02283540 data_ov020_02283540;
 extern Unk_022834ac data_ov020_022834ac;
 extern Unk_02282c80 data_ov020_02282c80;
-extern SharedState gSharedState;
 extern HeapInfo data_02096f64;
 
 extern void Copy32(const void *src, void *dst, unsigned int size);
@@ -86,7 +68,6 @@ extern void *func_02012c0c(int index);
 extern void *func_02006d98(const char *path, int mode);
 extern int func_ov020_021b96fc(char *script);
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
 extern int func_ov020_021b975c(void);
 extern void Ov020_QueueShowCardEffect(int player, int cardId);
 extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
@@ -113,16 +94,16 @@ int func_ov020_022568dc(void) {
     func_ov020_0226aa28(&data_ov020_022834ac);
     func_ov020_022622d4(&data_ov020_02282c80);
     Ov020_SetCardTextView(0);
-    data_ov020_02283560.unk24 = gSharedState.unkB98;
-    data_ov020_02283560.unk28 = gSharedState.unkB9C;
-    if (gSharedState.unkB70 == 3) {
-        script = func_02006d98((const char *)func_02012c0c(gSharedState.unkB74), 4);
+    data_ov020_02283560.unk24 = gSharedState.duelists[0];
+    data_ov020_02283560.unk28 = gSharedState.duelists[1];
+    if (gSharedState.duelType == 3) {
+        script = func_02006d98((const char *)func_02012c0c(gSharedState.puzzle), 4);
         func_ov020_021b96fc(script);
         func_02007320(script);
         NNS_FndFreeToExpHeap(data_02096f64.unk2c, script);
     } else {
         func_ov020_021b975c();
-        if (gSharedState.unkB70 == 2) {
+        if (gSharedState.duelType == 2) {
             Ov020_QueueShowCardEffect(gOv020_DuelInfo.localPlayer ^ 1, 0x169c);
             Ov020_QueueAddPlayerEffect(gOv020_DuelInfo.localPlayer ^ 1, 0x169c, 5, 0);
         }
@@ -132,6 +113,6 @@ int func_ov020_022568dc(void) {
     func_ov020_022658b8(&data_ov020_02282ec4);
     func_ov020_022641dc(&data_ov020_02282eb4, 1, 0);
     func_0202d7fc(func_ov020_02256dcc(), 1, 0, -1);
-    gSharedState.unk24 = 0;
+    gSharedState.vblanks = 0;
     return 1;
 }

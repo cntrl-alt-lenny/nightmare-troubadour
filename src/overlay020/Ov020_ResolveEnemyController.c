@@ -1,20 +1,7 @@
-typedef unsigned short u16;
+#include "game/ov020_effect.h"
+#include "game/ov020_effect_steps.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4;
-    u16 unk6;
-    u16 targets[4];
-} Ov020Effect;
-
-extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
-extern int Ov020_EffectStillFitsSlot(Ov020Effect *effect, int player, int slot);
 extern int Ov020_TryChangePosition(Ov020Effect *effect, int player, int slot, int toggleFace, int minFlipKind);
-extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 
 int Ov020_ResolveEnemyController(Ov020Effect *effect) {
     if (Ov020_IsTargetStillThere(effect, 0, 0) != 0) {

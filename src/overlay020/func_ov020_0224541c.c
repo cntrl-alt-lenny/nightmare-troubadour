@@ -1,11 +1,5 @@
-typedef unsigned char u8;
+#include "game/ov020_turn_view.h"
 
-typedef struct {
-    u8 pad0[0xa04];
-    int unkA04;
-} Unk_0228204c;
-
-extern Unk_0228204c data_ov020_0228204c;
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern int func_ov020_022454e8(int player, int card, int filter);
 extern void Ov020_SetChosenListIndex(int index);
@@ -23,6 +17,6 @@ int func_ov020_0224541c(int player, int card, int filter, int limit) {
         Ov020_SetChosenListIndex(index);
         Ov020_SetListSelectionOrder(index, chosen + 1);
     }
-    data_ov020_0228204c.unkA04 = chosen;
+    data_ov020_0228204c.dialogResult = chosen;
     return chosen;
 }

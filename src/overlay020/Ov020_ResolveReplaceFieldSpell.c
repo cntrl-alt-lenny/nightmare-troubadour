@@ -1,49 +1,26 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
+#include "game/ov020_effect_steps.h"
+#include "game/ov020_player.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4_0 : 5;
-    u16 unk4_5 : 8;
-    u16 unk4_13 : 3;
-} Ov020Effect;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 1;
-    u32 unk0_14 : 8;
-    u32 unk0_22 : 7;
-    u32 unk0_29 : 3;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Ov020_DestroySlotBySourceId(int player, int slot, int opposing, int sourceCardId);
-extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 extern void func_ov020_021d3a50(int cardId);
 
 int Ov020_ResolveReplaceFieldSpell(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
-    u32 opposingFieldId = Ov020_GetSlot(1 - effect->player, 10)->unk0;
+    u32 opposingFieldId = Ov020_GetSlot(1 - effect->player, 10)->card.id;
     int side;
     int slot;
 
-    if (effect->unk4_5 != Ov020_GetSlot(effect->player, effect->slot)->unk0_13 +
-                              Ov020_GetSlot(effect->player, effect->slot)->unk0_22 * 2) {
+    if (effect->copy != Ov020_GetSlot(effect->player, effect->slot)->card.player +
+                              Ov020_GetSlot(effect->player, effect->slot)->card.index * 2) {
         return 0;
     }
-    if (opposingFieldId != 0 && Ov020_GetSlot(1 - effect->player, 10)->unkC != 0) {
+    if (opposingFieldId != 0 && Ov020_GetSlot(1 - effect->player, 10)->faceUp != 0) {
         Ov020_DestroySlotBySourceId(1 - effect->player, 10, 1, 0);
     }
     for (side = 0; side < 2; side++) {
         for (slot = 0; slot <= 4; slot++) {
-            if (Ov020_GetSlot(side, slot)->unk0 != 0 &&
-                    Ov020_GetSlot(side, slot)->unkC != 0) {
+            if (Ov020_GetSlot(side, slot)->card.id != 0 &&
+                    Ov020_GetSlot(side, slot)->faceUp != 0) {
                 Ov020_QueueAddSlotEffect(side, slot, (u8)effect->player | ((u8)effect->slot << 8), 9, 0);
             }
         }

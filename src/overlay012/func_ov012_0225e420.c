@@ -1,25 +1,8 @@
+#include "game/background_load.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct GraphicsLoadRequest {
-    void *file;
-    int unk4;
-    int map;
-    int tileOffset;
-    short paletteOffset;
-    u16 spriteCount;
-    u16 layer : 4;
-    u16 unk14_4 : 1;
-    u16 unk14_5 : 11;
-    u16 unk16;
-    u32 unk18_0 : 7;
-    u32 unk18_7 : 7;
-    u32 unk18_14 : 3;
-    u32 unk18_17 : 15;
-    int unk1c;
-    int unk20;
-} GraphicsLoadRequest;
 
 typedef struct {
     u8 unk0;
@@ -34,10 +17,7 @@ typedef struct {
 
 extern const char data_ov012_0225e864[];
 extern Struct_ov012_0225e880 data_ov012_0225e880;
-
-extern int func_0201bafc(GraphicsLoadRequest *load);
 extern void *func_02006d98(const char *path, int mode);
-extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern void func_02006d70(void *arg0);
 extern void Ov000_ShowPlanes(int screen, int planes);
 extern u8 func_ov012_0225e664(int row, int column);
@@ -57,13 +37,13 @@ int func_ov012_0225e420(void) {
         func_0201bafc(&load);
         load.file = func_02006d98(data_ov012_0225e864, 4);
         load.layer = 0;
-        load.unk18_0 = 0;
-        load.unk18_7 = 0;
+        load.x = 0;
+        load.y = 0;
         load.map = 0;
         load.tileOffset = 0;
         load.paletteOffset = 0;
-        load.unk14_4 = 1;
-        load.unk18_14 = 0;
+        load.useExtendedPalette = 1;
+        load.extendedSlot = 0;
         GraphicsLoad_Run(&load);
         func_02006d70(load.file);
     }
@@ -80,13 +60,13 @@ int func_ov012_0225e420(void) {
         func_ov000_021c1cd8(0, row, value, 0, path);
         load.file = func_02006d98(path, 4);
         load.layer = 5;
-        load.unk18_0 = 0;
-        load.unk18_7 = 0;
+        load.x = 0;
+        load.y = 0;
         load.map = 0;
         load.tileOffset = 0;
         load.paletteOffset = 0;
-        load.unk14_4 = 1;
-        load.unk18_14 = 0;
+        load.useExtendedPalette = 1;
+        load.extendedSlot = 0;
         GraphicsLoad_Run(&load);
         func_02006d70(load.file);
     }

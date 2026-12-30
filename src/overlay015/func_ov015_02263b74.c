@@ -1,11 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    u8 pad0[0x450];
-    int unk450;
-    int unk454;
-} Ov015State;
+#include "game/ov000_shared.h"
 
 typedef struct {
     void *unk0;
@@ -25,8 +18,6 @@ typedef struct {
     u32 unk1C_23 : 8;
     u32 unk1C_31 : 1;
 } Unk02263b74;
-
-extern Ov015State data_ov015_0226b4a8;
 
 void func_ov015_02263b74(Unk02263b74 *obj) {
     int px = data_ov015_0226b4a8.unk450 >> 12;

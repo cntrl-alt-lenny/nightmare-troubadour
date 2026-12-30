@@ -1,16 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u16 unk10;
-    u16 unk12;
-    u32 unk14;
-} Unk_021ca8b8;
+#include "game/ov020_player.h"
 
 typedef struct Ov020Node {
     u16 unk0;
@@ -20,8 +8,6 @@ typedef struct Ov020Node {
     u16 unk4;
     u16 unk6;
 } Ov020Node;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 
 int func_ov020_021bbe8c(Ov020Node *node, int a) {
     int source = node->unk0;
@@ -33,7 +19,7 @@ int func_ov020_021bbe8c(Ov020Node *node, int a) {
     case 11:
     case 12:
     case 13:
-        if (Ov020_GetSlot(player, slot)->unk0 != 0) {
+        if (Ov020_GetSlot(player, slot)->card.id != 0) {
             return 1;
         }
         break;
@@ -41,11 +27,11 @@ int func_ov020_021bbe8c(Ov020Node *node, int a) {
     case 7:
     case 8:
     case 9:
-        switch (Ov020_GetSlot(player, slot)->unk0) {
+        switch (Ov020_GetSlot(player, slot)->card.id) {
         case 0x1103:
         case 0x137d:
         case 0x17b7:
-            if (!((Ov020_GetSlot(player, slot)->unk14 >> 5) & 1)) {
+            if (!((Ov020_GetSlot(player, slot)->flags >> 5) & 1)) {
                 return a > 0;
             }
             break;
@@ -54,7 +40,7 @@ int func_ov020_021bbe8c(Ov020Node *node, int a) {
         case 0x14b2:
         case 0x14fc:
         case 0x16a2:
-            if (!((Ov020_GetSlot(player, slot)->unk14 >> 5) & 1)) {
+            if (!((Ov020_GetSlot(player, slot)->flags >> 5) & 1)) {
                 return a >= 0;
             }
             break;

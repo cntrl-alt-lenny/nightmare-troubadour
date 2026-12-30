@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_card_word.h"
 
 typedef struct {
     u32 id : 13;
@@ -12,7 +10,8 @@ typedef struct {
 
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 
-void func_ov020_021d4874(int player, UnkCard *card, int opposing) {
+void func_ov020_021d4874(int player, Ov020CardWord *record, int opposing) {
+    UnkCard *card = (UnkCard *)record;
     int flags = (opposing != 0) ? 1 : 0;
     int playerBit = (player != 0) ? 0x8000 : 0;
 

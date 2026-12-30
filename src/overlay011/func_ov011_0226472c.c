@@ -1,21 +1,7 @@
-typedef unsigned int u32;
+#include "game/ov011_shared.h"
+#include "game/ov000_shared.h"
 
-typedef struct {
-    char pad0[0x9ec];
-    u32 unk9ec_0 : 16;
-    u32 unk9ec_16 : 4;
-    u32 unk9ec_20 : 12;
-} Ov011_0227906c;
-
-typedef struct {
-    char pad0[0xc9ea];
-    short unkc9ea;
-    short unkc9ec;
-} Ov011_0226d06c;
-
-extern char data_ov011_02279324[];
 extern Ov011_0226d06c data_ov011_0226d06c;
-extern Ov011_0227906c data_ov011_0227906c;
 extern int func_ov000_021b6bc8(void *);
 extern int func_ov000_021bc994(int id);
 extern int func_ov000_021bb808(int id);
@@ -26,7 +12,7 @@ extern void func_ov000_021b6bd0(void *list, int value);
 void func_ov011_0226472c(int index, int value)
 {
     Ov011_0226d06c *work = &data_ov011_0226d06c;
-    void *list = data_ov011_02279324;
+    void *list = &data_ov011_02279324;
     int first = func_ov000_021b6bc8(list);
     int rows = 0;
     int count = 0;

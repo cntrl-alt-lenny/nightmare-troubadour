@@ -1,6 +1,6 @@
 typedef unsigned int u32;
 
-extern void DC_FlushRange(void *start, u32 size);
+extern void DC_FlushRange(const void *start, u32 size);
 extern void GX_LoadOBJ(void *src, int off, u32 len);
 extern void GXS_LoadOBJ(void *src, int off, u32 len);
 

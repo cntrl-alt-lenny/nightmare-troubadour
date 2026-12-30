@@ -1,9 +1,8 @@
+#include <nnsys/fnd_heap.h>
+#include "game/main_shared.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    int unk0[5];
-} PaletteProxy;
 
 typedef struct {
     char pad0[0x70];
@@ -28,19 +27,11 @@ typedef struct {
     u16 unk9e;
 } Portrait;
 
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
-
-extern HeapInfo data_02096f64;
-
 extern void NNS_G2dInitImageProxy(int *p);
 extern void func_02036278(PaletteProxy *proxy);
 extern int func_0201bd28(int layer);
 extern void func_0201bd54(void *colours, int offset, int engine, PaletteProxy *proxy, int size);
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
 
 void func_ov000_021c18d4(Portrait *portrait) {
     int image[9];

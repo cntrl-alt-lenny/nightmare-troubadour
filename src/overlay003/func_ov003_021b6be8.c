@@ -1,37 +1,16 @@
-typedef unsigned int u32;
-
-typedef struct Script Script;
-
-typedef struct {
-    char unk0[0x20];
-    int unk20;
-    int unk24;
-} UnkEntry;
-
-typedef struct {
-    Script *unk0;
-    int unk4;
-    int unk8;
-    UnkEntry unkC[70];
-    int unkAFC;
-    int unkB00;
-    int unkB04;
-} UnkState;
+#include "game/ov003_shared.h"
+#include "game/script_player.h"
 
 extern char data_02088100[];
 extern const char data_ov003_021b9990[];
-extern char data_ov003_021bb224[];
 
 extern Script *func_0201f130(void *entry);
-extern int Script_Start(Script *script);
 extern int func_020202b8(int index, char *text);
 extern u32 Card_GetId(int index);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
-extern int func_ov003_021b7b0c(void *self, int card);
+extern int func_ov003_021b7b0c(Ov003_021bb224 *self, int card);
 
-int func_ov003_021b6be8(UnkState *self) {
+int func_ov003_021b6be8(Ov003_021b6be8 *self) {
     int i;
     int j;
     int index;
@@ -41,7 +20,7 @@ int func_ov003_021b6be8(UnkState *self) {
     Script_Start(self->unk0);
     for (i = 0; i < 7; i++) {
         for (j = 0; j < 10; j++) {
-            UnkEntry *entry;
+            Ov003_021b6be8PartC *entry;
 
             index = i * 10 + j;
             entry = &self->unkC[index];
@@ -77,7 +56,6 @@ int func_ov003_021b6be8(UnkState *self) {
         }
     }
 
-    func_ov003_021b7b0c(data_ov003_021bb224,
-        self->unkC[(self->unkB04 + self->unkB00) * 10 + self->unkAFC].unk20);
+    func_ov003_021b7b0c((Ov003_021bb224 *)&data_ov003_021bb224, self->unkC[(self->unkB04 + self->unkB00) * 10 + self->unkAFC].unk20);
     return 1;
 }

@@ -1,3 +1,4 @@
+#include "game/ov020_list_actions.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_player_fields.h"
 

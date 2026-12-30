@@ -1,4 +1,5 @@
 #include "game/ov000_object.h"
+#include "game/ov011_work.h"
 
 typedef struct {
     Ov000Object unk0[4];
@@ -19,11 +20,12 @@ extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
 /* Its definition names only the first parameter; r1 and r2 are set for it here. */
 extern void func_ov000_021bb654(Ov000Object *obj, int x, int y);
 extern void func_ov000_021bb36c(Ov000Object *obj, int x, int y);
-extern void func_ov000_021bb6b4(Ov000Object *obj, u32 value);
+extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
 extern void func_ov000_021bb68c(Ov000Object *obj, u32 value);
 
-void func_ov011_0225fa74(UnkStruct_0227d0cc *self, int x, int y, int width, int height, int arg5)
+void func_ov011_0225fa74(Ov011ObjectGroup *record, int x, int y, int width, int height, int arg5)
 {
+    UnkStruct_0227d0cc *self = (UnkStruct_0227d0cc *)record;
     Ov000Object *obj = self->unk0;
     int i;
     int base = 0x1a - (self->unk370_17 & 1) * 4;

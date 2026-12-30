@@ -1,27 +1,6 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4_0 : 2;
-    u16 effectNegated : 1;
-    u16 unk4_3 : 13;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-    u32 pad4;
-    int unk8;
-    int unkC;
-    u16 unk10;
-    u16 unk12;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Ov020_TryChangePosition(Ov020Effect *effect, int player, int slot, int toggleFace, int minFlipKind);
 extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
@@ -35,10 +14,10 @@ int Ov020_ResolveCurseOfFiend(Ov020Effect *effect) {
     for (side = 0; side < 2; side++) {
         player = side ? 1 - effect->player : effect->player;
         for (slot = 0; slot < 5; slot++) {
-            if (Ov020_GetSlot(player, slot)->id != 0) {
+            if (Ov020_GetSlot(player, slot)->card.id != 0) {
                 if (Ov020_TryChangePosition(effect, player, slot,
-                        Ov020_GetSlot(player, slot)->unk8 != 0 &&
-                        Ov020_GetSlot(player, slot)->unkC == 0 ? 1 : 0, 1) != 0) {
+                        Ov020_GetSlot(player, slot)->battlePosition != 0 &&
+                        Ov020_GetSlot(player, slot)->faceUp == 0 ? 1 : 0, 1) != 0) {
                     Ov020_QueueSetSlotFlag(player, slot, 0x14, 1);
                 }
             }

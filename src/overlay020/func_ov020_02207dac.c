@@ -1,13 +1,5 @@
-typedef struct Ov020Effect Ov020Effect;
+#include "game/ov020_battle.h"
 
-typedef struct {
-    int player;
-    int other;
-    int pad8[6];
-    int otherSlot;
-} Ov020Battle;
-
-extern Ov020Battle gOv020_Battle;
 extern int Ov020_DestroySlot(Ov020Effect *effect, int player, int slot);
 
 int func_ov020_02207dac(Ov020Effect *effect) {

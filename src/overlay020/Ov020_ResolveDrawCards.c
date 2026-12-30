@@ -1,21 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov020_effect.h"
+#include "game/ov020_player_fields.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-    u16 unk4;
-    u16 unk6;
-    u16 targets[4];
-} Ov020Effect;
-
-typedef struct {
-    int unk0;
-    u8 pad4[0x7c8];
-} UnkCount;
-
-extern UnkCount gOv020_HandCounts[];
 extern int Ov020_QueueEffectDraw(int player, int count);
 
 int Ov020_ResolveDrawCards(Ov020Effect *effect, Ov020Effect *previous) {
@@ -43,10 +28,10 @@ int Ov020_ResolveDrawCards(Ov020Effect *effect, Ov020Effect *previous) {
         count = 2;
         break;
     case 0x1567:
-        count = 2 - gOv020_HandCounts[effect->player & 1].unk0;
+        count = 2 - gOv020_HandCounts[effect->player & 1].value;
         break;
     case 0x1501:
-        count = 5 - gOv020_HandCounts[effect->player & 1].unk0;
+        count = 5 - gOv020_HandCounts[effect->player & 1].value;
         break;
     case 0x1776:
         count = effect->targets[2] == 1 ? 1 : 2;

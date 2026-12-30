@@ -1,6 +1,13 @@
 typedef unsigned char u8;
+typedef unsigned short u16;
 
-extern u8 data_ov012_0225e880;
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u16 unk2;
+} Struct_ov012_0225e880;
+
+extern Struct_ov012_0225e880 data_ov012_0225e880;
 
 extern int Ov000_IsFadeOver(void);
 extern void func_ov000_021c3668(void);
@@ -15,7 +22,7 @@ extern void Ov000_UpdateScreens(void);
 
 int func_ov012_0225e350(void)
 {
-    u8 *state = &data_ov012_0225e880;
+    u8 *state = &data_ov012_0225e880.unk0;
     int done = 0;
 
     switch (*state) {

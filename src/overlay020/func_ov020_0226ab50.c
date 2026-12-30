@@ -1,25 +1,12 @@
+#include "game/ov020_shared.h"
+#include "game/ov020_turn_view.h"
+
 typedef struct {
     char pad0[0x2c];
     int actions[5];
     int unk40[5];
     int unk54[5];
 } Ov020ActionMenu;
-
-typedef struct {
-    char pad0[0xa4];
-    int unkA4;
-    int unkA8;
-    int unkAC;
-} Unk_02282ac8;
-
-typedef struct {
-    char pad0[0xa10];
-    int unkA10;
-    int unkA14;
-} Unk_0228204c;
-
-extern Unk_02282ac8 data_ov020_02282ac8;
-extern Unk_0228204c data_ov020_0228204c;
 
 void func_ov020_0226ab50(Ov020ActionMenu *menu, int mask) {
     int button;
@@ -41,10 +28,10 @@ void func_ov020_0226ab50(Ov020ActionMenu *menu, int mask) {
         menu->unk40[index] = -1;
     }
     menu->unk40[4] = -1;
-    if (data_ov020_0228204c.unkA14 == 0) {
+    if (data_ov020_0228204c.selectionActive == 0) {
         return;
     }
-    switch (data_ov020_0228204c.unkA10) {
+    switch (data_ov020_0228204c.selectionKind) {
     case 2:
     case 3:
         menu->unk40[4] = 0xf;

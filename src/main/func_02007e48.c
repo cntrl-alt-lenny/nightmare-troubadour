@@ -5,8 +5,8 @@ typedef struct {
     int unk700;
 } Struct_02096fa8;
 
-extern Struct_02096fa8 data_02096fa8;
+extern Struct_02096fa8 gSave;
 
 void func_02007e48(void) {
-    data_02096fa8.unk700 = gSharedState.unke00;
+    gSave.unk700 = gSharedState.unke00;
 }

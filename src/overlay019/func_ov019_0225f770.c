@@ -1,3 +1,5 @@
+#include "game/angle_tables.h"
+
 typedef unsigned short u16;
 
 #define DB_BG_PALETTE ((u16 *)0x05000400)
@@ -5,7 +7,6 @@ typedef unsigned short u16;
 
 extern int data_ov019_0225ff20;
 extern int data_ov019_0225fdc0;
-extern const short gSinCosTable[];
 
 extern void func_ov000_021c1f2c(int *red, int *green, int *blue, int arg3, int arg4, int arg5);
 

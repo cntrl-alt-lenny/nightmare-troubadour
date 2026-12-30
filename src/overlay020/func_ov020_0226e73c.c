@@ -1,18 +1,4 @@
-typedef struct GraphicsLoadRequest {
-    void *file;
-    int unk4;
-    int map;
-    int tileOffset;
-    short paletteOffset;
-    unsigned short spriteCount;
-    unsigned short layer : 4;
-    unsigned short unk14_4 : 1;
-    unsigned short unk14_5 : 11;
-    unsigned short unk16;
-    int unk18;
-    int unk1c;
-    int unk20;
-} GraphicsLoadRequest;
+#include "game/background_load.h"
 
 typedef struct {
     const char *path;
@@ -21,8 +7,6 @@ typedef struct {
 
 extern const StatusPicture data_ov020_0227dafc[12];
 extern void *func_02006d98(const char *path, int mode);
-extern int func_0201bafc(GraphicsLoadRequest *load);
-extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern void func_02006d70(void *arg0);
 
 void func_ov020_0226e73c(int unused) {

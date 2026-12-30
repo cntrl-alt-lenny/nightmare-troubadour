@@ -1,11 +1,8 @@
-typedef struct Script Script;
+#include "game/script_player.h"
 
 typedef struct {
     Script *script;
 } ScriptHolder;
-
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
 
 int func_ov005_021beffc(ScriptHolder *holder, int row) {
     void *object = Script_FindObject(holder->script, 5, 0);

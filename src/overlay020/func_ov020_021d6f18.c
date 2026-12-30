@@ -1,44 +1,15 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_battle.h"
+#include "game/ov020_saved_slots.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020Effect;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 1;
-    u32 unk0_14 : 18;
-    u32 pad4;
-    int unk8;
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-typedef struct {
-    int player;
-    int other;
-    int direct;
-    int padC[4];
-    int slot;
-    int otherSlot;
-} Ov020Battle;
-
-extern Ov020Battle gOv020_Battle;
-extern Unk_021ca8b8 gOv020_SavedBattleSlots[];
-extern int Ov020_IsSlotUnaffectedByEffect(Ov020Effect *effect, int player, int slot);
 extern int Card_IsToken(int id);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int Ov020_CountActiveCards(int id);
-extern void func_ov020_021d8318(Unk_021ca8b8 *saved, int player, int slot, int flags);
+extern void func_ov020_021d8318(Ov020Slot *saved, int player, int slot, int flags);
 
 int func_ov020_021d6f18(Ov020Effect *effect, int combatant, int flags) {
     int player = combatant == 0 ? gOv020_Battle.player : gOv020_Battle.other;
     int slot = combatant == 0 ? gOv020_Battle.slot : gOv020_Battle.otherSlot;
-    u16 id = gOv020_SavedBattleSlots[combatant].unk0;
+    u16 id = gOv020_SavedBattleSlots[combatant].card.id;
 
     if (Ov020_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
         return 0;

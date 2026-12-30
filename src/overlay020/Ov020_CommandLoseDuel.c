@@ -1,39 +1,14 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_command.h"
+#include "game/ov020_duel.h"
+#include "game/ov020_duel_info.h"
 
-typedef struct {
-    u16 command;
-    u16 a;
-    u16 b;
-    u16 c;
-    u8 pad8[0x80c - 0x8];
-    int active;
-    int step;
-} UnkCommandQueue;
-
-typedef struct {
-    int unk0;
-    u8 pad4[0x7cc - 0x4];
-} UnkPlayer;
-
-typedef struct {
-    int randomSeed;
-    int localPlayer;
-    u8 pad8[0x1e8 - 0x8];
-    int unk1E8;
-} Ov020DuelInfo;
-
-extern UnkCommandQueue gOv020_CommandQueue;
-extern UnkPlayer gOv020_Duel[];
-extern UnkPlayer data_ov020_02281078[];
-extern Ov020DuelInfo gOv020_DuelInfo;
+extern Ov020Player data_ov020_02281078[];
 extern int Ov020_IsScreenCommandBusy(int kind);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 
 void Ov020_CommandLoseDuel(void) {
-    int player = (gOv020_CommandQueue.command & 0x8000) ? 1 : 0;
-    int draw = gOv020_CommandQueue.a == 0 ? 1 : 0;
+    int player = (gOv020_CommandQueue.current.p & 0x8000) ? 1 : 0;
+    int draw = gOv020_CommandQueue.current.a == 0 ? 1 : 0;
 
     switch (gOv020_CommandQueue.step) {
     case 0:
@@ -45,11 +20,11 @@ void Ov020_CommandLoseDuel(void) {
         if (Ov020_IsScreenCommandBusy(0x30) != 0) {
             return;
         }
-        gOv020_Duel[player & 1].unk0 = 0;
+        gOv020_Duel.players[player & 1].lifePoints = 0;
         if (draw == 0) {
-            gOv020_DuelInfo.unk1E8 = 1;
+            gOv020_DuelInfo.result = 1;
         } else {
-            data_ov020_02281078[(1 - player) & 1].unk0 = 1;
+            data_ov020_02281078[(1 - player) & 1].lifePoints = 1;
         }
         gOv020_CommandQueue.active = 0;
         return;

@@ -1,17 +1,4 @@
-typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0xb4];
-    int unkb4[20];
-    void *unk104[42];
-    int unk1ac;
-    int unk1b0;
-    int unk1b4[5];
-    char pad1c8[0x8];
-    int unk1d0;
-    char pad1d4[0x24];
-    u32 unk1f8;
-} UnkStruct;
+#include "game/ov005_shared.h"
 
 extern u32 data_02097b5c[];
 extern u32 data_02097bac[];
@@ -19,9 +6,9 @@ extern int data_ov005_021c03b0[];
 extern int func_02027984(void *arg0, int *out, int max);
 extern u32 Card_GetRarity(int id);
 extern int func_020274c8(int arg0);
-extern u32 func_ov005_021bb7a8(UnkStruct *self);
+extern u32 func_ov005_021bb7a8(Ov005_021bb7a8 *self);
 
-int func_ov005_021bb7d8(UnkStruct *self) {
+int func_ov005_021bb7d8(Ov005_021bb7a8 *self) {
     int cards[60];
     int rares[60];
     int count;

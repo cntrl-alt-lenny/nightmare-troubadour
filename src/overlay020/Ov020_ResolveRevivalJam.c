@@ -1,27 +1,9 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov020_activation.h"
+#include "game/ov020_duel.h"
+#include "game/ov020_card_search.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 unk2_12 : 4;
-    u16 unk4_0 : 5;
-    u16 copy : 8;
-    u16 unk4_13 : 3;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x414];
-    u32 unk414[(0x7cc - 0x414) / 4];
-} UnkPlayer;
-
-extern UnkPlayer gOv020_Duel[];
-extern int Ov020_CanActivateBattleLossOrStandbyRevival(Ov020Effect *effect, Ov020Effect *previous);
-extern int Ov020_FindInGrave(int player, int idx);
-extern void func_ov020_02241118(int player, u32 *card, int unk2, int unk3, int unk4);
+extern int Ov020_CanActivateBattleLossOrStandbyRevival(Ov020Effect *effect, Ov020Effect *context);
+extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
 
 int Ov020_ResolveRevivalJam(Ov020Effect *effect, Ov020Effect *previous) {
     int index;
@@ -33,7 +15,7 @@ int Ov020_ResolveRevivalJam(Ov020Effect *effect, Ov020Effect *previous) {
         return 0;
     }
     index = Ov020_FindInGrave(effect->player, effect->copy);
-    func_ov020_02241118(effect->player, &gOv020_Duel[effect->player & 1].unk414[index], 1,
+    func_ov020_02241118(effect->player, &gOv020_Duel.players[effect->player & 1].grave[index], 1,
             1, 0x20);
     return 0;
 }

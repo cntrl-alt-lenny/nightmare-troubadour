@@ -1,36 +1,12 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov020_chain_state.h"
+#include "game/ov020_player_types.h"
+#include "game/ov020_turn_view.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4b0];
-    int choiceState;
-} UnkState;
-
-typedef struct {
-    u8 pad0[0xa2c];
-    int selectedPlayer;
-    int selectedArea;
-    int selectedIndex;
-} Unk_0228204c;
-
-extern UnkState gOv020_Chain;
-extern int gOv020_PlayerTypes[];
-extern Unk_0228204c data_ov020_0228204c;
-extern int Ov020_CountFittingSlots(Ov020Effect *effect);
 extern void Ov020_FormatDialogNumber(char *destination, const char *format, int value);
 extern void Ov020_ShowPrompt(int player, int text);
 extern int Ov020_FitsUnchosenSlot(Ov020Effect *effect, int player, int slot);
 extern void func_ov020_0224e1c8(int player, int id, int (*fits)(Ov020Effect *effect, int player, int slot));
-extern void func_ov020_0222c508(int value);
-extern int Ov020_IsTargetPicked(void);
-extern void Ov020_AddTarget(Ov020Effect *effect, int player, int slot);
+extern void func_ov020_0222c508(int (*test)(Ov020Effect *effect, int player, int slot));
 
 int func_ov020_0221d84c(Ov020Effect *effect) {
     char text[256];
@@ -54,7 +30,7 @@ int func_ov020_0221d84c(Ov020Effect *effect) {
         if (gOv020_PlayerTypes[effect->player] == 1) {
             func_ov020_0224e1c8(effect->player, effect->id, Ov020_FitsUnchosenSlot);
         } else {
-            func_ov020_0222c508((int)Ov020_FitsUnchosenSlot);
+            func_ov020_0222c508(Ov020_FitsUnchosenSlot);
         }
         gOv020_Chain.choiceState++;
         return 0;

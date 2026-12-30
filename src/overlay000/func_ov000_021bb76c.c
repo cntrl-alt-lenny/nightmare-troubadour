@@ -1,10 +1,7 @@
-typedef struct {
-    unsigned short unk0;
-    unsigned short unk2;
-} Unk_021bb7a0;
+#include "game/ov000_shared.h"
 
-extern Unk_021bb7a0 *func_ov000_021bb7a0(int arg0);
+extern Ov000_021bb7a0 *func_ov000_021bb7a0(int arg0);
 
-Unk_021bb7a0 *func_ov000_021bb76c(int arg0, int index) {
+Ov000_021bb7a0 *func_ov000_021bb76c(int arg0, int index) {
     return &func_ov000_021bb7a0(arg0)[index];
 }

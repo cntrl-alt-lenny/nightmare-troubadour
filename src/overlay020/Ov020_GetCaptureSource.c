@@ -1,37 +1,14 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u16 unk10;
-    u16 unk12;
-    u32 unk14;
-} Unk_021ca8b8;
-
-typedef struct Ov020Node {
-    u16 unk0;
-    u16 unk2_0 : 4;
-    u16 unk2_4 : 4;
-    u16 unk2_8 : 8;
-    u16 unk4;
-    u16 unk6;
-} Ov020Node;
-
-extern Ov020Node data_ov020_022821f4[];
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
+#include "game/ov020_duel.h"
 
 u16 Ov020_GetCaptureSource(int player, int slot) {
-    u16 index = Ov020_GetSlot(player, slot)->unk12;
+    u16 index = Ov020_GetSlot(player, slot)->chain;
 
     while (index != 0) {
         Ov020Node *node = &data_ov020_022821f4[index];
 
-        index = node->unk6;
-        if (node->unk2_0 == 13) {
-            return node->unk0;
+        index = node->next;
+        if (node->kind == 13) {
+            return node->pair;
         }
     }
     return 0xffff;

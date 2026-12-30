@@ -1,29 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 category : 2;
-    u16 swapPlayer : 1;
-    u16 startOK : 1;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4ac];
-    int startState;
-} UnkState;
-
-typedef struct {
-    u8 pad0[0xa04];
-    int dialogResult;
-} Unk_0228204c;
-
-extern int gOv020_PlayerTypes[];
-extern UnkState gOv020_Chain;
-extern Unk_0228204c data_ov020_0228204c;
+#include "game/ov020_chain_state.h"
+#include "game/ov020_player_types.h"
+#include "game/ov020_turn_view.h"
 
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);

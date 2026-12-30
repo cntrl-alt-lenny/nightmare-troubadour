@@ -1,23 +1,6 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-    u32 unk4;
-    int unk8;
-    int unkC;
-    u32 unk10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int func_ov020_021be910(int player, int slot);
 extern int Card_IsToken(int id);
 extern int Card_HasSameName(int first, int second);
@@ -25,7 +8,7 @@ extern int Card_HasSameName(int first, int second);
 int Ov020_FitsSlotDeltaAttacker(Ov020Effect *effect, int player, int slot) {
     int i;
     int count;
-    int id = Ov020_GetSlot(player, slot)->id;
+    int id = Ov020_GetSlot(player, slot)->card.id;
 
     if (id == 0) {
         return 0;
@@ -36,7 +19,7 @@ int Ov020_FitsSlotDeltaAttacker(Ov020Effect *effect, int player, int slot) {
     if (slot >= 5) {
         return 0;
     }
-    if (Ov020_GetSlot(player, slot)->unkC == 0) {
+    if (Ov020_GetSlot(player, slot)->faceUp == 0) {
         return 0;
     }
     if (func_ov020_021be910(player, slot) == 0) {
@@ -47,8 +30,8 @@ int Ov020_FitsSlotDeltaAttacker(Ov020Effect *effect, int player, int slot) {
     }
     count = 0;
     for (i = 0; i <= 4; i++) {
-        if (Ov020_GetSlot(player, i)->unkC != 0) {
-            if (Card_HasSameName(Ov020_GetSlot(player, i)->id, id) != 0) {
+        if (Ov020_GetSlot(player, i)->faceUp != 0) {
+            if (Card_HasSameName(Ov020_GetSlot(player, i)->card.id, id) != 0) {
                 count++;
             }
         }

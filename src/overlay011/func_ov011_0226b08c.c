@@ -1,14 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov011_shared.h"
 
-typedef struct {
-    u8 pad0[0xc00];
-    u32 unkc00_0 : 16;
-    u32 unkc00_16 : 1;
-    u32 unkc00_17 : 4;
-} Ov011_0227da00;
-
-extern Ov011_0227da00 data_ov011_0227da00;
 extern char data_020975a8[];
 /* Its definition ignores the argument that is passed here. */
 extern void func_ov011_022662b8(int arg0);

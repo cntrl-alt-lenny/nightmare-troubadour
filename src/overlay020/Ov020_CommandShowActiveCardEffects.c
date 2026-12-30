@@ -1,46 +1,14 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_command.h"
+#include "game/ov020_player.h"
 
-typedef struct {
-    u16 command;
-    u16 a;
-    u16 b;
-    u16 c;
-    u8 pad8[0x80c - 0x8];
-    int active;
-    int step;
-} UnkCommandQueue;
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 1;
-    u32 unk0_15 : 7;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Ov020CardWord;
-
-typedef struct {
-    Ov020CardWord card;
-    int unk4;
-    int unk8;
-    int unkC;
-    u16 unk10;
-    u16 unk12;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern UnkCommandQueue gOv020_CommandQueue;
 extern int Card_IsMonster(int id);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_IsScreenCommandBusy(int kind);
 
 void Ov020_CommandShowActiveCardEffects(void) {
-    int player = (gOv020_CommandQueue.command & 0x8000) ? 1 : 0;
-    int cardId = gOv020_CommandQueue.a;
-    int bothPlayers = gOv020_CommandQueue.b;
+    int player = (gOv020_CommandQueue.current.p & 0x8000) ? 1 : 0;
+    int cardId = gOv020_CommandQueue.current.a;
+    int bothPlayers = gOv020_CommandQueue.current.b;
     int side, i, count, start, end;
 
     switch (gOv020_CommandQueue.step) {
@@ -66,9 +34,9 @@ void Ov020_CommandShowActiveCardEffects(void) {
             if (bothPlayers != 0 || side == player) {
                 for (i = start; i <= end; i++) {
                     if (cardId == Ov020_GetSlot(side, i)->card.id &&
-                            (Ov020_GetSlot(side, i)->unkC &
-                                    ~((Ov020_GetSlot(side, i)->unk14 >> 5) & 1) &
-                                    ~((Ov020_GetSlot(side, i)->unk14 >> 1) & 1))) {
+                            (Ov020_GetSlot(side, i)->faceUp &
+                                    ~((Ov020_GetSlot(side, i)->flags >> 5) & 1) &
+                                    ~((Ov020_GetSlot(side, i)->flags >> 1) & 1))) {
                         Ov020_StartScreenCommand(0x21, side, i, cardId);
                         count++;
                     }

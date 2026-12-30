@@ -1,28 +1,15 @@
-typedef struct Script Script;
+#include "game/ov006_shared.h"
+#include "game/script_player.h"
 
-typedef struct {
-    Script *script;
-    int unk4;
-    int unk8;
-    char padC[4];
-    int unk10;
-    int unk14;
-    char pad18[0x3c];
-    int unk54;
-} UnkStruct;
-
-extern int Script_GetSharedValue(int index);
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
-extern int func_ov006_021becec(UnkStruct *self);
-extern int func_ov006_021beb94(UnkStruct *self, int show);
-extern int func_ov006_021beaf8(UnkStruct *self);
+extern int func_ov006_021becec(Ov006_021c03f4 *self);
+extern int func_ov006_021beb94(Ov006_021c03f4 *self, int show);
+extern int func_ov006_021beaf8(Ov006_021c03f4 *self);
 extern int func_ov006_021bece4(void *self);
-extern int func_ov006_021bed94(UnkStruct *self, int arg1);
-extern int func_ov006_021be8b4(UnkStruct *self, int arg1);
-extern int func_ov006_021bebf8(UnkStruct *self);
+extern int func_ov006_021bed94(Ov006_021c03f4 *self, int arg1);
+extern int func_ov006_021be8b4(Ov006_021c03f4 *self, int arg1);
+extern int func_ov006_021bebf8(Ov006_021c03f4 *self);
 
-int func_ov006_021bee04(UnkStruct *self) {
+int func_ov006_021bee04(Ov006_021c03f4 *self) {
     int shared = Script_GetSharedValue(0);
 
     switch (self->unk4) {

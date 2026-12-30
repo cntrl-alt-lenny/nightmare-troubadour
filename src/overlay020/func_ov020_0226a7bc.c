@@ -1,31 +1,11 @@
-typedef struct {
-    char pad0[0x2c];
-    int actions[5];
-    int unk40[5];
-    int unk54[5];
-    int unk68;
-    int unk6c;
-    int unk70;
-} Ov020ActionMenu;
+#include "game/ov020_shared.h"
+#include "game/ov020_status.h"
 
-typedef struct {
-    char pad0[0xa4];
-    int unkA4;
-    int unkA8;
-    int unkAC;
-} Unk_02282ac8;
-
-typedef struct {
-    int unk0;
-    int unk4;
-} Unk_02283560;
-
-extern Unk_02282ac8 data_ov020_02282ac8;
-extern Unk_02283560 data_ov020_02283560;
-extern void func_ov020_0226acb4(Ov020ActionMenu *menu, int button, int action);
+extern Ov020StatusPanel data_ov020_02283560;
+extern void func_ov020_0226acb4(Ov020_0226a7bc *menu, int button, int action);
 extern void Ov020_SetCardTextView(int view);
 
-void func_ov020_0226a7bc(Ov020ActionMenu *menu, int index) {
+void func_ov020_0226a7bc(Ov020_0226a7bc *menu, int index) {
     int i;
     int delay;
 
@@ -55,6 +35,6 @@ void func_ov020_0226a7bc(Ov020ActionMenu *menu, int index) {
     }
     data_ov020_02282ac8.unkAC = delay;
     if (menu->actions[index] == 0xd) {
-        data_ov020_02283560.unk4 = 0;
+        data_ov020_02283560.visible = 0;
     }
 }

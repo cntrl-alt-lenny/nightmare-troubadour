@@ -1,18 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_player.h"
 
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4;
-    int unk8;
-    int unkC;
-    u16 unk10;
-    u16 pad12;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int func_ov020_021c2d98(int cardId);
 extern int Ov020_SlotHasEffectKind(int player, int slot, int effectId, int kind);
@@ -22,17 +9,17 @@ int func_ov020_021c23cc(int player, int slot) {
     /* The original makes these two calls and ignores their results. */
     Ov020_GetSlot(player, slot);
     Ov020_GetSlot(player, slot);
-    if (((Ov020_GetSlot(player, slot)->unk14 >> 21) & 1) == 0) {
+    if (((Ov020_GetSlot(player, slot)->flags >> 21) & 1) == 0) {
         return 0;
     }
     if (Ov020_SlotHasEffect(player, 11, 0x15ff) != 0) {
         return 0;
     }
-    if (((Ov020_GetSlot(player, slot)->unk14 >> 22) & 1) == 0) {
-        if ((~((Ov020_GetSlot(player, slot)->unk14 >> 1) & 1) &
-             (Ov020_GetSlot(player, slot)->unkC &
-              ~((Ov020_GetSlot(player, slot)->unk14 >> 5) & 1))) != 0) {
-            switch (Ov020_GetSlot(player, slot)->unk0) {
+    if (((Ov020_GetSlot(player, slot)->flags >> 22) & 1) == 0) {
+        if ((~((Ov020_GetSlot(player, slot)->flags >> 1) & 1) &
+             (Ov020_GetSlot(player, slot)->faceUp &
+              ~((Ov020_GetSlot(player, slot)->flags >> 5) & 1))) != 0) {
+            switch (Ov020_GetSlot(player, slot)->card.id) {
             case 0x174f:
                 if (func_ov020_021c2d98(0x10f4) == 0) {
                     break;

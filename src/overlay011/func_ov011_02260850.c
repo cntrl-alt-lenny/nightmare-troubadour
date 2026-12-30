@@ -1,39 +1,11 @@
-typedef unsigned char u8;
-typedef short s16;
-typedef unsigned int u32;
+#include "game/ov011_shared.h"
 
 struct SoundEntry;
 
-typedef struct {
-    u8 pad0[0xc2b8];
-    u8 unkc2b8[0x720];
-    int unkc9d8;
-    int unkc9dc;
-    u8 padc9e0[4];
-    u32 unkc9e4_0 : 1;
-    u32 unkc9e4_1 : 4;
-    int unkc9e4_5 : 16;
-    u32 unkc9e4_21 : 11;
-    s16 unkc9e8;
-    s16 unkc9ea;
-    u8 padc9ec[8];
-    u32 unkc9f4_0 : 16;
-    u32 unkc9f4_16 : 3;
-    u32 unkc9f4_19 : 3;
-    u32 unkc9f4_22 : 3;
-    u32 unkc9f4_25 : 3;
-    u32 unkc9f4_28 : 1;
-    u32 unkc9f4_29 : 3;
-} Ov011_0226d06c;
-
 extern Ov011_0226d06c data_ov011_0226d06c;
 
-extern unsigned int Touch_IsHeld(void);
-extern void Touch_GetPoint(int *x, int *y);
-extern unsigned int Touch_IsPressed(void);
 extern int func_ov000_021bc994(int id);
 extern int func_ov000_021b6bc8(void *);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_02006590(void);
 extern u32 func_ov011_02263088(void);
 extern u32 func_ov011_02263070(void);

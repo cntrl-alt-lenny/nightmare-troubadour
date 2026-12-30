@@ -1,54 +1,17 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct {
-    u8 pad0[8];
-    u16 value;
-    u16 total;
-    u8 page;
-} Ov000Curve;
-
-typedef struct {
-    char pad0[0xe8c];
-    int unke8c;
-} UnkOv001Sub;
-
-typedef struct {
-    int unk0;
-    char pad4[0x184];
-    Ov000Curve unk188;
-    char pad196[0xa1d2];
-    int unka368;
-    int unka36c;
-    int unka370;
-    char pada374[0x1b10];
-    unsigned int unkbe84;
-    char padbe88[0x10];
-    unsigned int unkbe98;
-} UnkOv001;
-
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-    u16 unk46;
-} Unk02094c60;
+#include "game/main_shared.h"
+#include "game/ov000_shared.h"
+#include "game/ov001_shared.h"
 
 struct SoundEntry;
 
-extern UnkOv001Sub data_ov001_022661e8;
-extern UnkOv001 data_ov001_022631e8;
-extern Ov000Curve data_ov001_02263370;
-extern Unk02094c60 data_02094c60;
-
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern void func_ov000_021b6b54(Ov000Curve *bar);
-extern void func_ov000_021b6b34(Ov000Curve *bar);
+extern void func_ov000_021b6b54(Ov000_02279324 *bar);
+extern void func_ov000_021b6b34(Ov000_02279324 *bar);
 extern int func_ov000_021b6bc8(void *list);
 extern void func_ov000_021b6bc0(void *list, int value);
 
 void func_ov001_02260618(void) {
-    UnkOv001 *work = &data_ov001_022631e8;
-    Ov000Curve *bar = &data_ov001_02263370;
+    Ov001_022631e8 *work = &data_ov001_022631e8;
+    Ov000_02279324 *bar = &data_ov001_02263370;
     unsigned int index;
 
     if (data_ov001_022661e8.unke8c != 0) {

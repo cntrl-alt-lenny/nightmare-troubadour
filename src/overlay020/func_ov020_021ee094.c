@@ -1,18 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 6;
-    u16 category : 2;
-    u16 unk2_14 : 2;
-    u16 unk4_0 : 5;
-    u16 copy : 8;
-    u16 unk4_13 : 3;
-} Ov020Effect;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u32 id : 13;
@@ -23,7 +9,7 @@ typedef struct {
 
 extern int Card_IsMonster(int id);
 extern int Card_IsEffectMonster(int id);
-extern u32 Ov020_FindCard(int idx);
+extern u32 Ov020_FindCard(u32 idx);
 extern int Ov020_CountActiveCards(int id);
 extern int Card_GetFlipKind(int id);
 extern int Ov020_IsCardVisible(int player, int loc, int idx);

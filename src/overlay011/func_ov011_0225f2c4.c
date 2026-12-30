@@ -23,8 +23,8 @@ extern const UnkStruct_0226bc78 data_ov011_0226bc78;
 extern const UnkStruct_0226bc3c data_ov011_0226bc3c;
 extern const UnkStruct_0226bc04 data_ov011_0226bc04;
 
-extern int *func_ov011_0225f5bc(int index);
-extern void func_ov000_021ba008(Ov000Object *model, int *res);
+extern Ov000Texture *func_ov011_0225f5bc(int index);
+extern void func_ov000_021ba008(Ov000Object *model, Ov000Texture *res);
 extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int height);
 extern void func_ov000_021bb5c0(Ov000Object *model, int width, int height);
 
@@ -37,11 +37,11 @@ int func_ov011_0225f2c4(Ov000Object *model, int arg1, int index, int arg3) {
     u32 y;
     u32 column;
     u32 width;
-    int *res = func_ov011_0225f5bc(arg1);
+    int *res = (int *)func_ov011_0225f5bc(arg1);
     int offsetY = 0;
     int offsetHeight = 0;
 
-    func_ov000_021ba008(model, res);
+    func_ov000_021ba008(model, (Ov000Texture *)res);
 
     switch (arg1) {
     case 0:

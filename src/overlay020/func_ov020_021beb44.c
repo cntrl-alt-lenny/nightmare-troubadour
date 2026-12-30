@@ -1,23 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
-typedef struct {
-    u16 player : 1;
-    u16 slot : 4;
-    u16 copy : 9;
-    u16 state : 2;
-} Ov020PackedTarget;
-
-typedef struct {
-    u16 id;
-    u16 unk2;
-    u16 unk4 : 13;
-    u16 targetCount : 3;
-    u16 unk6;
-    Ov020PackedTarget packedTargets[5];
-} Ov020Effect;
-
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
 extern int Ov020_IsTrapMonster(int player, int slot);
 
 int func_ov020_021beb44(Ov020Effect *effect) {

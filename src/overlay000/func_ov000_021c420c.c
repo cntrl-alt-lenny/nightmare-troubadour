@@ -1,7 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
+#include "game/save.h"
+#include "game/shared_scene.h"
 
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x4000540)
 #define REG_BG3OFS (*(volatile u32 *)0x400001c)
@@ -38,24 +36,8 @@ typedef struct {
     Unk_021c798c unk574;
 } Struct_ov000_0225dcc4;
 
-typedef struct {
-    char pad0[4];
-    u32 unk4_0 : 3;
-    char pad8[0x5c4];
-    u8 unk5cc_0 : 3;
-    u8 unk5cc_3 : 3;
-} Struct_02096fa8;
-
-typedef struct {
-    char pad0[0xbda];
-    u8 unkbda;
-    u8 unkbdb;
-} Struct_02094160;
-
 extern Unk_021c7654 data_ov000_0225e238;
 extern Struct_ov000_0225dcc4 data_ov000_0225dcc4;
-extern Struct_02096fa8 data_02096fa8;
-extern Struct_02094160 gSharedState;
 extern char data_02097575[];
 extern char data_02094d3c[2][0x18];
 extern char data_02094d54[];
@@ -97,17 +79,17 @@ int func_ov000_021c420c(void) {
     case 0:
         MI_CpuFill8(data_02097575, 0, 0x11);
         strcpy(data_02097575, state->unkc8);
-        data_02096fa8.unk5cc_3 = data_02096fa8.unk4_0;
+        gSave.unk5cc_3 = gSave.language;
         break;
     case 1:
         MI_CpuFill8(data_02094d3c[0], 0, 0x18);
         strcpy(data_02094d3c[0], state->unkc8);
-        gSharedState.unkbda = data_02096fa8.unk4_0;
+        gSharedState.deckNameLanguages[0] = gSave.language;
         break;
     case 2:
         MI_CpuFill8(data_02094d54, 0, 0x18);
         strcpy(data_02094d54, state->unkc8);
-        gSharedState.unkbdb = data_02096fa8.unk4_0;
+        gSharedState.deckNameLanguages[1] = gSave.language;
         break;
     case 3:
         MI_CpuFill8(data_02097586, 0, 0xb);

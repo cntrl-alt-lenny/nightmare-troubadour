@@ -1,15 +1,7 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020Effect;
+#include "game/ov020_effect.h"
 
 extern u32 Card_GetType(int id);
 extern int Card_IsMonster(int id);
-extern int Ov020_IsUnaffectedBySpell(int a, int b, int c);
 
 int Ov020_IsSlotUnaffectedByEffect(Ov020Effect *effect, int player, int slot) {
     if (Card_GetType(effect->id) == 0x16 ||

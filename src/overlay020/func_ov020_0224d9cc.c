@@ -1,16 +1,10 @@
-typedef unsigned char u8;
+#include "game/ov020_duel.h"
 
-typedef struct {
-    int lifePoints;
-    u8 pad4[0x7cc - 4];
-} UnkPlayer;
-
-extern UnkPlayer gOv020_Duel[];
 extern int func_ov020_02244db8(int player, int target);
 
 int func_ov020_0224d9cc(int player) {
     int own = func_ov020_02244db8(player, player);
     int other = func_ov020_02244db8(player, 1 - player);
 
-    return other - own >= gOv020_Duel[player & 1].lifePoints;
+    return other - own >= gOv020_Duel.players[player & 1].lifePoints;
 }

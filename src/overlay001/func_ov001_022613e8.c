@@ -1,16 +1,9 @@
-typedef short s16;
+#include "game/ov001_shared.h"
 
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-} UnkRange;
-
-extern void func_ov001_02261428(int *a, int b, int c, UnkRange *d, void *size);
+extern void func_ov001_02261428(void *a, int b, int c, Ov001_02261428 *d, Ov001_02261428_2 *size);
 
 void func_ov001_022613e8(int *a, int b, int c) {
-    UnkRange range;
+    Ov001_02261428 range;
 
     range.unk0 = range.unk2 = 0;
     range.unk4 = range.unk6 = *a;

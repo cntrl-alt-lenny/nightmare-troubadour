@@ -1,3 +1,7 @@
+#include "game/ov020_board.h"
+#include "game/ov020_status.h"
+#include "game/ov020_shared.h"
+
 typedef struct {
     char pad0[0xbb8];
     int unkBB8;
@@ -10,20 +14,10 @@ typedef struct {
     int recovery;
 } Ov020Animation;
 
-typedef struct {
-    int unk0;
-    int unk4;
-} Unk_02283560;
-
-typedef struct {
-    int script;
-    int effectId;
-} Ov020SpriteEffect;
-
-extern Unk_02283560 data_ov020_02283560;
+extern Ov020StatusPanel data_ov020_02283560;
 extern Ov020SpriteEffect data_ov020_02284280[16];
-extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, void *a, int b);
-extern void func_ov020_0226e05c(Unk_02283560 *status);
+extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *a, int b);
+extern void func_ov020_0226e05c(Ov020StatusPanel *status);
 extern void func_0202d7fc(int a, int b, int c, int d);
 
 int func_ov020_0226edfc(Ov020Animation *self) {

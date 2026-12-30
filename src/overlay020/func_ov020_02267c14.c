@@ -1,12 +1,4 @@
-typedef unsigned short u16;
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
+#include "game/ov020_board.h"
 
 typedef union {
     u16 raw;
@@ -20,7 +12,7 @@ typedef struct {
     int markFade;
 } Ov020BoardMarkers;
 
-extern void func_ov020_02267cf0(Ov020BoardMarkers *self, int player, int area, int index, int fusion);
+extern void func_ov020_02267cf0(void *self, int player, int area, int index, int fusion);
 
 void func_ov020_02267c14(Ov020BoardMarkers *self, int player, int area, int index, int fusion) {
     int i;

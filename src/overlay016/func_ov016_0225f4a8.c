@@ -1,13 +1,5 @@
-typedef struct {
-    char pad0[0x890];
-    signed char unk890;
-    signed char unk891;
-    char pad892[3];
-    unsigned char unk895;
-    unsigned char unk896;
-} Ov016Work;
+#include "game/ov016_shared.h"
 
-extern Ov016Work data_ov016_02269080;
 extern int func_0201998c(void);
 extern int func_ov000_021c3fa8(int arg0, int arg1);
 extern void func_ov000_021c3e7c(int arg0);

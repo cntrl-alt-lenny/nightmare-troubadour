@@ -1,37 +1,7 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 pad2_6 : 10;
-    u16 unk4_0 : 2;
-    u16 effectNegated : 1;
-    u16 unk4_3 : 2;
-    u16 copy : 8;
-    u16 unk4_13 : 3;
-    u16 unk6;
-    u16 targets[3];
-} Ov020Effect;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
-extern int Ov020_EffectStillFitsSlot(Ov020Effect *effect, int player, int slot);
 extern int Ov020_RemoveSlotFromPlay(Ov020Effect *effect, int player, int slot, int flags);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern void Ov020_QueueSetSlotCounter(int player, int slot, int value);
 
 int Ov020_ResolveTheWingedDragonOfRa(Ov020Effect *effect) {
@@ -48,11 +18,11 @@ int Ov020_ResolveTheWingedDragonOfRa(Ov020Effect *effect) {
         }
         return 0;
     case 2:
-        if (effect->copy != Ov020_GetSlot(effect->player, effect->slot)->player
-                + Ov020_GetSlot(effect->player, effect->slot)->index * 2) {
+        if (effect->copy != Ov020_GetSlot(effect->player, effect->slot)->card.player
+                + Ov020_GetSlot(effect->player, effect->slot)->card.index * 2) {
             return 0;
         }
-        if (Ov020_GetSlot(effect->player, effect->slot)->unkC == 0) {
+        if (Ov020_GetSlot(effect->player, effect->slot)->faceUp == 0) {
             return 0;
         }
         Ov020_QueueSetSlotCounter(effect->player, effect->slot, effect->targets[0]);

@@ -1,44 +1,20 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/main_shared.h"
+#include "game/ov000_shared.h"
+#include "game/scene2d.h"
+#include "nitro/vec.h"
 
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
-
-typedef struct {
-    int x;
-    int y;
-} Vec2;
-
-typedef struct {
-    int x, y, z;
-} Vec;
-
-typedef struct {
-    int unk0;
-} Animation;
-
-typedef struct {
-    Animation *unk0;
-    u32 unk4_0 : 1;
-    u32 unk4_1 : 2;
-    u32 unk4_3 : 1;
-    int unk8;
-} Unk021b8cec;
 
 typedef struct {
     int unk0;
     int unk4;
     char pad8[0x4c];
-} Ov000Obj;
+} Ov000ObjView;
 
 typedef struct {
-    char pad0[0x2c];
-    void *unk2c;
-} CellAnimation;
-
-typedef struct {
-    Ov000Obj unk0[1];
+    Ov000ObjView unk0[1];
     char pad54[4];
-    Unk021b8cec *unk58[2];
+    Ov000Unk *unk58[2];
     char pad60[0x28];
     CellAnimation *unk88;
     char pad8c[0x14];
@@ -52,28 +28,23 @@ struct SoundEntry;
 
 extern Struct_ov002_02261ca4 data_ov002_02261ca4;
 extern int data_ov002_02261ca0;
-extern Vec data_ov002_02261b84;
+extern Vec3 data_ov002_02261b84;
 extern const short gSinCosTable[];
 
 extern int Ov000_IsFadeOver(void);
-extern int func_ov000_021b8c68(Unk021b8cec *obj);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern unsigned int func_ov000_021b8cb0(Unk021b8cec *obj);
+extern int func_ov000_021b8c68(Ov000Unk *obj);
+extern unsigned int func_ov000_021b8cb0(Ov000Unk *obj);
 extern void Ov000_FadeOut(int white, int frames);
-extern void CellAnimation_SetActive(CellAnimation *sprite, int active);
-extern int func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
-extern void NNS_G2dTickCellAnimation(CellAnimation *animation, int step);
+extern int func_0201c010(int arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 extern void func_ov000_021b81f4(void);
-extern void func_ov000_021b8c98(Unk021b8cec *obj, unsigned int value);
-extern void func_ov000_021b8c80(Unk021b8cec *obj, u32 value);
-extern void func_ov000_021b8cec(Unk021b8cec *obj);
-extern void func_02037754(Vec *);
-extern void func_0203777c(Vec *);
+extern void func_ov000_021b8c98(Ov000Unk *obj, unsigned int value);
+extern void func_ov000_021b8c80(Ov000Unk *obj, u32 value);
+extern void func_ov000_021b8cec(Ov000Unk *obj);
+extern void func_02037754(Vec3 *);
+extern void func_0203777c(Vec3 *);
 extern void NNS_G3dGlbFlushP(void);
 extern void func_0203a024(Ov000Obj *obj);
 extern void NNS_G3dGeFlushBuffer(void);
-extern void SpriteList_Send(int);
-extern void SpriteList_Clear(int);
 extern void Ov000_UpdateScreens(void);
 
 int func_ov002_0225e360(void)
@@ -88,14 +59,14 @@ int func_ov002_0225e360(void)
         }
         break;
     case 1: {
-        Unk021b8cec *obj = work->unk58[0];
+        Ov000Unk *obj = work->unk58[0];
 
-        if (func_ov000_021b8c68(obj) == 0x12c000) {
+        if (func_ov000_021b8c68((Ov000Unk *)obj) == 0x12c000) {
             Sound_PlayEffect(0x5c, -1, 0, 1);
-        } else if (func_ov000_021b8c68(obj) == 0x16a000) {
+        } else if (func_ov000_021b8c68((Ov000Unk *)obj) == 0x16a000) {
             Sound_PlayEffect(0x5d, -1, 0, 1);
         }
-        if (func_ov000_021b8cb0(obj) == 2) {
+        if (func_ov000_021b8cb0((Ov000Unk *)obj) == 2) {
             state = 10;
             Ov000_FadeOut(0, 0x78);
         }
@@ -111,7 +82,7 @@ int func_ov002_0225e360(void)
 
     {
         CellAnimation *sprite;
-        Vec2 pos;
+        Main_0201c010 pos;
         int angle = data_ov002_02261ca0 * 0x4000 / 255;
         int offset = 0x80000 - gSinCosTable[(angle >> 4) * 2] * 0x80;
 
@@ -123,7 +94,7 @@ int func_ov002_0225e360(void)
         pos.x = offset + 0x80000;
         pos.y = 0x60000;
         CellAnimation_SetActive(sprite, 1);
-        func_0201c010((void *)2, sprite->unk2c, &pos, 0, 0, 0, 0x12, 0, 0, 0, 0, 0);
+        func_0201c010((int)2, sprite->cell, &pos, 0, 0, 0, 0x12, 0, 0, 0, 0, 0);
         NNS_G2dTickCellAnimation(sprite, 0x1000);
     }
 
@@ -132,29 +103,29 @@ int func_ov002_0225e360(void)
         int i;
 
         for (i = 0; i < 2; i++) {
-            Unk021b8cec *obj = work->unk58[i];
+            Ov000Unk *obj = work->unk58[i];
 
-            func_ov000_021b8c98(obj, 1);
+            func_ov000_021b8c98((Ov000Unk *)obj, 1);
             switch (i) {
             case 0:
             case 1:
-                func_ov000_021b8c80(obj, 0);
+                func_ov000_021b8c80((Ov000Unk *)obj, 0);
                 break;
             }
-            func_ov000_021b8cec(obj);
+            func_ov000_021b8cec((Ov000Unk *)obj);
         }
     }
     {
         u32 i;
 
         for (i = 0; i < work->unka0_4; i++) {
-            Vec scale = data_ov002_02261b84;
-            Vec pos = {0, 0, 0};
+            Vec3 scale = data_ov002_02261b84;
+            Vec3 pos = {0, 0, 0};
 
             func_02037754(&scale);
             func_0203777c(&pos);
             NNS_G3dGlbFlushP();
-            func_0203a024(&work->unk0[i]);
+            func_0203a024((Ov000Obj *)&work->unk0[i]);
         }
     }
     NNS_G3dGlbFlushP();

@@ -1,45 +1,7 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Unk_Card;
-
-typedef struct {
-    u8 pad0[0x158];
-    Unk_Card hand[(0x7cc - 0x158) / 4];
-} UnkPlayer;
-
-typedef struct {
-    u8 pad0[0x4ac];
-    int startState;
-} UnkState;
-
-typedef struct {
-    u8 pad0[0xa04];
-    int dialogResult;
-    u8 padA08[0xa2c - 0xa08];
-    int selectedPlayer;
-    int selectedArea;
-    int selectedIndex;
-} Unk_0228204c;
-
-extern UnkState gOv020_Chain;
-extern int gOv020_PlayerTypes[];
-extern Unk_0228204c data_ov020_0228204c;
-extern UnkPlayer gOv020_Duel[];
+#include "game/ov020_chain_state.h"
+#include "game/ov020_duel.h"
+#include "game/ov020_player_types.h"
+#include "game/ov020_turn_view.h"
 
 extern int Ov020_CountFaceUpCardsOf(int player, int id);
 extern char *Card_GetName(int id);
@@ -49,8 +11,7 @@ extern void Ov020_ShowPrompt(int player, int text);
 extern int func_ov020_021e9528(int player, int slot, int index);
 extern void func_ov020_0224dcf4(int player, int id, int (*filter)(int player, int slot, int index));
 extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
-extern int Ov020_IsTargetPicked(void);
-extern void func_ov020_021d4d9c(int player, Unk_Card *card, int a);
+extern void func_ov020_021d4d9c(int player, Ov020CardWord *card, int a);
 extern int Ov020_SendSlotToGrave(Ov020Effect *effect, int player, int slot);
 
 int Ov020_StartManticoreOfDarkness(Ov020Effect *effect) {
@@ -89,7 +50,7 @@ int Ov020_StartManticoreOfDarkness(Ov020Effect *effect) {
         if (Ov020_IsTargetPicked() != 0) {
             if (data_ov020_0228204c.selectedArea == 11) {
                 func_ov020_021d4d9c(data_ov020_0228204c.selectedPlayer,
-                        &gOv020_Duel[data_ov020_0228204c.selectedPlayer & 1]
+                        &gOv020_Duel.players[data_ov020_0228204c.selectedPlayer & 1]
                             .hand[data_ov020_0228204c.selectedIndex], 0);
             } else {
                 Ov020_SendSlotToGrave(effect, data_ov020_0228204c.selectedPlayer,

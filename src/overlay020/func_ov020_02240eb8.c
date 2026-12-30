@@ -1,27 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
-typedef struct {
-    u32 player : 1;
-    u32 slot : 5;
-    u32 faceUp : 1;
-    u32 position : 2;
-    u32 card : 15;
-    u32 copy : 8;
-    u16 unk4;
-    u16 unk6;
-    u8 unk8;
-    u8 pad9[3];
-    u16 unkC[3];
-    u16 unk12_0 : 1;
-    u16 unk12_1 : 1;
-    u16 unk12_2 : 4;
-    u16 unk12_6 : 3;
-    u16 unk12_9 : 7;
-} Ov020Summon;
-
-extern Ov020Summon data_ov020_0227f840;
 extern int Ov020_CanTribute(int tributingPlayer, int player, int slot);
 extern int func_ov020_021c3768(int tributingPlayer, int player, int slot);
 extern int Ov020_CountFreeMonsterZones(int player);
@@ -44,7 +22,7 @@ int func_ov020_02240eb8(int player, int area, int index) {
             return 0;
         }
     }
-    count = data_ov020_0227f840.unk8;
+    count = data_ov020_0227f840.count;
     if (count == 0) {
         if (Ov020_CountFreeMonsterZones(data_ov020_0227f840.player) == 0) {
             if (player != data_ov020_0227f840.player || Ov020_IsZoneUsable(player, slot) == 0) {

@@ -1,9 +1,5 @@
-typedef struct {
-    int unk0;
-    char pad4[0x7c8];
-} UnkPlayer;
+#include "game/ov020_duel.h"
 
-extern UnkPlayer gOv020_Duel[];
 extern int func_ov020_02248140(int player, int skipSlot);
 extern int func_ov020_022451dc(int player, int target, int arg2, int arg3, int arg4);
 extern int Ov020_CountMonsters(int player);
@@ -24,7 +20,7 @@ int func_ov020_02247f4c(int player, int attack, int defense) {
     ownDefence = func_ov020_022451dc(player, player, -1, 0, 1);
 
     if (Ov020_CountMonsters(opponent) == 0 &&
-            gOv020_Duel[opponent & 1].unk0 <= func_ov020_02244db8(player, player)) {
+            gOv020_Duel.players[opponent & 1].lifePoints <= func_ov020_02244db8(player, player)) {
         if (attack != 0) {
             return 0;
         }
@@ -43,7 +39,7 @@ int func_ov020_02247f4c(int player, int attack, int defense) {
         if (attack >= opposingAttack) {
             return 0;
         }
-        if (shortfall <= 300 && gOv020_Duel[player & 1].unk0 > 300) {
+        if (shortfall <= 300 && gOv020_Duel.players[player & 1].lifePoints > 300) {
             return 0;
         }
     } else {

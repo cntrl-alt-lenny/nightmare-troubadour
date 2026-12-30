@@ -1,0 +1,14 @@
+#include "game/ov020_effect.h"
+#include "game/ov020_effect_steps.h"
+#include "game/ov020_player.h"
+
+int func_ov020_0221146c(Ov020Effect *effect) {
+    if (effect->copy != Ov020_GetSlot(effect->player, effect->slot)->card.player +
+                            Ov020_GetSlot(effect->player, effect->slot)->card.index * 2) {
+        return 0;
+    }
+    if (Ov020_GetSlot(effect->player, effect->slot)->faceUp != 0) {
+        Ov020_QueueAddSlotEffect(effect->player, effect->slot, effect->id, 4, 0);
+    }
+    return 0;
+}

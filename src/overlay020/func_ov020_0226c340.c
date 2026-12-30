@@ -1,8 +1,4 @@
-typedef struct {
-    int unk0;
-    int pad4;
-    int unk8;
-} Ov020StatusPanel;
+#include "game/ov020_status.h"
 
 extern void func_ov020_0226d510(Ov020StatusPanel *self, int player);
 extern void func_ov020_0226d2c0(Ov020StatusPanel *self, int player);
@@ -14,7 +10,7 @@ extern void func_ov020_0226c76c(Ov020StatusPanel *self);
 void func_ov020_0226c340(Ov020StatusPanel *self) {
     int i;
 
-    if (self->unk0 == 0) {
+    if (self->enabled == 0) {
         return;
     }
     for (i = 0; i < 2; i++) {
@@ -22,7 +18,7 @@ void func_ov020_0226c340(Ov020StatusPanel *self) {
         func_ov020_0226d2c0(self, i);
     }
     func_ov020_0226c3dc(self);
-    if (self->unk8 == 0) {
+    if (self->slide == 0) {
         return;
     }
     func_ov020_0226cdf4(self);

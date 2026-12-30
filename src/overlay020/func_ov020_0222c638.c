@@ -1,9 +1,4 @@
-typedef struct {
-    int randomSeed;
-    int localPlayer;
-} Ov020DuelInfo;
-
-extern Ov020DuelInfo gOv020_DuelInfo;
+#include "game/ov020_duel_info.h"
 
 extern int Ov020_CountCardsInArea(int player, int area);
 

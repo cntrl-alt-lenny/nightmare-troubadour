@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef int s32;
+#include "game/shared_scene.h"
 
 #define REG_MASTER_BRIGHT ((u16 *)0x0400006c)
 #define REG_DB_MASTER_BRIGHT ((u16 *)0x0400106c)
@@ -31,13 +30,7 @@ typedef struct {
     Unk_021c798c unk190;
 } Unk_0225ff24;
 
-typedef struct {
-    char pad0[0x30];
-    int unk30;
-} Struct_02094160;
-
 extern Unk_0225ff24 data_ov019_0225ff24;
-extern Struct_02094160 gSharedState;
 
 extern void GXx_SetMasterBrightness_(unsigned short *reg, int brightness);
 extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness);
@@ -63,7 +56,7 @@ int func_ov019_0225e320(void)
     G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
     GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
-    gSharedState.unk30 = state->unk48 + 1;
+    gSharedState.result = state->unk48 + 1;
     func_ov019_0225fb00(&state->unk190);
     func_ov019_0225fd68(&state->unk50);
     func_ov019_0225fd68(&state->unkE8);

@@ -1,26 +1,8 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
+#include "game/ov020_duel.h"
+#include "game/ov020_card_search.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 pad2_6 : 10;
-    u16 unk4;
-    u16 choiceCount : 3;
-    u16 unk6_3 : 13;
-    u16 targets[4];
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x590];
-    u32 unk590[(0x7cc - 0x590) / 4];
-} UnkPlayer;
-
-extern UnkPlayer gOv020_Duel[];
-extern int Ov020_FindInRemoved(int player, int idx);
-extern int func_ov020_021d4a08(Ov020Effect *effect, int player, u32 *card);
+extern int func_ov020_021d4a08(Ov020Effect *effect, int player, Ov020CardWord *card);
 
 int Ov020_ResolveRecoverRemovedTargets(Ov020Effect *effect) {
     if (effect->choiceCount) {
@@ -28,7 +10,7 @@ int Ov020_ResolveRecoverRemovedTargets(Ov020Effect *effect) {
 
         if (index >= 0) {
             func_ov020_021d4a08(effect, effect->player,
-                    &gOv020_Duel[effect->player & 1].unk590[index]);
+                    &gOv020_Duel.players[effect->player & 1].removed[index]);
         }
         effect->choiceCount--;
         return 0x80;

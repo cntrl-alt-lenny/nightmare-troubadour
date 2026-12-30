@@ -18,3 +18,7 @@ src/overlay013/Ov013_UpdateLogos.c:
 src/overlay013/Ov013_ShowFirstPictures.c:
     complete
     .text start:0x0225e4b4 end:0x0225e58c
+
+src/overlay013/Ov013_LoadPictures.c:
+    complete
+    .text start:0x0225e58c end:0x0225e6e4

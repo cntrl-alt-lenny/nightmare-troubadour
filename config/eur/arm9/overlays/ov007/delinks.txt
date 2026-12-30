@@ -16,6 +16,42 @@ src/overlay007/func_ov007_021b66fc.c:
     complete
     .text start:0x021b66fc end:0x021b6768
 
+src/overlay007/func_ov007_021b6768.c:
+    complete
+    .text start:0x021b6768 end:0x021b6868
+
+src/overlay007/func_ov007_021b6868.c:
+    complete
+    .text start:0x021b6868 end:0x021b692c
+
+src/overlay007/func_ov007_021b692c.c:
+    complete
+    .text start:0x021b692c end:0x021b6994
+
+src/overlay007/func_ov007_021b6994.c:
+    complete
+    .text start:0x021b6994 end:0x021b6ba8
+
+src/overlay007/func_ov007_021b6ba8.c:
+    complete
+    .text start:0x021b6ba8 end:0x021b6c50
+
+src/overlay007/func_ov007_021b6c50.c:
+    complete
+    .text start:0x021b6c50 end:0x021b6c58
+
+src/overlay007/func_ov007_021b6c58.c:
+    complete
+    .text start:0x021b6c58 end:0x021b6cf4
+
+src/overlay007/func_ov007_021b6cf4.c:
+    complete
+    .text start:0x021b6cf4 end:0x021b6d3c
+
+src/overlay007/func_ov007_021b6d3c.c:
+    complete
+    .text start:0x021b6d3c end:0x021b6d90
+
 src/overlay007/func_ov007_021b6d90.c:
     complete
     .text start:0x021b6d90 end:0x021b6d94
@@ -23,6 +59,62 @@ src/overlay007/func_ov007_021b6d90.c:
 src/overlay007/func_ov007_021b6d94.c:
     complete
     .text start:0x021b6d94 end:0x021b6d98
+
+src/overlay007/func_ov007_021b6d98.c:
+    complete
+    .text start:0x021b6d98 end:0x021b6e48
+
+src/overlay007/func_ov007_021b6e48.c:
+    complete
+    .text start:0x021b6e48 end:0x021b6f04
+
+src/overlay007/func_ov007_021b6f04.c:
+    complete
+    .text start:0x021b6f04 end:0x021b6fdc
+
+src/overlay007/func_ov007_021b6fdc.c:
+    complete
+    .text start:0x021b6fdc end:0x021b7040
+
+src/overlay007/func_ov007_021b7040.c:
+    complete
+    .text start:0x021b7040 end:0x021b7070
+
+src/overlay007/func_ov007_021b7070.c:
+    complete
+    .text start:0x021b7070 end:0x021b7124
+
+src/overlay007/func_ov007_021b7124.c:
+    complete
+    .text start:0x021b7124 end:0x021b71b8
+
+src/overlay007/func_ov007_021b71b8.c:
+    complete
+    .text start:0x021b71b8 end:0x021b7204
+
+src/overlay007/func_ov007_021b7204.c:
+    complete
+    .text start:0x021b7204 end:0x021b7560
+
+src/overlay007/func_ov007_021b7560.c:
+    complete
+    .text start:0x021b7560 end:0x021b7860
+
+src/overlay007/func_ov007_021b7860.c:
+    complete
+    .text start:0x021b7860 end:0x021b7b70
+
+src/overlay007/func_ov007_021b7b70.c:
+    complete
+    .text start:0x021b7b70 end:0x021b7b78
+
+src/overlay007/func_ov007_021b7b78.c:
+    complete
+    .text start:0x021b7b78 end:0x021b7c38
+
+src/overlay007/func_ov007_021b7c38.c:
+    complete
+    .text start:0x021b7c38 end:0x021b7c70
 
 src/overlay007/func_ov007_021b7d98.c:
     complete

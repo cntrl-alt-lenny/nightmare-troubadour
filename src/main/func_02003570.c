@@ -1,0 +1,45 @@
+typedef struct {
+    int unk0;
+} TextState;
+
+extern char *data_02093dc8[9][2];
+
+extern void func_02005618(void *glyph, int x, int y, int size, int width, void *tiles, int rowBytes);
+
+void func_02003570(TextState *text, int code, void *tiles, int x, int y, int size) {
+    int glyphBytes;
+    int rowBytes;
+    char *base;
+
+    switch (size) {
+    case 8:
+        glyphBytes = 32;
+        base = data_02093dc8[0][0] + 0x80;
+        rowBytes = 4;
+        break;
+    case 10:
+        glyphBytes = 50;
+        base = data_02093dc8[1][0] + 0x80;
+        rowBytes = 5;
+        break;
+    case 12:
+        glyphBytes = 72;
+        base = data_02093dc8[2][0] + 0x80;
+        rowBytes = 6;
+        break;
+    case 14:
+        glyphBytes = 98;
+        base = data_02093dc8[3][0] + 0x80;
+        rowBytes = 7;
+        break;
+    case 16:
+        glyphBytes = 128;
+        base = data_02093dc8[4][0] + 0x80;
+        rowBytes = 8;
+        break;
+    default:
+        return;
+    }
+    base += glyphBytes * code;
+    func_02005618(base, x, y, size, text->unk0, tiles, rowBytes);
+}

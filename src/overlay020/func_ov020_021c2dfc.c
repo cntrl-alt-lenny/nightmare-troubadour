@@ -1,27 +1,14 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_player.h"
 
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4;
-    int unk8;
-    int unkC;
-    u16 unk10;
-    u16 pad12;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Card_HasSameName(int first, int second);
 
 int func_ov020_021c2dfc(int player, int slot) {
     int i;
     int j;
     int count;
-    int id = Ov020_GetSlot(player, slot)->unk0;
+    int id = Ov020_GetSlot(player, slot)->card.id;
 
-    if (Ov020_GetSlot(player, slot)->unkC == 0) {
+    if (Ov020_GetSlot(player, slot)->faceUp == 0) {
         return 0;
     }
     if (id == 0) {
@@ -35,8 +22,8 @@ int func_ov020_021c2dfc(int player, int slot) {
             }
             /* The original makes this call and does not use its result. */
             Ov020_GetSlot(i, j);
-            if (Ov020_GetSlot(i, j)->unkC != 0 &&
-                    Card_HasSameName(Ov020_GetSlot(i, j)->unk0, id) != 0) {
+            if (Ov020_GetSlot(i, j)->faceUp != 0 &&
+                    Card_HasSameName(Ov020_GetSlot(i, j)->card.id, id) != 0) {
                 count++;
             }
         }

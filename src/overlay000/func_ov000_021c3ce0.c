@@ -1,21 +1,7 @@
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-} Entry;
+#include "game/ov000_shared.h"
 
-typedef struct {
-    Entry *unk0;
-    int unk4;
-    int unk8;
-} Script;
-
-extern Script data_ov000_0225d1d4;
-
-int func_ov000_021c3ce0(Entry *entry, int op1, int op2, int backward) {
-    Script *script = &data_ov000_0225d1d4;
+int func_ov000_021c3ce0(Ov000_021c36e8 *entry, int op1, int op2, int backward) {
+    Ov000State *script = &data_ov000_0225d1d4;
     int i = 0;
     int current;
 

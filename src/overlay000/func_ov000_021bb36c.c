@@ -1,6 +1,6 @@
 #include "game/ov000_object.h"
 
-extern void func_ov000_021bb648(void *obj, int *x, int *y);
+extern void func_ov000_021bb648(Ov000Object *obj, int *x, int *y);
 
 void func_ov000_021bb36c(Ov000Object *obj, int x, int y) {
     int offsetX;

@@ -1,3 +1,6 @@
+#include "game/main_shared.h"
+#include "game/ov006_shared.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 
@@ -12,27 +15,12 @@ typedef struct Node {
     u16 unk16_1 : 1;
 } Node;
 
-typedef struct {
-    char pad0[0x50];
-    int unk50;
-    int unk54;
-    int unk58;
-    char pad5C[0x18];
-    int unk74;
-} UnkStruct;
+extern Main_02096fa8 gSave;
 
-typedef struct {
-    char pad0[0xc64];
-    u32 unkC64[8];
-    u32 unkC84[2];
-} Struct_02096fa8;
+extern void *func_ov006_021bcf00(Ov006_021bb7dc *self, int arg);
+extern int func_ov006_021bcc2c(Ov006_021bb7dc *self, Node *node);
 
-extern Struct_02096fa8 data_02096fa8;
-
-extern Node *func_ov006_021bcf00(UnkStruct *self, int arg);
-extern int func_ov006_021bcc2c(UnkStruct *self, Node *node);
-
-int func_ov006_021bcc84(UnkStruct *self) {
+int func_ov006_021bcc84(Ov006_021bb7dc *self) {
     int i;
     Node *node;
 
@@ -40,7 +28,7 @@ int func_ov006_021bcc84(UnkStruct *self) {
         for (i = 0; i < 0xc0U; i++) {
             node = func_ov006_021bcf00(self, i);
             if (node != 0) {
-                node->unk16_1 = (data_02096fa8.unkC64[i / 32] & (1 << (i % 32))) ? 1 : 0;
+                node->unk16_1 = (gSave.unkC64[i / 32] & (1u << (i % 32))) ? 1 : 0;
             }
         }
         node = func_ov006_021bcf00(self, 0);
@@ -67,7 +55,7 @@ int func_ov006_021bcc84(UnkStruct *self) {
         for (i = 0; i < 0x24U; i++) {
             node = func_ov006_021bcf00(self, i);
             if (node != 0) {
-                node->unk16_1 = (data_02096fa8.unkC84[i / 32] & (1 << (i % 32))) ? 1 : 0;
+                node->unk16_1 = (gSave.unkC84[i / 32] & (1u << (i % 32))) ? 1 : 0;
             }
         }
         node = func_ov006_021bcf00(self, 0);

@@ -1,42 +1,19 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov000_shared.h"
+#include "game/ov015_entry.h"
+#include "game/ov015_shared.h"
 
 typedef struct {
     int x;
     int y;
     int z;
-} Vec3;
-
-typedef struct {
-    u8 pad0[4];
-    int unk4;
-    int unk8;
-    u8 padC[0x14];
-    u32 unk20;
-} Ov015Entry;
-
-typedef struct {
-    u8 pad0[0xf7c];
-    Ov015Entry unkF7C[36];
-    u8 pad148C[4];
-    u8 unk1490;
-    u8 unk1491;
-    u8 pad1492[0x46];
-    int unk14D8;
-} Ov015Work;
-
-typedef struct {
-    u8 pad0[0x490];
-    u8 unk490;
-} Ov015State;
+} Vec3View;
 
 extern Ov015Work data_ov015_0226a4a8;
-extern Ov015Entry data_ov015_0226b424[];
 extern Ov015State data_ov015_0226b4a8;
 extern int func_02018b28(int arg0);
 extern void func_0201814c(void);
 extern int func_02018e7c(int id);
-extern void func_ov015_022630c0(Vec3 *positions, int count);
+extern void func_ov015_022630c0(Vec3View *positions, int count);
 extern void func_02018e18(int id, int x, int y);
 extern void func_02018dc4(int id, int *x, int *y);
 extern void func_ov015_02263ca4(Ov015Entry *entry, int type, int x, int y, int width, int height);
@@ -50,7 +27,7 @@ void func_ov015_02262eb4(void) {
     Ov015Work *work = &data_ov015_0226a4a8;
     Ov015Entry *entries = data_ov015_0226b424;
     Ov015Entry *entry;
-    Vec3 positions[16];
+    Vec3View positions[16];
     int i;
     int x;
     int y;

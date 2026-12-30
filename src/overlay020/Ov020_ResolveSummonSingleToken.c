@@ -1,21 +1,9 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 18;
-} UnkCard;
+#include "game/ov020_card_word.h"
+#include "game/ov020_effect.h"
 
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountFreeMonsterZones(int player);
-extern void Ov020_StartSpecialSummonAskPosition(int player, UnkCard *card, int arg2, u32 arg3);
+extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 
 int Ov020_ResolveSummonSingleToken(Ov020Effect *effect) {
     if (Ov020_CanSpecialSummon(effect->player) == 0) {
@@ -24,7 +12,7 @@ int Ov020_ResolveSummonSingleToken(Ov020Effect *effect) {
     if (Ov020_CountFreeMonsterZones(effect->player) == 0) {
         return 0;
     }
-    UnkCard record = {0};
+    Ov020CardWord record = {0};
 
     switch (effect->id) {
     case 0x1543:

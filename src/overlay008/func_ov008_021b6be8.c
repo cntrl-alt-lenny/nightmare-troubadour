@@ -1,23 +1,13 @@
-typedef struct Script Script;
+#include "game/ov008_shared.h"
+#include "game/script_player.h"
 
-typedef struct {
-    Script *script;
-    int state;
-    int timer;
-    int unkc;
-    int unk10;
-    int unk14;
-} Unk021beb4c;
+extern int func_ov008_021b6b60(Ov008_021b6980 *arg0);
+extern int func_ov008_021b6980(Ov008_021b6980 *arg0, int show);
+extern int func_ov008_021b68e8(Ov008_021b6980 *arg0);
+extern int func_ov008_021b670c(Ov008_021b6980 *arg0);
+extern int func_ov008_021b6ad0(Ov008_021b6980 *arg0);
 
-extern int func_ov008_021b6b60(Unk021beb4c *arg0);
-extern int func_ov008_021b6980(Unk021beb4c *arg0, int show);
-extern int func_ov008_021b68e8(Unk021beb4c *arg0);
-extern int func_ov008_021b670c(Unk021beb4c *arg0);
-extern int func_ov008_021b6ad0(Unk021beb4c *arg0);
-extern int Script_GetSharedValue(int index);
-extern int Script_IsOpen(Script *script);
-
-int func_ov008_021b6be8(Unk021beb4c *arg0) {
+int func_ov008_021b6be8(Ov008_021b6980 *arg0) {
     switch (arg0->state) {
     case 0:
         if (arg0->timer == 3) {

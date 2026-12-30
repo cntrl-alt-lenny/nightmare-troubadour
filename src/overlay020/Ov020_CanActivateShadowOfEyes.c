@@ -1,42 +1,11 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
 
-typedef struct {
-    u32 copy : 8;
-    u32 player : 1;
-    u32 slot : 4;
-    u32 position : 1;
-    u32 faceUp : 1;
-    u32 unk0_15 : 17;
-} Ov020SummonEvent;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 unk2_12 : 4;
-    u8 pad4[0x14 - 0x4];
-    Ov020SummonEvent summon;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-    u32 pad4;
-    int unk8;
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int func_ov020_021c0274(int player, int slot);
 
 int Ov020_CanActivateShadowOfEyes(Ov020Effect *effect) {
     if (effect->event == 8 || effect->event == 9) {
-        Ov020SummonEvent *summon = &effect->summon;
+        Ov020SummonEvent *summon = &effect->detail.summon;
         int player = summon->player;
         int slot = summon->slot;
 
@@ -49,13 +18,13 @@ int Ov020_CanActivateShadowOfEyes(Ov020Effect *effect) {
         if (player == effect->player) {
             return 0;
         }
-        if (!Ov020_GetSlot(player, slot)->id) {
+        if (!Ov020_GetSlot(player, slot)->card.id) {
             return 0;
         }
-        if (!Ov020_GetSlot(player, slot)->unk8) {
+        if (!Ov020_GetSlot(player, slot)->battlePosition) {
             return 0;
         }
-        if (Ov020_GetSlot(player, slot)->unkC) {
+        if (Ov020_GetSlot(player, slot)->faceUp) {
             return 0;
         }
         return func_ov020_021c0274(player, slot) ? 2 : 0;

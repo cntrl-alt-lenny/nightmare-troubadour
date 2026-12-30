@@ -1,9 +1,5 @@
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} Struct_02096f64;
+#include "game/main_shared.h"
 
-extern Struct_02096f64 data_02096f64;
 extern int *data_ov000_0225dcbc;
 extern char *data_ov000_0225dcc0;
 

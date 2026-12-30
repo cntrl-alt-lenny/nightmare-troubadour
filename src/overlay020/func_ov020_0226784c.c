@@ -1,5 +1,6 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/types.h"
+#include "game/ov020_duel_info.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     char pad0[0xa4];
@@ -15,17 +16,6 @@ typedef struct Ov020BoardMarkers {
     u32 selectable[2];
 } Ov020BoardMarkers;
 
-typedef struct {
-    int randomSeed;
-    int localPlayer;
-} Ov020DuelInfo;
-
-typedef struct {
-    u16 unk0;
-} Unk_022834ac;
-
-extern Ov020DuelInfo gOv020_DuelInfo;
-extern Unk_022834ac data_ov020_022834ac;
 extern int func_ov020_0222c148(int player, int area, int index);
 extern void Ov020_SetBoardCursor(struct Ov020BoardMarkers *board, int player, int area, int index);
 
@@ -36,7 +26,7 @@ void func_ov020_0226784c(Ov020BoardMarkers *board, int setCursor) {
     int count;
     int index;
 
-    if (data_ov020_022834ac.unk0 == 0) {
+    if (data_ov020_022834ac.active == 0) {
         return;
     }
     for (pass = 0; pass < 2; pass++) {

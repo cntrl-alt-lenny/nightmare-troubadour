@@ -1,6 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
+#include "game/shared_scene.h"
 
 #define REG_DB_BG2OFS (*(volatile u32 *)0x04001018)
 #define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
@@ -26,13 +24,7 @@ typedef struct {
     Unk_ov021_0225f894 unk2c4c;
 } UnkOv022_02267e44;
 
-typedef struct {
-    char pad0[0x30];
-    int unk30;
-} Struct_02094160;
-
 extern UnkOv022_02267e44 data_ov022_02267e44;
-extern Struct_02094160 gSharedState;
 
 extern void G2x_SetBlendAlpha_(volatile unsigned short *reg, int planes1, int planes2, int weight1, int weight2);
 extern void GXx_SetMasterBrightness_(unsigned short *reg, int brightness);
@@ -64,7 +56,7 @@ int func_ov022_02264cc0(void) {
     G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
     GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
-    if (gSharedState.unk30 == 0x32) {
+    if (gSharedState.result == 0x32) {
         func_02007ef8();
     }
     func_02020990();

@@ -1,12 +1,5 @@
-typedef unsigned char u8;
+#include "game/ov000_shared.h"
 
-typedef struct {
-    u8 pad0[0x450];
-    int unk450;
-    int unk454;
-} Ov000State;
-
-extern Ov000State data_ov015_0226b4a8;
 extern int func_ov015_02264470(int, int);
 
 int func_ov015_022654e4(void) {

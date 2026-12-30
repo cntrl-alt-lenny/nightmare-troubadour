@@ -1,11 +1,5 @@
-typedef struct {
-    int unk0;
-} UnkData;
+#include "game/ov000_shared.h"
 
-typedef struct {
-    UnkData *unk0;
-} Unk;
-
-int func_ov000_021b8c68(Unk *obj) {
+int func_ov000_021b8c68(Ov000Unk *obj) {
     return obj->unk0->unk0;
 }

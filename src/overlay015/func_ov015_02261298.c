@@ -1,19 +1,5 @@
-typedef unsigned char u8;
-
-typedef struct {
-    u8 pad0[0x450];
-    int unk450;
-    int unk454;
-} Ov015State;
-
-typedef struct {
-    u8 pad0[0x1450];
-    int unk1450;
-    int unk1454;
-} Ov015Work;
-
-extern Ov015State data_ov015_0226b4a8;
-extern Ov015Work data_ov015_0226a4a8;
+#include "game/ov000_shared.h"
+#include "game/ov015_shared.h"
 
 int func_ov015_02261298(int keys, int speed, int *dx, int *dy) {
     Ov015Work *work = &data_ov015_0226a4a8;

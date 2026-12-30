@@ -1,17 +1,5 @@
-typedef struct {
-    char pad0[0x448];
-    int unk448;
-    int unk44C;
-} Ov015State;
-
-typedef struct {
-    char pad0[0x1448];
-    int unk1448;
-    int unk144C;
-} Ov015Work;
-
-extern Ov015State data_ov015_0226b4a8;
-extern Ov015Work data_ov015_0226a4a8;
+#include "game/ov000_shared.h"
+#include "game/ov015_shared.h"
 
 int func_ov015_02264634(int x, int y) {
     Ov015Work *work = &data_ov015_0226a4a8;

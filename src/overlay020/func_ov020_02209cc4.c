@@ -1,43 +1,16 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_chain_state.h"
+#include "game/ov020_list_actions.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-    u16 unk4_0 : 2;
-    u16 unk4_2 : 1;
-    u16 unk4_3 : 13;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} UnkCard;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int resolveResult;
-} UnkState;
-
-extern UnkState gOv020_Chain;
 /* Empty parameter list: the definition takes only the effect, but this caller keeps r1 intact up to
  * the call, so it passes its second parameter on as well. */
 extern int Ov020_CanActivateMiracleDig(Ov020Effect *effect, Ov020Effect *previous);
-extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void Ov020_ShowPrompt(int player, int text);
-extern void Ov020_OpenCardList(int player, int mode, int card, int filter);
-extern UnkCard *Ov020_GetListCardByOrder(int index);
 extern void func_ov020_021d483c(int player, int copy);
 
 int func_ov020_02209cc4(Ov020Effect *effect, Ov020Effect *previous) {
     int i;
 
-    if (effect->unk4_2) {
+    if (effect->effectNegated) {
         return 0;
     }
     switch (gOv020_Chain.resolveResult) {
@@ -58,7 +31,7 @@ int func_ov020_02209cc4(Ov020Effect *effect, Ov020Effect *previous) {
         return 0x7d;
     case 0x7d:
         for (i = 0; i < 3; i++) {
-            UnkCard *card = Ov020_GetListCardByOrder(i + 1);
+            Ov020CardWord *card = Ov020_GetListCardByOrder(i + 1);
             func_ov020_021d483c(effect->player, card->player + (card->index << 1));
         }
         return 0;

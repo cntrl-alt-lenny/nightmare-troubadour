@@ -1,16 +1,6 @@
-typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0x2c];
-    void *unk2c;
-} HeapInfo;
-
-typedef struct {
-    int player;
-    int mode;
-    int unk8;
-    u32 count;
-} Ov020CardList;
+#include "game/main_shared.h"
+#include "game/ov020_list.h"
+#include <nnsys/fnd_heap.h>
 
 typedef struct {
     char pad0[4];
@@ -21,12 +11,7 @@ typedef struct {
     int *unk60;
 } Ov020Dialog;
 
-extern HeapInfo data_02096f64;
-extern Ov020CardList gOv020_CardList;
-
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(void *heap, void *p);
-extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
 extern void func_02007564(void *arg0, int arg1);
 extern int func_ov020_021b9e2c(void);
 extern u32 Card_GetId(int index);

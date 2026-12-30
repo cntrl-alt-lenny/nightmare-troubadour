@@ -1,25 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/angle_tables.h"
+#include "game/ov000_shared.h"
 
-typedef struct GraphicsFile GraphicsFile;
-
-typedef struct {
-    void *unk0;
-    GraphicsFile *unk4;
-    u16 *unk8;
-    int unkc;
-    int unk10;
-    u8 pad14[8];
-    u32 unk1c_0 : 21;
-    u32 unk1c_21 : 1;
-    u32 unk1c_22 : 10;
-} Background;
-
-extern Background data_ov000_0225cf3c;
-extern const short gSinCosTable[];
-
-extern void *GraphicsFile_FindBlock(GraphicsFile *file, u32 tag);
 extern void func_ov000_021c2130(int red, int green, int blue, int *hue, int *saturation, int *value);
 extern void func_ov000_021c1f2c(int *red, int *green, int *blue, int arg3, int arg4, int arg5);
 
@@ -38,7 +19,7 @@ static inline int ExpandColour(int value) {
     (COMPONENT(r) | ((u16)(COMPONENT(b) << 10) | (COMPONENT(g) << 5)))
 
 void func_ov000_021bf924(int from, int to) {
-    Background *background = &data_ov000_0225cf3c;
+    Ov000_0225cf3c *background = &data_ov000_0225cf3c;
     u16 *src, *dest;
     int r, g, b, h, s, v;
     int i, phase, offset, middle, half, angle, sine;

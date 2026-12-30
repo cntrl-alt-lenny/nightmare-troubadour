@@ -1,9 +1,4 @@
-typedef struct {
-    char pad0[0x898];
-    signed char unk898;
-} Ov016Work;
-
-extern Ov016Work data_ov016_02269080;
+#include "game/ov016_shared.h"
 
 int func_ov016_02260300(void) {
     switch (data_ov016_02269080.unk898) {

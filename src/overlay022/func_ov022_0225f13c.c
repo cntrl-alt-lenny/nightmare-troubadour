@@ -1,5 +1,7 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include <nitro/fx_mtx.h>
+#include <nitro/mi.h>
+#include "game/model_globals.h"
+#include "game/model_matrices.h"
 
 typedef struct {
     int x, y, z;
@@ -29,18 +31,10 @@ typedef struct {
     Unk_0225f13c_20 *unk20;
 } Unk_0225f13c;
 
-typedef struct {
-    char pad0[0xfc];
-    unsigned unkFC;
-} State;
-
 extern const Vec data_ov022_02267ac4;
 extern const Vec data_ov022_02267ad0;
-extern State gG3dGlobal;
-extern int gG3dGlobal_ModelRotation[];
 
-extern void func_02042168(int *, int, int);
-extern void MI_Copy36B(int *, int *);
+extern void func_02042168(struct MtxFx33 *, int, int);
 extern void func_02037754(Vec *);
 extern void func_0203777c(Vec *);
 extern void NNS_G3dGlbFlushP(void);
@@ -55,13 +49,13 @@ void func_ov022_0225f13c(Unk_0225f13c *arg0, int x, int y, u32 frame)
     {
         Vec scale = data_ov022_02267ac4;
         Vec pos = data_ov022_02267ad0;
-        int rotation[9];
+        struct MtxFx33 rotation;
 
         pos.x = x << 12;
         pos.y = y << 12;
-        func_02042168(rotation, 0x1000, 0);
-        MI_Copy36B(rotation, gG3dGlobal_ModelRotation);
-        gG3dGlobal.unkFC &= ~0xa4;
+        func_02042168(&rotation, 0x1000, 0);
+        MI_Copy36B(&rotation, &gG3dGlobal_ModelRotation);
+        gG3dGlobal.flags &= ~0xa4;
         func_02037754(&scale);
         func_0203777c(&pos);
         NNS_G3dGlbFlushP();

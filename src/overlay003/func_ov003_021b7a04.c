@@ -3,7 +3,8 @@ typedef struct {
     int unk70;
 } Unk021b7a04;
 
-int func_ov003_021b7a04(Unk021b7a04 *self, int value) {
+int func_ov003_021b7a04(void *record, int value) {
+    Unk021b7a04 *self = record;
     self->unk70 = value;
     return 1;
 }

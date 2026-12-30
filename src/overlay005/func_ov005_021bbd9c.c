@@ -1,22 +1,9 @@
-typedef struct Script Script;
-
-typedef struct {
-    short unk0;
-    short unk2;
-    short unk4;
-    short unk6;
-    int unk8;
-    int unkc;
-} UnkEntry;
+#include "game/ov005_shared.h"
+#include "game/script_player.h"
 
 typedef struct {
     Script *script;
 } UnkStruct;
-
-extern UnkEntry data_ov005_021c0508[];
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
-extern int ScriptObject_GetValueThunk(void *object, int index);
 
 int func_ov005_021bbd9c(UnkStruct *self, int value) {
     int i;
@@ -24,7 +11,7 @@ int func_ov005_021bbd9c(UnkStruct *self, int value) {
     void *object;
     int j;
     int exponent;
-    UnkEntry *entry = data_ov005_021c0508;
+    Ov005_021c0508 *entry = data_ov005_021c0508;
 
     for (i = 0; i < 14; entry++, i++) {
         if (entry->unk8 >= 2 && entry->unk8 <= 7) {

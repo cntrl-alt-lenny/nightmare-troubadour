@@ -1,18 +1,11 @@
-typedef unsigned int u32;
+#include "game/save.h"
 
 typedef struct Script Script;
-
-typedef struct {
-    char pad0[4];
-    u32 language : 3;
-    u32 unk4_3 : 29;
-} Struct_02096fa8;
 
 typedef struct {
     Script *script;
 } Unk021bc170;
 
-extern Struct_02096fa8 data_02096fa8;
 extern int data_ov010_021bfa20[];
 extern void *Script_FindObject(Script *script, int type, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);
@@ -20,7 +13,7 @@ extern void ScriptObject_SetValue(void *object, int index, int value);
 int func_ov010_021bc170(Unk021bc170 *arg0) {
     void *object;
     int value;
-    int language = data_02096fa8.language;
+    int language = gSave.language;
 
     object = Script_FindObject(arg0->script, 5, 1);
     if (data_ov010_021bfa20[language] >= 0) {

@@ -1,40 +1,7 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 category : 2;
-    u16 swapPlayer : 1;
-    u16 startOK : 1;
-    u16 unk4_0 : 5;
-    u16 unk4_5 : 8;
-    u16 unk4_13 : 3;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4ac];
-    int startState;
-} UnkState;
-
-typedef struct {
-    int lifePoints;
-    u8 pad4[0x7cc - 0x4];
-} UnkPlayer;
-
-typedef struct {
-    u8 pad0[0x9b0];
-    int turnPlayer;
-    u8 pad9B4[0xa04 - 0x9b4];
-    int dialogResult;
-} Unk_0228204c;
-
-extern int gOv020_PlayerTypes[];
-extern UnkPlayer gOv020_Duel[];
-extern UnkState gOv020_Chain;
-extern Unk_0228204c data_ov020_0228204c;
+#include "game/ov020_chain_state.h"
+#include "game/ov020_duel.h"
+#include "game/ov020_player_types.h"
+#include "game/ov020_turn_view.h"
 
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
@@ -48,7 +15,7 @@ int func_ov020_021eb778(Ov020Effect *effect) {
     if (effect->event == 0x16) {
         switch (gOv020_Chain.startState) {
         case 0:
-            if (gOv020_Duel[effect->player & 1].lifePoints <= 1000) {
+            if (gOv020_Duel.players[effect->player & 1].lifePoints <= 1000) {
                 return -1;
             }
             if (gOv020_PlayerTypes[effect->player] == 1) {
@@ -64,7 +31,7 @@ int func_ov020_021eb778(Ov020Effect *effect) {
                 Ov020_QueueLoseLifePointsAsCost(effect->player, 1000);
                 Ov020_QueueAddPlayerEffect(effect->player, effect->id,
                     (u16)(((u8)((data_ov020_0228204c.turnPlayer == effect->player) + 1) << 4) | 1),
-                    effect->unk4_5);
+                    effect->copy);
             }
             gOv020_Chain.startState++;
             return 0;

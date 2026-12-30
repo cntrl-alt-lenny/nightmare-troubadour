@@ -1,37 +1,15 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov020_duel.h"
 
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} Ov020CardWord;
-
-typedef struct {
-    u8 pad0[0x590];
-    Ov020CardWord unk590[(0x7cc - 0x590) / 4];
-} UnkPlayer;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern UnkPlayer gOv020_Duel[];
 extern int Ov020_PassesRevivalMarkCheck(Ov020CardWord *card);
 extern int func_0202ab44(int card);
 extern int Ov020_CountFaceUpCardsOf(int player, int id);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int Card_IsToon(int id);
 extern int Card_IsSpecialSummonOnly(int card);
 extern int Ov020_HasFaceUpToonWorld(int arg);
 
 int func_ov020_021c5014(int player, int cardPlayer, int index) {
-    Ov020CardWord *cards = gOv020_Duel[cardPlayer & 1].unk590;
+    Ov020CardWord *cards = gOv020_Duel.players[cardPlayer & 1].removed;
     int id = cards[index].id;
 
     if (Ov020_PassesRevivalMarkCheck(&cards[index]) == 0) {
@@ -47,7 +25,7 @@ int func_ov020_021c5014(int player, int cardPlayer, int index) {
         }
         break;
     case 0x1578:
-        if ((Ov020_GetSlot(player, 0xb)->unk14 >> 17) & 1) {
+        if ((Ov020_GetSlot(player, 0xb)->flags >> 17) & 1) {
             return 0;
         }
         if (Ov020_SlotHasEffect(player, 0xb, 0x12f3) != 0) {

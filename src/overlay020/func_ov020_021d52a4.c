@@ -1,4 +1,4 @@
-typedef unsigned int u32;
+#include "game/ov020_card_word.h"
 
 typedef struct {
     u32 id : 13;
@@ -18,7 +18,7 @@ typedef union {
     u32 raw;
 } UnkEvent;
 
-extern void func_ov020_021d4d9c(int player, Unk_Card *card, int a);
+extern void func_ov020_021d4d9c(int player, Ov020CardWord *card, int a);
 extern int Ov020_CountActiveCards(int id);
 extern void func_ov020_0222a978(int player, int amount);
 extern void func_ov020_0222a444(int player);
@@ -26,13 +26,14 @@ extern u32 Card_GetType(int id);
 extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void func_ov020_02220e5c(int event, u32 details);
 
-void func_ov020_021d52a4(int player, int handIndex, Unk_Card *card, int opposing) {
+void func_ov020_021d52a4(int player, int handIndex, Ov020CardWord *record, int opposing) {
+    Unk_Card *card = (Unk_Card *)record;
     UnkEvent event;
 
     if (handIndex < 0) {
         return;
     }
-    func_ov020_021d4d9c(player, card, opposing ? 1 : 0);
+    func_ov020_021d4d9c(player, (Ov020CardWord *)card, opposing ? 1 : 0);
     if (player == card->player && Ov020_CountActiveCards(0x1332) == 0) {
         func_ov020_0222a978(player, 1);
     }

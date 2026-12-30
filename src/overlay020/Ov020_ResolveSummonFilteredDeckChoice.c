@@ -1,33 +1,9 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} Ov020CardWord;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int resolveResult;
-} UnkState;
-
-extern UnkState gOv020_Chain;
+#include "game/ov020_chain_state.h"
+#include "game/ov020_list_actions.h"
 
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
-extern int Ov020_GetCardListArgument(Ov020Effect *effect);
-extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void Ov020_ShowPrompt(int player, int text);
-extern void Ov020_OpenCardList(int player, int mode, int card, int filter);
-extern Ov020CardWord *Ov020_GetChosenListCard(void);
 extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 extern void Ov020_QueueDeckShuffle(int player);
 

@@ -1,24 +1,11 @@
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "game/ov020_duel.h"
 
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} UnkCard;
-
-typedef struct {
-    u8 pad0[0x158];
-    UnkCard unk158[0x19d];
-} UnkPlayer;
-
-extern UnkPlayer gOv020_Duel[];
-
-extern void func_ov020_021d4d9c(int player, UnkCard *card, int a);
+extern void func_ov020_021d4d9c(int player, Ov020CardWord *card, int a);
 extern u32 Card_GetType(int id);
 extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 void func_ov020_021d519c(int player, int index) {
-    UnkCard *cards = gOv020_Duel[player & 1].unk158;
+    Ov020CardWord *cards = gOv020_Duel.players[player & 1].hand;
 
     func_ov020_021d4d9c(player, &cards[index], 0);
     if (Card_GetType(cards[index].id) == 1) {

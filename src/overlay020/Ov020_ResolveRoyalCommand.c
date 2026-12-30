@@ -1,40 +1,17 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4_0 : 1;
-    u16 unk4_1 : 1;
-    u16 unk4_2 : 1;
-    u16 unk4_3 : 1;
-    u16 unk4_4 : 1;
-    u16 copy : 8;
-    u16 unk4_13 : 3;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Card_GetFlipKind(int id);
 
 int Ov020_ResolveRoyalCommand(Ov020Effect *effect, Ov020Effect *previous) {
-    if (effect->copy != Ov020_GetSlot(effect->player, effect->slot)->player
-            + Ov020_GetSlot(effect->player, effect->slot)->index * 2) {
+    if (effect->copy != Ov020_GetSlot(effect->player, effect->slot)->card.player
+            + Ov020_GetSlot(effect->player, effect->slot)->card.index * 2) {
         return 0;
     }
     if (previous != 0 && Card_GetFlipKind(previous->id) == 1) {
-        previous->unk4_1 = 1;
-        previous->unk4_2 = previous->unk4_1;
-        previous->unk4_3 = previous->unk4_2;
+        previous->activationNegated = 1;
+        previous->effectNegated = previous->activationNegated;
+        previous->sendToGrave = previous->effectNegated;
     }
     return 0;
 }

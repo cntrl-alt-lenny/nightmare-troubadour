@@ -1,29 +1,9 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov020_player.h"
+#include "game/ov020_shared.h"
 
-typedef struct {
-    u32 player : 1;
-    u32 slot : 5;
-    u32 faceUp : 1;
-    u32 position : 2;
-    u32 card : 15;
-    u32 copy : 8;
-    u8 pad4[4];
-    u8 count;
-} Ov020Summon;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-    u8 pad4[8];
-    int unkc;
-} Unk_021ca8b8;
-
-extern Ov020Summon data_ov020_0227f840;
 extern int data_ov020_0227c770[];
 extern int Ov020_GetRawCardIdAt(int player, int slot, int index);
 extern int Ov020_CountFreeMonsterZones(int player);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Ov020_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov020_IsZoneUsable(int player, int slot);
 
@@ -43,7 +23,7 @@ int func_ov020_0224068c(int player, int area, int index) {
         for (i = data_ov020_0227f840.count + 1; i < 3; i++) {
             nextId = data_ov020_0227c770[i];
             for (otherSlot = 0; otherSlot <= 4; otherSlot++) {
-                if (nextId == Ov020_GetSlot(data_ov020_0227f840.player, otherSlot)->id &&
+                if (nextId == Ov020_GetSlot(data_ov020_0227f840.player, otherSlot)->card.id &&
                     Ov020_CanTribute(data_ov020_0227f840.player, data_ov020_0227f840.player, otherSlot) != 0 &&
                     Ov020_IsZoneUsable(data_ov020_0227f840.player, otherSlot) != 0) {
                     mustFreeZone = 0;
@@ -58,7 +38,7 @@ int func_ov020_0224068c(int player, int area, int index) {
             return 0;
         }
         if (player != data_ov020_0227f840.player) {
-            if (Ov020_GetSlot(player, slot)->unkc == 0) {
+            if (Ov020_GetSlot(player, slot)->faceUp == 0) {
                 return 0;
             }
         }

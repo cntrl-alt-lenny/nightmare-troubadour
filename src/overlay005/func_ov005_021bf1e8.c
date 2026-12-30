@@ -1,21 +1,9 @@
-typedef unsigned short u16;
-typedef struct Script Script;
-
-typedef struct {
-    Script *script;
-    char pad4[4];
-    int unk8;
-    char padc[0x360];
-    int unk36c;
-    int unk370;
-    int unk374;
-} UnkStruct;
+#include "game/ov005_shared.h"
+#include "game/script_player.h"
 
 extern const short gSinCosTable[];
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
 
-int func_ov005_021bf1e8(UnkStruct *self) {
+int func_ov005_021bf1e8(Ov005_021bf1e8 *self) {
     void *object;
     int step;
     int angle;

@@ -1,46 +1,8 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-    int unk4a4;
-} UnkState;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} UnkCard;
-
-typedef struct {
-    u32 unk0;
-    u8 pad4[0x7c8];
-} UnkCount;
-
-typedef struct {
-    u8 pad0[0xc];
-    u32 unkC;
-    u8 pad10[0x148];
-    UnkCard unk158[0x19d];
-} UnkPlayer;
-
-typedef struct {
-    u8 pad0[0xa34];
-    int unka34;
-} Unk_0228204c;
-
-extern UnkState gOv020_Chain;
-extern UnkCount gOv020_HandCounts[];
-extern UnkPlayer gOv020_Duel[];
-extern int gOv020_PlayerTypes[];
-extern Unk_0228204c data_ov020_0228204c;
+#include "game/ov020_chain_state.h"
+#include "game/ov020_duel.h"
+#include "game/ov020_player_fields.h"
+#include "game/ov020_player_types.h"
+#include "game/ov020_turn_view.h"
 
 extern int Ov020_CountMonsters(int player);
 extern int Ov020_CanSpecialSummon(int player);
@@ -51,14 +13,13 @@ extern char *Card_GetTypeName(int type);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
 extern void Ov020_ShowPrompt(int player, int text);
 extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
-extern int Ov020_IsTargetPicked(void);
-extern void Ov020_StartSpecialSummonAskPosition(int player, UnkCard *card, int arg2, u32 arg3);
+extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 
 int Ov020_ResolveCallOfTheMummy(Ov020Effect *effect, struct Ov020Effect *previous) {
     char text[0x100];
     u32 i;
 
-    switch (gOv020_Chain.unk4a0) {
+    switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (Ov020_CountMonsters(effect->player) != 0) {
             return 0;
@@ -70,7 +31,7 @@ int Ov020_ResolveCallOfTheMummy(Ov020Effect *effect, struct Ov020Effect *previou
             return 0;
         }
         i = 0;
-        if (gOv020_HandCounts[effect->player & 1].unk0 > i) {
+        if (gOv020_HandCounts[effect->player & 1].value > i) {
             do {
                 if (func_ov020_02207728(effect->player, 11, i) != 0) {
                     if (gOv020_PlayerTypes[effect->player] == 1) {
@@ -83,18 +44,18 @@ int Ov020_ResolveCallOfTheMummy(Ov020Effect *effect, struct Ov020Effect *previou
                     return 0x7f;
                 }
                 i++;
-            } while (i < gOv020_Duel[effect->player & 1].unkC);
+            } while (i < gOv020_Duel.players[effect->player & 1].handCount);
         }
         return 0;
     case 0x7f:
         if (Ov020_IsTargetPicked() == 0) {
             return 0x80;
         }
-        gOv020_Chain.unk4a4 = data_ov020_0228204c.unka34;
+        gOv020_Chain.resolveValue = data_ov020_0228204c.selectedIndex;
         return 0x7e;
     case 0x7e:
         Ov020_StartSpecialSummonAskPosition(effect->player,
-                &gOv020_Duel[effect->player & 1].unk158[gOv020_Chain.unk4a4], 1, 0);
+                &gOv020_Duel.players[effect->player & 1].hand[gOv020_Chain.resolveValue], 1, 0);
         return 0;
     }
     return 0;

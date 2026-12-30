@@ -1,29 +1,12 @@
-typedef short s16;
+#include "game/ov001_shared.h"
 
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-} UnkRange;
-
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-} UnkSize;
-
-typedef struct {
-    char pad0[0xa348];
-    int unka348;
-} UnkOv001;
-
-extern UnkOv001 data_ov001_022631e8;
-extern void func_ov001_02261428(int *a, int b, int c, UnkRange *d, UnkSize *size);
+extern Ov001_022631e8 data_ov001_022631e8;
+extern void func_ov001_02261428(void *a, int b, int c, Ov001_02261428 *d, Ov001_02261428_2 *size);
 
 void func_ov001_02260314(int unused, int row, int x, int y, int width) {
-    UnkOv001 *work = &data_ov001_022631e8;
-    UnkRange range;
-    UnkSize size;
+    Ov001_022631e8 *work = &data_ov001_022631e8;
+    Ov001_02261428 range;
+    Ov001_02261428_2 size;
 
     if (width == 0) {
         return;

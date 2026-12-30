@@ -1,14 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Unk_Card;
+#include "game/ov020_duel.h"
+#include "game/ov020_player_fields.h"
 
 typedef union {
     struct {
@@ -20,36 +11,21 @@ typedef union {
     u32 raw;
 } UnkEvent;
 
-typedef struct {
-    u32 unk0;
-    u8 pad4[0x7c8];
-} UnkCount;
-
-typedef struct {
-    u8 pad0[0x10];
-    u32 unk10;
-    u8 pad14[0x298 - 0x14];
-    Unk_Card unk298[(0x7cc - 0x298) / 4];
-} UnkPlayer;
-
-extern UnkCount gOv020_Duel_DeckCount[];
-extern UnkPlayer gOv020_Duel[];
-extern UnkCount gOv020_HandCounts[];
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov020_QueueShowHandCard(int player, int copy);
 extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void func_ov020_02220e5c(int event, u32 details);
 
-int func_ov020_021d46c0(int player, Unk_Card *card) {
+int func_ov020_021d46c0(int player, Ov020CardWord *card) {
     UnkEvent event;
     int copy = card->player + (card->index << 1);
-    u32 count = gOv020_Duel_DeckCount[player & 1].unk0;
+    u32 count = gOv020_Duel_DeckCount[player & 1].value;
     u32 i;
 
     for (i = 0; i < count; i++) {
-        if (copy == gOv020_Duel[player & 1].unk298[i].player +
-                (gOv020_Duel[player & 1].unk298[i].index << 1)) {
-            u32 handCount = gOv020_HandCounts[player & 1].unk0;
+        if (copy == gOv020_Duel.players[player & 1].deck[i].player +
+                (gOv020_Duel.players[player & 1].deck[i].index << 1)) {
+            u32 handCount = gOv020_HandCounts[player & 1].value;
 
             event.bits.player = player;
             event.bits.unk0_9 = 1;
@@ -64,7 +40,7 @@ int func_ov020_021d46c0(int player, Unk_Card *card) {
             func_ov020_02220e5c(0x1a, event.raw);
             return 1;
         }
-        count = gOv020_Duel[player & 1].unk10;
+        count = gOv020_Duel.players[player & 1].deckCount;
     }
     return 0;
 }

@@ -1,0 +1,12 @@
+typedef unsigned int u32;
+
+u32 func_02009154(const u32 *data, int size) {
+    int i;
+    u32 checksum = 0x12345678;
+    int count = size / 4;
+
+    for (i = 1; i < count; i++) {
+        checksum ^= data[i];
+    }
+    return checksum;
+}

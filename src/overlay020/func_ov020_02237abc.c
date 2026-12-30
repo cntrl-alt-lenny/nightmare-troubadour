@@ -1,39 +1,23 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_slot_stats.h"
+#include "game/ov020_slot_effects.h"
+#include "game/ov020_effect_steps.h"
+#include "game/ov020_player.h"
+#include "game/ov020_turn_view.h"
 
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Unk_021ca8b8;
-
-typedef struct {
-    u8 pad0[0x9e8];
-    u32 unk9E8;
-} Unk_0228204c;
-
-extern Unk_0228204c data_ov020_0228204c;
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
-extern int Ov020_SlotHasEffectKind(int player, int slot, int effectId, int value);
 extern void func_ov020_021ddc08(int player, u16 a, int b);
-extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 
 int func_ov020_02237abc(int player) {
-    while (data_ov020_0228204c.unk9E8 <= 4) {
-        int slot = data_ov020_0228204c.unk9E8;
-        int id = Ov020_GetSlot(player, slot)->id;
+    while (data_ov020_0228204c.scanIndex <= 4) {
+        int slot = data_ov020_0228204c.scanIndex;
+        int id = Ov020_GetSlot(player, slot)->card.id;
         if (Ov020_IsCardActiveAt(player, slot, 0x13b2) != 0
                 && Ov020_SlotHasEffectKind(player, slot, 0x13b2, 2) != 0) {
             func_ov020_021ddc08(player, id, slot);
             Ov020_QueueAddSlotEffect(player, slot, id, 3, 1);
-            data_ov020_0228204c.unk9E8++;
+            data_ov020_0228204c.scanIndex++;
             return 0;
         }
-        data_ov020_0228204c.unk9E8++;
+        data_ov020_0228204c.scanIndex++;
     }
     return 1;
 }

@@ -1,29 +1,13 @@
-typedef unsigned short u16;
+#include "game/main_shared.h"
+#include "game/ov022_shared.h"
 
-typedef struct {
-    char pad0[0x88];
-    int unk88;
-    char pad8c[8];
-    int unk94;
-} UnkOv022_02267e44;
-
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-} Unk02094c60;
-
-extern UnkOv022_02267e44 data_ov022_02267e44;
-extern Unk02094c60 data_02094c60;
-
-extern unsigned int Touch_IsHeld(void);
 extern int func_02006590(void);
 extern void Touch_GetStartPoint(int *x, int *y);
-extern void Touch_GetPoint(int *x, int *y);
 extern void func_ov022_02261574(void);
 extern void func_ov022_02261508(void);
 
 void func_ov022_02261210(void) {
-    UnkOv022_02267e44 *scene = &data_ov022_02267e44;
+    Ov022_02267e44 *scene = &data_ov022_02267e44;
     int x, y, startY;
 
     scene->unk94 = 0;

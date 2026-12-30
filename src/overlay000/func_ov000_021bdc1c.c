@@ -1,14 +1,9 @@
+#include <nnsys/fnd_heap.h>
 #include "game/ov000_object.h"
+#include "game/main_shared.h"
 
-typedef struct {
-    char pad0[0x2c];
-    char *unk2C;
-} Heaps;
-
-extern Heaps data_02096f64;
-extern void *func_ov000_021b90b4(Ov000Texture *texture);
-extern void func_02007320(Ov000TextureNode *node);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
+extern void *func_ov000_021b90b4(void *texture);
+extern void func_02007320(void *node);
 
 int func_ov000_021bdc1c(Ov000TextureNode *node) {
     Ov000TextureList *list = &data_ov000_0225a850;
@@ -28,8 +23,8 @@ int func_ov000_021bdc1c(Ov000TextureNode *node) {
     } else {
         list->unk4 = 0;
     }
-    func_ov000_021b90b4(node->unk0);
-    func_02007320(node);
-    NNS_FndFreeToExpHeap(data_02096f64.unk2C, node);
+    func_ov000_021b90b4((void *)node->unk0);
+    func_02007320((void *)node);
+    NNS_FndFreeToExpHeap(data_02096f64.unk2c, node);
     return 1;
 }

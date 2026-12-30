@@ -1,13 +1,5 @@
-typedef struct Script Script;
-
-typedef struct {
-    short unk0;
-    short unk2;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-} Unk021be8c0;
+#include "game/ov004_shared.h"
+#include "game/script_player.h"
 
 typedef struct {
     int unk0;
@@ -16,22 +8,6 @@ typedef struct {
     int unkC;
 } Unk021bea50;
 
-typedef struct {
-    Script *script;
-    char pad4[0x10];
-    int unk14;
-    int unk18;
-    char pad1C[0x10];
-    int unk2C;
-    char pad30[4];
-    int unk34;
-    char pad38[0x24];
-    int unk5C;
-    int unk60;
-    int unk64;
-} Unk021bb7d0;
-
-extern Unk021be8c0 data_ov004_021be8c0[][5];
 extern int data_ov004_021be694[];
 extern Unk021bea50 data_ov004_021bea50[];
 
@@ -39,16 +15,12 @@ extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int f
 extern int func_0202d420(void);
 extern int func_0202d370(int);
 extern int func_0202e214(int, int);
-extern int Script_GetSharedValue(int index);
 extern int func_020202fc(int, int);
 extern void func_0202d7fc(int a, int b, int c, int d);
-extern int func_ov004_021bb7d0(Unk021bb7d0 *self, int arg);
-extern void *Script_FindObject(Script *script, int type, int index);
-extern int ScriptObject_GetValueThunk(void *object, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
+extern int func_ov004_021bb7d0(Ov004_021bb7d0 *self, int arg);
 
-int func_ov004_021bb840(Unk021bb7d0 *self) {
-    Unk021be8c0 *entry = &data_ov004_021be8c0[self->unk18][self->unk14];
+int func_ov004_021bb840(Ov004_021bb7d0 *self) {
+    Ov004_021be8c0 *entry = &data_ov004_021be8c0[self->unk18][self->unk14];
     int changed = 0;
     int playing = 0;
 

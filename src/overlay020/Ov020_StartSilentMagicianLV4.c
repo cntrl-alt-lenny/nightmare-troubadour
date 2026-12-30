@@ -1,41 +1,8 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_chain_state.h"
+#include "game/ov020_player.h"
+#include "game/ov020_player_types.h"
+#include "game/ov020_turn_view.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 unk2_12 : 4;
-    u16 unk4_0 : 5;
-    u16 copy : 8;
-    u16 unk4_13 : 3;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Unk_021ca8b8;
-
-typedef struct {
-    u8 pad0[0x4ac];
-    int startState;
-} UnkState;
-
-typedef struct {
-    u8 pad0[0xa04];
-    int dialogResult;
-} Unk_0228204c;
-
-extern UnkState gOv020_Chain;
-extern int gOv020_PlayerTypes[];
-extern Unk_0228204c data_ov020_0228204c;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
 extern int Ov020_AskYesNo(int text);
@@ -50,8 +17,8 @@ int Ov020_StartSilentMagicianLV4(Ov020Effect *effect, struct Ov020Effect *arg) {
     }
     switch (gOv020_Chain.startState) {
     case 0:
-        if (effect->copy != Ov020_GetSlot(effect->player, effect->slot)->player +
-                Ov020_GetSlot(effect->player, effect->slot)->index * 2) {
+        if (effect->copy != Ov020_GetSlot(effect->player, effect->slot)->card.player +
+                Ov020_GetSlot(effect->player, effect->slot)->card.index * 2) {
             return -1;
         }
         if (gOv020_PlayerTypes[effect->player] == 1) {

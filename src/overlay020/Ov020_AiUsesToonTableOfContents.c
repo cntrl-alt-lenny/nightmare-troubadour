@@ -1,27 +1,6 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 category : 2;
-    u16 swapPlayer : 1;
-    u16 startOK : 1;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 18;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int func_ov020_02244818(int player, int id);
 extern int func_0202a61c(int id);
 
@@ -35,9 +14,9 @@ int Ov020_AiUsesToonTableOfContents(Ov020Effect *effect) {
         return 1;
     }
     for (i = 0; i <= 10; i++) {
-        if (Ov020_GetSlot(effect->player, i)->id != 0 &&
-                Ov020_GetSlot(effect->player, i)->unkC != 0) {
-            if (func_0202a61c(Ov020_GetSlot(effect->player, i)->id) != 0) {
+        if (Ov020_GetSlot(effect->player, i)->card.id != 0 &&
+                Ov020_GetSlot(effect->player, i)->faceUp != 0) {
+            if (func_0202a61c(Ov020_GetSlot(effect->player, i)->card.id) != 0) {
                 return 1;
             }
         }

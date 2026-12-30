@@ -1,12 +1,4 @@
-typedef unsigned int u32;
-typedef unsigned char u8;
-
-typedef struct {
-    u8 pad0[0x9b0];
-    int unk9b0;
-} Unk_0228204c;
-
-extern Unk_0228204c data_ov020_0228204c;
+#include "game/ov020_turn_view.h"
 
 extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 extern int Ov020_GetSlotSpellCounterCount(int player, int slot);
@@ -18,7 +10,7 @@ int func_ov020_02228b28(void) {
     int pass;
 
     for (pass = 0; pass < 2; pass++) {
-        player = data_ov020_0228204c.unk9b0 ^ pass;
+        player = data_ov020_0228204c.turnPlayer ^ pass;
         for (slot = 5; slot < 10; slot++) {
             if (Ov020_IsCardActiveAt(player, slot, 0x1624) &&
                 Ov020_GetSlotSpellCounterCount(player, slot) == 0) {

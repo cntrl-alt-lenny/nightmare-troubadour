@@ -1,0 +1,135 @@
+#include "game/ov020_chain_state.h"
+#include "game/ov020_player_types.h"
+#include "game/ov020_turn_view.h"
+
+typedef struct {
+    char pad0[0x80];
+    u16 unk80;
+} Unk_02280674;
+
+typedef struct {
+    char pad0[0x300];
+    u32 unk300_0 : 10;
+    u32 unk300_10 : 1;
+    u32 unk300_11 : 21;
+} Unk_0227ff30;
+
+extern char data_ov020_0227de40[];
+extern Unk_02280674 data_ov020_02280674;
+extern Unk_0227ff30 data_ov020_0227ff30;
+
+extern int func_ov020_02220474(Ov020Effect *effect, int player, int applyFilter);
+extern int func_ov020_0224a318(int player, Ov020Effect *effect);
+extern void Ov020_CopyDialogText(char *destination, unsigned int text);
+extern void Ov020_AppendDialogText(char *destination, unsigned int text);
+extern int Card_IsMonster(int id);
+extern char *Card_GetName(int id);
+extern void Ov020_FormatText(char *destination, int format, const char *replacement);
+extern void func_ov020_021b89c8(int text);
+extern void func_ov020_0222c5d8(int kind);
+extern void Ov020_SendShortLinkMessage(int message, int first, int second, int third);
+extern void Ov020_ActivateSelectedHandMonster(void *previous);
+extern void func_ov020_0222d474(int activate, int reply, void *previous);
+extern void func_ov020_0222d6bc(void *previous);
+
+int func_ov020_021df8fc(Ov020Effect *effect, int player) {
+    char prompt[256];
+
+    switch (gOv020_Chain.chainReplyState) {
+    case 0:
+        gOv020_Chain.chainReplyState++;
+        if (gOv020_PlayerTypes[player] != 1 && gOv020_PlayerTypes[player] != 2) {
+            if (data_ov020_0228204c.idle < 0
+                || (data_ov020_0228204c.idle == 0 && func_ov020_02220474(effect, player, 1) == 0)) {
+                return 1;
+            }
+        }
+    case 1:
+        if (gOv020_PlayerTypes[player] == 1) {
+            if (func_ov020_02220474(effect, player, 1) != 0 && func_ov020_0224a318(player, effect) != 0) {
+                gOv020_Chain.chainReplyState = 11;
+                return 0;
+            }
+            return 1;
+        } else if (gOv020_PlayerTypes[player] == 2) {
+            gOv020_Chain.chainReplyState = 20;
+        } else {
+            if (func_ov020_02220474(effect, player, 0) == 0) {
+                Ov020_CopyDialogText(prompt, 0xcd);
+                Ov020_AppendDialogText(prompt, (u32)data_ov020_0227de40);
+                Ov020_AppendDialogText(prompt, 0xce);
+            } else if (Card_IsMonster(effect->id) != 0) {
+                Ov020_FormatText(prompt, 7, Card_GetName(effect->id));
+            } else {
+                Ov020_FormatText(prompt, 8, Card_GetName(effect->id));
+            }
+            func_ov020_021b89c8((int)prompt);
+            gOv020_Chain.chainReplyState++;
+        }
+        return 0;
+    case 2:
+        if (data_ov020_0228204c.dialogResult == 0) {
+            return 1;
+        }
+        gOv020_Chain.chainReplyState = 10;
+        data_ov020_0228204c.selectionDone = 0;
+        return 0;
+    case 10:
+        func_ov020_0222c5d8(5);
+        gOv020_Chain.chainReplyState++;
+        return 0;
+    case 11:
+        if (data_ov020_0228204c.selectionDone == 0) {
+            gOv020_Chain.chainReplyState = 1;
+            return 0;
+        }
+        if (data_ov020_0228204c.selectedAction == 3) {
+            gOv020_Chain.chainReplyState = 30;
+            return 0;
+        }
+        data_ov020_0228204c.actionRunning = 1;
+        gOv020_Chain.chainReplyState--;
+        return 0;
+    case 20:
+        Ov020_SendShortLinkMessage(15, data_ov020_02280674.unk80, 0, 0);
+        gOv020_Chain.hasReply = 0;
+        data_ov020_0227ff30.unk300_10 = 0;
+        gOv020_Chain.chainReplyState++;
+        return 0;
+    case 21:
+        if (data_ov020_0227ff30.unk300_10 == 0) {
+            return 0;
+        }
+        if (gOv020_Chain.hasReply == 0) {
+            return 1;
+        }
+        gOv020_Chain.chainReplyState = 30;
+        return 0;
+    case 30:
+        switch (data_ov020_0228204c.selectedArea) {
+        case 11:
+            if (Card_IsMonster(data_ov020_0228204c.selectedId) != 0) {
+                Ov020_ActivateSelectedHandMonster(effect);
+            } else {
+                func_ov020_0222d474(1, 1, effect);
+            }
+            break;
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+            break;
+        default:
+            func_ov020_0222d6bc(effect);
+            break;
+        }
+        if (data_ov020_0228204c.selectionDone != 0) {
+            return 0;
+        }
+        gOv020_Chain.awaitingReply = 0;
+        gOv020_Chain.hasReply = 1;
+        return 1;
+    default:
+        return 1;
+    }
+}

@@ -1,20 +1,5 @@
-typedef struct GraphicsLoadRequest {
-    void *file;
-    int unk4;
-    int map;
-    int tileOffset;
-    short paletteOffset;
-    unsigned short spriteCount;
-    unsigned short layer : 4;
-    unsigned short unk14_4 : 1;
-    unsigned short unk14_5 : 11;
-    unsigned short unk16;
-    unsigned int unk18_0 : 14;
-    unsigned int unk18_14 : 3;
-    unsigned int unk18_17 : 15;
-    int unk1c;
-    int unk20;
-} GraphicsLoadRequest;
+#include "game/background_load.h"
+#include "game/ov020_duel_info.h"
 
 typedef struct {
     int unk0;
@@ -23,18 +8,10 @@ typedef struct {
     int turnPlayer;
 } Ov020StatusPanel;
 
-typedef struct {
-    int randomSeed;
-    int localPlayer;
-} Ov020DuelInfo;
-
-extern Ov020DuelInfo gOv020_DuelInfo;
 extern const char data_ov020_0227f4a8[];
 extern const char data_ov020_0227f4c4[];
 extern int OS_SPrintf(char *dst, const char *format, ...);
 extern void *func_02006d98(const char *path, int mode);
-extern int func_0201bafc(GraphicsLoadRequest *load);
-extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern void func_02006d70(void *arg0);
 
 void func_ov020_0226e4ac(Ov020StatusPanel *panel, int player) {

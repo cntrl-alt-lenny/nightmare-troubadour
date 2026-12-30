@@ -1,32 +1,11 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-    u16 unk4_0 : 2;
-    u16 unk4_2 : 1;
-    u16 unk4_3 : 13;
-} Ov020Effect;
-
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    int unk8;
-    int unkC;
-    u32 unk10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Ov020_TryChangePosition(Ov020Effect *effect, int player, int slot, int toggleFace,
         int minFlipKind);
 
 int Ov020_ResolveShadowOfEyes(Ov020Effect *effect) {
-    if (effect->unk4_2) {
+    if (effect->effectNegated) {
         return 0;
     }
     if (Ov020_IsTargetStillThere(effect, 0, 0) != 0) {
@@ -34,10 +13,10 @@ int Ov020_ResolveShadowOfEyes(Ov020Effect *effect) {
         int player = target & 0xff;
         int slot = ((u16)target >> 8) & 0xff;
 
-        if (Ov020_GetSlot(player, slot)->unk8 == 0) {
+        if (Ov020_GetSlot(player, slot)->battlePosition == 0) {
             return 0;
         }
-        if (Ov020_GetSlot(player, slot)->unkC != 0) {
+        if (Ov020_GetSlot(player, slot)->faceUp != 0) {
             return 0;
         }
         Ov020_TryChangePosition(effect, player, slot, 1, 2);

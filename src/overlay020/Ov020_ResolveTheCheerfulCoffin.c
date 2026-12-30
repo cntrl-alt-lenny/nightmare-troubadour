@@ -1,32 +1,7 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
+#include "game/ov020_chain_state.h"
+#include "game/ov020_player_types.h"
+#include "game/ov020_turn_view.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4_0 : 2;
-    u16 effectNegated : 1;
-    u16 unk4_3 : 13;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int resolveResult;
-    int targetIndex;
-} UnkState;
-
-typedef struct {
-    u8 pad0[0xa04];
-    int dialogResult;
-} Unk_0228204c;
-
-extern UnkState gOv020_Chain;
-extern int gOv020_PlayerTypes[];
-extern Unk_0228204c data_ov020_0228204c;
 extern void Ov020_ShowPrompt(int player, int text);
 extern int Ov020_CanActivateWithAnyMonsterInHand(Ov020Effect *effect, Ov020Effect *unusedContext);
 extern int Ov020_AskYesNo(int text);

@@ -1,13 +1,10 @@
-typedef struct Node {
-    char pad0[0xc];
-    struct Node *unkC;
-} Node;
+#include "game/ov000_shared.h"
 
-extern Node *data_ov000_0225a844;
+extern Ov000_0225a844 *data_ov000_0225a844;
 
-Node *func_ov000_021ba844(void)
+Ov000_0225a844 *func_ov000_021ba844(void)
 {
-    Node *node;
+    Ov000_0225a844 *node;
 
     for (node = data_ov000_0225a844; node != 0; node = node->unkC) {
         if (node->unkC == 0)

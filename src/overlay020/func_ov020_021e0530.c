@@ -1,54 +1,21 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 category : 2;
-    u16 swapPlayer : 1;
-    u16 unk2_15 : 1;
-    u16 copyFlags;
-    char pad6[0xe];
-    u32 value;
-} Effect;
-
-typedef struct {
-    char pad0[0x9b0];
-    int turnPlayer;
-    char pad9b4[0x14];
-    int linked;
-} Turn;
-
-typedef struct {
-    int unk0;
-    int unk4;
-} DuelInfo;
-
-typedef struct {
-    Effect pending[0x30];
-    char pad480[8];
-    u32 pendingCount;
-} State;
+#include "game/ov020_chain_state.h"
+#include "game/ov020_duel_info.h"
+#include "game/ov020_turn_view.h"
 
 typedef struct {
     char pad0[0x80];
     u16 count;
 } Chain;
 
-extern Turn data_ov020_0228204c;
-extern DuelInfo gOv020_DuelInfo;
-extern State gOv020_Chain;
 extern Chain data_ov020_02280674;
-extern Effect data_ov020_02280574[];
+extern Ov020Effect data_ov020_02280574[];
 
 extern void Ov020_SendLinkMessage(int message, int header, void *payload, int bytes);
 extern void Ov020_ClearDuelBytes(void *dst, int size);
 extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
 void func_ov020_021e0530(int queue, u32 trigger, int copy, u32 value) {
-    Effect *effect;
+    Ov020Effect *effect;
     u32 id;
     u16 payload[6];
     u16 player, swapPlayer, category, slot, event;
@@ -58,7 +25,7 @@ void func_ov020_021e0530(int queue, u32 trigger, int copy, u32 value) {
         return;
     }
     if (data_ov020_0228204c.linked != 0
-            && data_ov020_0228204c.turnPlayer == (gOv020_DuelInfo.unk4 ^ 1)) {
+            && data_ov020_0228204c.turnPlayer == (gOv020_DuelInfo.localPlayer ^ 1)) {
         payload[0] = queue;
         payload[1] = trigger;
         payload[2] = trigger >> 16;
@@ -73,7 +40,7 @@ void func_ov020_021e0530(int queue, u32 trigger, int copy, u32 value) {
     } else {
         effect = &gOv020_Chain.pending[gOv020_Chain.pendingCount];
     }
-    Ov020_ClearDuelBytes(effect, sizeof(Effect));
+    Ov020_ClearDuelBytes(effect, sizeof(Ov020Effect));
     effect->id = id;
     player = (trigger & 0x80000000) >> 31;
     effect->player = player;

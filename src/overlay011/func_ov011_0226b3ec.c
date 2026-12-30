@@ -1,4 +1,5 @@
 #include "game/ov000_object.h"
+#include "game/ov011_shared.h"
 
 typedef struct {
     Ov000Object unk0;
@@ -7,24 +8,13 @@ typedef struct {
     u32 unke0_1 : 31;
 } Ov011_0227e0ac;
 
-typedef struct {
-    u8 pad0[0xc00];
-    u32 unkc00_0 : 8;
-    u32 unkc00_8 : 8;
-    u32 unkc00_16 : 1;
-    u32 unkc00_17 : 4;
-} Ov011_0227da00;
-
 extern Ov011_0227e0ac data_ov011_0227e0ac[5];
-extern Ov011_0227da00 data_ov011_0227da00;
 
-extern char *GameText_Get(int id);
 extern unsigned int func_ov000_021bacec(int index);
-typedef struct TextState TextState;
-typedef void (*TextDrawFunc)(TextState *text, const char *string, char *tiles, int x, int y, int size);
+typedef void (*DrawText)(TextState *text, const char *string, char *tiles, int x, int y, int size);
 
 extern void func_020011ec(TextState *text, const char *string, char *tiles, int x, int y, int size);
-extern Ov000Texture *func_ov000_021ba414(int, int, char *, int, int, int, int, unsigned int, unsigned int, int, TextDrawFunc);
+extern Ov000Texture *func_ov000_021ba414(int, int, const char *, int, int, int, int, unsigned int, unsigned int, int, DrawText);
 extern int func_ov000_021b92ac(Ov000Texture *texture);
 extern Ov000Texture *func_ov000_021ba390(Ov000Object *model);
 extern void func_ov000_021ba008(Ov000Object *model, Ov000Texture *res);
@@ -32,7 +22,7 @@ extern int func_ov000_021b90cc(Ov000Texture *texture);
 extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int height);
 extern void func_ov000_021bb5c0(Ov000Object *model, int width, int height);
 extern void func_ov000_021bb654(Ov000Object *model, int x, int y);
-extern void func_ov000_021bb6b4(Ov000Object *model, unsigned int value);
+extern void func_ov000_021bb6b4(Ov000Object *model, int value);
 extern void func_ov000_021bb5d8(Ov000Object *model, int value);
 extern void func_ov000_021b9fdc(Ov000Object *model);
 extern void *func_ov000_021b90b4(void *arg);

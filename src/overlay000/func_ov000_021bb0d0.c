@@ -1,12 +1,8 @@
 #include "game/ov000_object.h"
-
-typedef struct {
-    int unk0;
-    Ov000Object unk4;
-} Owner;
+#include "game/ov000_shared.h"
 
 extern int func_ov000_021bb1ec(Ov000Object *obj);
 
-int func_ov000_021bb0d0(Owner *owner) {
+int func_ov000_021bb0d0(Ov000_021bb0d0 *owner) {
     return func_ov000_021bb1ec(&owner->unk4);
 }

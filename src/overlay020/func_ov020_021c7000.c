@@ -1,44 +1,21 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_duel.h"
 
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u16 unk10;
-    u16 unk12;
-    u32 unk14;
-} Unk_021ca8b8;
-
-typedef struct Ov020Node {
-    u16 unk0;
-    u16 unk2_0 : 4;
-    u16 unk2_4 : 4;
-    u16 unk2_8 : 8;
-    u16 unk4;
-    u16 unk6;
-} Ov020Node;
-
-extern Ov020Node data_ov020_022821f4[];
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern u32 Card_GetIcon(int id);
 extern int func_ov020_021c98ec(int player, int slot, int otherPlayer, int otherSlot);
 extern int func_ov020_021c7238(int player, int slot, int otherPlayer, int otherSlot);
 
 int func_ov020_021c7000(int player, int slot, int otherPlayer, int otherSlot) {
-    u16 index = Ov020_GetSlot(player, slot)->unk12;
+    u16 index = Ov020_GetSlot(player, slot)->chain;
 
     while (index != 0) {
         Ov020Node *node = &data_ov020_022821f4[index];
         int sourceSlot;
-        int pair = data_ov020_022821f4[index].unk0;
+        int pair = data_ov020_022821f4[index].pair;
         int sourcePlayer = (u8)pair;
 
         sourceSlot = (u8)((u16)pair >> 8);
-        index = node->unk6;
-        switch (node->unk2_0) {
+        index = node->next;
+        switch (node->kind) {
         case 10:
         case 11:
         case 12:
@@ -50,7 +27,7 @@ int func_ov020_021c7000(int player, int slot, int otherPlayer, int otherSlot) {
         case 6:
         case 7:
             if (otherPlayer == sourcePlayer && otherSlot == sourceSlot) {
-                switch (Ov020_GetSlot(sourcePlayer, sourceSlot)->unk0) {
+                switch (Ov020_GetSlot(sourcePlayer, sourceSlot)->card.id) {
                 case 0x1280:
                 case 0x128a:
                 case 0x1743:
@@ -58,7 +35,7 @@ int func_ov020_021c7000(int player, int slot, int otherPlayer, int otherSlot) {
                 case 0xff9:
                     return 5;
                 }
-                if (Card_GetIcon(Ov020_GetSlot(sourcePlayer, sourceSlot)->unk0) == 4) {
+                if (Card_GetIcon(Ov020_GetSlot(sourcePlayer, sourceSlot)->card.id) == 4) {
                     return 2;
                 }
                 return 6;
@@ -66,8 +43,8 @@ int func_ov020_021c7000(int player, int slot, int otherPlayer, int otherSlot) {
             break;
         }
     }
-    if (Ov020_GetSlot(player, slot)->unkC != 0) {
-        if (otherSlot == 10 && slot <= 4 && Ov020_GetSlot(otherPlayer, otherSlot)->unkC != 0) {
+    if (Ov020_GetSlot(player, slot)->faceUp != 0) {
+        if (otherSlot == 10 && slot <= 4 && Ov020_GetSlot(otherPlayer, otherSlot)->faceUp != 0) {
             if (func_ov020_021c98ec(otherPlayer, otherSlot, player, slot) != 0) {
                 return 3;
             }

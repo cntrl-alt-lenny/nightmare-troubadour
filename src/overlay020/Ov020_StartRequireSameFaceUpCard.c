@@ -1,27 +1,9 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-} Ov020Effect;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
 
 int Ov020_StartRequireSameFaceUpCard(Ov020Effect *effect) {
-    if (Ov020_GetSlot(effect->player, effect->slot)->unk0 == 0) {
+    if (Ov020_GetSlot(effect->player, effect->slot)->card.id == 0) {
         return -1;
     }
-    return Ov020_GetSlot(effect->player, effect->slot)->unkC != 0 ? 1 : -1;
+    return Ov020_GetSlot(effect->player, effect->slot)->faceUp != 0 ? 1 : -1;
 }

@@ -7,7 +7,7 @@ typedef struct {
 } UnkStruct_0227cf08;
 
 extern UnkStruct_0227cf08 data_ov011_0227cf08[1];
-extern void func_ov000_021bb6b4(Ov000Object *obj, unsigned int value);
+extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
 
 void func_ov011_022680e4(u32 value) {
     int i;

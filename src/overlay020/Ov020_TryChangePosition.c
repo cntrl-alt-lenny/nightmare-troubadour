@@ -1,12 +1,5 @@
-typedef unsigned short u16;
+#include "game/ov020_effect.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020Effect;
-
-extern int Ov020_IsSlotUnaffectedByEffect(Ov020Effect *effect, int player, int slot);
 extern int func_ov020_021d5aa4(int a, int b, int c, int d, int e);
 
 int Ov020_TryChangePosition(Ov020Effect *effect, int player, int slot, int toggleFace,

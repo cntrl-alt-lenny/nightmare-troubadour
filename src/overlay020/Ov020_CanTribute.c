@@ -1,21 +1,11 @@
-typedef unsigned int u32;
+#include "game/ov020_player.h"
 
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Ov020_CountActiveCards(int id);
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 
 int Ov020_CanTribute(int tributingPlayer, int player, int slot) {
-    if (Ov020_GetSlot(player, slot)->unk0 == 0) {
+    if (Ov020_GetSlot(player, slot)->card.id == 0) {
         return 0;
     }
     if (slot >= 5) {
