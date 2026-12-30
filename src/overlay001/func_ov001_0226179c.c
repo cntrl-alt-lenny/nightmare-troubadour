@@ -1,37 +1,25 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0xbe84];
-    u32 unkbe84;
-    u32 unkbe88;
-    u32 unkbe8c;
-    u32 unkbe90;
-    u32 unkbe94;
-    u32 unkbe98;
-    u32 unkbe9c;
-} UnkOv001;
+#include "game/ov000_shared.h"
+#include "game/ov001_shared.h"
 
 typedef struct {
     char pad0[0xe8c];
     int unke8c;
 } UnkOv001Sub;
 
-extern UnkOv001 data_ov001_022631e8;
+extern Ov001_022631e8 data_ov001_022631e8;
 extern UnkOv001Sub data_ov001_0226e1e8;
-extern char data_ov001_02263370[];
+extern Ov000_02279324 data_ov001_02263370;
 extern int func_ov001_02260828(int allowHeld);
 extern int func_ov000_021b6bc8(void *);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern void func_ov001_02261a74(int flags);
 extern void func_ov001_02261968(int flags, int first, int selected, int arg3);
 extern void func_ov001_02261b90(void);
 extern void func_ov001_02262070(void);
 
 void func_ov001_0226179c(int force) {
-    UnkOv001 *work = &data_ov001_022631e8;
+    Ov001_022631e8 *work = &data_ov001_022631e8;
     int row = func_ov001_02260828(0);
-    int first = func_ov000_021b6bc8(data_ov001_02263370);
+    int first = func_ov000_021b6bc8(&data_ov001_02263370);
     int scrolled = 0;
     int moved = 0;
 

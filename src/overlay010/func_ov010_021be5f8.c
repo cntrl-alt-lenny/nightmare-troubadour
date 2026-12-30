@@ -1,6 +1,7 @@
 #include "game/ov010_shared.h"
+#include "game/ov003_shared.h"
 
-extern int data_ov003_021bb378;
+extern Ov003_021b8e4c data_ov003_021bb378;
 
 extern int func_0201efbc(void *ptr);
 extern int func_ov010_021bc54c(Ov010_021bbeb0 *arg0, int arg1);

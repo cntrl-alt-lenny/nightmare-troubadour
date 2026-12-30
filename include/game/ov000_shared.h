@@ -481,4 +481,47 @@ typedef struct Ov000Picture {
     u8 unk1;
 } Ov000Picture;                     /* 0x2 bytes */
 
+typedef struct Ov000ScreenRect {
+    u16 left;
+    u16 top;
+    u16 right;
+    u16 bottom;
+} Ov000ScreenRect;                  /* 0x8 bytes */
+
+typedef struct Ov000WindowPlanes {
+    u32 inside : 5;
+    u32 changed : 1;
+} Ov000WindowPlanes;                /* 0x4 bytes */
+
+typedef struct Ov000ScreenWindow {
+    Ov000ScreenRect rect;
+    Ov000WindowPlanes planes;
+} Ov000ScreenWindow;                /* 0xc bytes */
+
+typedef struct Ov000Screen {
+    u32 blendFirst : 8;
+    u32 blendSecond : 8;
+    u32 blendChanged : 1;
+    u32 firstWeight : 5;
+    u32 secondWeight : 5;
+    u32 lastWeights : 10;
+    u32 unk4_10 : 22;
+    u32 brightPlanes : 8;
+    u32 brightChanged : 1;
+    int brightness : 6;
+    int lastBrightness : 6;
+    u8 planes;
+    u8 lastPlanes;
+    Ov000ScreenWindow windows[2];
+    u32 windowMode : 3;
+    u32 lastWindowMode : 3;
+    u32 outside : 5;
+} Ov000Screen;                      /* 0x2c bytes */
+
+/* gOv000_Screens */
+typedef struct Ov000Screens {
+    Ov000Screen screens[2];
+    int unk58;
+} Ov000Screens;                     /* 0x5c bytes */
+
 #endif /* GAME_OV000_SHARED_H_ */

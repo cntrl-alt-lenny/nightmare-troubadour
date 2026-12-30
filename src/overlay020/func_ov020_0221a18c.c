@@ -1,4 +1,5 @@
 #include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -11,22 +12,8 @@ typedef struct {
     u16 targets[6];
 } Ov020EffectView;
 
-typedef struct {
-    u8 pad0[0x4b0];
-    int unk4b0;
-} UnkState;
-
-typedef struct {
-    u8 pad0[0xa04];
-    int unkA04;
-    u8 padA08[0x24];
-    int unkA2C;
-    int unkA30;
-    int unkA34;
-} Unk_0228204c;
-
-extern UnkState data_ov020_02280274;
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020_02280274 data_ov020_02280274;
+extern Ov020DuelView data_ov020_0228204c;
 extern int gOv020_PlayerTypes[];
 extern void func_ov020_021b8a00(int player, int text);
 extern int Ov020_AskYesNo(int text);
@@ -36,7 +23,7 @@ extern int func_ov020_0222c4dc(void);
 
 int func_ov020_0221a18c(Ov020Effect *record, int unused) {
     Ov020EffectView *effect = (Ov020EffectView *)record;
-    switch (data_ov020_02280274.unk4b0) {
+    switch (data_ov020_02280274.choiceState) {
     case 0:
         effect->choiceCount = effect->targetCount = 0;
         if (Ov020_CountFittingSlots((Ov020Effect *)effect) == 0) {
@@ -46,20 +33,20 @@ int func_ov020_0221a18c(Ov020Effect *record, int unused) {
         case 0x140a:
         case 0x148a:
             func_ov020_021b8a00(effect->player, 0xf);
-            data_ov020_0228204c.unkA04 = 1;
+            data_ov020_0228204c.dialogResult = 1;
             break;
         case 0x1476:
             if (gOv020_PlayerTypes[effect->player] == 1) {
-                data_ov020_0228204c.unkA04 = 1;
+                data_ov020_0228204c.dialogResult = 1;
             } else {
                 Ov020_AskYesNo(0xe2);
             }
             break;
         }
-        data_ov020_02280274.unk4b0++;
+        data_ov020_02280274.choiceState++;
         return 0;
     case 1:
-        if (data_ov020_0228204c.unkA04 == 0) {
+        if (data_ov020_0228204c.dialogResult == 0) {
             return -1;
         }
         if (gOv020_PlayerTypes[effect->player] == 1) {
@@ -67,15 +54,15 @@ int func_ov020_0221a18c(Ov020Effect *record, int unused) {
         } else {
             func_ov020_0222c53c(Ov020_EffectFitsSlot);
         }
-        data_ov020_02280274.unk4b0++;
+        data_ov020_02280274.choiceState++;
         return 0;
     case 2:
         if (func_ov020_0222c4dc() == 0) {
-            data_ov020_02280274.unk4b0 = 0;
+            data_ov020_02280274.choiceState = 0;
             return 0;
         }
-        Ov020_AddTarget((Ov020Effect *)effect, data_ov020_0228204c.unkA2C, data_ov020_0228204c.unkA30 + data_ov020_0228204c.unkA34);
-        data_ov020_02280274.unk4b0++;
+        Ov020_AddTarget((Ov020Effect *)effect, data_ov020_0228204c.selectedPlayer, data_ov020_0228204c.selectedArea + data_ov020_0228204c.selectedIndex);
+        data_ov020_02280274.choiceState++;
         return 0;
     default:
         return 1;

@@ -1,4 +1,5 @@
 #include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 unk0_0 : 13;
@@ -17,11 +18,6 @@ typedef struct {
     u16 unk12;
     u32 unk14;
 } Unk_021ca8b8;
-
-typedef struct {
-    u16 unk0_0 : 2;
-    u16 unk0_2 : 14;
-} Unk_02281ff4;
 
 typedef union {
     struct {
@@ -44,7 +40,7 @@ typedef struct {
     u16 targets[6];
 } Ov020EffectView;
 
-extern Unk_02281ff4 data_ov020_02281ff4[];
+extern Ov020_02281ff4 data_ov020_02281ff4[];
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void func_ov020_021d4620(int player, int area);
 extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);

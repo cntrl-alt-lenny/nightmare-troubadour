@@ -1,4 +1,5 @@
 #include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -11,27 +12,11 @@ typedef struct {
     u16 targets[6];
 } Ov020EffectView;
 
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} Ov020CardWord;
-
-typedef struct {
-    u8 pad0[0x4b0];
-    int unk4b0;
-} UnkState;
-
-typedef struct {
-    u8 pad0[0xa04];
-    int unkA04;
-} Unk_0228204c;
-
-extern UnkState data_ov020_02280274;
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020_02280274 data_ov020_02280274;
+extern Ov020DuelView data_ov020_0228204c;
 extern int gOv020_PlayerTypes[];
 extern int Ov020_GetSlotEffectValue(int player, int slot, int effectId);
 extern u32 Ov020_FindCard(u32 copy);
-extern void *Ov020_GetCardWord(int player, int area, int index);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
@@ -43,7 +28,7 @@ int Ov020_ChooseLinkedCopyFromEffect(Ov020EffectView *effect) {
     int id;
     u32 found;
 
-    switch (data_ov020_02280274.unk4b0) {
+    switch (data_ov020_02280274.choiceState) {
     case 0:
         effect->choiceCount = effect->targetCount = 0;
         copy = Ov020_GetSlotEffectValue(effect->player, 0xb, 0x1415);
@@ -56,15 +41,15 @@ int Ov020_ChooseLinkedCopyFromEffect(Ov020EffectView *effect) {
             return -1;
         }
         if (gOv020_PlayerTypes[effect->player] == 1) {
-            data_ov020_0228204c.unkA04 = 1;
+            data_ov020_0228204c.dialogResult = 1;
         } else {
             Ov020_FormatText(text, 0x35, Card_GetName(id));
             Ov020_AskYesNo((int)text);
         }
-        data_ov020_02280274.unk4b0++;
+        data_ov020_02280274.choiceState++;
         return 0;
     case 1:
-        if (data_ov020_0228204c.unkA04 != 0) {
+        if (data_ov020_0228204c.dialogResult != 0) {
             return 1;
         }
         return -1;

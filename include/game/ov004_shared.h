@@ -69,4 +69,12 @@ typedef struct Ov004_021be8c0 {
     int unk10;
 } Ov004_021be8c0;                   /* 0x14 bytes */
 
+/* data_ov004_021bed30 */
+typedef struct Ov004_021bed30 {
+    void *unk0;
+    char pad4[8];
+    int unkC;
+    int unk10;
+} Ov004_021bed30;
+
 #endif /* GAME_OV004_SHARED_H_ */

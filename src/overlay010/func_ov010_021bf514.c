@@ -2,7 +2,7 @@
 #include "game/script_player.h"
 #include "game/ov003_shared.h"
 
-extern char data_ov003_021bb224[];
+extern Ov003_021bb224 data_ov003_021bb224;
 extern char data_0208f900[];
 
 extern int func_0201efbc(void *ptr);
@@ -22,7 +22,7 @@ extern int func_ov003_021b7e18(Ov003_021bb224 *self);
 extern int func_ov003_021b7e5c(Ov003_021bb224 *self, int value);
 
 int func_ov010_021bf514(Ov010_021bf204 *self) {
-    void *window = data_ov003_021bb224;
+    void *window = &data_ov003_021bb224;
 
     switch (self->unk4) {
     case 0:

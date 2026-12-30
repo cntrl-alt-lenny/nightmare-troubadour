@@ -1,4 +1,5 @@
 #include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -11,20 +12,8 @@ typedef struct {
     u16 targets[6];
 } Ov020EffectView;
 
-typedef struct {
-    u8 pad0[0x4b0];
-    int unk4b0;
-} UnkState;
-
-typedef struct {
-    u8 pad0[0xa2c];
-    int unkA2C;
-    int unkA30;
-    int unkA34;
-} Unk_0228204c;
-
-extern UnkState data_ov020_02280274;
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020_02280274 data_ov020_02280274;
+extern Ov020DuelView data_ov020_0228204c;
 extern int gOv020_PlayerTypes[];
 extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_0222c53c(int (*filter)(Ov020Effect *effect, int player, int slot));
@@ -38,7 +27,7 @@ int func_ov020_0221ad80(Ov020Effect *record) {
     int slot;
     int i;
 
-    switch (data_ov020_02280274.unk4b0) {
+    switch (data_ov020_02280274.choiceState) {
     case 0:
         effect->choiceCount = effect->targetCount = 0;
         if (gOv020_PlayerTypes[effect->player] == 1) {
@@ -56,17 +45,17 @@ int func_ov020_0221ad80(Ov020Effect *record) {
         }
         func_ov020_021b8a00(effect->player, 0x12);
         func_ov020_0222c53c(Ov020_EffectFitsSlot);
-        data_ov020_02280274.unk4b0++;
+        data_ov020_02280274.choiceState++;
         return 0;
     case 1:
         if (func_ov020_0222c4dc()) {
-            player = data_ov020_0228204c.unkA2C;
-            slot = data_ov020_0228204c.unkA30 + data_ov020_0228204c.unkA34;
+            player = data_ov020_0228204c.selectedPlayer;
+            slot = data_ov020_0228204c.selectedArea + data_ov020_0228204c.selectedIndex;
             Ov020_AppendEffectChoice((Ov020Effect *)effect, func_ov020_021c6c60(player, slot));
             Ov020_TributeOwnSlot(player, slot);
             return 1;
         }
-        data_ov020_02280274.unk4b0--;
+        data_ov020_02280274.choiceState--;
         return 0;
     default:
         return 0;

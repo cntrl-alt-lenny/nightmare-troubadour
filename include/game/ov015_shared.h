@@ -190,4 +190,17 @@ typedef struct Ov015_02264150 {
     int unk8;
 } Ov015_02264150;                   /* 0xc bytes */
 
+/* data_ov015_0226b854: a text and, behind it, sixteen identifiers with their counts */
+typedef struct Ov015_0226b854 {
+    u8 pad0[0x14];
+    u16 unk14_0 : 10;
+    u16 unk14_10 : 2;
+    u16 unk14_12 : 4;
+    u8 pad16[0xe];
+    char unk24[0x10];
+    u8 unk34[0x10];
+    u32 unk44_0 : 5;
+    u32 unk44_5 : 27;
+} Ov015_0226b854;                   /* 0x48 bytes */
+
 #endif /* GAME_OV015_SHARED_H_ */

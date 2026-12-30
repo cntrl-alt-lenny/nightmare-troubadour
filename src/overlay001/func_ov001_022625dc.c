@@ -19,7 +19,7 @@ void func_ov001_022625dc(void) {
         max = i == 0 ? 15 : 30;
         count = 0;
         for (j = 0; j < max; j++) {
-            Ov001DeckSlot *slot = &work->unk19C_[i][j];
+            Ov001DeckSlot *slot = &work->unk19C[i][j];
             DeckRecord *record = &slot->unk4;
 
             if ((mask & (1 << j)) && func_02007aa4(i, j, record)) {

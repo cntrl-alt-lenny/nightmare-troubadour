@@ -2,7 +2,7 @@
 
 extern int data_ov004_021be694[];
 extern const char data_ov004_021becc0[];
-extern char data_ov004_021beda4[];
+extern Ov004_021bdaa8 data_ov004_021beda4;
 
 extern char *GameText_Get(int id);
 extern int sprintf(char *dst, const char *fmt, ...);
@@ -13,6 +13,6 @@ int func_ov004_021bb7d0(Ov004_021bb7d0 *self, int arg) {
 
     sprintf(text, data_ov004_021becc0, self->unk60 + 1,
             GameText_Get(data_ov004_021be694[self->unk60] + 0x32b));
-    func_ov004_021bd1dc(data_ov004_021beda4, text, arg);
+    func_ov004_021bd1dc(&data_ov004_021beda4, text, arg);
     return 1;
 }

@@ -1,16 +1,5 @@
 #include "game/ov000_object.h"
-
-typedef struct {
-    Ov000Object unk0;
-    int unkdc;
-    u16 unke0;
-    u16 unke2;
-    u32 unke4 : 8;
-    u32 unke5 : 8;
-    u32 unke6 : 8;
-    u32 unke7_0 : 1;
-    u32 unke7_1 : 1;
-} UnkEntry;
+#include "game/ov001_shared.h"
 
 extern int func_ov000_021bdad8(int id, Ov000Texture **out);
 extern void func_ov000_021bda5c(int id);
@@ -24,7 +13,7 @@ extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int z, int w);
 extern void func_0203abf4(void *obj, int value);
 
 int func_ov001_022604f0(void *record, int step) {
-    UnkEntry *entry = record;
+    Ov001CardPicture *entry = record;
     int x;
     int y;
 

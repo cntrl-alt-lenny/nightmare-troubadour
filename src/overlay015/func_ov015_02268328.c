@@ -1,9 +1,10 @@
 #include "game/ov015_shared.h"
+#include "game/ov000_shared.h"
 
 struct SoundEntry;
 
 extern Ov015_0226ba90 data_ov015_0226ba90;
-extern u8 data_ov015_0226bf10[];
+extern Ov000_02279324 data_ov015_0226bf10;
 
 extern int func_ov015_022673dc(void);
 extern int func_ov000_021b6bc8(void *);
@@ -14,7 +15,7 @@ extern void func_ov015_0226713c(void);
 void func_ov015_02268328(int force) {
     Ov015_0226ba90 *work = &data_ov015_0226ba90;
     int row = func_ov015_022673dc();
-    int top = func_ov000_021b6bc8(data_ov015_0226bf10);
+    int top = func_ov000_021b6bc8(&data_ov015_0226bf10);
     int scrolled = 0;
     int moved = 0;
 

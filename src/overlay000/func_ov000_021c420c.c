@@ -8,22 +8,8 @@
 #define REG_BLDCNT ((volatile u16 *)0x4000050)
 #define REG_DB_BLDCNT ((volatile u16 *)0x4001050)
 
-typedef struct {
-    char pad0[0x40];
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    char pad50[0x78];
-    char unkc8[0x36c];
-    Ov000_021c7b80 unk434;
-    Ov000_021c7b80 unk4cc;
-    char pad564[0x10];
-    Ov000_021c798c unk574;
-} Struct_ov000_0225dcc4;
-
 extern Ov000_021c7654 data_ov000_0225e238;
-extern Struct_ov000_0225dcc4 data_ov000_0225dcc4;
+extern Ov000_0225dcc4 data_ov000_0225dcc4;
 extern Main_02096fa8 data_02096fa8;
 extern char data_02097575[];
 extern char data_02094d3c[2][0x18];
@@ -43,7 +29,7 @@ extern void func_02027bd4(void);
 extern void func_02005be4(void);
 
 int func_ov000_021c420c(void) {
-    Struct_ov000_0225dcc4 *state = &data_ov000_0225dcc4;
+    Ov000_0225dcc4 *state = &data_ov000_0225dcc4;
 
     func_ov000_021c7654(&data_ov000_0225e238, 0x80, 0x60, 0);
     NNS_G3dGlbFlushP();
@@ -83,8 +69,8 @@ int func_ov000_021c420c(void) {
         break;
     }
     func_ov000_021c7b80(&state->unk434);
-    func_ov000_021c7b80(&state->unk4cc);
-    func_ov000_021c798c(&state->unk574);
+    func_ov000_021c7b80(&state->unk4CC);
+    func_ov000_021c798c(&state->unk574_);
     func_020062a8(1);
     func_020062a8(2);
     func_02026f24();

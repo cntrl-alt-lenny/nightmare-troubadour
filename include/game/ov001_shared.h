@@ -59,6 +59,18 @@ typedef struct Ov001_022631e8PartA3C8 {
     Ov001_02260174 unk0[6];
 } Ov001_022631e8PartA3C8;           /* 0x19e0 bytes */
 
+typedef struct Ov001CardPicture {
+    Ov000Object unk0;
+    int unkdc;
+    u16 unke0;
+    u16 unke2;
+    u32 unke4 : 8;
+    u32 unke5 : 8;
+    u32 unke6 : 8;
+    u32 unke7_0 : 1;
+    u32 unke7_1 : 1;
+} Ov001CardPicture;                 /* 0xe8 bytes */
+
 /* data_ov001_022631e8 */
 typedef struct Ov001_022631e8 {
     int unk0;
@@ -73,10 +85,11 @@ typedef struct Ov001_022631e8 {
     u8 pad198[4];
     union {
         Ov001_022631e8Part19C unk19c[2];
-        Ov001DeckSlot unk19C[5][0x1e];
-        Ov001DeckSlot unk19C_[2][0x1e];
+        Ov001DeckSlot unk19C[2][0x1e];
     };
-    u8 pad99F4[0x954];
+    u8 pad3E8C[0xc4];
+    Ov001CardPicture unk3f50[0x6e];
+    u8 padA300[0x48];
     int unka348;
     u8 padA34C[0x10];
     u8 unka35c[2];
@@ -94,7 +107,7 @@ typedef struct Ov001_022631e8 {
     u8 padBDA8[0xa4];
     TextState unkbe4c;
     u8 padBE80[4];
-    int unkbe84;
+    u32 unkbe84;
     u32 unkbe88;
     u32 unkbe8c;
     u32 unkbe90;

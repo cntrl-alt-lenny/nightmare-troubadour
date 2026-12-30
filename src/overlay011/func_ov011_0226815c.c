@@ -1,8 +1,8 @@
 #include "game/ov011_shared.h"
 
 extern Ov011_0227b6c8 data_ov011_0227b6c8;
-extern u8 data_ov011_0226bbc4[];
-extern u8 data_ov011_0226bbc0[];
+extern const u8 data_ov011_0226bbc4[];
+extern const u8 data_ov011_0226bbc0[];
 
 int func_ov011_0226815c(int row, int column, int index) {
     Ov011_0227b6c8 *ptr = &data_ov011_0227b6c8;

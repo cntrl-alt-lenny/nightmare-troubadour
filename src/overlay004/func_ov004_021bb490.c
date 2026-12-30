@@ -2,14 +2,7 @@
 #include "game/ov004_shared.h"
 #include "game/shared_scene.h"
 
-typedef struct {
-    void *unk0;
-    char pad4[8];
-    int unkC;
-    int unk10;
-} Struct_021bed30;
-
-extern Struct_021bed30 data_ov004_021bed30;
+extern Ov004_021bed30 data_ov004_021bed30;
 extern Ov004_021bdaa8 data_ov004_021beda4;
 extern Ov004_021bedd4 data_ov004_021bedd4;
 extern Main_02096fa8 data_02096fa8;
@@ -26,7 +19,7 @@ extern void func_02005be4(void);
 extern void func_020074b8(void);
 
 int func_ov004_021bb490(void) {
-    Struct_021bed30 *work = &data_ov004_021bed30;
+    Ov004_021bed30 *work = &data_ov004_021bed30;
     int state = work->unkC;
 
     if (state == 1) {

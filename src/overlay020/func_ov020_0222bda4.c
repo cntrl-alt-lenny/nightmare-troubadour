@@ -5,7 +5,7 @@ typedef struct {
     int pad4[3];
 } Unk_0227c568;
 
-extern Ov020_0227c560 data_ov020_0227c560[];
+extern const Ov020_0227c560 data_ov020_0227c560[];
 extern Unk_0227c568 data_ov020_0227c568[];
 
 int func_ov020_0222bda4(int player, int card) {

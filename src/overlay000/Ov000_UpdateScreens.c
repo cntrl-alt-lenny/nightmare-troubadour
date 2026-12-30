@@ -1,7 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
+#include "game/ov000_shared.h"
 
 #define REG_DISPCNT (*(volatile u32 *)0x04000000)
 #define REG_BLDCNT (*(volatile u16 *)0x04000050)
@@ -12,53 +9,14 @@ typedef int s32;
 
 #define PLANES_MASK 0x1f00
 
-typedef struct {
-    u16 left;
-    u16 top;
-    u16 right;
-    u16 bottom;
-} ScreenRect;
-
-typedef struct {
-    u32 inside : 5;
-    u32 changed : 1;
-} WindowPlanes;
-
-typedef struct {
-    ScreenRect rect;
-    WindowPlanes planes;
-} ScreenWindow;
-
-typedef struct {
-    u32 blendFirst : 8;
-    u32 blendSecond : 8;
-    u32 blendChanged : 1;
-    u32 firstWeight : 5;
-    u32 secondWeight : 5;
-    u32 lastWeights : 10;
-    u32 unk4_10 : 22;
-    u32 brightPlanes : 8;
-    u32 brightChanged : 1;
-    s32 brightness : 6;
-    s32 lastBrightness : 6;
-    u8 planes;
-    u8 lastPlanes;
-    ScreenWindow windows[2];
-    u32 windowMode : 3;
-    u32 lastWindowMode : 3;
-    u32 outside : 5;
-} Ov000Screen;
-
-extern Ov000Screen gOv000_Screens[];
+extern Ov000Screens gOv000_Screens;
 
 extern void Ov000_UpdateFade(void);
-extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness);
-extern void G2x_SetBlendAlpha_(volatile unsigned short *reg, int planes1, int planes2, int weight1, int weight2);
 extern void Ov000_WriteScreenWindow(int screen, int window, int inside, int outside);
 extern void func_ov000_021b7f04(int screen, int mode);
 
 void Ov000_UpdateScreens(void) {
-    Ov000Screen *screen = gOv000_Screens;
+    Ov000Screen *screen = gOv000_Screens.screens;
     int i, j;
 
     Ov000_UpdateFade();
@@ -142,7 +100,7 @@ void Ov000_UpdateScreens(void) {
         }
 
         for (j = 0; j < 2; j++) {
-            WindowPlanes *window = &screen->windows[j].planes;
+            Ov000WindowPlanes *window = &screen->windows[j].planes;
 
             if (window->changed) {
                 Ov000_WriteScreenWindow(i, j, window->inside, screen->outside);

@@ -1,12 +1,7 @@
 #include "game/ov005_shared.h"
 #include "game/script_player.h"
 
-typedef struct {
-    char pad0[0x1b0];
-    int unk1b0[6];
-} UnkData;
-
-extern UnkData data_ov005_021c087c;
+extern Ov005_021c087c data_ov005_021c087c;
 extern char data_ov005_021c07ec[];
 extern int sprintf(char *dst, const char *fmt, ...);
 

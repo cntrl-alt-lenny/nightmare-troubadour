@@ -1,17 +1,6 @@
 #include "game/ov020_battle.h"
 #include "game/ov020_command.h"
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 8;
-    u32 unk0_21 : 1;
-    u32 unk0_22 : 10;
-    u32 pad4;
-    int unk8;
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
+#include "game/ov020_shared.h"
 
 typedef union {
     struct {
@@ -34,10 +23,10 @@ typedef struct {
     u32 unkF9C;
 } Unk_0228104c;
 
-extern Unk_021ca8b8 data_ov020_0227f9c0[];
+extern Ov020_0227f9c0 data_ov020_0227f9c0[];
 extern Unk_0227f96c data_ov020_0227f96c[];
 extern Unk_0228104c data_ov020_0228104c;
-extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
+extern Ov020_0227f9c0 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern void func_ov020_021bd830(int player, int slot);
 extern void Ov020_CopyDuelBytes(void *destination, const void *source, u32 size);
@@ -61,14 +50,14 @@ void func_ov020_021ca8e0(void) {
         to.index = 0xff;
         to.unk0_15 = from.unk0_15;
         to.unk0_14 = from.unk0_14;
-        Ov020_StartScreenCommand(0x19, func_ov020_021ca8b8(player, slot)->unk0, from.raw, to.raw);
+        Ov020_StartScreenCommand(0x19, func_ov020_021ca8b8(player, slot)->id, from.raw, to.raw);
         gOv020_CommandQueue.step++;
         return;
     case 1:
         func_ov020_021bd830(player, slot);
-        Ov020_CopyDuelBytes(&data_ov020_0227f9c0[index], func_ov020_021ca8b8(player, slot), sizeof(Unk_021ca8b8));
+        Ov020_CopyDuelBytes(&data_ov020_0227f9c0[index], func_ov020_021ca8b8(player, slot), sizeof(Ov020_0227f9c0));
         data_ov020_0227f9c0[index].unk0_21 = data_ov020_0227f96c[gOv020_Battle.player ^ index].unk0;
-        func_ov020_021bbe28(func_ov020_021ca8b8(player, slot), sizeof(Unk_021ca8b8));
+        func_ov020_021bbe28(func_ov020_021ca8b8(player, slot), sizeof(Ov020_0227f9c0));
         data_ov020_0228104c.unkF9C &= ~(1 << (slot + (player << 4)));
         gOv020_CommandQueue.active = 0;
         return;

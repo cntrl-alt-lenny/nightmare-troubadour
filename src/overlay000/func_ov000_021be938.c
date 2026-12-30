@@ -1,7 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov000_shared.h"
 
-typedef struct GraphicsLoadRequest {
+typedef struct {
     void *file;
     int unk4;
     int map;
@@ -18,29 +17,16 @@ typedef struct GraphicsLoadRequest {
     u32 unk18_17 : 15;
     int unk1c;
     int unk20;
-} GraphicsLoadRequest;
+} GraphicsLoadView;
 
-typedef struct {
-    void *unk0;
-    void *unk4;
-    u8 pad8[0x14];
-    u32 unk1c_0 : 21;
-    u32 unk1c_21 : 1;
-    u32 unk1c_22 : 10;
-} Background;
-
-extern Background data_ov000_0225cf3c;
-
-extern int func_0201bafc(GraphicsLoadRequest *load);
-extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
-extern void func_02006d70(void *arg0);
+extern Ov000_0225cf3c data_ov000_0225cf3c;
 
 void func_ov000_021be938(void) {
-    Background *background = &data_ov000_0225cf3c;
-    GraphicsLoadRequest load;
+    Ov000_0225cf3c *background = &data_ov000_0225cf3c;
+    GraphicsLoadView load;
 
     if (background->unk0) {
-        func_0201bafc(&load);
+        func_0201bafc((GraphicsLoadRequest *)&load);
         load.file = background->unk0;
         load.layer = 5;
         load.unk18_0 = 0;
@@ -50,12 +36,12 @@ void func_ov000_021be938(void) {
         load.paletteOffset = 0;
         load.unk14_4 = 1;
         load.unk18_14 = 2;
-        GraphicsLoad_Run(&load);
+        GraphicsLoad_Run((GraphicsLoadRequest *)&load);
         func_02006d70(load.file);
         background->unk0 = 0;
     }
     if (background->unk1c_21 && background->unk4) {
-        func_0201bafc(&load);
+        func_0201bafc((GraphicsLoadRequest *)&load);
         load.file = background->unk4;
         load.layer = 6;
         load.unk18_0 = 0;
@@ -65,7 +51,7 @@ void func_ov000_021be938(void) {
         load.paletteOffset = 0x200;
         load.unk14_4 = 1;
         load.unk18_14 = 3;
-        GraphicsLoad_Run(&load);
+        GraphicsLoad_Run((GraphicsLoadRequest *)&load);
         background->unk1c_21 = 0;
     }
 }

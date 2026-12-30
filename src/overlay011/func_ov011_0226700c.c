@@ -1,8 +1,9 @@
 #include "game/ov011_shared.h"
+#include "game/ov000_object.h"
 
 extern Ov011_0227c6c8 data_ov011_0227c6c8;
 extern Ov011_0227d6c8 data_ov011_0227d6c8;
-extern char data_ov011_0227d0cc[];
+extern Ov000Object data_ov011_0227d0cc[];
 extern int func_ov011_02268128(void);
 extern void func_ov011_022674cc(void);
 extern void func_ov011_0226a278(Ov011_0226a278 *);

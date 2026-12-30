@@ -1,4 +1,5 @@
 #include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -11,18 +12,8 @@ typedef struct {
     u16 targets[6];
 } Ov020EffectView;
 
-typedef struct {
-    u8 pad0[0x4b0];
-    int unk4b0;
-} UnkState;
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern UnkState data_ov020_02280274;
-extern Unk_02282a4c data_ov020_02282a4c;
+extern Ov020_02280274 data_ov020_02280274;
+extern Ov020_02282a4c data_ov020_02282a4c;
 extern void Ov020_RequestTributeChoice(int player, u16 excludedLocation, int options);
 extern int Ov020_GetSlotAttack(int player, int slot);
 extern int Ov020_TributeOwnSlot(int player, int slot);
@@ -32,10 +23,10 @@ int func_ov020_0221dd64(Ov020EffectView *effect) {
     int slot;
     int attack;
 
-    switch (data_ov020_02280274.unk4b0) {
+    switch (data_ov020_02280274.choiceState) {
     case 0:
         Ov020_RequestTributeChoice(effect->player, 0xffff, 0);
-        data_ov020_02280274.unk4b0++;
+        data_ov020_02280274.choiceState++;
         return 0;
     case 1:
         player = (u8)data_ov020_02282a4c.unk6c;

@@ -1,11 +1,11 @@
 #include "game/library_objects.h"
 #include "game/ov000_shared.h"
 #include "nitro/vec.h"
+#include "game/model_matrices.h"
 
 extern Ov000_0225dcc4 data_ov000_0225dcc4;
 extern const Vec3 data_ov000_0225a428;
 extern G3dGlobal gG3dGlobal;
-extern int gG3dGlobal_ModelRotation[];
 
 extern void func_ov000_021b8c98(Ov000Unk *obj, unsigned int value);
 extern void func_ov000_021b8c80(Ov000Unk *obj, u32 value);
@@ -39,7 +39,7 @@ void func_ov000_021c7654(Ov000_021c7654 *arg0, int x, int y, int unused) {
         pos.x = x << 12;
         pos.y = y << 12;
         func_02042168((struct MtxFx33 *)rotation, 0xfc2, -0x2c7);
-        MI_Copy36B(rotation, gG3dGlobal_ModelRotation);
+        MI_Copy36B(rotation, &gG3dGlobal_ModelRotation);
         gG3dGlobal.flags &= ~0xa4;
         func_02037754(&scale);
         func_0203777c(&pos);

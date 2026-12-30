@@ -1,6 +1,6 @@
 #include "game/ov001_shared.h"
 
-extern void func_ov001_02261428(int *a, int b, int c, Ov001_02261428 *d, void *size);
+extern void func_ov001_02261428(void *a, int b, int c, Ov001_02261428 *d, Ov001_02261428_2 *size);
 
 void func_ov001_022613e8(int *a, int b, int c) {
     Ov001_02261428 range;

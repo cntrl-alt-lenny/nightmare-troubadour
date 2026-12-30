@@ -1,4 +1,5 @@
 #include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -12,13 +13,8 @@ typedef struct {
     u16 targets[6];
 } Ov020EffectView;
 
-typedef struct {
-    u8 pad0[0x4b0];
-    int choiceState;
-} UnkState;
-
 extern int gOv020_PlayerTypes[];
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern int func_ov020_0224e4dc(Ov020Effect *effect, Ov020Effect *previous, int card);
 extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_0222c53c(int (*filter)(Ov020Effect *effect, int player, int slot));

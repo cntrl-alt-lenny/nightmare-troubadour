@@ -336,4 +336,9 @@ typedef struct Ov011_0227aa78 {
     int unkc30;
 } Ov011_0227aa78;                   /* 0xc34 bytes */
 
+/* data_ov011_0227b6b0 */
+typedef struct Ov011_0227b6b0 {
+    int unk0;
+} Ov011_0227b6b0;
+
 #endif /* GAME_OV011_SHARED_H_ */

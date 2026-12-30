@@ -1,11 +1,12 @@
 #include "game/ov000_core.h"
 #include "game/ov017_shared.h"
 #include "game/scene2d.h"
+#include "game/ov000_shared.h"
 
 struct SoundEntry;
 
 extern Ov017_02260770 data_ov017_02260770;
-extern char data_ov017_0226097c[];
+extern Ov000_02279324 data_ov017_0226097c;
 
 extern int func_ov017_0225ed18(void);
 extern int func_ov000_021b6bc8(void *);
@@ -16,7 +17,7 @@ extern int func_ov000_021b6458(Ov000Button *self);
 void func_ov017_0225f71c(int force) {
     Ov017_02260770 *state = &data_ov017_02260770;
     int row = func_ov017_0225ed18();
-    int first = func_ov000_021b6bc8(data_ov017_0226097c);
+    int first = func_ov000_021b6bc8(&data_ov017_0226097c);
     int scrolled = 0;
     int moved = 0;
 

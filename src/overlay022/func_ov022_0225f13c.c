@@ -2,11 +2,11 @@
 #include "game/ov022_shared.h"
 #include "nitro/vec.h"
 #include "game/ov000_shared.h"
+#include "game/model_matrices.h"
 
 extern const Vec3 data_ov022_02267ac4;
 extern const Vec3 data_ov022_02267ad0;
 extern G3dGlobal gG3dGlobal;
-extern int gG3dGlobal_ModelRotation[];
 
 struct MtxFx33;
 extern void func_02042168(struct MtxFx33 *mtx, int sin, int cos);
@@ -29,7 +29,7 @@ void func_ov022_0225f13c(Ov022_0225f13c *arg0, int x, int y, u32 frame)
         pos.x = x << 12;
         pos.y = y << 12;
         func_02042168((struct MtxFx33 *)rotation, 0x1000, 0);
-        MI_Copy36B(rotation, gG3dGlobal_ModelRotation);
+        MI_Copy36B(rotation, &gG3dGlobal_ModelRotation);
         gG3dGlobal.flags &= ~0xa4;
         func_02037754(&scale);
         func_0203777c(&pos);

@@ -1,16 +1,13 @@
 #include "game/main_shared.h"
 #include "game/card_text.h"
+#include "game/ov011_shared.h"
 
 typedef struct {
     int unk0;
     int unk4;
 } CardTextStateView;
 
-typedef struct {
-    int unk0;
-} UnkStruct_0227b6b0;
-
-extern UnkStruct_0227b6b0 data_ov011_0227b6b0;
+extern Ov011_0227b6b0 data_ov011_0227b6b0;
 extern HeapInfo data_02096f64;
 extern Main_02094c60 data_02094c60;
 
@@ -21,11 +18,9 @@ extern void NNS_FndFreeToExpHeap(char *o, int p);
 extern void func_02028c58(int card);
 extern void func_02028be4(void);
 extern BOOL func_02027ef0(void);
-extern void Ov000_ShowPlanes(int screen, int planes);
-extern void Ov000_HidePlanes(int screen, int planes);
 
 void func_ov011_022662f4(void) {
-    UnkStruct_0227b6b0 *self = &data_ov011_0227b6b0;
+    Ov011_0227b6b0 *self = &data_ov011_0227b6b0;
     int card;
     void *map;
 

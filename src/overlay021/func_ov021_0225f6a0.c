@@ -1,6 +1,7 @@
 #include "game/library_objects.h"
 #include "nitro/vec.h"
 #include "game/ov000_shared.h"
+#include "game/model_matrices.h"
 
 typedef struct {
     int unk0;
@@ -28,7 +29,6 @@ typedef struct {
 
 extern const Vec3 data_ov021_022620c0;
 extern G3dGlobal gG3dGlobal;
-extern int gG3dGlobal_ModelRotation[];
 
 struct MtxFx33;
 extern void func_020421a0(struct MtxFx33 *mtx, int sin, int cos);
@@ -51,7 +51,7 @@ void func_ov021_0225f6a0(Unk_0225f6a0 *arg0, int x, int y, int frame, int flippe
         pos.x = x << 12;
         pos.y = y << 12;
         func_020421a0((struct MtxFx33 *)rotation, 0, flipped ? -0x1000 : 0x1000);
-        MI_Copy36B((const void *)rotation, (void *)gG3dGlobal_ModelRotation);
+        MI_Copy36B((const void *)rotation, (void *)&gG3dGlobal_ModelRotation);
         gG3dGlobal.flags &= ~0xa4;
         func_02037754(&scale);
         func_0203777c(&pos);

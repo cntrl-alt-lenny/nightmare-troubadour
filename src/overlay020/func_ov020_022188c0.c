@@ -1,5 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -9,17 +8,7 @@ typedef struct {
     u32 unk0_29 : 3;
 } UnkCard;
 
-typedef struct {
-    u8 pad0[0x594];
-    int unk594;
-    u32 unk598;
-    int unk59C;
-    int unk5A0;
-    int unk5A4[3];
-    int unk5B0[3];
-} UnkState;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern int Card_GetFrame(int id);
 extern int Ov020_IsCardProhibited(int cardId, int copy);
 extern int func_ov020_02218e3c(int fusionId);
@@ -46,7 +35,7 @@ int func_ov020_022188c0(int player, int fusionId) {
         return 0;
     }
     func_ov020_02218de4();
-    for (i = 0; i < data_ov020_02280274.unk598; i++) {
+    for (i = 0; i < (u32)data_ov020_02280274.unk598; i++) {
         card = func_ov020_022189dc(player);
         if (card == 0) {
             return 0;

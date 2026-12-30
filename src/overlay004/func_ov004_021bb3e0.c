@@ -2,8 +2,8 @@
 
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
 
-extern char data_ov004_021bed30[];
-extern char data_ov004_021beda4[];
+extern Ov004_021bed30 data_ov004_021bed30;
+extern Ov004_021bdaa8 data_ov004_021beda4;
 extern Ov004_021bedd4 data_ov004_021bedd4;
 extern u32 data_02067c84;
 extern u32 data_02093e54;
@@ -21,13 +21,13 @@ int func_ov004_021bb3e0(void) {
     int first;
     int second;
 
-    first = func_ov004_021bcea4((Ov004_021bb7d0 *)data_ov004_021bed30);
-    second = func_ov004_021bda0c((Ov004_021bd310 *)data_ov004_021beda4);
+    first = func_ov004_021bcea4((Ov004_021bb7d0 *)&data_ov004_021bed30);
+    second = func_ov004_021bda0c((Ov004_021bd310 *)&data_ov004_021beda4);
     func_ov004_021bdb74(&data_ov004_021bedd4);
     ScriptPlayer_Update();
     func_0200b2dc();
-    func_ov004_021bce9c(data_ov004_021bed30);
-    func_ov004_021bda04(data_ov004_021beda4);
+    func_ov004_021bce9c(&data_ov004_021bed30);
+    func_ov004_021bda04(&data_ov004_021beda4);
     func_ov004_021bdb44(&data_ov004_021bedd4);
     ScriptPlayer_Draw();
     func_0200aec4();

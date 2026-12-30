@@ -3,7 +3,7 @@
 
 extern char data_02088100[];
 extern const char data_ov003_021b9990[];
-extern char data_ov003_021bb224[];
+extern Ov003_021bb224 data_ov003_021bb224;
 
 extern Script *func_0201f130(void *entry);
 extern int func_020202b8(int index, char *text);
@@ -57,6 +57,6 @@ int func_ov003_021b6be8(Ov003_021b6be8 *self) {
         }
     }
 
-    func_ov003_021b7b0c((Ov003_021bb224 *)data_ov003_021bb224, self->unkC[(self->unkB04 + self->unkB00) * 10 + self->unkAFC].unk20);
+    func_ov003_021b7b0c((Ov003_021bb224 *)&data_ov003_021bb224, self->unkC[(self->unkB04 + self->unkB00) * 10 + self->unkAFC].unk20);
     return 1;
 }

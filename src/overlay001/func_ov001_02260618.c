@@ -2,24 +2,10 @@
 #include "game/ov000_shared.h"
 #include "game/ov001_shared.h"
 
-typedef struct {
-    int unk0;
-    char pad4[0x184];
-    Ov000_02279324 unk188;
-    char pad196[0xa1d2];
-    int unka368;
-    int unka36c;
-    int unka370;
-    char pada374[0x1b10];
-    unsigned int unkbe84;
-    char padbe88[0x10];
-    unsigned int unkbe98;
-} UnkOv001;
-
 struct SoundEntry;
 
 extern Ov001_022661e8 data_ov001_022661e8;
-extern UnkOv001 data_ov001_022631e8;
+extern Ov001_022631e8 data_ov001_022631e8;
 extern Ov000_02279324 data_ov001_02263370;
 extern Main_02094c60 data_02094c60;
 
@@ -29,7 +15,7 @@ extern int func_ov000_021b6bc8(void *list);
 extern void func_ov000_021b6bc0(void *list, int value);
 
 void func_ov001_02260618(void) {
-    UnkOv001 *work = &data_ov001_022631e8;
+    Ov001_022631e8 *work = &data_ov001_022631e8;
     Ov000_02279324 *bar = &data_ov001_02263370;
     unsigned int index;
 

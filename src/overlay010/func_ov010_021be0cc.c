@@ -9,7 +9,7 @@ typedef struct {
 
 extern HeapInfo data_02096f64;
 extern char data_0208edc0[];
-extern char data_ov010_021c0870[];
+extern Ov010_021bf204 data_ov010_021c0870;
 extern char data_ov010_021c0844[];
 extern Ov003ScrollBar data_ov003_021bb310;
 extern RectTable data_ov010_021bfa60;
@@ -76,12 +76,12 @@ int func_ov010_021be0cc(Ov010_021bbeb0 *self) {
         func_020202b8(i + 2, text);
     }
     index = self->unk18 + self->unk14;
-    func_ov010_021bf28c(data_ov010_021c0870, self->unkac[index]);
-    func_ov010_021bf280(data_ov010_021c0870, self->unk108[index]);
-    func_ov010_021bf274(data_ov010_021c0870, self->unk50[index] <= 0 ? 1 : 0);
-    func_ov010_021bf2dc(data_ov010_021c0870, self->unk50[index] > 0 ? 1 : 0);
-    func_ov010_021bf370((Ov010_021bf204 *)data_ov010_021c0870, self->unk50[index]);
-    func_ov010_021bf35c(data_ov010_021c0870, 0);
+    func_ov010_021bf28c(&data_ov010_021c0870, self->unkac[index]);
+    func_ov010_021bf280(&data_ov010_021c0870, self->unk108[index]);
+    func_ov010_021bf274(&data_ov010_021c0870, self->unk50[index] <= 0 ? 1 : 0);
+    func_ov010_021bf2dc(&data_ov010_021c0870, self->unk50[index] > 0 ? 1 : 0);
+    func_ov010_021bf370((Ov010_021bf204 *)&data_ov010_021c0870, self->unk50[index]);
+    func_ov010_021bf35c(&data_ov010_021c0870, 0);
     func_ov010_021beb20(data_ov010_021c0844, 0);
     self->unk3c = 1;
     if (self->unk40 != 0) {

@@ -89,4 +89,10 @@ typedef struct Ov005_021bbba8 {
     int unk208;
 } Ov005_021bbba8;                   /* 0x20c bytes */
 
+/* data_ov005_021c087c */
+typedef struct Ov005_021c087c {
+    char pad0[0x1b0];
+    int unk1b0[6];
+} Ov005_021c087c;
+
 #endif /* GAME_OV005_SHARED_H_ */

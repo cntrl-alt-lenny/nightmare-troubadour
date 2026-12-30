@@ -1,4 +1,5 @@
 #include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -12,19 +13,9 @@ typedef struct {
     u16 targets[6];
 } Ov020EffectView;
 
-typedef struct {
-    char pad0[0x4b0];
-    int choiceState;
-} UnkState;
-
-typedef struct {
-    char pad0[0xa04];
-    int unkA04;
-} Unk_0228204c;
-
 extern int gOv020_PlayerTypes[];
-extern UnkState data_ov020_02280274;
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020_02280274 data_ov020_02280274;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern void func_ov020_021b88fc(int text, int first, int second, int third, int fourth, u32 flags);
 extern void Ov020_RequestCardListChoice(int player, int effectId, int value);
@@ -43,8 +34,8 @@ int Ov020_ChooseMooyanCurry(Ov020EffectView *effect) {
         data_ov020_02280274.choiceState++;
         return 0;
     case 1:
-        Ov020_AppendEffectChoice((Ov020Effect *)effect, player ^ data_ov020_0228204c.unkA04);
-        Ov020_RequestCardListChoice(1 - effect->player, effect->id, data_ov020_0228204c.unkA04);
+        Ov020_AppendEffectChoice((Ov020Effect *)effect, player ^ data_ov020_0228204c.dialogResult);
+        Ov020_RequestCardListChoice(1 - effect->player, effect->id, data_ov020_0228204c.dialogResult);
         data_ov020_02280274.choiceState++;
         return 0;
     }

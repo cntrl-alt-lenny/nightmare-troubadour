@@ -1,5 +1,6 @@
 #include "game/ov020_effect.h"
 #include "game/ov020_card_word.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -24,12 +25,7 @@ typedef struct {
     u32 unk0_29 : 3;
 } Ov020CardWordView;
 
-typedef struct {
-    char pad0[0x4b0];
-    int choiceState;
-} UnkState;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void func_ov020_021b8a00(int player, int text);

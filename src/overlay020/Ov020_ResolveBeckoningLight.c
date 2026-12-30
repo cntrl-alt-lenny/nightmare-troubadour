@@ -6,14 +6,9 @@ typedef struct {
     char pad4[0x7c8];
 } UnkCount;
 
-typedef struct {
-    char pad0[0xa04];
-    u32 unkA04;
-} Unk_0228204c;
-
 extern Ov020_02280274 data_ov020_02280274;
 extern UnkCount data_ov020_02281058[];
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern void func_ov020_021d5394(int player, int handIndex, int opposing);
 extern void func_ov020_021b9ef0(int player, int mode, int card, int filter);
@@ -42,7 +37,7 @@ int Ov020_ResolveBeckoningLight(Ov020_021d4b3c *effect) {
         data_ov020_02280274.targetIndex = 0;
         return 0x7d;
     case 0x7d:
-        if (data_ov020_02280274.targetIndex < data_ov020_0228204c.unkA04) {
+        if (data_ov020_02280274.targetIndex < (u32)data_ov020_0228204c.dialogResult) {
             func_ov020_021d4b3c(effect, effect->player,
                                 func_ov020_021b9a04(data_ov020_02280274.targetIndex + 1));
             data_ov020_02280274.targetIndex++;

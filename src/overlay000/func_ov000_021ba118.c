@@ -1,9 +1,9 @@
 #include "game/ov000_object.h"
 #include "game/library_objects.h"
 #include "nitro/vec.h"
+#include "game/model_matrices.h"
 
 extern G3dGlobal gG3dGlobal;
-extern int gG3dGlobal_ModelRotation[];
 extern void func_02037754(Vec3 *);
 extern void func_0203777c(Vec3 *);
 extern void MI_Copy36B(const void *, void *);
@@ -24,7 +24,7 @@ void func_ov000_021ba118(Ov000Object *obj)
     pos.z = obj->unk6c;
     func_02037754(&scale);
     func_0203777c(&pos);
-    MI_Copy36B(obj->unk70, gG3dGlobal_ModelRotation);
+    MI_Copy36B(obj->unk70, &gG3dGlobal_ModelRotation);
     gG3dGlobal.flags &= ~0xa4;
     NNS_G3dGlbFlushP();
     NNS_G3dGeFlushBuffer();
