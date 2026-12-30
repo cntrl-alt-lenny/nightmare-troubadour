@@ -410,7 +410,19 @@ LAYOUT |= {
 SHARED = "include/game/shared_scene.h"
 LAYOUT |= {
     # Labels of this game stand at each of these places; the steps of eleven scenes count at 0xb54.
+    # The first words are those that the interrupt handler 02006a34 and the main loop 0200683c read and write.
     SHARED: fields(
+        ("    int creditsByPassword;          /* the password scene started the credits, they return to it */\n"
+         "    int searchPlace;                /* 0x28: where Array_FindSorted stopped, or what it found */\n"
+         "    int vblanks;                   /* 0x2c: since the main loop last woke */\n"
+         "    int extraFrames;                /* 0x30: to catch up after a slow frame */\n"
+         "    int version;                    /* of the game; 0 is the Japanese one */\n    int frame;                      /* 0x38: counts all the time */\n",
+         "    int vblanks;                    /* 0x24: since the main loop last woke */\n"
+         "    int extraFrames;                /* 0x28: to catch up after a slow frame */\n    int frame;                      /* 0x2c: counts all the time */\n"),
+        ("/* 0x40: more of the same */", "/* 0x34: more of the same */"), ("    int unk044; ", "    int unk038; "),
+        ("/* 0x48: the map takes the player there */", "/* 0x3c: the map takes the player there */"), ("    char pad04c[0xab4];",
+         # Three names of GX without a place here; the union keeps the GX files that use them compiling.
+         "    union { char pad040[0xac0]; int version, creditsByPassword, searchPlace; };"),
         ("    Keys keys;                      /* 0xb00 */\n    char padb60[4];\n    int mode;                       /* 0xb64: index in the scene table */\n",
          "    union { Keys keys; char padb00[0x4c]; }; /* 0xb00 */\n    int mode;\n"),
         ("/* 0xb6c: of the scene that runs */", "/* 0xb54: of the scene that runs */"),
@@ -469,6 +481,75 @@ LAYOUT[H + "player_fields.h"] = then(LAYOUT.get(H + "player_fields.h", lambda t:
 LAYOUT[H + "chain_state.h"] = then(LAYOUT[H + "chain_state.h"], fields(
     ("    union { int materialCodes[5], materialBySlot[5]; };\n", "    union { int materialCodes[5], materialBySlot[5]; };\n    int unk5b8;\n"),
     ("/* 0x5b8 bytes, cleared", "/* 0x5bc bytes, cleared")))
+# Members that only this game's own functions prove. A GX name in a union stands for a member that is elsewhere here: it
+# keeps the GX sources that use it compiling, and goes with the unused members.
+LAYOUT[H + "chain_state.h"] = then(LAYOUT[H + "chain_state.h"], fields(
+    ("    int building;                   /* 0x490 */\n    int buildState;\n", ""),
+    ("        u32 start;  ", "        int unk494;\n        u32 start;  "),
+    ("    u32 pendingCount;\n", "    u32 pendingCount;\n    int building;                   /* 0x48c: not 0 while effects join the chain */\n    int buildState;\n"),
+    ("    int fusionId;                   /* 0x590 */\n    int fusionCopy;\n    union { int summonValue598; u32 required; };\n",
+     "    union { int unk590, fusionCopy; };\n    int fusionId;                   /* 0x594 */\n    union { int materialCount, summonValue598; u32 required; }; /* how many cards the fusion takes */\n"),
+    ("    int blockSubstitutes;\n    union { int materialCodes[5], materialBySlot[5]; };\n    int unk5b8;\n",
+     "    int blockSubstitutes;           /* 0x5a0: one of the chosen cards already is a substitute */\n"
+     "    union { int materialCodes[3], materialBySlot[3]; }; /* 0x5a4: what is still needed */\n"
+     "    int chosenCopies[3];            /* 0x5b0: index * 2 + player */\n")))
+LAYOUT[H + "duel.h"] = then(LAYOUT[H + "duel.h"], fields(
+    ("    int winner;                     /* 0x19bc */\n    int duelKind;                   /* 0x19c0: 3 for a puzzle */\n"
+     "    int lethalCard;                 /* 0x19c4: id of the card that took the last life points */\n",
+     "    union { int unk19bc, lethalCard; };\n    int winner;                     /* 0x19c0: 1 this player, 2 the other one, 3 nobody */\n"
+     "    union { int puzzle, duelKind; }; /* 0x19c4: 1 in a duel from a puzzle script */\n"),
+    ("extern Ov002Duel gOv002_Duel;\n", "extern Ov002Duel gOv002_Duel;\nextern Ov002Node data_ov020_022821f4[]; /* gOv002_Duel.nodes */\nextern Ov002CardRecord data_ov020_02281ff4[]; /* gOv002_Duel.records */\n")))
+LAYOUT[H + "turn_view.h"] = then(LAYOUT[H + "turn_view.h"], fields(
+    ("    int phase;\n", "    u32 phase;\n"),
+    ("    int winner;\n    int duelKind;\n    int lethalCard;\n", "    union { int unk9bc, lethalCard; };\n    int winner;                     /* 0x9c0 */\n    union { int puzzle, duelKind; };\n"),
+    ("    char pad9f0[12];", "    int battleStepState;            /* 0x9f0 */\n    char pad9f4[8];"), ("    char pada38[4];", "    int actionSlot;                 /* 0xa38 */")))
+LAYOUT[H + "player.h"] = then(LAYOUT[H + "player.h"], fields(
+    ("    int failedDraw;                 /* 0x020: tried to draw from an empty deck */\n    char pad24[4];\n"
+     "    int matchWinCard;               /* 0x028: lethal direct attack, checked for result 8 */\n"
+     "    int result;                     /* 0x02c: how the player won */\n",
+     "    int failedDraw;                 /* 0x020: tried to draw from an empty deck */\n    int unk24;\n    union { int unk28, matchWinCard; };\n    union { int unk2c, result; };\n")))
+# func_0201bafc clears 0x24 bytes, func_0201b54c reads the palette size at 0x1c and func_0201ad74 the area at 0x20 to 0x23.
+LAYOUT["include/game/background_load.h"] = fields(
+    ("    unsigned int width : 8;                  /* 32, set by GraphicsLoad_Init */\n    unsigned int height : 8;\n    unsigned int : 16;\n", ""),
+    ("    int paletteBytes;           /* zero", "    int paletteBytes;           /* 0x1c: zero"), ("/* 0x28 bytes */", "/* 0x24 bytes */"))
+
+
+def save(t: str) -> str:
+    """Scene_Push has the scene stack at 0x548, and eleven files read the language of the name right behind it."""
+    old = "        SavedSystem system;         /* 0x00c */\n"
+    if old not in t:
+        raise ValueError("save.h: no system")
+    t = t.replace(old, "        char pad00c[0x4bc];\n")
+    at = lambda m: f"/* 0x{int(m[1], 16) - 0x470:x}{m[2]}" if int(m[1], 16) < 0xb00 else f"/*{m[2].removeprefix(':')}"
+    old = "        u32 language : 3, duelLayout : 2, : 27;\n"
+    if old not in t:
+        raise ValueError("save.h: no language")
+    t = t.replace(old, "        union {\n            struct { u32 language : 3, duelLayout : 2, : 27; };\n            struct { u32 : 3, unk4_3 : 1, unk4_4 : 1, : 27; };\n        };\n")
+    t = t.replace("u8 nameLanguage : 3, : 5;", "u8 nameLanguage : 3, unk5cc_3 : 3, : 2;")
+    head, tail = t.split("SceneStack sceneStack;", 1)
+    tail = re.sub(r" */\* *\*/", "", re.sub(r"/\* 0x([0-9a-f]{3,4})\b(:?)", at, tail))
+    tail = re.sub(r"/\* Check the structured view.*?#undef CHECK_SAVE_OFFSET\n", "", tail.replace("    };\n} Save;", "        SavedSystem system;\n    };\n} Save;"), flags=re.S)
+    return head + "SceneStack sceneStack;" + tail.replace("typedef char SaveSizeCheck[sizeof(Save) == 0x1b0c ? 1 : -1];\n", "").replace("} Save;                             /* bytes */\n",
+                                                                       "} Save; /* 0xc94 bytes: func_020081c4 clears that many */\n#define SAVE_OFFSET(member) ((u32)&((Save *)0)->member)\n")
+
+
+LAYOUT["include/game/save.h"] = save
+LAYOUT["include/game/ov000_story.h"] = then(LAYOUT.get("include/game/ov000_story.h", lambda t: t), fields(  # as Ov000_UpdateScreens reads them
+    ("    u32 blendFirst : 7, blendSecond : 7;    /* planes */\n    u32 blendChanged : 1;\n"
+     "    u32 weightsChanged : 1;         /* set and cleared, never read */\n    u32 firstWeight : 5, secondWeight : 5, : 6;\n",
+     "    u32 blendFirst : 8, blendSecond : 8;    /* planes */\n    u32 blendChanged : 1;\n    u32 firstWeight : 5, secondWeight : 5, : 5;\n"),
+    ("    u32 wholeScreen : 1;            /* bright: all planes */\n", ""), ("    u32 : 10;\n    u32 planes : 8", "    u32 : 11;\n    u32 planes : 8"),
+    ("} Script;", "} StoryScript;"), ("extern Script gOv000_Script;", "extern StoryScript gOv000_Script;")))  # Script is the record of script_player.h
+
+
+A = "src/overlay000/Ov000_"  # without the members that this game does not have
+LAYOUT[A + "AddBrightPlanes.c"] = fields(
+    ("    if (all == PLANES_AND_BACKDROP) {\n        gOv000_Screens.states[screen].wholeScreen = 1;\n    }\n", ""))
+LAYOUT[A + "RemoveBrightPlanes.c"] = fields(
+    ("    if (rest != PLANES_AND_BACKDROP) {\n        gOv000_Screens.states[screen].wholeScreen = 0;\n    }\n", ""))
+LAYOUT[A + "SetBlendWeights.c"] = fields(("    gOv000_Screens.states[screen].weightsChanged = 1;\n", ""))
+
+
 MESSAGES = {"MSG_CHOOSE_MATERIAL_COUNT": "MSG_000C", "MSG_VIEW_HAND": "MSG_0106", "MSG_ASK_SEND": "MSG_0142", "MSG_MOVE_ZONE": "MSG_0145",
             "MSG_ACTIVATE_FROM_HAND": "MSG_0148", "MSG_ACTIVATE_IN_GRAVE": "MSG_0149"}
 
@@ -480,6 +561,7 @@ def duel_file(rel: str, t: str) -> str:
 
 def shared_words(rel: str, t: str) -> str:
     """Three words of gSharedState without a real name; the number is where they are."""
+    t = t.replace("gSharedState.unk044", "gSharedState.unk038")
     return re.sub(r"\bunkb(68|74|78)\b", lambda m: f"unkb{int(m[1], 16) - 0x18:02x}", t) if "gSharedState" in t else t
 
 

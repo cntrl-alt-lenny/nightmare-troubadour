@@ -15,20 +15,32 @@ Columns: func, args, returns, confidence, note.
            A word is r0, r1, r2, r3, then the stack: a 64-bit argument is two, and so is the hidden
            address through which a function returns a structure (one word, the first).
   returns  value (r0), value64 (r0 and r1), void, or "?"
-  confidence  of the arguments, then of the result: proven, likely or unknown
+  confidence  of the arguments, then of the result: strong, likely or unknown (see below)
   note     p1, p2 .. "pointer arguments"; rp "the result is a pointer"; max=n "a caller leaves
-           the register of argument n+1 undefined, so there are at most n"; dots "a variable list follows these arguments"
+           the register of argument n+1 undefined, so there are at most n"; dots "a variable list follows these
+           arguments"; continuation "it is returned to through lr, not called: its registers are no arguments"
 
 How it is known. Every register carries, along every path, the place that wrote it last, separately
 for each state of the flags, so `moveq`/`movne` pairs count as one assignment. Then:
-  * an argument is what is read before it is written, or what reaches the same register of a call
-    whose target needs it (repeated until nothing changes). Pushing a register is no read;
-  * a value that a caller puts into r0-r3 and that nothing but the call can use is an argument too,
-    also if the function ignores it: the compiler never leaves a dead assignment behind;
-  * a result is proven where a caller reads r0 after the call, gives it to a call that needs it, or
-    returns it to a caller that does, and the function sets r0 on every path; also where a function
-    assigns r0 and nothing but the return can use it;
+  * an argument is what the function reads before it writes it, or what reaches the same register of
+    a call whose target needs it (repeated until nothing changes). Pushing a register is no read;
+  * a value that a caller puts into r0-r3 and that nothing but the call can use speaks for an argument
+    too, also if the function ignores it: the compiler never leaves a dead assignment behind;
+  * a result is what a caller reads from r0 after the call, gives to a call that needs it, or returns
+    to a caller that does; also what a function puts into r0 when nothing but the return can use it;
   * "void" is only ever likely: nobody uses r0 and one path leaves it as it came.
+
+What "strong" rests on. It is no proof, for machine code does not hold the declaration:
+  * arguments: the function itself, or one it calls, reads them; or two functions that call it each
+    compute one (not load it) for this call alone;
+  * result: a caller uses it and the function sets r0 on every path; or the function computes it (no
+    load) for nothing but the return;
+  * 64 bits: a caller uses r1 as well, and the function sets it on every path.
+Everything else is likely. What can still fool "strong": assembly written by hand, which obeys no
+calling convention; a function that reads a register it was never given (the original has a mistake
+in it); a call whose target was read wrongly. What is never called strong because it looks the same
+as something else: a load that nothing uses (a discarded read of a volatile object), the address one
+past a local array (the same as that of the first stack argument), a number such as 0x04000000.
 Calls through pointers have no known target: what reaches them says nothing for certain.
 """
 from __future__ import annotations
@@ -89,6 +101,7 @@ class Body(NamedTuple):
     """What the code of one function shows by itself."""
     reads: frozenset[int]  # arguments 0-3 it reads
     stack: int  # words of stack arguments it reads
+    beyond: int  # the same with the addresses it only forms: that one may be the end of a local array
     dots: int  # arguments before the `...`; 0: it takes no variable list
     sites: tuple[Site, ...]
     returns: tuple[tuple[dict, dict], ...]  # r0 and r1 at each return
@@ -97,10 +110,12 @@ class Body(NamedTuple):
     deref: frozenset[int]  # roots used as an address: -1..-4 arguments, call results
     odd: str = ""
     index: frozenset[int] = frozenset()  # roots used as the number of an element: no address, or not always one
+    loaded: frozenset[int] = frozenset()  # those of `lone` that are loads: perhaps a volatile read whose value is thrown away
+    resumes: frozenset[str] = frozenset()  # functions that it puts into lr for somebody to return to
 
 
 class Fact(NamedTuple):
-    args: int  # proven
+    args: int  # strong, if sure_args is
     likely_args: int
     most: int | None  # no more than these, because some caller leaves the next register undefined
     returns: str  # value, value64, void or ?
@@ -124,12 +139,12 @@ class Fact(NamedTuple):
         """For people and for the agents that write drafts."""
         n = self.count()
         out = ["arguments unknown" if n == "?" else "no arguments" if n == "0" else f"{n} argument{'s' * (n != '1')}" + ", then a variable list" * self.dots]
-        if self.sure_args != "proven" and n != "?":
+        if self.sure_args != "strong" and n != "?":
             out[0] = "probably " + out[0]
         if self.pointers:
             out.append(f"argument{'s' * (len(self.pointers) > 1)} {', '.join(map(str, sorted(self.pointers)))} {'are addresses' if len(self.pointers) > 1 else 'is an address'}")
         result = {"value": "returns an address" if self.pointer_result else "returns a value", "value64": "returns 64 bits", "void": "returns nothing", "?": "result: not known"}[self.returns]
-        out.append(result if self.sure_returns == "proven" or self.returns == "?" else "probably " + result)
+        out.append(result if self.sure_returns == "strong" or self.returns == "?" else "probably " + result)
         return "; ".join(x for x in out if x != "arguments unknown" or self.returns == "?")
 
 
@@ -190,6 +205,7 @@ class Decoder:
         arm, num, o = self.arm, self.num, ins.operands
         cc = COND[ins.cc - 1] if 1 <= ins.cc <= 15 else ALL
         got, put = ins.regs_access()
+        got = [*got, *(x.shift.value for x in o if x.type == arm.ARM_OP_REG and x.shift.type >= arm.ARM_SFT_ASR_REG)]  # capstone forgets `lsl r0`
         reads = tuple(dict.fromkeys(num[r] for r in got if r in num))
         writes = tuple(dict.fromkeys(num[r] for r in put if r in num))
         if ins.writeback and o:  # capstone forgets the base of `stmdb sp!, {lr}`
@@ -221,6 +237,8 @@ class Decoder:
         if i == arm.ARM_INS_POP or i == arm.ARM_INS_LDM and regs[0] == 13 and 13 in writes:
             back = tuple(regs if i == arm.ARM_INS_POP else regs[1:])
             return Op("sp", writes=back, b=4 * len(back), **base)
+        if m[:3] in ("ldm", "stm") and regs[0] == 13 and 13 in writes:  # `ldmib sp!`: only hand-written code moves the stack like that
+            return Op("frame", writes=tuple(regs[1:]) if m[0] == "l" else (), a=15, **base)
         mem = next((x.mem for x in o if x.type == arm.ARM_OP_MEM), None)
         if mem is not None and m[:2] in ("ld", "st"):
             b = num.get(mem.base, 99)
@@ -236,7 +254,7 @@ class Decoder:
                 return Op("load" if m[0] == "l" else "store", reads=reads, writes=writes, a=13, b=off, **base)
             return Op("load" if m[0] == "l" else "store", reads=reads, writes=writes, a=b, b=off, sure=sure, index=num[mem.index] if mem.index and o[-1].shift.value else -1, **base)
         if m[:3] in ("ldm", "stm"):
-            return Op("load" if m[0] == "l" else "store", reads=reads, writes=writes, a=regs[0], b=0, sure=True, **base)
+            return Op("load" if m[0] == "l" else "store", reads=reads, writes=writes, a=regs[0], b={"ib": 4, "da": 4 - 4 * len(regs[1:]), "db": -4 * len(regs[1:])}.get(m[3:5], 0), sure=True, **base)
         if i in (arm.ARM_INS_ADD, arm.ARM_INS_SUB) and not (flags and not thumb) and o[-1].type == arm.ARM_OP_IMM:
             src = regs[1] if len(regs) > 1 else regs[0]
             n = o[-1].imm if i == arm.ARM_INS_ADD else -o[-1].imm
@@ -247,15 +265,15 @@ class Decoder:
             return Op("frame", a=regs[2], b=1 if i == arm.ARM_INS_ADD else -1, **base)
         if i in (arm.ARM_INS_MOV, arm.ARM_INS_MVN) and len(o) == 2 and o[1].type == arm.ARM_OP_IMM:
             return Op("const", writes=(regs[0],), flags=flags, b=(o[1].imm if i == arm.ARM_INS_MOV else ~o[1].imm) & 0xFFFFFFFF, **base)
-        if i == arm.ARM_INS_ADD and len(o) == 3 and o[2].type == arm.ARM_OP_REG and o[2].shift.value and not flags:
+        if i == arm.ARM_INS_ADD and len(o) == 3 and o[2].type == arm.ARM_OP_REG and 0 < o[2].shift.type < arm.ARM_SFT_ASR_REG and not flags:
             return Op("add", reads=reads, writes=writes, a=regs[1], b=1 << 20, index=regs[2], **base)  # base + (index << n)
-        if i == arm.ARM_INS_MOV and len(o) == 2 and o[1].type == arm.ARM_OP_REG and not o[1].shift.value:
+        if i == arm.ARM_INS_MOV and len(o) == 2 and o[1].type == arm.ARM_OP_REG and not o[1].shift.type:
             return Op("mov", reads=(regs[1],), writes=(regs[0],), flags=flags, a=regs[1], **base)
         if i == arm.ARM_INS_MRC:  # capstone calls its register read
             return Op("plain", writes=tuple(regs[:1]), **base)
         if i == arm.ARM_INS_BIC and o[-1].type == arm.ARM_OP_IMM and o[-1].imm == 3 and not flags:
             return Op("round", reads=reads, writes=writes, **base)
-        if i == arm.ARM_INS_EOR and len(regs) == 3 and regs[1] == regs[2]:
+        if i == arm.ARM_INS_EOR and len(regs) == 3 and regs[1] == regs[2] and not o[2].shift.type:
             reads = ()
         return Op("plain", reads=reads, writes=writes, flags=flags, **base)
 
@@ -289,7 +307,9 @@ def analyse(g: match.Game, f: match.Func, d: Decoder) -> Body:
     sites: dict[int, Site] = {}
     returns: dict[int, tuple[dict, dict]] = {}
     seen_reads: dict[int, set[int]] = collections.defaultdict(set)  # writer -> where it is read
-    local, deref, index, stack, dots = set(), set(), set(), 0, 0
+    local, deref, index, stack, beyond, dots = set(), set(), set(), 0, 0, 0
+    above: dict[int, int] = {}  # writer -> the word above the entry whose address it forms
+    loads, resumes = set(), set()
     singles: dict[int, int] = {}  # writer -> its register, for assignments of one register
     numbers: dict[int, int] = {}  # writer -> the constant it writes
     walked: set[int] = set()  # writers that only move an address on
@@ -315,6 +335,11 @@ def analyse(g: match.Game, f: match.Func, d: Decoder) -> Body:
     def pool(at: int, op: Op) -> match.Ref | None:
         return refs.get((mod, base + pool_at(at, op))) if op.a == 15 else None
 
+    def named(writer: int) -> str | None:
+        """The function whose address this instruction loads."""
+        r = pool(writer // 4, op) if writer >= 0 and not writer % 4 and (op := d.op(code, writer // 4, f.thumb)) and op.kind == "load" else None
+        return next((g.at[m, r.to] for m in r.modules if g.at.get((m, r.to)) in g.funcs), None) if r else None
+
     def variable_list(at: int, register: int) -> bool:  # va_start rounds the address of the last named argument down, then adds 4
         for _ in range(12):
             op = d.op(code, at, f.thumb) if at < len(code) else None
@@ -326,11 +351,14 @@ def analyse(g: match.Game, f: match.Func, d: Decoder) -> Body:
         return False
 
     def read(state: list[dict], c: int, at: int, r: int, as_address: bool = False) -> None:
+        nonlocal stack
         for (w, root), m in state[r].items():
             if m & c:
                 seen_reads[w].add(at)
                 if -4 <= w < 0:
                     local.add(-1 - w)
+                if as_address and w in above:
+                    stack = max(stack, above[w])
                 if as_address and root is not None:
                     deref.add(root)
 
@@ -377,6 +405,11 @@ def analyse(g: match.Game, f: match.Func, d: Decoder) -> Body:
             c, me, nxt = op.cond, 4 * at, at + op.size
 
             k = op.kind
+            if k == "end" and op.a < 13 and at not in lr_set and (names := {named(w) for (w, _), m in state[14].items() if m & c}) and None not in names:
+                resumes |= names  # `ldr lr, =f; bx r0`: a call that returns to f, as the interrupt handler does
+                read(state, c, at, op.a)
+                sites[at] = Site(at, None, True, tuple({x: m & c for x, m in state[r].items() if m & c} for r in range(4)))
+                break
             if k in ("call", "icall") or k == "end" and at in lr_set or k == "jump" and name_of(at, op.a) and (not 0 <= at + op.a < len(code) or at + op.a == 0 and (mod, base + at) in refs):
                 tail = k == "jump"
                 callee = name_of(at, op.a) if k in ("call", "jump") else None
@@ -450,14 +483,16 @@ def analyse(g: match.Game, f: match.Func, d: Decoder) -> Body:
             if k == "push":
                 if sp is not None and c == ALL:
                     sp += op.b
-                    for i, r in enumerate(sorted(op.reads)):
+                    for i, r in enumerate(sorted(op.reads) if max(op.reads) < 4 else ()):  # `push {r3, lr}`: r3 only fills up
                         if r < 4 and all(w == -1 - r for w, _ in state[r]):
                             homes[sp + 4 * i] = r
                 at = nxt
             elif k == "frame":
-                held = {numbers.get(w) for w, _ in state[op.a]}
+                held = {numbers.get(w) for w, _ in state[op.a]} if op.a != 15 else ()
                 n = held.pop() if len(held) == 1 else None
                 sp = None if sp is None or n is None or c != ALL else sp + op.b * n
+                for r in op.writes:
+                    write(state, c, r, me)
                 at = nxt
             elif k == "sp":
                 if c == ALL:
@@ -475,19 +510,19 @@ def analyse(g: match.Game, f: match.Func, d: Decoder) -> Body:
                 if address in range(13) and op.sure:
                     read(state, c, at, address, True)
                 if address == 13 and sp is not None:
-                    slot = sp + op.b
-                    if k == "load" and slot >= 0 and slot < 0x100:
-                        stack = max(stack, slot // 4 + 1)
-                    if k == "load" and slot in homes:
-                        local.add(homes[slot])
-                    if k == "store" and slot in homes:
-                        del homes[slot]
+                    for slot in range(sp + op.b, sp + op.b + 4 * max(1, len(op.writes) if k == "load" else len(op.reads) - 1), 4):
+                        if k == "load" and 0 <= slot < 0x100:
+                            stack = max(stack, slot // 4 + 1)
+                        if k == "load" and slot in homes:
+                            local.add(homes[slot])
+                        if k == "store" and slot in homes:
+                            del homes[slot]
                 if k == "mov":
                     new = roots(state, c, op.a)
                     if op.a == 15 and op.writes == (14,):
                         lr_set[nxt] = at
                 elif k == "add" and op.a < 13:
-                    new = roots(state, c, op.a) if op.b >> 24 != 4 else {HARDWARE: c}
+                    new = roots(state, c, op.a) if op.b >> 24 not in (4, 5, 6, 7) else {HARDWARE: c}
                 elif k == "add" and op.a == 13 and sp is not None and op.b < 1 << 20:
                     slot, new = sp + op.b, {DATA: c}
                     if slot & ~3 in homes and variable_list(nxt, op.writes[0]):
@@ -495,20 +530,22 @@ def analyse(g: match.Game, f: match.Func, d: Decoder) -> Body:
                     elif slot & ~3 in homes:
                         local.add(homes[slot & ~3])
                     elif slot >= 0:
-                        stack = max(stack, slot // 4 + 1)
+                        above[me] = slot // 4 + 1
+                        beyond = max(beyond, slot // 4 + 1)
                 elif k == "load" and (r := pool(at, op)) is not None:
                     new = {DATA: c} if not any((m, r.to) in g.at and g.at[m, r.to] in g.funcs for m in r.modules) else {None: c}
                 elif k == "const" or k == "load" and op.a == 15 and 0 <= pool_at(at, op) <= len(code) - 4:
                     numbers[me] = op.b if k == "const" else struct.unpack_from("<I", code, pool_at(at, op))[0]
-                    new = {HARDWARE if numbers[me] >> 24 == 4 else NUMBER if 0 < numbers[me] < 0x1000000 else None: c}
+                    new = {HARDWARE if numbers[me] >> 24 in (4, 5, 6, 7) else NUMBER if 0 < numbers[me] < 0x1000000 else None: c}
                 else:
                     new = {None: c}
-                from_hardware = k == "load" and address in range(13) and HARDWARE in roots(state, c, address)  # may be read only to wait
                 walks = k == "add" and any(w in walked for w, _ in state[op.a])  # the library's own assembly steps on after `ldm r0!`
                 if address in op.writes:
                     walked.add(me)
-                elif len(op.writes) == 1 and not op.flags and not from_hardware and not walks:
+                elif len(op.writes) == 1 and not op.flags and not walks:
                     singles[me] = op.writes[0]
+                    if k == "load" and op.a != 15:
+                        loads.add(me)
                 for r in op.writes:
                     if r < 15:
                         write(state, c, r, me, roots(state, c, r) if r == address and len(op.writes) > 1 else new if len(op.writes) == 1 else None)
@@ -531,9 +568,10 @@ def analyse(g: match.Game, f: match.Func, d: Decoder) -> Body:
             reach[w].add("return")
     lone = {w: next(iter(reach[w])) for w, r in singles.items() if w in reach and not seen_reads.get(w) and len(reach[w]) == 1 and r < 4}
     if dots:
-        local, stack = {r for r in local if r < dots}, 0
-    return Body(frozenset(local), stack, dots, tuple(sites[a] for a in sorted(sites)), tuple(returns.values()),
-                frozenset(w for w in seen_reads if w >= 0 and w % 4 in (R0, R1)), lone, frozenset(deref), "; ".join(sorted(odd)), frozenset(index))
+        local, stack, beyond = {r for r in local if r < dots}, 0, 0
+    return Body(frozenset(local), stack, max(stack, beyond), dots, tuple(sites[a] for a in sorted(sites)), tuple(returns.values()),
+                frozenset(w for w in seen_reads if w >= 0 and w % 4 in (R0, R1)), lone, frozenset(deref), "; ".join(sorted(odd)), frozenset(index),
+                frozenset(loads & set(lone)), frozenset(resumes))
 
 
 # ---- all functions together ----
@@ -618,8 +656,12 @@ def _sets_result(bodies: dict[str, Body], r: int) -> dict[str, bool | None]:
 
 def solve(bodies: dict[str, Body]) -> tuple[dict[str, Fact], dict[str, list[str]]]:
     """(the facts, the reasons)"""
+    resumed = set().union(*(b.resumes for b in bodies.values())) & set(bodies)
+    bodies = {n: b._replace(reads=frozenset(), stack=0, beyond=0, returns=(), lone={}, deref=frozenset()) if n in resumed else b for n, b in bodies.items()}
     given: dict[str, dict[int, str]] = collections.defaultdict(dict)  # what callers put there for nothing else
+    agree: dict[tuple[str, int], set[str]] = collections.defaultdict(set)  # the callers that compute it, not load it
     gives: dict[str, str] = {}  # functions that assign r0 for the return alone
+    computed: set[str] = set()  # those that do not only load it
     callers: dict[str, list[tuple[str, Site]]] = collections.defaultdict(list)
     for n, b in bodies.items():
         by_at = {s.at: s for s in b.sites}
@@ -629,12 +671,16 @@ def solve(bodies: dict[str, Body]) -> tuple[dict[str, Fact], dict[str, list[str]
         for w, where in b.lone.items():
             if where == "return":
                 if any(w == x for held in b.returns for x, _ in held[0]):
-                    gives[n] = f"sets r0 at +{w // 4:#x} for the return"
+                    gives[n] = f"{'loads' if w in b.loaded else 'sets'} r0 at +{w // 4:#x} for the return"
+                    if w not in b.loaded:
+                        computed.add(n)
                 continue
             at, r = map(int, where.split("."))
             s = by_at[at]
             if s.callee in bodies and not (bodies[s.callee].dots and r >= bodies[s.callee].dots):
                 given[s.callee].setdefault(r, f"{n} sets r{r} at +{w // 4:#x} for the call")
+                if w not in b.loaded:
+                    agree[s.callee, r].add(n)
     first = _solve(bodies, {}, False)
     most: dict[str, int | None] = {}
     for n, b in bodies.items():
@@ -645,30 +691,32 @@ def solve(bodies: dict[str, Body]) -> tuple[dict[str, Fact], dict[str, list[str]
             if junk and (most[n] is None or junk[0] < most[n]):
                 most[n] = junk[0]
     given = {n: {r: why for r, why in x.items() if most[n] is None or r < most[n]} for n, x in given.items()}
-    hard = _solve(bodies, given, False)
+    hard = _solve(bodies, {n: {r: f"{why}, and {len(agree[n, r]) - 1} more" for r, why in x.items() if len(agree[n, r]) > 1} for n, x in given.items()}, False)
     soft = _solve(bodies, given, True)
     sets, sets_high = _sets_result(bodies, 0), _sets_result(bodies, 1)
     facts, reasons = {}, {}
     for n, b in bodies.items():
         need, like = hard.needs[n], soft.needs[n]
         args = b.dots or (4 + b.stack if b.stack else max(need, default=-1) + 1)
-        likely = max(args, max(like, default=-1) + 1)
+        likely = max(args, max(like, default=-1) + 1, 4 + b.beyond if b.beyond else 0)
         top = most[n]
         if top is not None and args <= top and not b.stack:
             likely = min(likely, top)
         why = [f"argument {r + 1}: {need.get(r) or like[r]}" + ("" if r in need else " (likely)") for r in sorted(like)]
         if b.stack:
             why.append(f"{b.stack} words of stack arguments read")
+        elif b.beyond:
+            why.append("forms the address of the first stack argument, or of the end of a local array (likely)")
         note = b.odd.replace(" ", "_").replace(";_", " ")
         blind = any(s.callee not in bodies for s in b.sites if any(w == -1 - r for r in range(4) for w, _ in s.args[r]))
-        sure = "proven" if args else "likely" if likely or callers[n] and not blind else "unknown"
+        sure = "strong" if args else "likely" if likely or callers[n] and not blind else "unknown"
         if top is not None and top < args and not b.stack:
             note = (note + " fewer-given").strip()
             why.append(f"but a caller leaves r{top} undefined")
             sure = "likely"
         use, use_soft = hard.used[n], soft.used[n]
         if 0 in use or n in gives:
-            returns, sure_r = "value", "proven" if n in gives or sets[n] else "likely"
+            returns, sure_r = "value", "strong" if 0 in use and sets[n] or n in computed else "likely"
             if sets[n] is False and n not in gives:
                 note = (note + " not-always-set").strip()
         elif 0 in use_soft:
@@ -677,10 +725,12 @@ def solve(bodies: dict[str, Body]) -> tuple[dict[str, Fact], dict[str, list[str]
             returns, sure_r = "void", "likely"
         else:
             returns, sure_r = "?", "unknown"
-        if returns == "value" and 1 in use and sets_high[n]:
-            returns = "value64"
+        if returns == "value" and 1 in use:  # nobody reads an r1 that means nothing
+            returns, sure_r = "value64", sure_r if sets_high[n] else "likely"
         why.append("result: " + "; ".join(x for x in (use.get(0) or (use_soft.get(0, "") and use_soft[0] + " (likely)"), gives.get(n), {True: "r0 set on every path", False: "r0 not set on every path", None: "a call through a pointer decides about r0"}[sets[n]], use.get(1)) if x))
         facts[n] = Fact(args, likely, top, returns, sure, sure_r, frozenset(), False, b.dots > 0, note)
+        if n in resumed:
+            facts[n], why = Fact(0, 0, None, "?", "unknown", "unknown", frozenset(), False, False, "continuation"), ["somebody puts its address into lr and returns to it: what its registers hold is no argument"]
         reasons[n] = why
     pointers, results = _pointers(bodies, facts)
     for n, fact in facts.items():
@@ -724,7 +774,7 @@ def _pointers(bodies: dict[str, Body], facts: dict[str, Fact]) -> tuple[dict[str
             if n in results:
                 for root in back if len(back) == 1 else back - {-1}:  # an argument left in r0 on one way out may be an accident
                     roots.setdefault(root, f"{n} returns it")
-            if n not in results and back <= {DATA, HARDWARE} and back:
+            if n not in results and back == {DATA}:  # a number such as 1 << 26 looks like the address of a hardware register
                 results[n], changed = "the address of something named", True
             for root, why in roots.items():
                 if root in (None, DATA, HARDWARE, NUMBER) or root in b.index:

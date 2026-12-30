@@ -37,6 +37,13 @@ class MatchTest(unittest.TestCase):
     def setUp(self):
         self.g = match.game("eur")
 
+    def test_a_call_without_a_prototype_does_not_compile(self):
+        with tempfile.TemporaryDirectory() as d:
+            for source, good in (("int f(void) { return g(1); }\n", False), ("extern int g(int);\nint f(void) { return g(1); }\n", True)):
+                path = Path(d) / "f.c"
+                path.write_text(source, encoding="utf-8")
+                self.assertEqual(bool(match.compile_c(path, match.compiler_of(path), "eur")[0]), good)
+
     def result(self, func: str, source: str) -> match.Result:
         with tempfile.TemporaryDirectory() as t:
             c = Path(t) / "d.c"

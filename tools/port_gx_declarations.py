@@ -42,9 +42,12 @@ DMA_COPY = swap((r"extern void MIi_CheckDma0SourceAddress.*\n", ""), (r"typedef 
                 (r"wait\(dmaNo, src, dest,", "wait(channel, (u32)src, (u32)dst,"))
 
 FILES: dict[str, Change] = BG | {
+    "src/overlay002/Ov002_AddToHand.c": swap((r"\bint Ov002_AddToHand\(", "void Ov002_AddToHand("), (r" +return \*handCount;\n", ""), (r"return (?:id|isToken);", "return;")),
+    "src/overlay002/Ov002_MoveDeckTopToHand.c": swap((r" Returns 0 if the Deck is empty\.", ""), (r"\nint Ov002_Move", "\nvoid Ov002_Move"), (r"int taken = (.*);\n", r"if (\1 == 0) {\n        return;\n    }\n"),
+                                                     (r"    if \(taken == 0\) \{\n        return taken;\n    \}\n    return ", "    ")),
     "src/main/MI_DmaCopy16.legacy.c": DMA_COPY,
     "src/main/MI_DmaCopy32.legacy.c": DMA_COPY,
-    "src/main/G3X_GetClipMtx.legacy.c": swap((r"extern void MI_Copy64B.*\n\n", ""), (r"#include <nitro/types.h>", "#include <nitro/g3.h>\n#include <nitro/types.h>"),
+    "src/main/G3X_GetClipMtx.legacy.c": swap((r"extern void MI_Copy64B.*\n\n", ""), (r"#include <nitro/types.h>", "#include <nitro/g3.h>\n#include <nitro/mi.h>\n#include <nitro/types.h>"),
                                              (r"\(int \*out\)", "(void *matrix)"), (r", out\)", ", matrix)")),
     "src/main/G3_LoadMtx43.c": swap((r"extern void GX_SendFifo48B\(void", "#include <nitro/g3.h>\n\nextern void GX_SendFifo48B(const void"), (r"Mtx43\(void \*m\)", "Mtx43(const void *matrix)"),
                                     (r"48B\(m,", "48B(matrix,")),
@@ -95,21 +98,81 @@ FILES: dict[str, Change] = BG | {
     "src/main/OS_UnlockMutex.legacy.c": swap((r"\(OSMutex \*mutex\) \{", "(void *object) {\n    OSMutex *mutex = object;")),
     "src/main/OS_SetThreadPriority.legacy.c": swap((r"\(OSThread \*thread, u32 priority\) \{", "(void *object, u32 priority) {\n    OSThread *thread = object;")),
     "libs/nitro/include/nitro/os_sync.h": swap((r"void \*thread, int priority", "void *thread, unsigned int priority")),
+    "src/main/SND_AllocCommand.legacy.c": swap((r"int SND_AllocCommand", "SndCommand *SND_AllocCommand"), (r"\(int\)r;", "r;")),
+    "src/main/PushCommand_impl.legacy.c": swap((r"/\* SND_AllocCommand  returns an address; bit 0 of a: wait until one is free \*/\n\n?", ""), (r"\(SndCommand \*\)SND_A", "SND_A")),
+    "src/main/SND_CommandInit.legacy.c": swap((r"\(SndCommand \*\)SND_A", "SND_A")),
+    "src/main/SND_GetWaveDataAddress.legacy.c": swap((r"int SND_GetWaveDataAddress", "void *SND_GetWaveDataAddress"), (r"return address;", "return (void *)address;")),
+    "src/main/SingleWaveDisposeCallback.legacy_sp3.c": swap((r"int waveArc,", "void *waveArc,"), (r"\(SndWaveArc \*\)", ""), (r"SND_GetWaveDataAddress\(waveArc, index\) == \(int\)memory", "memory == SND_GetWaveDataAddress(waveArc, index)")),
+    "src/main/Sound_AcquireWave.c": swap((r"= SND_GetWaveDataAddress", "= (int)SND_GetWaveDataAddress")),
+    "src/main/DisposeCallback.legacy_sp3.c": swap((r"int arc,", "void *arc,"), (r"\(SndArc \*\)arc", "arc")),
+    "src/main/NNS_SndHeapAlloc.legacy_sp3.c": swap((r"int disposeArg1, int disposeArg2", "void *owner, int index"), (r"block->arg1 = disposeArg1", "block->owner = owner"), (r"block->arg2 = disposeArg2", "block->index = index")),
+    "src/main/NNS_SndHeapClear.legacy_sp3.c": swap((r"block->arg1, block->arg2", "block->owner, block->index")),
+    "src/main/NNSi_SndArcLoadFile.legacy_sp3.c": swap((r"int disposeArg1, int disposeArg2", "void *owner, int index"), (r"disposeArg1, disposeArg2", "owner, index")),
+    "include/game/library_objects.h": swap((r"int size, int arg1, int arg2\)", "int size, void *owner, int index)"), (r"    int arg1, arg2;                 /\* 0x10: for dispose \*/", "    void *owner;                    /* 0x10: what the memory belongs to, for dispose */\n    int index;                      /* 0x14: for dispose */")),
+    "include/game/sequence_player.h": swap((r"int disposeArg1, int disposeArg2", "void *owner, int index")),
+    "include/game/sound_files.h": swap((r"int disposeArg1,\s*int disposeArg2", "void *owner,\n    int index"), (r"DisposeCallback\(void \*memory, int arc", "DisposeCallback(void *memory, void *arc")),
+    "include/game/sound_commands.h": swap((r"int SND_AllocCommand", "SndCommand *SND_AllocCommand"), (r"int SND_GetWaveDataAddress", "void *SND_GetWaveDataAddress")),
+    "src/main/Os_LockWord.c": swap((r"\(int a, int b, int c\)", "(int lockId, OSLockWord *lock, void (*callback)(void))"), (r"\(a, b, c, 0x0\)", "(lockId, lock, callback, 0)"),
+                                   (r"/\* Os_LockWord: thunk.*\*/\n", "/* Waits until this processor has the lock. The callback runs once it has. */\n")),
+    "src/main/Os_LockCardBus.c": swap((r"/\* Os_LockWord  lock number.*\*/\n\n?", ""), (r"CARD_BUS_LOCK 0x027fffe0", "CARD_BUS_LOCK ((OSLockWord *)0x027fffe0)"), (r"\(int\)OSi", "OSi")),
+    "src/main/Os_InitLocks.legacy.c": swap((r"Os_LockWord\((0x7[ef]), 0x027ffff0", r"Os_LockWord(\1, (OSLockWord *)0x027ffff0")),
+    "src/main/Os_WaitForWordLock.legacy.c": swap((r"\(int a, int b, int c, int d\)", "(int lockId, OSLockWord *lock, void (*callback)(void), int disableFiq)"), (r"\(a, \(struct OSLockWord \*\)b, \(void \(\*\)\(void\)\)c, d\)", "(lockId, lock, callback, disableFiq)"), (r"struct OSLockWord;\n", "\n")),
+    "include/game/system_start.h": swap((r"Os_LockWord\(int a, int b, int c\)", "Os_LockWord(int lockId, OSLockWord *lock, void (*callback)(void))"),
+                                        (r"Os_WaitForWordLock\(int a, int b, int c, int d\)", "Os_WaitForWordLock(int lockId, OSLockWord *lock, void (*callback)(void),\n    int disableFiq)")),
+    "src/main/WM_Init.legacy.c": swap((r"\(int work,", "(void *memory,"), (r"\(unsigned char \*\)work", "memory")),
+    "src/main/WM_Initialize.legacy.c": swap((r"\(int\)memory", "memory")),
+    "src/main/WCM_StartupAsync.legacy.c": swap((r"\(int\)gWcmWork,", "gWcmWork,")),
+    "src/main/Heap_AllocateFromBlock.legacy_sp3.c": swap((r"unsigned int addr,", "void *address,"), (r"(    unsigned int pad, group;\n)", r"\1    unsigned int addr = (unsigned int)address;\n\n"), (r"return \(void \*\)addr", "return address")),
+    "src/main/AllocFromHead_expheap.legacy_sp3.c": swap((r"best, bestStart,", "best, (void *)bestStart,")),
+    "src/main/AllocFromTail_expheap.legacy_sp3.c": swap((r"best, best_addr,", "best, (void *)best_addr,")),
+    "include/game/heap_ops.h": swap((r"FndMBlock \*n, unsigned int addr", "FndMBlock *n, void *address")),
+    "src/main/FSi_ReadMemoryCore.legacy.c": swap((r"/\*[^\n]*offset[^\n]*\*/", "/* Reads a table that was loaded to memory. */"), (r"void \*dst, unsigned int offset, int size\)", "void *dst, const void *source, int size)"), (r"\(const void \*\)offset", "source")),
+    "src/main/GraphicsLoad_CopyMap.c": swap((r"unsigned int target,", "void *target,"), (r"target & 0xfff00000", "(unsigned int)target & 0xfff00000"), (r"\(void \*\)target", "target"), (r"src, target, size\); break", "src, (int)target, size); break")),
+    "src/main/GraphicsLoad_WriteMap.c": swap((r"load->layer, load->map(?= \+|,)", "load->layer, (char *)load->map")),
+    "include/game/graphics_file.h": swap((r"int layer, unsigned int target,", "int layer, void *target,")),
+    "libs/nitro/G2x_SetBGyAffine_.legacy.c": swap((r"u32 regAddress", "vu32 *reg"), (r"    vu32 \*reg = \(vu32 \*\)regAddress;\n", "")),
+    "include/game/irq_control.h": swap((r"CommonCallback\(int a, unsigned int b\)", "CommonCallback(int tag, unsigned int data, int error)"),
+                                       (r"void (OS_EnableInterrupts|OS_RestoreInterrupts_IrqAndFiq)", r"int \1")),
+    "libs/nitro/OSi_IdleThreadProc.legacy.c": swap((r"extern void OS_EnableInterrupts\(void\); /\* switches interrupts on \*/", "extern int OS_EnableInterrupts(void); /* switches interrupts on, returns the state from before */")),
+    "src/main/Wireless_OnSent.c": swap((r"extern void Wh_SetLog\(void \(\*callback\)\(const char \*format, \.\.\.\)\);", "typedef void (*TraceFunc)(const char *format, ...);\nextern void Wh_SetLog(TraceFunc callback);")),
+    "src/overlay002/Ov002_DealEffectDamage.c": swap((r"int Ov002_DealEffectDamage", "void Ov002_DealEffectDamage"), (r"return (Ov002_DealEffectDamage\(.*?\));", r"\1;\n                return;"), (r"return 0;", "return;"), (r"return (Ov002_Queue)", r"\1")),
+    "src/overlay002/Ov002_QueueLoseLifePointsByEffect.c": swap((r"int Ov002_QueueLoseLifePointsByEffect\(int side, int amount, int check, int card\)", "void Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, u16 card)"), (r" return 0;", " return;"), (r"    return 1;\n", "")),
+    "src/overlay002/Ov002_QueueMoveCopyGraveToDeck.c": swap((r"int Ov002_QueueMoveCopyGraveToDeck", "void Ov002_QueueMoveCopyGraveToDeck"), (r"        return 1;\n", ""), (r"    return 0;\n", "")),
+    "src/overlay002/Ov002_TributeOwnSlot.c": swap((r"void Ov002_TributeOwnSlot", "int Ov002_TributeOwnSlot"), (r"    Ov002_TributeSlot", "    return Ov002_TributeSlot")),
+    # Functions that no header of the callers declares.
+    "libs/nitro/include/nitro/mi.h": swap((r"(void MI_Copy36B\(const void \*src, void \*dst\);\n)", r"\1void MI_Copy64B(const void *src, void *dst);\n")),
+    "src/overlay002/Ov002_RecheckExodiaNecross.c": swap(
+        (r'#include "game/ov002_recheck.h"\n', '#include "game/ov002_card_search.h"\n#include "game/ov002_leave_field.h"\n'
+         '#include "game/ov002_recheck.h"\n#include "game/ov002_slot_stats.h"\n')),
+    # The original of this game passes a second value on, which the function leaves alone.
+    "include/game/ov002_activation.h": swap((r"(Ov002_CanActivateUltimateOffering\(Ov002Effect \*effect)\)", r"\1, int unused)")),
+    "src/overlay002/Ov002_CanActivateUltimateOffering.c": swap(
+        (r"(Ov002_CanActivateUltimateOffering\(Ov002Effect \*effect)\)", r"\1, int unused)")),
+    "include/game/ov002_costs.h": swap((r"int Ov002_DealEffectDamage", "void Ov002_DealEffectDamage")),
+    "include/game/ov002_leave_field.h": swap((r"void Ov002_TributeOwnSlot\(", "int Ov002_TributeOwnSlot(")),
+    "include/game/ov002_resolve.h": swap((r"FittingSlots\(Ov002Effect \*effect\);", "FittingSlots(Ov002Effect *effect, Ov002Effect *previous);")),
+    "src/overlay002/Ov002_ResolveApplyKindTwoToFittingSlots.c": swap((r"\(Ov002Effect \*effect\) \{", "(Ov002Effect *effect, Ov002Effect *previous) {")),
+    "include/game/ov002_queue.h": swap((r"int Ov002_QueueLoseLifePointsByEffect\(.*?\)", "void Ov002_QueueLoseLifePointsByEffect(int player, int amount, int byOpponent, u16 cardId)")),
+    "include/game/ov002_queue_moves.h": swap((r"int Ov002_QueueMoveCopyGraveToDeck", "void Ov002_QueueMoveCopyGraveToDeck")),
+    "include/game/ov002_effect.h": swap((r"int Ov002_GetFittingSlots\(void \*effect\)", "int Ov002_GetFittingSlots(Ov002Effect *effect)")),
+    "src/overlay002/Ov002_GetFittingSlots.c": swap((r"\(void \*effect\)", "(Ov002Effect *effect)")),
     "src/main/Main_SetTransferPoll.c": swap((r"\(int value\)", "(SceneStep poll)"), (r"\(SceneStep\)value", "poll")),
     "include/game/scene.h": swap((r"Main_SetTransferPoll\(int value\)", "Main_SetTransferPoll(int (*poll)(void))")),
     "src/main/OSi_CommonCallback.legacy.c": swap((r"\(int a, unsigned int b\)", "(int tag, unsigned int data, int error)"), (r"\(b & 0x7f00\)", "(data & 0x7f00)")),
-    "include/game/irq_control.h": swap((r"CommonCallback\(int a, unsigned int b\)", "CommonCallback(int tag, unsigned int data, int error)")),
     "src/main/OS_InitReset.legacy.c": swap((r"\(void \(\*\)\(int, unsigned int, int\)\)", "")),
     "libs/nitro/Text_SkipGlyph.legacy.c": swap((r"/\*.*\*/\n", "#include \"game/text.h\"\n\n/* Does nothing: a text is only measured. */\n"),
                                                (r"\(int \*unused0,.*?\)", "(TextState *text, int code, char *tiles, int x, int y, int size)")),
     "include/game/text.h": swap((r"Text_SkipGlyph\(.*?\)", "Text_SkipGlyph(TextState *text, int code, char *tiles, int x, int y, int size)")),
-    "include/game/wireless_library.h": swap((r"WMi_SetCallbackTable\(int index, int callback\)", "WMi_SetCallbackTable(int index, WmCallback callback)")),
+    "include/game/wireless_library.h": swap((r"WMi_SetCallbackTable\(int index, int callback\)", "WMi_SetCallbackTable(int index, WmCallback callback)"), (r"WM_Init\(int work,", "WM_Init(void *memory,")),
     "src/main/WMi_SetCallbackTable.c": swap((r"int callback\)", "WmCallback callback)"), (r"\(WmCallback\)callback", "callback")),
     "include/game/script_player.h": swap((r"\(\*callback\)\(\)", "(*callback)(void *)")),
     "src/main/Script_SetCloseCallback.c": swap((r"\(\*callback\)\(\)", "(*callback)(void *)")),
 }
 
 PROTOTYPES = [
+    (r"(\w*Dispose(?:Callback|Bank|WaveArchive)\(void \*memory, int size, )int arc", r"\1void *arc"), (r"SetBGyAffine_\(u32,", "SetBGyAffine_(volatile u32 *reg,"),
+    (r"(GraphicsLoad_CopyMap\([^;]*?int layer, )unsigned int target", r"\1void *target"), (r"Os_LockWord\(int, int, int\)", "Os_LockWord(int lockId, struct OSLockWord *lock, void (*callback)(void))"),
+    (r"WM_Init\(int work,", "WM_Init(void *memory,"),
     (r"extern int OS_SetSwitchThreadCallback\(int callback\);\n", ""),
     (r"G3_MultMtx(33|43)\(void \*", r"G3_MultMtx\1(const void *"), (r"MIi_CheckDma0SourceAddress\(u32, u32, u32, u32\)", "MIi_CheckDma0SourceAddress(u32 channel, u32 source, u32 size, u32 direction)"),
     (r"GraphicsLoad_CopyMap\(void \*", "GraphicsLoad_CopyMap(const void *"), (r"G2d_CopyMainSpriteAttributes\(void \*", "G2d_CopyMainSpriteAttributes(const void *"),
@@ -125,6 +188,13 @@ def plain(rel: str, t: str) -> str:
     t = re.sub(r"(extern void OS_WakeupThread\()OSThreadQueue \*", r"\1void *", t)
     if rel.endswith("game/prototypes.h"):
         t = swap(*PROTOTYPES)(t)
+    t = re.sub(r"(NNS_SndHeapAlloc\([^;]*?|NNSi_SndArcLoadFile\([^;]*?)\(int\)(arc|o|waveArc)\b", r"\1\2", t)
+    t = re.sub(r"(void \w*Dispose(?:Callback|Bank|WaveArchive)\(void \*memory, int size, )int arc", r"\1void *arc", t)
+    if rel.startswith("include/"):
+        t = re.sub(r"\bint (Ov002_(?:AddToHand|MoveDeckTopToHand)\()", r"void \1", t)  # no result here
+        t = re.sub(r"(SingleWaveDisposeCallback\([^;]*?)int waveArc", r"\1void *waveArc", t)
+    if rel == "include/game/file_system.h":
+        t = t.replace("FsArchiveRead FSi_ReadMemoryCore;", "/* For tables in memory. The offset that it gets is an address. */\nint FSi_ReadMemoryCore(FSArchive *archive, void *dst, const void *source, int size);")
     if rel.endswith("game/dma.h"):
         t = re.sub(r"\(unsigned long channel, unsigned long source,\s*unsigned long size, unsigned long direction\)", "(u32 channel, u32 source, u32 size, u32 direction)", t)
     t = re.sub(r"(void Ov002_CopyDuelBytes\(void \*\w+, )(?:const )?(void \*\w+, )int ", r"\1const \2unsigned int ", t)

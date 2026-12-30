@@ -33,6 +33,7 @@ CC_FLAGS = [
     "-RTTI off",            # Disable runtime type information
     "-interworking",        # Enable ARM/Thumb interworking
     "-w off",               # Disable warnings
+    "-requireprotos",       # A call without a prototype is an error
     "-sym on",              # Debug info, including line numbers
     "-gccinc",              # Interpret #include "..." and #include <...> equally
     "-nolink",              # Do not link

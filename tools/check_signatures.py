@@ -13,21 +13,24 @@ compares with it every definition and every declaration of a function in the sou
   * too many:   it takes more than some caller supplies: that caller leaves the register undefined;
   * open list:  empty brackets for a function that takes something.
 
-Only proven facts count, or with --likely the others too. Honest and therefore not reported: a call
+Only strong facts count, or with --likely the others too; signatures.py says what "strong" rests on and
+what can fool it, so a finding is a reason to look, not a verdict. Honest and therefore not reported: a call
 that ignores a result, a parameter that the function gets and never uses, an argument that is
 an address for one caller and a number for another.
 
     python tools/check_signatures.py [--version eur] [--list] [--likely] [FILE ...]
     python tools/check_signatures.py --table    # is signatures.tsv up to date? Needs the unpacked game
 
-Not seen: static functions, functions with a structure or an unknown type among the arguments (their
-size is not worked out), and what a pointer points to.
+A structure of up to four bytes comes back in r0, a larger one through an address that is a hidden
+first argument. Not seen: static functions, functions with a structure or an unknown type among the
+arguments or as the result where its size is not known, and what a pointer points to.
 Exit codes: 0 clean, 1 something does not fit, 2 input error. Python alone: no game, no build.
 """
 from __future__ import annotations
 
 import argparse
 import collections
+import re
 import sys
 from collections.abc import Iterator
 from pathlib import Path
@@ -48,18 +51,21 @@ class Shape(NamedTuple):
     parameters: tuple[str | None, ...]
     open: bool = False  # (): nothing is said
     dots: bool = False
+    size: int | None = None  # of a structure that it returns, in bytes; None: not known
 
     def words(self) -> int | None:
         """How many words of arguments; None if one of them has an unknown size."""
         sizes = [WORDS.get(p or "") for p in self.parameters]
-        return None if None in sizes or self.result is None else sum(sizes) + self.hidden()
+        return None if None in sizes or self.result is None or self.hidden() is None else sum(sizes) + self.hidden()
 
-    def hidden(self) -> int:
-        """A structure is returned through an address that comes before the arguments."""
-        return int(self.result == "structure")
+    def hidden(self) -> int | None:
+        """A structure of more than a word is returned through an address that comes before the arguments."""
+        return 0 if self.result != "structure" else None if self.size is None else int(self.size > 4)
 
     def position(self, word: int) -> int | None:
         """The parameter that begins at this word (1, 2, ..)."""
+        if self.hidden() is None:
+            return None
         at = 1 + self.hidden()
         for i, p in enumerate(self.parameters):
             if at == word:
@@ -81,11 +87,11 @@ class Finding(NamedTuple):
     sure: bool
 
 
-def shape(result: str, parameters: list[str], names: dict[str, str], is_open: bool = False) -> Shape:
+def shape(result: str, parameters: list[str], names: dict[str, str], is_open: bool = False, sizes: dict[str, int | None] | None = None) -> Shape:
     words = [w for w in result.split() if w not in ("const", "volatile", "extern", "static")]
     kind = "void" if words == ["void"] else calls.type_class(result, names)
     dots = any("..." in p for p in parameters)
-    return Shape(kind, tuple(_parameter(p, names) for p in parameters if "..." not in p), is_open, dots)
+    return Shape(kind, tuple(_parameter(p, names) for p in parameters if "..." not in p), is_open, dots, size_of(result, names, sizes or {}) if kind == "structure" else None)
 
 
 def _parameter(text: str, names: dict[str, str]) -> str | None:
@@ -95,15 +101,79 @@ def _parameter(text: str, names: dict[str, str]) -> str | None:
     return got
 
 
+def size_of(text: str, names: dict[str, str], sizes: dict[str, int | None]) -> int | None:
+    """The bytes of a type, as far as they matter: exact up to a word."""
+    kind = calls.type_class(text, names)
+    if kind == "pointer":
+        return 4
+    if kind != "structure" and kind is not None:
+        words = text.split()
+        while words and words[-1] in names and "*" not in text:
+            words = names[words[-1]].split()
+        return 1 if "char" in words else 2 if "short" in words else 4 * WORDS[kind]
+    word = next((w for w in reversed(text.split()) if w in sizes), None)
+    return sizes[word] if word else None
+
+
+def members(body: str) -> Iterator[str]:
+    """The members of a structure's body one by one: `int x, *y` gives `int x` and `int *y`."""
+    for line in body.split(";"):
+        first, *more = line.split(",") if "(" not in line else [line]
+        yield first
+        base = re.match(r"\s*(.*?)[\s*]*\w+\s*(?:\[[^]]*\]\s*)*(?::\s*\d+\s*)?$", first, re.DOTALL)
+        yield from (f"{base[1]} {x.strip()}" if base else "?" for x in more)
+
+
+def structure_sizes(text: str, names: dict[str, str], known: dict[str, int | None]) -> dict[str, int | None]:
+    """The size of each structure that a blanked text spells out; None if a member's type is not known."""
+    found: dict[str, int | None] = {}
+    for m in re.finditer(r"\b(struct|union)\s*(\w*)\s*\{", text):
+        end = calls.closing(text, m.end() - 1)
+        if end < 0:
+            continue
+        at, widest, bits, total = 0, 1, 0, 0
+        body = text[m.end():end]
+        for member in members(body) if "{" not in body else ["?"]:
+            if not member.strip():
+                continue
+            field = re.fullmatch(r"\s*(.*?[\s*])(\w*)\s*((?:\[\s*(?:0x)?[\da-fA-F]+\s*\]\s*)*)(?::\s*(\d+)\s*)?", member, re.DOTALL)
+            size = size_of(field[1], names, {**known, **found}) if field else None
+            if size is None:
+                total = None
+                break
+            align = min(size, 4)
+            if field[4]:
+                bits = bits + int(field[4]) if bits else int(field[4])
+                count = 0
+            else:
+                at, bits, count = at + (bits + 7) // 8, 0, 1
+                for n in re.findall(r"\[\s*(\w+)\s*\]", field[3]):
+                    count *= int(n, 0)
+            widest = max(widest, align)
+            if m[1] == "union":
+                total = max(total, size * count, (int(field[4] or 0) + 7) // 8)
+                continue
+            if count:
+                at = -(-at // align) * align + size * count
+            total = at + (bits + 7) // 8
+        size = None if total is None else -(-total // widest) * widest
+        for name in (m[2], (re.match(r"\s*(\w+)", text[end + 1:]) or [None, ""])[1]):
+            if name:
+                found[name] = size
+    return found
+
+
 def compare(s: Shape, f: signatures.Fact) -> Iterator[tuple[str, str, bool]]:
-    """(kind, what is wrong, is it proven)"""
-    args_sure, result_sure = f.sure_args == "proven", f.sure_returns == "proven"
+    """(kind, what is wrong, does it rest on a strong fact)"""
+    args_sure, result_sure = f.sure_args == "strong", f.sure_returns == "strong"
     words = s.words()
     if s.open:
         if f.args or f.likely_args:
-            yield "open list", f"empty brackets, but it takes {max(f.args, f.likely_args)} argument(s)", bool(f.args)
+            yield "open list", f"empty brackets, but it takes {max(f.args, f.likely_args)} argument(s)", args_sure and f.args > 0
     elif words is not None:
-        if words < f.args:
+        if s.dots and not f.dots:
+            pass  # the missing ones may be in the variable list
+        elif words < f.args:
             yield "arguments", f"takes {words} word(s) of arguments, the original needs {f.args}", args_sure
         elif words < f.likely_args and not s.dots:
             yield "arguments", f"takes {words} word(s) of arguments, the original probably {f.likely_args}", False
@@ -120,7 +190,7 @@ def compare(s: Shape, f: signatures.Fact) -> Iterator[tuple[str, str, bool]]:
         for word in sorted(f.pointers):
             i = s.position(word)
             if i is not None and s.parameters[i] == "number":
-                yield "number", f"argument {i + 1} is an address, declared as a number", args_sure
+                yield "number", f"argument {i + 1} is an address, declared as a number", args_sure and word <= f.args
 
 
 def type_names(sources: dict[str, str]) -> dict[str, dict[str, str]]:
@@ -137,19 +207,31 @@ def type_names(sources: dict[str, str]) -> dict[str, dict[str, str]]:
 def shapes(sources: dict[str, str], wanted: set[str] | None = None) -> Iterator[tuple[str, int, str, str, Shape]]:
     """(file, line, function, role, shape) of everything the blanked sources define or declare."""
     names = type_names(sources)
+    shared: dict[str, int | None] = {}
+    for _ in range(2):  # a header may use the structures of another
+        for file, text in sources.items():
+            if file.endswith(".h"):
+                shared.update(structure_sizes(text, names[file], shared))
+    sizes: dict[str, dict[str, int | None]] = {}
+
+    def of_file(file: str) -> dict[str, int | None]:
+        if file not in sizes:
+            sizes[file] = {**shared, **structure_sizes(sources[file], names[file], shared)}
+        return sizes[file]
+
     found, local = calls.definitions(sources)
     for name, d in found.items():
         if wanted is None or d.file in wanted:
             at = next((m.start(2) for m in calls._DEFINITION_RE.finditer(sources[d.file]) if m[2] == name
                        and sources[d.file][calls.closing(sources[d.file], m.end() - 1) + 1:].lstrip().startswith("{")), 0)
-            yield d.file, sources[d.file].count("\n", 0, at) + 1, name, "definition", shape(d.result, d.parameters, names[d.file])
+            yield d.file, sources[d.file].count("\n", 0, at) + 1, name, "definition", shape(d.result, d.parameters, names[d.file], sizes=of_file(d.file))
     for file, text in sources.items():
         if wanted is not None and file not in wanted:
             continue
         for item in calls.declarations(text):
             if item.function not in local[file]:
                 line = text.count("\n", 0, item.start) + 1
-                yield file, line, item.function, "declaration", shape(item.result, calls.split_list(item.parameters), names[file], not item.parameters.strip())
+                yield file, line, item.function, "declaration", shape(item.result, calls.split_list(item.parameters), names[file], not item.parameters.strip(), of_file(file))
 
 
 def findings(sources: dict[str, str], facts: dict[str, signatures.Fact], wanted: set[str] | None = None) -> Iterator[Finding]:

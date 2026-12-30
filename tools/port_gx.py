@@ -116,7 +116,7 @@ def compile_batch(files: list[str], cc: str) -> dict[str, bytes]:
     inc = [x for d in include_dirs(TREE) for x in ("-i", d.relative_to(TREE).as_posix())]
     lang = "c++" if files[0].endswith(".cpp") else "c99"
     with tempfile.TemporaryDirectory(prefix="nt_") as t:
-        p = subprocess.run([str(ROOT / "tools/mwccarm" / cc / "mwccarm.exe"), *match.FLAGS, *inc, f"-lang={lang}", "-d", "eur", "-c", *files, "-o", t],
+        p = subprocess.run([str(ROOT / "tools/mwccarm" / cc / "mwccarm.exe"), *(f for f in match.FLAGS if f != "-requireprotos"), *inc, f"-lang={lang}", "-d", "eur", "-c", *files, "-o", t],
                            cwd=TREE, capture_output=True, text=True, errors="replace", timeout=600)
         if p.returncode == 0:
             return {f: (Path(t) / (Path(f).stem + ".o")).read_bytes() for f in files}
@@ -132,7 +132,7 @@ def cmd_compile(a) -> None:
     for cc in a.cc:
         store = OUT / f"objects-{cc.replace('/', '-')}.pickle"
         old = pickle.loads(store.read_bytes()) if store.exists() else {}
-        out = {f: old[f] for f, m in marks.items() if f in old and old[f][0] == m}
+        out = {f: old[f] for f, m in marks.items() if f in old and old[f][0] == m and old[f][1]}  # a failure is tried again
         todo = [f for f in marks if f not in out]
         batches, stems = [[]], set()
         for f in sorted(todo, key=lambda f: (f.endswith(".cpp"), f)):
@@ -1180,6 +1180,8 @@ def proven_path(path: str, used: set[str]) -> bool:
 
 def arrange(w: Writer, others: dict[str, str], cc: str, jobs: int) -> dict[str, str]:
     """Settle the headers for all C files, mine and others; gives the other files that change with that."""
+    for p, t in w.headers.items():  # with every member that GX knows, to look up what a member of a factory file is
+        put(OUT / "full" / p, t)
     roots = ["include", *(d.relative_to(GX).as_posix() for d in include_dirs(GX)[1:])]
     a = heads.Arrange(spare_numbers(w.headers, [t for t, _ in w.files.values()] + list(others.values())),
                       {p: t for p, (t, _) in w.files.items()} | others, chunks, defines, roots)
