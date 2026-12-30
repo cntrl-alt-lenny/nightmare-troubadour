@@ -13,6 +13,10 @@ src/overlay004/func_ov004_021bb490.c:
     complete
     .text start:0x021bb490 end:0x021bb550
 
+src/overlay004/func_ov004_021bb550.c:
+    complete
+    .text start:0x021bb550 end:0x021bb764
+
 src/overlay004/func_ov004_021bb764.c:
     complete
     .text start:0x021bb764 end:0x021bb7d0

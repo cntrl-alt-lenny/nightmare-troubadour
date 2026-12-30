@@ -104,6 +104,14 @@ src/overlay016/func_ov016_02261cec.c:
     complete
     .text start:0x02261cec end:0x02261d08
 
+src/overlay016/func_ov016_0226218c.c:
+    complete
+    .text start:0x0226218c end:0x02262330
+
+src/overlay016/func_ov016_02262330.c:
+    complete
+    .text start:0x02262330 end:0x02262444
+
 src/overlay016/func_ov016_02262444.c:
     complete
     .text start:0x02262444 end:0x022624f4
