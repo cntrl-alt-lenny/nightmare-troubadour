@@ -145,6 +145,10 @@ src/overlay020/func_ov020_021b9da4.c:
     complete
     .text start:0x021b9da4 end:0x021b9e2c
 
+src/overlay020/func_ov020_021b9e2c.c:
+    complete
+    .text start:0x021b9e2c end:0x021b9e3c
+
 src/overlay020/func_ov020_021b9e3c.c:
     complete
     .text start:0x021b9e3c end:0x021b9e60
@@ -248,6 +252,10 @@ src/overlay020/Ov020_RunFieldSelectionScreen.c:
 src/overlay020/func_ov020_021bb1f8.c:
     complete
     .text start:0x021bb1f8 end:0x021bb26c
+
+src/overlay020/func_ov020_021bb26c.c:
+    complete
+    .text start:0x021bb26c end:0x021bb27c
 
 src/overlay020/func_ov020_021bb27c.c:
     complete
@@ -2480,6 +2488,10 @@ src/overlay020/Ov020_FitsSlotOtherFaceUpMonster.c:
 src/overlay020/Ov020_FitsSlotEmergencyProvisions.c:
     complete
     .text start:0x021e2d80 end:0x021e2e80
+
+src/overlay020/Ov020_FitsSlotAWingbeatOfGiantDragon.c:
+    complete
+    .text start:0x021e2e80 end:0x021e2eb4
 
 src/overlay020/Ov020_FitsSlotExiledForce.c:
     complete
@@ -6296,6 +6308,10 @@ src/overlay020/Ov020_CanActivateRitualSummon.c:
 src/overlay020/func_ov020_022217a4.c:
     complete
     .text start:0x022217a4 end:0x02221924
+
+src/overlay020/func_ov020_02221924.c:
+    complete
+    .text start:0x02221924 end:0x02221934
 
 src/overlay020/func_ov020_02221934.c:
     complete
