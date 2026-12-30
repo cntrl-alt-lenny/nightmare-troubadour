@@ -104,6 +104,8 @@ def _parameter(text: str, names: dict[str, str]) -> str | None:
 def size_of(text: str, names: dict[str, str], sizes: dict[str, int | None]) -> int | None:
     """The bytes of a type, as far as they matter: exact up to a word."""
     kind = calls.type_class(text, names)
+    if kind == "pointer":
+        return 4
     if kind != "structure" and kind is not None:
         words = text.split()
         while words and words[-1] in names and "*" not in text:
@@ -111,6 +113,15 @@ def size_of(text: str, names: dict[str, str], sizes: dict[str, int | None]) -> i
         return 1 if "char" in words else 2 if "short" in words else 4 * WORDS[kind]
     word = next((w for w in reversed(text.split()) if w in sizes), None)
     return sizes[word] if word else None
+
+
+def members(body: str) -> Iterator[str]:
+    """The members of a structure's body one by one: `int x, *y` gives `int x` and `int *y`."""
+    for line in body.split(";"):
+        first, *more = line.split(",") if "(" not in line else [line]
+        yield first
+        base = re.match(r"\s*(.*?)[\s*]*\w+\s*(?:\[[^]]*\]\s*)*(?::\s*\d+\s*)?$", first, re.DOTALL)
+        yield from (f"{base[1]} {x.strip()}" if base else "?" for x in more)
 
 
 def structure_sizes(text: str, names: dict[str, str], known: dict[str, int | None]) -> dict[str, int | None]:
@@ -122,7 +133,7 @@ def structure_sizes(text: str, names: dict[str, str], known: dict[str, int | Non
             continue
         at, widest, bits, total = 0, 1, 0, 0
         body = text[m.end():end]
-        for member in body.split(";") if "{" not in body else ["?"]:
+        for member in members(body) if "{" not in body else ["?"]:
             if not member.strip():
                 continue
             field = re.fullmatch(r"\s*(.*?[\s*])(\w*)\s*((?:\[\s*(?:0x)?[\da-fA-F]+\s*\]\s*)*)(?::\s*(\d+)\s*)?", member, re.DOTALL)

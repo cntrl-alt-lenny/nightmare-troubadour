@@ -289,3 +289,13 @@ def test_a_likely_fact_gives_no_certain_finding():
     assert [x for x in check.compare(check.Shape("number", (), True), f) if x[2]] == []
     f = fact(1, pointers=[2], likely=2)
     assert [x[2] for x in check.compare(check.Shape("void", ("number", "number")), f)] == [False]
+
+
+def test_two_members_in_one_declaration_are_two_members():
+    names = calls.typedefs("")
+    sizes = check.structure_sizes("typedef struct { int x, y; } Point; struct Small { short a, b; }; struct Ends { char *from, *to; }; struct Mixed { char a, b[3]; };", names, {})
+    assert sizes == {"Point": 8, "Small": 4, "Ends": 8, "Mixed": 4}
+
+
+def test_a_callback_with_a_comma_in_its_list_has_no_guessed_size():
+    assert check.structure_sizes("struct A { int (*f)(int, int); };", {}, {}) == {"A": None}
