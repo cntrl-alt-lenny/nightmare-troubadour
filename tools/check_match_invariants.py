@@ -685,6 +685,9 @@ def main() -> int:
                     help="Promote complete_tu_rename warnings to errors "
                          "(use for CI gating; default is warn so "
                          "intentional-placeholder cases don't fail)")
+    ap.add_argument("--names-can-wait", action="store_true",
+                    help="Count the functions with C that have no name yet, "
+                         "but let them pass; everything else still fails")
     ap.add_argument("--json", action="store_true",
                     help="Emit machine-readable JSON instead of a text report")
     args = ap.parse_args()
@@ -730,6 +733,12 @@ def main() -> int:
     issues = run_all_checks(
         args.version, module_filter=args.module, strict=args.strict,
     )
+
+    if args.names_can_wait:
+        rest = [i for i in issues if i.check != "complete_tu_rename" or i.severity != "warn"]
+        if not args.json:
+            print(f"{len(issues) - len(rest)} functions with C have no name yet")
+        issues = rest
 
     if args.json:
         json.dump(to_json(issues), sys.stdout, indent=2)
