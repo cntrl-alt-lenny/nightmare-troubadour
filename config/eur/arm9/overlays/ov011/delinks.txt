@@ -348,6 +348,10 @@ src/overlay011/func_ov011_02265500.c:
     complete
     .text start:0x02265500 end:0x02265530
 
+src/overlay011/func_ov011_02265530.c:
+    complete
+    .text start:0x02265530 end:0x0226554c
+
 src/overlay011/func_ov011_022658f0.c:
     complete
     .text start:0x022658f0 end:0x02265b90

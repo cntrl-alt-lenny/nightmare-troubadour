@@ -4109,6 +4109,10 @@ src/overlay020/Ov020_HasStartEffectHandler.c:
     complete
     .text start:0x0222b70c end:0x0222b748
 
+src/overlay020/func_ov020_0222b748.c:
+    complete
+    .text start:0x0222b748 end:0x0222b798
+
 src/overlay020/Ov020_CountFittingSlotsOf.c:
     complete
     .text start:0x0222b8a4 end:0x0222b910
