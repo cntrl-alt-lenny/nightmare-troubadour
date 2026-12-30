@@ -1,0 +1,17 @@
+#include "../game/touch_calibration.h"
+
+extern void TP_Init(void);
+extern int TP_GetUserInfo(TouchCalibration *out);
+extern void TP_SetCalibrateParam(TouchCalibration *p);
+extern void OS_HaltForever(void);
+
+void func_020066f4(void) {
+    TouchCalibration calibration;
+
+    TP_Init();
+    if (TP_GetUserInfo(&calibration) != 0) {
+        TP_SetCalibrateParam(&calibration);
+    } else {
+        OS_HaltForever();
+    }
+}

@@ -1,0 +1,27 @@
+#include "../game/ov020_command.h"
+#include "../game/ov020_player.h"
+
+extern void func_ov020_021bb57c(int player, int slot, int kindAndParameter, int pair, int value);
+extern int func_ov020_02255098(int kind, int a, int b, int c);
+extern int Ov020_IsScreenCommandBusy(int kind);
+
+void Ov020_CommandLinkSlots(void) {
+    int sourcePlayer = gOv020_CommandQueue.current.a & 1;
+    int sourceSlot = gOv020_CommandQueue.current.a >> 8;
+    int targetPlayer = gOv020_CommandQueue.current.b & 1;
+    int targetSlot = gOv020_CommandQueue.current.b >> 8;
+    int linkKind = gOv020_CommandQueue.current.c;
+
+    if (gOv020_CommandQueue.step == 0) {
+        gOv020_CommandQueue.step++;
+        func_ov020_02255098(0x23, (u16)((u8)sourcePlayer | ((u8)sourceSlot << 8)),
+                (u16)((u8)targetPlayer | ((u8)targetSlot << 8)),
+                Ov020_GetSlot(sourcePlayer, sourceSlot)->card.id);
+        return;
+    }
+    if (Ov020_IsScreenCommandBusy(0x23) != 0) {
+        return;
+    }
+    func_ov020_021bb57c(targetPlayer, targetSlot, linkKind, gOv020_CommandQueue.current.a, 0);
+    gOv020_CommandQueue.active = 0;
+}

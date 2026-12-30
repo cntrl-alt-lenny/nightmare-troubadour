@@ -1,0 +1,61 @@
+#include "../game/ov020_command.h"
+#include "../game/ov020_player.h"
+
+extern int func_ov020_021bc3f4(int player);
+extern void func_ov020_021bc310(int player, int slot, Ov020CardWord *card, int value, int active);
+extern int func_ov020_02255098(int kind, int a, int b, int c);
+extern int Ov020_IsScreenCommandBusy(int kind);
+
+void Ov020_CommandCreateMonster(void) {
+    int player = (gOv020_CommandQueue.current.p & 0x8000) ? 1 : 0;
+    int flags = (u8)(gOv020_CommandQueue.current.a >> 8);
+    int slot = (flags & 0xf0) >> 4;
+    int faceUp = flags & 1;
+    int battlePosition = (flags & 2) >> 1;
+    int cardId = gOv020_CommandQueue.current.b;
+    int owner = player;
+
+    switch (gOv020_CommandQueue.step) {
+    case 0:
+        switch (cardId) {
+        case 0x1670:
+        case 0x1671:
+        case 0x1672:
+            owner = 1 - player;
+            break;
+        }
+        {
+            Ov020CardWord card = {0};
+
+            card.id = cardId;
+            card.player = owner;
+            card.index = func_ov020_021bc3f4(owner);
+            func_ov020_021bc310(player, slot, &card, battlePosition, faceUp);
+        }
+        Ov020_GetSlot(player, slot)->flags |= 0x100000;
+        Ov020_GetSlot(player, slot)->flags |= 8;
+        func_ov020_02255098(0x34, (u16)((u8)player | ((u8)slot << 8)),
+                                 (u16)((u8)faceUp | ((u8)battlePosition << 8)), cardId);
+        gOv020_CommandQueue.delay = 0;
+        gOv020_CommandQueue.step++;
+        return;
+    case 1:
+        if (++gOv020_CommandQueue.delay >= 8) {
+            gOv020_CommandQueue.delay = 0;
+            gOv020_CommandQueue.step++;
+        }
+        return;
+    case 2:
+        func_ov020_02255098(0x1c,
+                                 (u16)((player & 1) | ((slot & 0x1f) << 1) | ((faceUp & 1) << 14) |
+                                       ((battlePosition & 1) << 15)),
+                                 cardId, 0);
+        gOv020_CommandQueue.step++;
+        return;
+    case 3:
+        if (Ov020_IsScreenCommandBusy(0x34) == 0) {
+            gOv020_CommandQueue.active = 0;
+        }
+        return;
+    }
+}

@@ -1,0 +1,44 @@
+#include "../game/ov020_summon.h"
+#include "../game/ov020_chain_state.h"
+#include "../game/ov020_duel.h"
+#include "../game/ov020_player_fields.h"
+#include "../game/ov020_request_values.h"
+
+extern int Ov020_CountFreeMonsterZones(int player);
+extern int Ov020_CanSpecialSummon(int player);
+extern void Ov020_RequestChooseOtherHandCard(int player, int effectId, int value);
+extern int Card_IsMonster(int id);
+extern int Card_IsSpecialSummonOnly(int card);
+extern int func_0202a99c(int id);
+extern void Ov020_DiscardHandCard(int player, int handIndex, int opposing);
+
+int Ov020_ResolveAHeroEmerges(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
+    int cardId;
+    int handIndex;
+
+    switch (gOv020_Chain.resolveResult) {
+    case 0x80:
+        if (Ov020_CountFreeMonsterZones(effect->player) == 0) {
+            return 0;
+        }
+        if (Ov020_CanSpecialSummon(effect->player) == 0) {
+            return 0;
+        }
+        if (gOv020_HandCounts[effect->player & 1].value == 0) {
+            return 0;
+        }
+        Ov020_RequestChooseOtherHandCard(1 - effect->player, effect->id, 0);
+        return 0x7f;
+    case 0x7f:
+        handIndex = data_ov020_0228066c.replyValues[0];
+        cardId = gOv020_Duel.players[effect->player & 1].hand[handIndex].id;
+        if (Card_IsMonster(cardId) != 0 && Card_IsSpecialSummonOnly(cardId) == 0 && func_0202a99c(cardId) != 0) {
+            Ov020_StartSpecialSummonAskPosition(effect->player,
+                    &gOv020_Duel.players[effect->player & 1].hand[handIndex], 1, 0);
+        } else {
+            Ov020_DiscardHandCard(effect->player, handIndex, 0);
+        }
+        return 0;
+    }
+    return 0;
+}

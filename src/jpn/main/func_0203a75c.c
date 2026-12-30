@@ -1,0 +1,39 @@
+#include "../game/library_objects.h"
+#include <nitro/mi.h>
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+typedef struct {
+    char pad0[6];
+    u16 unk6;
+    char pad8[0xc];
+    u16 unk14[1];
+} JointAnm;
+
+typedef struct AnmObj {
+    int unk0;
+    int unk4;
+    JointAnm *unk8;
+    void *unkC;
+    struct AnmObj *next;
+    char pad14[5];
+    u8 unk19;
+    u16 unk1A[];
+} AnmObj;
+
+extern void *data_02091e4c;
+
+void func_0203a75c(AnmObj *obj, JointAnm *anm, G3dModel *model) {
+    u32 i;
+    u16 *offsets;
+
+    obj->unk8 = anm;
+    obj->unkC = data_02091e4c;
+    obj->unk19 = model->unk17;
+    MI_CpuClear16(obj->unk1A, obj->unk19 * sizeof(u16));
+    offsets = anm->unk14;
+    for (i = 0; i < anm->unk6; i++) {
+        obj->unk1A[i] = (*(u32 *)((u8 *)anm + offsets[i]) >> 24) | 0x100;
+    }
+}

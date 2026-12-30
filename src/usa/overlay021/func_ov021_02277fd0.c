@@ -1,0 +1,55 @@
+#include <nitro/mi.h>
+#include "../game/ov021_shared.h"
+#include "../game/scene2d.h"
+#include "../game/sprite_cell.h"
+
+typedef struct {
+    u32 attr;
+    u16 tile;
+} SpriteView;
+
+extern Sprite *func_02006018(int engine, int order);
+
+static inline void SetObjMosaic(int size) {
+    REG_MOSAIC_OBJ = size | (size << 4);
+}
+
+static inline void SetSpritePosition(SpriteView *sprite, int x, int y) {
+    sprite->attr = (sprite->attr & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
+}
+
+void func_ov021_02277fd0(void) {
+    int lit = 0;
+    int i;
+    int x;
+    SpriteView sprite;
+    Ov021SceneState *work = &data_ov021_022792e0;
+
+    switch (work->unk4) {
+    case 2:
+        break;
+    case 3:
+        sprite.attr = 0x80005000;
+        sprite.tile = 0x1000;
+        if (work->unk8 < 0x20) {
+            SetObjMosaic(5 - work->unk8 / 8);
+        } else if (work->unk8 < 0x1e0) {
+            SetObjMosaic(0);
+            lit = (work->unk8 >= 0x40 && work->unk8 < 0x80) || (work->unk8 >= 0xc0 && work->unk8 < 0x100);
+        } else {
+            SetObjMosaic((work->unk8 - 0x1e0) / 8 + 1);
+        }
+        x = 0x80 - work->unk8c / 2;
+        for (i = 0; i < 4; i++) {
+            sprite.tile = (sprite.tile & ~0x3ff) | ((0x16000 + i * 0x100) / 128);
+            SetSpritePosition(&sprite, x + i * 32, 0x58);
+            MIi_CpuCopy16(&sprite, func_02006018(1, 0), 6);
+        }
+        break;
+    case 4:
+        break;
+    default:
+        return;
+    }
+    func_ov021_02278ed8(&work->unk194[0], 1, 0x60, 0x40, 3, lit);
+}

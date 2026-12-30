@@ -1,0 +1,48 @@
+#include "../game/ov020_board.h"
+#include "../game/ov020_status.h"
+#include "../game/ov020_shared.h"
+
+typedef struct {
+    char pad0[0xbb8];
+    int unkBB8;
+    int mode;
+    int argument;
+    int unkBC4;
+    int step;
+    int timer;
+    char padBD0[0x54];
+    int recovery;
+} Ov020Animation;
+
+extern void func_ov020_0226bcec(Ov020DuelStatus *status);
+extern void *func_0202d1fc(int a, int b, int c, int d);
+
+int func_ov020_0226ca88(Ov020Animation *self) {
+    switch (self->step) {
+    case 0:
+        self->unkBB8 = 0;
+        self->step = 1;
+        self->timer = 0;
+        break;
+    case 1:
+        if (self->timer == 0x28) {
+            int result = self->argument;
+            Ov020SpriteEffect *effects = data_ov020_02281e9c.slots;
+
+            func_ov020_02273e58(effects, 0x27, result == 1 ? 0 : result == 2 ? 1 : 2, 0, 0);
+            func_0202d1fc(result == 1 ? 0x29 : result == 2 ? 0x2a : 0x2b, 1, 0, -1);
+        }
+        if (self->timer >= 0x10e) {
+            self->step = 2;
+            self->timer = 0;
+        }
+        break;
+    case 2:
+        func_ov020_0226bcec(&data_ov020_0228117c);
+        self->recovery = 0xc;
+        self->mode = 0;
+        return 0;
+    }
+    self->timer++;
+    return 1;
+}

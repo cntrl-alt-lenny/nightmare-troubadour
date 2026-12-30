@@ -2,3 +2,23 @@
     .ctor       start:0x022736b8 end:0x022736b8 kind:rodata align:4
     .data       start:0x022736c0 end:0x02273780 kind:data align:32
     .bss        start:0x02273780 end:0x022737a0 kind:bss align:32
+
+src/jpn/overlay013/Ov013_RunLogoScene.c:
+    complete
+    .text start:0x02273100 end:0x02273160
+
+src/jpn/overlay013/Ov013_FinishLogos.c:
+    complete
+    .text start:0x02273160 end:0x0227318c
+
+src/jpn/overlay013/Ov013_UpdateLogos.c:
+    complete
+    .text start:0x0227318c end:0x022732f4
+
+src/jpn/overlay013/Ov013_ShowFirstPictures.c:
+    complete
+    .text start:0x022732f4 end:0x022733cc
+
+src/jpn/overlay013/Ov013_LoadPictures.c:
+    complete
+    .text start:0x022733cc end:0x02273524

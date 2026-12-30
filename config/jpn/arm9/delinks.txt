@@ -3,3 +3,7071 @@
     .ctor       start:0x02066f74 end:0x02066f74 kind:rodata align:4
     .data       start:0x02066f80 end:0x020924a0 kind:data align:32
     .bss        start:0x020924a0 end:0x021b4280 kind:bss align:32
+
+src/jpn/main/AutoloadCallback.c:
+    complete
+    .text start:0x02000a10 end:0x02000a14
+
+src/jpn/main/func_02000afc.c:
+    complete
+    .text start:0x02000afc end:0x02000b00
+
+src/jpn/main/main.c:
+    complete
+    .text start:0x02000b24 end:0x02000b40
+
+src/jpn/main/func_02000b40.c:
+    complete
+    .text start:0x02000b40 end:0x02000c10
+
+src/jpn/main/func_02000c10.c:
+    complete
+    .text start:0x02000c10 end:0x02000c64
+
+src/jpn/main/func_02000c64.c:
+    complete
+    .text start:0x02000c64 end:0x02000cf4
+
+src/jpn/main/func_02000cf4.c:
+    complete
+    .text start:0x02000cf4 end:0x02000d4c
+
+src/jpn/main/func_02000d4c.c:
+    complete
+    .text start:0x02000d4c end:0x02000f68
+
+src/jpn/main/func_02000f68.c:
+    complete
+    .text start:0x02000f68 end:0x02001184
+
+src/jpn/main/func_02001184.c:
+    complete
+    .text start:0x02001184 end:0x020011f4
+
+src/jpn/main/func_020011f4.c:
+    complete
+    .text start:0x020011f4 end:0x02001250
+
+src/jpn/main/func_02001250.c:
+    complete
+    .text start:0x02001250 end:0x02001284
+
+src/jpn/main/func_02001284.c:
+    complete
+    .text start:0x02001284 end:0x020012b8
+
+src/jpn/main/func_020012b8.c:
+    complete
+    .text start:0x020012b8 end:0x020012fc
+
+src/jpn/main/func_020012fc.c:
+    complete
+    .text start:0x020012fc end:0x02001340
+
+src/jpn/main/func_02001340.c:
+    complete
+    .text start:0x02001340 end:0x020014f4
+
+src/jpn/main/Text_DrawWithOutline.c:
+    complete
+    .text start:0x020014f4 end:0x020015fc
+
+src/jpn/main/Text_DrawMixed4bpp.c:
+    complete
+    .text start:0x020015fc end:0x02001630
+
+src/jpn/main/func_02001630.c:
+    complete
+    .text start:0x02001630 end:0x02001664
+
+src/jpn/main/Text_Draw.c:
+    complete
+    .text start:0x02001664 end:0x02001698
+
+src/jpn/main/Text_Layout.c:
+    complete
+    .text start:0x02001698 end:0x02001704
+
+src/jpn/main/Text_IsForbiddenLineStart.c:
+    complete
+    .text start:0x02001b7c end:0x02001e58
+
+src/jpn/main/func_020022d4.c:
+    complete
+    .text start:0x020022d4 end:0x020024f4
+
+src/jpn/main/func_020024f4.c:
+    complete
+    .text start:0x020024f4 end:0x02002714
+
+src/jpn/main/func_02002714.c:
+    complete
+    .text start:0x02002714 end:0x02002934
+
+src/jpn/main/func_02002934.c:
+    complete
+    .text start:0x02002934 end:0x02002b54
+
+src/jpn/main/func_02002b54.c:
+    complete
+    .text start:0x02002b54 end:0x02002bb0
+
+src/jpn/main/func_02002bb0.c:
+    complete
+    .text start:0x02002bb0 end:0x02002d50
+
+src/jpn/main/func_02002d50.c:
+    complete
+    .text start:0x02002d50 end:0x02002e60
+
+src/jpn/main/func_02002e60.c:
+    complete
+    .text start:0x02002e60 end:0x02003058
+
+src/jpn/main/func_02003058.c:
+    complete
+    .text start:0x02003058 end:0x0200328c
+
+src/jpn/main/Text_SkipGlyph.c:
+    complete
+    .text start:0x0200328c end:0x02003290
+
+src/jpn/main/Text_DrawGlyph.c:
+    complete
+    .text start:0x02003290 end:0x020032ec
+
+src/jpn/main/Text_DrawMixedGlyph4bpp.c:
+    complete
+    .text start:0x020032ec end:0x02003468
+
+src/jpn/main/func_02003468.c:
+    complete
+    .text start:0x02003468 end:0x02003564
+
+src/jpn/main/func_02003564.c:
+    complete
+    .text start:0x02003564 end:0x02003b30
+
+src/jpn/main/func_02003b30.c:
+    complete
+    .text start:0x02003b30 end:0x02004078
+
+src/jpn/main/func_02004078.c:
+    complete
+    .text start:0x02004078 end:0x0200453c
+
+src/jpn/main/func_0200453c.c:
+    complete
+    .text start:0x0200453c end:0x02004aa0
+
+src/jpn/main/func_02004aa0.c:
+    complete
+    .text start:0x02004aa0 end:0x02004e4c
+
+src/jpn/main/Text_BlitOutlineMask.c:
+    complete
+    .text start:0x02004e4c end:0x020051d0
+
+src/jpn/main/func_020051d0.c:
+    complete
+    .text start:0x020051d0 end:0x02005510
+
+src/jpn/main/func_02005510.c:
+    complete
+    .text start:0x02005510 end:0x020057f4
+
+src/jpn/main/Text_SetPadding.c:
+    complete
+    .text start:0x020057f4 end:0x02005820
+
+src/jpn/main/Text_WriteMap.c:
+    complete
+    .text start:0x02005820 end:0x0200588c
+
+src/jpn/main/Text_IsFull.c:
+    complete
+    .text start:0x0200588c end:0x0200589c
+
+src/jpn/main/Text_IsFinished.c:
+    complete
+    .text start:0x0200589c end:0x020058c8
+
+src/jpn/main/func_020058c8.c:
+    complete
+    .text start:0x020058c8 end:0x020058d0
+
+src/jpn/main/Text_StartTyping.c:
+    complete
+    .text start:0x020058d0 end:0x0200594c
+
+src/jpn/main/func_0200594c.c:
+    complete
+    .text start:0x0200594c end:0x02005954
+
+src/jpn/main/Text_SetSpaceWidth.c:
+    complete
+    .text start:0x02005954 end:0x02005980
+
+src/jpn/main/Text_SetSpacing.c:
+    complete
+    .text start:0x02005980 end:0x02005994
+
+src/jpn/main/Text_SetWidthModeForLanguage.c:
+    complete
+    .text start:0x02005994 end:0x020059b0
+
+src/jpn/main/Text_InitArea.c:
+    complete
+    .text start:0x020059b0 end:0x02005a08
+
+src/jpn/main/Palette_MakeGradient.c:
+    complete
+    .text start:0x02005a08 end:0x02005adc
+
+src/jpn/main/func_02005adc.c:
+    complete
+    .text start:0x02005adc end:0x02005b14
+
+src/jpn/main/func_02005b14.c:
+    complete
+    .text start:0x02005b14 end:0x02005c14
+
+src/jpn/main/func_02005c14.c:
+    complete
+    .text start:0x02005c14 end:0x02005cf0
+
+src/jpn/main/Screen_Reset.c:
+    complete
+    .text start:0x02005cf0 end:0x02005dac
+
+src/jpn/main/Main_SetTransferPoll.c:
+    complete
+    .text start:0x02005dac end:0x02005dec
+
+src/jpn/main/VBlank_ClearCallback.c:
+    complete
+    .text start:0x02005dec end:0x02005e34
+
+src/jpn/main/VBlank_SetSoundCallback.c:
+    complete
+    .text start:0x02005e34 end:0x02005e74
+
+src/jpn/main/VBlank_SetWirelessCallback.c:
+    complete
+    .text start:0x02005e74 end:0x02005eb4
+
+src/jpn/main/VBlank_SetCallback.c:
+    complete
+    .text start:0x02005eb4 end:0x02005ef4
+
+src/jpn/main/Scene_SetFunction.c:
+    complete
+    .text start:0x02005ef4 end:0x02005f18
+
+src/jpn/main/SpriteList_Send.c:
+    complete
+    .text start:0x02005f18 end:0x02005fe8
+
+src/jpn/main/func_02005fe8.c:
+    complete
+    .text start:0x02005fe8 end:0x02006068
+
+src/jpn/main/func_02006068.c:
+    complete
+    .text start:0x02006068 end:0x020060c4
+
+src/jpn/main/func_020060c4.c:
+    complete
+    .text start:0x020060c4 end:0x02006124
+
+src/jpn/main/SpriteList_Clear.c:
+    complete
+    .text start:0x02006124 end:0x020061a0
+
+src/jpn/main/func_020061a0.c:
+    complete
+    .text start:0x020061a0 end:0x02006200
+
+src/jpn/main/func_02006200.c:
+    complete
+    .text start:0x02006200 end:0x020062a8
+
+src/jpn/main/func_020062a8.c:
+    complete
+    .text start:0x020062a8 end:0x02006350
+
+src/jpn/main/SpriteList_GetAffine.c:
+    complete
+    .text start:0x02006350 end:0x02006390
+
+src/jpn/main/func_02006390.c:
+    complete
+    .text start:0x02006390 end:0x020063e0
+
+src/jpn/main/func_020063e0.c:
+    complete
+    .text start:0x020063e0 end:0x02006470
+
+src/jpn/main/Touch_IsHeld.c:
+    complete
+    .text start:0x02006470 end:0x02006488
+
+src/jpn/main/func_02006488.c:
+    complete
+    .text start:0x02006488 end:0x020064a0
+
+src/jpn/main/Touch_IsPressed.c:
+    complete
+    .text start:0x020064a0 end:0x020064b8
+
+src/jpn/main/Touch_GetStartPoint.c:
+    complete
+    .text start:0x020064b8 end:0x020064d4
+
+src/jpn/main/Touch_GetPoint.c:
+    complete
+    .text start:0x020064d4 end:0x020064f0
+
+src/jpn/main/func_020064f0.c:
+    complete
+    .text start:0x020064f0 end:0x020066f4
+
+src/jpn/main/func_020066f4.c:
+    complete
+    .text start:0x020066f4 end:0x02006734
+
+src/jpn/main/func_02006928.c:
+    complete
+    .text start:0x02006928 end:0x020069bc
+
+src/jpn/main/func_020069bc.c:
+    complete
+    .text start:0x020069bc end:0x02006b18
+
+src/jpn/main/func_02006b18.c:
+    complete
+    .text start:0x02006b18 end:0x02006b68
+
+src/jpn/main/func_02006b68.c:
+    complete
+    .text start:0x02006b68 end:0x02006b8c
+
+src/jpn/main/func_02006b8c.c:
+    complete
+    .text start:0x02006b8c end:0x02006c3c
+
+src/jpn/main/func_02006c3c.c:
+    complete
+    .text start:0x02006c3c end:0x02006c64
+
+src/jpn/main/func_02006c64.c:
+    complete
+    .text start:0x02006c64 end:0x02006c8c
+
+src/jpn/main/func_02006c8c.c:
+    complete
+    .text start:0x02006c8c end:0x02006fc4
+
+src/jpn/main/func_02006fc4.c:
+    complete
+    .text start:0x02006fc4 end:0x02007004
+
+src/jpn/main/func_02007004.c:
+    complete
+    .text start:0x02007004 end:0x020070ec
+
+src/jpn/main/func_020070ec.c:
+    complete
+    .text start:0x020070ec end:0x02007138
+
+src/jpn/main/func_02007138.c:
+    complete
+    .text start:0x02007138 end:0x02007214
+
+src/jpn/main/func_0200730c.c:
+    complete
+    .text start:0x0200730c end:0x020073ac
+
+src/jpn/main/func_020073ac.c:
+    complete
+    .text start:0x020073ac end:0x02007458
+
+src/jpn/main/func_02007458.c:
+    complete
+    .text start:0x02007458 end:0x020074d8
+
+src/jpn/main/func_020074d8.c:
+    complete
+    .text start:0x020074d8 end:0x02007504
+
+src/jpn/main/func_02007504.c:
+    complete
+    .text start:0x02007504 end:0x02007510
+
+src/jpn/main/func_02007510.c:
+    complete
+    .text start:0x02007510 end:0x02007584
+
+src/jpn/main/func_02007584.c:
+    complete
+    .text start:0x02007584 end:0x020075f8
+
+src/jpn/main/func_020075f8.c:
+    complete
+    .text start:0x020075f8 end:0x02007614
+
+src/jpn/main/func_02007614.c:
+    complete
+    .text start:0x02007614 end:0x02007648
+
+src/jpn/main/func_02007648.c:
+    complete
+    .text start:0x02007648 end:0x020076c0
+
+src/jpn/main/func_020076c0.c:
+    complete
+    .text start:0x020076c0 end:0x02007704
+
+src/jpn/main/Recipe_Delete.c:
+    complete
+    .text start:0x02007704 end:0x02007770
+
+src/jpn/main/Save_EraseRecipe.c:
+    complete
+    .text start:0x02007770 end:0x020077d4
+
+src/jpn/main/Recipe_Save.c:
+    complete
+    .text start:0x020077d4 end:0x02007838
+
+src/jpn/main/func_02007838.c:
+    complete
+    .text start:0x02007838 end:0x02007998
+
+src/jpn/main/func_02007998.c:
+    complete
+    .text start:0x02007998 end:0x02007a28
+
+src/jpn/main/func_02007a28.c:
+    complete
+    .text start:0x02007a28 end:0x02007bb4
+
+src/jpn/main/func_02007bb4.c:
+    complete
+    .text start:0x02007bb4 end:0x02007bc4
+
+src/jpn/main/func_02007bc4.c:
+    complete
+    .text start:0x02007bc4 end:0x02007bf8
+
+src/jpn/main/func_02007bf8.c:
+    complete
+    .text start:0x02007bf8 end:0x02007cf8
+
+src/jpn/main/Recipe_SetAvailable.c:
+    complete
+    .text start:0x02007cf8 end:0x02007d3c
+
+src/jpn/main/func_02007d3c.c:
+    complete
+    .text start:0x02007d3c end:0x02007d58
+
+src/jpn/main/func_02007d58.c:
+    complete
+    .text start:0x02007d58 end:0x02007de8
+
+src/jpn/main/Recipe_DoNothing.c:
+    complete
+    .text start:0x02007de8 end:0x02007dec
+
+src/jpn/main/func_02007dec.c:
+    complete
+    .text start:0x02007dec end:0x02007f24
+
+src/jpn/main/func_02008084.c:
+    complete
+    .text start:0x02008084 end:0x0200809c
+
+src/jpn/main/func_0200809c.c:
+    complete
+    .text start:0x0200809c end:0x0200814c
+
+src/jpn/main/func_0200814c.c:
+    complete
+    .text start:0x0200814c end:0x020083c0
+
+src/jpn/main/func_020083c0.c:
+    complete
+    .text start:0x020083c0 end:0x02008440
+
+src/jpn/main/func_02008f98.c:
+    complete
+    .text start:0x02008f98 end:0x02008fd4
+
+src/jpn/main/func_02008fd4.c:
+    complete
+    .text start:0x02008fd4 end:0x0200900c
+
+src/jpn/main/func_0200900c.c:
+    complete
+    .text start:0x0200900c end:0x0200901c
+
+src/jpn/main/func_0200901c.c:
+    complete
+    .text start:0x0200901c end:0x02009028
+
+src/jpn/main/func_02009028.c:
+    complete
+    .text start:0x02009028 end:0x0200907c
+
+src/jpn/main/func_0200907c.c:
+    complete
+    .text start:0x0200907c end:0x02009084
+
+src/jpn/main/func_02009084.c:
+    complete
+    .text start:0x02009084 end:0x02009c98
+
+src/jpn/main/func_02009c98.c:
+    complete
+    .text start:0x02009c98 end:0x02009cc8
+
+src/jpn/main/func_02009cc8.c:
+    complete
+    .text start:0x02009cc8 end:0x02009d80
+
+src/jpn/main/func_02009d80.c:
+    complete
+    .text start:0x02009d80 end:0x02009db0
+
+src/jpn/main/func_02009db0.c:
+    complete
+    .text start:0x02009db0 end:0x02009df8
+
+src/jpn/main/func_02009df8.c:
+    complete
+    .text start:0x02009df8 end:0x02009e88
+
+src/jpn/main/func_02009e88.c:
+    complete
+    .text start:0x02009e88 end:0x02009ee4
+
+src/jpn/main/Scene_RecordCurrent.c:
+    complete
+    .text start:0x02009ee4 end:0x02009f28
+
+src/jpn/main/Scene_GetMode.c:
+    complete
+    .text start:0x02009f74 end:0x02009f84
+
+src/jpn/main/Scene_RequestByMode.c:
+    complete
+    .text start:0x02009f84 end:0x02009ffc
+
+src/jpn/main/func_02009ffc.c:
+    complete
+    .text start:0x02009ffc end:0x0200a004
+
+src/jpn/main/func_0200a004.c:
+    complete
+    .text start:0x0200a004 end:0x0200a0bc
+
+src/jpn/main/func_0200a0bc.c:
+    complete
+    .text start:0x0200a0bc end:0x0200a0ec
+
+src/jpn/main/func_0200a0ec.c:
+    complete
+    .text start:0x0200a0ec end:0x0200a334
+
+src/jpn/main/func_0200a334.c:
+    complete
+    .text start:0x0200a334 end:0x0200a594
+
+src/jpn/main/func_0200a594.c:
+    complete
+    .text start:0x0200a594 end:0x0200a76c
+
+src/jpn/main/func_0200a76c.c:
+    complete
+    .text start:0x0200a76c end:0x0200a8c0
+
+src/jpn/main/func_0200a8c0.c:
+    complete
+    .text start:0x0200a8c0 end:0x0200a8f8
+
+src/jpn/main/func_0200a8f8.c:
+    complete
+    .text start:0x0200a8f8 end:0x0200a970
+
+src/jpn/main/func_0200a970.c:
+    complete
+    .text start:0x0200a970 end:0x0200aa4c
+
+src/jpn/main/func_0200aa4c.c:
+    complete
+    .text start:0x0200aa4c end:0x0200ab24
+
+src/jpn/main/func_0200ab24.c:
+    complete
+    .text start:0x0200ab24 end:0x0200ab9c
+
+src/jpn/main/func_0200ab9c.c:
+    complete
+    .text start:0x0200ab9c end:0x0200ac8c
+
+src/jpn/main/func_0200ac8c.c:
+    complete
+    .text start:0x0200ac8c end:0x0200ad08
+
+src/jpn/main/func_0200b11c.c:
+    complete
+    .text start:0x0200b11c end:0x0200bb98
+
+src/jpn/main/func_0200bb98.c:
+    complete
+    .text start:0x0200bb98 end:0x0200bc28
+
+src/jpn/main/func_0200bc28.c:
+    complete
+    .text start:0x0200bc28 end:0x0200bd40
+
+src/jpn/main/Object3d_SetPaletteBase.c:
+    complete
+    .text start:0x0200c7c0 end:0x0200c7e4
+
+src/jpn/main/func_0200cf34.c:
+    complete
+    .text start:0x0200cf34 end:0x0200cf80
+
+src/jpn/main/Object3d_SetZeroAlphaMask.c:
+    complete
+    .text start:0x0200cf80 end:0x0200cfcc
+
+src/jpn/main/Object3d_SetAlphaScaleMask.c:
+    complete
+    .text start:0x0200cfcc end:0x0200d018
+
+src/jpn/main/func_0200d018.c:
+    complete
+    .text start:0x0200d018 end:0x0200d0ec
+
+src/jpn/main/func_0200d0ec.c:
+    complete
+    .text start:0x0200d0ec end:0x0200d284
+
+src/jpn/main/func_0200d284.c:
+    complete
+    .text start:0x0200d284 end:0x0200d3d0
+
+src/jpn/main/func_0200d3d0.c:
+    complete
+    .text start:0x0200d3d0 end:0x0200d468
+
+src/jpn/main/func_0200d468.c:
+    complete
+    .text start:0x0200d468 end:0x0200d4ac
+
+src/jpn/main/func_0200d4ac.c:
+    complete
+    .text start:0x0200d4ac end:0x0200d614
+
+src/jpn/main/func_0200d614.c:
+    complete
+    .text start:0x0200d614 end:0x0200d680
+
+src/jpn/main/func_0200d680.c:
+    complete
+    .text start:0x0200d680 end:0x0200d714
+
+src/jpn/main/func_0200d714.c:
+    complete
+    .text start:0x0200d714 end:0x0200d73c
+
+src/jpn/main/func_0200d73c.c:
+    complete
+    .text start:0x0200d73c end:0x0200d764
+
+src/jpn/main/func_0200d764.c:
+    complete
+    .text start:0x0200d764 end:0x0200d7bc
+
+src/jpn/main/func_0200d7bc.c:
+    complete
+    .text start:0x0200d7bc end:0x0200d814
+
+src/jpn/main/func_0200d814.c:
+    complete
+    .text start:0x0200d814 end:0x0200d984
+
+src/jpn/main/func_0200d984.c:
+    complete
+    .text start:0x0200d984 end:0x0200db4c
+
+src/jpn/main/func_0200db4c.c:
+    complete
+    .text start:0x0200db4c end:0x0200de30
+
+src/jpn/main/func_0200de30.c:
+    complete
+    .text start:0x0200de30 end:0x0200e0f4
+
+src/jpn/main/func_0200e0f4.c:
+    complete
+    .text start:0x0200e0f4 end:0x0200e198
+
+src/jpn/main/func_0200e198.c:
+    complete
+    .text start:0x0200e198 end:0x0200e460
+
+src/jpn/main/Object3d_CopyDrawIndices.c:
+    complete
+    .text start:0x0200e460 end:0x0200e488
+
+src/jpn/main/func_0200e488.c:
+    complete
+    .text start:0x0200e488 end:0x0200e4cc
+
+src/jpn/main/func_0200e4cc.c:
+    complete
+    .text start:0x0200e4cc end:0x0200e54c
+
+src/jpn/main/func_0200e54c.c:
+    complete
+    .text start:0x0200e54c end:0x0200e580
+
+src/jpn/main/Object3d_CopyNodeIndices.c:
+    complete
+    .text start:0x0200e580 end:0x0200e5ac
+
+src/jpn/main/Object3d_CopyDisplayLists.c:
+    complete
+    .text start:0x0200e5ac end:0x0200e5fc
+
+src/jpn/main/Object3d_CopyMaterials.c:
+    complete
+    .text start:0x0200e5fc end:0x0200e630
+
+src/jpn/main/func_0200e630.c:
+    complete
+    .text start:0x0200e630 end:0x0200e6d0
+
+src/jpn/main/func_0200e6d0.c:
+    complete
+    .text start:0x0200e6d0 end:0x0200e7e8
+
+src/jpn/main/func_0200e7e8.c:
+    complete
+    .text start:0x0200e7e8 end:0x0200e900
+
+src/jpn/main/func_0200e900.c:
+    complete
+    .text start:0x0200e900 end:0x0200e938
+
+src/jpn/main/func_0200e938.c:
+    complete
+    .text start:0x0200e938 end:0x0200ea64
+
+src/jpn/main/func_0200ea64.c:
+    complete
+    .text start:0x0200ea64 end:0x0200eae0
+
+src/jpn/main/func_0200eae0.c:
+    complete
+    .text start:0x0200eae0 end:0x0200eb04
+
+src/jpn/main/func_0200eb04.c:
+    complete
+    .text start:0x0200eb04 end:0x0200eb3c
+
+src/jpn/main/func_0200eb3c.c:
+    complete
+    .text start:0x0200eb3c end:0x0200eb40
+
+src/jpn/main/func_0200eb40.c:
+    complete
+    .text start:0x0200eb40 end:0x0200ee68
+
+src/jpn/main/TextureVram_CancelObjectUploads.c:
+    complete
+    .text start:0x0200ee68 end:0x0200eee0
+
+src/jpn/main/func_0200eee0.c:
+    complete
+    .text start:0x0200eee0 end:0x0200efc4
+
+src/jpn/main/func_0200efc4.c:
+    complete
+    .text start:0x0200efc4 end:0x0200f150
+
+src/jpn/main/func_0200f150.c:
+    complete
+    .text start:0x0200f150 end:0x0200f55c
+
+src/jpn/main/func_0200f55c.c:
+    complete
+    .text start:0x0200f55c end:0x0200f624
+
+src/jpn/main/TextureVram_FindTextureSpace.c:
+    complete
+    .text start:0x0200f624 end:0x0200f82c
+
+src/jpn/main/func_0200f82c.c:
+    complete
+    .text start:0x0200f82c end:0x0200f9ec
+
+src/jpn/main/func_0200f9ec.c:
+    complete
+    .text start:0x0200f9ec end:0x0200fc80
+
+src/jpn/main/func_0200fc80.c:
+    complete
+    .text start:0x0200fc80 end:0x0200fcc0
+
+src/jpn/main/TextureVram_FindPaletteBySource.c:
+    complete
+    .text start:0x0200fcc0 end:0x0200fcfc
+
+src/jpn/main/func_0200fcfc.c:
+    complete
+    .text start:0x0200fcfc end:0x0200fd84
+
+src/jpn/main/func_0200fd84.c:
+    complete
+    .text start:0x0200fd84 end:0x0200fe40
+
+src/jpn/main/TextureVram_FindTextureBySource.c:
+    complete
+    .text start:0x0200fe40 end:0x0200fef4
+
+src/jpn/main/TextureVram_FindReusableTexture.c:
+    complete
+    .text start:0x0200fef4 end:0x0200ffc8
+
+src/jpn/main/List_Unlink.c:
+    complete
+    .text start:0x0200ffc8 end:0x0200ffe8
+
+src/jpn/main/TextureVram_InsertByAddress.c:
+    complete
+    .text start:0x0200ffe8 end:0x0201004c
+
+src/jpn/main/func_0201004c.c:
+    complete
+    .text start:0x0201004c end:0x020102c4
+
+src/jpn/main/Object3d_GetView.c:
+    complete
+    .text start:0x020102c4 end:0x020102f0
+
+src/jpn/main/Object3d_InitView.c:
+    complete
+    .text start:0x020102f0 end:0x02010410
+
+src/jpn/main/Object3d_SetOrthographicView.c:
+    complete
+    .text start:0x02010410 end:0x020104e0
+
+src/jpn/main/Object3d_MakeRotationZ.c:
+    complete
+    .text start:0x020104e0 end:0x02010544
+
+src/jpn/main/Object3d_MakeRotationY.c:
+    complete
+    .text start:0x02010544 end:0x020105a8
+
+src/jpn/main/func_020105a8.c:
+    complete
+    .text start:0x020105a8 end:0x0201061c
+
+src/jpn/main/Object3d_MakeTranslationMatrix.c:
+    complete
+    .text start:0x0201061c end:0x02010668
+
+src/jpn/main/Object3d_MakeScaleMatrix.c:
+    complete
+    .text start:0x02010668 end:0x020106a0
+
+src/jpn/main/Object3d_MultiplyMatrices.c:
+    complete
+    .text start:0x020106a0 end:0x02010a70
+
+src/jpn/main/Object3d_CopyMatrix.c:
+    complete
+    .text start:0x02010a70 end:0x02010adc
+
+src/jpn/main/Object3d_ShiftMatrixBasis.c:
+    complete
+    .text start:0x02010adc end:0x02010b54
+
+src/jpn/main/Object3d_SetIdentityMatrix.c:
+    complete
+    .text start:0x02010b54 end:0x02010b90
+
+src/jpn/main/func_02011d10.c:
+    complete
+    .text start:0x02011d10 end:0x02011d9c
+
+src/jpn/main/func_02011d9c.c:
+    complete
+    .text start:0x02011d9c end:0x02011df8
+
+src/jpn/main/func_02011df8.c:
+    complete
+    .text start:0x02011df8 end:0x02011e58
+
+src/jpn/main/func_02011e58.c:
+    complete
+    .text start:0x02011e58 end:0x02011eb4
+
+src/jpn/main/func_02011eb4.c:
+    complete
+    .text start:0x02011eb4 end:0x02011f10
+
+src/jpn/main/func_02011f10.c:
+    complete
+    .text start:0x02011f10 end:0x02011f50
+
+src/jpn/main/func_02011f50.c:
+    complete
+    .text start:0x02011f50 end:0x020120c0
+
+src/jpn/main/func_020120c0.c:
+    complete
+    .text start:0x020120c0 end:0x020123b8
+
+src/jpn/main/func_020123b8.c:
+    complete
+    .text start:0x020123b8 end:0x02012918
+
+src/jpn/main/func_02012918.c:
+    complete
+    .text start:0x02012918 end:0x02012a04
+
+src/jpn/main/func_02012a04.c:
+    complete
+    .text start:0x02012a04 end:0x02012a14
+
+src/jpn/main/func_02012a14.c:
+    complete
+    .text start:0x02012a14 end:0x02012a1c
+
+src/jpn/main/func_02012a1c.c:
+    complete
+    .text start:0x02012a1c end:0x02012a34
+
+src/jpn/main/func_02012a34.c:
+    complete
+    .text start:0x02012a34 end:0x02012a44
+
+src/jpn/main/func_02012a44.c:
+    complete
+    .text start:0x02012a44 end:0x02012c14
+
+src/jpn/main/func_02012c14.c:
+    complete
+    .text start:0x02012c14 end:0x02012cb4
+
+src/jpn/main/func_02012cb4.c:
+    complete
+    .text start:0x02012cb4 end:0x02012cc4
+
+src/jpn/main/func_02012cc4.c:
+    complete
+    .text start:0x02012cc4 end:0x02012cec
+
+src/jpn/main/func_02012cec.c:
+    complete
+    .text start:0x02012cec end:0x02012cfc
+
+src/jpn/main/func_02012cfc.c:
+    complete
+    .text start:0x02012cfc end:0x02012d04
+
+src/jpn/main/func_02012d04.c:
+    complete
+    .text start:0x02012d04 end:0x02012d30
+
+src/jpn/main/func_02012d30.c:
+    complete
+    .text start:0x02012d30 end:0x02012d5c
+
+src/jpn/main/func_02012d5c.c:
+    complete
+    .text start:0x02012d5c end:0x02012d64
+
+src/jpn/main/func_02012d64.c:
+    complete
+    .text start:0x02012d64 end:0x02012d88
+
+src/jpn/main/func_02012d88.c:
+    complete
+    .text start:0x02012d88 end:0x02012dd0
+
+src/jpn/main/func_02012dd0.c:
+    complete
+    .text start:0x02012dd0 end:0x02012dec
+
+src/jpn/main/func_02012dec.c:
+    complete
+    .text start:0x02012dec end:0x02012e08
+
+src/jpn/main/func_02012e08.c:
+    complete
+    .text start:0x02012e08 end:0x02012e24
+
+src/jpn/main/func_02012e24.c:
+    complete
+    .text start:0x02012e24 end:0x02012e44
+
+src/jpn/main/func_02012e44.c:
+    complete
+    .text start:0x02012e44 end:0x02012efc
+
+src/jpn/main/func_02012efc.c:
+    complete
+    .text start:0x02012efc end:0x02012f24
+
+src/jpn/main/func_02012f24.c:
+    complete
+    .text start:0x02012f24 end:0x020131b0
+
+src/jpn/main/func_020131b0.c:
+    complete
+    .text start:0x020131b0 end:0x02013218
+
+src/jpn/main/func_02013218.c:
+    complete
+    .text start:0x02013218 end:0x02013254
+
+src/jpn/main/func_02013254.c:
+    complete
+    .text start:0x02013254 end:0x0201327c
+
+src/jpn/main/func_0201327c.c:
+    complete
+    .text start:0x0201327c end:0x02013368
+
+src/jpn/main/func_02013368.c:
+    complete
+    .text start:0x02013368 end:0x02013408
+
+src/jpn/main/func_02013408.c:
+    complete
+    .text start:0x02013408 end:0x02013478
+
+src/jpn/main/func_02013478.c:
+    complete
+    .text start:0x02013478 end:0x02013594
+
+src/jpn/main/func_02013594.c:
+    complete
+    .text start:0x02013594 end:0x0201362c
+
+src/jpn/main/func_0201362c.c:
+    complete
+    .text start:0x0201362c end:0x0201367c
+
+src/jpn/main/func_0201367c.c:
+    complete
+    .text start:0x0201367c end:0x020136dc
+
+src/jpn/main/func_020136dc.c:
+    complete
+    .text start:0x020136dc end:0x02013760
+
+src/jpn/main/func_02013760.c:
+    complete
+    .text start:0x02013760 end:0x0201377c
+
+src/jpn/main/func_0201377c.c:
+    complete
+    .text start:0x0201377c end:0x02013a3c
+
+src/jpn/main/func_02013a3c.c:
+    complete
+    .text start:0x02013a3c end:0x02013ae4
+
+src/jpn/main/func_02013ae4.c:
+    complete
+    .text start:0x02013ae4 end:0x02013b94
+
+src/jpn/main/func_02013b94.c:
+    complete
+    .text start:0x02013b94 end:0x02013c2c
+
+src/jpn/main/func_02013c2c.c:
+    complete
+    .text start:0x02013c2c end:0x02013c54
+
+src/jpn/main/func_02013c54.c:
+    complete
+    .text start:0x02013c54 end:0x02013f8c
+
+src/jpn/main/func_02013f8c.c:
+    complete
+    .text start:0x02013f8c end:0x02013fc4
+
+src/jpn/main/func_02013fc4.c:
+    complete
+    .text start:0x02013fc4 end:0x02014000
+
+src/jpn/main/func_02014000.c:
+    complete
+    .text start:0x02014000 end:0x0201415c
+
+src/jpn/main/func_0201415c.c:
+    complete
+    .text start:0x0201415c end:0x0201456c
+
+src/jpn/main/func_0201456c.c:
+    complete
+    .text start:0x0201456c end:0x020149b4
+
+src/jpn/main/func_020149b4.c:
+    complete
+    .text start:0x020149b4 end:0x02015088
+
+src/jpn/main/func_02015088.c:
+    complete
+    .text start:0x02015088 end:0x0201589c
+
+src/jpn/main/func_0201589c.c:
+    complete
+    .text start:0x0201589c end:0x02016324
+
+src/jpn/main/func_02016324.c:
+    complete
+    .text start:0x02016324 end:0x02016918
+
+src/jpn/main/func_02016918.c:
+    complete
+    .text start:0x02016918 end:0x02016acc
+
+src/jpn/main/func_02016acc.c:
+    complete
+    .text start:0x02016acc end:0x02016eec
+
+src/jpn/main/func_020173c8.c:
+    complete
+    .text start:0x020173c8 end:0x02017900
+
+src/jpn/main/func_02017900.c:
+    complete
+    .text start:0x02017900 end:0x02017e54
+
+src/jpn/main/func_02017e54.c:
+    complete
+    .text start:0x02017e54 end:0x02017e78
+
+src/jpn/main/func_02017e78.c:
+    complete
+    .text start:0x02017e78 end:0x02017ea0
+
+src/jpn/main/func_02017ea0.c:
+    complete
+    .text start:0x02017ea0 end:0x02017ec0
+
+src/jpn/main/func_02017ec0.c:
+    complete
+    .text start:0x02017ec0 end:0x02017ef0
+
+src/jpn/main/func_02017ef0.c:
+    complete
+    .text start:0x02017ef0 end:0x02017f0c
+
+src/jpn/main/func_02017f0c.c:
+    complete
+    .text start:0x02017f0c end:0x02017f44
+
+src/jpn/main/func_02017f44.c:
+    complete
+    .text start:0x02017f44 end:0x02017ff8
+
+src/jpn/main/func_02017ff8.c:
+    complete
+    .text start:0x02017ff8 end:0x02018068
+
+src/jpn/main/func_02018068.c:
+    complete
+    .text start:0x02018068 end:0x020182f0
+
+src/jpn/main/func_020182f0.c:
+    complete
+    .text start:0x020182f0 end:0x02018390
+
+src/jpn/main/func_02018390.c:
+    complete
+    .text start:0x02018390 end:0x020183c0
+
+src/jpn/main/func_020183c0.c:
+    complete
+    .text start:0x020183c0 end:0x02018438
+
+src/jpn/main/func_02018438.c:
+    complete
+    .text start:0x02018438 end:0x02018544
+
+src/jpn/main/func_02018544.c:
+    complete
+    .text start:0x02018544 end:0x02018578
+
+src/jpn/main/func_02018578.c:
+    complete
+    .text start:0x02018578 end:0x020185bc
+
+src/jpn/main/func_020185bc.c:
+    complete
+    .text start:0x020185bc end:0x020185f0
+
+src/jpn/main/func_020185f0.c:
+    complete
+    .text start:0x020185f0 end:0x020186c0
+
+src/jpn/main/func_020186c0.c:
+    complete
+    .text start:0x020186c0 end:0x020186e4
+
+src/jpn/main/func_020186e4.c:
+    complete
+    .text start:0x020186e4 end:0x02018708
+
+src/jpn/main/func_02018708.c:
+    complete
+    .text start:0x02018708 end:0x02018734
+
+src/jpn/main/func_02018734.c:
+    complete
+    .text start:0x02018734 end:0x02018774
+
+src/jpn/main/func_02018774.c:
+    complete
+    .text start:0x02018774 end:0x020187a0
+
+src/jpn/main/func_020187a0.c:
+    complete
+    .text start:0x020187a0 end:0x020187c0
+
+src/jpn/main/func_020187c0.c:
+    complete
+    .text start:0x020187c0 end:0x020187d8
+
+src/jpn/main/func_020187d8.c:
+    complete
+    .text start:0x020187d8 end:0x020187fc
+
+src/jpn/main/func_020187fc.c:
+    complete
+    .text start:0x020187fc end:0x02018830
+
+src/jpn/main/func_02018830.c:
+    complete
+    .text start:0x02018830 end:0x02018858
+
+src/jpn/main/func_02018858.c:
+    complete
+    .text start:0x02018858 end:0x020188b4
+
+src/jpn/main/func_020188b4.c:
+    complete
+    .text start:0x020188b4 end:0x020188e0
+
+src/jpn/main/func_020188e0.c:
+    complete
+    .text start:0x020188e0 end:0x020188e8
+
+src/jpn/main/func_020188e8.c:
+    complete
+    .text start:0x020188e8 end:0x02018910
+
+src/jpn/main/func_02018910.c:
+    complete
+    .text start:0x02018910 end:0x02018920
+
+src/jpn/main/func_02018920.c:
+    complete
+    .text start:0x02018920 end:0x0201895c
+
+src/jpn/main/func_0201895c.c:
+    complete
+    .text start:0x0201895c end:0x02018984
+
+src/jpn/main/func_02018984.c:
+    complete
+    .text start:0x02018984 end:0x0201899c
+
+src/jpn/main/func_0201899c.c:
+    complete
+    .text start:0x0201899c end:0x020189b8
+
+src/jpn/main/func_020189b8.c:
+    complete
+    .text start:0x020189b8 end:0x020189ec
+
+src/jpn/main/func_020189ec.c:
+    complete
+    .text start:0x020189ec end:0x02018a0c
+
+src/jpn/main/func_02018a0c.c:
+    complete
+    .text start:0x02018a0c end:0x02018a94
+
+src/jpn/main/func_02018a94.c:
+    complete
+    .text start:0x02018a94 end:0x02018ab4
+
+src/jpn/main/func_02018ab4.c:
+    complete
+    .text start:0x02018ab4 end:0x02018ad8
+
+src/jpn/main/func_02018ad8.c:
+    complete
+    .text start:0x02018ad8 end:0x02018af4
+
+src/jpn/main/func_02018af4.c:
+    complete
+    .text start:0x02018af4 end:0x02018b58
+
+src/jpn/main/func_02018b58.c:
+    complete
+    .text start:0x02018b58 end:0x02018bbc
+
+src/jpn/main/func_02018bbc.c:
+    complete
+    .text start:0x02018bbc end:0x02018c10
+
+src/jpn/main/func_02018c10.c:
+    complete
+    .text start:0x02018c10 end:0x02018c4c
+
+src/jpn/main/func_02018c4c.c:
+    complete
+    .text start:0x02018c4c end:0x02018c74
+
+src/jpn/main/func_02018c74.c:
+    complete
+    .text start:0x02018c74 end:0x02018cc0
+
+src/jpn/main/func_02018cc0.c:
+    complete
+    .text start:0x02018cc0 end:0x02018d80
+
+src/jpn/main/func_02018d80.c:
+    complete
+    .text start:0x02018d80 end:0x02018db0
+
+src/jpn/main/func_02018db0.c:
+    complete
+    .text start:0x02018db0 end:0x02018dd4
+
+src/jpn/main/func_02018dd4.c:
+    complete
+    .text start:0x02018dd4 end:0x02018e40
+
+src/jpn/main/func_02018e40.c:
+    complete
+    .text start:0x02018e40 end:0x02018e64
+
+src/jpn/main/func_02018e64.c:
+    complete
+    .text start:0x02018e64 end:0x02018ea4
+
+src/jpn/main/func_02018ea4.c:
+    complete
+    .text start:0x02018ea4 end:0x02018ed0
+
+src/jpn/main/func_02018ed0.c:
+    complete
+    .text start:0x02018ed0 end:0x02018f4c
+
+src/jpn/main/func_02018f4c.c:
+    complete
+    .text start:0x02018f4c end:0x02018fa4
+
+src/jpn/main/func_02018fa4.c:
+    complete
+    .text start:0x02018fa4 end:0x02018fd0
+
+src/jpn/main/func_02018fd0.c:
+    complete
+    .text start:0x02018fd0 end:0x02019000
+
+src/jpn/main/func_02019000.c:
+    complete
+    .text start:0x02019000 end:0x02019038
+
+src/jpn/main/func_02019038.c:
+    complete
+    .text start:0x02019038 end:0x020190d4
+
+src/jpn/main/func_020190d4.c:
+    complete
+    .text start:0x020190d4 end:0x020190f0
+
+src/jpn/main/func_020190f0.c:
+    complete
+    .text start:0x020190f0 end:0x0201918c
+
+src/jpn/main/func_0201918c.c:
+    complete
+    .text start:0x0201918c end:0x02019610
+
+src/jpn/main/func_02019610.c:
+    complete
+    .text start:0x02019610 end:0x02019638
+
+src/jpn/main/func_02019638.c:
+    complete
+    .text start:0x02019638 end:0x020196d4
+
+src/jpn/main/func_020196d4.c:
+    complete
+    .text start:0x020196d4 end:0x020196fc
+
+src/jpn/main/func_020196fc.c:
+    complete
+    .text start:0x020196fc end:0x02019738
+
+src/jpn/main/func_02019738.c:
+    complete
+    .text start:0x02019738 end:0x02019760
+
+src/jpn/main/func_02019760.c:
+    complete
+    .text start:0x02019760 end:0x02019784
+
+src/jpn/main/func_02019784.c:
+    complete
+    .text start:0x02019784 end:0x020197a8
+
+src/jpn/main/func_020197a8.c:
+    complete
+    .text start:0x020197a8 end:0x020197cc
+
+src/jpn/main/func_020197cc.c:
+    complete
+    .text start:0x020197cc end:0x020197f4
+
+src/jpn/main/func_020197f4.c:
+    complete
+    .text start:0x020197f4 end:0x02019820
+
+src/jpn/main/func_02019820.c:
+    complete
+    .text start:0x02019820 end:0x02019848
+
+src/jpn/main/func_02019848.c:
+    complete
+    .text start:0x02019848 end:0x02019868
+
+src/jpn/main/func_02019868.c:
+    complete
+    .text start:0x02019868 end:0x02019880
+
+src/jpn/main/func_02019880.c:
+    complete
+    .text start:0x02019880 end:0x0201988c
+
+src/jpn/main/func_0201988c.c:
+    complete
+    .text start:0x0201988c end:0x020198a4
+
+src/jpn/main/func_020198a4.c:
+    complete
+    .text start:0x020198a4 end:0x020198b8
+
+src/jpn/main/func_020198b8.c:
+    complete
+    .text start:0x020198b8 end:0x020198d0
+
+src/jpn/main/func_020198d0.c:
+    complete
+    .text start:0x020198d0 end:0x020198e4
+
+src/jpn/main/func_020198e4.c:
+    complete
+    .text start:0x020198e4 end:0x020198f0
+
+src/jpn/main/func_020198f0.c:
+    complete
+    .text start:0x020198f0 end:0x020198fc
+
+src/jpn/main/Wireless_Shutdown.c:
+    complete
+    .text start:0x020198fc end:0x0201996c
+
+src/jpn/main/Wireless_Close.c:
+    complete
+    .text start:0x0201996c end:0x020199a0
+
+src/jpn/main/func_02019a1c.c:
+    complete
+    .text start:0x02019a1c end:0x02019a30
+
+src/jpn/main/Wireless_Search.c:
+    complete
+    .text start:0x02019a30 end:0x02019a3c
+
+src/jpn/main/Wireless_IsBusy.c:
+    complete
+    .text start:0x02019a3c end:0x02019a60
+
+src/jpn/main/func_02019a60.c:
+    complete
+    .text start:0x02019a60 end:0x02019aa4
+
+src/jpn/main/Wireless_Update.c:
+    complete
+    .text start:0x02019aa4 end:0x02019d3c
+
+src/jpn/main/func_02019d3c.c:
+    complete
+    .text start:0x02019d3c end:0x02019d60
+
+src/jpn/main/func_02019d60.c:
+    complete
+    .text start:0x02019d60 end:0x02019da0
+
+src/jpn/main/Wireless_CountParents.c:
+    complete
+    .text start:0x02019da0 end:0x02019dcc
+
+src/jpn/main/Wireless_GetParent.c:
+    complete
+    .text start:0x02019dcc end:0x02019e00
+
+src/jpn/main/Wireless_StartSearch.c:
+    complete
+    .text start:0x02019e00 end:0x02019e34
+
+src/jpn/main/Wireless_HasActivity.c:
+    complete
+    .text start:0x02019e34 end:0x02019e50
+
+src/jpn/main/Wireless_SetActivity.c:
+    complete
+    .text start:0x02019e50 end:0x02019e60
+
+src/jpn/main/Wireless_GetActivity.c:
+    complete
+    .text start:0x02019e60 end:0x02019e70
+
+src/jpn/main/Wireless_GetState.c:
+    complete
+    .text start:0x02019e70 end:0x02019e80
+
+src/jpn/main/Wireless_GetLinkLevel.c:
+    complete
+    .text start:0x02019e80 end:0x02019eb0
+
+src/jpn/main/Wireless_GetChildCount.c:
+    complete
+    .text start:0x02019eb0 end:0x02019ed0
+
+src/jpn/main/Wireless_IsParent.c:
+    complete
+    .text start:0x02019ed0 end:0x02019ef4
+
+src/jpn/main/Wireless_IsConnected.c:
+    complete
+    .text start:0x02019ef4 end:0x02019f50
+
+src/jpn/main/Wireless_IsRunning.c:
+    complete
+    .text start:0x02019f50 end:0x02019f74
+
+src/jpn/main/Wireless_OnReceive.c:
+    complete
+    .text start:0x02019f74 end:0x02019fbc
+
+src/jpn/main/Wireless_SendNext.c:
+    complete
+    .text start:0x02019fbc end:0x0201a0a0
+
+src/jpn/main/Wireless_Send.c:
+    complete
+    .text start:0x0201a0a0 end:0x0201a230
+
+src/jpn/main/func_0201a230.c:
+    complete
+    .text start:0x0201a230 end:0x0201a39c
+
+src/jpn/main/Wireless_QueueReceived.c:
+    complete
+    .text start:0x0201a39c end:0x0201a4d4
+
+src/jpn/main/Wireless_ClearReceived.c:
+    complete
+    .text start:0x0201a4d4 end:0x0201a514
+
+src/jpn/main/Wireless_AddParent.c:
+    complete
+    .text start:0x0201a514 end:0x0201a5f8
+
+src/jpn/main/Wireless_OnIndication.c:
+    complete
+    .text start:0x0201a5f8 end:0x0201a5fc
+
+src/jpn/main/Wireless_OnSent.c:
+    complete
+    .text start:0x0201a5fc end:0x0201a610
+
+src/jpn/main/func_0201a610.c:
+    complete
+    .text start:0x0201a610 end:0x0201a79c
+
+src/jpn/main/GraphicsLoad_Run.c:
+    complete
+    .text start:0x0201a79c end:0x0201a858
+
+src/jpn/main/func_0201a858.c:
+    complete
+    .text start:0x0201a858 end:0x0201aa80
+
+src/jpn/main/func_0201aa80.c:
+    complete
+    .text start:0x0201aa80 end:0x0201ab78
+
+src/jpn/main/func_0201ab78.c:
+    complete
+    .text start:0x0201ab78 end:0x0201af58
+
+src/jpn/main/func_0201af58.c:
+    complete
+    .text start:0x0201af58 end:0x0201b1f8
+
+src/jpn/main/GraphicsLoad_CopyMap.c:
+    complete
+    .text start:0x0201b1f8 end:0x0201b350
+
+src/jpn/main/func_0201b350.c:
+    complete
+    .text start:0x0201b350 end:0x0201b510
+
+src/jpn/main/GraphicsFile_GetSpriteTiles.c:
+    complete
+    .text start:0x0201b510 end:0x0201b544
+
+src/jpn/main/GraphicsFile_GetBackgroundTiles.c:
+    complete
+    .text start:0x0201b544 end:0x0201b578
+
+src/jpn/main/GraphicsFile_GetMap.c:
+    complete
+    .text start:0x0201b578 end:0x0201b59c
+
+src/jpn/main/func_0201b59c.c:
+    complete
+    .text start:0x0201b59c end:0x0201b5c8
+
+src/jpn/main/GraphicsFile_FindBlock.c:
+    complete
+    .text start:0x0201b5c8 end:0x0201b664
+
+src/jpn/main/func_0201b664.c:
+    complete
+    .text start:0x0201b664 end:0x0201b6a0
+
+src/jpn/main/func_0201b6a0.c:
+    complete
+    .text start:0x0201b6a0 end:0x0201b6e8
+
+src/jpn/main/Layer_SetSpriteMapping.c:
+    complete
+    .text start:0x0201b6e8 end:0x0201b714
+
+src/jpn/main/Layer_GetTiles.c:
+    complete
+    .text start:0x0201b714 end:0x0201b800
+
+src/jpn/main/Layer_GetMap.c:
+    complete
+    .text start:0x0201b800 end:0x0201b8c8
+
+src/jpn/main/func_0201b8c8.c:
+    complete
+    .text start:0x0201b8c8 end:0x0201b900
+
+src/jpn/main/func_0201b900.c:
+    complete
+    .text start:0x0201b900 end:0x0201b930
+
+src/jpn/main/func_0201b930.c:
+    complete
+    .text start:0x0201b930 end:0x0201baa0
+
+src/jpn/main/func_0201bb38.c:
+    complete
+    .text start:0x0201bb38 end:0x0201bb64
+
+src/jpn/main/func_0201bb64.c:
+    complete
+    .text start:0x0201bb64 end:0x0201bc44
+
+src/jpn/main/func_0201bc44.c:
+    complete
+    .text start:0x0201bc44 end:0x0201bca8
+
+src/jpn/main/func_0201bca8.c:
+    complete
+    .text start:0x0201bca8 end:0x0201bd0c
+
+src/jpn/main/func_0201bd0c.c:
+    complete
+    .text start:0x0201bd0c end:0x0201bd70
+
+src/jpn/main/func_0201bd70.c:
+    complete
+    .text start:0x0201bd70 end:0x0201bdd4
+
+src/jpn/main/func_0201bdd4.c:
+    complete
+    .text start:0x0201bdd4 end:0x0201bde4
+
+src/jpn/main/func_0201bde4.c:
+    complete
+    .text start:0x0201bde4 end:0x0201be20
+
+src/jpn/main/func_0201be20.c:
+    complete
+    .text start:0x0201be20 end:0x0201bf7c
+
+src/jpn/main/Layer_GetSpriteLayer.c:
+    complete
+    .text start:0x0201bf7c end:0x0201bfa8
+
+src/jpn/main/SpriteList_SetAffine.c:
+    complete
+    .text start:0x0201bfa8 end:0x0201c018
+
+src/jpn/main/SpriteList_MakeMatrix.c:
+    complete
+    .text start:0x0201c018 end:0x0201c0d4
+
+src/jpn/main/CellAnimation_GetFrameCount.c:
+    complete
+    .text start:0x0201c0d4 end:0x0201c0e0
+
+src/jpn/main/CellAnimation_SetFrame.c:
+    complete
+    .text start:0x0201c0e0 end:0x0201c0ec
+
+src/jpn/main/CellAnimation_GetFrame.c:
+    complete
+    .text start:0x0201c0ec end:0x0201c0f8
+
+src/jpn/main/CellAnimation_SetActive.c:
+    complete
+    .text start:0x0201c0f8 end:0x0201c100
+
+src/jpn/main/CellAnimation_IsPlaying.c:
+    complete
+    .text start:0x0201c100 end:0x0201c108
+
+src/jpn/main/func_0201c108.c:
+    complete
+    .text start:0x0201c108 end:0x0201c10c
+
+src/jpn/main/Wh_SetGameInfo.c:
+    complete
+    .text start:0x0201c10c end:0x0201c1a0
+
+src/jpn/main/Wh_OnGameInfoSet.c:
+    complete
+    .text start:0x0201c1a0 end:0x0201c1d4
+
+src/jpn/main/Wh_End.c:
+    complete
+    .text start:0x0201c1d4 end:0x0201c234
+
+src/jpn/main/WH_Finalize.c:
+    complete
+    .text start:0x0201c234 end:0x0201c3a0
+
+src/jpn/main/Wh_Reset.c:
+    complete
+    .text start:0x0201c3a0 end:0x0201c3d0
+
+src/jpn/main/Wh_SendData.c:
+    complete
+    .text start:0x0201c3d0 end:0x0201c3dc
+
+src/jpn/main/Wh_SetReceiver.c:
+    complete
+    .text start:0x0201c3dc end:0x0201c450
+
+src/jpn/main/func_0201c450.c:
+    complete
+    .text start:0x0201c450 end:0x0201c568
+
+src/jpn/main/Wh_StartAsParent.c:
+    complete
+    .text start:0x0201c568 end:0x0201c6a8
+
+src/jpn/main/Wh_OnManagerStarted.c:
+    complete
+    .text start:0x0201c6a8 end:0x0201c714
+
+src/jpn/main/Wh_StartManager.c:
+    complete
+    .text start:0x0201c714 end:0x0201c76c
+
+src/jpn/main/Wh_OnIndication.c:
+    complete
+    .text start:0x0201c76c end:0x0201c7a0
+
+src/jpn/main/Wh_Init.c:
+    complete
+    .text start:0x0201c7a0 end:0x0201c830
+
+src/jpn/main/Wh_PickRandomChannel.c:
+    complete
+    .text start:0x0201c830 end:0x0201c918
+
+src/jpn/main/Wh_ChooseChannel.c:
+    complete
+    .text start:0x0201c918 end:0x0201c994
+
+src/jpn/main/Wh_StartMeasuring.c:
+    complete
+    .text start:0x0201c994 end:0x0201c9c0
+
+src/jpn/main/Wh_OnChannelMeasured.c:
+    complete
+    .text start:0x0201c9c0 end:0x0201cab0
+
+src/jpn/main/Wh_MeasureNextChannel.c:
+    complete
+    .text start:0x0201cab0 end:0x0201cb64
+
+src/jpn/main/Wh_ParentStub.c:
+    complete
+    .text start:0x0201cc44 end:0x0201cc48
+
+src/jpn/main/Wh_GetRole.c:
+    complete
+    .text start:0x0201cc48 end:0x0201cc58
+
+src/jpn/main/Wh_GetState.c:
+    complete
+    .text start:0x0201cc58 end:0x0201cc68
+
+src/jpn/main/Wh_GetPresentPlayers.c:
+    complete
+    .text start:0x0201cc68 end:0x0201cc78
+
+src/jpn/main/Wh_SetLog.c:
+    complete
+    .text start:0x0201cc78 end:0x0201cc9c
+
+src/jpn/main/Wh_SetGameGroup.c:
+    complete
+    .text start:0x0201cc9c end:0x0201ccac
+
+src/jpn/main/Wh_OnEnded.c:
+    complete
+    .text start:0x0201ccac end:0x0201cce8
+
+src/jpn/main/Wh_OnPortEvent.c:
+    complete
+    .text start:0x0201cce8 end:0x0201cd80
+
+src/jpn/main/Wh_OnDataSent.c:
+    complete
+    .text start:0x0201cd80 end:0x0201cde0
+
+src/jpn/main/WH_StateInSetMPData.c:
+    complete
+    .text start:0x0201cde0 end:0x0201ce98
+
+src/jpn/main/Wh_OnReset.c:
+    complete
+    .text start:0x0201ce98 end:0x0201ced4
+
+src/jpn/main/Wh_StartReset.c:
+    complete
+    .text start:0x0201ced4 end:0x0201cf18
+
+src/jpn/main/Wh_OnParentLeft.c:
+    complete
+    .text start:0x0201cf18 end:0x0201cf50
+
+src/jpn/main/Wh_LeaveParent.c:
+    complete
+    .text start:0x0201cf50 end:0x0201cf9c
+
+src/jpn/main/Wh_OnChildPacketsEnded.c:
+    complete
+    .text start:0x0201cf9c end:0x0201cfec
+
+src/jpn/main/Wh_EndChildPackets.c:
+    complete
+    .text start:0x0201cfec end:0x0201d030
+
+src/jpn/main/Wh_EndChildKeyShare.c:
+    complete
+    .text start:0x0201d030 end:0x0201d094
+
+src/jpn/main/func_0201d094.c:
+    complete
+    .text start:0x0201d094 end:0x0201d0c0
+
+src/jpn/main/WH_StateInStartChildKeyShare.c:
+    complete
+    .text start:0x0201d0c0 end:0x0201d140
+
+src/jpn/main/WH_StateOutStartChildMP.c:
+    complete
+    .text start:0x0201d140 end:0x0201d2f4
+
+src/jpn/main/func_0201d2f4.c:
+    complete
+    .text start:0x0201d2f4 end:0x0201d38c
+
+src/jpn/main/func_0201d38c.c:
+    complete
+    .text start:0x0201d38c end:0x0201d540
+
+src/jpn/main/func_0201d540.c:
+    complete
+    .text start:0x0201d540 end:0x0201d5e0
+
+src/jpn/main/WH_StateOutEndScan.c:
+    complete
+    .text start:0x0201d5e0 end:0x0201d670
+
+src/jpn/main/Wh_EndScan.c:
+    complete
+    .text start:0x0201d670 end:0x0201d6ac
+
+src/jpn/main/Wh_StopScan.c:
+    complete
+    .text start:0x0201d6ac end:0x0201d6ec
+
+src/jpn/main/WH_StateOutStartScan.c:
+    complete
+    .text start:0x0201d6ec end:0x0201d90c
+
+src/jpn/main/Wh_ScanNextChannel.c:
+    complete
+    .text start:0x0201d90c end:0x0201da14
+
+src/jpn/main/func_0201da14.c:
+    complete
+    .text start:0x0201da14 end:0x0201dab8
+
+src/jpn/main/Wh_OnParentEnded.c:
+    complete
+    .text start:0x0201dab8 end:0x0201daf0
+
+src/jpn/main/WH_StateInEndParent.c:
+    complete
+    .text start:0x0201daf0 end:0x0201db2c
+
+src/jpn/main/Wh_OnParentPacketsEnded.c:
+    complete
+    .text start:0x0201db2c end:0x0201db98
+
+src/jpn/main/WH_StateInEndParentMP.c:
+    complete
+    .text start:0x0201db98 end:0x0201dbdc
+
+src/jpn/main/func_0201dbdc.c:
+    complete
+    .text start:0x0201dbdc end:0x0201dc48
+
+src/jpn/main/func_0201dc48.c:
+    complete
+    .text start:0x0201dc48 end:0x0201dc84
+
+src/jpn/main/func_0201dc84.c:
+    complete
+    .text start:0x0201dc84 end:0x0201dcb8
+
+src/jpn/main/WH_StateInStartParentKeyShare.c:
+    complete
+    .text start:0x0201dcb8 end:0x0201dd04
+
+src/jpn/main/Wh_OnParentPackets.c:
+    complete
+    .text start:0x0201dd04 end:0x0201de7c
+
+src/jpn/main/func_0201de7c.c:
+    complete
+    .text start:0x0201de7c end:0x0201df40
+
+src/jpn/main/Wh_OnParentEvent.c:
+    complete
+    .text start:0x0201df40 end:0x0201e100
+
+src/jpn/main/Wh_StartParent.c:
+    complete
+    .text start:0x0201e100 end:0x0201e180
+
+src/jpn/main/Wh_OnParentParametersSet.c:
+    complete
+    .text start:0x0201e180 end:0x0201e1d4
+
+src/jpn/main/Wh_SetParentParameters.c:
+    complete
+    .text start:0x0201e1d4 end:0x0201e228
+
+src/jpn/main/Wh_SetError.c:
+    complete
+    .text start:0x0201e228 end:0x0201e24c
+
+src/jpn/main/Wh_SetState.c:
+    complete
+    .text start:0x0201e24c end:0x0201e2c4
+
+src/jpn/main/func_0201e2c4.c:
+    complete
+    .text start:0x0201e2c4 end:0x0201e2e0
+
+src/jpn/main/Wh_GetErrorName.c:
+    complete
+    .text start:0x0201e2e0 end:0x0201e308
+
+src/jpn/main/func_0201e308.c:
+    complete
+    .text start:0x0201e308 end:0x0201e368
+
+src/jpn/main/func_0201e368.c:
+    complete
+    .text start:0x0201e368 end:0x0201e38c
+
+src/jpn/main/func_0201e38c.c:
+    complete
+    .text start:0x0201e38c end:0x0201e394
+
+src/jpn/main/func_0201e394.c:
+    complete
+    .text start:0x0201e394 end:0x0201e43c
+
+src/jpn/main/func_0201e694.c:
+    complete
+    .text start:0x0201e694 end:0x0201e78c
+
+src/jpn/main/Script_DrawAll.c:
+    complete
+    .text start:0x0201e78c end:0x0201e8a8
+
+src/jpn/main/Script_UpdateAll.c:
+    complete
+    .text start:0x0201e8a8 end:0x0201eb0c
+
+src/jpn/main/ScriptObject_GetValueThunk.c:
+    complete
+    .text start:0x0201eb0c end:0x0201eb18
+
+src/jpn/main/ScriptObject_SetValue.c:
+    complete
+    .text start:0x0201eb18 end:0x0201eb24
+
+src/jpn/main/Script_FindObject.c:
+    complete
+    .text start:0x0201eb24 end:0x0201eb7c
+
+src/jpn/main/Script_SetCloseCallback.c:
+    complete
+    .text start:0x0201eb7c end:0x0201eb8c
+
+src/jpn/main/Script_GetCurrent.c:
+    complete
+    .text start:0x0201eb8c end:0x0201ebb0
+
+src/jpn/main/func_0201ebb0.c:
+    complete
+    .text start:0x0201ebb0 end:0x0201ebc0
+
+src/jpn/main/Script_SetRequestFlags.c:
+    complete
+    .text start:0x0201ebc0 end:0x0201ec00
+
+src/jpn/main/Script_IsOpen.c:
+    complete
+    .text start:0x0201ec00 end:0x0201ec14
+
+src/jpn/main/func_0201ec14.c:
+    complete
+    .text start:0x0201ec14 end:0x0201ed58
+
+src/jpn/main/Script_Start.c:
+    complete
+    .text start:0x0201ed58 end:0x0201ed84
+
+src/jpn/main/ScriptPlayer_PauseUpdates.c:
+    complete
+    .text start:0x0201ed84 end:0x0201edcc
+
+src/jpn/main/func_0201edcc.c:
+    complete
+    .text start:0x0201edcc end:0x0201ef40
+
+src/jpn/main/func_0201ef40.c:
+    complete
+    .text start:0x0201ef40 end:0x0201f038
+
+src/jpn/main/ScriptPlayer_GetOption.c:
+    complete
+    .text start:0x0201f038 end:0x0201f048
+
+src/jpn/main/ScriptPlayer_SetOption.c:
+    complete
+    .text start:0x0201f048 end:0x0201f05c
+
+src/jpn/main/ScriptPlayer_Draw.c:
+    complete
+    .text start:0x0201f05c end:0x0201f09c
+
+src/jpn/main/ScriptPlayer_Update.c:
+    complete
+    .text start:0x0201f09c end:0x0201f0dc
+
+src/jpn/main/func_0201f0dc.c:
+    complete
+    .text start:0x0201f0dc end:0x0201f118
+
+src/jpn/main/func_0201f118.c:
+    complete
+    .text start:0x0201f118 end:0x0201f150
+
+src/jpn/main/func_0201f150.c:
+    complete
+    .text start:0x0201f150 end:0x0201f18c
+
+src/jpn/main/func_0201f18c.c:
+    complete
+    .text start:0x0201f18c end:0x0201f1c8
+
+src/jpn/main/func_0201f1c8.c:
+    complete
+    .text start:0x0201f1c8 end:0x0201f264
+
+src/jpn/main/func_0201f264.c:
+    complete
+    .text start:0x0201f264 end:0x0201f2b4
+
+src/jpn/main/func_0201f2b4.c:
+    complete
+    .text start:0x0201f2b4 end:0x0201f548
+
+src/jpn/main/func_0201f548.c:
+    complete
+    .text start:0x0201f548 end:0x0201f784
+
+src/jpn/main/Script_ComputeDampedShake.c:
+    complete
+    .text start:0x0201f784 end:0x0201f810
+
+src/jpn/main/Vector_Interpolate.c:
+    complete
+    .text start:0x0201f810 end:0x0201f890
+
+src/jpn/main/func_0201f890.c:
+    complete
+    .text start:0x0201f890 end:0x0201fa08
+
+src/jpn/main/func_0201fa08.c:
+    complete
+    .text start:0x0201fa08 end:0x0201fcd4
+
+src/jpn/main/func_0201fcd4.c:
+    complete
+    .text start:0x0201fcd4 end:0x0201fd14
+
+src/jpn/main/func_0201fd14.c:
+    complete
+    .text start:0x0201fd14 end:0x0201fd80
+
+src/jpn/main/Script_FreeMotionSlot.c:
+    complete
+    .text start:0x0201fd80 end:0x0201fdb4
+
+src/jpn/main/func_0201fdb4.c:
+    complete
+    .text start:0x0201fdb4 end:0x0201fdf4
+
+src/jpn/main/ScriptObject_ReadOperand.c:
+    complete
+    .text start:0x0201fdf4 end:0x0201fe4c
+
+src/jpn/main/ScriptObject_Compare.c:
+    complete
+    .text start:0x0201fe4c end:0x0201ff1c
+
+src/jpn/main/func_0201ff1c.c:
+    complete
+    .text start:0x0201ff1c end:0x020200b8
+
+src/jpn/main/func_020200b8.c:
+    complete
+    .text start:0x020200b8 end:0x020200c8
+
+src/jpn/main/func_020200c8.c:
+    complete
+    .text start:0x020200c8 end:0x020200dc
+
+src/jpn/main/ScriptObject_GetValue.c:
+    complete
+    .text start:0x020200dc end:0x020200e8
+
+src/jpn/main/ScriptObject_WriteLocalValue.c:
+    complete
+    .text start:0x020200e8 end:0x020200f8
+
+src/jpn/main/Script_GetSharedValue.c:
+    complete
+    .text start:0x020200f8 end:0x0202010c
+
+src/jpn/main/func_0202010c.c:
+    complete
+    .text start:0x0202010c end:0x02020124
+
+src/jpn/main/func_02020124.c:
+    complete
+    .text start:0x02020124 end:0x02020134
+
+src/jpn/main/func_02020134.c:
+    complete
+    .text start:0x02020134 end:0x020206c8
+
+src/jpn/main/func_020206c8.c:
+    complete
+    .text start:0x020206c8 end:0x020206e4
+
+src/jpn/main/func_020206e4.c:
+    complete
+    .text start:0x020206e4 end:0x0202077c
+
+src/jpn/main/func_0202077c.c:
+    complete
+    .text start:0x0202077c end:0x02020784
+
+src/jpn/main/Script_CountFrame.c:
+    complete
+    .text start:0x02020784 end:0x020207a0
+
+src/jpn/main/func_020207a0.c:
+    complete
+    .text start:0x020207a0 end:0x020207a8
+
+src/jpn/main/func_020207a8.c:
+    complete
+    .text start:0x020207a8 end:0x02020800
+
+src/jpn/main/Script_SetClearColour.c:
+    complete
+    .text start:0x02020800 end:0x0202083c
+
+src/jpn/main/Script_SetCameraLayerPriority.c:
+    complete
+    .text start:0x0202083c end:0x02020860
+
+src/jpn/main/Script_UpdateCameraPlanes.c:
+    complete
+    .text start:0x02020860 end:0x020208d0
+
+src/jpn/main/Script_FreeCameraMotions.c:
+    complete
+    .text start:0x020208d0 end:0x0202093c
+
+src/jpn/main/func_0202093c.c:
+    complete
+    .text start:0x0202093c end:0x02020a18
+
+src/jpn/main/Script_GetCameraVectors.c:
+    complete
+    .text start:0x02020a18 end:0x02020a60
+
+src/jpn/main/func_02020a60.c:
+    complete
+    .text start:0x02020a60 end:0x02020d30
+
+src/jpn/main/func_02020d30.c:
+    complete
+    .text start:0x02020d30 end:0x02021240
+
+src/jpn/main/Script_ReleaseCamera.c:
+    complete
+    .text start:0x02021240 end:0x0202127c
+
+src/jpn/main/func_0202127c.c:
+    complete
+    .text start:0x0202127c end:0x020212f0
+
+src/jpn/main/func_020212f0.c:
+    complete
+    .text start:0x020212f0 end:0x0202131c
+
+src/jpn/main/func_0202131c.c:
+    complete
+    .text start:0x0202131c end:0x02021504
+
+src/jpn/main/Script_ResetLights.c:
+    complete
+    .text start:0x02021504 end:0x020215c8
+
+src/jpn/main/func_020215c8.c:
+    complete
+    .text start:0x020215c8 end:0x02021660
+
+src/jpn/main/func_02021660.c:
+    complete
+    .text start:0x02021660 end:0x0202185c
+
+src/jpn/main/func_0202185c.c:
+    complete
+    .text start:0x0202185c end:0x02021878
+
+src/jpn/main/func_02021878.c:
+    complete
+    .text start:0x02021878 end:0x020218ec
+
+src/jpn/main/func_020218ec.c:
+    complete
+    .text start:0x020218ec end:0x020218f4
+
+src/jpn/main/func_020218f4.c:
+    complete
+    .text start:0x020218f4 end:0x02021928
+
+src/jpn/main/func_02021928.c:
+    complete
+    .text start:0x02021928 end:0x020219d4
+
+src/jpn/main/func_020219d4.c:
+    complete
+    .text start:0x020219d4 end:0x02021acc
+
+src/jpn/main/func_02021acc.c:
+    complete
+    .text start:0x02021acc end:0x02021ccc
+
+src/jpn/main/func_02021ccc.c:
+    complete
+    .text start:0x02021ccc end:0x02021e64
+
+src/jpn/main/func_02021e64.c:
+    complete
+    .text start:0x02021e64 end:0x0202207c
+
+src/jpn/main/func_0202207c.c:
+    complete
+    .text start:0x0202207c end:0x02022180
+
+src/jpn/main/func_02022180.c:
+    complete
+    .text start:0x02022180 end:0x020225dc
+
+src/jpn/main/func_020225dc.c:
+    complete
+    .text start:0x020225dc end:0x020225f0
+
+src/jpn/main/func_020225f0.c:
+    complete
+    .text start:0x020225f0 end:0x020226c0
+
+src/jpn/main/func_02022b1c.c:
+    complete
+    .text start:0x02022b1c end:0x02022b9c
+
+src/jpn/main/func_02022b9c.c:
+    complete
+    .text start:0x02022b9c end:0x02022d00
+
+src/jpn/main/func_02022d00.c:
+    complete
+    .text start:0x02022d00 end:0x02022d08
+
+src/jpn/main/func_02022d08.c:
+    complete
+    .text start:0x02022d08 end:0x02022d58
+
+src/jpn/main/func_02022d58.c:
+    complete
+    .text start:0x02022d58 end:0x02022ee4
+
+src/jpn/main/func_02022ee4.c:
+    complete
+    .text start:0x02022ee4 end:0x02023ab8
+
+src/jpn/main/func_02023ab8.c:
+    complete
+    .text start:0x02023ab8 end:0x02023b08
+
+src/jpn/main/func_02023b08.c:
+    complete
+    .text start:0x02023b08 end:0x02023b88
+
+src/jpn/main/func_02023b88.c:
+    complete
+    .text start:0x02023b88 end:0x02023b90
+
+src/jpn/main/func_02023b90.c:
+    complete
+    .text start:0x02023b90 end:0x02023bec
+
+src/jpn/main/func_02023bec.c:
+    complete
+    .text start:0x02023bec end:0x02023d04
+
+src/jpn/main/func_02023e44.c:
+    complete
+    .text start:0x02023e44 end:0x02023e54
+
+src/jpn/main/func_02023e54.c:
+    complete
+    .text start:0x02023e54 end:0x02023ee8
+
+src/jpn/main/func_02023ee8.c:
+    complete
+    .text start:0x02023ee8 end:0x02023f48
+
+src/jpn/main/func_02024474.c:
+    complete
+    .text start:0x02024474 end:0x020245fc
+
+src/jpn/main/func_020245fc.c:
+    complete
+    .text start:0x020245fc end:0x0202497c
+
+src/jpn/main/func_0202497c.c:
+    complete
+    .text start:0x0202497c end:0x020249c0
+
+src/jpn/main/func_020249c0.c:
+    complete
+    .text start:0x020249c0 end:0x02024a40
+
+src/jpn/main/func_02024a40.c:
+    complete
+    .text start:0x02024a40 end:0x02024a48
+
+src/jpn/main/func_02024a48.c:
+    complete
+    .text start:0x02024a48 end:0x02024a7c
+
+src/jpn/main/func_02024a7c.c:
+    complete
+    .text start:0x02024a7c end:0x02024acc
+
+src/jpn/main/func_02024acc.c:
+    complete
+    .text start:0x02024acc end:0x02024b9c
+
+src/jpn/main/func_02024b9c.c:
+    complete
+    .text start:0x02024b9c end:0x02024c84
+
+src/jpn/main/func_02024c84.c:
+    complete
+    .text start:0x02024c84 end:0x02024d5c
+
+src/jpn/main/func_02024d5c.c:
+    complete
+    .text start:0x02024d5c end:0x02024e3c
+
+src/jpn/main/func_02024e3c.c:
+    complete
+    .text start:0x02024e3c end:0x0202503c
+
+src/jpn/main/func_0202503c.c:
+    complete
+    .text start:0x0202503c end:0x02025050
+
+src/jpn/main/func_02025050.c:
+    complete
+    .text start:0x02025050 end:0x020250e8
+
+src/jpn/main/func_020250e8.c:
+    complete
+    .text start:0x020250e8 end:0x020251d8
+
+src/jpn/main/func_020251d8.c:
+    complete
+    .text start:0x020251d8 end:0x0202523c
+
+src/jpn/main/func_0202523c.c:
+    complete
+    .text start:0x0202523c end:0x0202542c
+
+src/jpn/main/func_0202542c.c:
+    complete
+    .text start:0x0202542c end:0x0202547c
+
+src/jpn/main/func_0202547c.c:
+    complete
+    .text start:0x0202547c end:0x02025a10
+
+src/jpn/main/func_02025a10.c:
+    complete
+    .text start:0x02025a10 end:0x02025a60
+
+src/jpn/main/func_02025a60.c:
+    complete
+    .text start:0x02025a60 end:0x02025ae0
+
+src/jpn/main/Script_SendSpriteLists.c:
+    complete
+    .text start:0x02025ae0 end:0x02025b28
+
+src/jpn/main/func_02025b28.c:
+    complete
+    .text start:0x02025b28 end:0x02025b80
+
+src/jpn/main/func_02025b80.c:
+    complete
+    .text start:0x02025b80 end:0x02025c2c
+
+src/jpn/main/Script_SetWindowMasks.c:
+    complete
+    .text start:0x02025c2c end:0x02025d50
+
+src/jpn/main/Script_UpdateWindowPlanes.c:
+    complete
+    .text start:0x02025d50 end:0x02025e60
+
+src/jpn/main/Script_DisableWindowEffect.c:
+    complete
+    .text start:0x02025e60 end:0x02025ea0
+
+src/jpn/main/Script_EnableWindowEffect.c:
+    complete
+    .text start:0x02025ea0 end:0x02025ee0
+
+src/jpn/main/Script_FreeEffectMotions.c:
+    complete
+    .text start:0x02025ee0 end:0x02025f4c
+
+src/jpn/main/func_02025f4c.c:
+    complete
+    .text start:0x02025f4c end:0x02026004
+
+src/jpn/main/func_02026004.c:
+    complete
+    .text start:0x02026004 end:0x020260f4
+
+src/jpn/main/Script_ApplyEffect.c:
+    complete
+    .text start:0x020260f4 end:0x0202639c
+
+src/jpn/main/func_0202639c.c:
+    complete
+    .text start:0x0202639c end:0x02026780
+
+src/jpn/main/Script_ReleaseEffect.c:
+    complete
+    .text start:0x02026780 end:0x020267bc
+
+src/jpn/main/func_020267bc.c:
+    complete
+    .text start:0x020267bc end:0x02026844
+
+src/jpn/main/func_02026844.c:
+    complete
+    .text start:0x02026844 end:0x02026860
+
+src/jpn/main/func_02026860.c:
+    complete
+    .text start:0x02026860 end:0x02026898
+
+src/jpn/main/func_02026898.c:
+    complete
+    .text start:0x02026898 end:0x020268bc
+
+src/jpn/main/func_020268bc.c:
+    complete
+    .text start:0x020268bc end:0x020268e0
+
+src/jpn/main/func_020268e0.c:
+    complete
+    .text start:0x020268e0 end:0x020269ac
+
+src/jpn/main/func_020269ac.c:
+    complete
+    .text start:0x020269ac end:0x02026a6c
+
+src/jpn/main/func_02026a6c.c:
+    complete
+    .text start:0x02026a6c end:0x02026aa4
+
+src/jpn/main/func_02026aa4.c:
+    complete
+    .text start:0x02026aa4 end:0x02026ab4
+
+src/jpn/main/func_02026ab4.c:
+    complete
+    .text start:0x02026ab4 end:0x02026acc
+
+src/jpn/main/func_02026acc.c:
+    complete
+    .text start:0x02026acc end:0x02026b08
+
+src/jpn/main/GameText_GetCardAttribute.c:
+    complete
+    .text start:0x02026b08 end:0x02026b44
+
+src/jpn/main/GameText_GetCardType.c:
+    complete
+    .text start:0x02026b44 end:0x02026b78
+
+src/jpn/main/func_02026b78.c:
+    complete
+    .text start:0x02026b78 end:0x02026ba0
+
+src/jpn/main/func_02026ba0.c:
+    complete
+    .text start:0x02026ba0 end:0x02026bc4
+
+src/jpn/main/func_02026bc4.c:
+    complete
+    .text start:0x02026bc4 end:0x02026c90
+
+src/jpn/main/func_02026c90.c:
+    complete
+    .text start:0x02026c90 end:0x02026d34
+
+src/jpn/main/func_02026d34.c:
+    complete
+    .text start:0x02026d34 end:0x02026dc4
+
+src/jpn/main/GameText_Get.c:
+    complete
+    .text start:0x02026dc4 end:0x02026de4
+
+src/jpn/main/func_02026de4.c:
+    complete
+    .text start:0x02026de4 end:0x02026e38
+
+src/jpn/main/func_02026e38.c:
+    complete
+    .text start:0x02026e38 end:0x02026ee8
+
+src/jpn/main/func_02026ee8.c:
+    complete
+    .text start:0x02026ee8 end:0x02026f98
+
+src/jpn/main/func_02026f98.c:
+    complete
+    .text start:0x02026f98 end:0x02027048
+
+src/jpn/main/func_02027048.c:
+    complete
+    .text start:0x02027048 end:0x02027210
+
+src/jpn/main/func_02027210.c:
+    complete
+    .text start:0x02027210 end:0x0202723c
+
+src/jpn/main/func_0202723c.c:
+    complete
+    .text start:0x0202723c end:0x02027290
+
+src/jpn/main/func_02027290.c:
+    complete
+    .text start:0x02027290 end:0x020272a0
+
+src/jpn/main/func_020272a0.c:
+    complete
+    .text start:0x020272a0 end:0x020272b4
+
+src/jpn/main/func_020272b4.c:
+    complete
+    .text start:0x020272b4 end:0x020272c4
+
+src/jpn/main/func_020272c4.c:
+    complete
+    .text start:0x020272c4 end:0x020272d8
+
+src/jpn/main/func_020272d8.c:
+    complete
+    .text start:0x020272d8 end:0x020272e8
+
+src/jpn/main/func_020272e8.c:
+    complete
+    .text start:0x020272e8 end:0x020272fc
+
+src/jpn/main/func_020272fc.c:
+    complete
+    .text start:0x020272fc end:0x02027348
+
+src/jpn/main/func_02027348.c:
+    complete
+    .text start:0x02027348 end:0x020273ac
+
+src/jpn/main/func_020273ac.c:
+    complete
+    .text start:0x020273ac end:0x020273e8
+
+src/jpn/main/func_020273e8.c:
+    complete
+    .text start:0x020273e8 end:0x02027414
+
+src/jpn/main/func_02027414.c:
+    complete
+    .text start:0x02027414 end:0x02027450
+
+src/jpn/main/Card_GetDefenceOrUnknown.c:
+    complete
+    .text start:0x02027450 end:0x02027490
+
+src/jpn/main/Card_GetAttackOrUnknown.c:
+    complete
+    .text start:0x02027490 end:0x020274d0
+
+src/jpn/main/Card_GetDefence.c:
+    complete
+    .text start:0x020274d0 end:0x0202750c
+
+src/jpn/main/Card_GetAttack.c:
+    complete
+    .text start:0x0202750c end:0x02027548
+
+src/jpn/main/Card_GetKind.c:
+    complete
+    .text start:0x02027548 end:0x0202756c
+
+src/jpn/main/Card_GetIcon.c:
+    complete
+    .text start:0x0202756c end:0x02027590
+
+src/jpn/main/Card_GetLevel.c:
+    complete
+    .text start:0x02027590 end:0x020275b4
+
+src/jpn/main/Card_GetAttribute.c:
+    complete
+    .text start:0x020275b4 end:0x020275d8
+
+src/jpn/main/Card_GetType.c:
+    complete
+    .text start:0x020275d8 end:0x020275fc
+
+src/jpn/main/Card_GetIconName.c:
+    complete
+    .text start:0x020275fc end:0x02027638
+
+src/jpn/main/Card_GetAttributeName.c:
+    complete
+    .text start:0x02027638 end:0x02027674
+
+src/jpn/main/Card_GetKindName.c:
+    complete
+    .text start:0x02027674 end:0x020276b0
+
+src/jpn/main/Card_GetTypeName.c:
+    complete
+    .text start:0x020276b0 end:0x020276e4
+
+src/jpn/main/DialogText_Get.c:
+    complete
+    .text start:0x020276e4 end:0x02027704
+
+src/jpn/main/func_02027704.c:
+    complete
+    .text start:0x02027704 end:0x02027768
+
+src/jpn/main/func_02027768.c:
+    complete
+    .text start:0x02027768 end:0x02027794
+
+src/jpn/main/func_02027794.c:
+    complete
+    .text start:0x02027794 end:0x02027810
+
+src/jpn/main/Card_GetPack.c:
+    complete
+    .text start:0x02027810 end:0x02027834
+
+src/jpn/main/Card_GetRarity.c:
+    complete
+    .text start:0x02027834 end:0x02027858
+
+src/jpn/main/Card_GetSortOrder.c:
+    complete
+    .text start:0x02027858 end:0x02027888
+
+src/jpn/main/Card_GetData.c:
+    complete
+    .text start:0x02027888 end:0x020278b4
+
+src/jpn/main/func_020278b4.c:
+    complete
+    .text start:0x020278b4 end:0x02027968
+
+src/jpn/main/Card_GetName.c:
+    complete
+    .text start:0x02027968 end:0x02027998
+
+src/jpn/main/Card_GetId.c:
+    complete
+    .text start:0x02027998 end:0x020279b8
+
+src/jpn/main/Card_GetIndex.c:
+    complete
+    .text start:0x020279b8 end:0x020279e4
+
+src/jpn/main/func_020279e4.c:
+    complete
+    .text start:0x020279e4 end:0x02027ba0
+
+src/jpn/main/func_02027ba0.c:
+    complete
+    .text start:0x02027ba0 end:0x02027cc8
+
+src/jpn/main/func_02027cc8.c:
+    complete
+    .text start:0x02027cc8 end:0x02027d00
+
+src/jpn/main/func_02027d00.c:
+    complete
+    .text start:0x02027d00 end:0x02027f94
+
+src/jpn/main/CardText_Update.c:
+    complete
+    .text start:0x02027f94 end:0x02027fec
+
+src/jpn/main/func_02027fec.c:
+    complete
+    .text start:0x02027fec end:0x020283a4
+
+src/jpn/main/func_020283a4.c:
+    complete
+    .text start:0x020283a4 end:0x02028498
+
+src/jpn/main/func_02028498.c:
+    complete
+    .text start:0x02028498 end:0x02028590
+
+src/jpn/main/func_020286b0.c:
+    complete
+    .text start:0x020286b0 end:0x02028890
+
+src/jpn/main/func_02028890.c:
+    complete
+    .text start:0x02028890 end:0x020289fc
+
+src/jpn/main/func_020289fc.c:
+    complete
+    .text start:0x020289fc end:0x02028a70
+
+src/jpn/main/func_02028a70.c:
+    complete
+    .text start:0x02028a70 end:0x02028b78
+
+src/jpn/main/func_02028b78.c:
+    complete
+    .text start:0x02028b78 end:0x02028e54
+
+src/jpn/main/func_02028e54.c:
+    complete
+    .text start:0x02028e54 end:0x02028e64
+
+src/jpn/main/CardText_IsEnabled.c:
+    complete
+    .text start:0x02028e64 end:0x02028e74
+
+src/jpn/main/func_02028e74.c:
+    complete
+    .text start:0x02028e74 end:0x02028ecc
+
+src/jpn/main/CardText_GetState.c:
+    complete
+    .text start:0x02028ecc end:0x02028ed8
+
+src/jpn/main/Layer_SetScroll.c:
+    complete
+    .text start:0x02028ed8 end:0x02029030
+
+src/jpn/main/Layer_GetBackgroundPlaneBit.c:
+    complete
+    .text start:0x02029030 end:0x020290a8
+
+src/jpn/main/Layer_IsSubBackground.c:
+    complete
+    .text start:0x020290a8 end:0x020290e8
+
+src/jpn/main/func_020290e8.c:
+    complete
+    .text start:0x020290e8 end:0x02029868
+
+src/jpn/main/func_02029868.c:
+    complete
+    .text start:0x02029868 end:0x02029d2c
+
+src/jpn/main/func_02029d2c.c:
+    complete
+    .text start:0x02029d2c end:0x02029e8c
+
+src/jpn/main/func_02029e8c.c:
+    complete
+    .text start:0x02029e8c end:0x0202a0f8
+
+src/jpn/main/Card_IsPlacedByEffectOnly.c:
+    complete
+    .text start:0x0202a0f8 end:0x0202a158
+
+src/jpn/main/Card_IsNegationException12D3Or147E.c:
+    complete
+    .text start:0x0202a158 end:0x0202a188
+
+src/jpn/main/Card_CannotChangeControl.c:
+    complete
+    .text start:0x0202a188 end:0x0202a1c8
+
+src/jpn/main/func_0202a1c8.c:
+    complete
+    .text start:0x0202a1c8 end:0x0202a24c
+
+src/jpn/main/Card_IsUsableByEitherPlayer.c:
+    complete
+    .text start:0x0202a24c end:0x0202a27c
+
+src/jpn/main/func_0202a27c.c:
+    complete
+    .text start:0x0202a27c end:0x0202a2dc
+
+src/jpn/main/Card_IsResponseTargetFor12DA.c:
+    complete
+    .text start:0x0202a2dc end:0x0202a434
+
+src/jpn/main/func_0202a434.c:
+    complete
+    .text start:0x0202a434 end:0x0202a4e0
+
+src/jpn/main/Card_GetSpellCounterLimit.c:
+    complete
+    .text start:0x0202a4e0 end:0x0202a610
+
+src/jpn/main/func_0202a610.c:
+    complete
+    .text start:0x0202a610 end:0x0202a794
+
+src/jpn/main/func_0202a794.c:
+    complete
+    .text start:0x0202a794 end:0x0202a95c
+
+src/jpn/main/func_0202a95c.c:
+    complete
+    .text start:0x0202a95c end:0x0202aab4
+
+src/jpn/main/func_0202aab4.c:
+    complete
+    .text start:0x0202aab4 end:0x0202ada4
+
+src/jpn/main/Card_IsSpecialSummonOnly.c:
+    complete
+    .text start:0x0202ada4 end:0x0202b12c
+
+src/jpn/main/Card_GetFlipKind.c:
+    complete
+    .text start:0x0202b12c end:0x0202b920
+
+src/jpn/main/func_0202b920.c:
+    complete
+    .text start:0x0202b920 end:0x0202bbd4
+
+src/jpn/main/func_0202bbd4.c:
+    complete
+    .text start:0x0202bbd4 end:0x0202bcfc
+
+src/jpn/main/Card_IsNinja.c:
+    complete
+    .text start:0x0202bcfc end:0x0202bda0
+
+src/jpn/main/func_0202bda0.c:
+    complete
+    .text start:0x0202bda0 end:0x0202be7c
+
+src/jpn/main/func_0202be7c.c:
+    complete
+    .text start:0x0202be7c end:0x0202bf30
+
+src/jpn/main/Card_IsGravekeeper.c:
+    complete
+    .text start:0x0202bf30 end:0x0202bf98
+
+src/jpn/main/Card_IsArchfiend.c:
+    complete
+    .text start:0x0202bf98 end:0x0202c124
+
+src/jpn/main/Card_HasToonName.c:
+    complete
+    .text start:0x0202c124 end:0x0202c228
+
+src/jpn/main/Card_IsUnion.c:
+    complete
+    .text start:0x0202c228 end:0x0202c24c
+
+src/jpn/main/Card_IsSpirit.c:
+    complete
+    .text start:0x0202c24c end:0x0202c270
+
+src/jpn/main/Card_IsToon.c:
+    complete
+    .text start:0x0202c270 end:0x0202c294
+
+src/jpn/main/Card_IsToken.c:
+    complete
+    .text start:0x0202c294 end:0x0202c2b8
+
+src/jpn/main/Card_IsRitualMonster.c:
+    complete
+    .text start:0x0202c2b8 end:0x0202c2dc
+
+src/jpn/main/Card_IsFusion.c:
+    complete
+    .text start:0x0202c2dc end:0x0202c300
+
+src/jpn/main/Card_IsEffectMonster.c:
+    complete
+    .text start:0x0202c300 end:0x0202c36c
+
+src/jpn/main/Card_IsMonster.c:
+    complete
+    .text start:0x0202c36c end:0x0202c390
+
+src/jpn/main/Card_HasSameName.c:
+    complete
+    .text start:0x0202c390 end:0x0202c6c0
+
+src/jpn/main/Card_GetFrame.c:
+    complete
+    .text start:0x0202c6c0 end:0x0202c828
+
+src/jpn/main/func_0202c828.c:
+    complete
+    .text start:0x0202c828 end:0x0202c850
+
+src/jpn/main/func_0202c850.c:
+    complete
+    .text start:0x0202c850 end:0x0202c90c
+
+src/jpn/main/func_0202cbe4.c:
+    complete
+    .text start:0x0202cbe4 end:0x0202cbf8
+
+src/jpn/main/func_0202cbf8.c:
+    complete
+    .text start:0x0202cbf8 end:0x0202cc08
+
+src/jpn/main/func_0202d048.c:
+    complete
+    .text start:0x0202d048 end:0x0202d08c
+
+src/jpn/main/func_0202d0f8.c:
+    complete
+    .text start:0x0202d0f8 end:0x0202d138
+
+src/jpn/main/func_0202d4a4.c:
+    complete
+    .text start:0x0202d4a4 end:0x0202d528
+
+src/jpn/main/func_0202dbd4.c:
+    complete
+    .text start:0x0202dbd4 end:0x0202dd30
+
+src/jpn/main/func_0202e168.c:
+    complete
+    .text start:0x0202e168 end:0x0202e190
+
+src/jpn/main/func_0202e39c.c:
+    complete
+    .text start:0x0202e39c end:0x0202e414
+
+src/jpn/main/func_0202f4f8.c:
+    complete
+    .text start:0x0202f4f8 end:0x0202f540
+
+src/jpn/main/func_0202f540.c:
+    complete
+    .text start:0x0202f540 end:0x0202f5a4
+
+src/jpn/main/func_0202f5a4.c:
+    complete
+    .text start:0x0202f5a4 end:0x0202f63c
+
+src/jpn/main/Sound_LoadSequenceArchive.c:
+    complete
+    .text start:0x0202f71c end:0x0202f760
+
+src/jpn/main/Sound_LoadBankWaveArchives.c:
+    complete
+    .text start:0x0202f828 end:0x0202f8fc
+
+src/jpn/main/func_020303f4.c:
+    complete
+    .text start:0x020303f4 end:0x02030498
+
+src/jpn/main/func_02040f3c.c:
+    complete
+    .text start:0x02040f3c end:0x02040f68
+
+src/jpn/main/NNS_FndGetPrevListObject.c:
+    complete
+    .text start:0x02031134 end:0x02031148
+
+src/jpn/main/NNS_FndGetNextListObject.c:
+    complete
+    .text start:0x02031148 end:0x02031160
+
+src/jpn/main/NNS_FndRemoveListObject.c:
+    complete
+    .text start:0x02031160 end:0x020311cc
+
+src/jpn/main/NNS_FndInsertListObject.c:
+    complete
+    .text start:0x020311cc end:0x0203124c
+
+src/jpn/main/NNS_FndPrependListObject.c:
+    complete
+    .text start:0x0203124c end:0x020312b0
+
+src/jpn/main/NNS_FndAppendListObject.c:
+    complete
+    .text start:0x020312b0 end:0x02031318
+
+src/jpn/main/SetFirstObject.c:
+    complete
+    .text start:0x02031318 end:0x02031344
+
+src/jpn/main/NNS_FndInitList.c:
+    complete
+    .text start:0x02031344 end:0x0203135c
+
+src/jpn/main/NNSi_FndFinalizeHeap.c:
+    complete
+    .text start:0x0203135c end:0x02031378
+
+src/jpn/main/NNSi_FndInitHeapHead.c:
+    complete
+    .text start:0x02031378 end:0x02031408
+
+src/jpn/main/FindListContainHeap.c:
+    complete
+    .text start:0x02031408 end:0x02031434
+
+src/jpn/main/FindContainHeap.c:
+    complete
+    .text start:0x02031434 end:0x020314a4
+
+src/jpn/main/Heap_SetBestFit.c:
+    complete
+    .text start:0x020314a4 end:0x020314d4
+
+src/jpn/main/Heap_GetLargestAlignedSpace.c:
+    complete
+    .text start:0x020314d4 end:0x0203155c
+
+src/jpn/main/NNS_FndFreeToExpHeap.c:
+    complete
+    .text start:0x0203155c end:0x0203159c
+
+src/jpn/main/func_0203159c.c:
+    complete
+    .text start:0x0203159c end:0x02031724
+
+src/jpn/main/NNS_FndAllocFromExpHeapEx.c:
+    complete
+    .text start:0x02031724 end:0x02031768
+
+src/jpn/main/NNS_FndCreateExpHeapEx.c:
+    complete
+    .text start:0x02031768 end:0x020317b4
+
+src/jpn/main/RecycleRegion.c:
+    complete
+    .text start:0x020317b4 end:0x020318ac
+
+src/jpn/main/AllocFromTail_expheap.c:
+    complete
+    .text start:0x020318ac end:0x02031970
+
+src/jpn/main/AllocFromHead_expheap.c:
+    complete
+    .text start:0x02031970 end:0x02031a38
+
+src/jpn/main/Heap_AllocateFromBlock.c:
+    complete
+    .text start:0x02031a38 end:0x02031bcc
+
+src/jpn/main/InitExpHeap.c:
+    complete
+    .text start:0x02031bcc end:0x02031c50
+
+src/jpn/main/InitMBlock.c:
+    complete
+    .text start:0x02031c50 end:0x02031c80
+
+src/jpn/main/InsertMBlock.c:
+    complete
+    .text start:0x02031c80 end:0x02031cb0
+
+src/jpn/main/RemoveMBlock.c:
+    complete
+    .text start:0x02031cb0 end:0x02031cd8
+
+src/jpn/main/GetRegionOfMBlock.c:
+    complete
+    .text start:0x02031cd8 end:0x02031d04
+
+src/jpn/main/Heap_TrimUnusedTail.c:
+    complete
+    .text start:0x02031d04 end:0x02031d38
+
+src/jpn/main/NNS_FndFreeToFrmHeap.c:
+    complete
+    .text start:0x02031d38 end:0x02031d78
+
+src/jpn/main/NNS_FndAllocFromFrmHeapEx.c:
+    complete
+    .text start:0x02031d78 end:0x02031dc0
+
+src/jpn/main/NNS_FndDestroyFrmHeap.c:
+    complete
+    .text start:0x02031dc0 end:0x02031dcc
+
+src/jpn/main/NNS_FndCreateFrmHeapEx.c:
+    complete
+    .text start:0x02031dcc end:0x02031e18
+
+src/jpn/main/FreeTail.c:
+    complete
+    .text start:0x02031e18 end:0x02031e48
+
+src/jpn/main/FreeHead.c:
+    complete
+    .text start:0x02031e48 end:0x02031e60
+
+src/jpn/main/AllocFromTail_frmheap.c:
+    complete
+    .text start:0x02031e60 end:0x02031edc
+
+src/jpn/main/func_02031edc.c:
+    complete
+    .text start:0x02031edc end:0x02031f5c
+
+src/jpn/main/InitFrameHeap.c:
+    complete
+    .text start:0x02031f5c end:0x02031fac
+
+src/jpn/main/func_02031fac.c:
+    complete
+    .text start:0x02031fac end:0x02032000
+
+src/jpn/main/Archive_Unmount.c:
+    complete
+    .text start:0x02032000 end:0x02032030
+
+src/jpn/main/Archive_MountImage.c:
+    complete
+    .text start:0x02032030 end:0x0203218c
+
+src/jpn/main/IsValidArchiveBinary.c:
+    complete
+    .text start:0x0203218c end:0x020321d0
+
+src/jpn/main/NNS_FndInitAllocatorForExpHeap.c:
+    complete
+    .text start:0x020321d0 end:0x020321f0
+
+src/jpn/main/AllocatorFreeForExpHeap.c:
+    complete
+    .text start:0x020321f0 end:0x02032200
+
+src/jpn/main/AllocatorAllocForExpHeap.c:
+    complete
+    .text start:0x02032200 end:0x02032218
+
+src/jpn/main/func_02032218.c:
+    complete
+    .text start:0x02032218 end:0x02032220
+
+src/jpn/main/func_02032220.c:
+    complete
+    .text start:0x02032220 end:0x02032228
+
+src/jpn/main/func_02032228.c:
+    complete
+    .text start:0x02032228 end:0x02032230
+
+src/jpn/main/func_02032230.c:
+    complete
+    .text start:0x02032230 end:0x02032238
+
+src/jpn/main/NNS_GfdFreeFrmTexVram.c:
+    complete
+    .text start:0x02032238 end:0x02032240
+
+src/jpn/main/NNS_GfdAllocFrmTexVram.c:
+    complete
+    .text start:0x02032240 end:0x020323d4
+
+src/jpn/main/NNS_GfdResetFrmTexVramState.c:
+    complete
+    .text start:0x020323d4 end:0x02032454
+
+src/jpn/main/NNS_GfdInitFrmTexVramManager.c:
+    complete
+    .text start:0x02032454 end:0x020324fc
+
+src/jpn/main/NNSi_GfdSetTexNrmSearchArray.c:
+    complete
+    .text start:0x020324fc end:0x02032550
+
+src/jpn/main/NNS_GfdResetFrmPlttVramState.c:
+    complete
+    .text start:0x02032550 end:0x0203256c
+
+src/jpn/main/NNS_GfdFreeFrmPlttVram.c:
+    complete
+    .text start:0x0203256c end:0x02032574
+
+src/jpn/main/NNS_GfdAllocFrmPlttVram.c:
+    complete
+    .text start:0x02032574 end:0x020326b4
+
+src/jpn/main/NNS_GfdInitFrmPlttVramManager.c:
+    complete
+    .text start:0x020326b4 end:0x02032708
+
+src/jpn/main/func_02032708.c:
+    complete
+    .text start:0x02032708 end:0x02032864
+
+src/jpn/main/func_02032864.c:
+    complete
+    .text start:0x02032864 end:0x020329a8
+
+src/jpn/main/func_020329a8.c:
+    complete
+    .text start:0x020329a8 end:0x020329c8
+
+src/jpn/main/func_020329c8.c:
+    complete
+    .text start:0x020329c8 end:0x02032a3c
+
+src/jpn/main/func_02032a3c.c:
+    complete
+    .text start:0x02032a3c end:0x02032a8c
+
+src/jpn/main/func_02032a8c.c:
+    complete
+    .text start:0x02032a8c end:0x02032a98
+
+src/jpn/main/func_02032a98.c:
+    complete
+    .text start:0x02032a98 end:0x02032c90
+
+src/jpn/main/func_02032c90.c:
+    complete
+    .text start:0x02032c90 end:0x02032d20
+
+src/jpn/main/func_02032d20.c:
+    complete
+    .text start:0x02032d20 end:0x02032dd4
+
+src/jpn/main/func_02032dd4.c:
+    complete
+    .text start:0x02032dd4 end:0x02032e40
+
+src/jpn/main/func_02032e40.c:
+    complete
+    .text start:0x02032e40 end:0x02032e48
+
+src/jpn/main/func_02032e48.c:
+    complete
+    .text start:0x02032e48 end:0x02032e9c
+
+src/jpn/main/func_02032e9c.c:
+    complete
+    .text start:0x02032e9c end:0x02032ef4
+
+src/jpn/main/func_02032ef4.c:
+    complete
+    .text start:0x02032ef4 end:0x02032fd8
+
+src/jpn/main/func_02032fd8.c:
+    complete
+    .text start:0x02032fd8 end:0x02033034
+
+src/jpn/main/func_02033034.c:
+    complete
+    .text start:0x02033034 end:0x0203303c
+
+src/jpn/main/NNS_G2dGetAnimSequenceByIdx.c:
+    complete
+    .text start:0x0203303c end:0x02033054
+
+src/jpn/main/NNS_G2dUnpackNAN.c:
+    complete
+    .text start:0x02033054 end:0x02033118
+
+src/jpn/main/G2d_UnpackAnimationBank.c:
+    complete
+    .text start:0x02033118 end:0x02033124
+
+src/jpn/main/GetUnpackedAnimBankImpl_.c:
+    complete
+    .text start:0x02033124 end:0x02033174
+
+src/jpn/main/NNS_G2dUnpackNCE.c:
+    complete
+    .text start:0x02033174 end:0x02033204
+
+src/jpn/main/NNS_G2dGetCellDataByIdx.c:
+    complete
+    .text start:0x02033204 end:0x02033230
+
+src/jpn/main/NNS_G2dGetUnpackedCellBank.c:
+    complete
+    .text start:0x02033230 end:0x02033280
+
+src/jpn/main/GetPtrOamArrayHead_.c:
+    complete
+    .text start:0x02033280 end:0x020332a4
+
+src/jpn/main/G2d_ResolvePictureData.c:
+    complete
+    .text start:0x020332a4 end:0x020332b4
+
+src/jpn/main/G2d_UnpackPictureBlock.c:
+    complete
+    .text start:0x020332b4 end:0x02033304
+
+src/jpn/main/NNS_G2dUnpackNCL.c:
+    complete
+    .text start:0x02033304 end:0x02033314
+
+src/jpn/main/NNS_G2dGetUnpackedPaletteData.c:
+    complete
+    .text start:0x02033314 end:0x02033364
+
+src/jpn/main/NNS_G2dFindBinaryBlock.c:
+    complete
+    .text start:0x02033364 end:0x020333c4
+
+src/jpn/main/NNS_G2dBindAnimCtrl.c:
+    complete
+    .text start:0x020333c4 end:0x020333d4
+
+src/jpn/main/NNS_G2dResetAnimCtrlState.c:
+    complete
+    .text start:0x020333d4 end:0x0203342c
+
+src/jpn/main/NNS_G2dInitAnimCallBackFunctor.c:
+    complete
+    .text start:0x0203342c end:0x02033444
+
+src/jpn/main/NNS_G2dInitAnimCtrl.c:
+    complete
+    .text start:0x02033444 end:0x02033484
+
+src/jpn/main/NNS_G2dGetAnimCtrlCurrentFrame.c:
+    complete
+    .text start:0x02033484 end:0x020334a0
+
+src/jpn/main/NNS_G2dSetAnimCtrlCurrentFrame.c:
+    complete
+    .text start:0x020334a0 end:0x020334c0
+
+src/jpn/main/NNS_G2dGetAnimCtrlCurrentElement.c:
+    complete
+    .text start:0x02033654 end:0x02033660
+
+src/jpn/main/SetAnimCtrlCurrentFrameImpl_.c:
+    complete
+    .text start:0x02033660 end:0x02033684
+
+src/jpn/main/SequenceEdgeHandle_.c:
+    complete
+    .text start:0x02033684 end:0x020337ac
+
+src/jpn/main/func_020337ac.c:
+    complete
+    .text start:0x020337ac end:0x020338bc
+
+src/jpn/main/NNS_G2dApplyOamManagerToHW.c:
+    complete
+    .text start:0x020338bc end:0x02033ad0
+
+src/jpn/main/NNS_G2dEntryOamManagerAffine.c:
+    complete
+    .text start:0x02033ad0 end:0x02033ba4
+
+src/jpn/main/NNS_G2dEntryOamManagerOam.c:
+    complete
+    .text start:0x02033ba4 end:0x02033c88
+
+src/jpn/main/func_02033c88.c:
+    complete
+    .text start:0x02033c88 end:0x02033e30
+
+src/jpn/main/func_02033e30.c:
+    complete
+    .text start:0x02033e30 end:0x02033f44
+
+src/jpn/main/G2d_CopyMainSpriteAttributes.c:
+    complete
+    .text start:0x02033f44 end:0x02033f54
+
+src/jpn/main/G2d_CopySubSpriteAttributes.c:
+    complete
+    .text start:0x02033f54 end:0x02033f6c
+
+src/jpn/main/NNS_G2dLoadImage1DMapping.c:
+    complete
+    .text start:0x02033f6c end:0x020341b0
+
+src/jpn/main/NNS_G2dSetImagePaletteLocation.c:
+    complete
+    .text start:0x020341b0 end:0x020341bc
+
+src/jpn/main/func_020341bc.c:
+    complete
+    .text start:0x020341bc end:0x020341dc
+
+src/jpn/main/G2d_SetImageAddress.c:
+    complete
+    .text start:0x020341dc end:0x020341e4
+
+src/jpn/main/NNS_G2dInitImageProxy.c:
+    complete
+    .text start:0x020341e4 end:0x02034200
+
+src/jpn/main/NNSi_G2dSrtcSetInitialValue.c:
+    complete
+    .text start:0x02034200 end:0x0203423c
+
+src/jpn/main/NNSi_G2dSrtcInitControl.c:
+    complete
+    .text start:0x0203423c end:0x0203424c
+
+src/jpn/main/NNSi_G2dSrtcSetSRTScale.c:
+    complete
+    .text start:0x0203424c end:0x0203426c
+
+src/jpn/main/NNSi_G2dSrtcSetSRTRotZ.c:
+    complete
+    .text start:0x0203426c end:0x02034288
+
+src/jpn/main/NNSi_G2dSrtcSetTrans.c:
+    complete
+    .text start:0x02034288 end:0x020342a8
+
+src/jpn/main/G2d_ApplyCellFrame.c:
+    complete
+    .text start:0x020345a0 end:0x020345c8
+
+src/jpn/main/NNS_G2dTickCellAnimation.c:
+    complete
+    .text start:0x020345c8 end:0x020345f0
+
+src/jpn/main/NNS_G2dSetCellAnimationSequence.c:
+    complete
+    .text start:0x020345f0 end:0x0203460c
+
+src/jpn/main/NNS_G2dInitCellAnimation.c:
+    complete
+    .text start:0x0203460c end:0x02034654
+
+src/jpn/main/NNS_G2dSetCellTransferStateRequested.c:
+    complete
+    .text start:0x02034750 end:0x02034780
+
+src/jpn/main/NNSi_G2dGetCellTransferState.c:
+    complete
+    .text start:0x02034780 end:0x02034798
+
+src/jpn/main/func_02034798.c:
+    complete
+    .text start:0x02034798 end:0x02034804
+
+src/jpn/main/NNS_G3dBindMdlSet.c:
+    complete
+    .text start:0x02034804 end:0x02034884
+
+src/jpn/main/func_02034884.c:
+    complete
+    .text start:0x02034884 end:0x020348dc
+
+src/jpn/main/NNS_G3dBindMdlPltt.c:
+    complete
+    .text start:0x02034958 end:0x02034a08
+
+src/jpn/main/bindMdlPltt_Internal_.c:
+    complete
+    .text start:0x02034a08 end:0x02034aa0
+
+src/jpn/main/func_02034aa0.c:
+    complete
+    .text start:0x02034aa0 end:0x02034b08
+
+src/jpn/main/func_02034b08.c:
+    complete
+    .text start:0x02034b08 end:0x02034b7c
+
+src/jpn/main/NNS_G3dBindMdlTex.c:
+    complete
+    .text start:0x02034b7c end:0x02034c34
+
+src/jpn/main/func_02034c34.c:
+    complete
+    .text start:0x02034c34 end:0x02034cc0
+
+src/jpn/main/bindMdlTex_Internal_.c:
+    complete
+    .text start:0x02034cc0 end:0x02034ddc
+
+src/jpn/main/func_02034ddc.c:
+    complete
+    .text start:0x02034ddc end:0x02034dfc
+
+src/jpn/main/NNS_G3dPlttLoad.c:
+    complete
+    .text start:0x02034dfc end:0x02034e68
+
+src/jpn/main/NNS_G3dPlttSetPlttKey.c:
+    complete
+    .text start:0x02034e68 end:0x02034e70
+
+src/jpn/main/NNS_G3dPlttGetRequiredSize.c:
+    complete
+    .text start:0x02034e70 end:0x02034e7c
+
+src/jpn/main/func_02034e7c.c:
+    complete
+    .text start:0x02034e7c end:0x02034eb4
+
+src/jpn/main/NNS_G3dTexLoad.c:
+    complete
+    .text start:0x02034eb4 end:0x02034f90
+
+src/jpn/main/NNS_G3dTexSetTexKey.c:
+    complete
+    .text start:0x02034f90 end:0x02034fa4
+
+src/jpn/main/NNS_G3dTex4x4GetRequiredSize.c:
+    complete
+    .text start:0x02034fa4 end:0x02034fb0
+
+src/jpn/main/NNS_G3dTexGetRequiredSize.c:
+    complete
+    .text start:0x02034fb0 end:0x02034fbc
+
+src/jpn/main/func_02034fbc.c:
+    complete
+    .text start:0x02034fbc end:0x02035024
+
+src/jpn/main/func_02035024.c:
+    complete
+    .text start:0x02035024 end:0x02035098
+
+src/jpn/main/func_02035098.c:
+    complete
+    .text start:0x02035098 end:0x02035134
+
+src/jpn/main/func_02035134.c:
+    complete
+    .text start:0x02035134 end:0x020351ac
+
+src/jpn/main/func_020351ac.c:
+    complete
+    .text start:0x020351ac end:0x02035268
+
+src/jpn/main/func_02035268.c:
+    complete
+    .text start:0x02035268 end:0x020352d0
+
+src/jpn/main/func_020352d0.c:
+    complete
+    .text start:0x020352d0 end:0x0203537c
+
+src/jpn/main/func_0203537c.c:
+    complete
+    .text start:0x0203537c end:0x020353cc
+
+src/jpn/main/G3d_GetInverseModelViewMatrix.c:
+    complete
+    .text start:0x020353cc end:0x02035410
+
+src/jpn/main/G3d_GetModelViewMatrix.c:
+    complete
+    .text start:0x02035410 end:0x02035454
+
+src/jpn/main/calcSrtCameraMtx_.c:
+    complete
+    .text start:0x02035454 end:0x020354b8
+
+src/jpn/main/NNS_G3dGlbGetInvV.c:
+    complete
+    .text start:0x020354b8 end:0x02035508
+
+src/jpn/main/G3d_SetDefaultPolygonAttributes.c:
+    complete
+    .text start:0x02035508 end:0x02035534
+
+src/jpn/main/NNS_G3dGlbMaterialColorSpecEmi.c:
+    complete
+    .text start:0x02035534 end:0x02035558
+
+src/jpn/main/NNS_G3dGlbMaterialColorDiffAmb.c:
+    complete
+    .text start:0x02035558 end:0x0203557c
+
+src/jpn/main/NNS_G3dGlbLightColor.c:
+    complete
+    .text start:0x0203557c end:0x02035590
+
+src/jpn/main/NNS_G3dGlbLightVector.c:
+    complete
+    .text start:0x02035590 end:0x020355c8
+
+src/jpn/main/func_020355c8.sp1p2.c:
+    complete
+    .text start:0x020355c8 end:0x020355f0
+
+src/jpn/main/func_020355f0.sp1p2.c:
+    complete
+    .text start:0x020355f0 end:0x02035618
+
+src/jpn/main/NNS_G3dGlbFlushP.c:
+    complete
+    .text start:0x02035618 end:0x02035658
+
+src/jpn/main/NNS_G3dGlbInit.c:
+    complete
+    .text start:0x02035658 end:0x020357c4
+
+src/jpn/main/NNSi_G3dAnmBlendVis.c:
+    complete
+    .text start:0x020357c4 end:0x02035838
+
+src/jpn/main/func_02035838.c:
+    complete
+    .text start:0x02035838 end:0x02035b3c
+
+src/jpn/main/blendScaleVec_.c:
+    complete
+    .text start:0x02035b3c end:0x02035bac
+
+src/jpn/main/NNSi_G3dAnmBlendMat.c:
+    complete
+    .text start:0x02035bac end:0x02035c08
+
+src/jpn/main/NNSi_G3dFuncSbc_PRJMAP.c:
+    complete
+    .text start:0x02035c08 end:0x02035f9c
+
+src/jpn/main/NNSi_G3dFuncSbc_ENVMAP.c:
+    complete
+    .text start:0x02035f9c end:0x020362c0
+
+src/jpn/main/NNSi_G3dFuncSbc_POSSCALE.c:
+    complete
+    .text start:0x020362c0 end:0x0203632c
+
+src/jpn/main/NNSi_G3dFuncSbc_CALLDL.c:
+    complete
+    .text start:0x0203632c end:0x02036410
+
+src/jpn/main/func_02036410.c:
+    complete
+    .text start:0x02036410 end:0x02036a84
+
+src/jpn/main/NNSi_G3dFuncSbc_SHP.c:
+    complete
+    .text start:0x0203759c end:0x02037614
+
+src/jpn/main/G3d_SendDisplayList.c:
+    complete
+    .text start:0x02037614 end:0x020376f0
+
+src/jpn/main/NNSi_G3dFuncSbc_MAT.c:
+    complete
+    .text start:0x020376f0 end:0x02037774
+
+src/jpn/main/G3d_ApplyMaterial.c:
+    complete
+    .text start:0x02037774 end:0x02037bdc
+
+src/jpn/main/NNSi_G3dFuncSbc_MTX.c:
+    complete
+    .text start:0x02037bdc end:0x02037cb4
+
+src/jpn/main/NNSi_G3dFuncSbc_NODE.c:
+    complete
+    .text start:0x02037cb4 end:0x02037e40
+
+src/jpn/main/NNSi_G3dFuncSbc_RET.c:
+    complete
+    .text start:0x02037e40 end:0x02037e6c
+
+src/jpn/main/NNSi_G3dFuncSbc_NOP.c:
+    complete
+    .text start:0x02037e6c end:0x02037e98
+
+src/jpn/main/func_02037e98.c:
+    complete
+    .text start:0x02037e98 end:0x02037f94
+
+src/jpn/main/func_02037f94.c:
+    complete
+    .text start:0x02037f94 end:0x0203800c
+
+src/jpn/main/func_0203800c.c:
+    complete
+    .text start:0x0203800c end:0x020381a0
+
+src/jpn/main/G3dDrawInternal_Loop_.c:
+    complete
+    .text start:0x020381a0 end:0x020381f0
+
+src/jpn/main/NNS_G3dGeBufferOP_N.c:
+    complete
+    .text start:0x020381f0 end:0x020382ec
+
+src/jpn/main/NNS_G3dGeSendDL.c:
+    complete
+    .text start:0x020382ec end:0x020383b8
+
+src/jpn/main/simpleUnlock_.c:
+    complete
+    .text start:0x020383b8 end:0x020383c4
+
+src/jpn/main/NNS_G3dGeWaitSendDL.c:
+    complete
+    .text start:0x020383c4 end:0x020383dc
+
+src/jpn/main/NNS_G3dGeFlushBuffer.c:
+    complete
+    .text start:0x020383dc end:0x0203845c
+
+src/jpn/main/G3d_InstallCommandBuffer.c:
+    complete
+    .text start:0x0203845c end:0x0203847c
+
+src/jpn/main/func_0203847c.c:
+    complete
+    .text start:0x0203847c end:0x02038608
+
+src/jpn/main/NNS_G3dResDefaultSetup.c:
+    complete
+    .text start:0x02038608 end:0x02038870
+
+src/jpn/main/NNS_G3dInit.c:
+    complete
+    .text start:0x02038870 end:0x020388a4
+
+src/jpn/main/NNS_G3dGetCurrentMtx.c:
+    complete
+    .text start:0x020388a4 end:0x02038948
+
+src/jpn/main/func_02038948.c:
+    complete
+    .text start:0x02038948 end:0x02038990
+
+src/jpn/main/func_02038990.c:
+    complete
+    .text start:0x02038990 end:0x020389d8
+
+src/jpn/main/G3d_SetAllCullModes.c:
+    complete
+    .text start:0x020389d8 end:0x02038a20
+
+src/jpn/main/G3d_SetAllLightMasks.c:
+    complete
+    .text start:0x02038a20 end:0x02038a68
+
+src/jpn/main/func_02038a68.c:
+    complete
+    .text start:0x02038a68 end:0x02038ab0
+
+src/jpn/main/func_02038ab0.c:
+    complete
+    .text start:0x02038ab0 end:0x02038af8
+
+src/jpn/main/func_02038af8.c:
+    complete
+    .text start:0x02038af8 end:0x02038b40
+
+src/jpn/main/NNS_G3dMdlSetMdlCullMode.c:
+    complete
+    .text start:0x02038b40 end:0x02038b88
+
+src/jpn/main/NNS_G3dMdlSetMdlLightEnableFlag.c:
+    complete
+    .text start:0x02038b88 end:0x02038bd0
+
+src/jpn/main/func_02038bd0.c:
+    complete
+    .text start:0x02038bd0 end:0x02038c18
+
+src/jpn/main/NNS_G3dGetTex.c:
+    complete
+    .text start:0x02038c18 end:0x02038c58
+
+src/jpn/main/NNS_G3dGetMdlSet.c:
+    complete
+    .text start:0x02038c58 end:0x02038c68
+
+src/jpn/main/func_02038c68.c:
+    complete
+    .text start:0x02038c68 end:0x02038c7c
+
+src/jpn/main/func_02038c7c.c:
+    complete
+    .text start:0x02038c7c end:0x02038ddc
+
+src/jpn/main/NNS_G3dGetResDataByName.c:
+    complete
+    .text start:0x02038ddc end:0x02038f58
+
+src/jpn/main/func_02038f58.c:
+    complete
+    .text start:0x02038f58 end:0x02038f74
+
+src/jpn/main/func_02038f74.c:
+    complete
+    .text start:0x02038f74 end:0x02038f94
+
+src/jpn/main/func_02038f94.c:
+    complete
+    .text start:0x02038f94 end:0x02038fb0
+
+src/jpn/main/func_02038fb0.c:
+    complete
+    .text start:0x02038fb0 end:0x02039030
+
+src/jpn/main/func_02039030.c:
+    complete
+    .text start:0x02039030 end:0x02039040
+
+src/jpn/main/func_02039040.c:
+    complete
+    .text start:0x02039040 end:0x02039050
+
+src/jpn/main/func_02039050.c:
+    complete
+    .text start:0x02039050 end:0x020390b0
+
+src/jpn/main/func_020390b0.c:
+    complete
+    .text start:0x020390b0 end:0x020390e8
+
+src/jpn/main/func_020390e8.c:
+    complete
+    .text start:0x020390e8 end:0x02039288
+
+src/jpn/main/func_020395d4.c:
+    complete
+    .text start:0x020395d4 end:0x020399dc
+
+src/jpn/main/func_02039f40.c:
+    complete
+    .text start:0x02039f40 end:0x0203a0cc
+
+src/jpn/main/func_0203a4a8.c:
+    complete
+    .text start:0x0203a4a8 end:0x0203a608
+
+src/jpn/main/func_0203a608.c:
+    complete
+    .text start:0x0203a608 end:0x0203a670
+
+src/jpn/main/func_0203a670.c:
+    complete
+    .text start:0x0203a670 end:0x0203a6d8
+
+src/jpn/main/func_0203a75c.c:
+    complete
+    .text start:0x0203a75c end:0x0203a7f8
+
+src/jpn/main/func_0203a7f8.c:
+    complete
+    .text start:0x0203a7f8 end:0x0203a8c8
+
+src/jpn/main/func_0203a8c8.c:
+    complete
+    .text start:0x0203a8c8 end:0x0203a984
+
+src/jpn/main/func_0203a984.c:
+    complete
+    .text start:0x0203a984 end:0x0203aa78
+
+src/jpn/main/func_0203ac28.c:
+    complete
+    .text start:0x0203ac28 end:0x0203ac78
+
+src/jpn/main/func_0203ac78.c:
+    complete
+    .text start:0x0203ac78 end:0x0203ad34
+
+src/jpn/main/func_0203ad34.c:
+    complete
+    .text start:0x0203ad34 end:0x0203ae34
+
+src/jpn/main/func_0203ae34.c:
+    complete
+    .text start:0x0203ae34 end:0x0203af40
+
+src/jpn/main/func_0203af40.c:
+    complete
+    .text start:0x0203af40 end:0x0203b03c
+
+src/jpn/main/func_0203b03c.c:
+    complete
+    .text start:0x0203b03c end:0x0203b0c4
+
+src/jpn/main/func_0203b0c4.c:
+    complete
+    .text start:0x0203b0c4 end:0x0203b11c
+
+src/jpn/main/func_0203b11c.c:
+    complete
+    .text start:0x0203b11c end:0x0203b208
+
+src/jpn/main/func_0203b208.c:
+    complete
+    .text start:0x0203b208 end:0x0203b2c8
+
+src/jpn/main/func_0203b2c8.c:
+    complete
+    .text start:0x0203b2c8 end:0x0203b30c
+
+src/jpn/main/func_0203b30c.c:
+    complete
+    .text start:0x0203b30c end:0x0203b358
+
+src/jpn/main/NNSi_G3dGetJointScaleBasic.c:
+    complete
+    .text start:0x0203b358 end:0x0203b394
+
+src/jpn/main/NNSi_G3dSendJointSRTBasic.c:
+    complete
+    .text start:0x0203b394 end:0x0203b418
+
+src/jpn/main/G3d_SendTextureMatrix0.c:
+    complete
+    .text start:0x0203b418 end:0x0203b564
+
+src/jpn/main/G3d_MakeTextureIdentity0.c:
+    complete
+    .text start:0x0203b564 end:0x0203b588
+
+src/jpn/main/texmtxCalc_flagTR_.c:
+    complete
+    .text start:0x0203b588 end:0x0203b5cc
+
+src/jpn/main/texmtxCalc_flagTS_.c:
+    complete
+    .text start:0x0203b5cc end:0x0203b690
+
+src/jpn/main/texmtxCalc_flagT_.c:
+    complete
+    .text start:0x0203b690 end:0x0203b77c
+
+src/jpn/main/texmtxCalc_flagRS_.c:
+    complete
+    .text start:0x0203b77c end:0x0203b7c4
+
+src/jpn/main/texmtxCalc_flagR_.c:
+    complete
+    .text start:0x0203b7c4 end:0x0203b844
+
+src/jpn/main/texmtxCalc_flagS_.c:
+    complete
+    .text start:0x0203b844 end:0x0203b920
+
+src/jpn/main/texmtxCalc_flag_.c:
+    complete
+    .text start:0x0203b920 end:0x0203ba38
+
+src/jpn/main/NNSi_G3dSendJointSRTMaya.c:
+    complete
+    .text start:0x0203bb8c end:0x0203bc68
+
+src/jpn/main/NNSi_G3dSendTexSRTSi3d.c:
+    complete
+    .text start:0x0203bc68 end:0x0203be30
+
+src/jpn/main/NNSi_G3dSendJointSRTSi3d.c:
+    complete
+    .text start:0x0203c068 end:0x0203c1a0
+
+src/jpn/main/G3d_SendTextureMatrix2.c:
+    complete
+    .text start:0x0203c1a0 end:0x0203c2ec
+
+src/jpn/main/G3d_MakeTextureIdentity2.c:
+    complete
+    .text start:0x0203c2ec end:0x0203c310
+
+src/jpn/main/G3d_MakeTextureScale2.c:
+    complete
+    .text start:0x0203c310 end:0x0203c360
+
+src/jpn/main/G3d_MakeTextureRotate2.c:
+    complete
+    .text start:0x0203c360 end:0x0203c444
+
+src/jpn/main/G3d_MakeTextureScaleRotate2.c:
+    complete
+    .text start:0x0203c444 end:0x0203c548
+
+src/jpn/main/G3d_MakeTextureTranslate2.c:
+    complete
+    .text start:0x0203c548 end:0x0203c590
+
+src/jpn/main/G3d_MakeTextureScaleTranslate2.c:
+    complete
+    .text start:0x0203c590 end:0x0203c618
+
+src/jpn/main/G3d_MakeTextureRotateTranslate2.c:
+    complete
+    .text start:0x0203c618 end:0x0203c710
+
+src/jpn/main/G3d_MakeTextureScaleRotateTranslate2.c:
+    complete
+    .text start:0x0203c710 end:0x0203c828
+
+src/jpn/main/G3d_SendTextureMatrix3.c:
+    complete
+    .text start:0x0203c828 end:0x0203c9b8
+
+src/jpn/main/G3d_MakeTextureIdentity3.c:
+    complete
+    .text start:0x0203c9b8 end:0x0203c9dc
+
+src/jpn/main/G3d_MakeTextureScale3.c:
+    complete
+    .text start:0x0203c9dc end:0x0203ca1c
+
+src/jpn/main/G3d_MakeTextureRotate3.c:
+    complete
+    .text start:0x0203ca1c end:0x0203cacc
+
+src/jpn/main/G3d_MakeTextureScaleRotate3.c:
+    complete
+    .text start:0x0203cacc end:0x0203cba4
+
+src/jpn/main/G3d_MakeTextureTranslate3.c:
+    complete
+    .text start:0x0203cba4 end:0x0203cc04
+
+src/jpn/main/G3d_MakeTextureScaleTranslate3.c:
+    complete
+    .text start:0x0203cc04 end:0x0203cc8c
+
+src/jpn/main/G3d_MakeTextureRotateTranslate3.c:
+    complete
+    .text start:0x0203cc8c end:0x0203cd78
+
+src/jpn/main/G3d_MakeTextureScaleRotateTranslate3.c:
+    complete
+    .text start:0x0203cd78 end:0x0203ced8
+
+src/jpn/main/EndSleep_nns_snd_main.c:
+    complete
+    .text start:0x0203ced8 end:0x0203cee4
+
+src/jpn/main/BeginSleep_nns_snd_main.c:
+    complete
+    .text start:0x0203cee4 end:0x0203cf20
+
+src/jpn/main/NNS_SndSetMonoFlag.c:
+    complete
+    .text start:0x0203cf20 end:0x0203cf54
+
+src/jpn/main/NNS_SndMain.c:
+    complete
+    .text start:0x0203cf54 end:0x0203cf88
+
+src/jpn/main/NNS_SndInit.c:
+    complete
+    .text start:0x0203cf88 end:0x0203d030
+
+src/jpn/main/NNSi_SndInitResourceMgr.c:
+    complete
+    .text start:0x0203d030 end:0x0203d05c
+
+src/jpn/main/NNS_SndFreeAlarm.c:
+    complete
+    .text start:0x0203d05c end:0x0203d07c
+
+src/jpn/main/NNS_SndAllocAlarm.c:
+    complete
+    .text start:0x0203d07c end:0x0203d0c0
+
+src/jpn/main/NNS_SndUnlockCapture.c:
+    complete
+    .text start:0x0203d0c0 end:0x0203d0dc
+
+src/jpn/main/NNS_SndUnlockChannel.c:
+    complete
+    .text start:0x0203d0dc end:0x0203d114
+
+src/jpn/main/NNS_SndLockChannel.c:
+    complete
+    .text start:0x0203d114 end:0x0203d168
+
+src/jpn/main/NNS_SndWaveOutIsPlaying.c:
+    complete
+    .text start:0x0203d168 end:0x0203d1d8
+
+src/jpn/main/NNS_SndWaveOutSetPan.c:
+    complete
+    .text start:0x0203d1d8 end:0x0203d210
+
+src/jpn/main/NNS_SndWaveOutSetVolume.c:
+    complete
+    .text start:0x0203d210 end:0x0203d24c
+
+src/jpn/main/NNS_SndWaveOutStop.c:
+    complete
+    .text start:0x0203d24c end:0x0203d290
+
+src/jpn/main/NNS_SndWaveOutFreeChannel.c:
+    complete
+    .text start:0x0203d290 end:0x0203d2a8
+
+src/jpn/main/SetPlayerPriority.c:
+    complete
+    .text start:0x0203d2a8 end:0x0203d30c
+
+src/jpn/main/ShutdownPlayer.c:
+    complete
+    .text start:0x0203d30c end:0x0203d39c
+
+src/jpn/main/AllocSeqPlayer.c:
+    complete
+    .text start:0x0203d39c end:0x0203d418
+
+src/jpn/main/ForceStopSeq.c:
+    complete
+    .text start:0x0203d418 end:0x0203d454
+
+src/jpn/main/InsertPrioList.c:
+    complete
+    .text start:0x0203d454 end:0x0203d4b4
+
+src/jpn/main/InsertPlayerList.c:
+    complete
+    .text start:0x0203d4b4 end:0x0203d510
+
+src/jpn/main/NNSi_SndPlayerAllocHeap.c:
+    complete
+    .text start:0x0203d558 end:0x0203d5b4
+
+src/jpn/main/NNSi_SndPlayerPause.c:
+    complete
+    .text start:0x0203d5b4 end:0x0203d5fc
+
+src/jpn/main/NNSi_SndPlayerStopSeq.c:
+    complete
+    .text start:0x0203d5fc end:0x0203d65c
+
+src/jpn/main/NNSi_SndPlayerFreeSeqPlayer.c:
+    complete
+    .text start:0x0203d6d8 end:0x0203d6e4
+
+src/jpn/main/NNSi_SndPlayerAllocSeqPlayer.c:
+    complete
+    .text start:0x0203d6e4 end:0x0203d7a0
+
+src/jpn/main/NNSi_SndPlayerInit.c:
+    complete
+    .text start:0x0203d8fc end:0x0203d9b4
+
+src/jpn/main/NNS_SndPlayerSetSeqArcNo.c:
+    complete
+    .text start:0x0203d9b4 end:0x0203d9dc
+
+src/jpn/main/NNS_SndPlayerSetSeqNo.c:
+    complete
+    .text start:0x0203d9dc end:0x0203d9f8
+
+src/jpn/main/Snd_SetTempoRatio.c:
+    complete
+    .text start:0x0203d9f8 end:0x0203da28
+
+src/jpn/main/Snd_SetHandleTrackParam25.c:
+    complete
+    .text start:0x0203da28 end:0x0203da58
+
+src/jpn/main/Snd_SetHandleTrackParam26.c:
+    complete
+    .text start:0x0203da58 end:0x0203da88
+
+src/jpn/main/Snd_SetHandleTrackPan.c:
+    complete
+    .text start:0x0203da88 end:0x0203dab8
+
+src/jpn/main/NNS_SndPlayerSetTrackPitch.c:
+    complete
+    .text start:0x0203dab8 end:0x0203dae8
+
+src/jpn/main/Snd_SetChannelPriority.c:
+    complete
+    .text start:0x0203dae8 end:0x0203db18
+
+src/jpn/main/NNS_SndPlayerMoveVolume.c:
+    complete
+    .text start:0x0203db18 end:0x0203db60
+
+src/jpn/main/NNS_SndPlayerSetInitialVolume.c:
+    complete
+    .text start:0x0203db60 end:0x0203db70
+
+src/jpn/main/func_0203db70.c:
+    complete
+    .text start:0x0203db70 end:0x0203db88
+
+src/jpn/main/NNS_SndHandleReleaseSeq.c:
+    complete
+    .text start:0x0203db88 end:0x0203dba0
+
+src/jpn/main/Snd_ClearHandle.c:
+    complete
+    .text start:0x0203dba0 end:0x0203dbac
+
+src/jpn/main/NNS_SndPlayerPause.c:
+    complete
+    .text start:0x0203dbac end:0x0203dbbc
+
+src/jpn/main/func_0203dbbc.c:
+    complete
+    .text start:0x0203dbbc end:0x0203dbcc
+
+src/jpn/main/EndSleep_stream.c:
+    complete
+    .text start:0x0203dbcc end:0x0203dc44
+
+src/jpn/main/BeginSleep_stream.c:
+    complete
+    .text start:0x0203dc44 end:0x0203dc98
+
+src/jpn/main/StrmCallback.c:
+    complete
+    .text start:0x0203dc98 end:0x0203dd50
+
+src/jpn/main/AlarmCallback_stream.c:
+    complete
+    .text start:0x0203dd50 end:0x0203dd60
+
+src/jpn/main/ShutdownStrm.c:
+    complete
+    .text start:0x0203dd60 end:0x0203dd94
+
+src/jpn/main/ForceStopStrm.c:
+    complete
+    .text start:0x0203dd94 end:0x0203de14
+
+src/jpn/main/NNS_SndStrmSetChannelPan.c:
+    complete
+    .text start:0x0203de14 end:0x0203de58
+
+src/jpn/main/func_0203de58.c:
+    complete
+    .text start:0x0203de58 end:0x0203decc
+
+src/jpn/main/NNS_SndStrmStop.c:
+    complete
+    .text start:0x0203decc end:0x0203defc
+
+src/jpn/main/NNS_SndStrmStart.c:
+    complete
+    .text start:0x0203defc end:0x0203df58
+
+src/jpn/main/NNS_SndStrmSetup.c:
+    complete
+    .text start:0x0203df58 end:0x0203e128
+
+src/jpn/main/NNS_SndStrmFreeChannel.c:
+    complete
+    .text start:0x0203e128 end:0x0203e158
+
+src/jpn/main/func_0203e158.c:
+    complete
+    .text start:0x0203e158 end:0x0203e1bc
+
+src/jpn/main/NNS_SndStrmInit.c:
+    complete
+    .text start:0x0203e1bc end:0x0203e240
+
+src/jpn/main/func_0203e240.c:
+    complete
+    .text start:0x0203e240 end:0x0203e2e0
+
+src/jpn/main/func_0203e2e0.c:
+    complete
+    .text start:0x0203e2e0 end:0x0203e340
+
+src/jpn/main/func_0203e43c.c:
+    complete
+    .text start:0x0203e43c end:0x0203e4ec
+
+src/jpn/main/NNSi_SndCaptureInit.c:
+    complete
+    .text start:0x0203e4ec end:0x0203e50c
+
+src/jpn/main/SymbolDisposeCallback.c:
+    complete
+    .text start:0x0203e50c end:0x0203e518
+
+src/jpn/main/FatDisposeCallback.c:
+    complete
+    .text start:0x0203e518 end:0x0203e524
+
+src/jpn/main/InfoDisposeCallback.c:
+    complete
+    .text start:0x0203e524 end:0x0203e530
+
+src/jpn/main/NNS_SndArcSetFileAddress.c:
+    complete
+    .text start:0x0203e530 end:0x0203e54c
+
+src/jpn/main/NNS_SndArcGetFileAddress.c:
+    complete
+    .text start:0x0203e54c end:0x0203e574
+
+src/jpn/main/NNS_SndArcGetFileID.c:
+    complete
+    .text start:0x0203e574 end:0x0203e594
+
+src/jpn/main/NNS_SndArcReadFile.c:
+    complete
+    .text start:0x0203e594 end:0x0203e618
+
+src/jpn/main/NNS_SndArcGetFileSize.c:
+    complete
+    .text start:0x0203e618 end:0x0203e640
+
+src/jpn/main/NNS_SndArcGetFileOffset.c:
+    complete
+    .text start:0x0203e640 end:0x0203e668
+
+src/jpn/main/NNS_SndArcGetGroupInfo.c:
+    complete
+    .text start:0x0203e668 end:0x0203e6cc
+
+src/jpn/main/NNS_SndArcGetStrmInfo.c:
+    complete
+    .text start:0x0203e730 end:0x0203e794
+
+src/jpn/main/NNS_SndArcGetWaveArcInfo.c:
+    complete
+    .text start:0x0203e794 end:0x0203e7f8
+
+src/jpn/main/NNS_SndArcGetBankInfo.c:
+    complete
+    .text start:0x0203e7f8 end:0x0203e85c
+
+src/jpn/main/NNS_SndArcGetSeqArcInfo.c:
+    complete
+    .text start:0x0203e85c end:0x0203e8c0
+
+src/jpn/main/NNS_SndArcGetSeqInfo.c:
+    complete
+    .text start:0x0203e8c0 end:0x0203e924
+
+src/jpn/main/NNS_SndArcGetCurrent.c:
+    complete
+    .text start:0x0203e924 end:0x0203e934
+
+src/jpn/main/NNS_SndArcSetCurrent.c:
+    complete
+    .text start:0x0203e934 end:0x0203e94c
+
+src/jpn/main/NNS_SndArcSetup.c:
+    complete
+    .text start:0x0203e94c end:0x0203eb68
+
+src/jpn/main/NNS_SndArcInit.c:
+    complete
+    .text start:0x0203eb68 end:0x0203ebf0
+
+src/jpn/main/EraseSync.c:
+    complete
+    .text start:0x0203ebf0 end:0x0203ec14
+
+src/jpn/main/NewSection.c:
+    complete
+    .text start:0x0203ec14 end:0x0203ec64
+
+src/jpn/main/InitHeap.c:
+    complete
+    .text start:0x0203ec64 end:0x0203eca4
+
+src/jpn/main/InitHeapSection.c:
+    complete
+    .text start:0x0203eca4 end:0x0203ecb4
+
+src/jpn/main/NNS_SndHeapAlloc.c:
+    complete
+    .text start:0x0203ecb4 end:0x0203ed24
+
+src/jpn/main/NNS_SndHeapCreate.c:
+    complete
+    .text start:0x0203edd0 end:0x0203ee6c
+
+src/jpn/main/LoadSingleWaves.c:
+    complete
+    .text start:0x0203ee6c end:0x0203ef3c
+
+src/jpn/main/LoadSingleWave.c:
+    complete
+    .text start:0x0203ef3c end:0x0203f030
+
+src/jpn/main/SingleWaveDisposeCallback.c:
+    complete
+    .text start:0x0203f030 end:0x0203f084
+
+src/jpn/main/WaveArcTableDisposeCallback.c:
+    complete
+    .text start:0x0203f084 end:0x0203f0a8
+
+src/jpn/main/Snd_DisposeWaveArchive.c:
+    complete
+    .text start:0x0203f0a8 end:0x0203f0e4
+
+src/jpn/main/Snd_DisposeBank.c:
+    complete
+    .text start:0x0203f0e4 end:0x0203f120
+
+src/jpn/main/SeqDisposeCallback.c:
+    complete
+    .text start:0x0203f120 end:0x0203f154
+
+src/jpn/main/DisposeCallback.c:
+    complete
+    .text start:0x0203f154 end:0x0203f1c0
+
+src/jpn/main/LoadWaveArcTable.c:
+    complete
+    .text start:0x0203f1c0 end:0x0203f2f4
+
+src/jpn/main/Snd_GetOrLoadWaveArchive.c:
+    complete
+    .text start:0x0203f2f4 end:0x0203f370
+
+src/jpn/main/Snd_GetOrLoadBank.c:
+    complete
+    .text start:0x0203f370 end:0x0203f3ec
+
+src/jpn/main/Snd_GetOrLoadSequence.c:
+    complete
+    .text start:0x0203f3ec end:0x0203f468
+
+src/jpn/main/NNSi_SndArcLoadFile.c:
+    complete
+    .text start:0x0203f468 end:0x0203f51c
+
+src/jpn/main/NNSi_SndArcLoadWaveArc.c:
+    complete
+    .text start:0x0203f51c end:0x0203f5c4
+
+src/jpn/main/NNSi_SndArcLoadBank.c:
+    complete
+    .text start:0x0203f5c4 end:0x0203f724
+
+src/jpn/main/NNSi_SndArcLoadSeq.c:
+    complete
+    .text start:0x0203f724 end:0x0203f7d0
+
+src/jpn/main/StartSeqArc.c:
+    complete
+    .text start:0x0203f7d0 end:0x0203f8a0
+
+src/jpn/main/StartSeq.c:
+    complete
+    .text start:0x0203f8a0 end:0x0203f9ac
+
+src/jpn/main/NNS_SndArcPlayerStartSeqArcEx.c:
+    complete
+    .text start:0x0203f9ac end:0x0203fa68
+
+src/jpn/main/NNS_SndArcPlayerStartSeqEx.c:
+    complete
+    .text start:0x0203fa68 end:0x0203fae0
+
+src/jpn/main/FreeCommandBuffer.c:
+    complete
+    .text start:0x020406c4 end:0x020406fc
+
+src/jpn/main/func_020407a4.c:
+    complete
+    .text start:0x020407a4 end:0x020407ec
+
+src/jpn/main/func_02040c64.c:
+    complete
+    .text start:0x02040c64 end:0x02040ca0
+
+src/jpn/main/NNSi_SndArcStrmMain.c:
+    complete
+    .text start:0x02040d48 end:0x02040e60
+
+src/jpn/main/NNSi_SndSeqArcGetSeqInfo.c:
+    complete
+    .text start:0x02041324 end:0x02041364
+
+src/jpn/main/NNSi_SndFaderIsFinished.c:
+    complete
+    .text start:0x02041364 end:0x0204137c
+
+src/jpn/main/NNSi_SndFaderUpdate.c:
+    complete
+    .text start:0x0204137c end:0x02041394
+
+src/jpn/main/NNSi_SndFaderGet.c:
+    complete
+    .text start:0x02041394 end:0x020413d0
+
+src/jpn/main/NNSi_SndFaderSet.c:
+    complete
+    .text start:0x020413d0 end:0x02041400
+
+src/jpn/main/NNSi_SndFaderInit.c:
+    complete
+    .text start:0x02041400 end:0x02041420
+
+src/jpn/main/MTX_ScaleApply22.c:
+    complete
+    .text start:0x02041438 end:0x0204149c
+
+src/jpn/main/MTX_ScaleApply33.c:
+    complete
+    .text start:0x02041510 end:0x020415d4
+
+src/jpn/main/MTX_Concat43.c:
+    complete
+    .text start:0x0204165c end:0x0204187c
+
+src/jpn/main/MTX_Inverse43.c:
+    complete
+    .text start:0x0204187c end:0x02041c10
+
+libs/nitro/MTX_ScaleApply43.c:
+    complete
+    .text start:0x02041c10 end:0x02041c50
+
+src/jpn/main/MTX_Concat44.c:
+    complete
+    .text start:0x02041cb0 end:0x02041fd4
+
+src/jpn/main/FX_DivAsync.c:
+    complete
+    .text start:0x02041fd4 end:0x0204200c
+
+src/jpn/main/FX_GetSqrtResult.c:
+    complete
+    .text start:0x0204200c end:0x02042038
+
+src/jpn/main/FX_InvAsync.c:
+    complete
+    .text start:0x02042038 end:0x02042074
+
+src/jpn/main/FX_GetDivResult.c:
+    complete
+    .text start:0x02042074 end:0x020420b0
+
+src/jpn/main/FX_GetDivResultFx64c.c:
+    complete
+    .text start:0x020420b0 end:0x020420d8
+
+src/jpn/main/FX_Sqrt.c:
+    complete
+    .text start:0x020420d8 end:0x02042128
+
+src/jpn/main/Fx_GetReciprocal.c:
+    complete
+    .text start:0x02042128 end:0x02042144
+
+src/jpn/main/Fx_Divide.c:
+    complete
+    .text start:0x02042144 end:0x02042160
+
+src/jpn/main/VEC_Distance.c:
+    complete
+    .text start:0x02042160 end:0x020421e8
+
+src/jpn/main/VEC_Fx16Normalize.c:
+    complete
+    .text start:0x020421e8 end:0x0204233c
+
+src/jpn/main/VEC_Normalize.c:
+    complete
+    .text start:0x0204233c end:0x0204247c
+
+src/jpn/main/VEC_Mag.c:
+    complete
+    .text start:0x0204247c end:0x020424e4
+
+src/jpn/main/VEC_CrossProduct.c:
+    complete
+    .text start:0x020424e4 end:0x02042580
+
+src/jpn/main/VEC_DotProduct.c:
+    complete
+    .text start:0x02042580 end:0x020425c4
+
+src/jpn/main/VEC_Subtract.c:
+    complete
+    .text start:0x020425c4 end:0x020425f8
+
+src/jpn/main/FX_Atan2Idx.c:
+    complete
+    .text start:0x020425f8 end:0x020427cc
+
+src/jpn/main/func_020427cc.c:
+    complete
+    .text start:0x020427cc end:0x020427d0
+
+src/jpn/main/GXx_SetMasterBrightness_.c:
+    complete
+    .text start:0x020427d0 end:0x020427fc
+
+src/jpn/main/GXS_SetGraphicsMode.c:
+    complete
+    .text start:0x020427fc end:0x02042818
+
+src/jpn/main/GX_SetGraphicsMode.c:
+    complete
+    .text start:0x02042818 end:0x0204288c
+
+src/jpn/main/GX_DispOn.c:
+    complete
+    .text start:0x0204288c end:0x020428d8
+
+src/jpn/main/GX_DispOff.c:
+    complete
+    .text start:0x020428d8 end:0x02042920
+
+src/jpn/main/GX_VBlankIntr.c:
+    complete
+    .text start:0x02042920 end:0x02042950
+
+src/jpn/main/func_02042950.c:
+    complete
+    .text start:0x02042950 end:0x02042ae8
+
+src/jpn/main/GX_InitGXState.c:
+    complete
+    .text start:0x02042ae8 end:0x02042b68
+
+src/jpn/main/Vram_GetBgExtPaletteBanks.c:
+    complete
+    .text start:0x02042b68 end:0x02042b78
+
+src/jpn/main/func_02042b78.c:
+    complete
+    .text start:0x02042b78 end:0x02042b8c
+
+src/jpn/main/disableBankForX_.c:
+    complete
+    .text start:0x02042b8c end:0x02042c70
+
+src/jpn/main/GX_ResetBankForSubOBJExtPltt.c:
+    complete
+    .text start:0x02042c70 end:0x02042c98
+
+src/jpn/main/GX_ResetBankForSubBGExtPltt.c:
+    complete
+    .text start:0x02042c98 end:0x02042cc0
+
+src/jpn/main/Vram_ResetSubObjBanks.c:
+    complete
+    .text start:0x02042cc0 end:0x02042cd4
+
+src/jpn/main/Vram_ResetSubBgBanks.c:
+    complete
+    .text start:0x02042cd4 end:0x02042ce8
+
+src/jpn/main/Vram_ResetClearImageBanks.c:
+    complete
+    .text start:0x02042ce8 end:0x02042cfc
+
+src/jpn/main/Vram_ResetTexturePaletteBanks.c:
+    complete
+    .text start:0x02042cfc end:0x02042d10
+
+src/jpn/main/Vram_ResetTextureBanks.c:
+    complete
+    .text start:0x02042d10 end:0x02042d24
+
+src/jpn/main/Vram_ResetObjExtPaletteBanks.c:
+    complete
+    .text start:0x02042d24 end:0x02042d48
+
+src/jpn/main/Vram_ResetBgExtPaletteBanks.c:
+    complete
+    .text start:0x02042d48 end:0x02042d6c
+
+src/jpn/main/Vram_ResetObjBanks.c:
+    complete
+    .text start:0x02042d6c end:0x02042d80
+
+src/jpn/main/Vram_ResetBgBanks.c:
+    complete
+    .text start:0x02042d80 end:0x02042d94
+
+src/jpn/main/resetBankForX_.c:
+    complete
+    .text start:0x02042d94 end:0x02042dcc
+
+src/jpn/main/GX_SetBankForSubOBJExtPltt.c:
+    complete
+    .text start:0x02042dcc end:0x02042e58
+
+src/jpn/main/GX_SetBankForSubBGExtPltt.c:
+    complete
+    .text start:0x02042e58 end:0x02042ee4
+
+src/jpn/main/GX_SetBankForSubOBJ.c:
+    complete
+    .text start:0x02042ee4 end:0x02042f60
+
+src/jpn/main/GX_SetBankForSubBG.c:
+    complete
+    .text start:0x02042f60 end:0x0204300c
+
+src/jpn/main/GX_SetBankForLCDC.c:
+    complete
+    .text start:0x0204300c end:0x0204302c
+
+src/jpn/main/GX_SetBankForTexPltt.c:
+    complete
+    .text start:0x0204302c end:0x02043120
+
+src/jpn/main/GX_SetBankForTex.c:
+    complete
+    .text start:0x02043120 end:0x02043324
+
+src/jpn/main/GX_SetBankForOBJExtPltt.c:
+    complete
+    .text start:0x02043324 end:0x020433dc
+
+src/jpn/main/GX_SetBankForBGExtPltt.c:
+    complete
+    .text start:0x020433dc end:0x020434f0
+
+src/jpn/main/GX_SetBankForOBJ.c:
+    complete
+    .text start:0x020434f0 end:0x0204365c
+
+src/jpn/main/GX_SetBankForBG.c:
+    complete
+    .text start:0x0204365c end:0x02043914
+
+src/jpn/main/GX_VRAMCNT_SetLCDC_.c:
+    complete
+    .text start:0x02043914 end:0x020439cc
+
+src/jpn/main/G2S_GetBG3CharPtr.c:
+    complete
+    .text start:0x020439cc end:0x02043a1c
+
+src/jpn/main/G2_GetBG3CharPtr.c:
+    complete
+    .text start:0x02043a1c end:0x02043a7c
+
+src/jpn/main/G2S_GetBG2CharPtr.c:
+    complete
+    .text start:0x02043a7c end:0x02043ac4
+
+src/jpn/main/G2_GetBG2CharPtr.c:
+    complete
+    .text start:0x02043ac4 end:0x02043b1c
+
+src/jpn/main/Vram_GetSubBg1TileBase.c:
+    complete
+    .text start:0x02043b1c end:0x02043b3c
+
+src/jpn/main/G2_GetBG1CharPtr.c:
+    complete
+    .text start:0x02043b3c end:0x02043b70
+
+src/jpn/main/Vram_GetSubBg0TileBase.c:
+    complete
+    .text start:0x02043b70 end:0x02043b90
+
+src/jpn/main/G2_GetBG0CharPtr.c:
+    complete
+    .text start:0x02043b90 end:0x02043bc4
+
+src/jpn/main/G2S_GetBG3ScrPtr.c:
+    complete
+    .text start:0x02043bc4 end:0x02043c44
+
+src/jpn/main/G2_GetBG3ScrPtr.c:
+    complete
+    .text start:0x02043c44 end:0x02043cd0
+
+src/jpn/main/G2S_GetBG2ScrPtr.c:
+    complete
+    .text start:0x02043cd0 end:0x02043d50
+
+src/jpn/main/G2_GetBG2ScrPtr.c:
+    complete
+    .text start:0x02043d50 end:0x02043ddc
+
+src/jpn/main/G2S_GetBG1ScrPtr.c:
+    complete
+    .text start:0x02043ddc end:0x02043dfc
+
+src/jpn/main/G2_GetBG1ScrPtr.c:
+    complete
+    .text start:0x02043dfc end:0x02043e30
+
+src/jpn/main/G2S_GetBG0ScrPtr.c:
+    complete
+    .text start:0x02043e30 end:0x02043e50
+
+src/jpn/main/G2_GetBG0ScrPtr.c:
+    complete
+    .text start:0x02043e50 end:0x02043e84
+
+libs/nitro/Blend_SetWeightsAndBrightness.c:
+    complete
+    .text start:0x02043e84 end:0x02043edc
+
+libs/nitro/G2x_SetPlaneBrightness.c:
+    complete
+    .text start:0x02043edc end:0x02043f00
+
+src/jpn/main/G2x_SetBlendAlpha_.c:
+    complete
+    .text start:0x02043f00 end:0x02043f1c
+
+libs/nitro/G2x_SetBGyAffine_.c:
+    complete
+    .text start:0x02043f1c end:0x02043fd0
+
+src/jpn/main/func_02043fd0.c:
+    complete
+    .text start:0x02043fd0 end:0x02043ff4
+
+src/jpn/main/func_02043ff4.c:
+    complete
+    .text start:0x02043ff4 end:0x02044024
+
+src/jpn/main/func_02044024.c:
+    complete
+    .text start:0x02044024 end:0x02044068
+
+src/jpn/main/func_02044068.c:
+    complete
+    .text start:0x02044068 end:0x020440bc
+
+src/jpn/main/func_020440bc.c:
+    complete
+    .text start:0x020440bc end:0x02044110
+
+src/jpn/main/func_02044110.c:
+    complete
+    .text start:0x02044110 end:0x02044164
+
+src/jpn/main/G3_MultMtx33.c:
+    complete
+    .text start:0x02044164 end:0x02044180
+
+src/jpn/main/G3_MultMtx43.c:
+    complete
+    .text start:0x02044180 end:0x0204419c
+
+src/jpn/main/G3_LoadMtx43.c:
+    complete
+    .text start:0x0204419c end:0x020441b8
+
+src/jpn/main/G3X_SetOneDotDepth.c:
+    complete
+    .text start:0x0204424c end:0x02044268
+
+src/jpn/main/G3X_GetMtxStackLevelPJ.c:
+    complete
+    .text start:0x02044268 end:0x02044294
+
+src/jpn/main/G3X_GetMtxStackLevelPV.c:
+    complete
+    .text start:0x02044294 end:0x020442c0
+
+src/jpn/main/G3X_InitTable.c:
+    complete
+    .text start:0x020442c0 end:0x02044378
+
+src/jpn/main/G3X_SetClearColor.c:
+    complete
+    .text start:0x02044378 end:0x020443a8
+
+src/jpn/main/func_020443a8.c:
+    complete
+    .text start:0x020443a8 end:0x020443bc
+
+src/jpn/main/G3X_GetVectorMtx.c:
+    complete
+    .text start:0x020443bc end:0x02044404
+
+src/jpn/main/G3X_GetClipMtx.c:
+    complete
+    .text start:0x02044404 end:0x0204444c
+
+src/jpn/main/G3X_SetFog.c:
+    complete
+    .text start:0x0204444c end:0x020444a0
+
+src/jpn/main/G3d_ResetMatrixStacks.c:
+    complete
+    .text start:0x020444a0 end:0x0204454c
+
+src/jpn/main/G3X_InitMtxStack.c:
+    complete
+    .text start:0x0204454c end:0x020445fc
+
+src/jpn/main/G3X_ClearFifo.c:
+    complete
+    .text start:0x020445fc end:0x02044630
+
+src/jpn/main/G3d_ResetDrawingState.c:
+    complete
+    .text start:0x02044630 end:0x020446b8
+
+src/jpn/main/G3X_Init.c:
+    complete
+    .text start:0x020446b8 end:0x02044814
+
+src/jpn/main/G3i_LookAt_.c:
+    complete
+    .text start:0x02044814 end:0x020449ac
+
+src/jpn/main/G3i_OrthoW_.c:
+    complete
+    .text start:0x020449ac end:0x02044ca8
+
+src/jpn/main/G3i_PerspectiveW_.c:
+    complete
+    .text start:0x02044ca8 end:0x02044e98
+
+src/jpn/main/func_02044e98.c:
+    complete
+    .text start:0x02044e98 end:0x02045188
+
+src/jpn/main/Vram_EndSubSpritePaletteLoad.c:
+    complete
+    .text start:0x02045188 end:0x020451d4
+
+src/jpn/main/GXS_LoadOBJExtPltt.c:
+    complete
+    .text start:0x020451d4 end:0x02045248
+
+src/jpn/main/Vram_BeginSubSpritePaletteLoad.c:
+    complete
+    .text start:0x02045248 end:0x0204526c
+
+src/jpn/main/Vram_EndSubBgPaletteLoad.c:
+    complete
+    .text start:0x0204526c end:0x020452b8
+
+src/jpn/main/GXS_LoadBGExtPltt.c:
+    complete
+    .text start:0x020452b8 end:0x0204532c
+
+src/jpn/main/Vram_BeginSubBgPaletteLoad.c:
+    complete
+    .text start:0x0204532c end:0x02045350
+
+src/jpn/main/Vram_EndSpritePaletteLoad.c:
+    complete
+    .text start:0x02045350 end:0x020453a8
+
+src/jpn/main/GX_LoadOBJExtPltt.c:
+    complete
+    .text start:0x020453a8 end:0x0204541c
+
+src/jpn/main/GX_BeginLoadOBJExtPltt.c:
+    complete
+    .text start:0x0204541c end:0x0204548c
+
+src/jpn/main/GX_EndLoadBGExtPltt.c:
+    complete
+    .text start:0x0204548c end:0x020454f0
+
+src/jpn/main/GX_LoadBGExtPltt.c:
+    complete
+    .text start:0x020454f0 end:0x02045570
+
+src/jpn/main/GX_BeginLoadBGExtPltt.c:
+    complete
+    .text start:0x02045570 end:0x02045674
+
+src/jpn/main/Vram_LoadSubBg3Tiles.c:
+    complete
+    .text start:0x02045674 end:0x020456dc
+
+src/jpn/main/GX_LoadBG3Char.c:
+    complete
+    .text start:0x020456dc end:0x02045744
+
+src/jpn/main/Vram_LoadSubBg2Tiles.c:
+    complete
+    .text start:0x02045744 end:0x020457ac
+
+src/jpn/main/GX_LoadBG2Char.c:
+    complete
+    .text start:0x020457ac end:0x02045814
+
+src/jpn/main/GXS_LoadBG1Char.c:
+    complete
+    .text start:0x02045814 end:0x0204587c
+
+src/jpn/main/GX_LoadBG1Char.c:
+    complete
+    .text start:0x0204587c end:0x020458e4
+
+src/jpn/main/Vram_LoadSubBg0Tiles.c:
+    complete
+    .text start:0x020458e4 end:0x0204594c
+
+src/jpn/main/Vram_LoadBg0Tiles.c:
+    complete
+    .text start:0x0204594c end:0x020459b4
+
+src/jpn/main/Vram_LoadSubBg3Map.c:
+    complete
+    .text start:0x020459b4 end:0x02045a1c
+
+src/jpn/main/GX_LoadBG3Scr.c:
+    complete
+    .text start:0x02045a1c end:0x02045a84
+
+src/jpn/main/Vram_LoadSubBg2Map.c:
+    complete
+    .text start:0x02045a84 end:0x02045aec
+
+src/jpn/main/GX_LoadBG2Scr.c:
+    complete
+    .text start:0x02045aec end:0x02045b54
+
+src/jpn/main/GXS_LoadBG1Scr.c:
+    complete
+    .text start:0x02045b54 end:0x02045bbc
+
+src/jpn/main/GX_LoadBG1Scr.c:
+    complete
+    .text start:0x02045bbc end:0x02045c24
+
+src/jpn/main/GXS_LoadBG0Scr.c:
+    complete
+    .text start:0x02045c24 end:0x02045c8c
+
+src/jpn/main/Vram_LoadBg0Map.c:
+    complete
+    .text start:0x02045c8c end:0x02045cf4
+
+src/jpn/main/GXS_LoadOBJ.c:
+    complete
+    .text start:0x02045cf4 end:0x02045d54
+
+src/jpn/main/GX_LoadOBJ.c:
+    complete
+    .text start:0x02045d54 end:0x02045db4
+
+src/jpn/main/GXS_LoadOAM.c:
+    complete
+    .text start:0x02045db4 end:0x02045e1c
+
+src/jpn/main/GX_LoadOAM.c:
+    complete
+    .text start:0x02045e1c end:0x02045e78
+
+src/jpn/main/GXS_LoadOBJPltt.c:
+    complete
+    .text start:0x02045e78 end:0x02045ee0
+
+src/jpn/main/GX_LoadOBJPltt.c:
+    complete
+    .text start:0x02045ee0 end:0x02045f48
+
+src/jpn/main/GXS_LoadBGPltt.c:
+    complete
+    .text start:0x02045f48 end:0x02045fb0
+
+src/jpn/main/GX_LoadBGPltt.c:
+    complete
+    .text start:0x02045fb0 end:0x0204600c
+
+src/jpn/main/GX_EndLoadTexPltt.c:
+    complete
+    .text start:0x0204600c end:0x02046064
+
+src/jpn/main/GX_LoadTexPltt.c:
+    complete
+    .text start:0x02046064 end:0x020460d8
+
+src/jpn/main/GX_BeginLoadTexPltt.c:
+    complete
+    .text start:0x020460d8 end:0x02046120
+
+src/jpn/main/GX_EndLoadTex.c:
+    complete
+    .text start:0x02046120 end:0x02046190
+
+src/jpn/main/GX_LoadTex.c:
+    complete
+    .text start:0x02046190 end:0x020462f4
+
+src/jpn/main/GX_BeginLoadTex.c:
+    complete
+    .text start:0x020462f4 end:0x02046374
+
+src/jpn/main/func_02046374.c:
+    complete
+    .text start:0x02046374 end:0x02046424
+
+src/jpn/main/func_02046424.c:
+    complete
+    .text start:0x02046424 end:0x02046444
+
+src/jpn/main/OSi_IrqHandlerTimer3.c:
+    complete
+    .text start:0x02046468 end:0x02046478
+
+src/jpn/main/OSi_IrqHandlerTimer2.c:
+    complete
+    .text start:0x02046478 end:0x02046488
+
+src/jpn/main/OSi_IrqHandlerTimer1.c:
+    complete
+    .text start:0x02046488 end:0x02046498
+
+src/jpn/main/OSi_IrqHandlerTimer0.c:
+    complete
+    .text start:0x02046498 end:0x020464a8
+
+src/jpn/main/OSi_IrqHandlerDma3.c:
+    complete
+    .text start:0x020464a8 end:0x020464b8
+
+src/jpn/main/OSi_IrqHandlerDma2.c:
+    complete
+    .text start:0x020464b8 end:0x020464c8
+
+src/jpn/main/OSi_IrqHandlerDma1.c:
+    complete
+    .text start:0x020464c8 end:0x020464d8
+
+src/jpn/main/OSi_IrqHandlerDma0.c:
+    complete
+    .text start:0x020464d8 end:0x020464e8
+
+src/jpn/main/func_02046584.c:
+    complete
+    .text start:0x02046584 end:0x02046588
+
+src/jpn/main/OS_ResetRequestIrqMask.c:
+    complete
+    .text start:0x02046588 end:0x020465bc
+
+src/jpn/main/OS_DisableIrqMask.c:
+    complete
+    .text start:0x020465bc end:0x02046604
+
+src/jpn/main/OS_EnableIrqMask.c:
+    complete
+    .text start:0x02046604 end:0x0204663c
+
+src/jpn/main/OS_SetIrqMask.c:
+    complete
+    .text start:0x0204663c end:0x02046670
+
+src/jpn/main/OS_GetIrqFunction.c:
+    complete
+    .text start:0x02046708 end:0x02046794
+
+src/jpn/main/OS_SetIrqFunction.c:
+    complete
+    .text start:0x02046794 end:0x02046824
+
+src/jpn/main/func_020468cc.c:
+    complete
+    .text start:0x020468cc end:0x020468dc
+
+src/jpn/main/OS_ReadOwnerOfLockWord.c:
+    complete
+    .text start:0x020468dc end:0x020468e4
+
+src/jpn/main/OSi_FreeCardBus.c:
+    complete
+    .text start:0x020468e4 end:0x020468fc
+
+src/jpn/main/OSi_AllocateCardBus.c:
+    complete
+    .text start:0x020468fc end:0x02046914
+
+src/jpn/main/Os_UnlockCardBus.c:
+    complete
+    .text start:0x02046914 end:0x02046930
+
+src/jpn/main/Os_LockCardBus.c:
+    complete
+    .text start:0x02046930 end:0x0204694c
+
+src/jpn/main/OSi_FreeCartridgeBus.c:
+    complete
+    .text start:0x0204694c end:0x02046964
+
+src/jpn/main/OSi_AllocateCartridgeBus.c:
+    complete
+    .text start:0x02046964 end:0x0204697c
+
+src/jpn/main/OS_TryLockCartridge.c:
+    complete
+    .text start:0x0204697c end:0x0204699c
+
+src/jpn/main/Os_UnlockCartridgeBus.c:
+    complete
+    .text start:0x0204699c end:0x020469bc
+
+src/jpn/main/OSi_DoTryLockByWord.c:
+    complete
+    .text start:0x020469bc end:0x02046a3c
+
+src/jpn/main/Os_UnlockWord.c:
+    complete
+    .text start:0x02046a3c end:0x02046a4c
+
+src/jpn/main/OSi_DoUnlockByWord.c:
+    complete
+    .text start:0x02046a4c end:0x02046adc
+
+src/jpn/main/Os_LockWord.c:
+    complete
+    .text start:0x02046adc end:0x02046aec
+
+src/jpn/main/func_02046aec.c:
+    complete
+    .text start:0x02046aec end:0x02046b44
+
+src/jpn/main/func_02046b44.c:
+    complete
+    .text start:0x02046b44 end:0x02046c34
+
+src/jpn/main/Os_FormatTextToBuffer.c:
+    complete
+    .text start:0x02046c34 end:0x020474fc
+
+src/jpn/main/Os_FormatText.c:
+    complete
+    .text start:0x020474fc end:0x02047514
+
+libs/nitro/OS_SPrintf.c:
+    complete
+    .text start:0x02047514 end:0x02047544
+
+src/jpn/main/string_put_string.c:
+    complete
+    .text start:0x02047544 end:0x020475a4
+
+src/jpn/main/string_fill_char.c:
+    complete
+    .text start:0x020475a4 end:0x0204760c
+
+libs/nitro/string_put_char.c:
+    complete
+    .text start:0x0204760c end:0x02047638
+
+libs/nitro/OSi_IdleThreadProc.c:
+    complete
+    .text start:0x02047638 end:0x0204764c
+
+src/jpn/main/OS_SetSwitchThreadCallback.c:
+    complete
+    .text start:0x0204764c end:0x02047680
+
+src/jpn/main/func_02047680.c:
+    complete
+    .text start:0x02047680 end:0x0204768c
+
+src/jpn/main/func_0204768c.c:
+    complete
+    .text start:0x0204768c end:0x020476fc
+
+src/jpn/main/func_020476fc.c:
+    complete
+    .text start:0x020476fc end:0x02047704
+
+src/jpn/main/OS_SetThreadPriority.c:
+    complete
+    .text start:0x02047704 end:0x020477b8
+
+src/jpn/main/OSi_RescheduleThread.c:
+    complete
+    .text start:0x020477b8 end:0x02047898
+
+src/jpn/main/OS_SelectThread.c:
+    complete
+    .text start:0x02047898 end:0x020478c4
+
+src/jpn/main/OS_WakeupThreadDirect.c:
+    complete
+    .text start:0x020478c4 end:0x020478f8
+
+src/jpn/main/OS_WakeupThread.c:
+    complete
+    .text start:0x020478f8 end:0x0204796c
+
+src/jpn/main/OS_SleepThread.c:
+    complete
+    .text start:0x0204796c end:0x020479d4
+
+src/jpn/main/func_020479d4.c:
+    complete
+    .text start:0x020479d4 end:0x02047a30
+
+src/jpn/main/func_02047a30.c:
+    complete
+    .text start:0x02047a30 end:0x02047b38
+
+src/jpn/main/OSi_RemoveThreadFromList.c:
+    complete
+    .text start:0x02047cb8 end:0x02047d00
+
+src/jpn/main/OSi_InsertThreadToList.c:
+    complete
+    .text start:0x02047d00 end:0x02047d68
+
+src/jpn/main/func_02047d68.c:
+    complete
+    .text start:0x02047d68 end:0x02047d98
+
+src/jpn/main/func_02047e8c.c:
+    complete
+    .text start:0x02047e8c end:0x02047ec0
+
+src/jpn/main/func_02047ec0.c:
+    complete
+    .text start:0x02047ec0 end:0x02047f94
+
+src/jpn/main/func_02047f94.c:
+    complete
+    .text start:0x02047f94 end:0x0204800c
+
+src/jpn/main/OS_IsRunOnEmulator.c:
+    complete
+    .text start:0x0204800c end:0x02048014
+
+src/jpn/main/OS_JamMessage.c:
+    complete
+    .text start:0x02048014 end:0x020480c8
+
+src/jpn/main/OS_ReceiveMessage.c:
+    complete
+    .text start:0x020480c8 end:0x02048174
+
+src/jpn/main/OS_SendMessage.c:
+    complete
+    .text start:0x02048174 end:0x0204821c
+
+src/jpn/main/func_0204821c.c:
+    complete
+    .text start:0x0204821c end:0x0204823c
+
+src/jpn/main/func_0204823c.c:
+    complete
+    .text start:0x0204823c end:0x02048264
+
+libs/nitro/OSi_DequeueItem.c:
+    complete
+    .text start:0x02048264 end:0x02048288
+
+src/jpn/main/func_020482b0.c:
+    complete
+    .text start:0x020482b0 end:0x02048300
+
+src/jpn/main/OS_UnlockMutex.c:
+    complete
+    .text start:0x02048300 end:0x02048370
+
+src/jpn/main/OS_LockMutex.c:
+    complete
+    .text start:0x02048370 end:0x020483fc
+
+src/jpn/main/OS_InitMutex.c:
+    complete
+    .text start:0x020483fc end:0x02048410
+
+src/jpn/main/func_0204852c.c:
+    complete
+    .text start:0x0204852c end:0x02048578
+
+src/jpn/main/OS_AllocFromArenaLo.c:
+    complete
+    .text start:0x02048578 end:0x02048600
+
+src/jpn/main/OS_SetArenaLo.c:
+    complete
+    .text start:0x02048600 end:0x02048614
+
+src/jpn/main/OS_SetArenaHi.c:
+    complete
+    .text start:0x02048614 end:0x02048628
+
+src/jpn/main/OS_GetArenaLo.c:
+    complete
+    .text start:0x0204883c end:0x02048850
+
+src/jpn/main/OS_GetArenaHi.c:
+    complete
+    .text start:0x02048850 end:0x02048864
+
+src/jpn/main/func_02048864.c:
+    complete
+    .text start:0x02048864 end:0x020488f8
+
+src/jpn/main/OS_InitArena.c:
+    complete
+    .text start:0x020488f8 end:0x02048a10
+
+src/jpn/main/func_02048be0.c:
+    complete
+    .text start:0x02048be0 end:0x02048c70
+
+src/jpn/main/Os_ReserveTimer.c:
+    complete
+    .text start:0x02048c70 end:0x02048c8c
+
+src/jpn/main/OSi_CountUpTick.c:
+    complete
+    .text start:0x02048d3c end:0x02048dc4
+
+src/jpn/main/OS_InitTick.c:
+    complete
+    .text start:0x02048dc4 end:0x02048e60
+
+src/jpn/main/OSi_ArrangeTimer.c:
+    complete
+    .text start:0x02048e70 end:0x02048f88
+
+src/jpn/main/OS_SetAlarm.c:
+    complete
+    .text start:0x02048f88 end:0x02049000
+
+src/jpn/main/OSi_InsertAlarm.c:
+    complete
+    .text start:0x02049000 end:0x02049140
+
+src/jpn/main/OS_CreateAlarm.c:
+    complete
+    .text start:0x02049140 end:0x02049150
+
+src/jpn/main/OSi_SetTimer.c:
+    complete
+    .text start:0x02049150 end:0x020491ec
+
+src/jpn/main/OS_InitVAlarm.c:
+    complete
+    .text start:0x020491ec end:0x0204925c
+
+libs/nitro/OS_HaltForever.c:
+    complete
+    .text start:0x020492ec end:0x02049300
+
+src/jpn/main/OS_ResetSystem.c:
+    complete
+    .text start:0x02049300 end:0x02049380
+
+src/jpn/main/OSi_SendToPxi.c:
+    complete
+    .text start:0x02049380 end:0x020493b0
+
+src/jpn/main/OSi_CommonCallback.c:
+    complete
+    .text start:0x020493b0 end:0x020493f4
+
+src/jpn/main/OS_InitReset.c:
+    complete
+    .text start:0x020493f4 end:0x0204945c
+
+src/jpn/main/OS_GetOwnerInfo.c:
+    complete
+    .text start:0x0204945c end:0x020494d8
+
+libs/nitro/OS_GetMacAddress.c:
+    complete
+    .text start:0x020494d8 end:0x020494f4
+
+src/jpn/main/OSi_UnlockVram.c:
+    complete
+    .text start:0x020494fc end:0x02049584
+
+src/jpn/main/OSi_InitVramExclusive.c:
+    complete
+    .text start:0x02049584 end:0x020495b8
+
+src/jpn/main/OS_SetWramAllocation.c:
+    complete
+    .text start:0x020495b8 end:0x020495c8
+
+libs/nitro/MIi_CheckDma0SourceAddress.c:
+    complete
+    .text start:0x020495c8 end:0x02049638
+
+src/jpn/main/MIi_CheckAnotherAutoDMA.c:
+    complete
+    .text start:0x02049638 end:0x020496ec
+
+src/jpn/main/MI_StopDma.c:
+    complete
+    .text start:0x020496ec end:0x02049770
+
+src/jpn/main/MI_WaitDma.c:
+    complete
+    .text start:0x02049770 end:0x020497e0
+
+src/jpn/main/MI_DmaCopy32Async.c:
+    complete
+    .text start:0x020497e0 end:0x02049888
+
+src/jpn/main/MI_DmaFill32Async.c:
+    complete
+    .text start:0x02049888 end:0x02049960
+
+src/jpn/main/MI_DmaCopy16.c:
+    complete
+    .text start:0x02049960 end:0x020499d8
+
+src/jpn/main/MI_DmaCopy32.c:
+    complete
+    .text start:0x020499d8 end:0x02049a54
+
+src/jpn/main/MI_DmaFill32.c:
+    complete
+    .text start:0x02049a54 end:0x02049ae4
+
+src/jpn/main/MIi_DMAFastCallback.c:
+    complete
+    .text start:0x02049ae4 end:0x02049b24
+
+src/jpn/main/MI_SendGXCommandAsyncFast.c:
+    complete
+    .text start:0x02049b24 end:0x02049be4
+
+src/jpn/main/MIi_DMACallback.c:
+    complete
+    .text start:0x02049be4 end:0x02049c58
+
+src/jpn/main/MIi_FIFOCallback.c:
+    complete
+    .text start:0x02049c58 end:0x02049d20
+
+src/jpn/main/MI_SendGXCommandAsync.c:
+    complete
+    .text start:0x02049d20 end:0x02049e34
+
+src/jpn/main/MIi_CpuClear16.c:
+    complete
+    .text start:0x02049e34 end:0x02049e4c
+
+src/jpn/main/MIi_CpuCopy16.c:
+    complete
+    .text start:0x02049e4c end:0x02049e68
+
+src/jpn/main/MIi_CardDmaCopy32.c:
+    complete
+    .text start:0x0204a228 end:0x0204a2b4
+
+src/jpn/main/Compression_InitLzUnpacker.c:
+    complete
+    .text start:0x0204a3b4 end:0x0204a3e4
+
+src/jpn/main/func_0204a3e4.c:
+    complete
+    .text start:0x0204a3e4 end:0x0204a4f0
+
+src/jpn/main/func_0204a4f0.c:
+    complete
+    .text start:0x0204a4f0 end:0x0204a63c
+
+src/jpn/main/OS_GiveWramToArm7AndStopDma0.c:
+    complete
+    .text start:0x0204a63c end:0x0204a660
+
+src/jpn/main/PushCommand_impl.c:
+    complete
+    .text start:0x0204a660 end:0x0204a6b8
+
+src/jpn/main/SNDi_SetTrackParam.c:
+    complete
+    .text start:0x0204a6b8 end:0x0204a6ec
+
+src/jpn/main/SNDi_SetPlayerParam.c:
+    complete
+    .text start:0x0204a6ec end:0x0204a720
+
+src/jpn/main/SND_ResetMasterPan.c:
+    complete
+    .text start:0x0204a720 end:0x0204a74c
+
+src/jpn/main/SND_SetMasterPan.c:
+    complete
+    .text start:0x0204a74c end:0x0204a778
+
+src/jpn/main/SND_SetOutputSelector.c:
+    complete
+    .text start:0x0204a778 end:0x0204a7ac
+
+src/jpn/main/SND_InvalidateWaveData.c:
+    complete
+    .text start:0x0204a7ac end:0x0204a7d8
+
+src/jpn/main/SND_InvalidateBankData.c:
+    complete
+    .text start:0x0204a7d8 end:0x0204a804
+
+src/jpn/main/SND_InvalidateSeqData.c:
+    complete
+    .text start:0x0204a804 end:0x0204a830
+
+src/jpn/main/SND_SetupChannelPcm.c:
+    complete
+    .text start:0x0204a830 end:0x0204a888
+
+src/jpn/main/SND_SetChannelPan.c:
+    complete
+    .text start:0x0204a888 end:0x0204a8b4
+
+src/jpn/main/SND_SetChannelVolume.c:
+    complete
+    .text start:0x0204a8b4 end:0x0204a8e8
+
+src/jpn/main/SND_UnlockChannel.c:
+    complete
+    .text start:0x0204a8e8 end:0x0204a914
+
+src/jpn/main/SND_LockChannel.c:
+    complete
+    .text start:0x0204a914 end:0x0204a940
+
+src/jpn/main/SND_SetupAlarm.c:
+    complete
+    .text start:0x0204a940 end:0x0204a984
+
+src/jpn/main/SND_StopTimer.c:
+    complete
+    .text start:0x0204a984 end:0x0204a9f4
+
+src/jpn/main/SND_StartTimer.c:
+    complete
+    .text start:0x0204a9f4 end:0x0204aa28
+
+src/jpn/main/SND_SetTrackAllocatableChannel.c:
+    complete
+    .text start:0x0204aa28 end:0x0204aa5c
+
+src/jpn/main/Snd_WriteTrackParam25.c:
+    complete
+    .text start:0x0204aa5c end:0x0204aa84
+
+src/jpn/main/Snd_WriteTrackParam26.c:
+    complete
+    .text start:0x0204aa84 end:0x0204aaac
+
+libs/nitro/Snd_WriteTrackPan.c:
+    complete
+    .text start:0x0204aaac end:0x0204aad4
+
+libs/nitro/Snd_WriteTrackPitch.c:
+    complete
+    .text start:0x0204aad4 end:0x0204aafc
+
+src/jpn/main/SND_SetPlayerChannelPriority.c:
+    complete
+    .text start:0x0204aafc end:0x0204ab14
+
+src/jpn/main/SND_SetPlayerVolume.c:
+    complete
+    .text start:0x0204ab14 end:0x0204ab2c
+
+src/jpn/main/SND_SetPlayerTempoRatio.c:
+    complete
+    .text start:0x0204ab2c end:0x0204ab44
+
+src/jpn/main/SND_PauseSeq.c:
+    complete
+    .text start:0x0204ab44 end:0x0204ab70
+
+src/jpn/main/SND_StopSeq.c:
+    complete
+    .text start:0x0204ab70 end:0x0204ab9c
+
+src/jpn/main/Snd_UnlockMutex.c:
+    complete
+    .text start:0x0204abd0 end:0x0204abe4
+
+src/jpn/main/Snd_LockMutex.c:
+    complete
+    .text start:0x0204abe4 end:0x0204abf8
+
+src/jpn/main/SND_Init.c:
+    complete
+    .text start:0x0204abf8 end:0x0204ac44
+
+src/jpn/main/AllocCommand.c:
+    complete
+    .text start:0x0204ac44 end:0x0204ac9c
+
+src/jpn/main/RequestCommandProc.c:
+    complete
+    .text start:0x0204ac9c end:0x0204acd0
+
+src/jpn/main/PxiFifoCallback.c:
+    complete
+    .text start:0x0204ad3c end:0x0204ad6c
+
+src/jpn/main/SND_CountWaitingCommand.c:
+    complete
+    .text start:0x0204ad6c end:0x0204ad8c
+
+src/jpn/main/Snd_CountUnsentCommands.c:
+    complete
+    .text start:0x0204ad8c end:0x0204adcc
+
+src/jpn/main/Snd_CountFreeCommands.c:
+    complete
+    .text start:0x0204adcc end:0x0204ae0c
+
+src/jpn/main/SND_IsFinishedCommandTag.c:
+    complete
+    .text start:0x0204ae0c end:0x0204ae60
+
+src/jpn/main/SND_GetCurrentCommandTag.c:
+    complete
+    .text start:0x0204ae60 end:0x0204aea0
+
+src/jpn/main/SND_WaitForCommandProc.c:
+    complete
+    .text start:0x0204af30 end:0x0204afc0
+
+src/jpn/main/SND_FlushCommand.c:
+    complete
+    .text start:0x0204afc0 end:0x0204b180
+
+src/jpn/main/SND_PushCommand.c:
+    complete
+    .text start:0x0204b180 end:0x0204b1c8
+
+src/jpn/main/SND_RecvCommandReply.c:
+    complete
+    .text start:0x0204b264 end:0x0204b398
+
+src/jpn/main/SNDi_CallAlarmHandler.c:
+    complete
+    .text start:0x0204b4b0 end:0x0204b510
+
+src/jpn/main/SNDi_SetAlarmHandler.c:
+    complete
+    .text start:0x0204b510 end:0x0204b540
+
+src/jpn/main/SNDi_IncAlarmId.c:
+    complete
+    .text start:0x0204b540 end:0x0204b560
+
+src/jpn/main/SND_AlarmInit.c:
+    complete
+    .text start:0x0204b560 end:0x0204b590
+
+src/jpn/main/SNDi_InitSharedWork.c:
+    complete
+    .text start:0x0204b590 end:0x0204b610
+
+src/jpn/main/SNDi_GetFinishedCommandTag.c:
+    complete
+    .text start:0x0204b610 end:0x0204b644
+
+src/jpn/main/SND_GetChannelStatus.c:
+    complete
+    .text start:0x0204b644 end:0x0204b678
+
+src/jpn/main/func_0204b678.c:
+    complete
+    .text start:0x0204b678 end:0x0204b6ac
+
+src/jpn/main/SND_CalcChannelVolume.c:
+    complete
+    .text start:0x0204b6ac end:0x0204b720
+
+src/jpn/main/SND_GetWaveDataAddress.c:
+    complete
+    .text start:0x0204b720 end:0x0204b768
+
+src/jpn/main/SND_SetWaveDataAddress.c:
+    complete
+    .text start:0x0204b768 end:0x0204b7a0
+
+src/jpn/main/SND_GetWaveDataCount.c:
+    complete
+    .text start:0x0204b7a0 end:0x0204b7a8
+
+src/jpn/main/SND_GetNextInstData.c:
+    complete
+    .text start:0x0204b7a8 end:0x0204b980
+
+src/jpn/main/Snd_ResetInstrumentCursor.c:
+    complete
+    .text start:0x0204b980 end:0x0204b9a0
+
+src/jpn/main/SND_DestroyWaveArc.c:
+    complete
+    .text start:0x0204b9a0 end:0x0204b9ec
+
+src/jpn/main/SND_DestroyBank.c:
+    complete
+    .text start:0x0204b9ec end:0x0204ba8c
+
+src/jpn/main/SND_AssignWaveArc.c:
+    complete
+    .text start:0x0204ba8c end:0x0204bb68
+
+src/jpn/main/PXI_Init.c:
+    complete
+    .text start:0x0204bb68 end:0x0204bb74
+
+src/jpn/main/PXIi_HandlerRecvFifoNotEmpty.c:
+    complete
+    .text start:0x0204bb74 end:0x0204bc98
+
+src/jpn/main/PXI_SendWordByFifo.c:
+    complete
+    .text start:0x0204bc98 end:0x0204bd4c
+
+src/jpn/main/PXI_IsCallbackReady.c:
+    complete
+    .text start:0x0204bd4c end:0x0204bd74
+
+src/jpn/main/PXI_SetFifoRecvCallback.c:
+    complete
+    .text start:0x0204bd74 end:0x0204bde0
+
+src/jpn/main/PXI_InitFifo.c:
+    complete
+    .text start:0x0204bde0 end:0x0204beec
+
+src/jpn/main/func_0204beec.c:
+    complete
+    .text start:0x0204beec end:0x0204bef4
+
+src/jpn/main/func_0204bef4.c:
+    complete
+    .text start:0x0204bef4 end:0x0204bf1c
+
+src/jpn/main/func_0204bf1c.c:
+    complete
+    .text start:0x0204bf1c end:0x0204bf98
+
+src/jpn/main/Fs_BuildPath.c:
+    complete
+    .text start:0x0204bf98 end:0x0204c358
+
+src/jpn/main/Fs_FindPathComponents.c:
+    complete
+    .text start:0x0204c358 end:0x0204c574
+
+src/jpn/main/func_0204c574.c:
+    complete
+    .text start:0x0204c574 end:0x0204c684
+
+src/jpn/main/func_0204c684.c:
+    complete
+    .text start:0x0204c684 end:0x0204c71c
+
+src/jpn/main/Fs_HandleWrite.c:
+    complete
+    .text start:0x0204c71c end:0x0204c754
+
+src/jpn/main/Fs_HandleRead.c:
+    complete
+    .text start:0x0204c754 end:0x0204c78c
+
+src/jpn/main/FSi_StrNICmp.c:
+    complete
+    .text start:0x0204c78c end:0x0204c7f0
+
+src/jpn/main/FSi_SeekDirDirect.c:
+    complete
+    .text start:0x0204c7f0 end:0x0204c824
+
+src/jpn/main/func_0204c824.c:
+    complete
+    .text start:0x0204c824 end:0x0204c8d4
+
+src/jpn/main/FSi_TranslateCommand.c:
+    complete
+    .text start:0x0204c8d4 end:0x0204ca64
+
+src/jpn/main/FS_SetArchiveProc.c:
+    complete
+    .text start:0x0204caa8 end:0x0204cac8
+
+src/jpn/main/FS_ResumeArchive.c:
+    complete
+    .text start:0x0204cac8 end:0x0204cb44
+
+src/jpn/main/FS_SuspendArchive.c:
+    complete
+    .text start:0x0204cb44 end:0x0204cbf4
+
+src/jpn/main/FS_LoadArchiveTables.c:
+    complete
+    .text start:0x0204cbf4 end:0x0204cd20
+
+src/jpn/main/FS_UnloadArchive.c:
+    complete
+    .text start:0x0204cd20 end:0x0204cde8
+
+src/jpn/main/FS_LoadArchive.c:
+    complete
+    .text start:0x0204cde8 end:0x0204ce60
+
+src/jpn/main/FS_ReleaseArchiveName.c:
+    complete
+    .text start:0x0204ce60 end:0x0204cef8
+
+src/jpn/main/FS_RegisterArchiveName.c:
+    complete
+    .text start:0x0204cef8 end:0x0204cfb8
+
+src/jpn/main/FS_InitArchive.c:
+    complete
+    .text start:0x0204cfb8 end:0x0204cfe0
+
+src/jpn/main/func_0204cfe0.c:
+    complete
+    .text start:0x0204cfe0 end:0x0204d070
+
+src/jpn/main/FSi_ExecuteSyncCommand.c:
+    complete
+    .text start:0x0204d1e4 end:0x0204d22c
+
+src/jpn/main/FS_FindArchive.c:
+    complete
+    .text start:0x0204d4c8 end:0x0204d518
+
+src/jpn/main/FSi_ReadMemoryCore.c:
+    complete
+    .text start:0x0204d518 end:0x0204d53c
+
+src/jpn/main/FSi_WriteMemCallback.c:
+    complete
+    .text start:0x0204d53c end:0x0204d568
+
+src/jpn/main/FSi_ReadMemCallback.c:
+    complete
+    .text start:0x0204d568 end:0x0204d590
+
+src/jpn/main/FSi_GetPackedName.c:
+    complete
+    .text start:0x0204d590 end:0x0204d5f4
+
+src/jpn/main/Fs_OpenDirectoryByPath.c:
+    complete
+    .text start:0x0204d5f4 end:0x0204d638
+
+src/jpn/main/Fs_OpenDirectoryByRecord.c:
+    complete
+    .text start:0x0204d638 end:0x0204d680
+
+src/jpn/main/FS_SeekFile.c:
+    complete
+    .text start:0x0204d680 end:0x0204d6ec
+
+src/jpn/main/FS_ReadFile.c:
+    complete
+    .text start:0x0204d6ec end:0x0204d6fc
+
+src/jpn/main/func_0204d70c.c:
+    complete
+    .text start:0x0204d70c end:0x0204d758
+
+src/jpn/main/FS_CloseFile.c:
+    complete
+    .text start:0x0204d800 end:0x0204d848
+
+src/jpn/main/FS_OpenFile.c:
+    complete
+    .text start:0x0204d848 end:0x0204d898
+
+src/jpn/main/FS_OpenFileFast.c:
+    complete
+    .text start:0x0204d898 end:0x0204d914
+
+src/jpn/main/FS_OpenFileDirect.c:
+    complete
+    .text start:0x0204d914 end:0x0204d96c
+
+src/jpn/main/FS_ConvertPathToFileID.c:
+    complete
+    .text start:0x0204d96c end:0x0204d9b0
+
+src/jpn/main/FSi_ReadFileCore.c:
+    complete
+    .text start:0x0204d9b0 end:0x0204da38
+
+src/jpn/main/FSi_FindPath.c:
+    complete
+    .text start:0x0204da38 end:0x0204db98
+
+src/jpn/main/FS_InitFile.c:
+    complete
+    .text start:0x0204db98 end:0x0204dbc0
+
+libs/nitro/FS_Init.c:
+    complete
+    .text start:0x0204dbc0 end:0x0204dbfc
+
+src/jpn/main/func_0204dbfc.c:
+    complete
+    .text start:0x0204dbfc end:0x0204dc44
+
+src/jpn/main/func_0204dc44.c:
+    complete
+    .text start:0x0204dc44 end:0x0204dc70
+
+src/jpn/main/FS_TryLoadTable.c:
+    complete
+    .text start:0x0204dc70 end:0x0204dc90
+
+src/jpn/main/FS_SetDefaultDMA.c:
+    complete
+    .text start:0x0204dc90 end:0x0204dce4
+
+src/jpn/main/Fs_InitRomArchive.c:
+    complete
+    .text start:0x0204dce4 end:0x0204de84
+
+src/jpn/main/FSi_EmptyArchiveProc.c:
+    complete
+    .text start:0x0204de84 end:0x0204de8c
+
+src/jpn/main/Fs_RejectEmptyArchiveRead.c:
+    complete
+    .text start:0x0204de8c end:0x0204de94
+
+src/jpn/main/FSi_RomArchiveProc.c:
+    complete
+    .text start:0x0204de94 end:0x0204df24
+
+src/jpn/main/Fs_RejectRomWrite.c:
+    complete
+    .text start:0x0204df24 end:0x0204df2c
+
+src/jpn/main/FSi_ReadRomCallback.c:
+    complete
+    .text start:0x0204df2c end:0x0204df78
+
+src/jpn/main/func_0204df78.c:
+    complete
+    .text start:0x0204df78 end:0x0204df88
+
+src/jpn/main/FS_UnloadOverlay.c:
+    complete
+    .text start:0x0204df88 end:0x0204dfdc
+
+src/jpn/main/func_0204dfdc.c:
+    complete
+    .text start:0x0204dfdc end:0x0204e038
+
+src/jpn/main/FS_StopOverlay.c:
+    complete
+    .text start:0x0204e038 end:0x0204e054
+
+src/jpn/main/FS_EndOverlay.c:
+    complete
+    .text start:0x0204e054 end:0x0204e15c
+
+src/jpn/main/FS_StartOverlay.c:
+    complete
+    .text start:0x0204e15c end:0x0204e25c
+
+src/jpn/main/FSi_CompareDigest.c:
+    complete
+    .text start:0x0204e25c end:0x0204e300
+
+src/jpn/main/func_0204e300.c:
+    complete
+    .text start:0x0204e300 end:0x0204e3a0
+
+src/jpn/main/FS_LoadOverlayInfo.c:
+    complete
+    .text start:0x0204e3a0 end:0x0204e4b4
+
+src/jpn/main/FSi_LoadOverlayInfoCore.c:
+    complete
+    .text start:0x0204e4b4 end:0x0204e5c4
+
+src/jpn/main/FS_GetOverlayFileID.c:
+    complete
+    .text start:0x0204e5c4 end:0x0204e5ec
+
+src/jpn/main/FS_ClearOverlayImage.c:
+    complete
+    .text start:0x0204e5ec end:0x0204e630
+
+src/jpn/main/FSi_GetOverlayBinarySize.c:
+    complete
+    .text start:0x0204e630 end:0x0204e64c
+
+src/jpn/main/func_0204e64c.c:
+    complete
+    .text start:0x0204e64c end:0x0204e7d8
+
+src/jpn/main/func_0204e7d8.c:
+    complete
+    .text start:0x0204e7d8 end:0x0204e924
+
+src/jpn/main/func_0204e924.c:
+    complete
+    .text start:0x0204e924 end:0x0204ec24
+
+src/jpn/main/func_0204ec24.c:
+    complete
+    .text start:0x0204ec24 end:0x0204ed10
+
+src/jpn/main/func_0204ed10.c:
+    complete
+    .text start:0x0204ed10 end:0x0204edcc
+
+src/jpn/main/func_0204edcc.c:
+    complete
+    .text start:0x0204edcc end:0x0204ee34
+
+src/jpn/main/func_0204ee34.c:
+    complete
+    .text start:0x0204ee34 end:0x0204eea0
+
+src/jpn/main/func_0204eea0.c:
+    complete
+    .text start:0x0204eea0 end:0x0204ef14
+
+src/jpn/main/TP_WaitBusy.c:
+    complete
+    .text start:0x0204ef14 end:0x0204ef2c
+
+src/jpn/main/TP_GetCalibratedPoint.c:
+    complete
+    .text start:0x0204ef2c end:0x0204f05c
+
+src/jpn/main/TP_CalcCalibrateParam.c:
+    complete
+    .text start:0x0204f05c end:0x0204f2cc
+
+src/jpn/main/TP_WaitRawResult.c:
+    complete
+    .text start:0x0204f2cc end:0x0204f324
+
+src/jpn/main/TP_RequestSamplingAsync.c:
+    complete
+    .text start:0x0204f324 end:0x0204f3c4
+
+src/jpn/main/TP_SetCalibrateParam.c:
+    complete
+    .text start:0x0204f3c4 end:0x0204f50c
+
+src/jpn/main/TP_GetUserInfo.c:
+    complete
+    .text start:0x0204f50c end:0x0204f5b8
+
+src/jpn/main/TP_Init.c:
+    complete
+    .text start:0x0204f5b8 end:0x0204f648
+
+src/jpn/main/TPi_TpCallback.c:
+    complete
+    .text start:0x0204f648 end:0x0204f908
+
+src/jpn/main/Pm_RemoveWakeCallback.c:
+    complete
+    .text start:0x0204f908 end:0x0204f920
+
+src/jpn/main/Pm_RemoveSleepCallback.c:
+    complete
+    .text start:0x0204f920 end:0x0204f938
+
+src/jpn/main/Pm_AppendWakeCallback.c:
+    complete
+    .text start:0x0204f938 end:0x0204f950
+
+src/jpn/main/Pm_PrependSleepCallback.c:
+    complete
+    .text start:0x0204f950 end:0x0204f968
+
+src/jpn/main/PMi_ExecuteList.c:
+    complete
+    .text start:0x0204f968 end:0x0204f998
+
+src/jpn/main/PMi_DeleteList.c:
+    complete
+    .text start:0x0204f998 end:0x0204f9e4
+
+src/jpn/main/PMi_AppendList.c:
+    complete
+    .text start:0x0204f9e4 end:0x0204fa2c
+
+src/jpn/main/PMi_PrependList.c:
+    complete
+    .text start:0x0204fa2c end:0x0204fa40
+
+src/jpn/main/PM_GetLCDPower.c:
+    complete
+    .text start:0x0204fa40 end:0x0204fa5c
+
+src/jpn/main/PM_SetLCDPower.c:
+    complete
+    .text start:0x0204fa5c end:0x0204fa7c
+
+src/jpn/main/PMi_SetLCDPower.c:
+    complete
+    .text start:0x0204fa7c end:0x0204fb6c
+
+src/jpn/main/PMi_SendPxiData.c:
+    complete
+    .text start:0x0204fda4 end:0x0204fdd4
+
+src/jpn/main/PM_GetBackLight.c:
+    complete
+    .text start:0x0204fdd4 end:0x0204fe4c
+
+src/jpn/main/PM_ForceToPowerOff.c:
+    complete
+    .text start:0x0204fe4c end:0x0204fe88
+
+src/jpn/main/func_0204fe88.c:
+    complete
+    .text start:0x0204fe88 end:0x0204fea0
+
+src/jpn/main/Pm_SetBacklight.c:
+    complete
+    .text start:0x0204fea0 end:0x0204fedc
+
+src/jpn/main/PM_SetBackLightAsync.c:
+    complete
+    .text start:0x0204fedc end:0x0204ff6c
+
+src/jpn/main/Pm_SetLed.c:
+    complete
+    .text start:0x0204ff6c end:0x0204ffa8
+
+src/jpn/main/PMi_SetLEDAsync.c:
+    complete
+    .text start:0x0204ffa8 end:0x02050010
+
+src/jpn/main/Pm_ReadRegister.c:
+    complete
+    .text start:0x02050010 end:0x0205004c
+
+src/jpn/main/PM_SendUtilityCommandAsync.c:
+    complete
+    .text start:0x020500c4 end:0x02050138
+
+src/jpn/main/PMi_SendSleepStart.c:
+    complete
+    .text start:0x02050138 end:0x020501f0
+
+src/jpn/main/func_020501f0.c:
+    complete
+    .text start:0x020501f0 end:0x020502dc
+
+src/jpn/main/func_020502dc.c:
+    complete
+    .text start:0x020502dc end:0x020503a0
+
+src/jpn/main/PMi_CallCallbackAndUnlock.c:
+    complete
+    .text start:0x020503a0 end:0x020503f4
+
+src/jpn/main/PMi_DummyCallback.c:
+    complete
+    .text start:0x020503f4 end:0x020503fc
+
+src/jpn/main/PMi_WaitBusy.c:
+    complete
+    .text start:0x020503fc end:0x02050414
+
+src/jpn/main/PMi_Lock.c:
+    complete
+    .text start:0x02050414 end:0x02050464
+
+src/jpn/main/RtcGetResultCallback.c:
+    complete
+    .text start:0x0205047c end:0x0205048c
+
+src/jpn/main/RtcBCD2HEX.c:
+    complete
+    .text start:0x0205048c end:0x02050510
+
+src/jpn/main/RtcCommonCallback.c:
+    complete
+    .text start:0x02050510 end:0x02050aa0
+
+src/jpn/main/RTC_GetTime.c:
+    complete
+    .text start:0x02050aa0 end:0x02050ae4
+
+src/jpn/main/RTC_GetTimeAsync.c:
+    complete
+    .text start:0x02050ae4 end:0x02050b60
+
+src/jpn/main/RTC_Init.c:
+    complete
+    .text start:0x02050b60 end:0x02050be8
+
+src/jpn/main/RtcSendPxiCommand.c:
+    complete
+    .text start:0x02050be8 end:0x02050c1c
+
+src/jpn/main/RTCi_WriteRawStatus2Async.c:
+    complete
+    .text start:0x02050c1c end:0x02050c2c
+
+src/jpn/main/RTCi_ReadRawTimeAsync.c:
+    complete
+    .text start:0x02050c2c end:0x02050c3c
+
+src/jpn/main/Cartridge_UnlockBackup.c:
+    complete
+    .text start:0x02050c3c end:0x02050c4c
+
+src/jpn/main/Cartridge_LockBackup.c:
+    complete
+    .text start:0x02050c4c end:0x02050c5c
+
+src/jpn/main/CARD_UnlockRom.c:
+    complete
+    .text start:0x02050c5c end:0x02050c7c
+
+src/jpn/main/CARD_LockRom.c:
+    complete
+    .text start:0x02050c7c end:0x02050c9c
+
+src/jpn/main/CARDi_WaitAsync.c:
+    complete
+    .text start:0x02050c9c end:0x02050cf8
+
+src/jpn/main/CARD_Enable.c:
+    complete
+    .text start:0x02050cf8 end:0x02050d08
+
+src/jpn/main/CARD_CheckEnabled.c:
+    complete
+    .text start:0x02050d08 end:0x02050d34
+
+src/jpn/main/CARD_IsEnabled.c:
+    complete
+    .text start:0x02050d34 end:0x02050d44
+
+src/jpn/main/CARDi_UnlockResource.c:
+    complete
+    .text start:0x02050e58 end:0x02050efc
+
+src/jpn/main/CARDi_LockResource.c:
+    complete
+    .text start:0x02050efc end:0x02050f98
+
+src/jpn/main/func_02050f98.c:
+    complete
+    .text start:0x02050f98 end:0x02051028
+
+src/jpn/main/func_02051028.c:
+    complete
+    .text start:0x02051028 end:0x0205107c
+
+src/jpn/main/CARDi_OnFifoRecv.c:
+    complete
+    .text start:0x0205107c end:0x020510cc
+
+src/jpn/main/func_020510cc.c:
+    complete
+    .text start:0x020510cc end:0x020512a4
+
+src/jpn/main/func_020512a4.c:
+    complete
+    .text start:0x020512a4 end:0x0205138c
+
+src/jpn/main/func_0205138c.c:
+    complete
+    .text start:0x0205138c end:0x0205145c
+
+src/jpn/main/func_0205145c.c:
+    complete
+    .text start:0x0205145c end:0x0205152c
+
+src/jpn/main/func_0205152c.c:
+    complete
+    .text start:0x0205152c end:0x020515e8
+
+src/jpn/main/func_020515e8.c:
+    complete
+    .text start:0x020515e8 end:0x020516a4
+
+src/jpn/main/func_020516a4.c:
+    complete
+    .text start:0x020516a4 end:0x02051714
+
+src/jpn/main/CARD_Init.c:
+    complete
+    .text start:0x02051714 end:0x0205179c
+
+src/jpn/main/func_0205179c.c:
+    complete
+    .text start:0x0205179c end:0x020517a8
+
+src/jpn/main/CARDi_ReadRom.c:
+    complete
+    .text start:0x020517a8 end:0x020518d0
+
+src/jpn/main/func_020518d0.c:
+    complete
+    .text start:0x020518d0 end:0x02051904
+
+src/jpn/main/CARDi_ReadCard.c:
+    complete
+    .text start:0x02051904 end:0x02051a04
+
+src/jpn/main/func_02051b58.c:
+    complete
+    .text start:0x02051b58 end:0x02051bcc
+
+src/jpn/main/CARDi_SetCardDma.c:
+    complete
+    .text start:0x02051bcc end:0x02051c24
+
+src/jpn/main/CARDi_SetRomOp.c:
+    complete
+    .text start:0x02051c24 end:0x02051cc4
+
+src/jpn/main/func_02051cc4.c:
+    complete
+    .text start:0x02051cc4 end:0x02051d44
+
+src/jpn/main/CARDi_ReadFromCache.c:
+    complete
+    .text start:0x02051d44 end:0x02051ddc
+
+src/jpn/main/func_02051ddc.c:
+    complete
+    .text start:0x02051ddc end:0x02051f18
+
+src/jpn/main/Cartridge_SendPxiWord.c:
+    complete
+    .text start:0x02051f18 end:0x02051f7c
+
+src/jpn/main/func_02051f7c.c:
+    complete
+    .text start:0x02051f7c end:0x02051fbc
+
+src/jpn/main/CARDi_PulledOutCallback.c:
+    complete
+    .text start:0x02051fbc end:0x02052028
+
+src/jpn/main/CARD_InitPulledOutCallback.c:
+    complete
+    .text start:0x02052028 end:0x02052060
+
+src/jpn/main/WmClearFifoRecvFlag.c:
+    complete
+    .text start:0x02052060 end:0x0205207c
+
+src/jpn/main/func_0205207c.c:
+    complete
+    .text start:0x0205207c end:0x0205241c
+
+src/jpn/main/WMi_CheckStateEx.c:
+    complete
+    .text start:0x0205241c end:0x020524c4
+
+src/jpn/main/WMi_CheckIdle.c:
+    complete
+    .text start:0x020524c4 end:0x02052520
+
+src/jpn/main/WMi_CheckInitialized.c:
+    complete
+    .text start:0x02052520 end:0x0205253c
+
+src/jpn/main/WMi_GetSystemWork.c:
+    complete
+    .text start:0x0205253c end:0x0205254c
+
+src/jpn/main/WMi_SendCommand.c:
+    complete
+    .text start:0x0205254c end:0x020526a0
+
+src/jpn/main/WMi_SetCallbackTable.c:
+    complete
+    .text start:0x020526a0 end:0x020526b8
+
+src/jpn/main/func_020526b8.c:
+    complete
+    .text start:0x020526b8 end:0x0205272c
+
+src/jpn/main/func_0205272c.c:
+    complete
+    .text start:0x0205272c end:0x02052914
+
+src/jpn/main/WM_Init.c:
+    complete
+    .text start:0x02052914 end:0x02052948
+
+src/jpn/main/WM_GetDispersionScanPeriod.c:
+    complete
+    .text start:0x02052948 end:0x020529ec
+
+src/jpn/main/WM_GetDispersionBeaconPeriod.c:
+    complete
+    .text start:0x020529ec end:0x02052a90
+
+src/jpn/main/WM_GetLinkLevel.c:
+    complete
+    .text start:0x02052a90 end:0x02052b38
+
+src/jpn/main/WM_GetAllowedChannel.c:
+    complete
+    .text start:0x02052b38 end:0x02052b64
+
+src/jpn/main/func_02052b64.c:
+    complete
+    .text start:0x02052b64 end:0x02052c50
+
+src/jpn/main/func_02052c50.c:
+    complete
+    .text start:0x02052c50 end:0x02052cd4
+
+src/jpn/main/func_02052cd4.c:
+    complete
+    .text start:0x02052cd4 end:0x02052d30
+
+src/jpn/main/WM_SetIndCallback.c:
+    complete
+    .text start:0x02052d30 end:0x02052d7c
+
+src/jpn/main/WM_Disconnect.c:
+    complete
+    .text start:0x02052d7c end:0x02052e84
+
+src/jpn/main/func_02052e84.c:
+    complete
+    .text start:0x02052e84 end:0x02052f54
+
+src/jpn/main/WM_EndScan.c:
+    complete
+    .text start:0x02052f54 end:0x02052f9c
+
+src/jpn/main/WM_StartScan.c:
+    complete
+    .text start:0x02052f9c end:0x020530a0
+
+src/jpn/main/WM_EndParent.c:
+    complete
+    .text start:0x020530a0 end:0x020530e8
+
+src/jpn/main/WM_StartParent.c:
+    complete
+    .text start:0x020530e8 end:0x020530f8
+
+src/jpn/main/WMi_StartParentEx.c:
+    complete
+    .text start:0x020530f8 end:0x02053154
+
+src/jpn/main/WmCheckParentParameter.c:
+    complete
+    .text start:0x02053154 end:0x020531a4
+
+src/jpn/main/WM_SetParentParameter.c:
+    complete
+    .text start:0x020531a4 end:0x020532ac
+
+src/jpn/main/WM_End.c:
+    complete
+    .text start:0x020532ac end:0x020532f4
+
+src/jpn/main/WM_Reset.c:
+    complete
+    .text start:0x020532f4 end:0x02053334
+
+src/jpn/main/WM_Initialize.c:
+    complete
+    .text start:0x02053334 end:0x0205339c
+
+src/jpn/main/WM_EndMP.c:
+    complete
+    .text start:0x0205339c end:0x02053428
+
+src/jpn/main/WM_SetMPDataToPortEx.c:
+    complete
+    .text start:0x02053428 end:0x020535b0
+
+src/jpn/main/func_020535b0.c:
+    complete
+    .text start:0x020535b0 end:0x02053730
+
+src/jpn/main/WmGetSharedDataAddress.c:
+    complete
+    .text start:0x02053730 end:0x0205376c
+
+src/jpn/main/func_0205376c.c:
+    complete
+    .text start:0x0205376c end:0x020538f8
+
+src/jpn/main/func_020538f8.c:
+    complete
+    .text start:0x020538f8 end:0x02053a04
+
+src/jpn/main/func_02053a04.c:
+    complete
+    .text start:0x02053a04 end:0x02053b34
+
+src/jpn/main/func_02053b34.c:
+    complete
+    .text start:0x02053b34 end:0x02053c48
+
+src/jpn/main/func_02053c48.c:
+    complete
+    .text start:0x02053c48 end:0x02053d50
+
+src/jpn/main/func_02053d50.c:
+    complete
+    .text start:0x02053d50 end:0x02053e0c
+
+src/jpn/main/WM_StartDataSharing.c:
+    complete
+    .text start:0x02053e0c end:0x020540d4
+
+src/jpn/main/func_020540d4.c:
+    complete
+    .text start:0x020540d4 end:0x02054154
+
+src/jpn/main/func_02054154.c:
+    complete
+    .text start:0x02054154 end:0x020541fc
+
+src/jpn/main/func_020541fc.c:
+    complete
+    .text start:0x020541fc end:0x02054274
+
+src/jpn/main/WM_SetGameInfo.c:
+    complete
+    .text start:0x02054274 end:0x0205433c
+
+src/jpn/main/Cartridge_SendFifoWord.c:
+    complete
+    .text start:0x0205433c end:0x020543a0
+
+src/jpn/main/CTRDGi_UnlockByProcessor.c:
+    complete
+    .text start:0x020543a0 end:0x020543c8
+
+src/jpn/main/Cartridge_WaitForLock.c:
+    complete
+    .text start:0x020543c8 end:0x02054448
+
+src/jpn/main/CTRDGi_RestoreAccessCycle.c:
+    complete
+    .text start:0x02054448 end:0x0205447c
+
+src/jpn/main/CTRDGi_ChangeLatestAccessCycle.c:
+    complete
+    .text start:0x0205447c end:0x020544c4
+
+src/jpn/main/Cartridge_CheckIdentity.c:
+    complete
+    .text start:0x020544c4 end:0x020545e0
+
+src/jpn/main/func_020545e0.c:
+    complete
+    .text start:0x020545e0 end:0x02054608
+
+src/jpn/main/func_02054608.c:
+    complete
+    .text start:0x02054608 end:0x02054630
+
+src/jpn/main/func_02054630.c:
+    complete
+    .text start:0x02054630 end:0x02054658
+
+src/jpn/main/func_02054658.c:
+    complete
+    .text start:0x02054658 end:0x02054680
+
+src/jpn/main/Cartridge_GetNonOptionBit.c:
+    complete
+    .text start:0x02054680 end:0x02054698
+
+src/jpn/main/func_02054698.c:
+    complete
+    .text start:0x02054698 end:0x020546d4
+
+src/jpn/main/Cartridge_InitLock.c:
+    complete
+    .text start:0x020546d4 end:0x02054714
+
+src/jpn/main/CTRDG_TerminateForPulledOut.c:
+    complete
+    .text start:0x02054714 end:0x02054734
+
+src/jpn/main/func_02054734.c:
+    complete
+    .text start:0x02054734 end:0x02054794
+
+src/jpn/main/CTRDGi_CallbackForInitModuleInfo.c:
+    complete
+    .text start:0x02054794 end:0x020547d0
+
+src/jpn/main/func_0205498c.c:
+    complete
+    .text start:0x0205498c end:0x02054a28
+
+libs/nitro/Math_CountSetBits.c:
+    complete
+    .text start:0x02054a28 end:0x02054a6c
+
+src/jpn/main/Wm_IsPictochatBeacon.c:
+    complete
+    .text start:0x02054a6c end:0x02054b18
+
+src/jpn/main/nan.c:
+    complete
+    .text start:0x02054b18 end:0x02054b30
+
+src/jpn/main/Runtime_AbsoluteInt.c:
+    complete
+    .text start:0x02054b30 end:0x02054b3c
+
+src/jpn/main/func_02054b3c.c:
+    complete
+    .text start:0x02054b3c end:0x02054b6c
+
+src/jpn/main/func_02054b6c.c:
+    complete
+    .text start:0x02054b6c end:0x02054c00
+
+src/jpn/main/wctomb.c:
+    complete
+    .text start:0x02054c00 end:0x02054c28
+
+src/jpn/main/__wctomb_noconv.c:
+    complete
+    .text start:0x02054c28 end:0x02054c3c
+
+src/jpn/main/func_02054c3c.c:
+    complete
+    .text start:0x02054c3c end:0x02054c74
+
+src/jpn/main/mbtowc.c:
+    complete
+    .text start:0x02054c74 end:0x02054c9c
+
+src/jpn/main/memcmp.c:
+    complete
+    .text start:0x02054c9c end:0x02054cdc
+
+src/jpn/main/memchr.c:
+    complete
+    .text start:0x02054cdc end:0x02054d08
+
+src/jpn/main/memset.c:
+    complete
+    .text start:0x02054d08 end:0x02054d20
+
+src/jpn/main/memcpy.c:
+    complete
+    .text start:0x02054d20 end:0x02054d40
+
+src/jpn/main/Runtime_FillBytes.c:
+    complete
+    .text start:0x02054d40 end:0x02054dec
+
+src/jpn/main/sprintf.c:
+    complete
+    .text start:0x02054dec end:0x02054e20
+
+src/jpn/main/vsnprintf.c:
+    complete
+    .text start:0x02054e20 end:0x02054e94
+
+src/jpn/main/__StringWrite.c:
+    complete
+    .text start:0x02054e94 end:0x02054ee4
+
+src/jpn/main/func_02055d78.c:
+    complete
+    .text start:0x02055d78 end:0x02055ea8
+
+src/jpn/main/func_0205625c.c:
+    complete
+    .text start:0x0205625c end:0x02056544
+
+src/jpn/main/func_02056544.c:
+    complete
+    .text start:0x02056544 end:0x020567a8
+
+src/jpn/main/func_020567a8.c:
+    complete
+    .text start:0x020567a8 end:0x02056d84
+
+src/jpn/main/Runtime_SetRandomSeed.c:
+    complete
+    .text start:0x02056f18 end:0x02056f28
+
+src/jpn/main/rand.c:
+    complete
+    .text start:0x02056f28 end:0x02056f5c
+
+src/jpn/main/sscanf.c:
+    complete
+    .text start:0x02056f5c end:0x02056f8c
+
+src/jpn/main/vsscanf.c:
+    complete
+    .text start:0x02056f8c end:0x02056fec
+
+src/jpn/main/func_02056fec.c:
+    complete
+    .text start:0x02056fec end:0x02057064
+
+src/jpn/main/func_02057b70.c:
+    complete
+    .text start:0x02057b70 end:0x02058084
+
+src/jpn/main/func_02058084.c:
+    complete
+    .text start:0x02058084 end:0x020580c0
+
+src/jpn/main/strncmp.c:
+    complete
+    .text start:0x020580c0 end:0x020580f4
+
+src/jpn/main/strcat.c:
+    complete
+    .text start:0x02058220 end:0x02058250
+
+src/jpn/main/func_02058250.c:
+    complete
+    .text start:0x02058250 end:0x020582c4
+
+src/jpn/main/strcpy.c:
+    complete
+    .text start:0x020582c4 end:0x0205839c
+
+src/jpn/main/Runtime_GetStringLength.c:
+    complete
+    .text start:0x0205839c end:0x020583b8
+
+src/jpn/main/func_020583b8.c:
+    complete
+    .text start:0x020583b8 end:0x020596d4
+
+src/jpn/main/__strtoull.c:
+    complete
+    .text start:0x020596d4 end:0x02059b1c
+
+src/jpn/main/__strtoul.c:
+    complete
+    .text start:0x02059b1c end:0x02059f00
+
+src/jpn/main/Runtime_CopyDoubleSign.c:
+    complete
+    .text start:0x0205b134 end:0x0205b15c
+
+src/jpn/main/Runtime_AbsoluteDouble.c:
+    complete
+    .text start:0x0205b15c end:0x0205b180
+
+src/jpn/main/func_0205b180.c:
+    complete
+    .text start:0x0205b180 end:0x0205b240
+
+src/jpn/main/func_0205b240.c:
+    complete
+    .text start:0x0205b240 end:0x0205b524
+
+src/jpn/main/func_0205b524.c:
+    complete
+    .text start:0x0205b524 end:0x0205b530
+
+src/jpn/main/func_0205b530.c:
+    complete
+    .text start:0x0205b530 end:0x0205bc84
+
+src/jpn/main/__num2dec.c:
+    complete
+    .text start:0x0205bc84 end:0x0205bd4c
+
+src/jpn/main/func_0205bd4c.c:
+    complete
+    .text start:0x0205bd4c end:0x0205bfa4
+
+src/jpn/main/func_0205bfa4.c:
+    complete
+    .text start:0x0205bfa4 end:0x0205c260
+
+src/jpn/main/func_0205c260.c:
+    complete
+    .text start:0x0205c260 end:0x0205c380
+
+src/jpn/main/__equals_dec.c:
+    complete
+    .text start:0x0205c380 end:0x0205c478
+
+src/jpn/main/__two_exp.c:
+    complete
+    .text start:0x0205c478 end:0x0205c858
+
+src/jpn/main/__str2dec.c:
+    complete
+    .text start:0x0205c858 end:0x0205c91c
+
+src/jpn/main/__timesdec.c:
+    complete
+    .text start:0x0205c91c end:0x0205cac4
+
+src/jpn/main/func_0205cac4.c:
+    complete
+    .text start:0x0205cac4 end:0x0205cb94
+
+src/jpn/main/__rounddec.c:
+    complete
+    .text start:0x0205cb94 end:0x0205cbf8
+
+src/jpn/main/func_0205cc44.c:
+    complete
+    .text start:0x0205cc44 end:0x0205cc48
+
+src/jpn/main/__must_round.c:
+    complete
+    .text start:0x0205cc48 end:0x0205ccb8
+
+src/jpn/main/func_0205ccb8.c:
+    complete
+    .text start:0x0205ccb8 end:0x0205cd34
+
+src/jpn/main/func_0205dd30.c:
+    complete
+    .text start:0x0205dd30 end:0x0205dd38
+
+src/jpn/main/func_0205fb90.c:
+    complete
+    .text start:0x0205fb90 end:0x0205fb94
+
+src/jpn/main/func_0205fb94.c:
+    complete
+    .text start:0x0205fb94 end:0x0205fb9c
+
+src/jpn/main/func_0205fb9c.c:
+    complete
+    .text start:0x0205fb9c end:0x0205fba4
+
+src/jpn/main/__call_static_initializers.c:
+    complete
+    .text start:0x0205fba4 end:0x0205fbdc
+
+src/jpn/main/func_0205fbdc.c:
+    complete
+    .text start:0x0205fbdc end:0x0205fbfc

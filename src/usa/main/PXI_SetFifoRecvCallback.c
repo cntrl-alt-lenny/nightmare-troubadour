@@ -1,0 +1,16 @@
+#include <nitro/shared_work.h>
+#include "../game/pxi_callbacks.h"
+#include <nitro/os_irq.h>
+
+void PXI_SetFifoRecvCallback(int slot, void (*value)(int, void *, int)) {
+
+    volatile int *block = (volatile int *)SHARED_WORK_ADDRESS;
+    int mask = OS_DisableIrq();
+    gPxiFifoCallbacks[slot] = value;
+    if (value != 0) {
+        block[226] = block[226] | (1U << slot);   /* 226 * 4 = 0x388 */
+    } else {
+        block[226] = block[226] & ~(1U << slot);
+    }
+    OS_RestoreIrq(mask);
+}

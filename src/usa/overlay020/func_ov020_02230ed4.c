@@ -1,0 +1,46 @@
+#include "../game/ov020_slot_stats.h"
+
+typedef unsigned int u32;
+
+extern int func_ov020_021c0254(int player, int slot, int a);
+extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
+extern int Ov020_SlotHasEffectKind(int player, int slot, int effectId, int value);
+extern int func_ov020_021bad8c(int player, int slot, int sourceId);
+extern int func_ov020_021baa28(int player, int sourceId);
+extern int Ov020_IsUnaffectedBySpell(int a, int b, int c);
+
+int func_ov020_02230ed4(int player, int slot) {
+    int opponent;
+
+    if (func_ov020_021c0254(player, slot, 0) == 0) {
+        return 1;
+    }
+    if (Ov020_SlotHasEffect(player, 0xb, 0x15ff) != 0) {
+        return 0;
+    }
+    if (Ov020_SlotHasEffect(player, 0xb, 0x1669) != 0) {
+        return 0;
+    }
+    if (Ov020_IsCardActiveAt(player, slot, 0x16bf) != 0) {
+        return 0;
+    }
+    if (Ov020_SlotHasEffectKind(player, slot, 0x16cb, 4) != 0) {
+        return 0;
+    }
+    opponent = 1 - player;
+    if (Ov020_SlotHasEffect(opponent, 0xb, 0x177a) != 0) {
+        return 0;
+    }
+    if (func_ov020_021bad8c(player, slot, 0x1561) != 0) {
+        return 0;
+    }
+    if (func_ov020_021bad8c(player, slot, 0x1852) != 0) {
+        return 0;
+    }
+    if (func_ov020_021baa28(opponent, 0x1318) != 0) {
+        if (Ov020_IsUnaffectedBySpell(player, slot, 1) == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}

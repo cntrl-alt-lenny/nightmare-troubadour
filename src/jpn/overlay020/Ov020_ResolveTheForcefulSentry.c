@@ -1,0 +1,35 @@
+#include "../game/ov020_card_word.h"
+#include "../game/ov020_chain_state.h"
+#include "../game/ov020_request_values.h"
+
+extern void Ov020_RequestChooseHandCard(int player, int effectId);
+extern void Ov020_RequestChooseOtherHandCard(int player, int effectId, int value);
+extern void Ov020_QueueMoveCopyHandToDeck(int player, int index, int onTop);
+extern void Ov020_QueueDeckShuffle(int player);
+
+int Ov020_ResolveTheForcefulSentry(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
+    int handPlayer = effect->targets[0] & 1;
+    int index;
+    int owner;
+
+    if (effect->effectNegated) {
+        return 0;
+    }
+    switch (gOv020_Chain.resolveResult) {
+    case 0x80:
+        if (handPlayer == effect->player) {
+            Ov020_RequestChooseHandCard(effect->player, effect->id);
+        } else {
+            Ov020_RequestChooseOtherHandCard(effect->player, effect->id, 1);
+        }
+        return 0x7f;
+    case 0x7f:
+        index = data_ov020_022803cc.replyValues[0];
+        owner = Ov020_GetCardWord(handPlayer, 0xb, index)->player;
+        Ov020_QueueMoveCopyHandToDeck(handPlayer, index, 1);
+        Ov020_QueueDeckShuffle(owner);
+        return 0x64;
+    default:
+        return 0;
+    }
+}

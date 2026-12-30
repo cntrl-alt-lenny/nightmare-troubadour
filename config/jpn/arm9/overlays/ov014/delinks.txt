@@ -3,3 +3,31 @@
     .ctor       start:0x02274b50 end:0x02274b50 kind:rodata align:4
     .data       start:0x02274b60 end:0x02274ec0 kind:data align:32
     .bss        start:0x02274ec0 end:0x02275080 kind:bss align:32
+
+src/jpn/overlay014/func_ov014_02273100.c:
+    complete
+    .text start:0x02273100 end:0x02273160
+
+src/jpn/overlay014/func_ov014_02273160.c:
+    complete
+    .text start:0x02273160 end:0x0227322c
+
+src/jpn/overlay014/func_ov014_0227322c.c:
+    complete
+    .text start:0x0227322c end:0x02273ab8
+
+src/jpn/overlay014/func_ov014_02273e48.c:
+    complete
+    .text start:0x02273e48 end:0x0227405c
+
+src/jpn/overlay014/func_ov014_0227405c.c:
+    complete
+    .text start:0x0227405c end:0x02274078
+
+src/jpn/overlay014/func_ov014_02274078.c:
+    complete
+    .text start:0x02274078 end:0x02274834
+
+src/jpn/overlay014/func_ov014_02274a5c.c:
+    complete
+    .text start:0x02274a5c end:0x02274aa4

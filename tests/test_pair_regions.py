@@ -17,6 +17,7 @@ def region(name, funcs, others):
     g = object.__new__(pr.Region)
     code = bytearray(0x4000)
     syms = []
+    g.consts = {}
     g.name, g.refs, g._masked, g._items = name, {}, {}, {}
     for a, words, refs in funcs:
         code[a:a + 4 * len(words)] = struct.pack(f"<{len(words)}I", *words)
@@ -38,6 +39,12 @@ def loads(*regs):
 
 
 class PairRegionsTest(unittest.TestCase):
+    def test_identical_requires_the_same_linker_words(self):
+        e, o = [region(name, [(0x100, [RET, 0], {})], []) for name in ("eur", "usa")]
+        e.consts = {"ov000": {0x104: "CTOR_START"}}
+        o.consts = {"ov000": {0x104: "CTOR_END"}}
+        self.assertFalse(pr.identical(e, o, e.syms["ov000"][0], o.syms["ov000"][0]))
+
     def test_align_keeps_the_order_and_skips_what_has_no_partner(self):
         def score(a, b):
             return 1.0 if a == b else 0.0
@@ -161,6 +168,21 @@ class PairRegionsTest(unittest.TestCase):
         found = pr.audit({"eur": e, "usa": o, "jpn": o}, [row])
         self.assertEqual(len(found), 2)
         self.assertIn("nothing known", found[0])
+
+    def test_a_vote_from_changed_code_does_not_beat_unique_bytes(self):
+        # two tables; a function that differs loads the first in Europe and the second in USA
+        body = [0xE59F0010, 0xE3A01001, 0xE3A02002, 0xE3A03003]
+        e = region("eur", [(0x100, [*body, RET, RET, 0], {24: 0x1000})], [(0x1000, "data", 8), (0x1008, "data", 8)])
+        o = region("usa", [(0x100, [*body, 0xE3A0C00C, RET, 0], {24: 0x1008})], [(0x1000, "data", 8), (0x1008, "data", 8)])
+        for g in (e, o):
+            code = bytearray(g.image["ov000"][1])
+            code[0x1000:0x1010] = b"heights!widths!!"
+            g.image["ov000"] = 0, bytes(code)
+        m = pr.Matcher(e, o)
+        self.assertTrue(m.count()["ov000", 0x1000].near["ov000", 0x1008])  # the vote is there, and wrong
+        self.assertEqual(m.pairs["ov000", 0x1000], ("ov000", 0x1000))
+        self.assertEqual(m.pairs["ov000", 0x1008], ("ov000", 0x1008))
+        self.assertNotEqual(m.confidence(("ov000", 0x1000), m.count()), "proven")
 
 
 if __name__ == "__main__":

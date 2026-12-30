@@ -1,0 +1,41 @@
+int func_0202aaf4(int card) {
+    switch (card) {
+    case 0xfde:
+    case 0xfdf:
+    case 0xfe9:
+    case 0x111c:
+    case 0x112e:
+    case 0x127d:
+    case 0x127e:
+    case 0x127f:
+    case 0x128c:
+    case 0x1299:
+    case 0x12a5:
+    case 0x138a:
+    case 0x13e9:
+    case 0x1466:
+    case 0x146e:
+    case 0x1483:
+    case 0x1484:
+    case 0x1485:
+    case 0x1486:
+    case 0x1487:
+    case 0x1488:
+    case 0x14fc:
+    case 0x154a:
+    case 0x1578:
+    case 0x15b1:
+    case 0x15b4:
+    case 0x15f9:
+    case 0x15fa:
+    case 0x16c5:
+    case 0x16c6:
+    case 0x16c7:
+    case 0x16c8:
+    case 0x16c9:
+    case 0x16cb:
+    case 0x16e4:
+        return 1;
+    }
+    return 0;
+}

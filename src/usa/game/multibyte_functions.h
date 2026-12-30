@@ -1,0 +1,19 @@
+#ifndef GAME_MULTIBYTE_FUNCTIONS_H_
+#define GAME_MULTIBYTE_FUNCTIONS_H_
+
+/* mbtowc and wctomb call the first and second entries respectively. */
+typedef struct {
+    int (*toWide)(unsigned short *out, const char *src, unsigned int length);
+    int (*fromWide)(char *out, int value);
+} MultibyteFunctions;
+
+typedef struct {
+    char unk00[0x8];
+    MultibyteFunctions *functions;
+} MultibyteState;
+
+extern MultibyteState gMultibyteState;
+extern int __wctomb_noconv(char *out, int value);
+extern int wctomb(char *out, int value);
+
+#endif

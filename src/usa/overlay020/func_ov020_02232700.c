@@ -1,0 +1,27 @@
+#include "../game/ov020_events.h"
+#include "../game/ov020_turn_view.h"
+
+extern int Ov020_SlotHasEffectKind(int player, int slot, int effectId, int kind);
+extern int Ov020_GetSlotEffectValue(int player, int slot, int effectId);
+extern u32 Ov020_FindCard(u32 copy);
+extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);
+
+int func_ov020_02232700(int turnPlayer) {
+    while (data_ov020_0227fc6c.scanIndex < 2) {
+        int player = turnPlayer ^ data_ov020_0227fc6c.scanIndex;
+
+        if (Ov020_SlotHasEffectKind(player, 0xb, 0x13a6, 5) == 0) {
+            int copy = Ov020_GetSlotEffectValue(player, 0xb, 0x13a6);
+
+            if (copy > 0) {
+                if ((((u16)Ov020_FindCard(copy) >> 8) & 0xff) == 0xe) {
+                    func_ov020_021de420((((unsigned int)player << 31) & 0x80000000) | 0xa4e13a6, (u16)copy, 0);
+                }
+                Ov020_QueueRemoveSlotEffect(player, 0xb, 0x13a6, 0);
+                return 0;
+            }
+        }
+        data_ov020_0227fc6c.scanIndex++;
+    }
+    return 1;
+}

@@ -1,0 +1,11 @@
+#include "../game/ov020_chain.h"
+
+int Ov020_EffectFitsSlot(Ov020Effect *effect, int player, int slot) {
+    const CardEffect *record = Ov020_FindEffectRecord(effect);
+
+    if (record != 0 && record->fitsSlot != 0) {
+        gOv020_Chain.recheckingSlot = 0;
+        return record->fitsSlot(effect, player, slot);
+    }
+    return 1;
+}

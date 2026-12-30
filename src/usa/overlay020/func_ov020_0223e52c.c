@@ -1,0 +1,56 @@
+#include "../game/ov020_player.h"
+#include "../game/ov020_shared.h"
+
+extern int data_ov020_0227a3e0[];
+extern int Ov020_GetRawCardIdAt(int player, int slot, int index);
+extern int Ov020_CountFreeMonsterZones(int player);
+extern int Ov020_CanTribute(int tributingPlayer, int player, int slot);
+extern int Ov020_IsZoneUsable(int player, int slot);
+
+int func_ov020_0223e52c(int player, int area, int index) {
+    int requiredId = data_ov020_0227a3e0[data_ov020_0227d460.count];
+    int mustFreeZone = 0;
+    int i;
+    int otherSlot;
+    int nextId;
+    int slot;
+
+    if (requiredId != Ov020_GetRawCardIdAt(player, area, index)) {
+        return 0;
+    }
+    if (Ov020_CountFreeMonsterZones(data_ov020_0227d460.player) == 0) {
+        mustFreeZone = 1;
+        for (i = data_ov020_0227d460.count + 1; i < 3; i++) {
+            nextId = data_ov020_0227a3e0[i];
+            for (otherSlot = 0; otherSlot <= 4; otherSlot++) {
+                if (nextId == Ov020_GetSlot(data_ov020_0227d460.player, otherSlot)->card.id &&
+                    Ov020_CanTribute(data_ov020_0227d460.player, data_ov020_0227d460.player, otherSlot) != 0 &&
+                    Ov020_IsZoneUsable(data_ov020_0227d460.player, otherSlot) != 0) {
+                    mustFreeZone = 0;
+                    break;
+                }
+            }
+        }
+    }
+    slot = area + index;
+    if (slot <= 4) {
+        if (Ov020_CanTribute(data_ov020_0227d460.player, player, slot) == 0) {
+            return 0;
+        }
+        if (player != data_ov020_0227d460.player) {
+            if (Ov020_GetSlot(player, slot)->faceUp == 0) {
+                return 0;
+            }
+        }
+        if (mustFreeZone != 0) {
+            if (player != data_ov020_0227d460.player || Ov020_IsZoneUsable(player, slot) == 0) {
+                return 0;
+            }
+        }
+        return 0x800;
+    }
+    if (mustFreeZone == 0 && player == data_ov020_0227d460.player && area == 0xb) {
+        return 0x800;
+    }
+    return 0;
+}

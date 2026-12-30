@@ -569,7 +569,8 @@ class TestNames(unittest.TestCase):
         self.assertFalse(updated.accepts("part", 0, "old", 4))
         self.assertTrue(obj.accepts("part", 0, "old", 4))
 
-    def take(self, eur_name: str, usa_name: str, *extra: tuple[str, int], baseline: str = "", usa_code: bytes = code(1)):
+    def take(self, eur_name: str, usa_name: str, *extra: tuple[str, int],
+             baseline: str = "", usa_code: bytes = code(1)):
         eur = region("eur", [(eur_name, 0, code(1))])
         usa = region("usa", [("func_02100000", 0, code(0x70)), (usa_name, 0, usa_code)], extra=extra)
         with tempfile.TemporaryDirectory() as d:
@@ -610,6 +611,11 @@ class TestNames(unittest.TestCase):
         (renames, refused), usa = self.take("Ov021_LoadTexts", "Audio_Init", usa_code=code(3))
         self.assertEqual((renames, len(refused)), ({}, 1))
         self.assertIn("Audio_Init", usa.address_of)
+
+    def test_a_function_name_needs_the_same_code_even_over_a_placeholder(self):
+        (renames, refused), usa = self.take("Text_Draw", "func_02100008", usa_code=code(3))
+        self.assertEqual((renames, len(refused)), ({}, 1))
+        self.assertIn("func_02100008", usa.address_of)
 
     def test_a_name_that_only_a_baselined_file_has_is_taken_and_the_file_keeps_it(self):
         line = "usa\tsrc/usa/main/func_02100008.legacy.c\twrong-target\t.text+0x4 original ABS32 data_02200000+0x0\n"
@@ -682,6 +688,18 @@ class TestText(unittest.TestCase):
         plain = "/* Reads the console language. */\n"
         self.assertEqual(self.text(plain + note + branch)[0], plain + branch)
 
+    def test_comment_identifiers_follow_code_including_types_from_other_headers(self):
+        self.names.types["Script_02100000"] = "Script_Menu"
+        with tempfile.TemporaryDirectory() as d:
+            header = Path(d) / "include/game/menu.h"
+            header.parent.mkdir(parents=True)
+            header.write_text("typedef struct { int x; } Menu_02100000;\n", encoding="utf-8")
+            rs.region_headers(Path(d), self.names, {"game/menu.h"})
+        source = ("/* Menu_02100000, Local02100000 and Script_02100000 at 02100000. */\n"
+                  "struct Local02100000 *p;\n")
+        self.assertEqual(self.text(source)[0], source.replace("Script_02100000", "Script_Menu")
+                         .replace("at 02100000", "at 02100010"))
+
     def test_short_addresses_are_translated_or_left_out(self):
         for eur, usa in (("0x2100000", "0x2100010"), ("2100000", "2100010"), ("0x4000000", "0x4000000")):
             self.assertEqual(self.text(f"/* Reads {eur}. */\n")[0], f"/* Reads {usa}. */\n")
@@ -706,12 +724,15 @@ class TestText(unittest.TestCase):
 
     def test_one_unmapped_name_does_not_take_its_neighbours_along(self):
         for line, left in (
-                ("extern char func_02100000[], func_02100008[];  /* two */\n", "extern char func_02100010[];  /* two */\n"),
-                ("extern const S func_02100008, *func_02100000,\n    b[2];\n", "extern const S *func_02100010,\n    b[2];\n"),
+                ("extern char func_02100000[], func_02100008[];  /* two */\n",
+                 "extern char func_02100010[];  /* two */\n"),
+                ("extern const S func_02100008, *func_02100000,\n    b[2];\n",
+                 "extern const S *func_02100010,\n    b[2];\n"),
                 ("extern S *func_02100008, func_02100000;\n", "extern S func_02100010;\n"),
                 ("extern int a, func_02100008(int x, int y), b;\n", "extern int a, b;\n"),
                 ("extern int a /* x, y */, func_02100008;\n", "extern int a /* x, y */;\n"),
-                ("extern int func_02100008, func_02100008[];\n", ""), ("extern void f(int x, int y[func_02100008]);\n", ""),
+                ("extern int func_02100008, func_02100008[];\n", ""),
+                ("extern void f(int x, int y[func_02100008]);\n", ""),
                 ("extern int a, b[sizeof(func_02100008)];\n", ""), ("extern int f(int func_02100008, int b);\n", "")):
             for header in (True, False):
                 with self.subTest(line, header=header):
@@ -828,7 +849,8 @@ class TestPlan(unittest.TestCase):
                    '#define FILES(group, id) { "/" #id "", #id ".bin", #id ".map" },\n'
                    'static struct {\n    LIST(PATHS, EXTRA_PATH, EXTRA_PATH)\n} group = {\n'
                    '    LIST(FILES, COLOUR_FILES, MATRIX_FILES)\n};\n'
-                   '#define ENTRY(paths, colour, matrix) \\\n    { paths.archive, paths.model, paths.nodes, colour, matrix },\n'
+                   '#define ENTRY(paths, colour, matrix) \\\n'
+                   '    { paths.archive, paths.model, paths.nodes, colour, matrix },\n'
                    'Item items[] = {\n    LIST(MODEL, COLOUR, MATRIX)\n};\n')
         for source, private, size in ((table, "paths", 10), (models, "group", 16), (listing, "group", 42)):
             for base, ok in ((b"/one", True), (b"/bad", False)):
@@ -928,14 +950,14 @@ class TestPlan(unittest.TestCase):
                 self.assertEqual(plan["headers"][header], "" if reject else line)
                 self.assertEqual(bool(plan["good"]), not reject)
 
-    def plan(self, root, eur, usa, compile_unit, objects=(), eur_objects=()):
+    def plan(self, root, eur, usa, compile_unit, objects=(), eur_objects=(), modules=None):
         (root / "tools").mkdir(exist_ok=True)
         for name in ("reference", "fake_match"):
             (root / f"tools/{name}_baseline.txt").write_text("", encoding="utf-8")
         with mock.patch.object(rs, "load_region", side_effect=[eur, usa]), \
                 mock.patch.object(rs.proven_objects, "load", side_effect=[objects, eur_objects]), \
                 mock.patch.object(rs, "compile_unit", compile_unit):
-            return rs.make_plan(root, "usa", set(), 1)
+            return rs.make_plan(root, "usa", modules or set(), 1)
 
     def test_a_private_group_cannot_define_the_path_of_its_first_member(self):
         unit = "src/main/paths.c"
@@ -965,6 +987,35 @@ class TestPlan(unittest.TestCase):
                     self.assertIn("nobody would define first", plan["ports"][0].problems[0])
                 else:
                     self.assertEqual(len(plan["good"]), 1)
+
+    def test_changed_stride_still_needs_the_prototype_missing_from_an_own_header(self):
+        unit = "src/main/read.c"
+        line = "extern int Draw(int index);\n"
+
+        def compile_read(root, shadow, region, path, text):
+            if line not in text:
+                return "function has no prototype"
+            built = shadow / "read.o"
+            built.write_bytes(small_elf(code(2), "Read", None))
+            return built
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for path, text in ((unit, '#include "game/scene.h"\nint Read(void) { return Draw(1); }\n'),
+                               ("include/game/scene.h", line),
+                               ("src/usa/game/scene.h", f"/* {rs.OWN_HEADER} */\n")):
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_text(text, encoding="utf-8")
+            eur = region("eur", [("Read", 0, code(1)), ("Draw", 0, code(7))],
+                         units={unit: ("main", {".text": (BASE, BASE + 8)})})
+            usa = region("usa", [("Read", 0, code(2)), ("Draw", 0, code(7))])
+            table = {("main", a): (("main", a), "callers") for a in (BASE, BASE + 8)}
+            with mock.patch.object(rs, "table_pairs", return_value=table):
+                plan = self.plan(root, eur, usa, compile_read)
+            [port] = plan["ports"]
+            self.assertFalse(port.same_code)
+            self.assertIn(line, port.text)
+            self.assertEqual(plan["good"], [port])
 
     def test_plan_needs_both_the_restored_declaration_and_the_renamed_object(self):
         unit = "src/main/read.c"
@@ -1124,6 +1175,17 @@ class TestPlan(unittest.TestCase):
 
 
 class TestHeaders(unittest.TestCase):
+    def test_an_own_header_can_lack_a_prototype_written_without_extern(self):
+        line = "void Draw(Dialog *dialog, int row);\n"
+        proposed = line + "static void Hide(Dialog *dialog);\nvoid Unused(void);\n"
+        source = '#include "dialog.h"\nvoid f(Dialog *d) { Draw(d, 0); Hide(d); }\n'
+        for kept in ("", line):
+            port = rs.Port("src/main/f.c", "main", 4, "src/usa/main/f.c", text=source)
+            rs.private_externs(port, proposed, kept, {"Draw", "Hide", "Unused"})
+            self.assertEqual(port.text.count(line), int(not kept))
+            self.assertNotIn("static void Hide", port.text)
+            self.assertNotIn("Unused", port.text)
+
     def test_an_own_header_may_lack_a_nested_extern_used_as_an_argument(self):
         line = "extern void Notify(int code);\n"
         declaration = "extern int keys[4];\n"
@@ -1253,6 +1315,12 @@ class TestHeaders(unittest.TestCase):
             rs.restore_declarations(port, {path: {"cards": line}}, headers.get)
             self.assertEqual(line in port.text, expected)
 
+    def test_call_after_block_needs_a_private_prototype(self):
+        text = "void Run(void) { if (stop) { return; } Play(1); }"
+        self.assertIn("Play", rs.undeclared_uses(text))
+        self.assertNotIn("Play", rs.undeclared_uses("extern void Play(int);\n" + text))
+        self.assertNotIn("Play", rs.undeclared_uses("struct { int n; } Play(void);"))
+
     def test_an_outer_header_follows_a_regional_include(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
@@ -1264,6 +1332,22 @@ class TestHeaders(unittest.TestCase):
             self.assertEqual(rs.own_game_headers(root, region("eur", [], extra=[("cards", BASE)])),
                              {"game/inner.h", "game/outer.h"})
             self.assertEqual(rs.own_game_headers(root, region("eur", [])), set())
+
+    def test_a_pointer_only_record_can_have_its_own_regional_header(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            game = root / "include/game"
+            game.mkdir(parents=True)
+            (game / "inner.h").write_text("struct Rows { int pad, count; };\n", encoding="utf-8")
+            (game / "outer.h").write_text('#include "inner.h"\n', encoding="utf-8")
+            own = root / "src/usa/game/inner.h"
+            own.parent.mkdir(parents=True)
+            own.write_text(f"/* {rs.OWN_HEADER} */\nstruct Rows {{ int count; }};\n", encoding="utf-8")
+            eur = region("eur", [])
+            self.assertEqual(rs.own_game_headers(root, eur, "usa"), {"game/inner.h", "game/outer.h"})
+            self.assertEqual(rs.own_game_headers(root, eur, "jpn"), set())
+            own.write_text("struct Rows { int count; };\n", encoding="utf-8")
+            self.assertEqual(rs.own_game_headers(root, eur, "usa"), set())
 
     def test_a_shared_declaration_may_be_needed_in_another_module(self):
         path = "src/jpn/game/scene.h"
@@ -1310,7 +1394,8 @@ class TestHeaders(unittest.TestCase):
                 (root / name).parent.mkdir(parents=True, exist_ok=True)
                 (root / name).write_text(code, encoding="utf-8")
             for includes in (True, False):
-                headers = {path: "/* Size in words. */\nextern int items[8];\n", outer: '#include "a.h"\n' if includes else ""}
+                headers = {path: "/* Size in words. */\nextern int items[8];\n",
+                           outer: '#include "a.h"\n' if includes else ""}
                 rs.protect_declarations(root, usa, headers, {})
                 self.assertEqual(headers[path] == "", includes)
 
@@ -1455,19 +1540,22 @@ class TestKeptDeclarations(unittest.TestCase):
         self.assertEqual(rs.keep_declarations(text, self.OLD, self.OLD), text)
 
     def test_a_file_that_declares_the_name_itself_gets_nothing(self):
-        for own in ("extern struct State func_ov008_02100000;\n", "typedef struct { int a; } S; extern S func_ov008_02100000;\n",
+        for own in ("extern struct State func_ov008_02100000;\n",
+                    "typedef struct { int a; } S; extern S func_ov008_02100000;\n",
                     "static char func_ov008_02100000[4];\n", "extern int a, func_ov008_02100000[4];\n"):
             with self.subTest(own):
                 text = f"#include <nitro/gx.h>\n{own}int f(void) {{ return *(int *)&func_ov008_02100000; }}\n"
                 self.assertEqual(rs.keep_declarations(text, self.OLD, ""), text)
 
     def test_only_headers_that_the_file_includes_count(self):
-        headers = {"src/usa/overlay008/core.h": '#include "../game/more.h"\nint one;\n', "src/usa/game/more.h": "int two;\n",
+        headers = {"src/usa/overlay008/core.h": '#include "../game/more.h"\nint one;\n',
+                   "src/usa/game/more.h": "int two;\n",
                    "include/game/shared.h": "int three;\n", "src/usa/overlay008/other.h": "int four;\n"}
         for include, words in (("<nitro/gx.h>", ""), ('"core.h"', "one two"), ('"game/shared.h"', "three")):
             with self.subTest(include):
                 found = rs.reached_headers("src/usa/overlay008/a.c", f"#include {include}\n", headers.get)
-                self.assertEqual(sorted(w for w in ("one", "two", "three", "four") if w in found), sorted(words.split()))
+                self.assertEqual(sorted(w for w in ("one", "two", "three", "four") if w in found),
+                                 sorted(words.split()))
 
 
 class TestRemovedHeaders(unittest.TestCase):
@@ -1558,7 +1646,8 @@ class TestRemovedHeaders(unittest.TestCase):
         for path in (first, second):
             self.write(path, '#include "../game/a.h"\nint x;\n')
         ranges = {".text": (BASE, BASE + 4)}
-        ports = [rs.Port(p.replace("usa/", ""), "ov009", 4, p, ranges, "int x;\n", replaces=[p]) for p in (first, second)]
+        ports = [rs.Port(p.replace("usa/", ""), "ov009", 4, p, ranges, "int x;\n", replaces=[p])
+                 for p in (first, second)]
         plan = {"good": ports, "stays": [], "headers": {}, "renames": {}, "names": None, "dropped": [self.GAME]}
         real = rs.write_text
 
@@ -1575,6 +1664,657 @@ class TestRemovedHeaders(unittest.TestCase):
             self.assertEqual(rs.write_plan(self.root, "usa", set(), plan)["headers removed"], 1)    # the next run
         self.assertEqual((self.root / second).read_text(encoding="utf-8"), "int x;\n")
         self.assertFalse(self.has(self.GAME))
+
+
+class TestTable(unittest.TestCase):
+    """config/pairs.tsv fills the gaps of the map: never a weak row, never against the map."""
+
+    def rows(self, *rows):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        path = Path(d.name) / "config/pairs.tsv"
+        path.parent.mkdir()
+        head = ["eur", "module", "kind", "addr", "size"] + [f"{r} {c}" for r in ("usa", "jpn")
+                                                           for c in ("name", "addr", "size", "state", "conf")]
+        lines = [["f", "main", "function", hex(a), "0x8", *["g", hex(b), "0x8", "differs", conf] * 2]
+                 for a, b, conf in rows]
+        path.write_text("\n".join("\t".join(x) for x in (head, *lines)) + "\n", encoding="utf-8")
+        return Path(d.name)
+
+    def regions(self):
+        return [region(n, [("A", 0, code(1)), ("B", 0, code(seed)), ("C", 0, code(seed + 9))])
+                for n, seed in (("eur", 20), ("usa", 40))]
+
+    def fill(self, *rows, mapping=None):
+        eur, usa = self.regions()
+        mapping, similar = dict(mapping or {}), {}
+        table = rs.table_pairs(self.rows(*rows), "usa")
+        got = rs.fill_from_table(eur, usa, mapping, {}, similar, table)
+        return mapping, similar, got
+
+    def test_a_callers_row_fills_a_gap_and_a_weak_one_does_not(self):
+        a, b = ("main", BASE + 8), ("main", BASE + 16)
+        mapping, similar, (used, weak, odds) = self.fill((a[1], a[1], "callers"), (b[1], b[1], "weak"))
+        self.assertEqual(mapping, {a: a})
+        self.assertEqual(similar, {a: a})
+        self.assertEqual((used, weak, odds), ({a}, {b}, []))
+
+    def test_two_answers_leave_the_name_out(self):
+        a, b = ("main", BASE + 8), ("main", BASE + 16)
+        mapping, _, (used, _, odds) = self.fill((a[1], b[1], "callers"), mapping={a: a})
+        self.assertEqual((mapping, used, odds), ({}, set(), [a]))
+        mapping, _, (used, _, _) = self.fill((b[1], a[1], "callers"), mapping={a: a})   # the place is taken
+        self.assertEqual((mapping, used), ({a: a}, set()))
+        mapping, _, (_, _, odds) = self.fill((a[1], b[1], "weak"), mapping={a: a})      # a weak row is no objection
+        self.assertEqual((mapping, odds), ({a: a}, []))
+
+    def test_a_project_without_the_table_goes_on_without_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(rs.table_pairs(Path(d), "usa"), {})
+
+
+class TestHeldPrototypes(unittest.TestCase):
+    def test_only_a_proven_or_defined_function_keeps_its_prototype_in_a_header(self):
+        usa = region("usa", [(n, 0, code(i)) for i, n in enumerate(("Same", "Changed", "Used"))])
+        text = ("#define USE() Used(1)\nint Same(int a);\n/* About it. */\nint Changed(int a);\n"
+                "extern int Used(int a);\nextern int cards[2];\n")
+        headers = {"src/usa/game/x.h": text}
+        held, kept = rs.hold_prototypes(usa, headers, {"Same"})
+        self.assertEqual(headers["src/usa/game/x.h"], "int Same(int a);\nextern int cards[2];\n")
+        self.assertEqual(held, {"src/usa/game/x.h": {"Changed": "extern int Changed(int a);\n",
+                                                      "Used": "extern int Used(int a);\n"}})
+        self.assertIn("USE", str(kept))
+        headers = {"src/usa/game/x.h": text}
+        self.assertEqual(rs.hold_prototypes(usa, headers, {"Same", "Changed", "Used"}), ({}, []))
+        self.assertEqual(headers["src/usa/game/x.h"], text)
+
+    def test_a_grouped_declaration_loses_only_the_unproven_name(self):
+        usa = region("usa", [(n, 0, code(i)) for i, n in enumerate(("Same", "Changed"))])
+        headers = {"h": "extern int Same(int a), Changed(char b);\n"}
+        held, _ = rs.hold_prototypes(usa, headers, {"Same"})
+        self.assertEqual(headers["h"], "extern int Same(int a);\n")
+        self.assertEqual(held, {"h": {"Changed": "extern int Changed(char b);\n"}})
+
+    def test_the_port_that_calls_it_carries_the_prototype_itself(self):
+        # Helper's code differs in USA and has no C there: the header must not vouch for it.
+        unit = "src/main/call.c"
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for path, text in ((unit, '#include "game/help.h"\nvoid Call(void) { Helper(1); }\n'),
+                               ("include/game/help.h", "void Helper(int a);\n")):
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_text(text, encoding="utf-8")
+            seen = []
+
+            def compile_call(root, shadow, region, path, text):
+                seen.append(text + (shadow / "src/usa/game/help.h").read_text(encoding="utf-8"))
+                built = shadow / "call.o"
+                built.write_bytes(small_elf(code(1), "Call", "func_02100008"))
+                return built
+
+            for seed, private in ((7, False), (9, True)):
+                refs = [(BASE + 4, "arm_call", BASE + 8)]
+                eur = region("eur", [("Call", 0, code(1)), ("Helper", 0, code(7))], refs,
+                             units={unit: ("main", {".text": (BASE, BASE + 8)})})
+                usa = region("usa", [("Call", 0, code(1)), ("func_02100008", 0, code(seed))], refs)
+                with mock.patch.object(rs, "differences", return_value=[]):
+                    plan = TestPlan.plan(self, root, eur, usa, compile_call)
+                self.assertEqual(len(plan["good"]), 1, plan["ports"][0].problems)
+                self.assertEqual("func_02100008(int a)" in plan["good"][0].text, private)
+                self.assertEqual("(int a)" in plan["headers"]["src/usa/game/help.h"], not private)
+                self.assertEqual(seen[-1].count("(int a)"), 1)
+
+
+class TestLibraryPrototypes(unittest.TestCase):
+    def library(self, *headers):
+        eur = region("eur", [], extra=[("data_old", BASE)])
+        usa = region("usa", [], extra=[("data_new", BASE + 8)])
+        names = rs.Names(eur, usa, {("main", BASE): ("main", BASE + 8)})
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d) / "libs/lib/include"
+            folder.mkdir(parents=True)
+            for i, text in enumerate(headers):
+                (folder / f"manager{i}.h").write_text(text, encoding="utf-8")
+            return rs.library_prototypes(Path(d), names, [])
+
+    def test_library_skips_inactive_declarations_inside_a_header_guard(self):
+        text = ("#ifndef MANAGER_H\n#define MANAGER_H\n#if 0 /* obsolete */\n"
+                "#if 1\nextern Old data_old;\n#endif\n#else\nextern Manager data_old;\n#endif\n#endif\n")
+        self.assertEqual(self.library(text), {"data_new": "extern Manager data_new;\n"})
+        self.assertEqual(self.library("#if 0\nvoid data_old(int x);\n#endif\n"), {})
+
+    def test_library_rejects_conflicting_declarations(self):
+        line = "extern Manager data_old;\n"
+        self.assertEqual(self.library(line, line), {"data_new": "extern Manager data_new;\n"})
+        with self.assertRaisesRegex(ValueError, "data_new"):
+            self.library(line, "extern Other data_old;\n")
+        self.assertEqual(len(self.library("void data_old(int a);\n", "void data_old(int b);\n")), 1)
+        with self.assertRaisesRegex(ValueError, "data_new"):
+            self.library("void data_old(int a);\n", "void data_old(short b);\n")
+
+    def test_shared_manager_needs_a_private_declaration_under_its_regional_name(self):
+        eur = region("eur", [], extra=[("data_old", BASE), ("data_unused", BASE + 4)])
+        usa = region("usa", [], extra=[("data_new", BASE + 8)])
+        names = rs.Names(eur, usa, {("main", BASE): ("main", BASE + 8)})
+        with tempfile.TemporaryDirectory() as d:
+            header = Path(d) / "libs/lib/include/lib/manager.h"
+            header.parent.mkdir(parents=True)
+            header.write_text('extern "C" {\nextern Manager data_old;\nextern Manager data_unused;\n}\n',
+                              encoding="utf-8")
+            declarations = rs.library_prototypes(Path(d), names, [])
+            self.assertEqual(declarations, {"data_new": "extern Manager data_new;\n"})
+            self.assertIn("data_new", rs.undeclared_uses("return data_new.bytes;"))
+            self.assertNotIn("data_new", rs.undeclared_uses("extern Manager data_new;\nreturn data_new.bytes;"))
+
+    def test_a_library_function_without_its_name_in_the_region_keeps_its_prototype(self):
+        # The library header says Flush. Its code differs in USA, so there it is still func_02100008.
+        unit = "src/main/call.c"
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for path, text in ((unit, "#include <lib/cache.h>\nvoid Call(void) { Flush(0, 1); }\n"),
+                               ("libs/lib/include/lib/cache.h",
+                                "/* Writes. */\nvoid Flush(const void *start, unsigned int size);\n")):
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_text(text, encoding="utf-8")
+
+            def compile_call(root, shadow, region, path, text):
+                built = shadow / "call.o"
+                built.write_bytes(small_elf(code(1), "Call", "Flush"))
+                return built
+
+            refs = [(BASE + 4, "arm_call", BASE + 8)]
+            for seed, own in ((7, False), (9, True)):
+                eur = region("eur", [("Call", 0, code(1)), ("Flush", 0, code(7))], refs,
+                             units={unit: ("main", {".text": (BASE, BASE + 8)})})
+                usa = region("usa", [("Call", 0, code(1)), ("func_02100008", 0, code(seed))], refs)
+                with mock.patch.object(rs, "differences", return_value=[]):
+                    plan = TestPlan.plan(self, root, eur, usa, compile_call)
+                line = "extern void func_02100008(const void *start, unsigned int size);\n"
+                self.assertEqual(plan["good"][0].text.count(line), int(own))
+
+
+class TestLibraryFiles(unittest.TestCase):
+    def test_a_shared_file_is_entered_as_it_is_or_not_at_all(self):
+        unit = "libs/lib/Half.c"
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / unit).parent.mkdir(parents=True)
+
+            def compile_half(root, shadow, region, path, text):
+                built = shadow / "half.o"
+                built.write_bytes(small_elf(code(1), "Half", None))
+                return built
+
+            for text, taken, ok in (("int Half(int a) { return a / 2; }\n", False, True),
+                                    ("int Half(int a) { return Half(a / 2); }\n", True, False)):
+                (root / unit).write_text(text, encoding="utf-8")
+                eur = region("eur", [("Half", 0, code(1))], units={unit: ("main", {".text": (BASE, BASE + 8)})})
+                # where another object has the name already, the function stays func_02100000 there
+                usa = region("usa", [("func_02100000", 0, code(1))], extra=[("Half", 0x02300000)] if taken else ())
+                plan = TestPlan.plan(self, root, eur, usa, compile_half)
+                self.assertEqual([p.target for p in plan["good"]], [unit] if ok else [], plan["ports"][0].problems)
+                if ok:
+                    self.assertEqual(plan["good"][0].text, text)
+                    self.assertEqual(plan["good"][0].ranges, {".text": (BASE, BASE + 8)})
+                else:
+                    self.assertIn("shared", plan["ports"][0].problems[0])
+
+
+class TestLinkTimeWords(unittest.TestCase):
+    def test_a_word_that_only_the_linker_knows_is_compared_by_its_name(self):
+        def make(name, value, const="CTOR_START"):
+            out = region(name, [("Run", 0, struct.pack("<2I", 1, value))])
+            out.consts = {"main": {BASE + 4: const}} if const else {}
+            return out
+        eur, usa = make("eur", 0x02070000), make("usa", 0x02060000)
+        self.assertEqual(rs.map_addresses(eur, usa)[1], {("main", BASE): ("main", BASE)})
+        with tempfile.TemporaryDirectory() as d:
+            built = Path(d) / "run.o"
+            built.write_bytes(small_elf(struct.pack("<2I", 1, 0), "Run", "CTOR_START"))
+            ranges = {".text": (BASE, BASE + 8)}
+            self.assertEqual(rs.differences(usa, [], "main", ranges, built), [])
+            for other in (make("usa", 0x02060000, "CTOR_END"), make("usa", 0x02060000, "")):
+                self.assertTrue(rs.differences(other, [], "main", ranges, built))
+            built.write_bytes(small_elf(struct.pack("<2I", 1, 0), "Run", None))
+            self.assertTrue(rs.differences(usa, [], "main", ranges, built))
+
+
+class TestReview(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        (self.root / "include/game").mkdir(parents=True)
+
+    def plan(self, eur, usa, header="", table=None):
+        (self.root / "include/game/example.h").write_text(header, encoding="utf-8")
+        with mock.patch.object(rs, "table_pairs", return_value=table or {}):
+            return TestPlan.plan(self, self.root, eur, usa, None)
+
+    def record(self, name, offset, size):
+        # ldr r2, [pc, #4]; str r1, [r2, #offset]; bx lr; .word state
+        raw = struct.pack("<4I", 0xe59f2004, 0xe5821000 + offset, 0xe12fff1e, BASE + 32)
+        return region(name, [("Write", 0, raw)], [(BASE + 12, "load", BASE + 32)],
+                      [("state", BASE + 32), ("next", BASE + 32 + size)])
+
+    def check_layout(self, offset, size):
+        table = {("main", a): (("main", a), "callers") for a in (BASE, BASE + 32)}
+        return self.plan(self.record("eur", 8, 12), self.record("usa", offset, size),
+                         "typedef struct { int a; int b; int c; } State;\nextern State state;\n", table)
+
+    def test_shifted_member_even_when_the_size_matches(self):
+        plan = self.check_layout(4, 12)
+        self.assertTrue(any("State" in issue and "0x4" in issue for issue in plan.get("layout_errors", [])))
+
+    def test_structure_crossing_next_name_blocks_writes(self):
+        plan = self.check_layout(8, 8)
+        with mock.patch.object(rs, "make_plan", return_value=plan), mock.patch.object(rs, "write_plan") as write:
+            self.assertEqual(rs.main(["--version", "usa", "--write"]), 1)
+            write.assert_not_called()
+
+    def test_unchecked_members_named_in_both_reports(self):
+        plan = self.check_layout(8, 12)
+        report = self.root / "out.json"
+        with mock.patch.object(rs, "make_plan", return_value=plan), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(rs.main(["--version", "usa", "--report", str(report)]), 0)
+        for text in (out.getvalue(), report.read_text(encoding="utf-8")):
+            self.assertIn("State", text)
+            self.assertIn("state", text)
+
+    def test_verified_shorter_tail_uses_the_offsets_from_both_images(self):
+        def make(name, offset):
+            raw = struct.pack("<7I", 0xe59f2010, 0xe5920000, 0xe5920004, 0xe5921000 + offset,
+                              0xe5821004 + offset, 0xe12fff1e, BASE + 32)
+            return region(name, [("Change", 0, raw)], [(BASE + 24, "load", BASE + 32)],
+                          [("state", BASE + 32), ("next", BASE + 40 + offset)])
+        table = {("main", a): (("main", a), "callers") for a in (BASE, BASE + 32)}
+        plan = self.plan(make("eur", 12), make("usa", 8),
+                         "typedef struct { int a[2]; int c; int d; /* 0x0c: of each */\n"
+                         "int e; } State;\nextern State state;\n", table)
+        self.assertFalse(plan.get("layout_errors"))
+        text = plan["headers"]["src/usa/game/example.h"]
+        self.assertIn("0x08: of each", text)
+        self.assertIn("dropped c", str(plan["layouts"]))
+        self.assertIn("int d;", text)
+        self.assertIn("int e;", text)
+        self.assertNotIn("int c;", text)
+        self.assertIn("0x10", text)
+
+    def test_offset_after_early_returns_is_checked_on_the_surviving_path(self):
+        def make(name, offset):
+            # A conditional pop/bx, then a conditional branch past another return.
+            raw = struct.pack("<9I", 0xe59f4018, 0x08bd4010, 0x012fff1e, 0x0a000001,
+                              0xe8bd4010, 0xe12fff1e, 0xe5840000 + offset, 0xe12fff1e, BASE + 64)
+            return region(name, [("Change", 0, raw)], [(BASE + 32, "load", BASE + 64)],
+                          [("state", BASE + 64), ("next", BASE + 76)])
+        table = {("main", a): (("main", a), "callers") for a in (BASE, BASE + 64)}
+        plan = self.plan(make("eur", 8), make("usa", 4),
+                         "typedef struct { int a; int b; int c; } State;\nextern State state;\n", table)
+        self.assertTrue(plan["layout_errors"])
+
+    def test_shared_and_protected_records_are_audited_too(self):
+        (self.root / "include/game/types.h").write_text("struct Shared { int value; };\n")
+        own = self.root / "src/usa/main/private.h"
+        own.parent.mkdir(parents=True)
+        own.write_text(f"/* {rs.OWN_HEADER} */\nstruct Local {{ int value; }};\n")
+        plan = self.plan(region("eur", []), region("usa", []))
+        for record in ("Shared", "Local"):
+            self.assertIn(record, str(plan.get("layouts")))
+
+    def test_mixed_declarations_on_a_single_line(self):
+        headers = {"h": "int a(void); int b(int x); extern void (*hook)(int);\nint ok(void), data, other(void);\n"}
+        rs.hold_prototypes(region("usa", [("ok", 0, code(1))]), headers, {"ok"})
+        for word in ("a(", "b(", "other("):
+            self.assertNotIn(word, headers["h"])
+        for word in ("ok(", "data", "(*hook)"):
+            self.assertIn(word, headers["h"])
+
+    def test_an_unsupported_member_type_does_not_hide_moved_offsets(self):
+        table = {("main", a): (("main", a), "callers") for a in (BASE, BASE + 32)}
+        plan = self.plan(self.record("eur", 8, 12), self.record("usa", 4, 12),
+                         "typedef struct { Unknown a; int c; } State;\nextern State state;\n", table)
+        self.assertTrue(plan["layout_errors"])
+
+    def test_a_shared_header_can_declare_an_instance_of_a_tag(self):
+        (self.root / "include/game/state.h").write_text("struct State { int a, b, c; };\n")
+        table = {("main", a): (("main", a), "callers") for a in (BASE, BASE + 32)}
+        plan = self.plan(self.record("eur", 8, 12), self.record("usa", 4, 12),
+                         '#include "game/state.h"\nextern struct State state;\n')
+        self.assertTrue(any("State" in note for note in plan["layouts"]))
+        plan = self.plan(self.record("eur", 8, 12), self.record("usa", 4, 12),
+                         '#include "game/state.h"\nextern struct State state;\n', table)
+        self.assertTrue(plan["layout_errors"])
+
+    def test_duplicate_prototypes_and_an_unmapped_function(self):
+        eur = region("eur", [("Draw", 0, code(1)), ("Lost", 0, code(2))])
+        usa = region("usa", [("Draw", 0, code(10))])
+        plan = self.plan(eur, usa, "int Draw(int a);\nint Draw(int b);\nvoid Lost(void);\n")
+        self.assertFalse(plan["headers"]["src/usa/game/example.h"].strip())
+
+    def test_same_spelling_is_not_a_proof(self):
+        def build(name, seed):
+            return region(name, [("Draw", 0, code(1)), ("Other", 0, code(seed))], [(BASE+4, "arm_call", BASE+8)])
+        plan = self.plan(build("eur", 10), build("usa", 20), "int Other(int a);\n")
+        self.assertNotIn("Other", plan["headers"]["src/usa/game/example.h"])
+
+    def test_a_used_macro_is_reported_without_keeping_the_prototype(self):
+        usa = region("usa", [("Draw", 0, code(10))])
+        headers = {"a.h": "void Draw(int);\n#define DO(x) Draw(x)\n#define SHOW() DO(1)\n"}
+        _, needed = rs.hold_prototypes(usa, headers, set(), consumers={"caller.c": "void f(void) { SHOW(); }"})
+        self.assertIn("#define SHOW", headers["a.h"])
+        self.assertNotIn("void Draw", headers["a.h"])
+        self.assertIn("Draw", str(needed))
+        self.assertIn("caller.c", str(needed))
+
+    def test_macro_callers_carry_private_declarations(self):
+        headers = {"src/usa/main/a.h": "void Draw(int);\n#define SHOW() Draw(1)\n"}
+        port = rs.Port("src/main/a.c", "main", 8, "src/usa/main/a.c",
+                       text='#include "a.h"\nvoid f(void) { SHOW(); }\n')
+        private = {}
+        held, _ = rs.hold_prototypes(region("usa", [("Draw", 0, code(1))]), headers, set(),
+                                     consumers={port.target: port.text}, private=private)
+        rs.restore_declarations(port, held, headers.get, private.get(port.target))
+        self.assertIn("extern void Draw(int);", port.text)
+        self.assertNotIn("void Draw", headers["src/usa/main/a.h"])
+
+    def test_keep_eur_and_report_conflicts_in_full_and_module_runs(self):
+        sources = {"Read": "int Read(void) { return 1; }\n",
+                   "Call": "extern int Read(int x);\nint Call(void) { return Read(1); }\n",
+                   "Act": "void Act(int n) {}\n",
+                   "Run": "extern int Act(int n);\nint Run(int n) { return Act(n); }\n"}
+        (self.root / "src/main").mkdir(parents=True)
+        units, functions = {}, []
+        for i, (name, text) in enumerate(sources.items()):
+            path = f"src/main/{name}.c"
+            (self.root / path).write_text(text)
+            units[path] = ("main", {".text": (BASE + i*8, BASE + i*8 + 8)})
+            functions.append((name, 0, code(i*3)))
+
+        def compile_file(root, shadow, region, path, text):
+            obj = shadow / "obj.o"
+            obj.write_bytes(small_elf(code(1), Path(path).stem, None))
+            return obj
+
+        (self.root / "include/game/example.h").write_text("int Act(int n);\n")
+        for modules in (set(), {"main"}):
+            eur, usa = region("eur", functions, units=units), region("usa", functions)
+            with mock.patch.object(rs, "differences", return_value=[]):
+                plan = TestPlan.plan(self, self.root, eur, usa, compile_file, modules=modules)
+            self.assertEqual({Path(p.source).stem: p.text for p in plan["good"]}, sources)
+            for name in ("Read", "Act"):
+                self.assertTrue(any(name in n and "conflict remains" in n for n in plan["signatures"]))
+
+    def test_protected_header_compares_named_fields_including_the_last(self):
+        path = self.root / "src/usa/game/example.h"
+        path.parent.mkdir(parents=True)
+        for members, wrong in [("a, c, d", False), ("a, d, c", True), ("a", True)]:
+            path.write_text(f"/* {rs.OWN_HEADER} */\ntypedef struct {{ int {members}; }} State;\nextern State state;\n")
+            plan = self.plan(self.record("eur", 8, 16), self.record("usa", 4, 12),
+                             "typedef struct { int a, gone, c, d; } State;\nextern State state;\n",
+                             {("main", a): (("main", a), "callers") for a in (BASE, BASE + 32)})
+            self.assertEqual(bool(plan["layout_errors"]), wrong, members)
+
+    def test_own_header_reports_inconclusive_offsets_without_blocking_writes(self):
+        path = self.root / "src/usa/game/example.h"
+        path.parent.mkdir(parents=True)
+        table = {("main", a): (("main", a), "callers") for a in (BASE, BASE + 32)}
+        for first, last in [("int a;", "int renamed;"), ("int a:5;", "int c;"),
+                            ("union { int a; char b; };", "int c;"), ("int a[N];", "int c;")]:
+            with self.subTest(first=first):
+                prefix = f"#define N 1\ntypedef struct {{ {first} "
+                suffix = " } State;\nextern State state;\n"
+                path.write_text(f"/* {rs.OWN_HEADER} */\n" + prefix + last + suffix)
+                plan = self.plan(self.record("eur", 8, 12), self.record("usa", 4, 8),
+                                 prefix + "int gone, c;" + suffix, table)
+                self.assertEqual(plan["layout_errors"], [])
+                self.assertTrue(any("State state" in n and "unverified" in n for n in plan["layouts"]))
+
+    def test_next_symbol_alone_cannot_disprove_own_header(self):
+        path = self.root / "src/usa/game/example.h"
+        path.parent.mkdir(parents=True)
+        header = "typedef struct { int a, b, c; } State;\nextern State state;\n"
+        path.write_text(f"/* {rs.OWN_HEADER} */\n" + header)
+        plan = self.plan(self.record("eur", 4, 12), self.record("usa", 4, 8), header,
+                         {("main", a): (("main", a), "callers") for a in (BASE, BASE + 32)})
+        self.assertFalse(plan["layout_errors"])
+        self.assertIn("State state", str(plan["layouts"]))
+
+    def test_all_record_forms_are_accounted_for(self):
+        header = ("typedef union { int w[3]; } Choice;\nextern struct { int x; } screen[2];\n"
+                  "typedef struct { int a; } Item, *ItemPtr;\nstruct Bar : Item { int y; };\n")
+        notes = self.plan(region("eur", []), region("usa", []), header)["layouts"]
+        for name in ("Choice", "screen", "Item", "Bar"):
+            self.assertIn(name, str(notes))
+
+    def test_instance_in_source_also_supplies_evidence(self):
+        path = self.root / "src/usa/main/write.c"
+        path.parent.mkdir(parents=True)
+        path.write_text("extern State state;\n")
+        plan = self.plan(self.record("eur", 8, 12), self.record("usa", 4, 12),
+                         "typedef struct { int a, b, c; } State;\n",
+                         {("main", a): (("main", a), "callers") for a in (BASE, BASE + 32)})
+        self.assertTrue(plan["layout_errors"])
+
+    def test_second_array_element_is_checked(self):
+        plan = self.plan(self.record("eur", 12, 16), self.record("usa", 8, 16),
+                         "typedef struct { int a, b; } State;\nextern State state[2];\n",
+                         {("main", a): (("main", a), "callers") for a in (BASE, BASE + 32)})
+        self.assertTrue(plan["layout_errors"])
+
+    def test_pointer_arguments_are_traced_and_clobbers_end_the_evidence(self):
+        def game(name, offset, copy):
+            raw = struct.pack("<3I", copy, 0xe5821000 + offset, 0xe12fff1e)
+            return region(name, [("Set", 0, raw)])
+        for copy, traced in [(0xe1a02000, True), (0xe3a02000, False)]:
+            plan = self.plan(game("eur", 8, copy), game("usa", 4, copy),
+                             "typedef struct { int a,b,c; } State;\nvoid Set(State *s, int v);\n",
+                             {("main", BASE): (("main", BASE), "callers")})
+            self.assertEqual(bool(plan["layout_errors"]), traced)
+            if not traced:
+                self.assertIn("no pointer evidence", str(plan["layouts"]))
+
+    def test_different_loads_coincide_after_rescheduling(self):
+        # The first value goes to a call, the second to a comparison. In USA
+        # the comparison's load occupies the old position of the argument load.
+        def game(name, first, second, reverse=False):
+            nop = 0xe1a02002
+            call = [0xe5940000 + first, 0xeb000000]
+            compare = [0xe5940000 + second, 0xe3500000]
+            body = compare + call if reverse else call + compare
+            pad = [nop, nop]
+            # EUR also reads another object before it accesses this one.
+            words = [0xe1a04000, *([0xe5912000, nop] + body if name == "eur" else body + pad), 0xe12fff1e]
+            where = BASE + words.index(0xeb000000) * 4
+            return region(name, [("Run", 0, struct.pack("<8I", *words)), ("Use", 0, code(3))],
+                          [(where, "arm_call", BASE + 32)])
+
+        table = {("main", a): (("main", a), "callers") for a in (BASE, BASE + 32)}
+        header = ("typedef struct { int a,b,c; } State;\ntypedef struct { int v; } Other;\n"
+                  "void Run(State *s, Other *other);\n")
+        for first, second, reverse in [(0, 4, False), (8, 4, False), (0, 8, False), (4, 0, True)]:
+            with self.subTest(first=first, second=second, reverse=reverse):
+                plan = self.plan(game("eur", 0, 4), game("usa", first, second, reverse), header, table)
+                self.assertEqual(bool(plan["layout_errors"]), (first, second) != (0, 4))
+
+    def test_shrinking_pointer_array_before_a_bitfield_tail(self):
+        def game(name, start):
+            raw = struct.pack("<4I", 0xe5801000 + start, 0xe5901004 + start, 0xe5901008 + start, 0xe12fff1e)
+            return region(name, [("Set", 0, raw)])
+        header = ("#define ROWS 4\nenum { FIRST, SECOND, COLS };\n"
+                  "typedef struct { int *items[ROWS * COLS]; int x; /* 0x20: units */\n"
+                  "union { struct { u32 a:1, :31; }; u32 flags; /* 0x24 */ };\n"
+                  "u32 time:8, :24; } State; /* 0x2c bytes */\nvoid Set(State *s, int v);\n")
+        plan = self.plan(game("eur", 32), game("usa", 24), header, {("main", BASE): (("main", BASE), "callers")})
+        text = plan["headers"]["src/usa/game/example.h"]
+        self.assertFalse(plan["layout_errors"])
+        self.assertIn("#define ROWS 3", text)
+        self.assertIn("0x18: units", text)
+        self.assertIn("flags; /* 0x1c */", text)
+        self.assertIn("0x24 bytes", text)
+
+    def row_plan(self, fields, offset):
+        def game(name, start):
+            raw = struct.pack("<3I", 0xe5801000 + start, 0xe5901004 + start, 0xe12fff1e)
+            return region(name, [("Set", 0, raw)])
+
+        header = ("#define ROWS 4\n#define COLS 3\n"
+                  f"typedef struct {{ {fields} int x, y; }} State;\nvoid Set(State *s, int v);\n")
+        return self.plan(game("eur", offset), game("usa", offset - 12), header,
+                         {("main", BASE): (("main", BASE), "callers")})
+
+    def test_missing_member_can_look_like_a_missing_row(self):
+        array = "int *items[ROWS * COLS];"
+        for fields in (f"int lost[3]; {array}", f"{array} int lost[3];"):
+            with self.subTest(fields=fields):
+                plan = self.row_plan(fields, 60)
+                self.assertIn("#define ROWS 4", plan["headers"]["src/usa/game/example.h"])
+                self.assertTrue(plan["layout_errors"])
+
+    def test_changed_row_count_names_the_other_header_and_type(self):
+        (self.root / "include/game/other.h").write_text(
+            '#include "example.h"\ntypedef struct { int n[ROWS]; int tail; } Other;\n')
+        plan = self.row_plan("int *items[ROWS * COLS];", 48)
+        self.assertIn("#define ROWS 3", plan["headers"]["src/usa/game/example.h"])
+        for label in ("example.h State", "other.h Other"):
+            self.assertTrue(any(label in n and "ROWS" in n for n in plan["layouts"]), label)
+
+    def test_unmapped_externs_and_whole_groups_are_named_in_both_reports(self):
+        eur = region("eur", [("Gone", 0, code(1)), ("Kept", 0, code(5, 6))], extra=[("queue", BASE + 64)])
+        header = ("extern void Gone(int), Kept(int);\nextern int queue;\n"
+                  "extern int first, second[sizeof(queue)];\nextern void (*hook)(int a[queue]);\n")
+        (self.root / "include/game/another.h").write_text("extern void Gone(int);\n")
+        plan = self.plan(eur, region("usa", [("Kept", 0, code(5, 6))]), header)
+        report = self.root / "out.json"
+        with mock.patch.object(rs, "make_plan", return_value=plan), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(rs.main(["--version", "usa", "--report", str(report)]), 0)
+        rows = [r["message"] for r in json.loads(report.read_text()) if r.get("kind") == "omitted"]
+        for lines in (out.getvalue().splitlines(), rows):
+            for name in ("Gone", "queue", "first", "second", "hook"):
+                self.assertTrue(any("example.h" in line and name in line for line in lines), name)
+            self.assertTrue(any("another.h" in line and "Gone" in line for line in lines))
+            self.assertFalse(any("example.h" in line and "Kept" in line for line in lines))
+
+    def test_omissions_follow_sources_and_exclude_unwritten_headers(self):
+        path = "src/main/run.c"
+        (self.root / path).parent.mkdir(parents=True)
+        (self.root / path).write_text("extern int lost;\nvoid Run(void) {}\n")
+        own = self.root / "src/usa/game/example.h"
+        own.parent.mkdir(parents=True)
+        own.write_text(f"/* {rs.OWN_HEADER} */\n")
+        functions = [("Run", 0, code(5, 6))]
+        eur = region("eur", functions, extra=[("lost", BASE + 64)],
+                     units={path: ("main", {".text": (BASE, BASE + 24)})})
+        (self.root / "include/game/example.h").write_text("extern int lost;\n")
+        plan = TestPlan.plan(self, self.root, eur, region("usa", functions), lambda *args: "compile error")
+        self.assertTrue(any("run.c" in n and "lost" in n for n in plan["omitted"]))
+        self.assertNotIn("example.h", str(plan["omitted"]))
+
+    def test_every_omission_and_shared_name_in_both_reports(self):
+        lib = self.root / "libs/lib/include/shared.h"
+        lib.parent.mkdir(parents=True)
+        lib.write_text("void Missing(void);\n")
+        eur = region("eur", [("Draw", 0, code(1)), ("Missing", 0, code(2))])
+        plan = self.plan(eur, region("usa", [("Draw", 0, code(10))]),
+                         "void Draw(int);\n#define DO(x) Draw(x)\n#define SHOW() DO(1)\n")
+        report = self.root / "out.json"
+        with mock.patch.object(rs, "make_plan", return_value=plan), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(rs.main(["--version", "usa", "--report", str(report)]), 0)
+        for text in (out.getvalue(), report.read_text(encoding="utf-8")):
+            for name, path in (("Draw", "example.h"), ("DO", "example.h"), ("SHOW", "example.h"),
+                               ("Missing", "shared.h")):
+                self.assertTrue(any(name in line and path in line for line in text.splitlines()), name)
+
+    def test_complex_prototypes_and_inline_dependencies(self):
+        for proto in ("typedef void Proc(int);\nProc Draw;", "void (*Draw(int))(void);",
+                      "__attribute__((weak)) void Draw(int);", "extern void\nDraw(int);"):
+            with self.subTest(proto=proto):
+                h = {"a.h": proto + "\nstatic inline void Twice(void) { Draw(1); }\n"}
+                held, notes = rs.hold_prototypes(region("usa", [("Draw", 0, code(1))]), h, set())
+                self.assertIn("Draw", str(held))
+                self.assertNotIn("Draw", h["a.h"])
+                self.assertIn("Twice", str(notes))
+
+    def test_pointer_typedef_never_turns_a_builtin_type_into_a_function_type(self):
+        text = "typedef unsigned int (*Handler)(int);\nstruct S {\n    int value;\n};\n"
+        headers = {"h": text}
+        held, _ = rs.hold_prototypes(region("usa", []), headers, set())
+        self.assertEqual(held, {})
+        self.assertEqual(headers["h"], text)
+
+    def test_occupied_library_path_ignores_case(self):
+        usa = region("usa", [], units={"libs/lib/Half.c": ("main", {".text": (BASE, BASE+8)})})
+        path = "libs/lib/half.c"
+        port = rs.Port(path, "main", 8, path, {".text": (BASE+8, BASE+16)})
+        self.assertFalse(rs.settle_ranges(self.root, [port], usa, {}))
+
+    def test_header_loses_a_conflicting_signature_even_when_the_function_is_proven(self):
+        files = {"a.c": "int Read(int n) { return n; }\n", "h.h": "int Read(int n, int mode);\n"}
+        held = rs.signature_conflicts(files)[0]
+        self.assertEqual(held, {"Read"})
+        self.assertFalse(rs.signature_conflicts(files | {"h.h": "int Read(int value);\n"})[0])
+
+    def test_held_function_passed_as_a_callback_gets_one_private_declaration(self):
+        headers = {"src/usa/main/a.h": "void Done(void *arg);\n"}
+        port = rs.Port("src/main/a.c", "main", 8, "src/usa/main/a.c",
+                       text='#include "a.h"\nvoid f(void) { Start(1, Done, 2); }\n')
+        held, _ = rs.hold_prototypes(region("usa", [("Done", 0, code(1))]), headers, set())
+        for _ in range(2):
+            rs.restore_declarations(port, held, headers.get)
+        self.assertEqual(port.text.count("extern void Done(void *arg);"), 1)
+
+    def test_only_compiler_tests_need_the_compiler(self):
+        import runpy
+        with mock.patch.object(Path, "is_file", return_value=False):
+            classes = runpy.run_path(__file__)
+        self.assertTrue(getattr(classes["TestCompiler"], "__unittest_skip__", False))
+        self.assertFalse(getattr(classes["TestTable"], "__unittest_skip__", False))
+
+    def test_table_dispute_removes_rename_and_prototype(self):
+        eur = region("eur", [("Draw", 0, code(1)), ("Other", 0, code(10))])
+        usa = region("usa", [("func_02100000", 0, code(1)), ("func_02100008", 0, code(10))])
+        table = {("main", BASE): (("main", BASE + 8), "callers")}
+        plan = self.plan(eur, usa, "int Draw(void);\n", table)
+        self.assertEqual(plan["odds"], ["Draw"])
+        self.assertNotIn("Draw", plan["renames"].values())
+        self.assertNotIn("Draw", plan["headers"]["src/usa/game/example.h"])
+
+    def test_linker_word_identity_before_rename(self):
+        eur = region("eur", [("Draw", 0, code(1))])
+        usa = region("usa", [("func_02100000", 0, code(1))])
+        eur.consts = {"main": {BASE + 4: "START"}}
+        usa.consts = {"main": {BASE + 4: "END"}}
+        self.assertEqual(self.plan(eur, usa)["renames"], {})
+        self.assertFalse(rs.map_addresses(eur, usa)[1])
+
+    def test_registered_library_cannot_take_a_second_range(self):
+        path = "libs/lib/Half.c"
+        usa = region("usa", [], units={path: ("main", {".text": (BASE, BASE+8)})})
+        port = rs.Port(path, "main", 8, path, {".text": (BASE+8, BASE+16)})
+        self.assertEqual(rs.settle_ranges(self.root, [port], usa, {}), [])
+        self.assertTrue(port.problems)
+
+    def test_list_uses_the_actual_map_for_the_wrapper_and_its_callers(self):
+        unit = "src/main/wrapper.c"
+        refs = [(BASE+4, "arm_call", BASE+8)]
+        eur = region("eur", [("Call", 0, code(1)), ("Short", 0, code(3))], refs,
+                     units={unit: ("main", {".text": (BASE+8, BASE+16)})})
+        usa = region("usa", [("Call", 0, code(1)), ("Long", 0, code(4, 12))], refs)
+        plan = self.plan(eur, usa)
+        report = self.root / "left.json"
+        with mock.patch.object(rs, "make_plan", return_value=plan):
+            self.assertEqual(rs.main(["--version", "usa", "--report", str(report)]), 0)
+        [row] = json.loads(report.read_text(encoding="utf-8"))
+        self.assertEqual(row.get("partner"), "Long")
+        self.assertIn("size", row["reason"])
+        self.assertEqual(rs.reference_changes(plan["names"], ("main", BASE), ("main", BASE), 8), [])
+
+    def test_unknown_confidence_cannot_add_or_veto_a_pair(self):
+        a, b = ("main", BASE), ("main", BASE+8)
+        for confidence in ("typo", "", "Callers", "proven", "callers"):
+            accepted = confidence in ("callers", "proven")
+            self.assertEqual(TestTable().fill((BASE, BASE+8, confidence))[0], {a: b} if accepted else {})
+            self.assertEqual(TestTable().fill((BASE, BASE+8, confidence), mapping={a: a})[0],
+                             {} if accepted else {a: a})
 
 
 @unittest.skipUnless((rs.ROOT / "tools/mwccarm/2.0/sp1p5/mwccarm.exe").is_file()
@@ -1784,8 +2524,9 @@ class TestWrite(unittest.TestCase):
         line = "usa\tsrc/usa/main/func_02100008.s\twrong-target\t.text+0x4 original ABS32 data_02200000+0x0\n"
         files = {"config/usa/arm9/symbols.txt": ("func_02100008 kind:function(arm,size=0x8) addr:0x02100008\n",
                                                  "Text_Draw kind:function(arm,size=0x8) addr:0x02100008\n"),
-                 "config/usa/proven_objects.txt": ("main\tdata_02200000\t0x02200000\t0x02200008\tfunc_02100008 clears it\n",
-                                                   "main\tdata_02200000\t0x02200000\t0x02200008\tText_Draw clears it\n"),
+                 "config/usa/proven_objects.txt":
+                     ("main\tdata_02200000\t0x02200000\t0x02200008\tfunc_02100008 clears it\n",
+                      "main\tdata_02200000\t0x02200000\t0x02200008\tText_Draw clears it\n"),
                  "src/usa/main/func_02100008.s": ("func_02100008:\n", "Text_Draw:\n"),
                  "src/main/func_02100008.c": ("func_02100008\n", "func_02100008\n"),
                  "tools/reference_baseline.txt": (line, line)}
@@ -2014,7 +2755,8 @@ class TestEntries(unittest.TestCase):
 
     def test_a_bss_listing_is_cut_around_the_new_owner(self):
         listing = "; note\n\n        .bss\n\n" + "".join(
-            f"        .global data_{a:08x}\ndata_{a:08x}:\n        .space 0x4\n" for a in range(0x02200000, 0x02200010, 4))
+            f"        .global data_{a:08x}\ndata_{a:08x}:\n        .space 0x4\n"
+            for a in range(0x02200000, 0x02200010, 4))
         start = 0x02200000
         left = rs.cut_bss(listing, start, start + 0x10, [(start + 4, start + 8)])
         self.assertEqual([(a - start, b - start) for a, b, _ in left], [(0, 4), (8, 16)])

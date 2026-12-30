@@ -1,0 +1,16 @@
+#include "../game/ov020_slot_stats.h"
+#include "../game/ov020_player.h"
+
+int func_ov020_021c1e8c(int player, u32 arg1, int arg2) {
+    int slot;
+    int count = 0;
+
+    for (slot = 0; slot < 5; slot++) {
+        if (Ov020_GetSlot(player, slot)->card.id != 0 &&
+                Ov020_IsCardActiveAt(player, slot, arg1) != 0 &&
+                arg2 == Ov020_GetSlot(player, slot)->battlePosition) {
+            count++;
+        }
+    }
+    return count;
+}

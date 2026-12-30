@@ -1,0 +1,19 @@
+#ifndef GAME_SOUND_HANDLE_H_
+#define GAME_SOUND_HANDLE_H_
+
+struct SndSeqPlayer;
+typedef struct SndHandle {
+    struct SndSeqPlayer *player;
+} SndHandle;
+
+typedef struct WaveChannel {
+    unsigned int channel;
+    int unk4;
+    int active;
+    int commandFinished;
+    unsigned int commandTag;
+} WaveChannel;
+
+extern int NNS_SndWaveOutIsPlaying(WaveChannel *output);
+
+#endif

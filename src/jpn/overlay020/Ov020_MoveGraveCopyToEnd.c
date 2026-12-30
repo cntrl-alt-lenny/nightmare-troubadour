@@ -1,0 +1,38 @@
+#include "../game/ov020_player_fields.h"
+#include "../game/ov020_duel.h"
+#include "../game/ov020_piles.h"
+
+#define PLAYER_AT(offset) ((Ov020Player *)((char *)&gOv020_Duel + (offset)))
+
+/* Moves the card with this copy number to the end of the player's Grave. Those above it move
+ * down one. */
+void Ov020_MoveGraveCopyToEnd(int player, int copy) {
+    Ov020CardWord *card;
+    int i;
+    Ov020Player *row;
+    int offset = (player & 1) * (int)sizeof(Ov020Player);
+    u32 count = gOv020_Duel_GraveCount[player & 1].value;
+
+    i = count - 1;
+    if (i >= 0) {
+        row = &gOv020_Duel.players[player & 1];
+        card = &row->grave[i];
+        do {
+            if (copy == card->index * 2 + card->player) {
+                /* The entry just past the Grave holds the card while the others move. */
+                Ov020_SwapCardWords(PLAYER_AT(offset)->grave + i,
+                        PLAYER_AT(offset)->grave + count);
+                /* The second graveCount load needs the original byte offset to match. */
+                if ((u32)i < *(u32 *)((char *)gOv020_Duel_GraveCount + offset)) {
+                    do {
+                        Ov020_CopyCardWord(&row->grave[i], &PLAYER_AT((u32)offset)->grave[i + 1]);
+                        i++;
+                    } while ((u32)i < PLAYER_AT((u32)offset)->graveCount);
+                }
+                return;
+            }
+            card--;
+            i--;
+        } while (i >= 0);
+    }
+}

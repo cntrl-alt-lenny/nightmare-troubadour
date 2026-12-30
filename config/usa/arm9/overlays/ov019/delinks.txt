@@ -2,3 +2,39 @@
     .ctor       start:0x02276d58 end:0x02276d58 kind:rodata align:4
     .data       start:0x02276d60 end:0x02276ea0 kind:data align:32
     .bss        start:0x02276ea0 end:0x02277020 kind:bss align:32
+
+src/usa/overlay019/func_ov019_022752e0.c:
+    complete
+    .text start:0x022752e0 end:0x02275340
+
+src/usa/overlay019/func_ov019_02276724.c:
+    complete
+    .text start:0x02276724 end:0x022768a0
+
+src/usa/overlay019/func_ov019_022768a0.c:
+    complete
+    .text start:0x022768a0 end:0x0227697c
+
+src/usa/overlay019/func_ov019_0227697c.c:
+    complete
+    .text start:0x0227697c end:0x02276ab4
+
+src/usa/overlay019/func_ov019_02276ab4.c:
+    complete
+    .text start:0x02276ab4 end:0x02276b38
+
+src/usa/overlay019/func_ov019_02276b38.c:
+    complete
+    .text start:0x02276b38 end:0x02276bac
+
+src/usa/overlay019/func_ov019_02276bac.c:
+    complete
+    .text start:0x02276bac end:0x02276c38
+
+src/usa/overlay019/func_ov019_02276c38.c:
+    complete
+    .text start:0x02276c38 end:0x02276d1c
+
+src/usa/overlay019/func_ov019_02276d1c.c:
+    complete
+    .text start:0x02276d1c end:0x02276d58
