@@ -10,16 +10,19 @@ Add what this game teaches, with a function that shows it, and correct what prov
 
 Which file name picks which compiler is in [`tools/compilers.py`](../tools/compilers.py).
 
+What this game's own compiler wants, each with a tested example, is in [`compiler-map.md`](compiler-map.md#quirks).
+This file is wider: it covers later compilers too, which this game has not needed so far.
+
 ## Picking the tier
 
 ### Two-step epilogue: `pop {regs, lr}; bx lr`
 
 - **See:** the body matches but the return is `pop {..., pc}` where the target
   has `pop {..., lr}` then `bx lr`.
-- **Cause:** only mwcc 1.2/sp2p3 and earlier emit the two-step return. No flag
+- **Cause:** only mwcc 1.2 up to sp2p3 emits the two-step return. No flag
   or pragma makes 2.0 do it (`-O0` does, but also spills arguments).
 - **Do:** use such a compiler. In this game it is the default.
-- **Tier:** 1.2/sp2p3.
+- **Tier:** 1.2/base, the default.
 
 ### `push` without r3 plus `sub sp, #4`, returning `pop {..., pc}`
 
@@ -28,7 +31,7 @@ Which file name picks which compiler is in [`tools/compilers.py`](../tools/compi
 - **Cause:** that prologue with a one-step return is 1.2/sp3 and 1.2/sp4 only.
 - **Do:** rename to `.legacy_sp3.c`. Classify by the epilogue first:
   `sub sp, #4` appears in both 1.2 tiers and is sometimes absent from
-  either, so only the pop shape tells sp2p3 from the later two.
+  either, so only the pop shape tells 1.2/base from the later two.
 - **Tier:** 1.2/sp4.
 
 ### Thumb switch: `add r0, pc; bx r0`
@@ -48,7 +51,7 @@ Which file name picks which compiler is in [`tools/compilers.py`](../tools/compi
   rewrites `ands; bne` as `tst; bne` and uses `mvn` where flat thunks had
   `sub`.
 - **Do:** try the same body on 1.2 before reshaping the C.
-- **Tier:** 2.0 (the fix is 1.2/sp2p3).
+- **Tier:** 2.0 (the fix is 1.2/base).
 
 ### One word too long on 2.0/sp1p5
 
