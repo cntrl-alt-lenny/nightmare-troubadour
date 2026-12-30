@@ -32,6 +32,18 @@ src/overlay000/Ov000_WriteScreenWindow.c:
     complete
     .text start:0x021b7f4c end:0x021b81b4
 
+src/overlay000/func_ov000_021b9c94.c:
+    complete
+    .text start:0x021b9c94 end:0x021b9d3c
+
+src/overlay000/func_ov000_021b9f58.c:
+    complete
+    .text start:0x021b9f58 end:0x021b9fdc
+
+src/overlay000/func_ov000_021ba118.c:
+    complete
+    .text start:0x021ba118 end:0x021ba1c8
+
 src/overlay000/func_ov000_021ba390.c:
     complete
     .text start:0x021ba390 end:0x021ba398
