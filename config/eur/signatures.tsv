@@ -8,6 +8,7 @@ AllocSeqPlayer	1	value	proven proven	rp
 AllocatorAllocForExpHeap	2	?	proven unknown	p1
 AllocatorFreeForExpHeap	2	?	proven unknown	p1 p2
 ApplyCurrentAnimResult_	1	void	proven likely	p1 max=1
+Archive_MountImage	3	value	proven proven	p1 p2 p3 max=3
 Archive_Unmount	1	value	proven proven	p1 max=3
 AutoloadCallback	0	void	likely likely	
 BeginSleep_nns_snd_main	?	?	unknown unknown	
@@ -22,10 +23,15 @@ CARD_IsEnabled	0	value	likely proven	max=1
 CARD_LockRom	1	?	proven unknown	max=1
 CARD_UnlockRom	1	?	proven unknown	max=1
 CARDi_LockResource	2	?	proven unknown	
+CARDi_OnFifoRecv	3	void	proven likely	
 CARDi_PulledOutCallback	2	?	proven unknown	
+CARDi_ReadCard	1	?	proven unknown	p1
+CARDi_ReadFromCache	1	value	proven proven	p1 max=3
 CARDi_ReadRom	7	?	proven unknown	
+CARDi_SetCardDma	0	?	likely unknown	max=1
 CARDi_SetRomOp	2	?	proven unknown	max=2
 CARDi_UnlockResource	2	?	proven unknown	max=2
+CARDi_WaitAsync	0	value	likely proven	
 CTRDG_TerminateForPulledOut	0	?	likely unknown	
 CTRDGi_CallbackForInitModuleInfo	2	?	proven unknown	
 CTRDGi_ChangeLatestAccessCycle	1	?	proven unknown	p1 max=1
@@ -42,6 +48,7 @@ Card_GetAttributeName	1	value	proven proven	rp max=1
 Card_GetData	1	value	proven proven	rp
 Card_GetDefence	1	value	proven proven	max=1
 Card_GetDefenceOrUnknown	1	value	proven proven	max=1
+Card_GetFlipKind	1	value	proven proven	max=1
 Card_GetFrame	1	value	proven proven	max=1
 Card_GetIcon	1	value	proven proven	max=1
 Card_GetIconName	1	value	proven proven	rp max=1
@@ -54,24 +61,27 @@ Card_GetName	1	value	proven proven	rp max=1
 Card_GetPack	1	value	proven proven	max=1
 Card_GetRarity	1	value	proven proven	max=1
 Card_GetSortOrder	1	value	proven proven	max=1
+Card_GetSpellCounterLimit	1	value	proven proven	max=1
 Card_GetType	1	value	proven proven	max=1
 Card_GetTypeName	1	value	proven proven	max=1
 Card_HasSameName	2	value	proven proven	max=2
 Card_HasToonName	1	value	proven proven	
+Card_IsArchfiend	1	value	proven proven	max=1
 Card_IsEffectMonster	1	value	proven proven	max=1
-Card_IsFusion	1	value	proven proven	
+Card_IsFusion	1	value	proven proven	max=1
 Card_IsGravekeeper	1	value	proven proven	max=1
 Card_IsMonster	1	value	proven proven	max=1
 Card_IsNegationException12D3Or147E	1	value	proven proven	max=1
 Card_IsNinja	1	value	proven proven	max=1
 Card_IsPlacedByEffectOnly	1	value	proven proven	max=1
 Card_IsResponseTargetFor12DA	1	value	proven proven	max=2
-Card_IsRitualMonster	1	value	proven proven	max=1
+Card_IsRitualMonster	1	value	proven proven	
+Card_IsSpecialSummonOnly	1	value	proven proven	max=1
 Card_IsSpirit	1	value	proven proven	max=1
 Card_IsToken	1	value	proven proven	max=1
 Card_IsToon	1	value	proven proven	max=1
 Card_IsUnion	1	value	proven proven	max=1
-Card_LoadSmallPicture	1	value	proven proven	rp
+Card_IsUsableByEitherPlayer	1	value	proven proven	max=1
 Cartridge_CheckIdentity	0	value	likely proven	max=3
 Cartridge_GetNonOptionBit	0	value	likely proven	max=1
 Cartridge_InitLock	0	?	likely unknown	
@@ -111,17 +121,22 @@ FS_GetOverlayFileID	2	void	proven likely	p1 p2 max=2
 FS_Init	1	void	proven likely	max=1
 FS_InitArchive	1	?	proven unknown	p1 max=1
 FS_InitFile	1	void	proven likely	p1 max=1
+FS_LoadArchive	8	value	proven proven	p1
 FS_LoadArchiveTables	3	value	proven proven	p1
 FS_LoadOverlayInfo	3	value	proven proven	p1
 FS_OpenFile	2	value	proven proven	p1 p2 max=2
+FS_OpenFileDirect	5	value	proven proven	p1
 FS_OpenFileFast	3	value	proven proven	p1 p2 max=3
+FS_ReadFile	3	value	proven proven	p1 max=3
 FS_RegisterArchiveName	3	value	proven proven	p1 max=3
 FS_ReleaseArchiveName	1	?	proven unknown	p1 max=1
 FS_ResumeArchive	1	value	proven proven	p1 max=2
+FS_SeekFile	3	value	proven proven	p1 max=3
 FS_SetArchiveProc	3	void	proven likely	p1 max=3
 FS_SetDefaultDMA	1	value	proven proven	max=2
 FS_StartOverlay	1	?	proven unknown	p1 max=1
 FS_StopOverlay	1	value	proven proven	max=1
+FS_SuspendArchive	2	value	proven proven	p1 p2 max=2
 FS_TryLoadTable	2	value	proven proven	max=2
 FS_UnloadArchive	1	value	proven proven	p1
 FS_UnloadOverlay	2	value	proven proven	max=2
@@ -133,13 +148,19 @@ FSi_ExecuteSyncCommand	1	value	proven proven	p1 max=1
 FSi_FindPath	4	value	proven proven	p1 p2 p4
 FSi_GetOverlayBinarySize	1	value	proven proven	p1 max=1
 FSi_GetPackedName	2	value	proven proven	max=3
+FSi_LoadOverlayInfoCore	8	value	proven proven	p1
 FSi_NextCommand	1	value	proven proven	p1 rp max=1
+FSi_ReadFileCore	4	value	proven proven	p1
+FSi_ReadMemCallback	4	value	proven proven	p1 p2
 FSi_ReadMemoryCore	4	value	proven proven	p2 p3
 FSi_ReadRomCallback	4	value	proven proven	
 FSi_ReleaseCommand	2	?	proven unknown	p1 max=2
 FSi_RomArchiveProc	2	value	proven proven	
+FSi_SeekDirDirect	2	?	proven unknown	p1 max=2
 FSi_SendCommand	2	value	proven proven	p1
+FSi_StrNICmp	3	value	proven proven	p2 max=3
 FSi_TranslateCommand	2	value	proven proven	p1 max=2
+FSi_WriteMemCallback	4	value	proven proven	p1 p2
 FX_Atan2Idx	2	value	proven proven	max=2
 FX_DivAsync	2	void	proven likely	max=2
 FX_GetDivResult	0	value	likely proven	max=1
@@ -147,7 +168,7 @@ FX_GetDivResultFx64c	0	value64	likely proven	max=2
 FX_GetSqrtResult	0	value	likely proven	
 FX_InvAsync	1	void	proven likely	
 FX_Sqrt	1	value	proven proven	
-File_Exists	1	value	proven proven	p1 max=1
+FatDisposeCallback	3	?	proven unknown	p3
 FindContainHeap	2	value	proven proven	p1 rp max=2
 FindListContainHeap	1	value	proven proven	rp max=2
 ForceStopSeq	1	?	proven unknown	p1 max=1
@@ -155,6 +176,10 @@ ForceStopStrm	1	?	proven unknown	p1
 FreeCommandBuffer	1	?	proven unknown	max=1
 FreeHead	1	?	proven unknown	p1
 FreeTail	1	?	proven unknown	p1
+Fs_BuildPath	1	value	proven proven	p1
+Fs_FindPathComponents	1	value	proven proven	p1
+Fs_HandleRead	1	?	proven unknown	p1
+Fs_HandleWrite	1	?	proven unknown	p1
 Fs_InitRomArchive	1	?	proven unknown	
 Fs_OpenDirectoryByPath	2	value	proven proven	p1 p2 max=2
 Fs_OpenDirectoryByRecord	2	value	proven proven	p1 p2 max=2
@@ -309,6 +334,7 @@ Heap_TrimUnusedTail	1	value	proven proven	p1 max=1
 HuffUnCompReadByCallback	?	?	unknown unknown	
 IC_InvalidateAll	0	?	likely unknown	max=1
 IC_InvalidateRange	2	?	proven unknown	max=2
+InfoDisposeCallback	3	?	proven unknown	p3
 InitExpHeap	3	value	proven proven	p1 rp
 InitFrameHeap	3	value	proven proven	p1
 InitHeap	2	value	proven proven	p1 max=2
@@ -465,16 +491,21 @@ NNS_SndAllocAlarm	0	value	likely proven	max=2
 NNS_SndArcGetBankInfo	1	value	proven proven	rp max=1
 NNS_SndArcGetCurrent	0	value	likely proven	rp max=1
 NNS_SndArcGetFileAddress	1	value	proven proven	rp max=1
+NNS_SndArcGetFileID	1	void	proven likely	p1 max=1
+NNS_SndArcGetFileOffset	1	value	proven proven	
 NNS_SndArcGetFileSize	1	value	proven proven	max=1
 NNS_SndArcGetGroupInfo	1	value	proven proven	rp
 NNS_SndArcGetSeqArcInfo	1	value	proven proven	rp
 NNS_SndArcGetSeqInfo	1	value	proven proven	rp
+NNS_SndArcGetStrmInfo	1	value	proven proven	rp
 NNS_SndArcGetWaveArcInfo	1	value	proven proven	rp max=1
+NNS_SndArcInit	4	?	proven unknown	p1 p2 p3
 NNS_SndArcPlayerStartSeqArcEx	6	value	proven proven	p1
 NNS_SndArcPlayerStartSeqEx	5	value	proven proven	p1
 NNS_SndArcReadFile	4	value	proven proven	
 NNS_SndArcSetCurrent	1	value	proven proven	max=1
 NNS_SndArcSetFileAddress	2	?	proven unknown	max=2
+NNS_SndArcSetup	3	value	proven proven	p1 p2
 NNS_SndFreeAlarm	1	?	proven unknown	max=1
 NNS_SndHandleReleaseSeq	1	void	proven likely	p1 max=1
 NNS_SndHeapAlloc	5	value	proven proven	p1 rp
@@ -564,6 +595,7 @@ OS_CreateAlarm	1	void	proven likely	p1
 OS_DisableInterrupts_IrqAndFiq	0	value	likely proven	
 OS_DisableIrq	0	value	likely proven	max=1
 OS_DisableIrqMask	1	value	proven proven	max=1
+OS_EnableInterrupts	0	value	likely proven	max=3
 OS_EnableIrqMask	1	value	proven proven	max=1
 OS_GetArenaHi	1	value	proven proven	max=1
 OS_GetArenaLo	1	value	proven proven	max=1
@@ -576,10 +608,12 @@ OS_GiveWramToArm7AndStopDma0	0	?	likely unknown	max=1
 OS_Halt	0	?	likely unknown	max=1
 OS_HaltForever	0	?	likely unknown	max=1
 OS_InitArena	0	?	likely unknown	
+OS_InitMutex	1	void	proven likely	p1 max=1
 OS_InitReset	0	?	likely unknown	max=1
 OS_InitTick	0	?	likely unknown	max=1
 OS_InitVAlarm	0	?	likely unknown	max=1
 OS_IsRunOnEmulator	0	value	likely proven	max=1
+OS_JamMessage	3	value	proven proven	p1 max=3
 OS_LockMutex	1	?	proven unknown	p1 max=1
 OS_ReadOwnerOfLockWord	1	value	proven proven	p1 max=1
 OS_ReceiveMessage	3	value	proven proven	p1 p2 max=3
@@ -588,15 +622,21 @@ OS_ResetSystem	1	?	proven unknown	max=1
 OS_RestoreInterrupts_IrqAndFiq	1	value	proven proven	max=2
 OS_RestoreIrq	1	value	proven proven	max=1
 OS_SPrintf	2	?	proven unknown	p2 dots max=2
+OS_SelectThread	0	value	likely proven	max=1
+OS_SendMessage	3	value	proven proven	p1 p2 max=3
 OS_SetAlarm	5	?	proven unknown	p1
 OS_SetArenaHi	2	?	proven unknown	max=2
 OS_SetArenaLo	2	?	proven unknown	max=2
 OS_SetIrqFunction	2	?	proven unknown	max=2
 OS_SetIrqMask	1	value	proven proven	max=1
+OS_SetSwitchThreadCallback	1	value	proven proven	
+OS_SetThreadPriority	2	value	proven proven	p1
 OS_SetWramAllocation	1	void	proven likely	
+OS_SleepThread	1	?	proven unknown	p1 max=1
 OS_SpinWait	1	?	proven unknown	max=1
 OS_TryLockCartridge	1	value	proven proven	max=1
 OS_UnlockMutex	1	?	proven unknown	p1 max=1
+OS_WakeupThread	1	?	proven unknown	p1 max=1
 OS_WakeupThreadDirect	1	?	proven unknown	p1 max=1
 OSi_AlarmHandler	?	?	unknown unknown	
 OSi_AllocateCardBus	?	?	unknown unknown	
@@ -604,15 +644,19 @@ OSi_AllocateCartridgeBus	?	?	unknown unknown
 OSi_ArrangeTimer	0	?	likely unknown	
 OSi_CommonCallback	2	?	proven unknown	
 OSi_CountUpTick	?	?	unknown unknown	
+OSi_DequeueItem	2	void	proven likely	p1 p2 max=2
 OSi_DoResetSystem	0	?	likely unknown	max=1
 OSi_DoTryLockByWord	4	value	proven proven	p2
 OSi_DoUnlockByWord	4	value	proven proven	p2
+OSi_EnqueueTail	2	void	proven likely	p1 p2 max=3
 OSi_EnterDmaCallback	3	?	proven unknown	max=3
 OSi_EnterTimerCallback	3	?	proven unknown	
 OSi_FreeCardBus	?	?	unknown unknown	
 OSi_FreeCartridgeBus	?	?	unknown unknown	
+OSi_IdleThreadProc	?	?	unknown unknown	
 OSi_InitVramExclusive	0	?	likely unknown	max=1
 OSi_InsertAlarm	3	?	proven unknown	p1
+OSi_InsertThreadToList	1	void	proven likely	p1 max=2
 OSi_IrqHandlerDma0	?	?	unknown unknown	
 OSi_IrqHandlerDma1	?	?	unknown unknown	
 OSi_IrqHandlerDma2	?	?	unknown unknown	
@@ -624,6 +668,7 @@ OSi_IrqHandlerTimer3	?	?	unknown unknown
 OSi_PostIrqEvent	1	?	proven unknown	
 OSi_ReadCardRom32	3	?	proven unknown	max=3
 OSi_ReloadRomData	0	?	likely unknown	
+OSi_RemoveThreadFromList	1	?	proven unknown	p1 max=1
 OSi_RescheduleThread	0	?	likely unknown	max=1
 OSi_SendToPxi	1	?	proven unknown	max=2
 OSi_SetTimer	1	?	proven unknown	p1
@@ -677,19 +722,32 @@ Ov000_UpdateScreens	0	?	likely unknown	max=1
 Ov000_WriteScreenWindow	4	void	proven likely	
 Ov013_FinishLogos	?	value	unknown proven	
 Ov013_LoadPictures	1	?	proven unknown	
+Ov013_RunLogoScene	?	value	unknown proven	
 Ov013_ShowFirstPictures	?	value	unknown proven	
 Ov013_UpdateLogos	?	value	unknown proven	
+Ov020_ActivatePlayerRequest	0	?	likely unknown	max=1
+Ov020_ActivateSelectedHandMonster	1	?	proven unknown	max=1
 Ov020_AddTarget	3	void	proven likely	p1 max=3
+Ov020_AddToCardList	3	?	proven unknown	max=3
 Ov020_AddToDuelRecord	2	void	proven likely	max=2
+Ov020_AddToExtraDeck	2	?	proven unknown	p2 max=2
+Ov020_AddToHand	2	?	proven unknown	p2 max=2
+Ov020_AddToRemoved	2	?	proven unknown	p1
 Ov020_AdjustLinkMessageBalance	2	void	proven likely	max=2
 Ov020_AdvanceStoredCommandStub	0	void	likely likely	max=1
+Ov020_AiAcceptsEquipOnStrongMonster	2	value	proven proven	p1
 Ov020_AiAcceptsFieldDuplicate	1	value	proven proven	p1
+Ov020_AiCanAffordChainEnergy	1	value	proven proven	max=1
+Ov020_AiCanBeatAttackerInDefense	1	value	proven proven	p1
+Ov020_AiCanBeatMonsterAfterPositionChange	1	value	proven proven	p1
+Ov020_AiCanEvadeTargetBySetting	2	value	proven proven	p1 p2
 Ov020_AiCanRespondWithOwnTarget	2	value	proven proven	p1 p2
 Ov020_AiCanTributeSlot	4	value	proven proven	
 Ov020_AiChooseDifferentEffectMonster	1	value	proven proven	p1
 Ov020_AiChooseHandMonsterPosition	4	value	proven proven	
 Ov020_AiChooseOneListCard	3	value	proven proven	max=3
 Ov020_AiChooseRandomFittingTarget	2	value	proven proven	p1 max=2
+Ov020_AiChooseWorthwhileRevival	1	value	proven proven	p1
 Ov020_AiCompareBoards	1	value	proven proven	max=1
 Ov020_AiCountPriorityMonsterTargets	3	value	proven proven	p1 max=3
 Ov020_AiFindExchangeCard	1	value	proven proven	
@@ -697,19 +755,25 @@ Ov020_AiFindFallbackTribute	2	value	proven proven
 Ov020_AiFindPreferredTribute	2	value	proven proven	max=2
 Ov020_AiFindUnselectedCardById	1	value	proven proven	max=1
 Ov020_AiFindUnselectedCardByOwnerAndId	2	value	proven proven	max=2
+Ov020_AiGetHighestAttackAndDefense	4	?	proven unknown	p2 p3
 Ov020_AiGetTargetMask	1	value	proven proven	
 Ov020_AiGetTributeMask	2	value	proven proven	
 Ov020_AiHasCardInHandOrField	2	value	proven proven	max=2
 Ov020_AiHasDiscardCandidate	1	value	proven proven	
 Ov020_AiHasEquipTargetWithAtLeast1300Attack	2	value	proven proven	p1 max=2
-Ov020_AiHasEventCardAttackAtLeast1200	1	value	proven proven	p1
+Ov020_AiHasFaceDownFlipMonster	1	value	proven proven	p1
+Ov020_AiHasFittingBorrowedMonster	1	value	proven proven	p1
 Ov020_AiHasFittingOpposingSlot	1	value	proven proven	p1
 Ov020_AiHasFittingOwnSlot	1	value	proven proven	p1
+Ov020_AiHasFlipTargetAfterPlacement	1	value	proven proven	p1
 Ov020_AiHasNoFittingOwnSlot	1	value	proven proven	p1
+Ov020_AiHasOwnControlledMonsterTarget	2	value	proven proven	p1 p2
+Ov020_AiHasPriorityOpposingBackRow	1	value	proven proven	p1
 Ov020_AiIsBehindOrHasPriorityTarget	1	value	proven proven	p1
 Ov020_AiIsFirstTargetOrBroadThreat	2	value	proven proven	p1 p2 max=2
 Ov020_AiIsListCardSelected	1	value	proven proven	max=1
 Ov020_AiLacksMatchingPlayerEffect	1	value	proven proven	p1
+Ov020_AiNeedsAttackProtection	1	value	proven proven	p1
 Ov020_AiOpponentHasMonsters	1	value	proven proven	p1
 Ov020_AiPickEquipTarget	4	value	proven proven	p1
 Ov020_AiPickFallbackTributeFromMask	3	value	proven proven	max=3
@@ -756,44 +820,97 @@ Ov020_AiRepliesWithTimeMachine	1	value	proven proven	p1
 Ov020_AiRepliesWithTimeSeal	1	value	proven proven	p1
 Ov020_AiRepliesWithTwoProngedAttack	1	value	proven proven	p1
 Ov020_AiRepliesWithUltimateOffering	2	value	proven proven	p1
+Ov020_AiSaveMonsterRows	2	void	proven likely	p1 max=2
+Ov020_AiScoreFaceDownFlipMonster	2	value	proven proven	
+Ov020_AiScoreFaceUpFlipMonster	2	value	proven proven	
+Ov020_AiShouldChangeEquipState	1	value	proven proven	p1
+Ov020_AiShouldClearOpposingMonsters	1	value	proven proven	p1
 Ov020_AiShouldDiscardForRemoval	1	value	proven proven	p1
 Ov020_AiShouldEquipOpposingMonster	1	value	proven proven	p1
 Ov020_AiShouldGainLife	1	?	proven unknown	p1
+Ov020_AiShouldRemoveInsteadOfAttacking	1	value	proven proven	p1
 Ov020_AiShouldRemoveOpposingBackRow	2	value	proven proven	p1 p2
+Ov020_AiShouldReplaceHand	1	value	proven proven	p1
+Ov020_AiShouldRevealSetMonsters	1	value	proven proven	p1
+Ov020_AiShouldTributeForFixedDamage	1	value	proven proven	p1
+Ov020_AiShouldTributeForHalfAttack	1	value	proven proven	p1
+Ov020_AiShouldUseBurnCard	1	value	proven proven	p1
+Ov020_AiUsesALegendaryOcean	1	value	proven proven	p1
+Ov020_AiUsesAmazonArcher	1	value	proven proven	p1
 Ov020_AiUsesBlackIllusionRitual	1	value	proven proven	p1
 Ov020_AiUsesBreakerTheMagicalWarrior	1	value	proven proven	p1
+Ov020_AiUsesBurningLand	1	value	proven proven	p1
 Ov020_AiUsesCallOfTheMummy	1	value	proven proven	p1
+Ov020_AiUsesCard4919	1	value	proven proven	p1
+Ov020_AiUsesCardDestruction	1	value	proven proven	p1
 Ov020_AiUsesCathedralOfNobles	1	value	proven proven	p1
+Ov020_AiUsesChaosEmperorDragonEnvoyOfTheEnd	1	value	proven proven	p1
 Ov020_AiUsesColdWave	1	value	proven proven	p1
+Ov020_AiUsesControlEquip	1	value	proven proven	p1
+Ov020_AiUsesCostDown	1	value	proven proven	p1
+Ov020_AiUsesCreatureSwap	1	value	proven proven	p1
+Ov020_AiUsesCyberStein	1	value	proven proven	p1
+Ov020_AiUsesDarkMagicCurtain	1	value	proven proven	p1
 Ov020_AiUsesEarthquake	1	value	proven proven	p1
 Ov020_AiUsesExcavationOfMageStones	1	value	proven proven	p1
 Ov020_AiUsesExchange	1	value	proven proven	p1
 Ov020_AiUsesFinalDestiny	1	value	proven proven	p1
+Ov020_AiUsesGearGolemTheMovingFortress	1	value	proven proven	p1
+Ov020_AiUsesGiantTrunade	1	value	proven proven	p1
 Ov020_AiUsesGoddessOfWhim	1	value	proven proven	p1
+Ov020_AiUsesGraverobber	1	value	proven proven	p1
 Ov020_AiUsesGroundCollapse	1	value	proven proven	p1
 Ov020_AiUsesHarpiesFeatherDuster	1	value	proven proven	p1
+Ov020_AiUsesHarpiesHuntingGround	1	value	proven proven	p1
+Ov020_AiUsesInfernoFireBlast	1	value	proven proven	p1
+Ov020_AiUsesInfiniteCards	1	value	proven proven	p1
 Ov020_AiUsesInsectBarrier	1	value	proven proven	p1
 Ov020_AiUsesJadeInsectWhistle	1	?	proven unknown	p1
 Ov020_AiUsesJowgenTheSpiritualist	1	value	proven proven	p1
+Ov020_AiUsesLastWill	1	value	proven proven	p1
+Ov020_AiUsesLevelLimitAreaB	2	value	proven proven	p1
+Ov020_AiUsesMakiu	1	value	proven proven	p1
 Ov020_AiUsesMassDriver	1	value	proven proven	p1
+Ov020_AiUsesMegamorph	1	value	proven proven	p1
+Ov020_AiUsesMesmericControl	1	value	proven proven	p1
+Ov020_AiUsesMetalmorph	1	value	proven proven	p1
 Ov020_AiUsesMindControl	1	value	proven proven	p1
+Ov020_AiUsesMonsterReborn	1	value	proven proven	p1
+Ov020_AiUsesMonsterReincarnation	1	value	proven proven	p1
 Ov020_AiUsesMultiplicationOfAnts	1	value	proven proven	p1
 Ov020_AiUsesMysticBox	1	value	proven proven	p1
+Ov020_AiUsesObeliskTheTormentor	1	value	proven proven	p1
+Ov020_AiUsesOverpoweringEye	1	value	proven proven	p1
+Ov020_AiUsesReverseTrap	1	value	proven proven	p1
 Ov020_AiUsesRiryoku	1	value	proven proven	p1
 Ov020_AiUsesShareThePain	1	value	proven proven	p1
 Ov020_AiUsesShieldSword	1	value	proven proven	p1
 Ov020_AiUsesSilentFiend	1	value	proven proven	p1
+Ov020_AiUsesSoulExchange	2	value	proven proven	p1
+Ov020_AiUsesSoulRelease	1	value	proven proven	p1
+Ov020_AiUsesStopDefense	1	value	proven proven	p1
 Ov020_AiUsesTheDarkDoor	1	value	proven proven	p1
+Ov020_AiUsesTheShallowGrave	1	value	proven proven	p1
 Ov020_AiUsesThunderDragon	1	?	proven unknown	p1
 Ov020_AiUsesTimeWizard	1	value	proven proven	p1
+Ov020_AiUsesToonTableOfContents	1	value	proven proven	p1
+Ov020_AiUsesToonWorld	1	value	proven proven	p1
+Ov020_AiUsesTremendousFire	1	value	proven proven	p1
+Ov020_AiUsesTributeDoll	1	value	proven proven	p1
 Ov020_AiUsesValkyrionTheMagnaWarrior	1	value	proven proven	p1
+Ov020_AiUsesWaveMotionCannon	1	value	proven proven	p1
+Ov020_AiUsesWindstormOfEtaqua	1	value	proven proven	p1
+Ov020_AiWantsOpponentForTribute	2	value	proven proven	p1 max=2
 Ov020_AiWouldLinkLowerOwnLife	2	value	proven proven	p1 p2
 Ov020_AppendDialogNumber	2	void	proven likely	p1
 Ov020_AppendDialogText	2	void	proven likely	p1 max=2
 Ov020_AppendEffectChoice	2	void	proven likely	p1 max=2
 Ov020_AppendStoredCommand	4	void	proven likely	
+Ov020_ApplyCrushCardVirus	0	value	likely proven	max=1
+Ov020_ApplyDeckDevastationVirus	0	value	likely proven	max=1
 Ov020_AreBoardCardsAnimating	1	value	proven proven	p1
 Ov020_AskForCoinChoice	1	?	proven unknown	max=2
+Ov020_AskForDieFaces	2	?	proven unknown	
 Ov020_AskForMonsterType	2	?	proven unknown	
 Ov020_AskForPhase	1	?	proven unknown	max=1
 Ov020_AskYesNo	1	?	proven unknown	max=1
@@ -804,7 +921,9 @@ Ov020_CanActivateAHeroEmerges	2	value	proven proven	p1
 Ov020_CanActivateAWingbeatOfGiantDragon	1	value	proven proven	p1
 Ov020_CanActivateAbyssSoldier	2	value	proven proven	p1
 Ov020_CanActivateAbyssalDesignator	1	value	proven proven	p1
+Ov020_CanActivateAgainstFaceDownDefender	?	value	unknown proven	
 Ov020_CanActivateAppropriate	1	value	proven proven	p1
+Ov020_CanActivateAreaEffectById	2	?	proven unknown	
 Ov020_CanActivateArmoredGlass	1	value	proven proven	p1
 Ov020_CanActivateAstralBarrier	2	value	proven proven	p1 p2
 Ov020_CanActivateAxeOfDespair	1	value	proven proven	p1
@@ -835,7 +954,9 @@ Ov020_CanActivateDarkMagicCurtain	2	value	proven proven	p1
 Ov020_CanActivateDarkNecrofear	1	value	proven proven	p1
 Ov020_CanActivateDarknessApproaches	1	value	proven proven	p1
 Ov020_CanActivateDealOfPhantom	1	value	proven proven	p1
+Ov020_CanActivateDefenceBattleEvent	1	value	proven proven	p1
 Ov020_CanActivateDestinyBoard	1	value	proven proven	p1
+Ov020_CanActivateDestructionOfDestiny	1	value	proven proven	p1
 Ov020_CanActivateDiceReRoll	1	value	proven proven	p1
 Ov020_CanActivateDiffusionWaveMotion	1	value	proven proven	p1
 Ov020_CanActivateDimensionDistortion	2	value	proven proven	p1
@@ -856,6 +977,7 @@ Ov020_CanActivateEmbodimentOfApophis	1	value	proven proven	p1
 Ov020_CanActivateEnchantingFittingRoom	2	value	proven proven	p1
 Ov020_CanActivateEnemyOwnedMonsterToGrave	1	value	proven proven	p1
 Ov020_CanActivateExhaustingSpell	1	value	proven proven	p1
+Ov020_CanActivateExtraAttack	2	value	proven proven	p1
 Ov020_CanActivateFairyBox	1	value	proven proven	p1
 Ov020_CanActivateFairysHandMirror	2	value	proven proven	p1 p2
 Ov020_CanActivateFiendComedian	1	value	proven proven	p1
@@ -880,6 +1002,8 @@ Ov020_CanActivateHiddenBookOfSpell	1	value	proven proven	p1
 Ov020_CanActivateHiddenSoldiers	2	value	proven proven	p1
 Ov020_CanActivateHornOfHeaven	1	value	proven proven	p1
 Ov020_CanActivateHumanWaveTactics	2	value	proven proven	p1
+Ov020_CanActivateInAttackPosition	1	value	proven proven	p1
+Ov020_CanActivateInDefencePosition	1	value	proven proven	p1
 Ov020_CanActivateInMainPhaseOne	?	value	unknown proven	
 Ov020_CanActivateInfernoTempest	1	value	proven proven	p1
 Ov020_CanActivateInjectionFairyLily	1	value	proven proven	p1
@@ -978,6 +1102,7 @@ Ov020_CanActivateShiftingShadows	2	value	proven proven	p1
 Ov020_CanActivateShinatoKingOfAHigherPlane	1	value	proven proven	p1
 Ov020_CanActivateSilentMagicianLV4	1	value	proven proven	p1
 Ov020_CanActivateSliferTheSkyDragon	1	value	proven proven	p1
+Ov020_CanActivateSlotAgainstEffect	4	value	proven proven	p4
 Ov020_CanActivateSolarRay	1	value	proven proven	p1
 Ov020_CanActivateSolemnJudgment	2	value	proven proven	p1 p2
 Ov020_CanActivateSoulRelease	1	value	proven proven	p1
@@ -1029,6 +1154,8 @@ Ov020_CanActivateWithAllFiveDarkScorpions	1	value	proven proven	p1
 Ov020_CanActivateWithAnyMonsterInHand	1	value	proven proven	p1
 Ov020_CanActivateWithCardsInBothHands	1	value	proven proven	p1
 Ov020_CanActivateWithCardsInOpposingDeck	1	value	proven proven	p1
+Ov020_CanActivateWithCardsInOpposingHand	1	value	proven proven	p1
+Ov020_CanActivateWithCardsInOwnDeck	1	value	proven proven	p1
 Ov020_CanActivateWithDarkMagician	1	value	proven proven	p1
 Ov020_CanActivateWithDeckOrListEntry	2	value	proven proven	p1 max=2
 Ov020_CanActivateWithDiscardCost	2	value	proven proven	p1 max=2
@@ -1056,16 +1183,33 @@ Ov020_CanActivateXingZhenHu	1	value	proven proven	p1
 Ov020_CanActivateZeroAttackerOnce	1	value	proven proven	p1
 Ov020_CanAttackDirectlyWithoutBlockers	2	value	proven proven	max=2
 Ov020_CanAttackMonster	5	value	proven proven	
-Ov020_CanCompleteRitualLevels	4	value	proven proven	p1
+Ov020_CanChangeControl	3	value	proven proven	max=3
+Ov020_CanEffectDestroySlot	4	value	proven proven	p1
 Ov020_CanListSummonIfNoSpecialSummonMark	1	value	proven proven	p1
+Ov020_CanPlayHandCardById	3	value	proven proven	max=3
+Ov020_CanPlayHandOrSetCard	2	value	proven proven	p1 p2 max=2
+Ov020_CanPlaySetSlotById	3	value	proven proven	max=3
+Ov020_CanSlotGoToGrave	2	value	proven proven	max=2
 Ov020_CanSpecialSummon	1	value	proven proven	max=1
+Ov020_CanSpecialSummonFromGrave	3	value	proven proven	max=3
 Ov020_CanStillEnterBattlePhase	1	value	proven proven	max=1
+Ov020_CanSummonFromDeckById	2	value	proven proven	
+Ov020_CanSummonFromExtraDeckById	2	value	proven proven	
 Ov020_CanTribute	3	value	proven proven	max=3
+Ov020_CanUseFaceUpEffect	2	value	proven proven	p1 p2 max=2
+Ov020_CancelAttackSelection	2	void	proven likely	max=2
+Ov020_CardHasAttribute	2	value	proven proven	max=2
+Ov020_CardWordsEqual	2	value	proven proven	p1 p2 max=2
 Ov020_ChangeBoardCardPosition	2	?	proven unknown	p1 p2
 Ov020_ChangeEquipTarget	2	void	proven likely	max=2
+Ov020_ChangeLifePoints	1	?	proven unknown	
+Ov020_ChangeSelectedBattlePosition	1	?	proven unknown	
+Ov020_CheckEffectActivation	2	value	proven proven	p1 p2 max=2
 Ov020_CheckLastTurnLoneSide	1	value	proven proven	max=3
+Ov020_CheckPackedEffectActivation	3	value	proven proven	max=3
 Ov020_Choose7Completed	2	value	proven proven	p1 p2
 Ov020_ChooseAbyssalDesignator	1	value	proven proven	p1
+Ov020_ChooseAreaAction	3	?	proven unknown	
 Ov020_ChooseAttackingSlot	1	value	proven proven	p1
 Ov020_ChooseAttribute	1	value	proven proven	p1
 Ov020_ChooseBarkOfDarkRuler	2	value	proven proven	p1 p2
@@ -1106,30 +1250,122 @@ Ov020_ChooseTailorOfTheFickle	2	value	proven proven	p1 p2
 Ov020_ChooseTwoProngedAttack	1	value	proven proven	p1
 Ov020_ChooseTwoReturnToHandTargets	1	value	proven proven	p1
 Ov020_ChooseUnionEquipTarget	2	value	proven proven	p1 p2
+Ov020_ClearDuelBytes	2	?	proven unknown	p1 max=2
+Ov020_ClearSelectionAction	0	?	likely unknown	
+Ov020_ClearSlotEffectChain	1	?	proven unknown	p1 max=1
+Ov020_CommandAddSlotEffect	0	?	likely unknown	
+Ov020_CommandAttackDirectly	0	?	likely unknown	
+Ov020_CommandAttackMonster	0	?	likely unknown	
 Ov020_CommandCalculateBattleDamage	0	?	likely unknown	
+Ov020_CommandCancelBattleDamage	0	?	likely unknown	
+Ov020_CommandCardActivation	0	?	likely unknown	
+Ov020_CommandChangeCounters	0	?	likely unknown	
+Ov020_CommandChangePosition	0	?	likely unknown	
+Ov020_CommandChangeTurn	0	?	likely unknown	
+Ov020_CommandClearPendingActivation	0	?	likely unknown	
+Ov020_CommandClearTurnFlags	0	?	likely unknown	
+Ov020_CommandCreateMonster	0	?	likely unknown	
+Ov020_CommandCycleHandHighlight	0	?	likely unknown	
+Ov020_CommandDeckShuffle	0	?	likely unknown	
+Ov020_CommandDestroyCard	0	?	likely unknown	
+Ov020_CommandDestroyInBattle	0	?	likely unknown	
+Ov020_CommandDrawCards	0	?	likely unknown	
+Ov020_CommandEndBattleCalculation	0	?	likely unknown	
+Ov020_CommandEndBattlePhase	0	?	likely unknown	
+Ov020_CommandEnterBattlePhase	0	?	likely unknown	
+Ov020_CommandEnterDrawPhase	0	?	likely unknown	
+Ov020_CommandEnterEndPhase	0	?	likely unknown	
+Ov020_CommandEnterMainPhaseOne	0	?	likely unknown	
+Ov020_CommandEnterMainPhaseTwo	0	?	likely unknown	
+Ov020_CommandEnterStandbyPhase	0	?	likely unknown	
+Ov020_CommandFlipCard	0	?	likely unknown	
 Ov020_CommandFlipDeckTopDisplay	0	?	likely unknown	
+Ov020_CommandGainLifePoints	0	?	likely unknown	
+Ov020_CommandHandShuffle	0	?	likely unknown	
+Ov020_CommandHighlightCard	0	?	likely unknown	
+Ov020_CommandLinkSlots	0	?	likely unknown	
+Ov020_CommandLoseDuel	0	?	likely unknown	
+Ov020_CommandLoseLifePoints	0	?	likely unknown	
 Ov020_CommandMarkPosition	0	?	likely unknown	
+Ov020_CommandMoveCardFromSlot	0	?	likely unknown	
+Ov020_CommandMoveCopy	0	?	likely unknown	
+Ov020_CommandMoveCopyAndSetSummonFlags	0	?	likely unknown	
+Ov020_CommandMoveCopyToSlot	0	?	likely unknown	
+Ov020_CommandMoveSlot	0	?	likely unknown	
+Ov020_CommandNegateAttack	0	?	likely unknown	
+Ov020_CommandPlaceMonsterFromHand	0	?	likely unknown	
+Ov020_CommandPlaceSpellOrTrap	0	?	likely unknown	
+Ov020_CommandRecordFusionMaterial	0	?	likely unknown	
+Ov020_CommandRemoveFromPlay	0	?	likely unknown	
+Ov020_CommandRemoveSlotEffect	0	?	likely unknown	
+Ov020_CommandReorderDeckCard	0	?	likely unknown	
+Ov020_CommandResetAttacks	0	?	likely unknown	
+Ov020_CommandResumeBattleAtStepNine	0	?	likely unknown	
+Ov020_CommandReturnGraveToDeck	0	?	likely unknown	
 Ov020_CommandReverseDecks	0	?	likely unknown	
+Ov020_CommandSaveBattleSlot	0	?	likely unknown	
 Ov020_CommandSendCardId	0	?	likely unknown	
+Ov020_CommandSendDeckTop	0	?	likely unknown	
+Ov020_CommandSendFlipNotice	0	?	likely unknown	
+Ov020_CommandSendScreen21	0	?	likely unknown	
+Ov020_CommandSendSummonNotice	0	?	likely unknown	
+Ov020_CommandSetAttackUsed	0	?	likely unknown	
+Ov020_CommandSetDuelFlag	0	?	likely unknown	
+Ov020_CommandSetFieldSpell	0	?	likely unknown	
+Ov020_CommandSetHandOpen	0	?	likely unknown	
+Ov020_CommandSetLifePoints	0	?	likely unknown	
+Ov020_CommandSetPlayerFlag	0	?	likely unknown	
+Ov020_CommandSetSlotCounter	0	?	likely unknown	
+Ov020_CommandSetSlotFlag	0	?	likely unknown	
+Ov020_CommandSetSteelScorpionCount	0	?	likely unknown	
+Ov020_CommandSetUpCard	0	?	likely unknown	
+Ov020_CommandShowActiveCardEffects	0	?	likely unknown	
+Ov020_CommandShowAttackSelection	0	?	likely unknown	
 Ov020_CommandShowBattleDamage	0	?	likely unknown	
+Ov020_CommandShowCardEffect	0	?	likely unknown	
+Ov020_CommandShowChainLink	0	?	likely unknown	
+Ov020_CommandShowCoinTosses	0	?	likely unknown	
 Ov020_CommandShowDestinyBoardLetter	0	?	likely unknown	
+Ov020_CommandShowDestinyBoardWin	0	?	likely unknown	
+Ov020_CommandShowDieRoll	0	?	likely unknown	
+Ov020_CommandShowDuelResult	0	?	likely unknown	
 Ov020_CommandShowExodiaWin	0	?	likely unknown	
 Ov020_CommandShowFinalCountdownWin	0	?	likely unknown	
+Ov020_CommandShowFriendshipScreen	0	?	likely unknown	
+Ov020_CommandShowFusion	0	?	likely unknown	
+Ov020_CommandShowFusionMaterial	0	?	likely unknown	
+Ov020_CommandShowHandCard	0	?	likely unknown	
 Ov020_CommandShowResolvingLink	0	?	likely unknown	
+Ov020_CommandShowSummon	0	?	likely unknown	
+Ov020_CommandShowTarget	0	?	likely unknown	
+Ov020_CommandShowTributeSlot	0	?	likely unknown	
+Ov020_CommandShuffleMonsterSlots	0	?	likely unknown	
+Ov020_CommandStartBattleCalculation	0	?	likely unknown	
 Ov020_CommandStartDuel	0	?	likely unknown	
 Ov020_CommandSwapDecksAndGraves	0	?	likely unknown	
+Ov020_CommandSwapSlots	0	?	likely unknown	
+Ov020_CommandTributeCard	0	?	likely unknown	
+Ov020_CommandUpdateCounter	0	?	likely unknown	
+Ov020_CommandUpdateEffectNode	0	?	likely unknown	
 Ov020_CommandWait	0	?	likely unknown	
+Ov020_CommandWaitForTurnDisplay	0	?	likely unknown	
+Ov020_ComputeCardStats	3	?	proven unknown	p3 max=3
 Ov020_ComputeEffectLifePointChanges	2	?	proven unknown	p1 p2
+Ov020_ConfirmSurrender	0	?	likely unknown	
+Ov020_CopyCardWord	2	void	proven likely	p1 p2 max=2
 Ov020_CopyDialogText	2	void	proven likely	p1 max=2
 Ov020_CopyDuelBytes	3	void	proven likely	p1 p2 max=3
 Ov020_CountActiveCards	1	value	proven proven	max=1
 Ov020_CountActiveMonstersIncludingBattle	1	value	proven proven	max=2
+Ov020_CountActiveMonstersOfIncludingBattle	2	value	proven proven	max=2
 Ov020_CountAttackTargets	2	value	proven proven	max=2
+Ov020_CountCardsInArea	2	value	proven proven	
 Ov020_CountFaceUpCards	1	value	proven proven	max=1
 Ov020_CountFaceUpCardsOf	2	value	proven proven	max=2
 Ov020_CountFaceUpCardsOfExcept	3	value	proven proven	max=3
 Ov020_CountFaceUpMonstersOfAttribute	2	value	proven proven	max=2
 Ov020_CountFaceUpMonstersOfType	2	value	proven proven	max=2
+Ov020_CountFieldCardsIncludingBattle	1	value	proven proven	max=1
 Ov020_CountFittingSlots	1	value	proven proven	p1 max=1
 Ov020_CountFittingSlotsOf	2	value	proven proven	p1 max=2
 Ov020_CountFreeMonsterZones	1	value	proven proven	max=1
@@ -1138,12 +1374,18 @@ Ov020_CountHandExceptSource	2	value	proven proven	p1 max=2
 Ov020_CountInDeck	2	value	proven proven	max=2
 Ov020_CountInGraveByAttribute	2	value	proven proven	max=3
 Ov020_CountInGraveByExactId	2	value	proven proven	max=2
+Ov020_CountInGraveByType	2	value	proven proven	max=2
 Ov020_CountInHand	2	value	proven proven	max=2
 Ov020_CountListableCards	3	value	proven proven	max=3
 Ov020_CountMonsters	1	value	proven proven	max=1
+Ov020_CountMonstersInDeck	1	value	proven proven	
 Ov020_CountMonstersInGrave	1	value	proven proven	max=1
 Ov020_CountMonstersInHand	1	value	proven proven	max=1
+Ov020_CountMonstersIncludingBattle	1	value	proven proven	max=3
 Ov020_CountMonstersWithFilters	3	value	proven proven	max=3
+Ov020_CountRemovedMonstersExceptValue80	1	value	proven proven	max=1
+Ov020_CountSetBits	1	value	proven proven	max=1
+Ov020_CountSetSpellTraps	1	value	proven proven	max=2
 Ov020_CountSlotMatches	2	value	proven proven	max=2
 Ov020_CountSlotsWhere	2	value	proven proven	max=2
 Ov020_CountSpellCountersOf	1	value	proven proven	max=1
@@ -1151,34 +1393,64 @@ Ov020_CountSpellsAndTraps	1	value	proven proven	max=1
 Ov020_CountSpellsAndTrapsWithFilters	4	value	proven proven	
 Ov020_CountTributableMonstersExcept	2	value	proven proven	max=2
 Ov020_DealEffectDamage	3	void	proven likely	p1 max=3
+Ov020_DeleteEffectNode	1	?	proven unknown	max=1
+Ov020_DeleteRemovedCardAt	2	value	proven proven	max=2
 Ov020_DestroyDeckCard	3	void	proven likely	max=3
 Ov020_DestroyExtraDeckCard	3	void	proven likely	max=3
 Ov020_DestroyHandCard	4	void	proven likely	p3
+Ov020_DestroyMatchingEquips	4	?	proven unknown	
 Ov020_DestroySlot	3	value	proven proven	p1 max=3
 Ov020_DestroySlotBySourceId	4	value	proven proven	
 Ov020_DestroySlots	2	value	proven proven	p1 max=2
 Ov020_DestroySlotsBySourceCardId	3	value	proven proven	max=3
 Ov020_DidOpponentTakeBattleDamage	1	value	proven proven	p1
+Ov020_DisableSlotCopyAndShowNegation	3	void	proven likely	max=3
+Ov020_DiscardHandCard	3	void	proven likely	max=3
+Ov020_DispatchSelectedAction	0	?	likely unknown	
 Ov020_DrawResultLabel	4	?	proven unknown	
 Ov020_EffectFitsSlot	3	value	proven proven	p1 max=3
 Ov020_EffectStillFitsSlot	3	value	proven likely	p1 max=3
 Ov020_EndEventGroup	0	?	likely unknown	max=1
+Ov020_EndPhaseCard5255	1	?	proven unknown	
 Ov020_EndPhaseCrushCardVirus	1	?	proven unknown	
 Ov020_EndPhaseDeckDevastationVirus	1	?	proven unknown	
+Ov020_EndPhaseDestinyBoard	1	?	proven unknown	
+Ov020_EndPhaseDestroyMatchingSlots	1	value	proven proven	
+Ov020_EndPhaseFinalCountdown	1	value	proven proven	
 Ov020_EndPhaseLastTurn	1	value	proven proven	
 Ov020_EndPhasePikerusSecondSight	1	?	proven unknown	
+Ov020_EnterPhase	1	?	proven unknown	
 Ov020_FetchBoardCardEntry	4	value	proven proven	p1 rp
 Ov020_FilterAttackTarget	3	value	proven proven	
 Ov020_FilterAttackTribute	3	value	proven proven	
+Ov020_FilterControlExchangeMonster	3	value	proven proven	
+Ov020_FilterFengshengMirrorSpirit	3	value	proven proven	
+Ov020_FilterOtherHandCard	2	value	proven proven	
+Ov020_FilterOtherHandMonster	3	value	proven proven	
+Ov020_FilterRequestPlayerMonster	3	value	proven proven	
 Ov020_FindCard	1	value	proven proven	max=1
 Ov020_FindEffectRecord	1	value	proven proven	p1 rp
+Ov020_FindFaceUpSpellOrTrap	2	value	proven proven	max=2
+Ov020_FindFreeEffectNode	0	value	likely proven	
 Ov020_FindFreeMonsterZone	1	value	proven proven	max=1
 Ov020_FindFreeMonsterZoneUncapped	1	value	proven proven	max=1
 Ov020_FindFreeSpellZone	1	value	proven proven	max=1
+Ov020_FindHandOrFieldFusionMaterial	1	value	proven proven	rp max=1
+Ov020_FindInDeckByName	2	value	proven proven	max=2
+Ov020_FindInExtraDeckByName	2	value	proven proven	max=2
+Ov020_FindInGrave	2	value	proven proven	max=2
+Ov020_FindInHand	2	value	proven proven	max=2
+Ov020_FindInRemoved	2	value	proven proven	max=3
+Ov020_FindLastInGraveByName	2	value	proven proven	max=2
+Ov020_FindNodeWhereFromSlot	3	value	proven proven	p1 p3 max=3
+Ov020_FindSlotEffectIndexByValue	4	value	proven proven	
 Ov020_FindSlotNodeWhere	4	value	proven proven	p4
 Ov020_FindSpellInHand	1	value	proven proven	
 Ov020_FitsAlternateMonsterTarget	3	value	proven proven	p1
 Ov020_FitsAlternateSpellOrTrap	3	value	proven proven	p1
+Ov020_FitsDarkMagicianTribute	3	value	proven proven	p1
+Ov020_FitsFreeZoneExceptLast	3	value	proven proven	p1
+Ov020_FitsOpponentThenOwnSlot	3	value	proven proven	p1
 Ov020_FitsSameSideAlternateMonster	3	value	proven proven	p1
 Ov020_FitsSlotAWingbeatOfGiantDragon	3	?	proven unknown	p1
 Ov020_FitsSlotAcidTrapHole	3	value	proven proven	
@@ -1201,12 +1473,15 @@ Ov020_FitsSlotDeFusion	3	value	proven proven
 Ov020_FitsSlotDeltaAttacker	3	value	proven proven	p1
 Ov020_FitsSlotDesertSunlight	3	value	proven proven	p1
 Ov020_FitsSlotDestroyAllMonsters	3	value	proven proven	p1
+Ov020_FitsSlotDestroyDefenceMonster	3	value	proven proven	
 Ov020_FitsSlotDestroyFaceUpMonsterTarget	3	value	proven proven	p1
 Ov020_FitsSlotDestroyFaceUpTrap	3	value	proven proven	
 Ov020_FitsSlotDestroyMonsterTarget	3	value	proven proven	p1
 Ov020_FitsSlotDestroyOpposingMonsters	3	value	proven proven	p1
+Ov020_FitsSlotDestroyOpposingSpellTrapTarget	3	value	proven proven	p1
 Ov020_FitsSlotDestroyOtherCardTarget	3	value	proven proven	p1
 Ov020_FitsSlotDestroyOtherFaceUpLowAtk	3	value	proven proven	p1
+Ov020_FitsSlotDestroyOtherFaceUpSpellTrap	3	value	proven proven	
 Ov020_FitsSlotDimensionhole	3	value	proven proven	p1
 Ov020_FitsSlotDoubleSnare	3	value	proven proven	p1
 Ov020_FitsSlotEarthquake	3	value	proven proven	p1
@@ -1231,6 +1506,7 @@ Ov020_FitsSlotGryphonsFeatherDuster	3	value	proven proven	p1
 Ov020_FitsSlotGuardianSphinx	3	value	proven proven	p1
 Ov020_FitsSlotHammerShot	3	value	proven proven	p1
 Ov020_FitsSlotLevelUp	3	value	proven proven	p1
+Ov020_FitsSlotLowAtkSummonOrMachine	3	value	proven proven	
 Ov020_FitsSlotMagicalArmShield	3	value	proven proven	p1
 Ov020_FitsSlotMagicalDimension	3	value	proven proven	p1
 Ov020_FitsSlotMagicalHats	3	value	proven proven	p1
@@ -1247,9 +1523,12 @@ Ov020_FitsSlotOpposingFaceUpGroupEffect	3	value	proven proven	p1
 Ov020_FitsSlotOpposingFaceUpLevelFour	3	value	proven proven	p1
 Ov020_FitsSlotOpposingFaceUpMonsterTarget	3	value	proven proven	p1
 Ov020_FitsSlotOpposingSetDefenceMonster	3	value	proven proven	p1
+Ov020_FitsSlotOpposingSetSpellTrap	3	value	proven proven	p1
 Ov020_FitsSlotOpposingSummonEvent	3	value	proven proven	p1
+Ov020_FitsSlotOtherAffectedCard	3	value	proven proven	p1
 Ov020_FitsSlotOtherFaceUpMonster	3	value	proven proven	p1
 Ov020_FitsSlotOtherMonster	3	value	proven proven	p1
+Ov020_FitsSlotOtherSpellTrap	3	value	proven proven	p1
 Ov020_FitsSlotOwnAffectedMonster	3	value	proven proven	p1
 Ov020_FitsSlotOwnFaceUpGroupEffect	3	value	proven proven	p1
 Ov020_FitsSlotOwnFaceUpMonsterTarget	3	value	proven proven	p1 max=3
@@ -1289,56 +1568,94 @@ Ov020_FitsSlotWoodlandSprite	3	value	proven proven	p1
 Ov020_FitsSlotXYDragonCannon	3	value	proven proven	p1
 Ov020_FitsSlotYZTankDragon	3	value	proven proven	p1
 Ov020_FitsUnchosenSlot	3	value	proven proven	p1
+Ov020_FitsUnusedOpponentMonsterZone	3	value	proven proven	p1
 Ov020_FlipCardByEffect	4	void	proven likely	p1
 Ov020_FormatDialogNumber	3	void	proven likely	p1 max=3
 Ov020_FormatText	3	void	proven likely	p1 max=3
+Ov020_GetBattlePositionAt	3	value	proven proven	max=3
 Ov020_GetBoardCursorAlpha	1	value	proven proven	p1 max=1
 Ov020_GetCaptureSource	2	value	proven proven	max=2
 Ov020_GetCardAnimationBusyValue	1	value	proven proven	p1 max=1
+Ov020_GetCardListArgument	1	value	proven proven	p1 max=1
 Ov020_GetCardWord	3	value	proven proven	rp max=3
 Ov020_GetCardWordByCopy	1	value	proven proven	rp max=1
+Ov020_GetChainReplyActionMask	4	value	proven proven	p1
 Ov020_GetChosenListCard	0	value	likely proven	rp max=1
+Ov020_GetCopyCardId	1	value	proven proven	max=1
 Ov020_GetDuelRecord	1	value	proven proven	max=1
 Ov020_GetEquippedSlot	2	value	proven proven	max=2
 Ov020_GetFittingSlots	1	value	proven proven	p1 max=1
+Ov020_GetFittingSlotsInCurrentMode	1	value	proven proven	p1 max=2
+Ov020_GetGravePositionByWord	2	value	proven proven	p2
+Ov020_GetHandOrFieldFusionAction	3	value	proven proven	
 Ov020_GetListCard	1	value	proven proven	rp max=1
+Ov020_GetListCardByOrder	1	value	proven proven	rp max=1
 Ov020_GetListSelectionOrder	1	value	proven proven	max=2
+Ov020_GetMonsterActionMask	3	value	proven proven	max=3
+Ov020_GetOpponentHandAction	2	value	proven proven	
+Ov020_GetOpponentHandOrSlotAction	3	value	proven proven	
+Ov020_GetOwnFusionMaterialAction	3	value	proven proven	
+Ov020_GetOwnHandAction	2	value	proven proven	
 Ov020_GetPileBasePosition	3	void	proven likely	p1
 Ov020_GetPileCount	2	value	proven proven	
 Ov020_GetPileTopPosition	2	?	proven unknown	p1 p2
 Ov020_GetRawCardIdAt	3	value	proven proven	max=3
+Ov020_GetSlot	2	value	proven proven	rp max=2
 Ov020_GetSlotAttack	2	value	proven proven	max=2
+Ov020_GetSlotDefense	2	value	proven proven	max=2
 Ov020_GetSlotEffectValue	3	value	proven proven	max=3
+Ov020_GetSlotLinkKind	4	value	proven proven	
 Ov020_GetSlotSpellCounterCount	2	value	proven proven	max=2
+Ov020_GetSpecialSummonMask	2	value	proven proven	max=2
 Ov020_GetSpellCounterCost	1	value	proven proven	p1 max=1
+Ov020_GetSpellTrapActionMask	3	value	proven proven	max=3
 Ov020_GetStoredCommandStub	0	value	likely proven	rp max=1
 Ov020_GetTargetSlot	2	value	proven proven	max=2
+Ov020_GetUnusedDarkScorpionAction	3	value	proven proven	max=3
 Ov020_HandleSliderTouch	1	value	proven proven	p1 max=2
+Ov020_HasAttachmentFromSlot	4	value	proven proven	
 Ov020_HasChooseEffectHandler	1	value	proven proven	p1
 Ov020_HasChosenSlot	3	value	proven proven	p1 max=3
+Ov020_HasDiscardCostCards	5	value	proven proven	
 Ov020_HasExodiaInHand	1	value	proven proven	
 Ov020_HasFaceUpToonWorld	1	value	proven proven	max=1
 Ov020_HasPlayerStartedEffect	1	value	proven proven	max=1
 Ov020_HasResolveEffectHandler	1	value	proven proven	p1
+Ov020_HasSpellZoneForCard	2	value	proven proven	max=2
 Ov020_HasStartEffectHandler	1	value	proven proven	p1
+Ov020_HasTributesForCard5097	1	value	proven proven	max=2
 Ov020_HitTestSlider	3	value	proven proven	p1 max=3
 Ov020_InitBoardCard	3	?	proven unknown	p1 p3 max=3
 Ov020_InitHandView	2	void	proven likely	p1 max=2
 Ov020_InitPileView	3	?	proven unknown	p1 max=3
+Ov020_InitSpriteEffects	1	void	proven likely	p1 max=1
+Ov020_IsActivationTimingAllowed	2	value	proven proven	p1 p2 max=2
 Ov020_IsAlternateEffectTarget	3	value	proven proven	p1 max=3
 Ov020_IsAtEndOfStoredCommandsStub	0	value	likely proven	max=1
+Ov020_IsCardActiveAt	3	value	proven proven	max=3
 Ov020_IsCardNegatedByField	2	value	proven proven	max=2
 Ov020_IsCardProhibited	2	value	proven proven	max=2
 Ov020_IsCardVisible	3	value	proven proven	max=3
+Ov020_IsFaceUpEffectMonster	3	value	proven proven	p1
 Ov020_IsHandAnimating	1	value	proven proven	p1 max=1
 Ov020_IsHandIndexInView	2	value	proven proven	p1 max=3
+Ov020_IsHandOpen	1	value	proven proven	
+Ov020_IsLastTurnBattle	0	value	likely proven	max=1
+Ov020_IsOwnOccupiedMonsterSlot	3	value	proven proven	p1
 Ov020_IsPileAnimating	1	value	proven proven	p1 max=2
 Ov020_IsPromptBusy	0	value	likely proven	
+Ov020_IsRemoteEffect	1	value	proven proven	p1 max=1
 Ov020_IsScreenCommandBusy	1	value	proven proven	max=1
+Ov020_IsSlotProhibited	2	value	proven proven	max=2
 Ov020_IsSlotUnaffectedByEffect	3	value	proven proven	p1 max=3
 Ov020_IsSpellTrapSetBlocked	1	value	proven proven	max=1
+Ov020_IsTargetPicked	0	value	likely proven	max=2
 Ov020_IsTargetStillThere	3	value	proven proven	p1 p3 max=3
+Ov020_IsTrapMonster	2	value	proven proven	max=2
+Ov020_IsUnaffectedBySpell	3	value	proven proven	max=3
+Ov020_IsZoneEmptyAndUsable	2	value	proven proven	max=2
 Ov020_IsZoneFreeIncludingBattle	2	value	proven proven	max=2
+Ov020_IsZoneUsable	2	value	proven proven	max=2
 Ov020_KeepLowestSteelScorpionValue	2	value	proven proven	p1 p2
 Ov020_ListCardsForACatOfIllOmen	1	?	proven unknown	
 Ov020_ListCardsForAbyssalDesignator	3	?	proven unknown	
@@ -1433,7 +1750,6 @@ Ov020_ListCardsForPyramidTurtle	2	?	proven unknown
 Ov020_ListCardsForRayOfHope	1	?	proven unknown	
 Ov020_ListCardsForReFusion	1	?	proven unknown	
 Ov020_ListCardsForRecycle	1	?	proven unknown	
-Ov020_ListCardsForRevivableFusionMaterials	3	?	proven unknown	
 Ov020_ListCardsForRevivalFromEitherGrave	1	?	proven unknown	
 Ov020_ListCardsForRockBombardment	1	?	proven unknown	
 Ov020_ListCardsForRopeOfLife	1	?	proven unknown	
@@ -1460,11 +1776,19 @@ Ov020_ListCardsForWitchOfTheBlackForest	1	?	proven unknown
 Ov020_ListGraveFusionMaterials	1	?	proven unknown	
 Ov020_ListGraveRevivalCardsExceptCopy	3	?	proven unknown	
 Ov020_MatchesArchfiendDieRoll	2	value	proven proven	max=2
+Ov020_MoveDeckTopToHand	1	?	proven unknown	max=1
+Ov020_MoveGraveCopyToEnd	2	?	proven unknown	
+Ov020_MoveRemovedCopyToEnd	2	?	proven unknown	
 Ov020_MoveSlotsByEffect	4	value	proven proven	p1
 Ov020_NextDuelRandom15	0	value	likely proven	
+Ov020_OpenCardList	4	?	proven unknown	
+Ov020_PassesCardBanAndLifePointChecks	2	value	proven proven	max=2
 Ov020_PassesRevivalMarkCheck	1	value	proven proven	p1 max=1
 Ov020_PayChainEnergyCost	1	void	proven likely	max=1
+Ov020_PlaceDeckCardByName	3	value	proven proven	max=3
 Ov020_PrepareCardRotations	0	?	likely unknown	
+Ov020_PutOnBottomOfDeck	2	?	proven unknown	p2 max=2
+Ov020_PutOnTopOfDeck	2	void	proven likely	p2 max=2
 Ov020_QueueAddPlayerEffect	4	void	proven likely	
 Ov020_QueueAddSlotEffect	5	void	proven likely	
 Ov020_QueueChangeCappedCounters	3	void	proven likely	max=3
@@ -1472,39 +1796,86 @@ Ov020_QueueCommand	4	void	proven likely
 Ov020_QueueDeckShuffle	1	void	proven likely	max=1
 Ov020_QueueDestroyCardOutsideField	5	void	proven likely	p4
 Ov020_QueueEffectDraw	2	value	proven proven	max=2
+Ov020_QueueEquipLink	3	void	proven likely	
+Ov020_QueueFlipDeckTopDisplay	1	void	proven likely	max=1
 Ov020_QueueGainLifePoints	2	void	proven likely	max=2
 Ov020_QueueHalfLifePointCostRefund	2	value	proven proven	p1 p2
+Ov020_QueueHandShuffle	1	void	proven likely	max=1
+Ov020_QueueIncrementOrResetSlotCounter	3	void	proven likely	max=3
+Ov020_QueueLinkSlots	4	void	proven likely	
 Ov020_QueueLoseLifePointsAsCost	2	void	proven likely	max=2
+Ov020_QueueLoseLifePointsByEffect	4	void	proven likely	
+Ov020_QueueLoseLifePointsKindThree	2	void	proven likely	
+Ov020_QueueMoveCopyGraveToDeck	3	void	proven likely	max=3
+Ov020_QueueMoveCopyHandToDeck	3	void	proven likely	max=3
+Ov020_QueueMoveCopyToSlot	7	void	proven likely	
+Ov020_QueueMoveSlot	2	void	proven likely	max=2
 Ov020_QueueRemoveFieldLinksFromSlot	2	void	proven likely	max=2
+Ov020_QueueRemoveFromPlayByHandCopy	3	void	proven likely	p2 max=3
+Ov020_QueueRemoveHandCardAndCheckPenalty	2	void	proven likely	
 Ov020_QueueRemoveLinksFromSlotToMonsters	2	void	proven likely	max=2
 Ov020_QueueRemoveSlotEffect	4	void	proven likely	
 Ov020_QueueRemoveSlotLinkBySource	4	void	proven likely	
+Ov020_QueueReorderDeckCardFromList	1	void	proven likely	
+Ov020_QueueReverseDecks	1	void	proven likely	max=2
+Ov020_QueueSetDuelFlag	2	void	proven likely	max=2
 Ov020_QueueSetHandOpen	2	void	proven likely	max=2
 Ov020_QueueSetLifePoints	2	void	proven likely	max=2
 Ov020_QueueSetPlayerFlag	3	void	proven likely	max=3
+Ov020_QueueSetSlotCounter	3	void	proven likely	max=3
+Ov020_QueueSetSlotFlag	4	void	proven likely	
 Ov020_QueueShowActiveCardEffects	2	void	proven likely	max=2
 Ov020_QueueShowCardEffect	2	void	proven likely	max=2
+Ov020_QueueShowHandCard	2	void	proven likely	max=2
+Ov020_QueueShowTargetAtDeckTop	1	void	proven likely	max=1
+Ov020_QueueShowTargetCopy	3	void	proven likely	max=3
 Ov020_QueueStoredCommands	1	void	proven likely	
 Ov020_QueueSwapDecksAndGraves	0	void	likely likely	
+Ov020_QueueSwapSlots	3	void	proven likely	
+Ov020_QueueUpdateEffectNode	5	void	proven likely	
+Ov020_QueueUpdateEffectNodeToClear	4	void	proven likely	
 Ov020_QueueWait	1	void	proven likely	max=1
 Ov020_Random	1	value	proven proven	max=1
 Ov020_ReadPuzzleLine	3	value	proven proven	p1 p3 max=3
+Ov020_RecheckConvulsionOfNature	0	value	likely proven	max=1
+Ov020_RecheckExodiaNecross	0	value	likely proven	max=1
+Ov020_RecheckMysticalBeastSerket	0	value	likely proven	max=1
+Ov020_RecheckThunderNyanNyan	0	value	likely proven	max=1
 Ov020_RefreshBattleStats	1	void	proven likely	max=1
 Ov020_RefreshHandView	3	?	proven unknown	p1
 Ov020_RefreshPileView	1	?	proven unknown	p1
+Ov020_RefreshProhibitionExceptions	2	?	proven unknown	max=2
 Ov020_RemoveCardFromPileView	1	?	proven unknown	p1
+Ov020_RemoveDeckCardByWord	2	value	proven proven	p2 max=2
+Ov020_RemoveExtraDeckCardByWord	2	value	proven proven	p2 max=2
+Ov020_RemoveFromHand	2	value	proven proven	p2 max=2
+Ov020_RemoveGraveCardAt	2	value	proven proven	max=2
+Ov020_RemoveLastGraveCardByWord	2	value	proven proven	p2 max=2
+Ov020_RemoveLinksFromSlot	2	?	proven unknown	max=2
 Ov020_RemoveListSelection	1	?	proven unknown	max=2
 Ov020_RemoveOwnSlotFromPlay	3	value	proven proven	max=3
+Ov020_RemoveRemovedCardByWord	2	value	proven proven	p2 max=2
 Ov020_RemoveSlotFromPlay	4	value	proven proven	p1
 Ov020_RemoveSlotsFromPlay	3	?	proven unknown	p1 max=3
 Ov020_RequestCardListChoice	3	?	proven unknown	max=3
 Ov020_RequestCardPrompt	2	?	proven unknown	max=2
-Ov020_RequestChooseOtherHandCard	3	?	proven unknown	
+Ov020_RequestCardPromptWithValue	3	?	proven unknown	max=3
+Ov020_RequestChooseEffectTarget	3	?	proven unknown	max=3
+Ov020_RequestChooseHandCard	2	?	proven unknown	max=2
+Ov020_RequestChooseOtherHandCard	3	?	proven unknown	max=3
+Ov020_RequestCoinToss	4	?	proven unknown	
+Ov020_RequestDDDesignatorHandChoice	3	?	proven unknown	
+Ov020_RequestDamageStep	1	?	proven unknown	max=3
+Ov020_RequestDieRoll	2	?	proven unknown	max=2
 Ov020_RequestDiscard	4	void	proven likely	
 Ov020_RequestDiscardAsCost	4	?	proven unknown	
+Ov020_RequestGraveCardChoice	3	?	proven unknown	max=3
+Ov020_RequestMonsterType	2	?	proven unknown	
+Ov020_RequestNumber	3	?	proven unknown	max=3
 Ov020_RequestRandomDiscard	3	?	proven unknown	max=3
+Ov020_RequestRandomHandIndexOrRemoval	2	?	proven unknown	max=2
 Ov020_RequestSendHandAsCost	4	?	proven unknown	
-Ov020_RequestShowSelection	3	?	proven unknown	max=3
+Ov020_RequestShowOtherDeck	1	void	proven likely	max=2
 Ov020_RequestTributeChoice	3	?	proven unknown	max=3
 Ov020_ResolveAHeroEmerges	1	value	proven proven	p1
 Ov020_ResolveAWingbeatOfGiantDragon	2	value	proven proven	p1
@@ -1707,6 +2078,7 @@ Ov020_ResolveNecklaceOfCommand	1	value	proven proven	p1
 Ov020_ResolveNeedleWall	1	value	proven proven	p1
 Ov020_ResolveNegateAndDestroyAcrossAreas	2	value	proven proven	p1 p2
 Ov020_ResolveNegateAndDestroyEffect	2	value	proven proven	p1 p2
+Ov020_ResolveNegateAndDestroySummon	1	value	proven proven	p1
 Ov020_ResolveNegateAttack	1	value	proven proven	p1
 Ov020_ResolveNinjitsuArtOfTransformation	2	value	proven proven	p1
 Ov020_ResolveOfferingsToTheDoomed	1	value	proven proven	p1
@@ -1743,6 +2115,7 @@ Ov020_ResolveReturnFittingSlotsToHand	1	value	proven proven	p1
 Ov020_ResolveReturnGraveChoiceToDeck	1	value	proven proven	p1
 Ov020_ResolveReturnHandChoicesToDeck	1	value	proven proven	p1
 Ov020_ResolveReturnOfTheDoomed	1	value	proven proven	p1
+Ov020_ResolveReturnOpponentGraveCopyToDeck	1	value	proven proven	p1
 Ov020_ResolveReturnRemainingPairToHand	1	value	proven proven	p1
 Ov020_ResolveReturnSelfAndSummonFirstChoice	2	value	proven proven	p1
 Ov020_ResolveReturnSelfToDeckAndShuffle	1	value	proven proven	p1
@@ -1856,6 +2229,7 @@ Ov020_ResolveWaboku	1	value	proven proven	p1
 Ov020_ResolveXingZhenHu	1	value	proven proven	p1
 Ov020_ResolveYuJoFriendship	1	value	proven proven	p1
 Ov020_ResolveZeroAttackerAttack	1	value	proven proven	p1
+Ov020_ReturnGraveCardToHandOrExtra	3	value	proven proven	p1 p3 max=3
 Ov020_ReturnSlotToDeck	3	value	proven proven	p1 max=3
 Ov020_ReturnSlotToDeckBySourceId	4	value	proven proven	
 Ov020_ReturnSlotToHand	3	value	proven proven	p1 max=3
@@ -1863,29 +2237,40 @@ Ov020_ReturnSlotToHandBySourceCardId	4	value	proven proven
 Ov020_ReturnSlotsToDeck	2	?	proven unknown	p1 max=2
 Ov020_ReturnSlotsToHand	2	value	proven proven	p1 max=2
 Ov020_ReverseDeck	1	?	proven unknown	max=1
+Ov020_RunBattleStep	1	value	proven proven	max=3
 Ov020_RunCanActivateTest	2	value	proven proven	p1 max=2
+Ov020_RunFieldSelectionScreen	0	value	likely proven	max=1
+Ov020_RunShowOtherDeckRequest	1	value	proven proven	
+Ov020_RunTurnStep	0	value	likely proven	max=1
 Ov020_ScrollHandToCard	2	value	proven proven	p1 max=2
 Ov020_ScrollToHandCardEntry	2	value	proven proven	p1 rp max=2
+Ov020_SelectListCardByOrder	1	void	proven likely	max=1
 Ov020_SendDeckTopToGrave	3	void	proven likely	max=3
 Ov020_SendDuelLinkData	2	?	proven unknown	p1 max=2
 Ov020_SendLinkMessage	4	?	proven unknown	p3
 Ov020_SendShortLinkMessage	4	?	proven unknown	
 Ov020_SendSlotToGrave	3	value	proven proven	p1 max=3
 Ov020_SendSlotToGraveBySourceCardId	4	value	proven proven	
+Ov020_SendSlotsToGrave	2	?	proven unknown	p1 max=2
 Ov020_SetBoardCursor	4	?	proven unknown	p1
 Ov020_SetCardTextView	1	?	proven unknown	max=1
 Ov020_SetChosenListIndex	1	void	proven likely	max=1
 Ov020_SetDuelFlag	2	?	proven unknown	
 Ov020_SetDuelRecord	2	void	proven likely	max=2
 Ov020_SetListSelectionOrder	2	void	proven likely	max=2
+Ov020_SetPlayerFlag	3	?	proven unknown	max=3
 Ov020_SetSliderPosition	2	?	proven unknown	p1 max=3
 Ov020_ShouldTreatCursorAsOpposing	1	value	proven proven	p1 max=1
 Ov020_ShowBoardCardBriefly	4	?	proven unknown	p1
 Ov020_ShowHandCardPrompt	1	?	proven unknown	
+Ov020_ShowPrompt	2	?	proven unknown	max=2
 Ov020_ShowResultPrompt	0	?	likely unknown	max=2
 Ov020_ShowRitualTributePrompt	2	?	proven unknown	
+Ov020_ShuffleClosedHand	1	value	proven proven	max=2
+Ov020_ShuffleDeck	1	?	proven unknown	max=1
 Ov020_SlotHasCurrentTurnEffect	3	value	proven proven	max=3
 Ov020_SlotHasEffect	3	value	proven proven	max=3
+Ov020_SlotHasEffectKind	4	value	proven proven	
 Ov020_SlotHasEffectValue	4	value	proven proven	
 Ov020_StartAxeOfDespair	2	value	proven proven	p1
 Ov020_StartCardOfSanctity	1	value	proven proven	p1
@@ -1901,10 +2286,12 @@ Ov020_StartCocoonOfEvolution	?	value	unknown proven
 Ov020_StartCursedSealOfTheForbiddenSpell	1	value	proven proven	p1
 Ov020_StartDarkRoomOfNightmare	1	value	proven proven	p1
 Ov020_StartDeSpellGermWeapon	1	value	proven proven	p1
+Ov020_StartDeckSummon	2	value	proven proven	
 Ov020_StartDiscardCost	1	value	proven proven	p1
 Ov020_StartDiscardSelfFromHand	1	value	proven proven	p1
 Ov020_StartElementalBurst	1	value	proven proven	p1
 Ov020_StartEmergencyProvisions	2	value	proven proven	p1 p2
+Ov020_StartExtraDeckSummon	2	value	proven proven	
 Ov020_StartGatherYourMind	1	value	proven proven	p1
 Ov020_StartHeartOfTheUnderdog	2	value	proven proven	p1
 Ov020_StartHelpoemer	1	value	proven proven	p1
@@ -1934,6 +2321,7 @@ Ov020_StartPayLifePoints	2	value	proven proven	p1 max=2
 Ov020_StartPayLifePointsAndMarkUse	2	value	proven proven	p1
 Ov020_StartPitchBlackPowerStone	2	value	proven proven	p1
 Ov020_StartPlayerRequest	4	?	proven unknown	
+Ov020_StartPlayerRequestWithValues	4	?	proven unknown	p3
 Ov020_StartRemoveFromFieldOrGrave	2	value	proven proven	p1
 Ov020_StartRemoveThreeFromDeckTop	1	value	proven proven	p1
 Ov020_StartRequireSameFaceUpCard	1	value	proven proven	p1
@@ -1945,9 +2333,12 @@ Ov020_StartRopeOfLife	1	value	proven proven	p1
 Ov020_StartScreenCommand	4	value	proven proven	
 Ov020_StartSelectAndSendSlot	1	value	proven proven	p1
 Ov020_StartSelectAndTributeMonster	1	value	proven proven	p1
+Ov020_StartSelectedFlipSummon	0	?	likely unknown	
+Ov020_StartSelectedSummon	3	value	proven proven	max=3
 Ov020_StartSendHandCost	1	value	proven proven	p1
 Ov020_StartSilentMagicianLV4	1	value	proven proven	p1
 Ov020_StartSkullLair	1	value	proven proven	p1
+Ov020_StartSpecialSummonAskPosition	4	?	proven unknown	p2
 Ov020_StartSpellReproduction	1	value	proven proven	p1
 Ov020_StartSpendOwnSpellCounters	1	value	proven proven	p1
 Ov020_StartSpiritReturnOrEffect	2	value	proven proven	p1
@@ -1960,20 +2351,26 @@ Ov020_StartWallOfRevealingLight	1	value	proven proven	p1
 Ov020_StartWaveMotionCannon	1	value	proven proven	p1
 Ov020_StoreCommandStub	1	void	proven likely	p1
 Ov020_SwapBoardCards	3	?	proven unknown	p1 p2 p3
+Ov020_SwapCardWords	2	?	proven unknown	p1 p2 max=2
 Ov020_SwapDeckAndGrave	1	?	proven unknown	max=1
+Ov020_TakeDeckCardAt	3	value	proven proven	p3
+Ov020_TargetsOneMonsterSlot	1	value	proven proven	p1 max=1
 Ov020_TributeOwnSlot	2	value	proven proven	max=2
+Ov020_TriggerAreaEffectById	2	value	proven proven	
+Ov020_TriggerControlChangeEffects	2	void	proven likely	max=2
 Ov020_TryAddSlotEffect	6	value	proven proven	p1
 Ov020_TryChangePosition	5	value	proven proven	p1
 Ov020_TryDestroyFirstTarget	1	value	proven proven	p1 max=1
 Ov020_TryDestroySlot	3	value	proven proven	p1 max=3
+Ov020_UnlinkViserDesOnControlChange	2	void	proven likely	max=2
 Ov020_UpdateBoardCard	1	?	proven unknown	p1 max=1
 Ov020_UpdateCardText	1	?	proven unknown	p1 max=1
 Ov020_UpdateDuelRecordMax	2	void	proven likely	max=2
 Ov020_UpdateEndPhaseTurnCounter	3	value	proven proven	
 Ov020_UpdateHandView	1	?	proven unknown	p1 max=2
 Ov020_UpdatePileView	1	?	proven unknown	p1 max=1
+Ov020_UpdateSpriteEffects	1	?	proven unknown	p1 max=1
 Ov022_LoadTradeCard	2	?	proven unknown	max=2
-Overlay_Request	3	?	proven unknown	max=3
 PM_ForceToPowerOff	0	value	likely proven	max=2
 PM_GetBackLight	2	?	proven unknown	p1 p2 max=2
 PM_GetLCDPower	0	value	likely proven	max=3
@@ -2032,6 +2429,7 @@ Runtime_AbsoluteDouble	2	value64	proven proven	max=2
 Runtime_AbsoluteInt	1	value	proven proven	
 Runtime_CopyDoubleSign	4	value64	proven proven	
 Runtime_FillBytes	3	void	proven likely	p1
+Runtime_GetStringLength	1	value	proven proven	p1 max=1
 Runtime_SetRandomSeed	1	void	proven likely	max=1
 SND_AlarmInit	0	?	likely unknown	max=1
 SND_AllocCommand	1	value	proven proven	rp max=1
@@ -2084,6 +2482,7 @@ SNDi_SetPlayerParam	4	?	proven unknown
 SNDi_SetTrackParam	5	?	proven unknown	
 Save_EraseRecipe	1	value	proven proven	max=1
 Scene_RequestByMode	1	value	proven proven	max=3
+Scene_SetFunction	1	void	proven likely	max=1
 Screen_Reset	0	?	likely unknown	max=1
 ScriptObject_Compare	4	value	proven proven	p1
 ScriptObject_GetValue	2	value	proven proven	p1
@@ -2107,7 +2506,9 @@ Script_FreeCameraMotions	1	value	proven proven	p1
 Script_FreeEffectMotions	1	value	proven proven	p1
 Script_FreeMotionSlot	1	value	proven proven	max=1
 Script_GetCameraVectors	4	value	proven proven	p1 p2 p3 p4
+Script_GetCurrent	0	value	likely proven	rp max=1
 Script_GetSharedValue	1	value	proven proven	max=1
+Script_IsOpen	1	value	proven proven	p1 max=1
 Script_ReleaseCamera	1	value	proven proven	p1
 Script_ReleaseEffect	1	value	proven proven	p1
 Script_ResetLights	1	value	proven proven	p1 max=1
@@ -2115,6 +2516,7 @@ Script_SendSpriteLists	0	value	likely proven	max=1
 Script_SetCameraLayerPriority	1	value	proven proven	p1 max=1
 Script_SetClearColour	1	value	proven proven	p1 max=1
 Script_SetCloseCallback	3	value	proven proven	p1 max=3
+Script_SetRequestFlags	1	value	proven proven	max=1
 Script_SetWindowMasks	1	value	proven proven	p1 max=1
 Script_Start	1	value	proven proven	p1 max=1
 Script_UpdateAll	1	value	proven proven	p1
@@ -2171,9 +2573,8 @@ SpriteList_SetAffine	6	value	proven proven
 Sqrt	?	?	unknown unknown	
 StartSeq	6	value	proven proven	p1
 StartSeqArc	8	value	proven proven	p1
-String_Find	2	value	proven proven	p1 p2 max=2
-String_GetLength	1	value	proven proven	p1 max=1
 StrmCallback	2	?	proven unknown	p1 max=2
+SymbolDisposeCallback	3	?	proven unknown	p3
 TP_CalcCalibrateParam	9	value	proven proven	p1
 TP_GetCalibratedPoint	2	void	proven likely	p1 p2 max=2
 TP_GetUserInfo	1	value	proven proven	p1 max=1
@@ -2458,7 +2859,6 @@ func_02005a54	2	void	proven likely	p1 max=2
 func_02005be4	0	void	likely likely	max=1
 func_02005c1c	1	?	proven unknown	max=1
 func_02005d1c	0	?	likely unknown	max=3
-func_02005ffc	1	void	proven likely	max=1
 func_020060f0	2	value	proven proven	rp max=2
 func_02006170	3	void	proven likely	
 func_020061cc	1	void	proven likely	
@@ -2474,8 +2874,12 @@ func_0200683c	0	?	likely unknown	max=1
 func_02006a34	?	?	unknown unknown	
 func_02006ac8	0	?	likely unknown	
 func_02006c24	0	?	likely unknown	max=1
+func_02006c74	3	?	proven unknown	max=3
+func_02006c98	2	value	proven proven	p1 p2 max=2
+func_02006d48	1	value	proven proven	p1 max=1
 func_02006d70	1	?	proven unknown	p1 max=1
 func_02006d98	2	value	proven proven	p1 rp max=2
+func_020070d0	1	value	proven proven	p1 max=1
 func_02007110	0	?	likely unknown	
 func_020071f8	1	value	proven proven	max=1
 func_02007244	0	?	likely unknown	max=1
@@ -2787,10 +3191,7 @@ func_0201e57c	?	value	unknown proven
 func_0201e584	?	value	unknown proven	
 func_0201e62c	?	value	unknown proven	
 func_0201e884	2	value	proven proven	p1 p2 max=2
-func_0201ed7c	0	value	likely proven	rp max=1
 func_0201eda0	0	value	likely proven	max=1
-func_0201edb0	1	value	proven proven	max=1
-func_0201edf0	1	value	proven proven	p1 max=1
 func_0201ee04	2	value	proven proven	p1 max=3
 func_0201efbc	1	value	proven proven	p1 max=1
 func_0201f130	1	value	proven proven	p1 max=1
@@ -2901,6 +3302,7 @@ func_02026f24	0	?	likely unknown	max=1
 func_02026fd4	1	?	proven unknown	max=1
 func_02027028	1	value	proven proven	rp max=1
 func_020270d8	1	value	proven proven	rp
+func_02027188	1	value	proven proven	rp
 func_02027238	1	value	proven proven	max=1
 func_02027400	2	value	proven proven	
 func_0202742c	3	?	proven unknown	
@@ -2939,21 +3341,16 @@ func_02029a50	1	value	proven proven	max=1
 func_02029f14	1	value	proven proven	max=1
 func_0202a074	1	value	proven proven	max=1
 func_0202a3b0	1	value	proven proven	max=1
-func_0202a434	1	value	proven proven	max=1
 func_0202a464	1	value	proven proven	max=1
 func_0202a61c	1	value	proven proven	max=1
-func_0202a6c8	1	value	proven proven	max=1
 func_0202a7f8	1	value	proven proven	max=1
 func_0202a97c	1	value	proven proven	max=1
 func_0202ab44	1	value	proven proven	max=1
 func_0202ac9c	1	value	proven proven	max=1
-func_0202af8c	1	value	proven proven	max=1
-func_0202b314	1	value	proven proven	max=1
 func_0202bb08	2	value	proven proven	p2 max=2
 func_0202bdbc	1	value	proven proven	max=1
 func_0202bf88	1	value	proven proven	max=1
 func_0202c064	1	value	proven proven	max=1
-func_0202c180	1	value	proven proven	max=1
 func_0202ca10	3	value	proven proven	p1 max=3
 func_0202cae4	2	void	proven likely	p1 max=2
 func_0202cb04	1	?	proven unknown	max=1
@@ -3047,7 +3444,6 @@ func_02033088	1	?	proven unknown	max=1
 func_02033638	3	value	proven proven	p1 p2
 func_02033f78	3	value	proven proven	p1 rp
 func_02034048	1	value	proven proven	p1 rp max=1
-func_020340cc	3	value	proven proven	p1 p2 p3 max=3
 func_020342b4	?	value	unknown proven	
 func_020342bc	?	value	unknown proven	
 func_020342c4	?	value	unknown proven	
@@ -3144,14 +3540,6 @@ func_0203fd54	1	value	proven proven
 func_0203fda0	2	void	proven likely	p1
 func_0204003c	2	?	proven unknown	p1 max=2
 func_0204033c	3	value	proven proven	p1
-func_020406f0	3	?	proven unknown	p3
-func_020406fc	3	?	proven unknown	p3
-func_02040708	3	?	proven unknown	p3
-func_02040758	1	void	proven likely	p1 max=1
-func_02040824	1	value	proven proven	
-func_020408b0	1	value	proven proven	rp
-func_02040acc	3	value	proven proven	p1 p2
-func_02040ce8	4	?	proven unknown	p1 p2 p3
 func_02041cac	2	?	proven unknown	p1 max=2
 func_02041d20	1	void	proven likely	p1
 func_02041d68	1	void	proven likely	p1 max=2
@@ -3181,20 +3569,12 @@ func_02047544	1	?	proven unknown	max=1
 func_02047574	0	?	likely unknown	max=1
 func_02047794	4	?	proven unknown	p2
 func_020477ec	0	?	likely unknown	max=1
-func_020482e0	?	?	unknown unknown	
-func_020482f4	1	value	proven proven	
 func_02048328	1	?	proven unknown	p1
 func_02048334	1	?	proven unknown	max=1
 func_020483a4	1	value	proven proven	p1
-func_020483ac	2	value	proven proven	p1
-func_02048540	0	value	likely proven	max=1
-func_020485a0	1	?	proven unknown	p1 max=1
-func_02048614	1	?	proven unknown	p1 max=1
 func_0204867c	0	?	likely unknown	
 func_020486d8	6	?	proven unknown	p1
 func_020487e0	0	?	likely unknown	max=1
-func_02048960	1	?	proven unknown	p1 max=1
-func_020489a8	1	void	proven likely	p1 max=2
 func_02048a10	0	value	likely proven	max=1
 func_02048a40	3	void	proven likely	p1
 func_02048aa4	1	value	proven proven	max=1
@@ -3202,14 +3582,9 @@ func_02048af0	1	?	proven unknown	max=3
 func_02048b34	0	value	likely proven	max=1
 func_02048b68	0	value	likely proven	
 func_02048c3c	0	value	likely proven	max=1
-func_02048cbc	3	value	proven proven	p1 max=3
-func_02048e1c	3	value	proven proven	p1 p2 max=3
 func_02048ec4	3	void	proven likely	p1 p2 max=3
 func_02048ee4	1	value	proven proven	p1 rp max=1
-func_02048f0c	2	void	proven likely	p1 p2 max=2
-func_02048f30	2	void	proven likely	p1 p2 max=3
 func_02048f54	1	?	proven unknown	p1 max=1
-func_020490a0	1	void	proven likely	p1 max=1
 func_020490ec	0	?	likely unknown	max=1
 func_020491b0	0	?	likely unknown	max=1
 func_020494e8	0	void	likely likely	max=1
@@ -3224,7 +3599,6 @@ func_02049754	1	value	proven proven
 func_02049768	1	?	proven unknown	
 func_020497f8	0	value	likely proven	max=1
 func_02049864	0	?	likely unknown	max=1
-func_02049ee0	0	value	likely proven	max=3
 func_02049f4c	0	value	likely proven	
 func_0204aab8	3	void	proven likely	p2 max=3
 func_0204aaec	3	void	proven likely	p2 max=3
@@ -3238,31 +3612,16 @@ func_0204c2e0	0	value	likely proven
 func_0204cb54	?	value	unknown proven	
 func_0204cb5c	1	value	proven proven	p1
 func_0204cb84	1	value	proven proven	p1
-func_0204cc00	1	value	proven proven	p1
-func_0204cfc0	1	value	proven proven	p1
 func_0204d1dc	1	value	proven proven	p1
 func_0204d2ec	1	value	proven proven	p1
-func_0204d384	1	?	proven unknown	p1
-func_0204d3bc	1	?	proven unknown	p1
-func_0204d3f4	3	value	proven proven	p2 max=3
-func_0204d458	2	?	proven unknown	p1 max=2
 func_0204d48c	3	?	proven unknown	p1 p2 max=3
-func_0204d7ac	2	value	proven proven	p1 p2 max=2
-func_0204da50	8	value	proven proven	p1
 func_0204dc48	2	void	proven likely	p1
-func_0204e1f0	4	value	proven proven	p1 p2
-func_0204e21c	4	value	proven proven	p1 p2
-func_0204e334	3	value	proven proven	p1 max=3
-func_0204e3a0	3	value	proven proven	p1 max=3
 func_0204e3b0	1	?	proven unknown	p1 max=2
-func_0204e5e0	5	value	proven proven	p1
-func_0204e67c	4	value	proven proven	p1
 func_0204e8c8	2	void	proven likely	p1 p2 max=2
 func_0204e910	1	void	proven likely	p1 max=1
 func_0204ec44	1	void	proven likely	p1
 func_0204eca8	2	value	proven proven	max=2
 func_0204efcc	1	value	proven proven	p1 max=1
-func_0204f180	8	value	proven proven	p1
 func_0204f318	5	void	proven likely	p1 p2 p4
 func_0204f4a4	1	?	proven unknown	p1
 func_0204f5f0	1	?	proven unknown	p1
@@ -3275,11 +3634,9 @@ func_02050838	3	void	proven likely	max=3
 func_02050b54	2	value	proven proven	
 func_02050ebc	3	void	proven likely	
 func_02050fa8	0	?	likely unknown	max=1
-func_02051968	0	value	likely proven	
 func_02051a10	0	void	likely likely	
 func_02051c64	1	?	proven unknown	max=1
 func_02051cf4	?	?	unknown unknown	
-func_02051d48	3	void	proven likely	
 func_02051d98	1	void	proven likely	max=1
 func_02051f70	1	value	proven proven	max=1
 func_02052058	6	value	proven proven	p2
@@ -3289,12 +3646,9 @@ func_020522b4	1	?	proven unknown	p1 max=3
 func_02052370	1	?	proven unknown	p1 max=1
 func_02052468	0	?	likely unknown	max=1
 func_0205259c	1	?	proven unknown	p1 max=2
-func_020525d0	1	?	proven unknown	p1
 func_020526d0	1	value	proven proven	p1 max=2
 func_02052824	?	?	unknown unknown	
-func_02052898	0	?	likely unknown	max=1
 func_02052990	0	?	likely unknown	max=1
-func_02052a10	1	value	proven proven	p1 max=3
 func_02052aa8	3	value	proven proven	p1 max=3
 func_02052c48	0	?	likely unknown	
 func_02052d48	3	void	proven likely	p2
@@ -3339,7 +3693,6 @@ func_0205889c	2	value	proven proven	p1 p2 rp
 func_02058db0	2	value	proven proven	p1 max=2
 func_02058e20	2	value	proven proven	p1 p2 max=2
 func_02058f7c	3	void	proven likely	p1 p2 max=3
-func_020590c8	1	value	proven proven	p1 max=1
 func_020590e4	5	value64	proven proven	p4
 func_0205ac2c	4	value	proven proven	
 func_0205beac	3	value64	proven proven	p3 max=3
@@ -4385,7 +4738,6 @@ func_ov012_0225e634	?	?	unknown unknown
 func_ov012_0225e650	1	value	proven proven	max=1
 func_ov012_0225e664	2	value	proven proven	
 func_ov012_0225e6ac	?	value	unknown proven	
-func_ov013_0225e2c0	?	value	unknown proven	
 func_ov013_0225e6e4	?	value	unknown proven	
 func_ov014_0225e2c0	?	value	unknown proven	
 func_ov014_0225e320	?	value	unknown proven	
@@ -4616,14 +4968,11 @@ func_ov019_0225fd68	1	?	proven unknown	p1 max=1
 func_ov020_021b6430	2	?	proven unknown	max=3
 func_ov020_021b7a84	3	?	proven unknown	p1 p2 max=3
 func_ov020_021b7bd8	2	void	proven likely	
-func_ov020_021b86f4	4	?	proven unknown	
 func_ov020_021b8808	3	?	proven unknown	
-func_ov020_021b8834	2	?	proven unknown	
 func_ov020_021b886c	3	?	proven unknown	
 func_ov020_021b8898	3	?	proven unknown	
 func_ov020_021b88fc	6	?	proven unknown	
 func_ov020_021b89c8	1	?	proven unknown	max=1
-func_ov020_021b8a00	2	?	proven unknown	max=2
 func_ov020_021b8a44	1	?	proven unknown	
 func_ov020_021b8d84	1	value	proven proven	p1 max=1
 func_ov020_021b95f8	2	value	proven proven	max=2
@@ -4631,18 +4980,14 @@ func_ov020_021b96f4	?	value	unknown proven
 func_ov020_021b96fc	1	value	proven proven	max=1
 func_ov020_021b975c	0	value	likely proven	
 func_ov020_021b9914	0	?	likely unknown	
-func_ov020_021b9a04	1	value	proven proven	rp max=1
-func_ov020_021b9a54	1	void	proven likely	max=1
 func_ov020_021b9b64	1	value	proven proven	
 func_ov020_021b9d8c	1	value	proven proven	max=1
 func_ov020_021b9da4	1	value	proven proven	max=1
 func_ov020_021b9e2c	0	value	likely proven	max=1
 func_ov020_021b9e3c	0	value	likely proven	max=1
 func_ov020_021b9e9c	0	value	likely proven	max=1
-func_ov020_021b9ef0	4	?	proven unknown	
 func_ov020_021ba040	0	value	likely proven	max=1
 func_ov020_021ba0fc	?	value	unknown proven	
-func_ov020_021ba220	0	value	likely proven	max=1
 func_ov020_021ba31c	?	value	unknown proven	
 func_ov020_021ba614	0	value	likely proven	max=1
 func_ov020_021ba6e4	1	value	proven proven	max=2
@@ -4650,19 +4995,13 @@ func_ov020_021ba860	1	value	proven proven	max=1
 func_ov020_021baa4c	0	void	likely likely	
 func_ov020_021bab9c	1	void	proven likely	p1 max=1
 func_ov020_021baf0c	0	value	likely proven	max=1
-func_ov020_021bafa8	0	?	likely unknown	
-func_ov020_021bb174	0	value	likely proven	max=1
 func_ov020_021bb1f8	0	value	likely proven	
 func_ov020_021bb26c	0	value	likely proven	max=1
 func_ov020_021bb27c	0	value	likely proven	
-func_ov020_021bbe28	2	?	proven unknown	p1 max=2
 func_ov020_021bbe8c	2	value	proven proven	p1 max=2
-func_ov020_021bc058	3	value	proven proven	p1 p3 max=3
 func_ov020_021bc10c	3	value	proven proven	max=3
 func_ov020_021bc178	3	value	proven proven	
 func_ov020_021bc19c	4	value	proven proven	
-func_ov020_021bc208	4	value	proven proven	
-func_ov020_021bc2ac	4	value	proven proven	
 func_ov020_021bc350	4	value	proven proven	
 func_ov020_021bc3bc	3	value	proven proven	max=3
 func_ov020_021bc424	3	value	proven proven	rp
@@ -4673,8 +5012,6 @@ func_ov020_021bc6d8	3	value	proven proven	max=3
 func_ov020_021bc854	4	value	proven proven	
 func_ov020_021bc960	2	value	proven proven	
 func_ov020_021bcadc	2	value	proven proven	max=2
-func_ov020_021bcb5c	4	value	proven proven	
-func_ov020_021bcc18	4	value	proven proven	
 func_ov020_021bccb0	2	value	proven proven	max=3
 func_ov020_021bcd2c	4	value	proven proven	
 func_ov020_021bce40	3	value	proven proven	max=3
@@ -4689,60 +5026,31 @@ func_ov020_021bd400	0	?	likely unknown
 func_ov020_021bd4e8	1	?	proven unknown	p1 max=1
 func_ov020_021bd620	4	?	proven unknown	
 func_ov020_021bd6a4	4	?	proven unknown	
-func_ov020_021bd728	1	?	proven unknown	p1 max=1
 func_ov020_021bd774	5	?	proven unknown	
-func_ov020_021bd830	2	?	proven unknown	max=2
-func_ov020_021bd8d4	1	?	proven unknown	max=1
-func_ov020_021bd9a8	0	value	likely proven	
 func_ov020_021bda38	2	value	proven proven	max=2
 func_ov020_021bdaa4	2	value	proven proven	max=2
-func_ov020_021bdbe4	1	value	proven proven	max=1
-func_ov020_021bdc34	2	value	proven proven	max=2
-func_ov020_021bdcc0	2	value	proven proven	max=3
-func_ov020_021bdd4c	2	value	proven proven	max=2
 func_ov020_021bdde0	2	value	proven proven	
 func_ov020_021bde6c	2	value	proven proven	max=2
 func_ov020_021bdef8	1	value	proven proven	max=2
 func_ov020_021be388	4	?	proven unknown	p3
 func_ov020_021be508	5	?	proven unknown	p3
 func_ov020_021be5ec	1	value	proven proven	max=1
-func_ov020_021be634	2	value	proven proven	p1 p2 max=2
-func_ov020_021be64c	2	?	proven unknown	p1 p2 max=2
-func_ov020_021be670	2	void	proven likely	p1 p2 max=2
-func_ov020_021be67c	2	value	proven proven	max=2
 func_ov020_021be6fc	2	value	proven proven	max=2
 func_ov020_021be7f0	3	value	proven proven	max=3
 func_ov020_021be900	2	value	proven proven	max=2
 func_ov020_021be910	2	value	proven proven	max=2
 func_ov020_021be9b8	2	value	proven proven	max=2
-func_ov020_021bea3c	2	value	proven proven	max=2
 func_ov020_021beb44	1	value	proven proven	p1
-func_ov020_021beba8	1	value	proven proven	p1 max=1
 func_ov020_021bec00	1	value	proven proven	p1 max=1
 func_ov020_021bed84	1	value	proven proven	p1 max=1
 func_ov020_021beeb8	2	value	proven proven	max=2
 func_ov020_021bf3cc	2	?	proven unknown	p2 max=2
-func_ov020_021bf674	1	value	proven proven	
-func_ov020_021bf6f4	2	value	proven proven	p2 max=2
-func_ov020_021bf7bc	1	?	proven unknown	max=1
-func_ov020_021bf7fc	2	value	proven proven	p2 max=2
-func_ov020_021bf8c4	3	value	proven proven	p3
-func_ov020_021bf980	2	value	proven proven	max=2
-func_ov020_021bfa10	2	value	proven proven	max=2
-func_ov020_021bfaa0	1	?	proven unknown	max=1
-func_ov020_021bfb0c	2	?	proven unknown	p2 max=2
-func_ov020_021bfb60	2	?	proven unknown	p2 max=2
-func_ov020_021bfbb4	2	void	proven likely	p2 max=2
 func_ov020_021bfc48	3	value	proven proven	max=3
 func_ov020_021bfd34	4	value	proven proven	
 func_ov020_021bfe00	3	value	proven proven	max=3
-func_ov020_021bffb4	2	value	proven proven	max=2
 func_ov020_021c006c	5	value	proven proven	
-func_ov020_021c023c	4	value	proven proven	p1
 func_ov020_021c0274	2	value	proven proven	max=2
-func_ov020_021c0420	3	value	proven proven	max=3
 func_ov020_021c0448	2	value	proven proven	max=2
-func_ov020_021c05c8	3	value	proven proven	max=3
 func_ov020_021c06bc	3	value	proven proven	max=3
 func_ov020_021c0aac	2	?	proven unknown	max=2
 func_ov020_021c0b0c	2	value	proven proven	max=2
@@ -4755,22 +5063,14 @@ func_ov020_021c23cc	2	value	proven proven	max=2
 func_ov020_021c25d4	1	value	proven proven	max=1
 func_ov020_021c26cc	2	value	proven proven	max=2
 func_ov020_021c27a8	2	value	proven proven	max=2
-func_ov020_021c2c04	2	value	proven proven	max=2
 func_ov020_021c2d98	1	value	proven proven	max=1
 func_ov020_021c2dfc	2	value	proven proven	max=2
-func_ov020_021c2f5c	2	value	proven proven	max=2
-func_ov020_021c2fe0	1	value	proven proven	max=2
 func_ov020_021c303c	1	value	proven proven	max=3
 func_ov020_021c30f0	1	value	proven proven	max=3
-func_ov020_021c3160	2	value	proven proven	max=2
-func_ov020_021c3274	2	value	proven proven	max=2
 func_ov020_021c346c	3	value	proven proven	max=3
 func_ov020_021c3540	4	value	proven proven	
 func_ov020_021c3768	3	value	proven proven	max=3
-func_ov020_021c3a58	2	value	proven proven	max=2
 func_ov020_021c3d90	1	value	proven proven	max=3
-func_ov020_021c3df4	1	value	proven proven	max=3
-func_ov020_021c3eac	1	value	proven proven	max=1
 func_ov020_021c3f48	3	value	proven proven	max=3
 func_ov020_021c3ff0	2	value	proven proven	max=2
 func_ov020_021c40b4	3	value	proven proven	max=3
@@ -4779,48 +5079,28 @@ func_ov020_021c41c8	3	value	proven proven	max=3
 func_ov020_021c4294	3	value	proven proven	max=3
 func_ov020_021c44b4	3	value	proven proven	max=3
 func_ov020_021c45c8	2	value	proven proven	max=2
-func_ov020_021c4610	2	value	proven proven	max=2
 func_ov020_021c477c	3	value	proven proven	max=3
 func_ov020_021c491c	1	value	proven proven	p1 max=1
 func_ov020_021c49e8	2	value	proven proven	max=2
-func_ov020_021c4a40	3	value	proven proven	max=3
-func_ov020_021c4ac8	2	value	proven proven	max=2
 func_ov020_021c4b44	1	value	proven proven	max=2
 func_ov020_021c4d74	4	?	proven unknown	p4
 func_ov020_021c4e9c	3	?	proven unknown	max=3
 func_ov020_021c4ff4	1	?	proven unknown	p1 max=1
 func_ov020_021c5014	3	value	proven proven	max=3
-func_ov020_021c5168	3	value	proven proven	max=3
-func_ov020_021c536c	1	value	proven proven	max=1
-func_ov020_021c552c	2	value	proven proven	p2 max=2
-func_ov020_021c55b8	2	value	proven proven	max=2
-func_ov020_021c56e8	2	value	proven proven	p2
-func_ov020_021c5778	2	value	proven proven	max=2
-func_ov020_021c57fc	2	?	proven unknown	
-func_ov020_021c5918	2	?	proven unknown	
-func_ov020_021c5a20	2	value	proven proven	p2 max=2
-func_ov020_021c5ab8	2	value	proven proven	max=2
-func_ov020_021c5b60	2	?	proven unknown	p1
 func_ov020_021c5c10	1	?	proven unknown	p1
-func_ov020_021c5ca0	1	value	proven proven	max=2
 func_ov020_021c5d68	1	value	proven proven	max=1
-func_ov020_021c5de4	1	value	proven proven	
 func_ov020_021c5e0c	1	value	proven proven	
 func_ov020_021c5f0c	2	value	proven proven	max=2
 func_ov020_021c6078	2	value	proven proven	max=2
 func_ov020_021c61e8	2	value	proven proven	p1 p2
-func_ov020_021c6234	2	value	proven proven	p2 max=2
-func_ov020_021c6320	2	?	proven unknown	p2 max=2
 func_ov020_021c63d4	3	value	proven proven	max=3
 func_ov020_021c6474	2	value	proven proven	max=2
 func_ov020_021c6484	3	value	proven proven	p3
 func_ov020_021c6828	3	value	proven proven	max=3
 func_ov020_021c6c50	2	value	proven proven	max=2
 func_ov020_021c6c60	2	value	proven proven	max=2
-func_ov020_021c6fc0	2	value	proven proven	max=2
 func_ov020_021c7000	4	value	proven proven	
 func_ov020_021c7238	4	value	proven proven	
-func_ov020_021c73f0	3	?	proven unknown	p3 max=3
 func_ov020_021c98a0	2	value	proven proven	
 func_ov020_021c98ec	4	value	proven proven	
 func_ov020_021c9c0c	1	value	proven proven	max=1
@@ -4831,52 +5111,8 @@ func_ov020_021c9eec	1	value	proven proven	max=1
 func_ov020_021c9f7c	1	value	proven proven	max=1
 func_ov020_021ca054	1	value	proven proven	max=1
 func_ov020_021ca0fc	1	value	proven proven	max=1
-func_ov020_021ca130	2	value	proven proven	max=2
 func_ov020_021ca198	4	?	proven unknown	
-func_ov020_021ca1e4	3	?	proven unknown	max=3
-func_ov020_021ca278	2	value	proven proven	
-func_ov020_021ca540	3	value	proven proven	max=3
-func_ov020_021ca8b8	2	value	proven proven	rp max=2
-func_ov020_021ca8e0	0	?	likely unknown	
-func_ov020_021cab50	0	?	likely unknown	
-func_ov020_021cabe8	0	?	likely unknown	
-func_ov020_021cac28	0	?	likely unknown	
-func_ov020_021cac64	0	?	likely unknown	
-func_ov020_021cacc8	0	?	likely unknown	
-func_ov020_021cadac	0	?	likely unknown	
-func_ov020_021caee8	0	?	likely unknown	
-func_ov020_021caff8	0	?	likely unknown	
-func_ov020_021cb088	0	?	likely unknown	
-func_ov020_021cb198	0	?	likely unknown	
 func_ov020_021cb1e0	0	?	likely unknown	
-func_ov020_021cb450	0	?	likely unknown	
-func_ov020_021cb5d8	0	?	likely unknown	
-func_ov020_021cb6bc	0	?	likely unknown	
-func_ov020_021cb830	0	?	likely unknown	
-func_ov020_021cba44	0	?	likely unknown	
-func_ov020_021cbb40	0	?	likely unknown	
-func_ov020_021cbdd0	0	?	likely unknown	
-func_ov020_021cc314	0	?	likely unknown	
-func_ov020_021cc7cc	0	?	likely unknown	
-func_ov020_021cccac	0	?	likely unknown	
-func_ov020_021cce84	0	?	likely unknown	
-func_ov020_021cced0	0	?	likely unknown	
-func_ov020_021cd034	0	?	likely unknown	
-func_ov020_021cd09c	0	?	likely unknown	
-func_ov020_021cd134	0	?	likely unknown	
-func_ov020_021cd1ac	0	?	likely unknown	
-func_ov020_021cd208	0	?	likely unknown	
-func_ov020_021cd264	0	?	likely unknown	
-func_ov020_021cd510	0	?	likely unknown	
-func_ov020_021cd7b0	0	?	likely unknown	
-func_ov020_021cdbf4	0	?	likely unknown	
-func_ov020_021cdefc	0	?	likely unknown	
-func_ov020_021ce2e4	0	?	likely unknown	
-func_ov020_021ce860	0	?	likely unknown	
-func_ov020_021cee60	0	?	likely unknown	
-func_ov020_021cefa8	0	?	likely unknown	
-func_ov020_021cf0b4	0	?	likely unknown	
-func_ov020_021cf404	0	?	likely unknown	
 func_ov020_021cf670	0	?	likely unknown	
 func_ov020_021cf684	0	?	likely unknown	
 func_ov020_021cf698	0	?	likely unknown	
@@ -4893,89 +5129,27 @@ func_ov020_021cf760	0	?	likely unknown
 func_ov020_021cf774	0	?	likely unknown	
 func_ov020_021cf788	0	?	likely unknown	
 func_ov020_021cf79c	0	?	likely unknown	
-func_ov020_021cf880	0	?	likely unknown	
-func_ov020_021cf9d8	0	?	likely unknown	
-func_ov020_021cfaec	0	?	likely unknown	
-func_ov020_021cfb6c	0	?	likely unknown	
-func_ov020_021cfca4	0	?	likely unknown	
 func_ov020_021cfd28	0	?	likely unknown	
-func_ov020_021cfda8	0	?	likely unknown	
-func_ov020_021cfe20	0	?	likely unknown	
-func_ov020_021cff08	0	?	likely unknown	
-func_ov020_021cff84	0	?	likely unknown	
-func_ov020_021d0008	0	?	likely unknown	
-func_ov020_021d0140	0	?	likely unknown	
-func_ov020_021d0170	0	?	likely unknown	
-func_ov020_021d0180	0	?	likely unknown	
-func_ov020_021d0190	0	?	likely unknown	
-func_ov020_021d01a0	0	?	likely unknown	
-func_ov020_021d01b0	0	?	likely unknown	
-func_ov020_021d01c0	0	?	likely unknown	
-func_ov020_021d01d0	1	?	proven unknown	
-func_ov020_021d02a0	0	?	likely unknown	
-func_ov020_021d0314	0	?	likely unknown	
-func_ov020_021d0568	0	?	likely unknown	
-func_ov020_021d0738	0	?	likely unknown	
-func_ov020_021d0a0c	0	?	likely unknown	
-func_ov020_021d0cbc	0	?	likely unknown	
-func_ov020_021d0d88	0	?	likely unknown	
-func_ov020_021d0e58	0	?	likely unknown	
-func_ov020_021d0ef0	0	?	likely unknown	
-func_ov020_021d0fe0	0	?	likely unknown	
-func_ov020_021d110c	0	?	likely unknown	
-func_ov020_021d1344	0	?	likely unknown	
-func_ov020_021d16dc	0	?	likely unknown	
-func_ov020_021d1808	0	?	likely unknown	
-func_ov020_021d1b98	0	?	likely unknown	
-func_ov020_021d1c0c	0	?	likely unknown	
-func_ov020_021d1e70	0	?	likely unknown	
-func_ov020_021d1f04	0	?	likely unknown	
-func_ov020_021d1ff8	0	?	likely unknown	
-func_ov020_021d20a8	0	?	likely unknown	
-func_ov020_021d210c	0	?	likely unknown	
-func_ov020_021d2158	0	?	likely unknown	
-func_ov020_021d2540	0	?	likely unknown	
-func_ov020_021d25d0	0	?	likely unknown	
-func_ov020_021d2724	0	?	likely unknown	
-func_ov020_021d2734	0	?	likely unknown	
-func_ov020_021d2744	1	?	proven unknown	
-func_ov020_021d2b8c	0	?	likely unknown	
 func_ov020_021d2cac	0	value	likely proven	
 func_ov020_021d2ebc	0	value	likely proven	max=1
 func_ov020_021d2f9c	0	?	likely unknown	
 func_ov020_021d38dc	4	void	proven likely	
 func_ov020_021d3a50	1	?	proven unknown	max=1
-func_ov020_021d3d54	3	void	proven likely	max=3
 func_ov020_021d3e0c	3	void	proven likely	max=3
-func_ov020_021d3e44	3	void	proven likely	max=3
 func_ov020_021d3e7c	3	void	proven likely	max=3
-func_ov020_021d43d0	3	void	proven likely	max=3
 func_ov020_021d4470	2	void	proven likely	max=2
-func_ov020_021d4550	1	void	proven likely	max=1
-func_ov020_021d45b4	3	void	proven likely	max=3
 func_ov020_021d45ec	2	void	proven likely	max=3
 func_ov020_021d4620	2	void	proven likely	
-func_ov020_021d4654	7	void	proven likely	
 func_ov020_021d46c0	2	value	proven proven	p2 max=2
 func_ov020_021d483c	2	void	proven likely	max=3
 func_ov020_021d4874	3	void	proven likely	p2 max=3
 func_ov020_021d48dc	3	value	proven proven	p1 p3
 func_ov020_021d4a08	3	value	proven proven	p1 p3
-func_ov020_021d4b3c	3	value	proven proven	p1 p3 max=3
-func_ov020_021d4c5c	2	void	proven likely	
 func_ov020_021d4cfc	2	void	proven likely	
 func_ov020_021d4d9c	3	void	proven likely	p2 max=3
-func_ov020_021d5140	3	void	proven likely	p2 max=3
 func_ov020_021d519c	2	void	proven likely	max=3
 func_ov020_021d520c	2	void	proven likely	max=2
 func_ov020_021d52a4	4	void	proven likely	p3
-func_ov020_021d5394	3	void	proven likely	max=3
-func_ov020_021d53cc	3	void	proven likely	max=3
-func_ov020_021d5450	3	void	proven likely	max=3
-func_ov020_021d54d8	3	void	proven likely	
-func_ov020_021d55b8	2	void	proven likely	max=2
-func_ov020_021d5660	2	void	proven likely	max=2
-func_ov020_021d5884	2	void	proven likely	max=2
 func_ov020_021d595c	4	void	proven likely	
 func_ov020_021d5aa4	5	value	proven proven	
 func_ov020_021d5df0	4	?	proven unknown	
@@ -4986,10 +5160,6 @@ func_ov020_021d617c	2	?	proven unknown	max=2
 func_ov020_021d61d8	3	?	proven unknown	max=3
 func_ov020_021d625c	3	void	proven likely	max=3
 func_ov020_021d6304	2	void	proven likely	max=2
-func_ov020_021d6554	4	void	proven likely	
-func_ov020_021d66d0	3	void	proven likely	
-func_ov020_021d66e0	5	void	proven likely	
-func_ov020_021d672c	4	void	proven likely	
 func_ov020_021d697c	2	value	proven proven	max=2
 func_ov020_021d6c40	2	value	proven proven	max=2
 func_ov020_021d6da8	2	value	proven proven	p1 max=2
@@ -4997,7 +5167,6 @@ func_ov020_021d6f18	3	value	proven proven	p1
 func_ov020_021d7084	2	value	proven proven	p1 max=2
 func_ov020_021d735c	2	?	proven unknown	p1 max=2
 func_ov020_021d74d4	5	value	proven proven	p1
-func_ov020_021d7510	2	?	proven unknown	p1 max=2
 func_ov020_021d75dc	2	value	proven proven	max=2
 func_ov020_021d7714	3	value	proven proven	p1
 func_ov020_021d79cc	3	value	proven proven	p1
@@ -5008,25 +5177,14 @@ func_ov020_021d9218	3	value	proven proven	p1
 func_ov020_021d929c	4	value	proven proven	p1
 func_ov020_021d93dc	3	?	proven unknown	p2 max=3
 func_ov020_021da624	2	value	proven proven	p1 p2
-func_ov020_021da6f8	1	value	proven proven	max=1
-func_ov020_021da788	4	void	proven likely	
-func_ov020_021da88c	2	void	proven likely	max=2
 func_ov020_021da980	0	?	likely unknown	max=1
-func_ov020_021dad1c	1	void	proven likely	max=2
-func_ov020_021dad3c	1	void	proven likely	max=1
-func_ov020_021dadcc	1	void	proven likely	max=1
-func_ov020_021daea0	2	void	proven likely	max=2
 func_ov020_021daf00	3	value	proven proven	
-func_ov020_021db984	1	void	proven likely	
-func_ov020_021dba28	3	value	proven proven	max=3
 func_ov020_021dbb04	3	void	proven likely	max=3
 func_ov020_021dbb48	4	?	proven unknown	
 func_ov020_021dbd6c	4	void	proven likely	
 func_ov020_021dc4ac	2	void	proven likely	max=2
 func_ov020_021dc4f0	3	value	proven proven	max=3
 func_ov020_021dcd70	1	void	proven likely	p1 max=1
-func_ov020_021dd8cc	4	void	proven likely	
-func_ov020_021dda04	2	void	proven likely	
 func_ov020_021ddb08	2	void	proven likely	max=2
 func_ov020_021ddbbc	4	void	proven likely	
 func_ov020_021ddc08	3	void	proven likely	max=3
@@ -5042,27 +5200,18 @@ func_ov020_021dffbc	3	void	proven likely
 func_ov020_021e0254	2	void	proven likely	
 func_ov020_021e04ec	3	value	proven proven	max=3
 func_ov020_021e0530	4	void	proven likely	
-func_ov020_021e0760	1	value	proven proven	p1 max=1
 func_ov020_021e0b80	3	value	proven proven	p1
-func_ov020_021e0cd0	3	value	proven proven	p1
 func_ov020_021e0d8c	3	value	proven proven	p1
 func_ov020_021e132c	3	value	proven proven	
 func_ov020_021e1408	3	value	proven proven	p1
 func_ov020_021e1f40	3	value	proven proven	p1
 func_ov020_021e2494	3	value	proven proven	p1
-func_ov020_021e263c	3	value	proven proven	
 func_ov020_021e38f0	3	value	proven proven	p1
 func_ov020_021e3964	3	value	proven proven	p1
 func_ov020_021e4af0	3	value	proven proven	p1
-func_ov020_021e51ac	3	value	proven proven	p1
 func_ov020_021e5240	3	value	proven proven	p1
-func_ov020_021e5578	3	value	proven proven	p1
-func_ov020_021e5638	3	value	proven proven	p1
-func_ov020_021e6020	3	value	proven proven	
 func_ov020_021e622c	3	value	proven proven	
-func_ov020_021e6388	3	value	proven proven	p1
 func_ov020_021e6610	3	value	proven proven	p1
-func_ov020_021e6820	3	value	proven proven	
 func_ov020_021e68a8	3	value	proven proven	
 func_ov020_021e6fa0	3	value	proven proven	p1
 func_ov020_021e71fc	3	value	proven proven	p1
@@ -5074,7 +5223,6 @@ func_ov020_021e8928	3	value	proven proven	p1
 func_ov020_021e9528	3	value	proven proven	
 func_ov020_021e9b68	3	value	proven proven	p1
 func_ov020_021e9fa0	2	value	proven proven	p1
-func_ov020_021eb378	3	value	proven proven	p1
 func_ov020_021eb778	1	value	proven proven	p1
 func_ov020_021eba98	2	value	proven proven	p1
 func_ov020_021eca20	1	value	proven proven	p1
@@ -5087,59 +5235,39 @@ func_ov020_021ee454	0	value	likely proven	max=1
 func_ov020_021ee6d4	1	?	proven unknown	p1
 func_ov020_021eea6c	1	value	proven proven	p1
 func_ov020_021eec30	1	value	proven proven	p1
-func_ov020_021eef38	3	value	proven proven	max=3
-func_ov020_021ef050	3	value	proven proven	max=3
-func_ov020_021ef124	3	value	proven proven	max=3
 func_ov020_021ef208	3	value	proven proven	
-func_ov020_021ef2ec	2	value	proven proven	p1 p2 max=2
 func_ov020_021ef4f0	1	value	proven proven	p1
-func_ov020_021ef8c8	2	value	proven proven	p1 p2 max=2
-func_ov020_021efb00	2	value	proven proven	p1 p2 max=2
-func_ov020_021efeb0	2	value	proven proven	p1 p2 max=2
 func_ov020_021f0114	3	value	proven proven	p3
-func_ov020_021f01f4	4	value	proven proven	p4
 func_ov020_021f035c	2	value	proven proven	max=3
 func_ov020_021f0450	1	value	proven proven	p1
 func_ov020_021f244c	1	value	proven proven	p1
 func_ov020_021f2488	1	value	proven proven	p1
-func_ov020_021f25c4	1	value	proven proven	p1
 func_ov020_021f2630	1	value	proven proven	p1
 func_ov020_021f28f8	1	value	proven proven	p1
-func_ov020_021f2970	1	value	proven proven	p1
 func_ov020_021f3120	1	value	proven proven	p1
 func_ov020_021f315c	1	value	proven proven	p1
-func_ov020_021f34e4	1	value	proven proven	p1
 func_ov020_021f3524	1	value	proven proven	p1
 func_ov020_021f36cc	2	value	proven proven	p1 max=2
 func_ov020_021f38d4	5	value	proven proven	
-func_ov020_021f3a44	5	value	proven proven	
 func_ov020_021f4cc8	?	value	unknown proven	
-func_ov020_021f5a20	2	value	proven proven	p1
 func_ov020_021f5c1c	1	value	proven proven	p1
 func_ov020_021f600c	2	value	proven proven	p1
 func_ov020_021f6054	2	value	proven proven	p1
 func_ov020_021f6488	1	value	proven proven	p1
 func_ov020_021f7798	1	value	proven proven	p1
-func_ov020_021f7bd8	?	value	unknown proven	
 func_ov020_021f8760	1	value	proven proven	p1
 func_ov020_021f88ac	1	value	proven proven	p1
-func_ov020_021f8c88	1	value	proven proven	p1
-func_ov020_021f8cc4	1	value	proven proven	p1
 func_ov020_021f8d00	1	value	proven proven	p1
-func_ov020_021f8d30	1	value	proven proven	p1
 func_ov020_021f99f4	1	value	proven proven	p1
 func_ov020_021f9ad8	1	value	proven proven	p1
 func_ov020_021fafac	1	value	proven proven	p1
 func_ov020_021fb3b8	1	value	proven proven	p1
-func_ov020_021fbb90	3	value	proven proven	p1
 func_ov020_021fbca4	3	value	proven proven	
 func_ov020_021ffafc	1	value	proven proven	p1
 func_ov020_021fff0c	1	value	proven proven	p1
 func_ov020_02200018	1	value	proven proven	p1
 func_ov020_02201264	?	value	unknown proven	
-func_ov020_0220140c	1	value	proven proven	p1
 func_ov020_022015e8	1	value	proven proven	p1
-func_ov020_02201f08	2	value	proven proven	
 func_ov020_022036a8	3	value	proven proven	max=3
 func_ov020_02204590	1	value	proven proven	p1
 func_ov020_02205574	1	value	proven proven	p1
@@ -5147,7 +5275,6 @@ func_ov020_02205c50	1	value	proven proven	p1
 func_ov020_02205e3c	1	value	proven proven	p1
 func_ov020_02206024	1	value	proven proven	p1
 func_ov020_02206108	1	value	proven proven	p1
-func_ov020_022064a8	2	value	proven proven	
 func_ov020_0220655c	2	value	proven proven	p1
 func_ov020_022068e0	2	value	proven proven	p1
 func_ov020_02206b30	1	value	proven proven	p1
@@ -5160,21 +5287,15 @@ func_ov020_0220d864	1	value	proven proven	p1
 func_ov020_0220e444	3	value	proven proven	
 func_ov020_0220ecb8	1	value	proven proven	p1
 func_ov020_0220ee10	1	value	proven proven	p1
-func_ov020_0220f97c	3	value	proven proven	
 func_ov020_02210158	1	value	proven proven	p1
 func_ov020_0221146c	1	value	proven proven	p1
 func_ov020_022115b8	1	value	proven proven	p1
 func_ov020_02211868	1	value	proven proven	p1
-func_ov020_02211e04	3	value	proven proven	max=3
 func_ov020_02213024	1	value	proven proven	p1
 func_ov020_02214078	1	value	proven proven	p1
-func_ov020_02215180	1	value	proven proven	p1
 func_ov020_022152cc	2	value	proven proven	p1
 func_ov020_02215980	1	value	proven proven	p1
 func_ov020_022188c0	2	value	proven proven	
-func_ov020_022189dc	1	value	proven proven	rp max=1
-func_ov020_02218aa4	3	value	proven proven	
-func_ov020_02218af0	3	value	proven proven	
 func_ov020_02218d20	1	?	proven unknown	max=1
 func_ov020_02218d88	1	value	proven proven	max=1
 func_ov020_02218de4	0	?	likely unknown	max=3
@@ -5182,13 +5303,10 @@ func_ov020_02218e3c	1	value	proven proven	max=1
 func_ov020_02218e78	2	value	proven proven	max=2
 func_ov020_02218ed0	2	value	proven proven	max=2
 func_ov020_02218f38	1	value	proven proven	rp
-func_ov020_02219320	3	value	proven proven	p1
 func_ov020_022193d0	1	value	proven proven	p1
 func_ov020_02219528	1	value	proven proven	p1
 func_ov020_022198f8	1	value	proven proven	p1
 func_ov020_0221a18c	2	value	proven proven	p1
-func_ov020_0221a7ac	3	value	proven proven	p1
-func_ov020_0221aab0	3	value	proven proven	p1
 func_ov020_0221acd4	1	value	proven proven	p1
 func_ov020_0221ad80	1	value	proven proven	p1
 func_ov020_0221b11c	1	value	proven proven	p1
@@ -5202,7 +5320,6 @@ func_ov020_0221d18c	1	value	proven proven	p1
 func_ov020_0221d84c	1	value	proven proven	p1
 func_ov020_0221d9d4	1	value	proven proven	p1
 func_ov020_0221dd64	1	value	proven proven	p1
-func_ov020_0221e0b8	1	value	proven proven	p1 max=1
 func_ov020_0221e32c	2	?	proven unknown	p1 max=2
 func_ov020_0221f798	0	value	likely proven	
 func_ov020_0221fc2c	0	value	likely proven	
@@ -5217,16 +5334,17 @@ func_ov020_022217a4	2	value	proven proven	p1 max=2
 func_ov020_02221924	0	value	likely proven	max=1
 func_ov020_02221934	3	value	proven proven	
 func_ov020_02221970	3	value	proven proven	max=3
+func_ov020_02221a38	4	value	proven proven	p1
 func_ov020_02221abc	4	value	proven proven	p1
 func_ov020_02221f2c	1	value	proven proven	max=2
 func_ov020_02221fd4	2	value	proven proven	max=3
 func_ov020_02222094	2	value	proven proven	max=2
 func_ov020_02222138	2	value	proven proven	
 func_ov020_0222225c	1	value	proven proven	
-func_ov020_022222b8	3	?	proven unknown	max=3
 func_ov020_02223928	3	?	proven unknown	
 func_ov020_02223a4c	3	?	proven unknown	
 func_ov020_02224590	3	void	proven likely	
+func_ov020_02226140	3	?	proven unknown	
 func_ov020_0222660c	1	?	proven unknown	
 func_ov020_02226a18	3	?	proven unknown	
 func_ov020_02226cb4	1	?	proven unknown	
@@ -5234,28 +5352,21 @@ func_ov020_02226d58	3	void	proven likely
 func_ov020_02227a28	1	?	proven unknown	
 func_ov020_022285e0	0	value	likely proven	max=1
 func_ov020_022288b0	0	value	likely proven	max=1
-func_ov020_022289fc	0	value	likely proven	max=1
 func_ov020_02228b28	0	value	likely proven	max=1
 func_ov020_02228bcc	1	void	proven likely	max=1
 func_ov020_02228ce0	0	value	likely proven	max=1
 func_ov020_02228dc8	1	value	proven proven	p1
-func_ov020_02228e3c	0	value	likely proven	max=1
-func_ov020_02228e98	0	value	likely proven	max=1
-func_ov020_02228fe4	0	value	likely proven	max=1
 func_ov020_02229130	0	value	likely proven	max=1
 func_ov020_02229224	0	value	likely proven	max=1
 func_ov020_022293e4	2	void	proven likely	max=2
 func_ov020_022294b0	3	void	proven likely	max=3
-func_ov020_022295d0	0	value	likely proven	max=1
 func_ov020_02229670	0	value	likely proven	max=1
 func_ov020_02229940	0	value	likely proven	max=1
 func_ov020_02229aac	1	void	proven likely	max=1
 func_ov020_02229b08	0	value	likely proven	max=1
 func_ov020_02229c48	1	void	proven likely	max=2
 func_ov020_02229d08	0	value	likely proven	max=1
-func_ov020_02229ec0	0	value	likely proven	max=1
 func_ov020_02229f60	1	value	proven proven	max=1
-func_ov020_02229fdc	2	?	proven unknown	max=2
 func_ov020_0222a1bc	0	value	likely proven	max=1
 func_ov020_0222a378	2	void	proven likely	max=2
 func_ov020_0222a444	1	void	proven likely	max=1
@@ -5274,23 +5385,14 @@ func_ov020_0222b6bc	2	value	proven proven	p1 p2 max=2
 func_ov020_0222b748	2	value	proven proven	p1 p2 max=2
 func_ov020_0222b798	2	value	proven proven	p1 max=2
 func_ov020_0222ba00	2	value	proven proven	max=2
-func_ov020_0222bacc	1	value	proven proven	p1 max=2
 func_ov020_0222bd3c	?	value	unknown proven	
 func_ov020_0222bd4c	2	void	proven likely	max=2
 func_ov020_0222bda4	2	value	proven proven	max=2
 func_ov020_0222be00	1	value	proven proven	max=1
 func_ov020_0222be10	1	value	proven proven	max=1
 func_ov020_0222be20	0	value	likely proven	max=1
-func_ov020_0222be28	2	value	proven proven	
-func_ov020_0222bebc	2	value	proven proven	
-func_ov020_0222bf50	2	value	proven proven	
-func_ov020_0222bf90	2	value	proven proven	
-func_ov020_0222bff0	2	value	proven proven	
-func_ov020_0222c050	2	?	proven unknown	
-func_ov020_0222c080	0	?	likely unknown	
 func_ov020_0222c098	4	?	proven unknown	
 func_ov020_0222c148	3	value	proven proven	max=3
-func_ov020_0222c4dc	0	value	likely proven	max=2
 func_ov020_0222c508	1	void	proven likely	max=1
 func_ov020_0222c53c	1	void	proven likely	max=1
 func_ov020_0222c570	1	void	proven likely	max=1
@@ -5298,20 +5400,11 @@ func_ov020_0222c5a4	1	void	proven likely	max=1
 func_ov020_0222c5d8	1	void	proven likely	max=1
 func_ov020_0222c608	2	value	proven proven	max=2
 func_ov020_0222c638	2	value	proven proven	
-func_ov020_0222c6ac	4	value	proven proven	p1
 func_ov020_0222c774	3	value	proven proven	
-func_ov020_0222c890	3	value	proven proven	max=3
-func_ov020_0222cbc4	3	value	proven proven	max=3
 func_ov020_0222cf80	3	value	proven proven	
-func_ov020_0222d28c	0	?	likely unknown	
-func_ov020_0222d364	3	?	proven unknown	
-func_ov020_0222d418	1	?	proven unknown	
 func_ov020_0222d474	3	?	proven unknown	max=3
-func_ov020_0222d59c	0	?	likely unknown	
-func_ov020_0222d5d8	1	?	proven unknown	max=1
 func_ov020_0222d6bc	1	?	proven unknown	
 func_ov020_0222d7e0	2	value	proven proven	
-func_ov020_0222d8b4	1	value	proven proven	max=3
 func_ov020_0222d920	1	value	proven proven	
 func_ov020_0222d9a8	1	value	proven proven	
 func_ov020_0222e1fc	1	value	proven proven	
@@ -5329,7 +5422,6 @@ func_ov020_02232a6c	1	value	proven proven
 func_ov020_02232b2c	0	value	likely proven	max=3
 func_ov020_02232c54	1	value	proven proven	
 func_ov020_02232e70	1	?	proven unknown	p1 max=1
-func_ov020_02232f7c	2	void	proven likely	max=2
 func_ov020_02232fec	1	value	proven proven	max=1
 func_ov020_02233034	2	value	proven proven	max=2
 func_ov020_022331a0	1	value	proven proven	max=1
@@ -5337,7 +5429,6 @@ func_ov020_02233400	?	value	unknown proven
 func_ov020_022336c0	1	value	proven proven	max=1
 func_ov020_02233784	?	value	unknown proven	
 func_ov020_022341c8	1	value	proven proven	
-func_ov020_02234274	1	value	proven proven	
 func_ov020_02234518	1	value	proven proven	
 func_ov020_022346ac	?	?	unknown unknown	
 func_ov020_022346c0	1	value	proven proven	
@@ -5352,9 +5443,6 @@ func_ov020_02234a8c	1	value	proven proven
 func_ov020_02234b60	1	value	proven proven	
 func_ov020_02234d48	1	value	proven proven	
 func_ov020_02234db0	1	value	proven proven	
-func_ov020_02234f28	1	?	proven unknown	
-func_ov020_02234f40	1	?	proven unknown	
-func_ov020_02234f58	1	value	proven proven	
 func_ov020_0223505c	1	value	proven proven	
 func_ov020_02235194	1	value	proven proven	
 func_ov020_02235244	1	value	proven proven	
@@ -5369,7 +5457,6 @@ func_ov020_02235750	1	value	proven proven
 func_ov020_02235870	2	value	proven proven	
 func_ov020_02235964	2	value	proven proven	
 func_ov020_02235a54	?	value	unknown proven	
-func_ov020_02235b28	0	value	likely proven	max=1
 func_ov020_02235b44	0	value	likely proven	max=1
 func_ov020_02235e28	1	value	proven proven	max=1
 func_ov020_02235e90	1	value	proven proven	max=1
@@ -5430,21 +5517,8 @@ func_ov020_02238858	0	value	likely proven
 func_ov020_0223894c	0	value	likely proven	
 func_ov020_02238a20	0	value	likely proven	
 func_ov020_02238b0c	0	value	likely proven	
-func_ov020_02238c34	4	?	proven unknown	
-func_ov020_02238c6c	1	?	proven unknown	max=3
 func_ov020_02238c94	4	?	proven unknown	p3
-func_ov020_02238ce8	3	?	proven unknown	max=3
-func_ov020_02238d08	3	?	proven unknown	max=3
-func_ov020_02238d28	2	?	proven unknown	
 func_ov020_02238d44	3	?	proven unknown	
-func_ov020_02238d8c	2	?	proven unknown	max=2
-func_ov020_02238da8	1	void	proven likely	max=2
-func_ov020_02238dfc	3	?	proven unknown	max=3
-func_ov020_02238e58	2	?	proven unknown	max=2
-func_ov020_02238e74	3	?	proven unknown	max=3
-func_ov020_02238e94	2	?	proven unknown	max=2
-func_ov020_02239010	4	?	proven unknown	p3
-func_ov020_0223908c	0	?	likely unknown	max=1
 func_ov020_02239144	0	value	likely proven	max=1
 func_ov020_022393e4	0	value	likely proven	
 func_ov020_0223955c	0	value	likely proven	
@@ -5452,9 +5526,6 @@ func_ov020_022397ac	3	value	proven proven
 func_ov020_0223a100	2	value	proven proven	
 func_ov020_0223a3c8	3	value	proven proven	
 func_ov020_0223a558	3	value	proven proven	
-func_ov020_0223a7f0	3	value	proven proven	
-func_ov020_0223a864	3	value	proven proven	
-func_ov020_0223a8d8	2	value	proven proven	
 func_ov020_0223a900	3	value	proven proven	
 func_ov020_0223aa80	3	value	proven proven	
 func_ov020_0223abac	3	value	proven proven	
@@ -5463,19 +5534,15 @@ func_ov020_0223aec8	3	value	proven proven	max=3
 func_ov020_0223afd8	3	value	proven proven	
 func_ov020_0223b158	0	value	likely proven	
 func_ov020_0223b160	2	value	proven proven	
-func_ov020_0223b56c	1	value	proven proven	
 func_ov020_0223b654	2	value	proven proven	
 func_ov020_0223b858	2	value	proven proven	
 func_ov020_0223bb48	3	value	proven proven	
 func_ov020_0223bc9c	2	value	proven proven	
 func_ov020_0223bf5c	3	value	proven proven	
 func_ov020_0223bfc8	3	value	proven proven	
-func_ov020_0223c05c	3	value	proven proven	
-func_ov020_0223c0c0	3	value	proven proven	
 func_ov020_0223c18c	3	value	proven proven	
 func_ov020_0223c23c	3	value	proven proven	
 func_ov020_0223c424	3	value	proven proven	
-func_ov020_0223c49c	2	value	proven proven	max=2
 func_ov020_0223cbec	2	value	proven proven	max=2
 func_ov020_0223cfc4	2	value	proven proven	max=2
 func_ov020_0223d050	2	value	proven proven	max=2
@@ -5483,7 +5550,6 @@ func_ov020_0223d17c	2	value	proven proven	max=2
 func_ov020_0223d2c4	1	value	proven proven	
 func_ov020_0223d420	2	value	proven proven	max=2
 func_ov020_0223d594	1	value	proven proven	max=2
-func_ov020_0223d640	1	value	proven proven	max=2
 func_ov020_0223d6f0	1	value	proven proven	max=2
 func_ov020_0223d85c	1	value	proven proven	max=2
 func_ov020_0223d9b8	2	value	proven proven	max=2
@@ -5503,7 +5569,6 @@ func_ov020_0223f554	0	value	likely proven
 func_ov020_0223f6c8	0	value	likely proven	
 func_ov020_0223f7d4	0	value	likely proven	
 func_ov020_0223f928	0	value	likely proven	
-func_ov020_02240124	3	value	proven proven	max=3
 func_ov020_0224016c	4	?	proven unknown	
 func_ov020_02240280	3	value	proven proven	
 func_ov020_02240398	3	value	proven proven	
@@ -5514,7 +5579,6 @@ func_ov020_02240ae4	3	value	proven proven	max=3
 func_ov020_02240cc4	3	value	proven proven	max=3
 func_ov020_02240eb8	3	value	proven proven	
 func_ov020_02241008	4	void	proven likely	
-func_ov020_022410f8	4	?	proven unknown	p2
 func_ov020_02241118	5	?	proven unknown	p2
 func_ov020_0224124c	2	?	proven unknown	max=2
 func_ov020_0224136c	5	void	proven likely	
@@ -5535,7 +5599,6 @@ func_ov020_02244cfc	2	value	proven proven	max=2
 func_ov020_02244db8	2	value	proven proven	max=2
 func_ov020_02245108	5	value	proven proven	
 func_ov020_022451dc	5	value	proven proven	
-func_ov020_022452a8	4	?	proven unknown	p2 p3
 func_ov020_0224541c	4	value	proven proven	
 func_ov020_022454e8	3	value	proven proven	max=3
 func_ov020_022463dc	2	value	proven proven	max=2
@@ -5544,7 +5607,6 @@ func_ov020_022467ac	2	value	proven proven	max=2
 func_ov020_02246904	5	value	proven proven	
 func_ov020_02246b64	1	value	proven proven	max=2
 func_ov020_02246d1c	3	value	proven proven	max=3
-func_ov020_02247570	1	value	proven proven	max=1
 func_ov020_022475bc	4	value	proven proven	
 func_ov020_02247ac4	1	value	proven proven	max=3
 func_ov020_02247b6c	2	value	proven proven	
@@ -5564,7 +5626,6 @@ func_ov020_02248ff0	1	value	proven proven	max=1
 func_ov020_02249168	5	value	proven proven	
 func_ov020_0224922c	1	?	proven unknown	max=1
 func_ov020_02249314	2	void	proven likely	p1 max=2
-func_ov020_02249390	2	void	proven likely	p1 max=2
 func_ov020_022493c4	2	value	proven proven	max=2
 func_ov020_022496a8	5	value	proven proven	p4
 func_ov020_022499a0	4	value	proven proven	
@@ -5572,14 +5633,12 @@ func_ov020_02249dfc	4	?	proven unknown	p4
 func_ov020_0224a318	2	value	proven proven	p2 max=2
 func_ov020_0224a404	1	value	proven proven	max=1
 func_ov020_0224a474	3	value	proven proven	p2 p3 max=3
-func_ov020_0224a884	2	value	proven proven	p1 p2
-func_ov020_0224ad20	2	value	proven proven	p1 p2
 func_ov020_0224b388	1	value	proven proven	p1
 func_ov020_0224b814	2	value	proven proven	p1
 func_ov020_0224c3d8	1	value	proven proven	p1
+func_ov020_0224c4fc	1	value	proven proven	p1
 func_ov020_0224c5f8	1	value	proven proven	p1
 func_ov020_0224cb98	1	value	proven proven	p1
-func_ov020_0224cdfc	1	value	proven proven	p1
 func_ov020_0224d260	1	value	proven proven	p1
 func_ov020_0224d9cc	1	value	proven proven	max=1
 func_ov020_0224da28	2	value	proven proven	max=2
@@ -5589,8 +5648,6 @@ func_ov020_0224e1c8	3	?	proven unknown	max=3
 func_ov020_0224e4dc	3	value	proven proven	p1 p2 max=3
 func_ov020_0224fa80	2	value	proven proven	
 func_ov020_0224fb3c	2	value	proven proven	
-func_ov020_0224fb88	2	value	proven proven	
-func_ov020_0224fbe8	2	value	proven proven	
 func_ov020_0224fc48	2	value	proven proven	
 func_ov020_0224fd68	2	value	proven proven	max=2
 func_ov020_0224ffac	3	value	proven proven	max=3
@@ -5607,71 +5664,16 @@ func_ov020_02251628	1	value	proven proven	max=1
 func_ov020_02251674	1	value	proven proven	
 func_ov020_022516c0	?	value	unknown proven	
 func_ov020_02251a84	2	value	proven proven	p2 max=2
-func_ov020_02251dcc	1	value	proven proven	p1
-func_ov020_02251e4c	1	value	proven proven	p1
-func_ov020_02251f78	1	value	proven proven	p1
-func_ov020_02252034	1	value	proven proven	p1
-func_ov020_0225215c	1	value	proven proven	p1
-func_ov020_02252204	1	value	proven proven	p1
-func_ov020_022522e0	1	value	proven proven	p1
-func_ov020_022523c8	1	value	proven proven	p1
-func_ov020_02252564	1	value	proven proven	p1
-func_ov020_02252628	1	value	proven proven	p1
-func_ov020_02252698	1	value	proven proven	p1
-func_ov020_02252774	1	value	proven proven	p1
-func_ov020_02252804	1	value	proven proven	p1
-func_ov020_02252834	1	value	proven proven	p1
-func_ov020_02252970	1	value	proven proven	p1
-func_ov020_02252adc	1	value	proven proven	p1
-func_ov020_02252b10	1	value	proven proven	p1
-func_ov020_02252bd8	2	value	proven proven	p1
 func_ov020_02252c24	1	value	proven proven	p1
-func_ov020_02252ca4	1	value	proven proven	p1
-func_ov020_02252da0	2	value	proven proven	p1
-func_ov020_02252f28	1	value	proven proven	p1
-func_ov020_02252f60	1	value	proven proven	p1
-func_ov020_0225308c	1	value	proven proven	p1
-func_ov020_022531a8	1	value	proven proven	p1
-func_ov020_02253250	1	value	proven proven	p1
-func_ov020_022533bc	1	value	proven proven	p1
-func_ov020_02253520	1	value	proven proven	p1
-func_ov020_02253684	1	value	proven proven	p1
-func_ov020_022537b4	1	value	proven proven	p1
-func_ov020_02253820	1	value	proven proven	p1
-func_ov020_02253878	1	value	proven proven	p1
-func_ov020_022539c4	1	value	proven proven	p1
-func_ov020_02253ba4	1	value	proven proven	p1
-func_ov020_02253d50	1	value	proven proven	p1
-func_ov020_02253e80	1	value	proven proven	p1
 func_ov020_02254040	?	value	unknown proven	
-func_ov020_02254048	2	value	proven proven	p1
-func_ov020_022540c8	2	value	proven proven	p1 max=2
-func_ov020_022542b4	1	value	proven proven	p1
 func_ov020_02254328	1	value	proven proven	p1
-func_ov020_022543b0	1	value	proven proven	p1
-func_ov020_02254410	1	value	proven proven	p1
 func_ov020_02254480	1	value	proven proven	p1
 func_ov020_022544b4	1	value	proven proven	p1
-func_ov020_02254568	1	value	proven proven	p1
-func_ov020_0225464c	1	value	proven proven	p1
-func_ov020_02254680	1	value	proven proven	p1
-func_ov020_0225473c	1	value	proven proven	p1
 func_ov020_022547c0	1	value	proven proven	p1
-func_ov020_02254840	1	value	proven proven	p1
-func_ov020_0225493c	1	value	proven proven	p1
-func_ov020_02254994	1	value	proven proven	p1
-func_ov020_02254a70	1	value	proven proven	p1
-func_ov020_02254b64	1	value	proven proven	p1
-func_ov020_02254c20	1	value	proven proven	p1
-func_ov020_02254d4c	1	value	proven proven	p1
 func_ov020_02254e10	1	value	proven proven	p1
 func_ov020_02254f64	1	value	proven proven	p1
 func_ov020_02254fe0	1	value	proven proven	p1
 func_ov020_02255010	1	value	proven proven	p1
-func_ov020_02255054	1	value	proven proven	p1
-func_ov020_02255178	1	value	proven proven	p1
-func_ov020_022551ec	1	value	proven proven	p1
-func_ov020_02255268	1	value	proven proven	p1
 func_ov020_022553a0	?	value	unknown proven	
 func_ov020_022553a8	?	value	unknown proven	max=3
 func_ov020_02255418	?	value	unknown proven	
@@ -5904,8 +5906,6 @@ func_ov020_022761d4	1	void	proven likely	p1
 func_ov020_022761d8	1	void	proven likely	p1
 func_ov020_022761e8	5	value	proven proven	p1 p4 rp
 func_ov020_022763f8	1	void	proven likely	p1 max=1
-func_ov020_022763fc	1	?	proven unknown	p1 max=1
-func_ov020_02276440	1	void	proven likely	p1 max=1
 func_ov020_0227646c	?	void	unknown likely	
 func_ov020_02276470	1	void	proven likely	p1
 func_ov020_02276474	1	value	proven proven	rp max=1
