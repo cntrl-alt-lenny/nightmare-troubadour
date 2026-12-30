@@ -1,0 +1,21 @@
+typedef unsigned short u16;
+
+extern int data_ov019_0225ff20;
+extern int data_ov019_0225fdc0;
+extern short gSinCosTable[];
+
+extern void func_ov000_021c1f2c(int *red, int *green, int *blue, int arg3, int arg4, int arg5);
+
+void func_ov019_0225f770(void) {
+    int red = 0x93000;
+    int green = 0x98000;
+    int blue = 0xd3000;
+
+    data_ov019_0225fdc0 = (gSinCosTable[(data_ov019_0225ff20 >> 4) * 2] * 0x3e >> 12) + 0xed;
+    data_ov019_0225ff20 += 0xc0;
+    data_ov019_0225fdc0 <<= 12;
+    func_ov000_021c1f2c(&red, &green, &blue, data_ov019_0225fdc0, 0x4da, 0xd3d);
+    data_ov019_0225ff20 %= 0xffff;
+    *(u16 *)0x5000400 = (((red * 31 / 255) >> 12) & 0x1f) | ((u16)((((blue * 31 / 255) >> 12) & 0x1f) << 10) | (((green * 31 / 255) >> 12) & 0x1f) << 5);
+    *(u16 *)0x5000000 = *(u16 *)0x5000400;
+}
