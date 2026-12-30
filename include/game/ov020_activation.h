@@ -30,7 +30,7 @@ int Ov020_CanActivateSpendOwnSpellCounters(Ov020Effect *effect, Ov020Effect *pre
 int Ov020_CanActivateTheDragonsBead(Ov020Effect *effect, Ov020Effect *previous);
 int Ov020_CanActivateToonDefense(Ov020Effect *effect, Ov020Effect *previous);
 int Ov020_CanActivateTurnMonsterFaceDown(Ov020Effect *effect, Ov020Effect *unusedContext);
-int Ov020_CanActivateUltimateOffering(Ov020Effect *effect, int unused);
+int Ov020_CanActivateUltimateOffering(Ov020Effect *effect, Ov020Effect *unusedContext);
 int Ov020_CanActivateWithAnyMonsterInHand(Ov020Effect *effect, Ov020Effect *unusedContext);
 int Ov020_CanActivateWithCardsInOpposingDeck(Ov020Effect *effect);
 int Ov020_CanActivateWithCardsInOpposingHand(Ov020Effect *effect);

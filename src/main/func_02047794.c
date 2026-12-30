@@ -1,10 +1,5 @@
-typedef struct OSLockWord {
-    unsigned int word;
-    unsigned short owner;
-    unsigned short unk6;
-} OSLockWord;
+#include "game/system_start.h"
 
-extern int OSi_DoTryLockByWord(unsigned int lockId, OSLockWord *lock, void (*callback)(void), int disableFiq);
 extern void func_02047574(void);
 
 int func_02047794(unsigned int lockId, OSLockWord *lock, void (*callback)(void), int disableFiq) {

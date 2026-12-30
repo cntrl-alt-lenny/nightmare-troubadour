@@ -43,13 +43,14 @@ typedef struct {
 #define TEXTURE_FORMAT_COMPRESSED 5
 typedef struct {
     s8 format;
-    char unk01[0x7];
+    char unk01[3];
+    u16 width, height;
     const void *pixels;             /* 0x08: in the model file */
     int pixelBytes;
     const void *extra;              /* 0x10: the second block */
     int extraBytes;
     u32 address;                    /* 0x18: in video memory, -1 before it has a place */
-    int unk1c;
+    union { int unk1c; u32 opaque; };
 } ModelTexture;                     /* 0x20 bytes */
 
 /* The same two in a model file, where offsets count from its start. */

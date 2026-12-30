@@ -5,15 +5,7 @@
 #include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4_0 : 2;
-    u16 effectNegated : 1;
-    u16 unk4_3 : 13;
-} Ov020EffectView;
+#include "game/ov020_costs.h"
 
 typedef struct {
     u32 id : 13;
@@ -23,16 +15,15 @@ typedef struct {
     u32 unk0_29 : 3;
 } Ov020CardWordView;
 
-typedef int (*Ov020SlotTest)(Ov020EffectView *effect, int player, int slot);
+typedef int (*Ov020SlotTest)(Ov020Effect *effect, int player, int slot);
 
 extern unsigned int Ov020_Random(unsigned int upperBound);
 extern int Ov020_AskForCoinChoice(int text);
 extern void Ov020_RequestCoinToss(int player, int slot, int count, int prediction);
 extern int Ov020_DestroySlots(Ov020Effect *effect, int mask);
 extern int Ov020_CanSpecialSummon(int player);
-extern int Ov020_CountSlotsWhere(Ov020EffectView *effect, Ov020SlotTest test);
+extern int Ov020_CountSlotsWhere(Ov020Effect *effect, Ov020SlotTest test);
 extern int Ov020_GetSlotAttack(int player, int slot);
-extern void Ov020_DealEffectDamage(Ov020EffectView *effect, int side, int amount);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
 extern int Ov020_AskYesNo(int text);
@@ -42,9 +33,9 @@ extern int Ov020_TributeOwnSlot(int player, int slot);
 extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWordView *card, int faceUp, u32 sourceAndFlags);
 extern int func_ov020_021d46c0(int player, Ov020CardWordView *card);
 extern void Ov020_QueueDeckShuffle(int player);
-extern int Ov020_FitsDarkMagicianTribute(Ov020EffectView *effect, int player, int slot);
+extern int Ov020_FitsDarkMagicianTribute(Ov020Effect *effect, int player, int slot);
 
-int Ov020_ResolveTimeWizard(Ov020EffectView *effect) {
+int Ov020_ResolveTimeWizard(Ov020Effect *effect) {
     char question[256], halfQuestion[256], prompt[256];
     int i, attack;
 
@@ -64,7 +55,7 @@ int Ov020_ResolveTimeWizard(Ov020EffectView *effect) {
         return 0x7e;
     case 0x7e:
         if (data_ov020_02282a4c.replyValues[1]) {
-            Ov020_DestroySlots((Ov020Effect *)effect, 0x1f << ((1 - effect->player) * 16));
+            Ov020_DestroySlots(effect, 0x1f << ((1 - effect->player) * 16));
             if (Ov020_CountListableCards(effect->player, effect->id, 0) > 0 &&
                     Ov020_CanSpecialSummon(effect->player) &&
                     Ov020_CountSlotsWhere(effect, Ov020_FitsDarkMagicianTribute)) {
@@ -77,7 +68,7 @@ int Ov020_ResolveTimeWizard(Ov020EffectView *effect) {
                     attack += Ov020_GetSlotAttack(effect->player, i);
                 }
             }
-            Ov020_DestroySlots((Ov020Effect *)effect, 0x1f << (effect->player * 16));
+            Ov020_DestroySlots(effect, 0x1f << (effect->player * 16));
             Ov020_DealEffectDamage(effect, effect->player, attack >> 1);
         }
         return 0xa;

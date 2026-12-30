@@ -4,16 +4,7 @@
 #include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 6;
-    u16 category : 2;
-    u16 unk2_e : 2;
-    u8 pad4[4];
-    u16 targets[1];
-} Ov020EffectView;
+#include "game/ov020_costs.h"
 
 extern int Ov020_RunCanActivateTest(Ov020Effect *effect, Ov020Effect *context);
 extern void Ov020_RequestRandomHandIndexOrRemoval(int player, int value);
@@ -22,16 +13,15 @@ extern void Ov020_RequestCardPromptWithValue(int player, int effectId, int value
 extern void Ov020_QueueShowHandCard(int player, int copy);
 extern int Card_IsMonster(int id);
 extern u32 Card_GetType(int id);
-extern void Ov020_DealEffectDamage(Ov020EffectView *effect, int side, int amount);
 
-int Ov020_ResolveOminousFortunetelling(Ov020EffectView *effect, Ov020EffectView *context) {
+int Ov020_ResolveOminousFortunetelling(Ov020Effect *effect, Ov020Effect *context) {
     int result;
     int id;
     Ov020CardWord *card;
 
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
-        if (Ov020_RunCanActivateTest((Ov020Effect *)effect, (Ov020Effect *)context) == 0) {
+        if (Ov020_RunCanActivateTest(effect, context) == 0) {
             return 0;
         }
         Ov020_RequestRandomHandIndexOrRemoval(1 - effect->player, 0);

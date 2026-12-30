@@ -1,85 +1,16 @@
-#include "game/types.h"
 #include "game/ov003_shared.h"
+#include "game/ov006_shared.h"
 
 typedef enum { OFF, ON } Toggle;
 typedef enum { MODE_0, MODE_1 } Mode;
-
 typedef struct SoundEntry SoundEntry;
 
-typedef struct Item {
-    short unk0;
-    short unk2;
-    short unk4;
-    short unk6;
-    int unk8;
-    int unkC;
-} Item;
+extern Ov006_021bf234 data_ov006_021bf704[192];
 
-typedef struct Ov006_021bd748 {
-    struct Ov006_021bd748 *parent;
-    struct Ov006_021bd748 *child;
-    struct Ov006_021bd748 *prev;
-    struct Ov006_021bd748 *next;
-    Item *unk10;
-    short id;
-    union {
-        u16 raw;
-        struct {
-            u16 unk16_0 : 1;
-            u16 unk16_1 : 1;
-        } bits;
-    } unk16;
-} Ov006_021bd748;
-
-typedef struct Ov006NodeEntry {
-    Ov006_021bd748 *node;
-    int depth;
-} Ov006NodeEntry;
-
-typedef struct Ov006_021bb7dc {
-    Script *script;
-    u8 pad4[4];
-    int unk8;
-    u8 padC[0x10];
-    int unk1C;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2C;
-    int unk30;
-    int unk34;
-    u8 pad38[4];
-    int unk3C;
-    int unk40;
-    u8 pad44[8];
-    int unk4C;
-    Mode unk50;
-    u8 pad54[0x18];
-    Ov006NodeEntry *unk6C;
-    int unk70;
-    int unk74;
-} Ov006_021bb7dc;
-
-typedef Ov006_021bb7dc Ov006_021bc9d8;
-typedef Ov006_021bb7dc Menu;
-typedef Ov006_021bb7dc UnkStruct;
-
-typedef struct Ov006_021c03f4 {
-    Script *script;
-    u8 pad4[0x48];
-    char *unk4C;
-    char *unk50;
-    int unk54;
-} Ov006_021c03f4;
-
-extern Item data_ov006_021bf704[192];
-extern Ov006_021c03f4 data_ov006_021c03f4;
-extern Ov003ScrollBar data_ov003_021bb310;
-
-extern int func_ov006_021bcac0(Ov006_021bc9d8 *self);
+extern int func_ov006_021bcac0(Ov006_021bb7dc *self);
 extern int func_ov006_021bb9bc(Ov006_021bb7dc *self);
-extern int func_ov006_021bc138(Menu *self);
-extern int func_ov006_021bba3c(UnkStruct *self);
+extern int func_ov006_021bc138(Ov006_021bb7dc *self);
+extern int func_ov006_021bba3c(Ov006_021bb7dc *self);
 extern int func_ov006_021bb7dc(Ov006_021bb7dc *self);
 extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 extern char *func_02026d90(int id);
@@ -107,10 +38,10 @@ int func_ov006_021bd510(Ov006_021bb7dc *self) {
 
         int flags;
 
-        Toggle toggle = node->unk16.bits.unk16_0 == 0 ? ON : OFF;
-        node->unk16.raw = (node->unk16.raw & ~1) | (toggle & 1u);
+        Toggle toggle = node->unk16_0 == 0 ? ON : OFF;
+        node->flags = (node->flags & ~1) | (toggle & 1u);
         self->unk50 = self->unk24 == 0 ? MODE_0 : MODE_1;
-        func_ov006_021bcac0((Ov006_021bc9d8 *)self);
+        func_ov006_021bcac0(self);
         if (self->unk4C != 0 && position > self->unk70 - 9) {
             int excess = position - (self->unk70 - 9);
 
@@ -133,9 +64,9 @@ int func_ov006_021bd510(Ov006_021bb7dc *self) {
             func_ov006_021bb9bc(self);
         }
         if (self->unk24 == 0) {
-            func_ov006_021bc138((Menu *)self);
+            func_ov006_021bc138(self);
         } else {
-            func_ov006_021bba3c((UnkStruct *)self);
+            func_ov006_021bba3c(self);
         }
         func_ov006_021bb7dc(self);
         object = Script_FindObject(self->script, 5, cursor * 3);
@@ -144,10 +75,10 @@ int func_ov006_021bd510(Ov006_021bb7dc *self) {
         Sound_PlayEffect(0x4a, -1, 0, 1);
         self->unk3C = 10;
     } else if (self->unk24 == 0) {
-        Item *info = &data_ov006_021bf704[entry->node->id];
+        Ov006_021bf234 *info = &data_ov006_021bf704[entry->node->id];
 
         data_ov006_021c03f4.unk4C = func_02026d90(info->unk8);
-        data_ov006_021c03f4.unk50 = func_02026d68(info->unkC);
+        data_ov006_021c03f4.unk50 = func_02026d68(info->unkc);
         self->unk8 = 0;
         self->unk40 = 1;
     } else {

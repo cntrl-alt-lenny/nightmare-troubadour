@@ -279,7 +279,11 @@ typedef struct {
 } G3dJointResult;       /* 0x58 bytes */
 
 struct G3dAnmObj {
-    int unk00, weight, unk08;
+    int unk00, weight;
+    struct G3dAnmData {
+        unsigned char header[4];
+        unsigned short frameCount;
+    } *data;                       /* 0x08 */
     union {
         void (*func)(G3dJointResult *joint, G3dAnmObj *object, int index);
         void (*visibility)(unsigned int *visible, G3dAnmObj *object, unsigned int index);

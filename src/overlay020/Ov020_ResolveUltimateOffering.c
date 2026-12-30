@@ -1,10 +1,10 @@
+#include "game/ov020_activation.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_turn_view.h"
 
-extern int Ov020_CanActivateUltimateOffering(Ov020Effect *effect, int unused);
 extern void Ov020_ShowPrompt(int player, int text);
 extern void func_ov020_0224dabc(int player);
 extern void func_ov020_0222c5d8(int kind);
@@ -13,7 +13,7 @@ extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndPar
 extern void Ov020_QueueSetHandOpen(int player, int open);
 extern void Ov020_RequestCardPrompt(int player, int id);
 
-int Ov020_ResolveUltimateOffering(Ov020Effect *effect, int unused) {
+int Ov020_ResolveUltimateOffering(Ov020Effect *effect, Ov020Effect *context) {
     int player;
 
     if (effect->effectNegated) {
@@ -31,7 +31,7 @@ int Ov020_ResolveUltimateOffering(Ov020Effect *effect, int unused) {
     }
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
-        if (Ov020_CanActivateUltimateOffering(effect, unused) != 2) {
+        if (Ov020_CanActivateUltimateOffering(effect, context) != 2) {
             return 0x78;
         }
         Ov020_ShowPrompt(effect->player, 0x27);

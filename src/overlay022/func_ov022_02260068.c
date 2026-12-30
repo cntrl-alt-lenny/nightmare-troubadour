@@ -4,13 +4,6 @@
 #include "game/memory_clear.h"
 
 typedef struct {
-    int unk0;
-    int unk4;
-    u8 pad8[8];
-    CellAnimation *unk10;
-} Unk_021c7a10;
-
-typedef struct {
     int unk0[5][2];
 } Unk_02267b68;
 
@@ -22,7 +15,7 @@ extern unsigned short *G2S_GetBG2ScrPtr(void);
 extern unsigned short *G2S_GetBG1ScrPtr(void);
 extern void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 extern void *Vram_GetSubBg1TileBase(void);
-extern void func_ov022_0225f3e4(Unk_021c7a10 *arg0, void *arg1, int x, int y, int arg4, int frame);
+extern void func_ov022_0225f3e4(Ov022_02267e44Part2B40_ *arg0, void *arg1, int x, int y, int arg4, int frame);
 
 void func_ov022_02260068(void) {
     Ov022_02267e44 *scene = &data_ov022_02267e44;
@@ -35,13 +28,13 @@ void func_ov022_02260068(void) {
     }
     if (scene->unk58 != 0) {
         if (scene->unk78 == 0) {
-            MIi_CpuCopyFast((char *)scene + 0x21a8, G2S_GetBG2ScrPtr() + 192, 64);
+            MIi_CpuCopyFast(scene->map2028[6], G2S_GetBG2ScrPtr() + 192, 64);
         }
         if (scene->unk78 < 5) {
             scene->unk78++;
             bottom = scene->unk78 * 2 + 8;
             map = G2S_GetBG2ScrPtr() + 224;
-            MIi_CpuCopyFast((char *)scene + 0x2028 + (25 - bottom) * 64, map, (bottom - 7) * 64);
+            MIi_CpuCopyFast(scene->map2028[25 - bottom], map, (bottom - 7) * 64);
             if (scene->unk78 == 5) {
                 tiles = (char *)Vram_GetSubBg1TileBase() + 0x26e0;
                 map = G2S_GetBG1ScrPtr() + 226;
@@ -64,9 +57,9 @@ void func_ov022_02260068(void) {
         } else if (scene->unk94 >= 0) {
             Unk_02267b68 frames = data_ov022_02267b68;
 
-            func_ov022_0225f3e4((Unk_021c7a10 *)&scene->unk2B40, (void *)2, 36,
+            func_ov022_0225f3e4(&scene->unk2B40, (void *)2, 36,
                                 112 - scene->unk88, 2, (scene->unk94 == 1) + (frames.unk0 + gSave.language)[-1][0]);
-            func_ov022_0225f3e4((Unk_021c7a10 *)&scene->unk2B40, (void *)2, 140,
+            func_ov022_0225f3e4(&scene->unk2B40, (void *)2, 140,
                                 112 - scene->unk88, 2, (scene->unk94 == 2) + (frames.unk0 + gSave.language)[-1][1]);
         }
     } else if (scene->unk78 > 0) {
@@ -75,12 +68,12 @@ void func_ov022_02260068(void) {
         }
         scene->unk78--;
         if (scene->unk78 == 0) {
-            MIi_CpuCopyFast((char *)scene + 0x1768, G2S_GetBG2ScrPtr(), 0x1c0);
+            MIi_CpuCopyFast(scene->map1768, G2S_GetBG2ScrPtr(), 0x1c0);
             MI_CpuClearFast(G2S_GetBG2ScrPtr() + 224, 0xc0);
         } else {
             bottom = scene->unk78 * 2 + 8;
             map = G2S_GetBG2ScrPtr() + 224;
-            MIi_CpuCopyFast((char *)scene + 0x2028 + (25 - bottom) * 64, map, (bottom - 7) * 64);
+            MIi_CpuCopyFast(scene->map2028[25 - bottom], map, (bottom - 7) * 64);
             MI_CpuClearFast(G2S_GetBG2ScrPtr() + bottom * 32, 0x80);
         }
     }

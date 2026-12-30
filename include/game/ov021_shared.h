@@ -37,11 +37,12 @@ typedef struct Ov021SceneState {
     int unk84;
     int unk88;
     int unk8c;
-    u8 pad90[8];
+    int widths[2];
     int unk98;
-    u8 pad9C[0xf8];
-    Ov021_02261ebc unk194;
-} Ov021SceneState;                  /* 0x1b4 bytes */
+    u16 colours[16];
+    u8 padBC[0xd8];
+    Ov021_02261ebc unk194[4];
+} Ov021SceneState;                  /* 0x214 bytes */
 
 typedef struct Ov021_02262028 {
     int unk0;

@@ -1,11 +1,6 @@
+#include "game/model_globals.h"
+#include "game/model_projection.h"
 #include "game/ov022_shared.h"
-
-typedef struct {
-    char pad0[0xfc];
-    u32 unkFC;
-} State;
-
-typedef G3dRenderObj Ov000Obj;
 
 #define REG_DISPCNT (*(volatile u32 *)0x04000000)
 #define REG_BG0CNT (*(volatile u16 *)0x04000008)
@@ -16,13 +11,8 @@ typedef G3dRenderObj Ov000Obj;
 #define REG_VIEWPORT (*(volatile u32 *)0x04000580)
 #define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
 
-extern Allocator data_ov022_0226aa1c;
-extern int gG3dGlobal_ProjectionMatrix[];
-extern State gG3dGlobal;
-extern Ov022_0225f13c data_ov022_0226aa90;
 extern const char data_ov022_02267e1c[];
 extern void *data_ov022_0226aa9c;
-extern Ov000Obj data_ov022_0226aaa0;
 
 extern int Vram_ResetBgBanks(void);
 extern int Vram_ResetObjBanks(void);
@@ -86,8 +76,8 @@ void func_ov022_022675c0(void) {
     NNS_GfdInitFrmPlttVramManager(0x4000, 1);
     OS_InitTick();
     NNS_G3dGlbInit();
-    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 0, gG3dGlobal_ProjectionMatrix);
-    gG3dGlobal.unkFC &= ~0x50;
+    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 0, (int *)&gG3dGlobal_ProjectionMatrix);
+    gG3dGlobal.flags &= ~0x50;
     NNS_G3dGlbMaterialColorDiffAmb(0x7fff, 0x7fff, 1);
     NNS_G3dGlbMaterialColorSpecEmi(0x4210, 0, 0);
     NNS_G3dGlbLightVector(0, 0, 0, -0x1000);
@@ -101,7 +91,7 @@ void func_ov022_022675c0(void) {
     NNS_G3dGeFlushBuffer();
 
     REG_BG0CNT = (REG_BG0CNT & ~3) | 2;
-    file = (G3dResFile **)&data_ov022_0226aa90.unk0;
+    file = (G3dResFile **)&data_ov022_0226aa90;
     *file = func_ov000_021b8ff8(data_ov022_02267e1c);
     set = NNS_G3dGetMdlSet(*file);
     model = (G3dModel **)&data_ov022_0226aa9c;

@@ -68,7 +68,11 @@ typedef struct ScriptLightSet {
 typedef struct {
     short unk00;
     short count;                    /* of triangles or quads */
-    char unk04[0x18];
+    void *unk4, *unk8;
+    char *texture;
+    char format;
+    u8 widthIndex, heightIndex, unk13;
+    int textureAddress, paletteAddress;
     ScriptVec pos;                  /* 0x1c */
     int flags;                      /* MESH_KEEP_* */
 } ScriptMeshData;                   /* 0x2c bytes */
@@ -76,25 +80,20 @@ typedef struct {
 /* A model from the files of an archive, as it stands in the script data. */
 typedef struct {
     const char *archive;
-    char unk04[0x18];
-    ScriptVec pos;                  /* 0x1c */
+    const char *unk4, *unk8, *unkc, *unk10, *unk14;
+    ScriptVec pos;                  /* 0x18 */
     int flags;
-} ScriptModelData;                  /* 0x2c bytes */
+} ScriptModelData;                  /* 0x28 bytes */
 
-enum { SCRIPT_MODEL_MOTIONS = 6, SCRIPT_MODEL_ANIMATION_FILES = 2 };
+enum { SCRIPT_MODEL_MOTIONS = 6, SCRIPT_MODEL_ANIMATION_FILES = 7 };
 
-/* What a model from an archive has loaded; a mesh uses none of it. */
 typedef struct {
-    struct {
-        void *file;             /* 0x00: the archive */
-        void *animationFiles[SCRIPT_MODEL_ANIMATION_FILES];     /* 0x04: archives, by slot */
-    };
-    void *unk0c;
-    Object3d *object;               /* 0x10 */
-    short source;                   /* 0x14: the model of the script whose files it uses */
-    u8 borrowed : 1;
-    u8 unk17;
-} ScriptModelResources;             /* 0x18 bytes */
+    void *file;
+    void *animationFiles[SCRIPT_MODEL_ANIMATION_FILES];
+    Object3d *object;               /* 0x20 */
+    short source;
+    u16 borrowed : 1;
+} ScriptModelResources;             /* 0x28 bytes */
 
 /* Room for a mounted archive image, MountedArchive of game/file_system.h: that header cannot be
  * included beside a u32 of one's own. */
@@ -105,31 +104,27 @@ struct NarcHeader;
 
 typedef struct ScriptModel {
     ScriptObjectState state;
-    ScriptMeshData mesh;
-    ScriptModelResources resources;         /* 0x94 */
-    ScriptVec pos, rot, scale;      /* 0xac */
-    ScriptVec alpha;                /* 0xd0: x, in 16ths of 0 to 31 */
-    ScriptVec shake;                /* 0xdc */
-    ScriptVec brightness;           /* 0xe8: x, the palette brightness in 16ths */
-    ScriptMotion motions[SCRIPT_MODEL_MOTIONS];
-    char unk154[0x8];
-    u32 drawnFrame;                 /* 0x15c */
-    short paletteBrightness;        /* 0x160: the one applied last */
-    char unk162[0x8];
     union {
-        u16 flags;                  /* 0x16a */
+        ScriptMeshData mesh;        /* 0x68 */
         struct {
-            u16 active : 1, visible : 1, isMesh : 1, billboard : 1;
-            u16 unscaled : 1;       /* (guess) else positions and scale are drawn times 16 */
-            u16 whiteDiffuse : 1, : 1;
-            u16 : 1;
-            u16 : 1;
-            u16 : 1;
-            u16 : 1, : 1;
-            u16 lightMask : 4;
+            ScriptModelData data;
+            ScriptModelResources resources; /* 0x90 */
         };
     };
-} ScriptModel;                      /* 0x16c bytes */
+    ScriptVec pos, rot, scale;      /* 0xb8 */
+    ScriptVec alpha, shake, brightness;
+    ScriptMotion motions[SCRIPT_MODEL_MOTIONS]; /* 0x100 */
+    u32 drawnFrame;                 /* 0x160 */
+    short paletteBrightness;
+    union {
+        u16 flags;
+        struct {
+            u16 active : 1, visible : 1, isMesh : 1, billboard : 1;
+            u16 unscaled : 1, whiteDiffuse : 1, unk166_6 : 1, loading : 1;
+            u16 lightMask : 4, : 4;
+        };
+    };
+} ScriptModel;                      /* 0x168 bytes */
 
 /* A background in the script data. */
 typedef struct {
@@ -144,18 +139,13 @@ typedef struct {
 typedef struct ScriptBackground {
     ScriptObjectState state;
     ScriptBackgroundData data;      /* 0x68 */
-    const ScriptBackgroundData *unk88;
-    GraphicsLoadRequest load;            /* 0x8c */
-    ScriptVec unkb0;
-    ScriptMotion motion;            /* 0xbc */
-    u16 *unkcc;
-    short unkd0;
-    short unkd2;
-    short unkd4, unkd6, unkd8;
-    u16 active : 1, visible : 1;    /* 0xde */
-    u16 : 1;
-    u16 : 1, loading : 1;
-} ScriptBackground;                 /* 0xdc bytes */
+    GraphicsLoadRequest load;       /* 0x88 */
+    ScriptVec pos;                  /* 0xac */
+    ScriptMotion motion;            /* 0xb8 */
+    short layer, priority;
+    short unkcc;
+    u16 active : 1, visible : 1, : 1, loading : 1;
+} ScriptBackground;                 /* 0xd0 bytes */
 
 /* A sprite of one picture, in the script data. */
 typedef struct {

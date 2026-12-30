@@ -1,13 +1,8 @@
+#include "game/ov020_shared.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    char pad0[0x80];
-    u16 count;
-} Chain;
-
-extern Chain data_ov020_02280674;
 extern Ov020Effect data_ov020_02280574[];
 
 extern void Ov020_SendLinkMessage(int message, int header, void *payload, int bytes);

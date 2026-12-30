@@ -5,7 +5,7 @@
 
 extern int func_ov020_0223cbec(int player, int copy);
 
-int Ov020_CanActivateUltimateOffering(Ov020Effect *effect, int unused) {
+int Ov020_CanActivateUltimateOffering(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int allowedPhase;
     u32 i;
 

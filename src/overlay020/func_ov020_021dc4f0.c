@@ -1,26 +1,9 @@
-#include "game/ov020_player.h"
-#include "game/ov020_shared.h"
+#include "game/ov020_duel.h"
+#include "game/ov020_player_fields.h"
+#include "game/ov020_turn_view.h"
 
-typedef Ov020Player UnkPlayer;
+#include "game/ov020_effect.h"
 
-typedef struct {
-    u32 unk0;
-    u8 pad4[0x7c8];
-} UnkCount;
-
-typedef union {
-    struct {
-        u32 copy : 8;
-        u32 player : 1;
-        u32 unk0_9 : 1;
-        u32 unk0_10 : 22;
-    } bits;
-    u32 raw;
-} UnkEvent;
-
-extern UnkCount gOv020_HandCounts[];
-extern UnkPlayer gOv020_Duel[];
-extern Ov020DuelView data_ov020_0228204c;
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov020_CountActiveMonstersOfIncludingBattle(int player, int cardId);
 extern void Ov020_QueueShowActiveCardEffects(int player, u16 cardId);
@@ -45,7 +28,7 @@ extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
 int func_ov020_021dc4f0(int player, int count, int effect) {
     int i, j;
-    int handIndex = gOv020_HandCounts[player & 1].unk0;
+    int handIndex = gOv020_HandCounts[player & 1].value;
     int high = Ov020_SlotHasEffect(player, 11, 0x123b);
     int low = Ov020_SlotHasEffect(player, 11, 0x188c);
     int show = Ov020_SlotHasEffect(player, 11, 0x18d5);
@@ -63,13 +46,13 @@ int func_ov020_021dc4f0(int player, int count, int effect) {
     }
     Ov020_BeginEventGroup();
     for (i = 0; i < count; i++) {
-        Ov020CardWord *card = &gOv020_Duel[player & 1].deck[i];
-        UnkEvent event;
+        Ov020CardWord *card = &gOv020_Duel.players[player & 1].deck[i];
+        Ov020EventDetail event;
 
         Ov020_QueueCommand((u16)((player ? 0x8000 : 0) | 0x53), 1, 1, 0);
-        event.bits.player = player;
-        event.bits.unk0_9 = effect != 0;
-        event.bits.copy = card->player + (card->index << 1);
+        event.draw.player = player;
+        event.draw.hasReason = effect != 0;
+        event.draw.copy = card->player + (card->index << 1);
         func_ov020_02220e5c(0x19, event.raw);
         if (reveal) {
             int id = card->id;
@@ -112,10 +95,10 @@ int func_ov020_021dc4f0(int player, int count, int effect) {
     }
     for (i = 5; i < 10; i++) {
         if (Ov020_IsCardActiveAt(1 - player, i, 0x1353)) {
-            UnkEvent event;
-            event.bits.player = player;
-            event.bits.unk0_9 = 1;
-            event.bits.copy = 0;
+            Ov020EventDetail event;
+            event.draw.player = player;
+            event.draw.hasReason = 1;
+            event.draw.copy = 0;
             func_ov020_021e04ec((((u32)(1 - player) << 31) & 0x80000000) | 0x32200000 |
                                 (((u32)i << 16) & 0x1f0000) | (Ov020_GetSlot(1 - player, i)->card.id & 0xffff),
                                 (u16)(Ov020_GetSlot(1 - player, i)->card.player +

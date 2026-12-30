@@ -5,10 +5,15 @@
 /* Working stats of one card on the field. A set bit in a mask switches off effects from the card's
  * own side (1) or the other side (2). */
 typedef struct Ov020CardStats {
-    int id;
-    int unk04[3];
-    int attack;         /* 0x10 */
-    int defense;        /* 0x14 */
+    union {
+        struct {
+            int id;
+            int unk04[3];
+            int attack;         /* 0x10 */
+            int defense;        /* 0x14 */
+        };
+        int values[6];
+    };
 } Ov020CardStats;
 
 void Ov020_ComputeCardStats(int player, int slot, Ov020CardStats *stats);

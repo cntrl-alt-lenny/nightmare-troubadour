@@ -1,3 +1,6 @@
+#include "game/ov022_shared.h"
+#include "game/shared_scene.h"
+#include "game/model_globals.h"
 #include "game/save.h"
 #include <nitro/mi.h>
 
@@ -8,44 +11,6 @@ typedef struct {
     int x, y, z;
 } Vec;
 
-typedef struct {
-    int unk0;
-    int unk4;
-} Ov000Obj;
-
-typedef struct {
-    int unk0;
-    int unk4;
-} Unk_0225f3e4;
-
-typedef struct {
-    int unk0;
-    char pad4[0x48];
-    int unk4c;
-    char pad50[0x2af0];
-    Unk_0225f3e4 unk2b40;
-} UnkOv022_02267e44;
-
-typedef struct {
-    char pad0[0x14];
-    u16 unk14;
-} Unk02094e60;
-
-typedef struct {
-    char pad0[0xd08];
-    int unkd08;
-} Struct_02094160;
-
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-} Unk02094c60;
-
-typedef struct {
-    char pad0[0xfc];
-    u32 unkFC;
-} State;
-
 #define REG_DISPCNT (*(volatile u32 *)0x04000000)
 #define REG_BLDCNT (*(volatile u16 *)0x04000050)
 #define REG_MASTER_BRIGHT ((u16 *)0x0400006c)
@@ -55,18 +20,11 @@ typedef struct {
 #define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
 #define REG_DB_MASTER_BRIGHT ((u16 *)0x0400106c)
 
-extern UnkOv022_02267e44 data_ov022_02267e44;
-extern Unk02094e60 data_02094e60;
-extern Struct_02094160 gSharedState;
-extern Unk02094c60 data_02094c60;
 extern TextState data_02093df0;
 extern const short gSinCosTable[];
 extern const Vec data_ov022_02267ce0;
 extern const Vec data_ov022_02267cd4;
 extern int gG3dGlobal_ModelRotation[];
-extern State gG3dGlobal;
-extern Ov000Obj data_ov022_0226aaa0;
-
 extern unsigned int Touch_IsPressed(void);
 extern void func_ov022_02267528(int card);
 extern void Text_InitArea(TextState *text, int width, int height);
@@ -86,8 +44,8 @@ extern void MTX_Identity33_(int *matrix);
 extern void func_02037754(Vec *scale);
 extern void func_0203777c(Vec *position);
 extern void NNS_G3dGlbFlushP(void);
-extern void func_0203a024(Ov000Obj *obj);
-extern void func_ov022_0225f3e4(Unk_0225f3e4 *arg0, int arg1, int x, int y, int arg4, int arg5);
+extern void func_0203a024(G3dRenderObj *obj);
+extern void func_ov022_0225f3e4(Ov022_02267e44Part2B40 *arg0, int arg1, int x, int y, int arg4, int arg5);
 extern void SpriteList_Send(int list);
 extern void SpriteList_Clear(int list);
 extern void NNS_G3dGeFlushBuffer(void);
@@ -97,9 +55,9 @@ extern void GXx_SetMasterBrightness_(unsigned short *reg, int brightness);
 int func_ov022_02264e04(void) {
     char text[256];
     int light;
-    UnkOv022_02267e44 *scene = &data_ov022_02267e44;
-    int count = gSharedState.unkd08;
-    int card = data_02094e60.unk14;
+    Ov022_02267e44 *scene = &data_ov022_02267e44;
+    int count = gSharedState.newCards;
+    int card = data_02094e60.card;
     int done = 0;
     int width;
 
@@ -121,7 +79,7 @@ int func_ov022_02264e04(void) {
         func_ov022_02267528(1);
     } else {
         light = 12;
-        func_ov022_02267528(data_02094e60.unk14);
+        func_ov022_02267528(data_02094e60.card);
     }
     if (scene->unk0 == 0x20) {
         char *tiles;
@@ -142,7 +100,7 @@ int func_ov022_02264e04(void) {
         Text_DrawWithOutline(&data_02093df0, text, tiles, 1, 1, 12);
         Text_WriteMap(&data_02093df0, Layer_GetMap(6) + 0x123, 1, 0);
         func_02027538(card, count);
-        gSharedState.unkd08 = 0;
+        gSharedState.newCards = 0;
         Sound_PlayEffect(0x6a, -1, 0, 1);
     }
     func_02000b40(&data_02093df0);
@@ -162,7 +120,7 @@ int func_ov022_02264e04(void) {
 
         MTX_Identity33_(rotation);
         MI_Copy36B(rotation, gG3dGlobal_ModelRotation);
-        gG3dGlobal.unkFC &= ~0xa4;
+        gG3dGlobal.flags &= ~0xa4;
         func_02037754(&scale);
         func_0203777c(&position);
         NNS_G3dGlbFlushP();

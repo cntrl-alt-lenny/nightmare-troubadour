@@ -1,7 +1,7 @@
-typedef void (*PowerCallback)(int result, int *out);
+#include "game/ov020_duel_link.h"
 
-extern int Wireless_Send(unsigned int code, PowerCallback callback, int *out);
+extern int Wireless_Send(int channel, void *buffer, int size);
 
-int Ov020_SendDuelLinkData(PowerCallback callback, int *out) {
-    return Wireless_Send(0x5, callback, out);
+int Ov020_SendDuelLinkData(void *packet, int byteCount) {
+    return Wireless_Send(5, packet, byteCount);
 }

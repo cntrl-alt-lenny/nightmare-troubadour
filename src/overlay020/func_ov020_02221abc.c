@@ -1,8 +1,7 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
-
-extern Ov020CardWord data_ov020_0227e068[];
+#include "game/ov020_shared.h"
 
 extern int func_ov020_021c6078(int player, int copy);
 extern int Ov020_FindFreeMonsterZone(int player);
@@ -16,7 +15,7 @@ extern int func_ov020_02221a38(int *values, int index, int target, int limit);
 int func_ov020_02221abc(Ov020Effect *effect, int player, int area, int index) {
     int levels[42];
     int count;
-    int ritual = data_ov020_0227e068[effect->targets[0]].id;
+    int ritual = data_ov020_0227e068[effect->targets[0]].unk0_0;
     int limit;
     int remaining;
     int level;

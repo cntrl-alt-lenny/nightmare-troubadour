@@ -1,3 +1,4 @@
+#include "game/ov022_shared.h"
 #include "game/memory_clear.h"
 #include "game/save.h"
 
@@ -18,37 +19,6 @@ typedef struct {
     char pad1c[8];
 } GraphicsLoadRequest;
 
-typedef struct {
-    int unk0, unk4, unk8, unkc;
-    char unk10[0x80];
-    void *unk90[2];
-} Unk_0225f470;
-
-typedef struct {
-    void *unk0, *unk4, *unk8, *unkC;
-    char unk10[0x54];
-} Unk_ov021_0225f894;
-
-typedef struct {
-    char pad0[0x11c4];
-    int unk11c4[2];
-    int unk11cc[2][7];
-    int unk1204[2];
-    int unk120c[2];
-    int unk1214[2];
-    int unk121c;
-    char pad1220[8];
-    u16 unk1228[2][0x280];
-    u16 unk1c28[0x280];
-    u16 unk2128[0x80];
-    u16 unk2228[2][0x80];
-    char pad2428[0x718];
-    Unk_0225f470 unk2b40;
-    char pad2bd8[0x10];
-    Unk_ov021_0225f894 unk2be8;
-} UnkOv022_02267e44;
-
-extern UnkOv022_02267e44 data_ov022_02267e44;
 extern const char data_ov022_02267d7c[];
 extern const char data_ov022_02267d8c[];
 extern const char data_ov022_02267da4[];
@@ -62,7 +32,7 @@ extern char data_02094d0a[];
 extern char data_02097575[];
 
 extern void func_ov022_022675c0(void);
-extern void func_ov022_0225f214(Unk_ov021_0225f894 *arg0, const char *name);
+extern void func_ov022_0225f214(Ov022_0225f320 *arg0, const char *name);
 extern void *func_02006d98(const char *name, int align);
 extern int func_0201bafc(void *dest);
 extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
@@ -72,7 +42,7 @@ extern void Palette_MakeGradient(u16 *palette, u16 to, u16 from);
 extern void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 extern unsigned short *G2S_GetBG1ScrPtr(void);
 extern void *G2S_GetBG3CharPtr(void);
-extern void func_ov022_0225f470(Unk_0225f470 *arg0, const char *path, int engine, int arg3, int arg4);
+extern void func_ov022_0225f470(Ov022_02267e44Part2B40_ *arg0, const char *path, int engine, int arg3, int arg4);
 extern void Text_InitArea(TextState *text, int width, int height);
 extern void *Vram_GetSubBg1TileBase(void);
 extern BOOL Wireless_IsParent(void);
@@ -87,7 +57,7 @@ void func_ov022_02266bd4(void) {
     u16 palette[16];
     GraphicsLoadRequest background;
     void *file;
-    UnkOv022_02267e44 *scene = &data_ov022_02267e44;
+    Ov022_02267e44 *scene = &data_ov022_02267e44;
     int j, player, i;
     u32 planes;
     int parent;
@@ -179,7 +149,7 @@ void func_ov022_02266bd4(void) {
     func_02006d70(file);
     planes = (*(volatile u32 *)0x4001000 & 0x1f00) >> 8;
     *(volatile u32 *)0x4001000 = (*(volatile u32 *)0x4001000 & ~0x1f00) | ((planes | 0xe) << 8);
-    func_ov022_0225f470(&scene->unk2b40, data_ov022_02267df4, 2, 0, 1);
+    func_ov022_0225f470(&scene->unk2B40, data_ov022_02267df4, 2, 0, 1);
 
     Text_InitArea(&data_02093df0, 16, 3);
     MI_CpuClearFast((char *)Vram_GetSubBg1TileBase() + 0x20, 0x600);
@@ -199,7 +169,7 @@ void func_ov022_02266bd4(void) {
     Ov022_LoadTradeCard(14, 0);
     for (player = 0; player < 2; player++) {
         for (i = 0; i < ((int *)scene + player)[0x471]; i++) {
-            Ov022_LoadTradeCard(i + player * 7, scene->unk11cc[player][i]);
+            Ov022_LoadTradeCard(i + player * 7, scene->unk11CC[player][i].id);
         }
     }
 }

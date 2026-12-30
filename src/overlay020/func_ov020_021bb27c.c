@@ -13,18 +13,12 @@ typedef struct {
     u16 unk42;
 } Unk_02280230;
 
-typedef struct {
-    u8 pad0[0x80];
-    u16 unk80;
-} Unk_02280674;
-
 extern u16 data_ov020_0227ff32[];
 extern u16 data_ov020_0227ff34[];
 extern Ov020Effect data_ov020_02280574[];
 extern u16 data_ov020_02282ab8[];
 extern Unk_02280230 data_ov020_02280230;
 extern Ov020Effect data_ov020_02280234;
-extern Unk_02280674 data_ov020_02280674;
 
 extern int func_ov020_02256e24(void *message);
 extern int func_ov020_02256e00(void);
@@ -205,10 +199,10 @@ int func_ov020_021bb27c(void) {
     case 24:
         payload = data_ov020_0227ff32;
         gOv020_Chain.resolveResult = 0;
-        Ov020_CopyDuelBytes(&data_ov020_02280574[data_ov020_02280674.unk80 - 1], payload,
+        Ov020_CopyDuelBytes(&data_ov020_02280574[data_ov020_02280674.count - 1], payload,
                 sizeof(Ov020Effect));
-        if (data_ov020_02280674.unk80 > 1) {
-            Ov020_CopyDuelBytes(&data_ov020_02280574[data_ov020_02280674.unk80 - 2], payload + 12,
+        if (data_ov020_02280674.count > 1) {
+            Ov020_CopyDuelBytes(&data_ov020_02280574[data_ov020_02280674.count - 2], payload + 12,
                     sizeof(Ov020Effect));
         }
         return 1;

@@ -1,20 +1,7 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov014_shared.h"
+#include "game/main_shared.h"
+#include "game/save.h"
 
-typedef struct SoundEntry SoundEntry;
-typedef struct Sprite Sprite;
-typedef struct SpriteCell SpriteCell;
-typedef struct SpriteMatrix SpriteMatrix;
-
-typedef struct CellAnimation {
-    u8 pad0[0x2c];
-    SpriteCell *currentCell;
-} CellAnimation;
-
-typedef struct {
-    int x, y;
-} Vec2;
 
 typedef struct {
     int x, y, width, height;
@@ -24,41 +11,8 @@ typedef struct {
     Rect unk0[6][3];
 } Struct_ov014_02260034;
 
-typedef struct {
-    u8 pad0[0x160];
-    CellAnimation *unk160[9];
-    void *unk184[4][2];
-    u8 pad1a4[4];
-    u32 unk1a8_0 : 1;
-    u32 unk1a8_1 : 4;
-    u32 unk1a8_5 : 1;
-    u32 unk1a8_6 : 4;
-    u32 unk1a8_10 : 1;
-    u32 unk1a8_11 : 4;
-    u32 unk1a8_15 : 8;
-    u32 unk1a8_23 : 8;
-    u32 unk1a8_31 : 1;
-    u8 pad1ac[1];
-    u8 unk1ad;
-} UnkStruct_ov014_022601e0;
-
-typedef struct {
-    u8 pad0[0x44];
-    u16 unk44, unk46;
-} Unk02094c60;
-
-typedef struct {
-    int unk0;
-    u32 language : 3;
-} Struct_02096fa8;
-
-extern UnkStruct_ov014_022601e0 data_ov014_022601e0;
-extern Unk02094c60 data_02094c60;
 extern Struct_ov014_02260034 data_ov014_02260034;
-extern Struct_02096fa8 gSave;
-extern Vec2 data_ov014_0225fca4[];
 
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 extern u32 Touch_IsHeld(void);
 extern void Touch_GetPoint(int *x, int *y);
 extern u32 func_02006590(void);
@@ -71,7 +25,7 @@ extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *posi
 
 void func_ov014_0225ec78(int arg0)
 {
-    UnkStruct_ov014_022601e0 *work = &data_ov014_022601e0;
+    Ov014_022601e0 *work = &data_ov014_022601e0;
     int changed = 0;
     int touched = work->unk1a8_10;
     int base;

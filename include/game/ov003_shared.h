@@ -98,7 +98,15 @@ typedef struct Ov003ScrollBar {
     int unk8;
     int unkC;
     int unk10;
-    Ov003ScrollBarPart14 unk14[9];
+    Ov003ScrollBarPart14 unk14[5];
+    int unk3C;
+    int unk40;
+    int unk44;
+    int unk48;
+    int unk4C;
+    int unk50;
+    int unk54;
+    int unk58;
 } Ov003ScrollBar;                   /* 0x5c bytes */
 
 extern Ov003_021bb224 data_ov003_021bb224;

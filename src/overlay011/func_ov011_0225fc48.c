@@ -22,9 +22,9 @@ int func_ov011_0225fc48(void) {
     if (work->unkc9e4_0) {
         func_ov011_022606b4();
     }
-    func_ov000_021bb1ec(&work->unkc01c);
-    func_ov000_021bb1ec(&work->unkc0f8);
-    func_ov000_021bb1ec(&work->unkc1d4);
+    func_ov000_021bb1ec(&work->unkc01c[0]);
+    func_ov000_021bb1ec(&work->unkc01c[1]);
+    func_ov000_021bb1ec(&work->unkc01c[2]);
     buttons = work->unkc2cc;
     Ov000_DrawButton(&buttons[0]);
     Ov000_DrawButton(&buttons[1]);
@@ -32,13 +32,13 @@ int func_ov011_0225fc48(void) {
         func_ov000_021bb1ec(&work->unkc2f4[i]);
     }
     for (i = 0; i < 40; i++) {
-        Ov011_0226d06cPart5630 *entry = &work->unk5630[i];
+        Ov011_02262328 *entry = &work->unk5630.unk0[i];
 
-        func_ov000_021bb1ec(&entry->unk0[0]);
-        func_ov000_021bb1ec(&entry->unk0[1]);
-        func_ov000_021bb1ec(&entry->unk0[2]);
+        func_ov000_021bb1ec(&entry->unk0);
+        func_ov000_021bb1ec(&entry->unkdc);
+        func_ov000_021bb1ec(&entry->unk1b8);
     }
-    func_ov000_021bb1ec(&work->unkbf30);
+    func_ov000_021bb1ec(&work->unk5630.unk6900);
     for (i = 0; i < 4; i++) {
         func_ov000_021bb1ec(&work->unkc58c[i]);
     }

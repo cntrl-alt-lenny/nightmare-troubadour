@@ -1,23 +1,6 @@
 #include "game/memory_clear.h"
-
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 width;
-    u32 height;
-    char pad8[0x14];
-    u8 delay;
-    char pad1d[0x17];
-} TextState;
-
-typedef struct {
-    char pad0[0x80];
-    int unk80, unk84, unk88, unk8c;
-    char pad90[4];
-    int unk94, unk98;
-} UnkStruct;
+#include "game/scene2d.h"
+#include "game/ov003_shared.h"
 
 extern TextState data_02093df0;
 extern char data_ov003_021b9a9c[10];
@@ -26,16 +9,12 @@ extern char data_ov003_021b9ab4[9];
 extern const char data_ov003_021b9ac0[];
 
 extern u32 Card_GetAttribute(int id);
-extern int func_ov003_021b6fb8(UnkStruct *self, int index);
-extern int func_ov003_021b7084(UnkStruct *self, int index);
+extern int func_ov003_021b6fb8(Ov003_021bb224 *self, int index);
+extern int func_ov003_021b7084(Ov003_021bb224 *self, int index);
 extern unsigned short *G2_GetBG3ScrPtr(void);
 extern void *G2_GetBG3CharPtr(void);
-extern void Text_InitArea(TextState *text, int width, int height);
 extern char *Card_GetAttributeName(int attribute);
-extern void Text_Draw(TextState *text, const char *string, char *tiles, int x, int y, int size);
-extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 extern int Card_IsMonster(int id);
-extern void Text_SetSpacing(TextState *text, int advance, int lineHeight);
 extern int Card_GetAttackOrUnknown(int id);
 extern int Card_GetDefenceOrUnknown(int id);
 extern int sprintf(char *dst, const char *fmt, ...);
@@ -45,7 +24,7 @@ extern void func_02001698(TextState *text, const char *string, char *tiles, int 
 extern u32 Card_GetIcon(int id);
 extern char *Card_GetIconName(int icon);
 
-int func_ov003_021b7154(UnkStruct *self) {
+int func_ov003_021b7154(Ov003_021bb224 *self) {
     u16 *map;
     char *attributeTiles;
     char *tiles;

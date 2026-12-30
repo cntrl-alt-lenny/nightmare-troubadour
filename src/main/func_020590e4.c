@@ -1,15 +1,8 @@
 #include "game/character_tables.h"
+#include "game/base_ten.h"
 
 typedef unsigned int u32;
 typedef unsigned char u8;
-
-typedef struct BaseTen {
-    unsigned char negative;
-    unsigned char unk01;
-    short power10;
-    unsigned char used;
-    unsigned char digitBytes[32];
-} BaseTen;
 
 typedef struct {
     u8 text[9];

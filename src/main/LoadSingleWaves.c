@@ -3,12 +3,9 @@
 
 int LoadSingleWaves(SndWaveArc *waveArc, SndBank *bank, int slot, unsigned int file,
     SndHeap *heap) {
-    SndInstCursor cursor;
-    SndInstCursor first;
+    SndInstCursor cursor = Snd_ResetInstrumentCursor(bank);
     SndInstData inst;
 
-    Snd_ResetInstrumentCursor(&first, bank);
-    cursor = first;
     if (bank == 0) {
         return 0;
     }

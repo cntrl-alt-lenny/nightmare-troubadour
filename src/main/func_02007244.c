@@ -1,26 +1,6 @@
 #include "game/main_shared.h"
 #include "game/memory_clear.h"
-
-typedef struct MemoryBlock {
-    void *block;
-    u32 group : 8;
-    int next : 24;
-} MemoryBlock;
-
-typedef struct MemoryState {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkc;
-    u32 unk10 : 1;
-    u32 unk10_1 : 31;
-    int unk14;
-    int unk18;
-    MemoryBlock unk1c[0x400];
-    int unk201c[6];
-} MemoryState;
-
-extern MemoryState data_02094f64;
+#include "game/memory.h"
 
 extern unsigned int OS_GetArenaLo(unsigned int idx);
 extern unsigned int OS_GetArenaHi(unsigned int idx);
@@ -39,7 +19,7 @@ void func_02007244(void) {
     int tableSize;
 
     MI_CpuClear32(&data_02094f64, sizeof(data_02094f64));
-    data_02094f64.unk8 = data_02094f64.unkc = -1;
+    data_02094f64.unk08 = data_02094f64.unk0c = -1;
     lo = OS_GetArenaLo(0);
     hi = OS_GetArenaHi(0);
     size = (hi & ~3) - ((lo + 3) & ~3);

@@ -2,11 +2,6 @@
 #include "game/ov020_turn_view.h"
 
 typedef struct {
-    int unk0;
-    u8 pad4[0x28 - 4];
-} Unk_0227f964;
-
-typedef struct {
     u16 unk0;
     u16 unk2;
 } BattleDetails;
@@ -15,10 +10,9 @@ typedef struct {
     (~((Ov020_GetSlot(p, s)->flags >> 1) & 1) & \
      (Ov020_GetSlot(p, s)->faceUp & ~((Ov020_GetSlot(p, s)->flags >> 5) & 1)))
 
-extern Unk_0227f964 data_ov020_0227f950[];
-extern Unk_0227f964 data_ov020_0227f95c[];
-extern Unk_0227f964 data_ov020_0227f960[];
-extern Unk_0227f964 data_ov020_0227f964[];
+extern Ov020BattleWord data_ov020_0227f95c[];
+extern Ov020BattleWord data_ov020_0227f960[];
+extern Ov020BattleWord data_ov020_0227f964[];
 
 extern int func_ov020_02232b2c(void);
 extern void Ov020_RefreshBattleStats(int apply);
@@ -164,9 +158,9 @@ int func_ov020_0222fdc8(int player) {
         if (gOv020_Battle.shortRoute == 0) {
             BattleDetails details;
 
-            details.unk0 = data_ov020_0227f95c[player].unk0;
-            details.unk2 = data_ov020_0227f950[1 - player].unk0 != 0
-                ? data_ov020_0227f960[1 - player].unk0 : data_ov020_0227f95c[1 - player].unk0;
+            details.unk0 = data_ov020_0227f95c[player].value;
+            details.unk2 = data_ov020_0227f950[1 - player].value != 0
+                ? data_ov020_0227f960[1 - player].value : data_ov020_0227f95c[1 - player].value;
             func_ov020_02220e5c(13, *(u32 *)&details);
         }
         data_ov020_0228204c.battleStepState++;
@@ -215,10 +209,10 @@ int func_ov020_0222fdc8(int player) {
         return 0;
     }
     case 6:
-        if (data_ov020_0227f964[gOv020_Battle.player].unk0 != 0) {
+        if (data_ov020_0227f964[gOv020_Battle.player].value != 0) {
             Ov020_QueueCommand((gOv020_Battle.player ? 0x8000 : 0) | 0x20, gOv020_Battle.slot, 0, 0);
         }
-        if (data_ov020_0227f964[1 - gOv020_Battle.player].unk0 != 0) {
+        if (data_ov020_0227f964[1 - gOv020_Battle.player].value != 0) {
             Ov020_QueueCommand((gOv020_Battle.other ? 0x8000 : 0) | 0x20,
                     gOv020_Battle.otherSlot, 1, 0);
         }

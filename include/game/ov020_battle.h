@@ -108,6 +108,13 @@ void Ov020_RefreshBattleStats(int apply);
 int Ov020_RunBattleStep(int player);
 int func_ov020_02235b44(void);
 
+/* Interior labels at one field in each of the two battle cards. */
+typedef struct {
+    int value;
+    u8 pad4[sizeof(Ov020BattleCard) - sizeof(int)];
+} Ov020BattleWord;
+
+extern Ov020BattleWord data_ov020_0227f950[];
 extern Ov020BattleCard data_ov020_0227f948[];
 extern AttackSnapshot data_ov020_0227f9f0;
 extern Ov020BattleDamage gOv020_BattleDamage[];

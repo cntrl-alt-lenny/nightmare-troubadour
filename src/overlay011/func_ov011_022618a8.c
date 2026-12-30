@@ -1,23 +1,14 @@
 #include "game/ov011_shared.h"
+#include "game/ov011_work.h"
 
 typedef struct {
     u8 unk0;
     u8 unk1;
 } Offset;
 
-typedef struct {
-    u8 pad0[8];
-    u32 unk8_0 : 16;
-    int unk8_16 : 9;
-    u32 unk8_25 : 7;
-    int unkc_0 : 9;
-} Position;
-
 extern const Offset data_ov011_0226bd84;
 extern Offset data_ov011_0226bb54[];
-extern Ov011_0226d06c data_ov011_0226d06c;
 extern Ov000Object data_ov011_02279968;
-extern int data_ov011_0226c2e4[];
 
 extern int func_ov011_02261bb8(void);
 extern void func_ov000_021ba074(Ov000Object *model, Ov000Texture *texture);
@@ -26,7 +17,7 @@ extern void func_ov000_021bb5d8(Ov000Object *obj, int z);
 extern void func_ov000_021bb5c0(Ov000Object *obj, int x, int y);
 extern void func_ov000_021bb628(Ov000Object *obj, int a, int b, int c, int d);
 extern void func_ov000_021bb670(Ov000Object *self, int x, int y);
-extern int func_ov000_021bb710(Ov000Object *obj, int value);
+extern void func_ov000_021bb710(Ov000Object *obj, int value);
 extern void func_ov000_021bb3d8(Ov000Object *obj, int x, int y);
 
 void func_ov011_022618a8(void)
@@ -51,9 +42,9 @@ void func_ov011_022618a8(void)
             int row = ((int)work->unkc9f4_0 + count - 1) * 8 % 40;
             int column = work->unkc9ec;
 
-            texture = *(Ov000Texture **)work->unk5630[column + row].pad294;
-            x = ((Position *)work->padC00C)->unk8_16 + column * 24;
-            y = ((Position *)work->padC00C)->unkc_0 + (count - 1) * 28;
+            texture = work->unk5630.unk0[column + row].unk294;
+            x = work->unk5630.unk69e4_16 + column * 24;
+            y = work->unk5630.unk69e8_0 + (count - 1) * 28;
             limit = 8;
         } else {
             texture = work->unk0[(count + work->unkc9f0_16 - 1) & 3].unk157c;
@@ -74,7 +65,7 @@ void func_ov011_022618a8(void)
         /* fall through */
     }
     case 2:
-        switch (data_ov011_0226c2e4[0x350]) {
+        switch (data_ov011_0226c2e4.unkd40) {
         case 0:
             top = base.unk1 + (work->unkc9ec_24 - 1) * 48;
             break;

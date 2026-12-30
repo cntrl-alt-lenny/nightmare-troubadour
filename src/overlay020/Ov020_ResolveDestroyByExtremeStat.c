@@ -11,7 +11,7 @@ extern void func_ov020_0222c53c(TargetFilter filter);
 extern int Ov020_DestroySlots(Ov020Effect *effect, int mask);
 extern int Ov020_DestroySlot(Ov020Effect *effect, int player, int slot);
 
-int Ov020_ResolveDestroyByExtremeStat(Ov020Effect *effect) {
+int Ov020_ResolveDestroyByExtremeStat(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player;
     int slot;
     int best;

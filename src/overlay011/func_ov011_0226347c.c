@@ -1,12 +1,12 @@
 #include "game/ov000_object.h"
 #include "game/ov011_shared.h"
+#include "game/ov011_work.h"
 
 typedef struct {
     Ov000Object unk0[3];
     Ov000Texture *unk294;
 } Ov011_02279088;
 
-extern int data_ov011_0226c2e4[];
 extern Ov000Object data_ov011_02279088[];
 extern const char data_ov011_0226be74[];
 extern const char data_ov011_0226be8c[];
@@ -38,7 +38,7 @@ int func_ov011_0226347c(Ov011_0226d06c *arg0, int step) {
     const char *paths[3];
     Ov000Texture *texture;
 
-    switch (data_ov011_0226c2e4[0x350]) {
+    switch (data_ov011_0226c2e4.unkd40) {
     case 0:
         paths[0] = data_ov011_0226be74;
         paths[1] = data_ov011_0226be8c;
@@ -67,7 +67,7 @@ int func_ov011_0226347c(Ov011_0226d06c *arg0, int step) {
         func_ov000_021bb5c0(&work->unk0[0], 0x100000, 0x90000);
         func_ov000_021bb654(&work->unk0[0], 0, 0x10000);
         func_ov000_021bb5d8(&work->unk0[0], 0x6f);
-        if (data_ov011_0226c2e4[0x350] == 0 || data_ov011_0226c2e4[0x350] == 2) {
+        if (data_ov011_0226c2e4.unkd40 == 0 || data_ov011_0226c2e4.unkd40 == 2) {
             func_ov011_0225f2c4(model, 0, 0x2b, 0);
             func_ov000_021bb654(model, 0x1a000, 0x2a000);
             func_ov000_021bb5d8(model, 0x6d);

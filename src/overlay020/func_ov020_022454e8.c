@@ -352,15 +352,15 @@ int func_ov020_022454e8(int player, int card, int filter) {
             attackOnly = 1;
         }
         if (!attackOnly) {
-            int stats[7];
+            Ov020CardStats stats;
             maxAttack = 0;
             for (i = 0; i < 5; i++) {
-                Ov020_ComputeCardStats(1 - player, i, (Ov020CardStats *)stats);
-                if (maxAttack < stats[4]) {
-                    maxAttack = stats[4];
+                Ov020_ComputeCardStats(1 - player, i, &stats);
+                if (maxAttack < stats.attack) {
+                    maxAttack = stats.attack;
                 }
-                if (maxDefence < stats[5]) {
-                    maxDefence = stats[5];
+                if (maxDefence < stats.defense) {
+                    maxDefence = stats.defense;
                 }
             }
             for (i = 0; i < count; i++) {

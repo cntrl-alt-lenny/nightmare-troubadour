@@ -12,17 +12,20 @@
 typedef struct Ov011_0227906c {
     u8 pad0[0x14];
     u16 unk14;
-    u8 pad16[0x9c2];
+    u8 pad16[2];
+    u32 : 9, unk18_9 : 4, : 19;
+    u8 pad1C[0x9bc];
     int unk9d8;
     int unk9dc;
-    u8 pad9E0[4];
+    int unk9e0;
     u32 unk9e4_0 : 1;
     u32 unk9e4_1 : 4;
     u32 unk9e4_5 : 27;
     u8 pad9E8[4];
     u32 unk9ec_0 : 16;
     u32 unk9ec_16 : 4;
-    unsigned int unk9ec_20 : 8;
+    unsigned int unk9ec_20 : 4;
+    unsigned int unk9ec_24 : 4;
     unsigned int unk9ec_28 : 4;
     u32 unk9f0_0 : 4;
     u32 : 4;
@@ -62,20 +65,39 @@ typedef struct Ov011Row {
     };
 } Ov011Row;                         /* 0x158c bytes */
 
-typedef struct Ov011_0226d06cPart5630 {
-    Ov000Object unk0[3];
-    u8 pad294[0xc];
-} Ov011_0226d06cPart5630;           /* 0x2a0 bytes */
+typedef struct Ov011_02262328 {
+    Ov000Object unk0;
+    Ov000Object unkdc;
+    Ov000Object unk1b8;
+    Ov000Texture *unk294;
+    u16 unk298;
+    short unk29a;
+    unsigned int unk29c_0 : 4;
+    u32 unk29c_4 : 8;
+    u32 unk29c_12 : 8;
+    u32 unk29c_20 : 1;
+    u32 : 11;
+} Ov011_02262328;                   /* 0x2a0 bytes */
+
+/* data_ov011_0227269c */
+typedef struct Ov011_0227269c {
+    Ov011_02262328 unk0[0x28];
+    Ov000Object unk6900;
+    Ov000Texture *unk69dc;
+    u8 pad69E0[4];
+    int unk69e4_0 : 16;
+    int unk69e4_16 : 9;
+    int unk69e4_25 : 7;
+    int unk69e8_0 : 9;
+    unsigned int unk69e8_9 : 4;
+    unsigned int unk69e8_13 : 19;
+} Ov011_0227269c;                   /* 0x69ec bytes */
 
 /* data_ov011_0226d06c */
 typedef struct Ov011_0226d06c {
     Ov011Row unk0[4];
-    Ov011_0226d06cPart5630 unk5630[0x28];
-    Ov000Object unkbf30;
-    u8 padC00C[0x10];
-    Ov000Object unkc01c;
-    Ov000Object unkc0f8;
-    Ov000Object unkc1d4;
+    Ov011_0227269c unk5630;
+    Ov000Object unkc01c[3];
     u8 padC2B0[8];
     union {
         struct {
@@ -110,7 +132,7 @@ typedef struct Ov011_0226d06c {
             u8 padC2B8_3[0x14];
             Ov000Button unkc2cc[2];
             Ov000Object unkc2f4[3];
-            u8 padC588_3[4];
+            u32 unkc588_0 : 2, : 30;
             Ov000Object unkc58c[4];
             Ov000Object unkc8fc;
         };
@@ -299,34 +321,6 @@ typedef struct Ov011_0227996c {
     u8 padEC[8];
     u16 unkf4;
 } Ov011_0227996c;                   /* 0xf6 bytes */
-
-typedef struct Ov011_02262328 {
-    Ov000Object unk0;
-    Ov000Object unkdc;
-    Ov000Object unk1b8;
-    Ov000Texture *unk294;
-    u16 unk298;
-    short unk29a;
-    unsigned int unk29c_0 : 4;
-    u32 unk29c_4 : 8;
-    u32 unk29c_12 : 8;
-    u32 unk29c_20 : 1;
-    u32 : 11;
-} Ov011_02262328;                   /* 0x2a0 bytes */
-
-/* data_ov011_0227269c */
-typedef struct Ov011_0227269c {
-    Ov011_02262328 unk0[0x28];
-    Ov000Object unk6900;
-    Ov000Texture *unk69dc;
-    u8 pad69E0[4];
-    int unk69e4_0 : 16;
-    int unk69e4_16 : 9;
-    int unk69e4_25 : 7;
-    int unk69e8_0 : 9;
-    unsigned int unk69e8_9 : 4;
-    unsigned int unk69e8_13 : 19;
-} Ov011_0227269c;                   /* 0x69ec bytes */
 
 /* data_ov011_0227aa78 */
 typedef struct Ov011_0227aa78 {

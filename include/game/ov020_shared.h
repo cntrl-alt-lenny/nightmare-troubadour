@@ -8,66 +8,6 @@
 #include "game/ov020_card_word.h"
 #include "game/ov020_effect.h"
 
-/* data_ov020_02280574 */
-typedef struct Ov020QueuedEffect {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 category : 2;
-    u16 swapPlayer : 1;
-    u16 unk2_15 : 1;
-    union {
-        u16 copyFlags;
-        struct {
-            u16 : 5;
-            u16 copy : 8;
-        };
-    };
-    u8 pad8[0xc];
-    u32 value;
-} Ov020QueuedEffect;                /* 0x18 bytes */
-
-/* gOv020_Chain */
-typedef struct Ov020_02280274 {
-    Ov020QueuedEffect pending[0x30];
-    u8 pad480[4];
-    Ov020Effect *unk484;
-    u32 pendingCount;
-    int unk48C;
-    int unk490;
-    int unk494;
-    int unk498;
-    u8 pad49C[4];
-    int resolveResult;
-    int targetIndex;
-    int unk4a8;
-    int startState;
-    int choiceState;
-    int unk4b4;
-    u8 pad4B8[4];
-    int unk4bc;
-    u8 pad4C0[8];
-    u32 unk4C8;
-    u8 pad4CC[4];
-    u8 unk4D0[0x20];
-    u8 pad4F0[0x8c];
-    int unk57C;
-    u8 pad580[0x14];
-    int unk594;
-    int unk598;
-    int unk59C;
-    int unk5A0;
-    int unk5a4[3];
-    int unk5B0[3];
-} Ov020_02280274;                   /* 0x5bc bytes */
-
-/* gOv020_Duel_DeckCount */
-typedef struct Ov020PlayerCount {
-    u32 count;
-    u8 pad4[0x7c8];
-} Ov020PlayerCount;                 /* 0x7cc bytes */
-
 /* data_ov020_0227f840 */
 typedef struct Ov020Summon {
     u32 player : 1;
@@ -203,17 +143,6 @@ typedef struct Ov020EffectPoint {
     int z;
 } Ov020EffectPoint;                 /* 0xc bytes */
 
-/* data_ov020_0227f948 */
-typedef struct Ov020_0227f948 {
-    int player;
-    int slot;
-    int unk8;
-    int copy;
-    u8 pad10[0xc];
-    int destroy;
-    u8 pad20[8];
-} Ov020_0227f948;                   /* 0x28 bytes */
-
 typedef struct Ov020_021f0114 {
     u16 id;
     u16 player : 1;
@@ -239,11 +168,22 @@ typedef struct Ov020_0226a7bc {
     int unk70;
 } Ov020_0226a7bc;                   /* 0x74 bytes */
 
+/* The player and slot label starts two bytes into the first chain link. */
+typedef struct {
+    u16 player : 1, slot : 5, : 10;
+    u8 pad2[sizeof(Ov020Effect) - sizeof(u16)];
+} Ov020LinkLocation;
+
+extern Ov020LinkLocation data_ov020_02280576[];
+
 /* data_ov020_02280674 */
 typedef struct Ov020EffectChain {
     u8 pad0[0x80];
     u16 count;
-} Ov020EffectChain;                 /* 0x82 bytes */
+    u16 unk82;
+} Ov020EffectChain;                 /* 0x84 bytes */
+
+extern Ov020EffectChain data_ov020_02280674;
 
 /* data_ov020_0227e068 */
 typedef struct Ov020_0227e068 {

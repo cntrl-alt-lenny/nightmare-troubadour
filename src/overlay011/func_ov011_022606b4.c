@@ -2,7 +2,8 @@
 #include "game/ov011_shared.h"
 
 extern void Touch_GetPoint(int *x, int *y);
-extern void func_0203aad4(void *obj, int value);
+struct G3dModel;
+extern void func_0203aad4(struct G3dModel *model, int value);
 extern void func_0203ab1c(void *obj, int value);
 extern void func_ov000_021bb5d8(Ov000Object *obj, int value);
 extern int func_ov000_021bb1ec(Ov000Object *obj);

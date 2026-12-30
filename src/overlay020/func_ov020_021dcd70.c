@@ -1,23 +1,6 @@
 #include "game/ov020_battle.h"
-#include "game/ov020_shared.h"
+#include "game/ov020_turn_view.h"
 
-typedef struct {
-    int unk0;
-    u8 pad4[0x28 - 4];
-} Unk_0227f964;
-
-typedef struct {
-    u32 amount : 16;
-    u32 source : 1;
-    u32 slot : 4;
-    u32 target : 1;
-    u32 targetSlot : 4;
-    u32 direct : 1;
-    u32 unk0_27 : 5;
-} BattleDamageEvent;
-
-extern Unk_0227f964 data_ov020_0227f950[];
-extern Ov020DuelView data_ov020_0228204c;
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern int Ov020_IsCardActiveAt(int player, int slot, int id);
@@ -32,7 +15,7 @@ extern void func_ov020_02220e5c(int event, u32 details);
 
 void func_ov020_021dcd70(Ov020BattleDamage *damage) {
     int i, slot, j, k, side;
-    BattleDamageEvent event;
+    DamageEventBits event;
     int target = damage->target;
     int id = Ov020_GetSlot(damage->source, damage->slot)->card.id;
     int link;
@@ -85,7 +68,7 @@ void func_ov020_021dcd70(Ov020BattleDamage *damage) {
                                       (Ov020_GetSlot(damage->source, damage->slot)->card.index << 1)), *(u32 *)&event);
             break;
         case 0xfcb:
-            if (!event.direct && data_ov020_0227f950[1 - damage->source].unk0) {
+            if (!event.direct && data_ov020_0227f950[1 - damage->source].value) {
                 for (i = 5; i < 10; i++) {
                     if (Ov020_IsCardActiveAt(1 - target, i, 0x187d)) {
                         func_ov020_021e04ec((((u32)(1 - target) << 31) & 0x80000000) | 0x1e200000 |

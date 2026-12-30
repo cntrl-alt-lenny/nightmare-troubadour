@@ -1,10 +1,5 @@
 #include "game/ov000_shared.h"
-
-typedef struct {
-    u32 unk0_0 : 8;
-    u32 unk0_8 : 4;
-    u32 unk0_12 : 1;
-} TransitionFlags;
+#include "game/angle_tables.h"
 
 extern void Ov000_HidePlanes(int screen, int planes);
 extern u16 *Layer_GetMap(int layer);
@@ -15,7 +10,6 @@ extern void Ov000_AddBrightPlanes(int screen, int planes);
 extern void Ov000_SetBrightness(int screen, int brightness);
 extern void func_ov000_021bea84(void);
 extern void func_ov000_021bfc10(void);
-extern const short gSinCosTable[];
 extern int data_ov000_0225cf38;
 
 void func_ov000_021bee7c(void) {
@@ -29,15 +23,15 @@ void func_ov000_021bee7c(void) {
         u16 *map;
         if (remaining < 0)
             remaining = 0;
-        if (((TransitionFlags *)&bg->unk1c)->unk0_12) {
-            if ((((TransitionFlags *)&bg->unk1c)->unk0_12) == 1 && remaining == 0)
+        if (bg->wipeUncovers) {
+            if ((bg->wipeUncovers) == 1 && remaining == 0)
                 Ov000_HidePlanes(1, 4);
         }
         progress = (gSinCosTable[2 * ((remaining * 0x4000 / 255) >> 4) + 1] * 255) >> 12;
-        if (((TransitionFlags *)&bg->unk1c)->unk0_12)
+        if (bg->wipeUncovers)
             progress = 255 - progress;
         map = Layer_GetMap(7);
-        switch (((TransitionFlags *)&bg->unk1c)->unk0_8) {
+        switch (bg->wipePattern) {
         case 0: {
             int limit = progress * 40 / 255;
             for (y = 0; y < 24; y++) {
@@ -71,7 +65,7 @@ void func_ov000_021bee7c(void) {
         case 3:
             {
                 int limit;
-                int reverse = ((TransitionFlags *)&bg->unk1c)->unk0_12;
+                int reverse = bg->wipeUncovers;
                 int tile;
                 if (progress < 128) {
                     tile = 1 - (reverse > 0 ? 1 : 0);
@@ -102,7 +96,7 @@ void func_ov000_021bee7c(void) {
         case 4:
             {
                 int limit;
-                int reverse = ((TransitionFlags *)&bg->unk1c)->unk0_12;
+                int reverse = bg->wipeUncovers;
                 int tile;
                 if (progress < 128) {
                     tile = 1 - (reverse > 0 ? 1 : 0);

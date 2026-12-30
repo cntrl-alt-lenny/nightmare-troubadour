@@ -4,13 +4,26 @@
 #include "types.h"
 
 /* func_02006c74 records two indices. Group numbers belong to allocations. */
-typedef struct {
-    int unk00, unk04;
-    int unk08, unk0c;
-    u32 : 1, pending : 1, : 30;
+typedef struct MemoryBlock {
+    void *block;
+    u32 group : 8;
+    int next : 24;
+} MemoryBlock;
+
+typedef struct MemoryState {
+    int unk00;
+    int unk04;
+    int unk08;
+    int unk0c;
+    u32 loaded : 1;
+    u32 pending : 1;
     int (*start)(void);
-    char unk18[0x8];
-} MemoryState;                      /* 0x20 bytes */
+    int unk18;
+    MemoryBlock unk1c[0x400];
+    int unk201c[6];
+} MemoryState;                      /* 0x2034 bytes */
+
+extern MemoryState data_02094f64;
 
 /* The state of the unpacking of a file in chunks, which can end anywhere in the packed data. */
 typedef struct Unpacker {

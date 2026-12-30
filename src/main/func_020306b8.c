@@ -1,5 +1,5 @@
 #include "game/memory_clear.h"
-#include "game/library_objects.h"
+#include "game/sound_commands.h"
 
 typedef struct {
     char pad0[8];
@@ -47,24 +47,10 @@ typedef struct {
     u32 waveOffset[];
 } SndWaveArcView;
 
-typedef struct {
-    unsigned short waveNo;
-    unsigned short waveArcSlot;
-    unsigned char unk4[6];
-} SndInstParamView;
-
-typedef struct {
-    unsigned char type;
-    unsigned char pad1;
-    SndInstParamView param;
-} SndInstDataView;
-
 extern int SND_GetWaveDataCount(SndWaveArc *waveArc);
 extern void Copy32(const void *src, void *dst, unsigned int size);
 extern void DC_StoreRange(const void *start, u32 size);
 extern u32 func_02033638(FndExpHeap *heap, void *memory, u32 size);
-extern void Snd_ResetInstrumentCursor(SndInstCursor *cursor, SndBank *bank);
-extern int SND_GetNextInstData(SndBank *bank, SndInstData *inst, SndInstCursor *cursor);
 extern Block *func_020310b4(Block *block, SndWaveArcView *waveArc, int waveArcNo, unsigned int waveNo, int flags);
 extern void SND_SetWaveDataAddress(SndWaveArc *waveArc, int index, int address);
 extern int func_02030974(int bankNo);
@@ -77,7 +63,7 @@ int func_020306b8(Request *request, int flags) {
     Block *block;
     int i;
     SndInstCursor cursor;
-    SndInstDataView inst;
+    SndInstData inst;
 
     if (request->unk10 && request->unk10->unk19 != 1) {
         return 0;
@@ -123,8 +109,8 @@ int func_020306b8(Request *request, int flags) {
         func_02033638(data_021ab74c, request->unk14, work->unk10 * 4 + 0x34);
         first = work->unk0;
         waveArcNo = work->unkc;
-        Snd_ResetInstrumentCursor(&cursor, bank);
-        while (SND_GetNextInstData(bank, (SndInstData *)&inst, &cursor)) {
+        cursor = Snd_ResetInstrumentCursor(bank);
+        while (SND_GetNextInstData(bank, &inst, &cursor)) {
             if (inst.type == 1 && !inst.param.waveArcSlot) {
                 unsigned int waveNo = inst.param.waveNo;
                 if (!waves[waveNo]) {

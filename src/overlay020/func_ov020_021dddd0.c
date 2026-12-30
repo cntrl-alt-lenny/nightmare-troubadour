@@ -3,24 +3,9 @@
 #include "game/ov020_shared.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    Ov020EffectChain chain;
-    u16 unk82;
-} Unk_02280674;
+#include "game/ov020_request_values.h"
 
-typedef struct {
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk0_6 : 10;
-    u8 pad2[0x16];
-} UnkLinkLocation;
-
-typedef Ov020_02282a4c Unk_02282a4c;
-
-extern Unk_02280674 data_ov020_02280674;
 extern Ov020Effect data_ov020_02280574[];
-extern UnkLinkLocation data_ov020_02280576[];
-extern Unk_02282a4c data_ov020_02282a4c;
 
 extern void Ov020_QueueWait(int threshold);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
@@ -64,7 +49,7 @@ extern int func_0202a61c(int card);
 
 int func_ov020_021dddd0(void) {
     int i;
-    const u16 *count = &data_ov020_02280674.chain.count;
+    const u16 *count = &data_ov020_02280674.count;
     int index = *count - 1;
     Ov020Effect *effect = &data_ov020_02280574[index];
     Ov020Effect *previous = *count > 1
@@ -76,7 +61,7 @@ int func_ov020_021dddd0(void) {
     case 0:
         gOv020_Chain.eventCount = 0;
         gOv020_Chain.awaitingReply = 0;
-        if (data_ov020_02280674.chain.count < 2) {
+        if (data_ov020_02280674.count < 2) {
             gOv020_Chain.resolveState += 2;
             return 1;
         }
@@ -94,7 +79,7 @@ int func_ov020_021dddd0(void) {
         if (data_ov020_0228204c.linked) {
             Ov020_SendShortLinkMessage(0x13, (u16)index, 0, 0);
         }
-        gOv020_Chain.unk590 = data_ov020_02280674.chain.count - 1;
+        gOv020_Chain.unk590 = data_ov020_02280674.count - 1;
         gOv020_Chain.resolveState++;
     case 3:
         if (func_ov020_021ee094(effect)) {
@@ -104,7 +89,7 @@ int func_ov020_021dddd0(void) {
             Ov020_DisableSlotCopyAndShowNegation(effect->player, effect->slot, effect->copy);
         }
         gOv020_Chain.resolveState++;
-        data_ov020_02282a4c.unk6c = 0;
+        data_ov020_02282a4c.replyValues[0] = 0;
         gOv020_Chain.targetIndex = 0;
         gOv020_Chain.dieAttempt = 0;
         return 1;
@@ -161,12 +146,12 @@ int func_ov020_021dddd0(void) {
                             if ((~((Ov020_GetSlot(player, slot)->flags >> 1) & 1) &
                                  (Ov020_GetSlot(player, slot)->faceUp & ~((Ov020_GetSlot(player, slot)->flags >> 5) & 1))) &&
                                 effect->player != player) {
-                                if (data_ov020_02282a4c.unk6c == 0) {
+                                if (data_ov020_02282a4c.replyValues[0] == 0) {
                                     func_ov020_021ddc08(player, (u16)id, slot);
                                     Ov020_RequestDieRoll(player, slot);
                                     return 1;
                                 }
-                                if (Ov020_MatchesArchfiendDieRoll(id, data_ov020_02282a4c.unk6c)) {
+                                if (Ov020_MatchesArchfiendDieRoll(id, data_ov020_02282a4c.replyValues[0])) {
                                     effect->effectNegated = 1;
                                     Ov020_DisableSlotCopyAndShowNegation(effect->player, effect->slot, effect->copy);
                                     if (effect->slot <= 10) {
@@ -175,7 +160,7 @@ int func_ov020_021dddd0(void) {
                                     gOv020_Chain.resolveState++;
                                     return 1;
                                 }
-                                data_ov020_02282a4c.unk6c = 0;
+                                data_ov020_02282a4c.replyValues[0] = 0;
                             }
                             break;
                         }
@@ -186,11 +171,11 @@ int func_ov020_021dddd0(void) {
                             return 1;
                         }
                     } else if (gOv020_Chain.dieAttempt <= func_ov020_021c45c8(player, 0x168e)) {
-                        if (data_ov020_02282a4c.unk6c == 0) {
+                        if (data_ov020_02282a4c.replyValues[0] == 0) {
                             Ov020_RequestDieRoll(player, slot);
                             return 1;
                         }
-                        if (Ov020_MatchesArchfiendDieRoll(0x168e, data_ov020_02282a4c.unk6c)) {
+                        if (Ov020_MatchesArchfiendDieRoll(0x168e, data_ov020_02282a4c.replyValues[0])) {
                             effect->effectNegated = 1;
                             Ov020_DisableSlotCopyAndShowNegation(effect->player, effect->slot, effect->copy);
                             if (effect->slot <= 10) {
@@ -199,7 +184,7 @@ int func_ov020_021dddd0(void) {
                             gOv020_Chain.resolveState++;
                             return 1;
                         }
-                        data_ov020_02282a4c.unk6c = 0;
+                        data_ov020_02282a4c.replyValues[0] = 0;
                         gOv020_Chain.dieAttempt++;
                         return 1;
                     }
@@ -222,10 +207,10 @@ int func_ov020_021dddd0(void) {
         if (Ov020_IsRemoteEffect(effect)) {
             u16 payload[25];
             int bytes = 0;
-            payload[0] = data_ov020_02280674.chain.count;
+            payload[0] = data_ov020_02280674.count;
             Ov020_CopyDuelBytes(&payload[1], effect, sizeof(*effect));
             bytes += 0x1a;
-            if (data_ov020_02280674.chain.count > 1) {
+            if (data_ov020_02280674.count > 1) {
                 Ov020_CopyDuelBytes((u8 *)payload + bytes, previous, sizeof(*previous));
                 bytes += sizeof(*previous);
             }
@@ -294,8 +279,8 @@ int func_ov020_021dddd0(void) {
         return 1;
     case 101:
         func_ov020_021ba614();
-        data_ov020_02280674.chain.count--;
-        if (data_ov020_02280674.chain.count) {
+        data_ov020_02280674.count--;
+        if (data_ov020_02280674.count) {
             gOv020_Chain.resolveState = 1;
             return 1;
         }

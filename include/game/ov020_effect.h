@@ -51,17 +51,19 @@ typedef struct {
 } Ov020SummonEvent;
 
 /* The pre-damage event leaves the direct bit unwritten. */
+typedef struct {
+    u32 amount : 16;
+    u32 source : 1;
+    u32 slot : 4;
+    u32 target : 1;
+    u32 targetSlot : 4;
+    u32 direct : 1;
+    u32 : 5;
+} DamageEventBits;
+
 typedef union {
     u32 packed;
-    struct {
-        u32 amount : 16;
-        u32 source : 1;
-        u32 slot : 4;
-        u32 target : 1;
-        u32 targetSlot : 4;
-        u32 direct : 1;
-        u32 : 5;
-    } bits;
+    DamageEventBits bits;
 } DamageEvent;
 
 /* Each number in the chain's event list selects the view of the corresponding word. */

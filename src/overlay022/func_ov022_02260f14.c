@@ -3,12 +3,6 @@
 #include "game/save.h"
 #include "game/shared_scene.h"
 
-typedef struct {
-    char pad0[0x14];
-    u16 unk14;
-} Unk02094e60;
-
-extern Unk02094e60 data_02094e60;
 extern char data_02094d0a[];
 extern char data_02094d22[];
 extern char data_02097575[];
@@ -24,7 +18,7 @@ void func_ov022_02260f14(int index) {
     func_ov022_02261044(index, &row);
     if (row.unk0 >= 0xfa0) {
         if (func_020275d8(row.unk0) < 3) {
-            data_02094e60.unk14 = row.unk0;
+            data_02094e60.card = row.unk0;
             gSharedState.newCards = 3 - func_020275d8(row.unk0);
             scene->unk40 = 8;
         } else {

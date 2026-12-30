@@ -1,11 +1,6 @@
+#include "game/ov020_shared.h"
 #include "game/ov020_chain_state.h"
 
-typedef struct {
-    u8 pad0[0x80];
-    u16 unk80;
-} Unk_02280674;
-
-extern Unk_02280674 data_ov020_02280674;
 extern Ov020Effect data_ov020_02280574[];
 
 extern int func_ov020_021dee48(void);
@@ -24,12 +19,12 @@ int func_ov020_021ddc38(void) {
         return func_ov020_021dddd0();
     }
     if (gOv020_Chain.pendingCount != 0) {
-        data_ov020_02280674.unk80 = 0;
+        data_ov020_02280674.count = 0;
         for (i = 0; i < gOv020_Chain.pendingCount; i++) {
             Ov020_CopyDuelBytes(&data_ov020_02280574[i], &gOv020_Chain.pending[i],
                     sizeof(Ov020Effect));
-            data_ov020_02280674.unk80++;
-            if (data_ov020_02280674.unk80 >= 16) {
+            data_ov020_02280674.count++;
+            if (data_ov020_02280674.count >= 16) {
                 break;
             }
         }
@@ -40,7 +35,7 @@ int func_ov020_021ddc38(void) {
             }
         }
         gOv020_Chain.pendingCount -= i;
-        gOv020_Chain.building = data_ov020_02280674.unk80 != 0;
+        gOv020_Chain.building = data_ov020_02280674.count != 0;
         gOv020_Chain.buildState = 0;
         gOv020_Chain.unk494 = 0;
         return 1;

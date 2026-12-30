@@ -1,8 +1,7 @@
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_slot_stats.h"
-
-extern Ov020CardWord data_ov020_0227e068[];
+#include "game/ov020_shared.h"
 
 int func_ov020_02222094(int player, int index) {
     u32 i = 0;
@@ -10,7 +9,7 @@ int func_ov020_02222094(int player, int index) {
     if (i < gOv020_HandCounts[player & 1].value) {
         do {
             int id = gOv020_Duel.players[player & 1].hand[i].id;
-            int otherId = data_ov020_0227e068[index].id;
+            int otherId = data_ov020_0227e068[index].unk0_0;
 
             if (otherId == id && !Ov020_IsCardProhibited(id, -1)) {
                 return 1;

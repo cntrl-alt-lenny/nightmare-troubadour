@@ -1,11 +1,5 @@
+#include "game/ov020_status.h"
 #include "game/background_load.h"
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-} Ov020CardInfo;
 
 extern const char *data_ov020_0227da84[];
 extern const char data_ov020_0227f1f4[];

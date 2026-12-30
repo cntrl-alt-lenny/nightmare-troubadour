@@ -1,3 +1,4 @@
+#include "game/ov020_shared.h"
 #include "game/ov020_chain.h"
 #include "game/ov020_duel_link.h"
 #include "game/ov020_effect_steps.h"
@@ -5,22 +6,7 @@
 #include "game/ov020_slot_stats.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u8 pad0[0x80];
-    u16 unk80;
-    u16 unk82;
-} Unk_02280674;
-
-typedef struct {
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk0_6 : 10;
-    u8 pad2[0x16];
-} UnkLinkLocation;
-
-extern Unk_02280674 data_ov020_02280674;
 extern Ov020Effect data_ov020_02280574[];
-extern UnkLinkLocation data_ov020_02280576[];
 
 extern int func_ov020_021ba614(void);
 extern int func_ov020_0222ab60(void);
@@ -45,7 +31,7 @@ int func_ov020_021dee48(void) {
     Ov020Effect *effect = &data_ov020_02280574[gOv020_Chain.unk494];
     Ov020Effect *previous = gOv020_Chain.unk494 > 0
             ? &data_ov020_02280574[gOv020_Chain.unk494 - 1] : 0;
-    Ov020Effect *last = &data_ov020_02280574[data_ov020_02280674.unk80 - 1];
+    Ov020Effect *last = &data_ov020_02280574[data_ov020_02280674.count - 1];
 
     switch (gOv020_Chain.buildState) {
     case 0:
@@ -210,8 +196,8 @@ int func_ov020_021dee48(void) {
                     ((Ov020_GetSlot(effect->player, effect->slot)->flags >> 1) & 1)) {
                 Ov020_QueueCommand((effect->player ? 0x8000 : 0) | 0x38, effect->slot, 0, 0);
             }
-            data_ov020_02280674.unk80--;
-            if (data_ov020_02280674.unk80 == 0) {
+            data_ov020_02280674.count--;
+            if (data_ov020_02280674.count == 0) {
                 if (gOv020_Chain.eventCount != 0) {
                     gOv020_Chain.awaitingReply = 1;
                     gOv020_Chain.hasReply = 0;
@@ -221,12 +207,12 @@ int func_ov020_021dee48(void) {
                 gOv020_Chain.suppressEvents = 0;
                 return 1;
             }
-            for (i = gOv020_Chain.unk494; i < data_ov020_02280674.unk80; i++) {
+            for (i = gOv020_Chain.unk494; i < data_ov020_02280674.count; i++) {
                 Ov020_CopyDuelBytes(&data_ov020_02280574[i], &data_ov020_02280574[i + 1],
                         sizeof(Ov020Effect));
             }
         }
-        if (gOv020_Chain.unk494 < data_ov020_02280674.unk80) {
+        if (gOv020_Chain.unk494 < data_ov020_02280674.count) {
             gOv020_Chain.buildState = 1;
             return 1;
         }
@@ -238,14 +224,14 @@ int func_ov020_021dee48(void) {
         if (func_ov020_021ba614()) {
             return 1;
         }
-        if (data_ov020_02280674.unk80 < 2) {
+        if (data_ov020_02280674.count < 2) {
             gOv020_Chain.buildState = 11;
             return 1;
         }
         gOv020_Chain.buildState++;
         return 1;
     case 8:
-        for (; data_ov020_02280674.unk82 < data_ov020_02280674.unk80; data_ov020_02280674.unk82++) {
+        for (; data_ov020_02280674.unk82 < data_ov020_02280674.count; data_ov020_02280674.unk82++) {
             int slot = data_ov020_02280576[data_ov020_02280674.unk82].slot;
             int player = data_ov020_02280576[data_ov020_02280674.unk82].player;
 
@@ -254,7 +240,7 @@ int func_ov020_021dee48(void) {
         gOv020_Chain.buildState += 3;
         return 1;
     case 11:
-        if (data_ov020_02280674.unk80 >= 16 || !func_ov020_021dfee0(last)) {
+        if (data_ov020_02280674.count >= 16 || !func_ov020_021dfee0(last)) {
             break;
         }
         gOv020_Chain.chainReplyState = 0;
@@ -286,7 +272,7 @@ int func_ov020_021dee48(void) {
     gOv020_Chain.building = 0;
     gOv020_Chain.resolving = 1;
     gOv020_Chain.resolveState = 0;
-    data_ov020_02280674.unk82 = data_ov020_02280674.unk80;
+    data_ov020_02280674.unk82 = data_ov020_02280674.count;
     gOv020_Chain.suppressEvents = 0;
     gOv020_Chain.eventCount = 0;
     gOv020_Chain.awaitingReply = 0;

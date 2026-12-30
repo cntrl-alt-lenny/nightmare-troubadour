@@ -1,6 +1,7 @@
 #include "game/ov020_status.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_oam.h"
+#include "game/ov020_player_types.h"
 #include "game/shared_scene.h"
 
 typedef struct {
@@ -9,11 +10,10 @@ typedef struct {
 
 extern PhaseTiles data_ov020_0227f38c;
 extern OamManager data_ov020_02282b14;
-extern int gOv020_PlayerTypes[];
 extern int NNS_G2dEntryOamManagerOam(void *object, const void *sprites, int count);
 extern int func_ov020_021c9c0c(int player);
 
-void func_ov020_0226c76c(Ov020StatusPanel *self) {
+void func_ov020_0226c76c(Ov020DuelStatus *self) {
     Ov020StatusSprite sprite;
     int x, y, tile;
     int left, step, phase;
@@ -26,17 +26,17 @@ void func_ov020_0226c76c(Ov020StatusPanel *self) {
     y = 10;
     step = 20;
     phase = -1;
-    if (self->tick > 192) {
-        step = (self->tick - 192) * step / 64;
-    } else if (self->tick > 128) {
-        y = (self->tick - 128) / 2 - 23;
+    if (self->playerScale > 192) {
+        step = (self->playerScale - 192) * step / 64;
+    } else if (self->playerScale > 128) {
+        y = (self->playerScale - 128) / 2 - 23;
         step = 0;
-    } else if (self->tick > 64) {
-        y = 9 - (self->tick - 64) / 2;
+    } else if (self->playerScale > 64) {
+        y = 9 - (self->playerScale - 64) / 2;
         left = 170;
         step = 0;
-    } else if (self->tick > 0) {
-        step = (64 - self->tick) * step / 64;
+    } else if (self->playerScale > 0) {
+        step = (64 - self->playerScale) * step / 64;
         left = 70 + (20 - step) * 5;
     } else {
         phase = self->phase;
@@ -97,7 +97,7 @@ void func_ov020_0226c76c(Ov020StatusPanel *self) {
         sprite.attr = (sprite.attr & 0xfe00ff00) | (promptY & 255) | 0xc0000;
         NNS_G2dEntryOamManagerOam(&data_ov020_02282b14, &sprite, 1);
     }
-    if (self->tick != 0) {
+    if (self->playerScale != 0) {
         return;
     }
     sprite.attr &= 0x3fff3fff;

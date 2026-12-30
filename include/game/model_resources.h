@@ -3,6 +3,14 @@
 
 #include "game/library_objects.h"
 
+typedef struct Ov022_0225f320 {
+    G3dResFile *unk0;
+    void *unk4;
+    void *unk8;
+    G3dModel *unkC;
+    G3dRenderObj unk10;
+} Ov022_0225f320;                   /* 0x64 bytes */
+
 extern void G3d_InstallCommandBuffer(int *p);
 extern void G3d_ResetMatrixStacks(void);
 extern int NNS_G3dBindMdlPltt(G3dModel *model, G3dTex *tex);

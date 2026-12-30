@@ -1,3 +1,4 @@
+#include "game/ov020_status.h"
 #include "game/background_load.h"
 #include "game/memory_clear.h"
 
@@ -14,7 +15,7 @@ extern u16 data_02060934[];
 extern unsigned short *G2S_GetBG0ScrPtr(void);
 extern void GXS_LoadBGPltt(const void *src, unsigned int offset, unsigned int size);
 
-void func_ov020_0226bc6c(void *unused0) {
+void func_ov020_0226bc6c(Ov020CardInfo *info) {
     GraphicsLoadRequest first, second, third;
     void *file;
     u32 planes;

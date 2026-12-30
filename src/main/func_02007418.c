@@ -1,19 +1,8 @@
 #include "game/main_shared.h"
-
-typedef struct MemoryBlock {
-    void *block;
-    u32 group : 8;
-    int next : 24;
-} MemoryBlock;
-
-typedef struct MemoryState {
-    u8 pad0[0x18];
-    int unk18;
-} MemoryState;
+#include "game/memory.h"
 
 extern MemoryBlock data_02094f80[];
 extern int data_02096f80[];
-extern MemoryState data_02094f64;
 
 extern void NNS_FndFreeToExpHeap(void *heap, void *block);
 

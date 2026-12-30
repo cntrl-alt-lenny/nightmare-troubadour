@@ -1,83 +1,13 @@
 #include "game/ov000_object.h"
 #include "game/ov000_core.h"
 #include "game/memory_clear.h"
-#include "game/main_shared.h"
+#include "game/ov011_shared.h"
+#include "game/ov011_work.h"
+#include "game/save.h"
 
 typedef struct Model Model;
 typedef Ov000Button UnkParam;
 typedef Ov000Object Object;
-
-typedef struct Ov011_0227906c {
-    u8 pad0[0x18];
-    u32 : 9;
-    u32 unk18_9 : 4;
-    u8 pad1c[0x9bc];
-    int unk9d8;
-    int unk9dc;
-    int unk9e0;
-    u8 pad9e4[8];
-    u32 : 20;
-    u32 unk9ec_20 : 4;
-} Ov011_0227906c;
-
-typedef struct Ov011_0227996c {
-    u8 pad0[0xf4];
-    u16 unkf4;
-} Ov011_0227996c;
-
-typedef struct Ov011Row {
-    Ov000Object unk0[25];
-    Ov000Texture *unk157c;
-    void *unk1580;
-    u16 unk1584;
-    u16 unk1586;
-    u8 unk1588;
-    u8 unk1589;
-    u8 pad158a[2];
-} Ov011Row;
-
-typedef struct Ov011_02262328 {
-    Ov000Object unk0;
-    Ov000Object unkdc;
-    Ov000Object unk1b8;
-    Ov000Texture *unk294;
-    u8 pad298[8];
-} Ov011_02262328;
-
-typedef struct Ov011_0227269c {
-    Ov011_02262328 unk0[40];
-    Ov000Object unk6900;
-    u8 pad69dc[0x10];
-} Ov011_0227269c;
-
-typedef struct Ov011_0226d06c {
-    Ov011Row unk0[4];
-    Ov011_0227269c unk5630;
-    Ov000Object unkc01c[3];
-    u8 padc2b0[0x1c];
-    Ov000Button unkc2cc[2];
-    Ov000Object unkc2f4[3];
-    u32 unkc588_0 : 2;
-    Ov000Object unkc58c[4];
-    Ov000Object unkc8fc;
-    int unkc9d8;
-    int unkc9dc;
-    int unkc9e0;
-    u8 padc9e4[8];
-    u32 : 16;
-    u32 unkc9ec_16 : 4;
-    u32 unkc9f0;
-    u32 : 16;
-    u32 unkc9f4_16 : 3;
-    u32 unkc9f4_19 : 3;
-    int unkc9f8[5];
-} Ov011_0226d06c;
-
-extern Ov011_0227906c data_ov011_0227906c;
-extern Ov011_0227996c data_ov011_0227996c;
-extern Ov011_0226d06c data_ov011_0226d06c;
-extern Main_02096fa8 gSave;
-extern int data_ov011_0226c2e4[];
 
 extern void *func_ov000_021bdbbc(void);
 extern void func_ov000_021bb318(Ov000Object *obj, Ov000Texture *texture);
@@ -92,7 +22,7 @@ extern int func_ov011_0225f2c4(Ov000Object *model, int arg1, int index, int arg3
 extern void func_ov000_021bb654(Ov000Object *self, int x, int y);
 extern void func_ov000_021bb1e4(Ov000Object *obj, void (*callback)(Ov000Object *));
 extern void func_0203abf4(Model *model, int value);
-extern void func_0203aad4(Model *model, int value);
+extern void func_0203aad4(G3dModel *model, int value);
 extern int func_ov011_02264878(UnkParam *param);
 extern void func_ov011_02264924(Object *obj);
 
@@ -116,7 +46,7 @@ void func_ov011_02264164(void)
     state->unk9ec_20 = 15;
     state->unk18_9 = 15;
     work->unkc9ec_16 = gSave.unk4_4 ? 2 : 0;
-    switch (data_ov011_0226c2e4[0x350]) {
+    switch (data_ov011_0226c2e4.unkd40) {
     case 0:
         work->unkc9f4_16 = 2;
         work->unkc9f8[0] = work->unkc9f8[1] = work->unkc9f8[2] = 1;

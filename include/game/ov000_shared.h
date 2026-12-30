@@ -322,7 +322,13 @@ typedef struct Ov000_0225dcc4 {
     int unk68;
     int unk6c;
     int unk70[0x16];
-    char unkc8[0x36c];
+    union {
+        char unkc8[0x36c];
+        struct {
+            char padC8[0x16];
+            char kana[0x1a0 * 2];
+        };
+    };
     Ov000_021c7b80 unk434;
     union {
         Ov000_021c7a10 unk4cc;
@@ -527,6 +533,5 @@ extern Ov000Obj data_ov015_0226a518[];
 extern Ov015State data_ov015_0226b4a8;
 extern Ov000_02279324 data_ov015_0226bf10;
 extern Ov000_02279324 data_ov017_0226097c;
-extern Ov000Obj data_ov022_0226aaa0;
 
 #endif /* GAME_OV000_SHARED_H_ */

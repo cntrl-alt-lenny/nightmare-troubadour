@@ -2,42 +2,13 @@
 #include "game/shared_scene.h"
 #include "game/memory_clear.h"
 #include "game/main_shared.h"
+#include "game/save.h"
+#include "game/card_files.h"
 
-typedef struct {
-    char pad0[0x488];
-    u32 unk488_0 : 2;
-    u32 unk488_2 : 4;
-    u32 : 26;
-    int unk48c;
-    char pad490[4];
-    u32 unk494_0 : 7;
-    u32 unk494_7 : 1;
-    u32 unk494_8 : 14;
-    u32 unk494_22 : 1;
-    u32 : 9;
-} UnkStruct_02019a88;
-
-typedef struct {
-    char pad0[0x18];
-    int *gameOffsets;
-    char *gameText;
-    int *unk20;
-    char *unk24;
-    char *unk28;
-    char pad2c[0x10];
-} CardData;
-
-typedef struct {
-    char pad0[0x14];
-    u16 unk14;
-} Unk02094e60;
-
-extern Main_02096fa8 gSave;
-extern Unk02094e60 data_02094e60;
 extern const u16 data_ov016_0226332c;
-extern UnkStruct_02019a88 *func_02019a88(void);
+extern Main_02019a88 *func_02019a88(void);
 extern int func_02007754(void);
-extern void func_02027eb8(CardData *files);
+extern void func_02027eb8(CardFiles *files);
 extern void func_02027d90(int language);
 extern u8 func_020275d8(int id);
 extern void func_02027bd4(void);
@@ -106,7 +77,7 @@ int func_ov016_02261638(void) {
 
     func_02019a88()->unk494_22 = 0;
     if (func_02007754()) {
-        CardData files;
+        CardFiles files;
         int count = 3;
 
         func_02027eb8(&files);
@@ -114,7 +85,7 @@ int func_ov016_02261638(void) {
         count -= func_020275d8(0x18aa);
         func_02027bd4();
         if (count > 0) {
-            data_02094e60.unk14 = 0x18aa;
+            data_02094e60.card = 0x18aa;
             gSharedState.step = 4;
             gSharedState.result = 99;
             gSharedState.newCards = count;
@@ -199,7 +170,7 @@ int func_ov016_02261638(void) {
     func_02005c1c(4);
     *(volatile u16 *)0x04000304 &= ~0x8000;
     if (work->unk898 == 0) {
-        *(u32 *)&work->unk898 |= 0x80000;
+        work->unk898_19 = 1;
     }
     GX_LoadBGPltt(&data_ov016_0226332c, 0, 2);
     GXS_LoadBGPltt(&data_ov016_0226332c, 0, 2);

@@ -1,55 +1,9 @@
-#include "game/ov000_shared.h"
+#include "game/ov001_shared.h"
 
 typedef struct {
-    Ov000Object unk0;
-    int unkdc;
-    u16 unke0;
-    u16 unke2;
-    u32 unke4 : 8;
-    u32 unke5 : 8;
-    u32 unke6 : 8;
-    u32 unke7_0 : 1;
-    u32 unke7_1 : 1;
-} Ov001CardPicture;
-
-typedef struct {
-    u8 pad0[0x44c];
-    u8 unk44c[2];
-    u8 pad44e[2];
-} Ov001_02260174;
-
-typedef struct {
-    u8 pad0[0x3f50];
-    Ov001CardPicture unk3f50[0x6e];
-    u8 pada300[0xc8];
-    Ov001_02260174 unka3c8[6];
-} UnkOv001;
-
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u16 unkC[0x50];
-    u16 unkAC[0xf];
-    u16 unkCA[0xf];
-} Deck;
-
-typedef struct {
-    u8 pad0[0x18];
-    Deck unk18;
-} Unk_021bd3e0;
-
-typedef struct {
-    int unk0;
-    Unk_021bd3e0 unk4;
-} UnkEntry;
-
-typedef struct {
-    u8 pad0[0x370];
-    int unk370;
-    u8 pad374[0xb10];
+    u8 pad0[0xe84];
     int unke84;
-} UnkOv001Sub;
+} Ov001_0226e1e8;
 
 typedef struct {
     u8 unk0[10];
@@ -59,16 +13,14 @@ typedef struct {
     int unk0[2][2];
 } PointTable;
 
-extern UnkOv001 data_ov001_022631e8;
-extern UnkOv001Sub data_ov001_0226d1e8;
-extern UnkOv001Sub data_ov001_0226e1e8;
-extern UnkEntry data_ov001_02263384[][30];
+extern Ov001_0226e1e8 data_ov001_0226e1e8;
+extern Ov001DeckSlot data_ov001_02263384[][30];
 extern FrameTable data_ov001_02262d84;
 extern PointTable data_ov001_02262ddc;
 
 extern void func_ov000_021bd9ac(void);
 extern void func_ov000_021bd858(void);
-extern void func_ov000_021bd3e0(Unk_021bd3e0 *arg0, int arg1);
+extern void func_ov000_021bd3e0(DeckRecord *arg0, int arg1);
 extern void func_ov000_021bb868(int index);
 extern void func_ov000_021bdd94(int mode, int index, int unused);
 extern Ov000_021bb7a0 *func_ov000_021bc934(int id);
@@ -80,8 +32,8 @@ extern Ov000_021bb7a0 *func_ov000_021bc80c(int id, int card);
 extern int Card_IsFusion(int id);
 
 void func_ov001_02261b90(void) {
-    UnkOv001 *work = &data_ov001_022631e8;
-    UnkEntry *slot = &data_ov001_02263384[data_ov001_0226d1e8.unk370 - 1][data_ov001_0226e1e8.unke84];
+    Ov001_022631e8 *work = &data_ov001_022631e8;
+    Ov001DeckSlot *slot = &data_ov001_02263384[data_ov001_0226d1e8.unk370 - 1][data_ov001_0226e1e8.unke84];
 
     func_ov000_021bd9ac();
     func_ov000_021bd858();
@@ -95,19 +47,19 @@ void func_ov001_02261b90(void) {
     }
 
     for (u32 n = 0; n < 6; n++) {
-        work->unka3c8[n].unk44c[0] = work->unka3c8[n].unk44c[1] = 0;
+        work->unka3c8.unk0[n].counts[0] = work->unka3c8.unk0[n].counts[1] = 0;
     }
     for (int i = 0; i < 2; i++) {
         Ov000_021bb7a0 *entries = func_ov000_021bc934(i + 1);
         int count = func_ov000_021bc994(i + 1);
-        Ov001_02260174 *groups = work->unka3c8;
+        Ov001_02260174 *groups = work->unka3c8.unk0;
 
         for (index = 0; index < count; index++) {
             FrameTable table = data_ov001_02262d84;
             int group = table.unk0[Card_GetFrame(entries[index].unk0)];
 
             if (group < 6) {
-                groups[group].unk44c[i] += entries[index].unk0_19;
+                groups[group].counts[i] += entries[index].unk0_19;
             }
         }
     }
@@ -157,14 +109,14 @@ void func_ov001_02261b90(void) {
             sprite->unke0 = card->unk0;
             switch (i) {
             case 0: {
-                columns = (count + (slot->unk4.unk18.unk8 != 0 ? 1 : 0) + 3) / 4;
+                columns = (count + (slot->recipe.deck.fusionCount != 0 ? 1 : 0) + 3) / 4;
                 int pos;
 
                 if (columns < 12) {
                     columns = 12;
                 }
                 if (Card_IsFusion(card->unk0)) {
-                    pos = slot->unk4.unk18.unk0 + 1 + fusion++;
+                    pos = slot->recipe.deck.count + 1 + fusion++;
                 } else {
                     pos = normal++;
                 }

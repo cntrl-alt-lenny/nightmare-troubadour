@@ -1,39 +1,7 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0x2c];
-    void *unk2c;
-} HeapInfo;
-
-typedef struct {
-    void *unk0;
-    void *unk4;
-    int unk8;
-    int unkc;
-} Allocator;
-
-typedef struct {
-    char pad0[0xfc];
-    u32 unkFC;
-} State;
-
-typedef struct {
-    void *unk0;
-    void *unk4;
-    void *unk8;
-} Unk_ov021_0225f894;
-
-typedef struct {
-    int unk0;
-    int unk4;
-} Unk_0225f3e4;
-
-typedef struct {
-    char pad0[0xb64];
-    int unkb64;
-    int unkb68;
-} Struct_02094160;
+#include "game/model_globals.h"
+#include "game/model_projection.h"
+#include "game/ov022_shared.h"
+#include "game/shared_scene.h"
 
 #define REG_DISPCNT (*(volatile u32 *)0x04000000)
 #define REG_BG0CNT (*(volatile u16 *)0x04000008)
@@ -41,15 +9,8 @@ typedef struct {
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
 #define REG_VIEWPORT (*(volatile u32 *)0x04000580)
 
-extern HeapInfo data_02096f64;
-extern Allocator data_ov022_0226aa1c;
-extern int gG3dGlobal_ProjectionMatrix[];
-extern State gG3dGlobal;
-extern Unk_ov021_0225f894 data_ov022_0226aa2c;
 extern const char data_ov022_02267b00[];
-extern Unk_0225f3e4 data_ov022_0226a8ec;
 extern const char data_ov022_02267b10[];
-extern Struct_02094160 gSharedState;
 
 extern int Vram_ResetBgBanks(void);
 extern int Vram_ResetObjBanks(void);
@@ -75,9 +36,9 @@ extern void NNS_G3dGlbLightColor(unsigned int a, unsigned int b);
 extern void G3d_SetDefaultPolygonAttributes(int lights, int polygonMode, int cull, int polygonId, int alpha, int miscFlags);
 extern void NNS_G3dGlbFlushP(void);
 extern void NNS_G3dGeFlushBuffer(void);
-extern void func_ov022_0225f214(Unk_ov021_0225f894 *arg0, const char *name);
+extern void func_ov022_0225f214(Ov022_0225f320 *arg0, const char *name);
 extern void Layer_SetSpriteMapping(int layer, int mapping);
-extern void func_ov022_0225f470(Unk_0225f3e4 *arg0, const char *name, int arg2, int arg3, int arg4);
+extern void func_ov022_0225f470(Ov022_02267e44Part2AA8 *arg0, const char *name, int arg2, int arg3, int arg4);
 extern void GX_DispOn(void);
 extern void func_0202d7fc(int a, int b, int c, int d);
 
@@ -106,8 +67,8 @@ void func_ov022_0225ece4(void) {
     NNS_GfdInitFrmPlttVramManager(0x4000, 1);
     OS_InitTick();
     NNS_G3dGlbInit();
-    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 0, gG3dGlobal_ProjectionMatrix);
-    gG3dGlobal.unkFC &= ~0x50;
+    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 0, (int *)&gG3dGlobal_ProjectionMatrix);
+    gG3dGlobal.flags &= ~0x50;
     NNS_G3dGlbMaterialColorDiffAmb(0x7fff, 0x7fff, 1);
     NNS_G3dGlbMaterialColorSpecEmi(0x4210, 0, 0);
     NNS_G3dGlbLightVector(0, 0, 0, -0x1000);
@@ -137,7 +98,7 @@ void func_ov022_0225ece4(void) {
     }
     GX_DispOn();
 
-    gSharedState.unkb68 = gSharedState.unkb64;
-    gSharedState.unkb64 = 2;
+    gSharedState.lastMusic = gSharedState.music;
+    gSharedState.music = 2;
     func_0202d7fc(2, 1, 0, -1);
 }

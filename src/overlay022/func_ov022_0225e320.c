@@ -7,23 +7,13 @@ typedef struct {
     u32 second;
 } RTCTime;
 
-typedef struct Unk_0225f470 Unk_0225f470;
-typedef Unk_0225f470 Unk_021c7b80;
-
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    char pad8[0xa4];
-    u16 unkac[30];
-} UnkOv022Deck;
-
-extern Unk_0225f470 data_ov022_0226a984;
-extern UnkOv022Deck data_02094d80[2];
+extern Ov022_02267e44Part2B40_ data_ov022_0226a984;
+extern Main_02094d80 data_02094d80[2];
 extern SceneStep data_02117c78;
 
 extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness);
 extern void GXx_SetMasterBrightness_(unsigned short *reg, int brightness);
-extern void func_ov022_0225f554(Unk_021c7b80 *arg0);
+extern void func_ov022_0225f554(Ov022_02267e44Part2B40_ *arg0);
 extern void func_020062a8(int engine);
 extern void func_02005be4(void);
 extern void func_02026f24(void);
@@ -112,8 +102,8 @@ int func_ov022_0225e320(void) {
 
         for (i = 0; i < 2; i++) {
             data_02094d80[i].unk4 = scene->unk11c4[i];
-            for (j = 0; j < data_02094d80[i].unk4; j++) {
-                data_02094d80[i].unkac[j] = scene->unk11CC[i][j].id;
+            for (j = 0; j < (u32)data_02094d80[i].unk4; j++) {
+                data_02094d80[i].unkAC[j] = scene->unk11CC[i][j].id;
             }
         }
         func_02006c74(10, 14, func_ov022_0225e2c0);

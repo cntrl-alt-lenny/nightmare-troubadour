@@ -5,6 +5,9 @@
 
 #include "types.h"
 #include "game/main_shared.h"
+#include "game/ov000_core.h"
+#include "game/ov000_curve.h"
+#include "game/named_deck.h"
 #include "game/ov000_shared.h"
 #include "game/scene2d.h"
 
@@ -31,6 +34,7 @@ typedef struct Ov001_022631e8Part19C {
 typedef struct Ov001DeckSlot {
     union {
         int unk0;
+        signed char index;
         struct {
             int unk0_0 : 8;
             u32 unk0_8 : 1;
@@ -40,6 +44,7 @@ typedef struct Ov001DeckSlot {
     };
     union {
         DeckRecord unk4;
+        NamedDeck recipe;
         struct {
             u8 pad4_1[1];
             char unk5[0xff];
@@ -52,7 +57,7 @@ typedef struct Ov001_02260174 {
     u8 pad4[0x1b4];
     int unk1b8;
     u8 pad1BC[0x290];
-    u8 unk44c;
+    union { u8 unk44c; u8 counts[2]; };
 } Ov001_02260174;                   /* 0x450 bytes */
 
 typedef struct Ov001_022631e8PartA3C8 {
@@ -75,21 +80,34 @@ typedef struct Ov001CardPicture {
 typedef struct Ov001_022631e8 {
     int unk0;
     int *unk4;
-    u8 pad8[4];
+    int unk8;
     int unkc;
-    u8 pad10[0x178];
+    u8 pad10[0x28];
+    union {
+        CellAnimation *unk38[16];
+        struct {
+            CellAnimation *common[10];
+            CellAnimation *unk60[6];
+        };
+    };
+    u8 pad78[8];
+    Ov000Button unk80[6];
+    u8 padF8[0x90];
     union {
         Ov000_02279324 unk188;
+        Ov000Curve scroll;
         Ov001_022631e8Part188 unk188_;
     };
-    u8 pad198[4];
     union {
         Ov001_022631e8Part19C unk19c[2];
         Ov001DeckSlot unk19C[2][0x1e];
     };
-    u8 pad3E8C[0xc4];
+    int unk3e8c, unk3e90, unk3e94;
+    u8 pad3E98[0xb8];
     Ov001CardPicture unk3f50[0x6e];
-    u8 padA300[0x48];
+    u8 padA300[0x3c];
+    int unka33c;
+    u8 padA340[8];
     int unka348;
     u8 padA34C[0x10];
     u8 unka35c[2];
@@ -102,7 +120,8 @@ typedef struct Ov001_022631e8 {
     int unka378;
     u8 padA37C[4];
     int unka380;
-    u8 padA384[0x44];
+    int unka384;
+    u8 padA388[0x40];
     Ov001_022631e8PartA3C8 unka3c8;
     u8 padBDA8[0xa4];
     TextState unkbe4c;
@@ -146,7 +165,8 @@ typedef struct Ov001_0226d1e8 {
     int unk364;
     u8 pad368[8];
     int unk370;
-} Ov001_0226d1e8;                   /* 0x374 bytes */
+    int unk374;
+} Ov001_0226d1e8;                   /* 0x378 bytes */
 
 extern Ov001_022631e8 data_ov001_022631e8;
 extern Ov001_022661e8 data_ov001_022661e8;

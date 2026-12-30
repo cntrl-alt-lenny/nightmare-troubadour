@@ -1,6 +1,14 @@
 #ifndef GAME_OV020_STATUS_H_
 #define GAME_OV020_STATUS_H_
 
+/* The card name and its scrolling text, immediately before the status panel. */
+typedef struct Ov020CardInfo {
+    int name, unk4, unk8, unkC;
+    int nameTiles, scrollTicks, firstTile, availableTiles;
+} Ov020CardInfo;
+
+extern Ov020CardInfo data_ov020_02283540;
+
 /* The status panel ends where the card text starts, 0x64 bytes from its base. */
 typedef struct Ov020DuelStatus {
     int enabled, visible, slide, turnPlayer;

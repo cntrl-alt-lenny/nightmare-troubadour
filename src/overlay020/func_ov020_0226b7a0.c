@@ -1,14 +1,6 @@
+#include "game/ov020_status.h"
 #include "game/scene2d.h"
 #include "game/memory_clear.h"
-
-typedef struct {
-    int name;
-    char pad4[0xc];
-    int nameTiles;
-    int scrollTicks;
-    int firstTile;
-    int availableTiles;
-} Ov020CardInfo;
 
 extern TextState data_02093df0;
 extern void *Vram_GetSubBg0TileBase(void);

@@ -1,13 +1,8 @@
-typedef struct FSFile {
-    unsigned int pad0[0x12];
-} FSFile;
-
-extern void FS_InitFile(void *file);
-extern int FS_OpenFile(void *file, const char *name);
-extern int FS_CloseFile(void *arg);
+#include <nitro/fs.h>
+#include "game/fs_file.h"
 
 int func_020070d0(const char *name) {
-    FSFile file;
+    FsFile file;
     int opened;
 
     FS_InitFile(&file);

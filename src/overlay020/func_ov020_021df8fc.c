@@ -1,15 +1,10 @@
+#include "game/ov020_shared.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel_link.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    char pad0[0x80];
-    u16 unk80;
-} Unk_02280674;
-
 extern char data_ov020_0227de40[];
-extern Unk_02280674 data_ov020_02280674;
 
 extern int func_ov020_02220474(Ov020Effect *effect, int player, int applyFilter);
 extern int func_ov020_0224a318(int player, Ov020Effect *effect);
@@ -83,7 +78,7 @@ int func_ov020_021df8fc(Ov020Effect *effect, int player) {
         gOv020_Chain.chainReplyState--;
         return 0;
     case 20:
-        Ov020_SendShortLinkMessage(15, data_ov020_02280674.unk80, 0, 0);
+        Ov020_SendShortLinkMessage(15, data_ov020_02280674.count, 0, 0);
         gOv020_Chain.hasReply = 0;
         data_ov020_0227ff30.unk300_10 = 0;
         gOv020_Chain.chainReplyState++;

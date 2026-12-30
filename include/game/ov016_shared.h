@@ -47,7 +47,8 @@ typedef struct Ov016Work {
             int unk898_0 : 8;
             u32 unk898_8 : 8;
             u32 unk898_16 : 2;
-            u32 : 2;
+            u32 : 1;
+            u32 unk898_19 : 1;
             u32 unk898_20 : 8;
             u32 unk898_28 : 1;
             u32 : 1;

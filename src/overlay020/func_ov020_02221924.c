@@ -1,7 +1,5 @@
-typedef unsigned char u8;
-
-extern u8 gOv020_Chain[0x310];
+#include "game/ov020_chain_state.h"
 
 int func_ov020_02221924(void) {
-    return *(int *)(gOv020_Chain + 0x4a4);
+    return gOv020_Chain.targetIndex;
 }

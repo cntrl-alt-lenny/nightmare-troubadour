@@ -6,7 +6,7 @@
 extern int Wireless_GetLinkLevel(void);
 extern int Wireless_GetActivity(void);
 extern void func_ov022_0225f3e4(Ov022_02267e44Part2AA8 *arg0, int arg1, int x, int y, int arg4, int arg5);
-extern void func_ov022_0225f13c(Ov022_0225f13c *arg0, int x, int y, u32 frame);
+extern void func_ov022_0225f13c(Ov022_0225f320 *arg0, int x, int y, u32 frame);
 extern void func_ov022_0225f9dc(void);
 
 void func_ov022_0225effc(void) {

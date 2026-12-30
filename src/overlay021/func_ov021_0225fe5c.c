@@ -80,12 +80,12 @@ void func_ov021_0225fe5c(void) {
         }
 
         for (side = 0; side < 2; side++) {
-            CellAnimation_SetFrame((&work->unk194)[2].unk10[0], side);
-            func_ov021_02261ebc(&(&work->unk194)[2], (void *)plane, pos[side].x, pos[side].y, 1, 0);
+            CellAnimation_SetFrame(work->unk194[2].unk10[0], side);
+            func_ov021_02261ebc(&work->unk194[2], (void *)plane, pos[side].x, pos[side].y, 1, 0);
             for (j = 0; j < 4; j++) {
                 int sx;
                 sprite.attr2 = (sprite.attr2 & ~0x3ff) | ((0x16400 + side * 0x400 + j * 0x100) / 128);
-                sx = j * 32 + (pos[side].x - ((int *)work->pad90)[side] / 2);
+                sx = j * 32 + (pos[side].x - work->widths[side] / 2);
                 sprite.attr01 = (sprite.attr01 & 0xfe00ff00) | ((pos[side].y - 8) & 0xff) | ((sx & 0x1ff) << 16);
                 MIi_CpuCopy16(&sprite, func_020060f0(plane, 0), 6);
             }
@@ -104,8 +104,8 @@ void func_ov021_0225fe5c(void) {
         }
     }
     index = work->unk54 ^ (work->unk58 < 0 ? 1 : 0);
-    CellAnimation_SetFrame((&work->unk194)[3].unk10[0], 0);
-    func_ov021_02261ebc(&(&work->unk194)[3], (void *)plane, pos[index].x, pos[index].y, 1, 0);
+    CellAnimation_SetFrame(work->unk194[3].unk10[0], 0);
+    func_ov021_02261ebc(&work->unk194[3], (void *)plane, pos[index].x, pos[index].y, 1, 0);
 
     level = (gSharedState.frame & 0x1f) - 0x10;
     if (level < 0) {
@@ -113,7 +113,7 @@ void func_ov021_0225fe5c(void) {
     }
     level = 0x100 - level * 16;
     for (i = 0; i < 16; i++) {
-        int color = ((u16 *)work->pad9C)[i];
+        int color = work->colours[i];
         int r = color & 0x1f;
         int g = (color & 0x3e0) >> 5;
         int b = (color & 0x7c00) >> 10;

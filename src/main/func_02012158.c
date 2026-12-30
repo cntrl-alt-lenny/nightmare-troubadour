@@ -1,11 +1,4 @@
-typedef struct {
-    unsigned int unk0;
-    unsigned int unk4;
-    unsigned int unk8;
-    unsigned short unkC[80];
-    unsigned short unkAC[15];
-    unsigned short unkCA[15];
-} DeckCards;
+#include "game/deck_cards.h"
 
 extern int func_020122c8(DeckCards *deck);
 
@@ -13,52 +6,52 @@ int func_02012158(DeckCards *deck) {
     int i, j;
     int result = func_020122c8(deck);
 
-    for (i = 0; i < deck->unk0; i++) {
-        if (!deck->unkC[i]) {
-            for (j = i + 1; j < deck->unk0; j++) {
-                if (deck->unkC[j]) {
-                    deck->unkC[i] = deck->unkC[j];
-                    deck->unkC[j] = 0;
+    for (i = 0; i < deck->count; i++) {
+        if (!deck->cards[i]) {
+            for (j = i + 1; j < deck->count; j++) {
+                if (deck->cards[j]) {
+                    deck->cards[i] = deck->cards[j];
+                    deck->cards[j] = 0;
                     break;
                 }
             }
-            if (j == deck->unk0) {
+            if (j == deck->count) {
                 break;
             }
         }
     }
-    deck->unk0 = i;
+    deck->count = i;
 
-    for (i = 0; i < deck->unk4; i++) {
-        if (!deck->unkAC[i]) {
-            for (j = i + 1; j < deck->unk4; j++) {
-                if (deck->unkAC[j]) {
-                    deck->unkAC[i] = deck->unkAC[j];
-                    deck->unkAC[j] = 0;
+    for (i = 0; i < deck->sideCount; i++) {
+        if (!deck->side[i]) {
+            for (j = i + 1; j < deck->sideCount; j++) {
+                if (deck->side[j]) {
+                    deck->side[i] = deck->side[j];
+                    deck->side[j] = 0;
                     break;
                 }
             }
-            if (j == deck->unk4) {
+            if (j == deck->sideCount) {
                 break;
             }
         }
     }
-    deck->unk4 = i;
+    deck->sideCount = i;
 
-    for (i = 0; i < deck->unk8; i++) {
-        if (!deck->unkCA[i]) {
-            for (j = i + 1; j < deck->unk8; j++) {
-                if (deck->unkCA[j]) {
-                    deck->unkCA[i] = deck->unkCA[j];
-                    deck->unkCA[j] = 0;
+    for (i = 0; i < deck->fusionCount; i++) {
+        if (!deck->fusion[i]) {
+            for (j = i + 1; j < deck->fusionCount; j++) {
+                if (deck->fusion[j]) {
+                    deck->fusion[i] = deck->fusion[j];
+                    deck->fusion[j] = 0;
                     break;
                 }
             }
-            if (j == deck->unk8) {
+            if (j == deck->fusionCount) {
                 break;
             }
         }
     }
-    deck->unk8 = i;
+    deck->fusionCount = i;
     return result;
 }

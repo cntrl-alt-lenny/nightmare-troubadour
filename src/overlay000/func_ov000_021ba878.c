@@ -2,35 +2,11 @@
 #include "game/main_shared.h"
 #include "game/ov000_object.h"
 
-typedef struct GraphicsFile GraphicsFile;
-typedef struct PaletteBlock PaletteBlock;
-
-typedef struct {
-    char pad0[0xc];
-    u16 unkc, unke;
-    int unk10;
-    u8 unk14[];
-} ImageBlock;
-
-typedef struct {
-    char pad0[0xc];
-    u16 unkc;
-    char pade[6];
-    int unk14;
-    char pad18[4];
-    u16 unk1c;
-    char pad1e[6];
-    int unk24;
-    int unk28;
-    char pad2c[4];
-    u16 unk30;
-    char pad32[6];
-    int unk38;
-    char pad3c[0x4c];
-} Texture;
+#include "game/library_objects.h"
+#include "game/graphics_file.h"
 
 extern void func_02007564(void *block, int group);
-extern int func_ov000_021b9b1c(GraphicsFile *file, Texture *texture, ImageBlock **image, PaletteBlock **palette);
+extern int func_ov000_021b9b1c(GraphicsFile *file, G3dTex *texture, ImageBlock **image, PaletteBlock **palette);
 extern void func_02007320(Ov000TextureNode *p);
 
 #define RED(c) ((c) & 0xff)
@@ -50,7 +26,7 @@ static inline u16 Blend(int c0, int c1, int w0, int w1, int shift)
 
 int func_ov000_021ba878(GraphicsFile *file, u16 *dest)
 {
-    Texture *texture;
+    G3dTex *texture;
     int blocksX;
     int blocksY;
     int width;
@@ -69,21 +45,21 @@ int func_ov000_021ba878(GraphicsFile *file, u16 *dest)
     PaletteBlock *palette;
     int color[4];
 
-    texture = NNS_FndAllocFromExpHeapEx(data_02096f64.unk2c, sizeof(Texture), 4);
+    texture = NNS_FndAllocFromExpHeapEx(data_02096f64.unk2c, 0x88, 4);
     if (texture != 0)
         func_02007564(texture, 0);
     func_ov000_021b9b1c(file, texture, &image, &palette);
 
-    width = image->unkc;
+    width = image->pixelWidth;
     blocksX = width >> 2;
-    blocksY = image->unke >> 2;
-    if (texture->unk1c != 0) {
-        texels = (u32 *)((char *)texture + texture->unk24);
-        indices = (u16 *)((char *)texture + texture->unk28);
-        colors = (u16 *)((char *)texture + texture->unk38);
+    blocksY = image->pixelHeight >> 2;
+    if (texture->tex4x4Size != 0) {
+        texels = (u32 *)((char *)texture + texture->tex4x4DataOffset);
+        indices = (u16 *)((char *)texture + texture->tex4x4IndexOffset);
+        colors = (u16 *)((char *)texture + texture->plttDataOffset);
     } else {
-        texels = (u32 *)((char *)texture + texture->unk14);
-        colors = (u16 *)((char *)texture + texture->unk38);
+        texels = (u32 *)((char *)texture + texture->texDataOffset);
+        colors = (u16 *)((char *)texture + texture->plttDataOffset);
     }
 
     for (blockY = 0; blockY < blocksY; blockY++) {

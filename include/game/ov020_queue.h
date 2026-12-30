@@ -8,7 +8,8 @@ void Ov020_QueueChangeCappedCounters(int player, int slot, int change);
 /* Store the command and three arguments as four halfwords. */
 void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 /* Attach the source card to the target slot with link kind 10. */
-void Ov020_QueueEquipLink(int player, int packedSource, int packedTarget);
+void Ov020_QueueEquipLink(int player, u16 source, u16 target);
+void Ov020_QueueLinkSlots(int player, u16 source, u16 target, int kind);
 void func_ov020_021d5ee8(int player, int index, int checkFlip, int card, int extra);
 void Ov020_QueueGainLifePoints(int side, int amount);
 void Ov020_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);

@@ -1,10 +1,5 @@
+#include "game/ov020_status.h"
 #include "game/background_load.h"
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-} UnkInfo;
 
 extern const char *data_ov020_0227daa8[];
 extern const char data_ov020_0227f20c[];
@@ -12,7 +7,7 @@ extern int OS_SPrintf(char *dst, const char *format, ...);
 extern void *func_02006d98(const char *path, int mode);
 extern void func_02006d70(void *arg0);
 
-void func_ov020_0226bbbc(UnkInfo *info, int kind) {
+void func_ov020_0226bbbc(Ov020CardInfo *info, int kind) {
     char path[0x20];
     GraphicsLoadRequest load;
     void *file;

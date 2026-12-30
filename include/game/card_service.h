@@ -58,7 +58,7 @@ typedef struct CardService {
     OSThread *requestThread;    /* 0xd0: woken by the other processor's answer */
     OSThreadQueue busyQueue;    /* 0xd4: waiting until CARD_FLAG_BUSY is off */
     char unkd6[0xa];
-    unsigned char buffer[0x20]; /* 0xe0 */
+    unsigned char buffer[0x100]; /* 0xe0 */
 } CardService;
 
 typedef struct CardRomReader {

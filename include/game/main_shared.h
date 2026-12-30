@@ -16,9 +16,15 @@ typedef struct Main_02094d80 {
     int unk0;
     int unk4;
     u8 pad8[0xa4];
-    u16 unkAC[1];
-    u8 padAE[0x3a];
+    u16 unkAC[0x1e];
 } Main_02094d80;                    /* 0xe8 bytes */
+
+typedef struct Main_02094e60 {
+    u8 pad0[0x14];
+    u16 card;
+} Main_02094e60;
+
+extern Main_02094e60 data_02094e60;
 
 /* data_02094c60 */
 typedef struct Main_02094c60 {

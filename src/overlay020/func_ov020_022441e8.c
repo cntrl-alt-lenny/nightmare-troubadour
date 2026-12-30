@@ -14,12 +14,6 @@ typedef struct {
     u32 unk16 : 16;
 } SummonMessage;
 
-typedef struct {
-    u8 pad0[0x80];
-    u16 unk80;
-} Unk_02280674;
-
-extern Unk_02280674 data_ov020_02280674;
 extern u16 data_ov020_0227c788[];
 extern int Ov020_CanPlayHandOrSetCard(Ov020Effect *effect, Ov020Effect *other);
 extern void Ov020_RequestCardPrompt(int player, int id);
@@ -40,7 +34,7 @@ int func_ov020_022441e8(int event) {
 
     switch (data_ov020_0227f840.phase) {
     case 3:
-        if (data_ov020_02280674.unk80 > 1) {
+        if (data_ov020_02280674.count > 1) {
             data_ov020_0227f840.phase = 8;
             return 0;
         }

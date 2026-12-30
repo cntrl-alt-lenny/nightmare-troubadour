@@ -14,7 +14,7 @@ extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
 extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 extern void Ov020_EndEventGroup(void);
 
-int Ov020_ResolveTheFluteOfSummoningDragon(Ov020Effect *effect) {
+int Ov020_ResolveTheFluteOfSummoningDragon(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     char text[0x100];
     u32 i;
 

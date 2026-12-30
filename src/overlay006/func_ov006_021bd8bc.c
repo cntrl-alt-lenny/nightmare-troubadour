@@ -1,70 +1,31 @@
 #include "game/main_shared.h"
-#include "game/script_player.h"
+#include "game/ov003_shared.h"
+#include "game/ov006_shared.h"
 
 typedef enum { MODE_0, MODE_1 } Mode;
 typedef struct SoundEntry SoundEntry;
-typedef struct Ov006NodeEntry Ov006NodeEntry;
 
-typedef struct Ov006_021bb7dc {
-    Script *script;
-    u8 pad4[4];
-    int unk8;
-    u8 padC[0x10];
-    int unk1C;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2C;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3C;
-    int unk40;
-    u8 pad44[8];
-    int unk4C;
-    Mode unk50;
-    u8 pad54[0x18];
-    Ov006NodeEntry *unk6C;
-    int unk70;
-    int unk74;
-} Ov006_021bb7dc;
-
-typedef Ov006_021bb7dc Ov006_021bc9d8;
-typedef Ov006_021bb7dc UnkStruct;
-typedef Ov006_021bb7dc Menu;
-
-typedef struct ScrollBar {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-    u8 pad14[0x2c];
-    int unk40;
-} ScrollBar;
-
-extern ScrollBar data_ov003_021bb310;
 extern u32 Touch_IsHeld(void);
 extern u32 func_02006590(void);
 extern void Touch_GetPoint(int *x, int *y);
-extern int func_ov003_021b805c(ScrollBar *bar);
+extern int func_ov003_021b805c(Ov003ScrollBar *bar);
 extern int func_02006498(void);
 extern int func_ov006_021bd510(Ov006_021bb7dc *self);
 extern u32 Touch_IsPressed(void);
 extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
-extern int func_ov006_021bcac0(Ov006_021bc9d8 *self);
-extern int func_ov006_021bb794(UnkStruct *self);
+extern int func_ov006_021bcac0(Ov006_021bb7dc *self);
+extern int func_ov006_021bb794(Ov006_021bb7dc *self);
 extern int func_ov006_021bd43c(Ov006_021bb7dc *self, int arg1);
 extern int func_ov006_021bb9bc(Ov006_021bb7dc *self);
-extern int func_ov006_021bc138(Menu *self);
-extern int func_ov006_021bba3c(UnkStruct *self);
+extern int func_ov006_021bc138(Ov006_021bb7dc *self);
+extern int func_ov006_021bba3c(Ov006_021bb7dc *self);
 extern int func_ov006_021bb7dc(Ov006_021bb7dc *self);
 
 int func_ov006_021bd8bc(Ov006_021bb7dc *self) {
     u16 keys;
     int position;
     int busy;
-    ScrollBar *bar;
+    Ov003ScrollBar *bar;
     u16 repeat;
     int tabChanged;
     int moved;

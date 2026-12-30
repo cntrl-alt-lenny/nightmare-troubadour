@@ -324,7 +324,7 @@ extern int Ov020_CanActivateTheWingedDragonOfRa(struct Ov020Effect *self);
 extern int Ov020_CanActivateInMainPhaseOne(void);
 extern int Ov020_CanActivateReturnOfTheDoomed(struct Ov020Effect *self);
 extern int Ov020_CanActivateTornadoWall(int _unused, int, int, int);
-extern int Ov020_CanActivateFairyBox(struct Ov020Effect *self);
+extern int Ov020_CanActivateFairyBox(struct Ov020Effect *effect, struct Ov020Effect *unusedContext);
 extern int Ov020_CanActivateTorrentialTribute(struct Ov020Effect *p);
 extern int Ov020_CanActivateSpecialSummonByTribute(struct Ov020Effect *effect);
 extern int Ov020_CanActivateWithTwoTributableMonsters(struct Ov020Effect *effect);

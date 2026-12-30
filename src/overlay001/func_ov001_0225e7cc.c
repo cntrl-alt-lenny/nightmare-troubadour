@@ -1,94 +1,8 @@
-#include "game/main_shared.h"
-#include "game/ov000_core.h"
-#include "game/ov000_curve.h"
-#include "game/ov000_object.h"
-#include "game/deck_cards.h"
-#include "game/named_deck.h"
+#include "game/ov001_shared.h"
+#include "game/save.h"
 #include "game/sprite_cell.h"
 
-typedef Ov000Button Button;
-typedef Ov000Curve Ov000Flags;
-typedef struct SoundEntry SoundEntry;
 typedef int (*SceneStep)(void);
-typedef Main_02096fa8 Struct_02096fa8;
-
-typedef struct CellAnimation {
-    u8 pad0[0x2c];
-    SpriteCell *cell;
-} CellAnimation;
-
-typedef struct {
-    char unk0;
-    char unk1[0x17];
-    DeckCards unk18;
-} UnkOv022Entry;
-
-typedef struct Ov001DeckSlot {
-    union {
-        char unk0;
-        struct {
-            u32 : 8;
-            u32 unk0_8 : 1;
-            u32 unk0_9 : 1;
-            u32 unk0_10 : 8;
-        };
-    };
-    UnkOv022Entry unk4;
-} Ov001DeckSlot;
-
-typedef struct Ov001CardPicture {
-    Ov000Object unk0;
-    u8 paddc[0xc];
-} Ov001CardPicture;
-
-typedef struct Ov001_022631e8 {
-    int unk0;
-    int *unk4;
-    int unk8;
-    int unkc;
-    u8 pad10[0x28];
-    union {
-        CellAnimation *unk38[16];
-        struct {
-            u8 pad38[0x28];
-            CellAnimation *unk60[6];
-        };
-    };
-    u8 pad78[8];
-    Ov000Button unk80[6];
-    u8 padf8[0x90];
-    Ov000Curve unk188;
-    Ov001DeckSlot unk19C[2][30];
-    int unk3e8c;
-    int unk3e90;
-    int unk3e94;
-    u8 pad3e98[0xb8];
-    Ov001CardPicture unk3f50[0x6e];
-    u8 pada300[0x3c];
-    int unka33c;
-    u8 pada340[0x1c];
-    u8 unka35c[2];
-    u8 pada35e[0xa];
-    int unka368;
-    int unka36c;
-    int unka370;
-    int unka374;
-    int unka378;
-    u8 pada37c[4];
-    int unka380;
-    int unka384;
-    u8 pada388[0x1afc];
-    u32 unkbe84;
-    u8 padbe88[8];
-    u32 unkbe90;
-    u8 padbe94[4];
-    u32 unkbe98;
-} UnkOv001;
-
-typedef struct Ov001_0226d1e8 {
-    u8 pad0[0x374];
-    int unk374;
-} UnkOv001Sub;
 
 typedef struct {
     u16 x, y;
@@ -102,22 +16,18 @@ typedef struct {
     int pos[2];
 } Position;
 
-extern UnkOv001Sub data_ov001_0226d1e8;
-extern UnkOv001 data_ov001_022631e8;
 extern PointTable data_ov001_02262d7c;
 extern Point data_ov001_02262d64;
 extern Position data_ov001_02262d74;
-extern Struct_02096fa8 gSave;
 
-extern void func_ov000_021b64ac(Button *button);
+extern void func_ov000_021b64ac(Ov000Button *button);
 extern u32 func_ov000_021b6458(Ov000Button *button);
 extern void func_ov000_021b643c(Ov000Button *button);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 extern char *GameText_Get(int id);
 extern void func_ov001_02262ab0(char *string);
 extern u32 Touch_IsHeld(void);
 extern void func_ov001_02260618(void);
-extern void func_02012060(int player, UnkOv022Entry *destination);
+extern void func_02012060(int player, NamedDeck *destination);
 extern int Recipe_Save(int group, int slot, const NamedDeck *recipe);
 extern int func_02012118(const DeckCards *deck);
 extern void Copy32(const void *src, void *dst, unsigned int size);
@@ -127,7 +37,7 @@ extern void func_ov001_0225f7fc(void);
 extern void func_ov001_02260918(void);
 extern void func_ov000_021b671c(Ov000Curve *bar);
 extern u32 func_ov000_021b6cbc(Ov000Curve *bar);
-extern u32 func_ov000_021b6bf8(Ov000Flags *flags);
+extern u32 func_ov000_021b6bf8(Ov000Curve *flags);
 extern void G2d_ApplyCellFrame(CellAnimation *sprite, int frame);
 extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, u16 affine,
     int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset,
@@ -160,7 +70,7 @@ extern void Scene_SetFunction(SceneStep scene);
 extern int func_0201e4f8(void);
 
 int func_ov001_0225e7cc(void) {
-    UnkOv001 *work = &data_ov001_022631e8;
+    Ov001_022631e8 *work = &data_ov001_022631e8;
     int step = data_ov001_0226d1e8.unk374++;
 
     switch (step) {
@@ -180,7 +90,7 @@ int func_ov001_0225e7cc(void) {
             Ov001DeckSlot *slot = &work->unk19C[work->unka370 - 1][work->unkbe84];
 
             func_ov000_021b643c(&work->unk80[4]);
-            if (work->unka370 - 1 == 1 || slot->unk0 < 0) {
+            if (work->unka370 - 1 == 1 || slot->index < 0) {
                 Sound_PlayEffect(0x46, -1, 0, 1);
             } else {
                 Sound_PlayEffect(0x3a, -1, 0, 1);
@@ -192,7 +102,7 @@ int func_ov001_0225e7cc(void) {
             Ov001DeckSlot *slot = &work->unk19C[work->unka370 - 1][work->unkbe84];
 
             func_ov000_021b643c(&work->unk80[3]);
-            if (work->unka370 - 1 == 1 || slot->unk0 < 0) {
+            if (work->unka370 - 1 == 1 || slot->index < 0) {
                 Sound_PlayEffect(0x46, -1, 0, 1);
             } else {
                 Ov000_FadeOut(0, 16);
@@ -213,14 +123,14 @@ int func_ov001_0225e7cc(void) {
             int valid = 1;
 
             if (work->unk0 == 2) {
-                if (!slot->unk0_10 || slot->unk0 < 0) {
+                if (!slot->unk0_10 || slot->index < 0) {
                     valid = 0;
                 }
             } else if (work->unk0 == 3) {
-                if (slot->unk0 < 0) {
+                if (slot->index < 0) {
                     valid = 0;
                 }
-            } else if (slot->unk0 >= 0) {
+            } else if (slot->index >= 0) {
                 func_ov000_021b643c(&work->unk80[5]);
                 Sound_PlayEffect(0x3a, -1, 0, 1);
                 func_ov001_02262ab0(GameText_Get(0x164));
@@ -276,15 +186,15 @@ int func_ov001_0225e7cc(void) {
     case 5:
         if (work->unk0 == 1 || work->unk0 == 4) {
             Ov001DeckSlot *slot = &work->unk19C[work->unka370 - 1][work->unkbe84];
-            UnkOv022Entry recipe;
+            NamedDeck recipe;
 
             func_02012060(0, &recipe);
-            if (Recipe_Save(work->unka370 - 1, work->unkbe84, (const NamedDeck *)&recipe)) {
-                slot->unk0_10 = func_02012118(&recipe.unk18);
-                slot->unk0 = work->unkbe84;
-                slot->unk0_8 = recipe.unk18.sideCount != 0;
+            if (Recipe_Save(work->unka370 - 1, work->unkbe84, &recipe)) {
+                slot->unk0_10 = func_02012118(&recipe.deck);
+                slot->index = work->unkbe84;
+                slot->unk0_8 = recipe.deck.sideCount != 0;
                 slot->unk0_9 = work->unka370 - 1;
-                Copy32(&recipe, &slot->unk4, sizeof(recipe));
+                Copy32(&recipe, &slot->recipe, sizeof(recipe));
                 func_ov001_02261b90();
                 func_ov001_0226179c(1);
                 work->unkc = 1;
@@ -320,7 +230,7 @@ int func_ov001_0225e7cc(void) {
     for (u32 i = 0; i < 6; i++) {
         Ov000_DrawButton(&work->unk80[i]);
     }
-    Ov000Curve *bar = &work->unk188;
+    Ov000Curve *bar = &work->scroll;
     if (!work->unk3e8c) {
         func_ov000_021b671c(bar);
     }
@@ -335,7 +245,7 @@ int func_ov001_0225e7cc(void) {
             frame = 3;
         }
         G2d_ApplyCellFrame(sprite, (u16)frame);
-        func_0201c010(2, sprite->cell, pos, 0, 0, 0, 0, 1, 0, 0, 0, 0);
+        func_0201c010(2, sprite->currentCell, pos, 0, 0, 0, 0, 1, 0, 0, 0, 0);
     }
     if (work->unk0 == 0) {
         int group = work->unka370 - 1;
@@ -345,7 +255,7 @@ int func_ov001_0225e7cc(void) {
         pos[0] = (group * 30 + 6) << 12;
         pos[1] = 0xa5000;
         G2d_ApplyCellFrame(sprite, (u16)(group + 10));
-        func_0201c010(2, sprite->cell, pos, 0, 0, 0, 0, 1, 0, 0, 0, 0);
+        func_0201c010(2, sprite->currentCell, pos, 0, 0, 0, 0, 1, 0, 0, 0, 0);
 
         PointTable table = data_ov001_02262d7c;
         for (u32 i = 0; i < 2; i++) {
@@ -361,7 +271,7 @@ int func_ov001_0225e7cc(void) {
             G2d_ApplyCellFrame(sprite, 0);
             pos[0] = 0;
             pos[1] = -0x2000;
-            func_0201c010(2, sprite->cell, pos, 0, 0, 0, 0, 0, 0x18400, 0xa00, 0, 0);
+            func_0201c010(2, sprite->currentCell, pos, 0, 0, 0, 0, 0, 0x18400, 0xa00, 0, 0);
         }
     }
     {
@@ -369,10 +279,10 @@ int func_ov001_0225e7cc(void) {
 
         for (int i = 0; i < 6; i++) {
             CellAnimation *sprite = work->unk38[0];
-            Ov001DeckSlot *slot = &work->unk19C[work->unka370 - 1][i + func_ov000_021b6bc8(&work->unk188)];
+            Ov001DeckSlot *slot = &work->unk19C[work->unka370 - 1][i + func_ov000_021b6bc8(&work->scroll)];
             int value = slot->unk0_10;
 
-            if (slot->unk0 < 0) {
+            if (slot->index < 0) {
                 value = 0;
             }
             func_ov001_0225fe48((void *)2, sprite, 26, value, origin.x << 12, (origin.y + i * 20) << 12, 5, 3, 0, 0, 0);
@@ -391,7 +301,7 @@ int func_ov001_0225e7cc(void) {
         pos[0] = 0;
         pos[1] = 0x10000;
         G2d_ApplyCellFrame(sprite, (u16)(work->unka370 + 3));
-        func_0201c010(2, sprite->cell, pos, 0, 0, 0, 0, 1, 0, 0, 0, 0);
+        func_0201c010(2, sprite->currentCell, pos, 0, 0, 0, 0, 1, 0, 0, 0, 0);
 
         if (Touch_IsHeld() && work->unka36c) {
             CellAnimation *sprite = work->unk38[0];
@@ -400,7 +310,7 @@ int func_ov001_0225e7cc(void) {
             pos[0] = 0x4000;
             pos[1] = ((work->unka36c - 1) * 56 + 37) << 12;
             G2d_ApplyCellFrame(sprite, (u16)(work->unka36c + 35));
-            func_0201c010(2, sprite->cell, pos, 0, 0, 0, 0, 1, 0, 0, 0, 0);
+            func_0201c010(2, sprite->currentCell, pos, 0, 0, 0, 0, 1, 0, 0, 0, 0);
         }
     }
     if (work->unkbe90) {
@@ -422,13 +332,13 @@ int func_ov001_0225e7cc(void) {
             selected = 1;
         }
         G2d_ApplyCellFrame(sprite, (u16)(selected + 24));
-        func_0201c010(2, sprite->cell, pos, 0, 0, 0, 0, 1, 0, 0, 0, 0);
+        func_0201c010(2, sprite->currentCell, pos, 0, 0, 0, 0, 1, 0, 0, 0, 0);
         if (!selected) {
             sprite = work->unk38[5];
             pos[0] = 0x9b000;
             pos[1] = y;
             G2d_ApplyCellFrame(sprite, 26);
-            func_0201c010(2, sprite->cell, pos, 0, 0, 0, 0, 2, 0xc000, 0x400, 0, 0);
+            func_0201c010(2, sprite->currentCell, pos, 0, 0, 0, 0, 2, 0xc000, 0x400, 0, 0);
         }
     }
     if (work->unk0 == 0 && work->unka374 == 2 && work->unk4[work->unka378] != 0) {
@@ -438,11 +348,11 @@ int func_ov001_0225e7cc(void) {
         pos[0] = (work->unka378 * 32 + 161) << 12;
         pos[1] = 0xa3000;
         G2d_ApplyCellFrame(sprite, 40);
-        func_0201c010(2, sprite->cell, pos, 0, 0, 0, 0, 1, 0, 0, 0, 0);
+        func_0201c010(2, sprite->currentCell, pos, 0, 0, 0, 0, 1, 0, 0, 0, 0);
     }
     func_ov001_0226179c(0);
     u32 i;
-    u32 first = func_ov000_021b6bc8(&work->unk188);
+    u32 first = func_ov000_021b6bc8(&work->scroll);
     for (i = 0; i < 6; i++) {
         CellAnimation *sprite = work->unk38[0];
         Position origin = data_ov001_02262d74;
@@ -451,9 +361,9 @@ int func_ov001_0225e7cc(void) {
         u32 group = slot->unk0_9;
 
         origin.pos[1] += (i * 20) << 12;
-        if (slot->unk0 >= 0) {
+        if (slot->index >= 0) {
             G2d_ApplyCellFrame(sprite, (u16)(side + (6 + group * 2)));
-            func_0201c010(2, sprite->cell, origin.pos, 0, 0, 0, 0, 1, 0, 0, 0, 0);
+            func_0201c010(2, sprite->currentCell, origin.pos, 0, 0, 0, 0, 1, 0, 0, 0, 0);
         }
     }
     if (Wireless_HasActivity()) {
@@ -475,10 +385,10 @@ int func_ov001_0225e7cc(void) {
                 Ov001DeckSlot *slot = &work->unk19C[work->unka370 - 1][work->unkbe84];
 
                 if (Recipe_Delete(work->unka370 - 1, work->unkbe84)) {
-                    slot->unk0 = -1;
-                    slot->unk4.unk18.count = 0;
-                    slot->unk4.unk18.fusionCount = 0;
-                    slot->unk4.unk18.sideCount = 0;
+                    slot->index = -1;
+                    slot->recipe.deck.count = 0;
+                    slot->recipe.deck.fusionCount = 0;
+                    slot->recipe.deck.sideCount = 0;
                     func_ov001_02261b90();
                     func_ov001_0226179c(1);
                     work->unka35c[0]--;

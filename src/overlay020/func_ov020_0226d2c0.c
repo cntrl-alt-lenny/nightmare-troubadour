@@ -3,20 +3,14 @@
 #include "game/ov020_duel_info.h"
 
 typedef struct {
-    int unk0;
-    u8 pad4[0x28 - 4];
-} Unk_0227f964;
-
-typedef struct {
     u32 attr;
     u16 tile;
 } Sprite;
 
 typedef struct OamManager OamManager;
-extern Unk_0227f964 data_ov020_0227f950[];
-extern Unk_0227f964 data_ov020_0227f958[];
-extern Unk_0227f964 data_ov020_0227f95c[];
-extern Unk_0227f964 data_ov020_0227f960[];
+extern Ov020BattleWord data_ov020_0227f958[];
+extern Ov020BattleWord data_ov020_0227f95c[];
+extern Ov020BattleWord data_ov020_0227f960[];
 extern OamManager data_ov020_02282b14;
 
 extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
@@ -37,7 +31,7 @@ void func_ov020_0226d2c0(Ov020DuelStatus *status, int side) {
     sprite.tile = 0;
     x = side == gOv020_DuelInfo.localPlayer ? 0x20 : 0x98;
     player = side == gOv020_Battle.player ? gOv020_Battle.player : 1 - gOv020_Battle.player;
-    defending = (side != gOv020_Battle.player && data_ov020_0227f950[player].unk0 != 0) ? 1 : 0;
+    defending = (side != gOv020_Battle.player && data_ov020_0227f950[player].value != 0) ? 1 : 0;
     for (i = 0; i < 3; i++) {
         sprite.attr = ((x & 0x1ff) << 16) | ((sprite.attr & 0xfe00ff00) | 0xb0);
         sprite.tile = (sprite.tile & ~0x3ff) | ((0x3d80 + ((defending * 3 + 10 + i) << 6)) / 32);
@@ -46,11 +40,11 @@ void func_ov020_0226d2c0(Ov020DuelStatus *status, int side) {
     }
     x += 0x28;
     if (defending) {
-        value = data_ov020_0227f960[player].unk0;
-        baseValue = Card_GetDefence(data_ov020_0227f958[player].unk0);
+        value = data_ov020_0227f960[player].value;
+        baseValue = Card_GetDefence(data_ov020_0227f958[player].value);
     } else {
-        value = data_ov020_0227f95c[player].unk0;
-        baseValue = Card_GetAttack(data_ov020_0227f958[player].unk0);
+        value = data_ov020_0227f95c[player].value;
+        baseValue = Card_GetAttack(data_ov020_0227f958[player].value);
     }
     if (value > baseValue) {
         tile = 0x4180;

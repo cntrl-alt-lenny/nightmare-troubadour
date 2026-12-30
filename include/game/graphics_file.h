@@ -43,7 +43,8 @@ typedef struct {
     GraphicsBlock unk00;
     u8 format;                      /* of the hardware, IMAGE_FORMAT_4X4 is handled apart */
     u8 width, height;               /* 8 << n texels */
-    char unk0b[0x5];
+    char unk0b;
+    u16 pixelWidth, pixelHeight;
     int size;                       /* of the data, in bytes */
     char data[1];                   /* 0x14 */
 } ImageBlock;

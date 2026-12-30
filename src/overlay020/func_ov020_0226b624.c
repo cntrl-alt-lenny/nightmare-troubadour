@@ -1,17 +1,7 @@
+#include "game/ov020_status.h"
 #include "game/memory_clear.h"
 #include "game/ov020_duel_info.h"
 #include "game/text.h"
-
-typedef struct {
-    int name;
-    int unk4;
-    int unk8;
-    int unkC;
-    int nameTiles;
-    int scrollTicks;
-    int firstTile;
-    int availableTiles;
-} Ov020CardInfo;
 
 extern TextState data_02093df0;
 extern void *Vram_GetSubBg0TileBase(void);

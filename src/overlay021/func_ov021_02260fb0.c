@@ -53,5 +53,5 @@ void func_ov021_02260fb0(void) {
     default:
         return;
     }
-    func_ov021_02261ebc(&work->unk194, (void *)1, 0x60, 0x40, 3, lit);
+    func_ov021_02261ebc(&work->unk194[0], (void *)1, 0x60, 0x40, 3, lit);
 }

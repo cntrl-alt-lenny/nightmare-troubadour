@@ -25,7 +25,7 @@ void func_ov020_021dbd6c(int player, int cardId, int all, int opposing) {
 
     offset = (player & 1) * (int)sizeof(Ov020Player);
     i = 0;
-    if (i < *(u32 *)((char *)gOv020_Duel_DeckCount + offset)) {
+    if (i < ((Ov020PlayerWord *)((char *)gOv020_Duel_DeckCount + offset))->value) {
         state = (Ov020Player *)((char *)DUEL.players + offset);
         card = state->deck;
         do {
@@ -69,7 +69,7 @@ void func_ov020_021dbd6c(int player, int cardId, int all, int opposing) {
     }
 
     i = 0;
-    if (i < *(u32 *)((char *)gOv020_ExtraCounts + offset)) {
+    if (i < ((Ov020PlayerWord *)((char *)gOv020_ExtraCounts + offset))->value) {
         state = (Ov020Player *)((char *)DUEL.players + offset);
         do {
             if (Card_HasSameName(state->extra[i].id, cardId)) {

@@ -10,6 +10,7 @@ typedef struct {
 } SoundDef;                         /* 0xc bytes */
 
 #include "sound_entry.h"
+#include "library_objects.h"
 
 typedef struct {
     unsigned int fileId;
@@ -55,7 +56,8 @@ enum {
 
 /* The start of a stream file, as read into a block. */
 typedef struct {
-    char unk00[0x19];
+    char unk00[0x18];
+    unsigned char format;
     unsigned char loop;
     unsigned char channelCount;     /* 0x1a */
     unsigned char unk1b;
@@ -67,7 +69,7 @@ typedef struct {
     int blockCount;                 /* 0x2c */
     int unk30;
     int blockSamples;               /* 0x34 */
-    char unk38[0x8];
+    int unk38, unk3c;
 } SoundStreamHeader;                /* 0x40 bytes */
 
 #include "game/adpcm_state.h"
@@ -86,23 +88,41 @@ typedef struct SoundStreamCursor {
     SoundStreamChannel channels[2];
 } SoundStreamCursor;                /* 0x20 bytes */
 
+typedef struct {
+    SoundStreamCursor cursors[2];
+    struct {
+        int unk0;
+        char pad4[3];
+        unsigned char unk7;
+    } slots[8];
+} SoundStreamState;
+
 typedef struct SoundStreamPlayer {
-    char unk00[0x60];
-    int romBase[2];
-    unsigned int pos;               /* 0x68: start in ms, then the archive offset of the file */
-    int channelOffset;              /* 0x6c: from the first channel's data to the second's */
-    unsigned int end;               /* 0x70: in samples */
+    struct SoundStreamPlayer **owner;
+    union {
+        SndStrm stream;
+        struct {
+            char unk04[0x5c];       /* The channel list uses only the start of channelNo. */
+            int romBase[2];
+            unsigned int pos;       /* 0x68: start in ms, then the archive offset of the file */
+            int channelOffset;      /* 0x6c: between the two channels */
+            unsigned int end;       /* 0x70: in samples */
+        };
+    };
     SoundStreamHeader *header;      /* 0x74 */
-    SoundStreamCursor *cursors;     /* 0x78: 0xe0 bytes of state */
+    union { SoundStreamCursor *cursors; SoundStreamState *state; }; /* 0x78 */
     void *unk7c;
     char *ringBuffer;               /* 0x80: 0x1000 bytes per channel */
     unsigned char (*adpcm)[2][0x200];
-    char unk88[0x28];
+    SoundRamp fade, volume, pan;    /* 0x88, 0x94, 0xa0 */
+    unsigned short streamNo;
+    unsigned char channels[2];
     unsigned short flags;           /* 0xb0: SOUND_STREAM_... */
     unsigned short blockSamples;    /* 0xb2 */
-    char unkb4[0x4];
+    unsigned short unkb4, unkb6;
     unsigned short channelCount;    /* 0xb8 */
-    char unkba[0x4];
+    unsigned short unkba;
+    unsigned char unkbc, unkbd;
     unsigned char sampleBytes;      /* 0xbe: Sound_ReadStreamPcm */
     unsigned char decodeAdpcm;
     signed char unkc0;
@@ -116,6 +136,10 @@ int Sound_LoadBankWaveArchives(SoundLoadRequest *request, int bankNo, int flags)
 int Sound_LoadBank(SoundLoadRequest *request, int bankNo, int flags);
 int Sound_LoadSequence(SoundLoadRequest *request, int seqNo, int flags);
 int Sound_LoadSequenceArchive(SoundLoadRequest *request, int seqArcNo, int flags);
+
+void func_0203175c(SoundStreamPlayer *player, int target, int frames);
+void func_0203176c(SoundStreamPlayer *player, int target, int frames);
+void func_0203177c(SoundRamp *ramp, int target, int frames);
 
 void Sound_ResetStreamBlockFill(SoundStreamCursor *cursor);
 void Sound_ApplyPendingStreamCursor(SoundStreamPlayer *player, SoundStreamCursor *source);

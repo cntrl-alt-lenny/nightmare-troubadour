@@ -69,7 +69,7 @@ extern void SNDi_SetTrackParam(int playerNumber, int trackMask, int param, int v
 extern int Snd_CountFreeCommands(void);
 extern int Snd_CountUnsentCommands(void);
 extern void Snd_LockMutex(void);
-extern void Snd_ResetInstrumentCursor(SndInstCursor *cursor, SndBank *bank);
+extern SndInstCursor Snd_ResetInstrumentCursor(const SndBank *bank);
 extern void Snd_UnlockMutex(void);
 
 extern SndCommand *gSndFlushedCommands[];

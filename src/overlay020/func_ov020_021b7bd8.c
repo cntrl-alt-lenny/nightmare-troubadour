@@ -6,43 +6,9 @@
 #include "game/ov020_records.h"
 #include "game/ov020_core.h"
 
-typedef struct {
-    int player;
-    int slot;
-    int mode;
-    int copy;
-    u32 id;
-    u32 atk;
-    u32 def;
-    int destroy;
-    int unk20;
-    int unk24;
-} Unk_0227f948;
+#include "game/ov020_battle.h"
 
-typedef struct {
-    u32 amount;
-    int source;
-    int slot;
-    int target;
-    int targetSlot;
-} Unk_0227f998;
-
-typedef struct {
-    int player;
-    int other;
-    int direct;
-    u8 padC[0x1c - 0xc];
-    int slot;
-    int otherSlot;
-    int unk24;
-    Unk_0227f948 sides[2];
-    Unk_0227f998 damage[2];
-} Ov020Battle;
-
-extern Ov020Battle gOv020_Battle;
-extern Unk_0227f948 data_ov020_0227f948[];
-
-extern void func_ov020_022481d4(int player, int slot, int *stats);
+extern void func_ov020_022481d4(int player, int slot, Ov020CardStats *stats);
 extern int func_ov020_021c6c50(int a, int b);
 extern void func_ov020_021ddc08(int player, u16 a, int b);
 extern int func_ov020_021bce40(int player, int slot, int sourceId);
@@ -52,26 +18,26 @@ extern int func_ov020_021bce70(int player, int slot, int sourceId);
 void func_ov020_021b7bd8(int apply, int cached) {
     int player = gOv020_Battle.player;
     int other = gOv020_Battle.other;
-    Unk_0227f948 *attacker = &data_ov020_0227f948[player];
-    Unk_0227f948 *target = &data_ov020_0227f948[1 - player];
-    int stats[2][6];
+    Ov020BattleCard *attacker = &data_ov020_0227f948[player];
+    Ov020BattleCard *target = &data_ov020_0227f948[1 - player];
+    Ov020CardStats stats[2];
     int i;
 
     for (i = 0; i < 2; i++) {
         int p = i == player ? gOv020_Battle.player : gOv020_Battle.other;
         int slot = i == player ? gOv020_Battle.slot : gOv020_Battle.otherSlot;
-        Unk_0227f948 *card = &data_ov020_0227f948[i];
+        Ov020BattleCard *card = &data_ov020_0227f948[i];
 
         if (cached) {
-            func_ov020_022481d4(p, slot, stats[i]);
+            func_ov020_022481d4(p, slot, &stats[i]);
         } else {
-            Ov020_ComputeCardStats(p, slot, (Ov020CardStats *)stats[i]);
+            Ov020_ComputeCardStats(p, slot, &stats[i]);
         }
         card->player = p;
         card->slot = slot;
         card->mode = Ov020_GetSlot(p, slot)->battlePosition;
-        card->copy = Ov020_GetSlot(p, slot)->card.player + Ov020_GetSlot(p, slot)->card.index * 2;
-        card->id = stats[i][0];
+        card->packed = Ov020_GetSlot(p, slot)->card.player + Ov020_GetSlot(p, slot)->card.index * 2;
+        card->id = stats[i].id;
         card->atk = 0;
         card->def = 0;
         card->destroy = 0;
@@ -131,7 +97,7 @@ void func_ov020_021b7bd8(int apply, int cached) {
             switch (node->effectId) {
             case 0x1119:
                 if (node->kind == 4) {
-                    stats[player][4] = 0;
+                    stats[player].attack = 0;
                     atk = 0;
                 }
                 break;
@@ -151,8 +117,8 @@ void func_ov020_021b7bd8(int apply, int cached) {
             atk = (atk + 1) >> 1;
             def = (def + 1) >> 1;
         }
-        stats[player][4] += atk;
-        stats[player][5] += def;
+        stats[player].attack += atk;
+        stats[player].defense += def;
     }
 
     if (!gOv020_Battle.direct) {
@@ -198,17 +164,17 @@ void func_ov020_021b7bd8(int apply, int cached) {
             atk = (atk + 1) >> 1;
             def = (def + 1) >> 1;
         }
-        stats[1 - player][4] += sign * atk;
-        stats[1 - player][5] += sign * def;
+        stats[1 - player].attack += sign * atk;
+        stats[1 - player].defense += sign * def;
 
         equips = func_ov020_021bce70(player, gOv020_Battle.slot, 0x1238);
         attackerHalves = func_ov020_021bcfa0(player, gOv020_Battle.slot, 0x1381);
         targetHalves = func_ov020_021bcfa0(other, gOv020_Battle.otherSlot, 0x1381);
-        bonus = equips * ((stats[1 - player][4] + 1) >> 1);
+        bonus = equips * ((stats[1 - player].attack + 1) >> 1);
         for (i = 0; i < attackerHalves; i++) {
             bonus = (bonus + 1) >> 1;
         }
-        stats[player][4] += bonus;
+        stats[player].attack += bonus;
         if (apply) {
             unsigned index = Ov020_GetSlot(player, gOv020_Battle.slot)->chain;
             while (index) {
@@ -226,11 +192,11 @@ void func_ov020_021b7bd8(int apply, int cached) {
 
         count = func_ov020_021bce70(other, gOv020_Battle.otherSlot, 0x159e);
         if (count) {
-            if (stats[1 - player][4] > 1000) {
+            if (stats[1 - player].attack > 1000) {
                 if (apply) {
                     Ov020_DestroyMatchingEquips(other, gOv020_Battle.otherSlot, 0x159e, 1);
                 }
-            } else if ((attacker->mode ? stats[player][5] : stats[player][4]) >= 2500) {
+            } else if ((attacker->mode ? stats[player].defense : stats[player].attack) >= 2500) {
                 if (count > 1 && apply) {
                     Ov020_DestroyMatchingEquips(other, gOv020_Battle.otherSlot, 0x159e, 0);
                 }
@@ -238,22 +204,22 @@ void func_ov020_021b7bd8(int apply, int cached) {
                 for (i = 0; i < targetHalves; i++) {
                     bonus = (bonus + 1) >> 1;
                 }
-                stats[1 - player][4] += sign * bonus;
+                stats[1 - player].attack += sign * bonus;
                 bonus = ((bonus + 1) >> 1) * equips;
                 for (i = 0; i < attackerHalves; i++) {
                     bonus = (bonus + 1) >> 1;
                 }
-                stats[player][4] += sign * bonus;
+                stats[player].attack += sign * bonus;
             }
         }
 
         count = func_ov020_021bce70(player, gOv020_Battle.slot, 0x159e);
         if (count) {
-            if (stats[player][4] > 1000) {
+            if (stats[player].attack > 1000) {
                 if (apply) {
                     Ov020_DestroyMatchingEquips(player, gOv020_Battle.slot, 0x159e, 1);
                 }
-            } else if ((target->mode ? stats[1 - player][5] : stats[1 - player][4]) >= 2500) {
+            } else if ((target->mode ? stats[1 - player].defense : stats[1 - player].attack) >= 2500) {
                 if (count > 1 && apply) {
                     Ov020_DestroyMatchingEquips(player, gOv020_Battle.slot, 0x159e, 0);
                 }
@@ -261,22 +227,22 @@ void func_ov020_021b7bd8(int apply, int cached) {
                 for (i = 0; i < attackerHalves; i++) {
                     bonus = (bonus + 1) >> 1;
                 }
-                stats[player][4] += sign * bonus;
+                stats[player].attack += sign * bonus;
             }
         }
     }
 
-    if (stats[player][4] >= 1300) {
+    if (stats[player].attack >= 1300) {
         Ov020_DestroyMatchingEquips(player, gOv020_Battle.slot, 0x150a, 1);
     }
-    if (!gOv020_Battle.direct && stats[1 - player][4] >= 1300) {
+    if (!gOv020_Battle.direct && stats[1 - player].attack >= 1300) {
         Ov020_DestroyMatchingEquips(other, gOv020_Battle.otherSlot, 0x150a, 1);
     }
     for (i = 0; i < 2; i++) {
-        gOv020_Battle.sides[i].atk = stats[i][4] < 0 ? 0 : stats[i][4];
-        gOv020_Battle.sides[i].def = stats[i][5] < 0 ? 0 : stats[i][5];
+        gOv020_Battle.sides[i].atk = stats[i].attack < 0 ? 0 : stats[i].attack;
+        gOv020_Battle.sides[i].def = stats[i].defense < 0 ? 0 : stats[i].defense;
         if (!cached && gOv020_DuelInfo.localPlayer == gOv020_Battle.sides[i].player) {
-            Ov020_UpdateDuelRecordMax(0, stats[i][4]);
+            Ov020_UpdateDuelRecordMax(0, stats[i].attack);
         }
     }
 }

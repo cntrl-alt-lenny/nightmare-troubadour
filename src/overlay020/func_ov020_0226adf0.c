@@ -1,19 +1,9 @@
+#include "game/ov020_status.h"
 #include "game/ov020_dialog.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_view.h"
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-} Ov020CardInfo;
 
 extern Ov020BoardEntries data_ov020_02282ec4;
 
@@ -201,7 +191,7 @@ void func_ov020_0226adf0(Ov020CardInfo *info) {
             int choice = 0;
             int count;
 
-            switch (info->unk0) {
+            switch (info->name) {
             case 0x1357:
             case 0x1358:
             case 0x14cc:
@@ -253,10 +243,10 @@ void func_ov020_0226adf0(Ov020CardInfo *info) {
                 }
             }
         }
-        if (info->unk1C != left) {
-            info->unk1C = left;
-            info->unk14 = 0;
-            info->unk18 = -1;
+        if (info->availableTiles != left) {
+            info->availableTiles = left;
+            info->scrollTicks = 0;
+            info->firstTile = -1;
         }
     } else {
         func_ov020_0226b7a0(info, 0);

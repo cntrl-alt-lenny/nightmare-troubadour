@@ -1,3 +1,4 @@
+#include "game/ov020_shared.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_turn_view.h"
@@ -7,19 +8,6 @@ typedef struct {
     int (*function)(Ov020Effect *effect, Ov020Effect *previous);
 } CardFunctionEntry;
 
-typedef struct {
-    u8 pad0[0x80];
-    u16 unk80;
-} Unk_02280674;
-
-typedef struct {
-    u16 player : 1;
-    u16 unk0_1 : 15;
-    u8 pad2[0x16];
-} UnkLinkLocation;
-
-extern Unk_02280674 data_ov020_02280674;
-extern UnkLinkLocation data_ov020_02280576[];
 
 extern int Card_IsMonster(int id);
 extern int Ov020_IsCardNegatedByField(int player, int id);
@@ -36,7 +24,7 @@ int func_ov020_0224a474(int player, const CardFunctionEntry *entry, Ov020Effect 
     int i;
     int index;
 
-    for (i = 0; i < data_ov020_02280674.unk80; i++) {
+    for (i = 0; i < data_ov020_02280674.count; i++) {
         if (player == data_ov020_02280576[i].player && id == gOv020_Chain.links[i].id) {
             return 0;
         }

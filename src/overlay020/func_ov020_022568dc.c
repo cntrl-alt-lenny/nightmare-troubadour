@@ -30,7 +30,6 @@ typedef struct Unk_022835d4 Unk_022835d4;
 typedef struct Unk_02284280 Unk_02284280;
 typedef struct Unk_02282b80 Unk_02282b80;
 typedef struct Unk_02282ec4 Unk_02282ec4;
-typedef struct Unk_02283540 Unk_02283540;
 typedef struct Unk_022834ac Unk_022834ac;
 
 extern char data_02094d6c[];
@@ -41,7 +40,6 @@ extern Unk_02284280 data_ov020_02284280;
 extern Unk_02282b80 data_ov020_02282b80;
 extern Ov020Banner data_ov020_02282eb4;
 extern Unk_02282ec4 data_ov020_02282ec4;
-extern Unk_02283540 data_ov020_02283540;
 extern Unk_022834ac data_ov020_022834ac;
 extern HeapInfo data_02096f64;
 
@@ -53,7 +51,7 @@ extern void func_ov020_0226e964(Ov020DuelStatus *arg0);
 extern void func_ov020_02259440(Unk_02282b80 *arg0);
 extern void func_ov020_022656a4(Ov020Banner *banner);
 extern void func_ov020_02269c58(Unk_02282ec4 *arg0);
-extern void func_ov020_0226bc6c(Unk_02283540 *arg0);
+extern void func_ov020_0226bc6c(Ov020CardInfo *arg0);
 extern void func_ov020_0226aa28(Unk_022834ac *arg0);
 extern void func_ov020_022622d4(Ov020Dialog *arg0);
 extern void Ov020_SetCardTextView(int view);
