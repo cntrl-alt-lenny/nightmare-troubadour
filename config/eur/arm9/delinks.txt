@@ -96,6 +96,10 @@ src/main/Text_IsForbiddenLineStart.c:
     complete
     .text start:0x02001be4 end:0x02001ec0
 
+src/main/func_02001ec0.c:
+    complete
+    .text start:0x02001ec0 end:0x020023dc
+
 src/main/func_020023dc.c:
     complete
     .text start:0x020023dc end:0x020025fc
@@ -236,6 +240,10 @@ src/main/func_02005c1c.c:
     complete
     .text start:0x02005c1c end:0x02005d1c
 
+src/main/func_02005d1c.c:
+    complete
+    .text start:0x02005d1c end:0x02005df8
+
 src/main/Screen_Reset.c:
     complete
     .text start:0x02005df8 end:0x02005eb4
@@ -335,6 +343,10 @@ src/main/func_020065f8.c:
 src/main/func_020067fc.c:
     complete
     .text start:0x020067fc end:0x0200683c
+
+src/main/func_0200683c.c:
+    complete
+    .text start:0x0200683c end:0x02006a34
 
 src/main/func_02006a34.c:
     complete
@@ -728,9 +740,25 @@ src/main/func_0200da08.c:
     complete
     .text start:0x0200da08 end:0x0200db78
 
+src/main/func_0200db78.c:
+    complete
+    .text start:0x0200db78 end:0x0200dd40
+
+src/main/func_0200dd40.c:
+    complete
+    .text start:0x0200dd40 end:0x0200e024
+
+src/main/func_0200e024.c:
+    complete
+    .text start:0x0200e024 end:0x0200e2e8
+
 src/main/func_0200e2e8.c:
     complete
     .text start:0x0200e2e8 end:0x0200e38c
+
+src/main/func_0200e38c.c:
+    complete
+    .text start:0x0200e38c end:0x0200e654
 
 src/main/Object3d_CopyDrawIndices.c:
     complete
@@ -815,6 +843,10 @@ src/main/func_0200f1b8.c:
 src/main/func_0200f344.c:
     complete
     .text start:0x0200f344 end:0x0200f750
+
+src/main/func_0200f750.c:
+    complete
+    .text start:0x0200f750 end:0x0200f818
 
 src/main/TextureVram_FindTextureSpace.c:
     complete
@@ -3280,6 +3312,10 @@ src/main/func_02030230.c:
     complete
     .text start:0x02030230 end:0x02030278
 
+src/main/func_02030278.c:
+    complete
+    .text start:0x02030278 end:0x020306b8
+
 src/main/func_020306b8.c:
     complete
     .text start:0x020306b8 end:0x02030974
@@ -3392,6 +3428,10 @@ src/main/func_02031cb4.c:
     complete
     .text start:0x02031cb4 end:0x02031fe0
 
+src/main/func_02031fe0.c:
+    complete
+    .text start:0x02031fe0 end:0x02032130
+
 src/main/func_02032130.c:
     complete
     .text start:0x02032130 end:0x020321c8
@@ -3419,6 +3459,10 @@ src/main/Sound_FillStreamBuffer.c:
 src/main/Sound_ApplyPendingStreamCursor.c:
     complete
     .text start:0x020326c8 end:0x020327ac
+
+src/main/Sound_DecodeAdpcmSamples.c:
+    complete
+    .text start:0x020327ac end:0x02032a88
 
 src/main/func_02032a88.c:
     complete
@@ -3675,6 +3719,10 @@ src/main/NNS_GfdInitFrmPlttVramManager.c:
 src/main/func_020347a4.c:
     complete
     .text start:0x020347a4 end:0x02034900
+
+src/main/func_02034900.c:
+    complete
+    .text start:0x02034900 end:0x02034a44
 
 src/main/func_02034a44.c:
     complete
@@ -4320,6 +4368,14 @@ src/main/func_0203b274.c:
     complete
     .text start:0x0203b274 end:0x0203b414
 
+src/main/func_0203b760.c:
+    complete
+    .text start:0x0203b760 end:0x0203bb68
+
+src/main/func_0203c0cc.c:
+    complete
+    .text start:0x0203c0cc end:0x0203c258
+
 src/main/func_0203c258.c:
     complete
     .text start:0x0203c258 end:0x0203c640
@@ -4367,6 +4423,14 @@ src/main/func_0203cdd4.c:
 src/main/func_0203ce90.c:
     complete
     .text start:0x0203ce90 end:0x0203cf90
+
+src/main/func_0203cf90.c:
+    complete
+    .text start:0x0203cf90 end:0x0203d09c
+
+src/main/func_0203d09c.c:
+    complete
+    .text start:0x0203d09c end:0x0203d198
 
 src/main/func_0203d198.c:
     complete
@@ -5760,6 +5824,10 @@ src/main/func_02047794.c:
     complete
     .text start:0x02047794 end:0x020477ec
 
+src/main/func_020477ec.c:
+    complete
+    .text start:0x020477ec end:0x020478dc
+
 src/main/Os_FormatTextToBuffer.c:
     complete
     .text start:0x020478dc end:0x020481a4
@@ -5848,6 +5916,18 @@ src/main/func_02048a10.c:
     complete
     .text start:0x02048a10 end:0x02048a40
 
+src/main/func_02048b34.c:
+    complete
+    .text start:0x02048b34 end:0x02048b68
+
+src/main/func_02048b68.c:
+    complete
+    .text start:0x02048b68 end:0x02048c3c
+
+src/main/func_02048c3c.c:
+    complete
+    .text start:0x02048c3c end:0x02048cb4
+
 src/main/OS_IsRunOnEmulator.c:
     complete
     .text start:0x02048cb4 end:0x02048cbc
@@ -5920,9 +6000,17 @@ src/main/OS_GetArenaHi.c:
     complete
     .text start:0x020494d4 end:0x020494e8
 
+src/main/func_020494e8.c:
+    complete
+    .text start:0x020494e8 end:0x0204957c
+
 src/main/OS_InitArena.c:
     complete
     .text start:0x0204957c end:0x02049694
+
+src/main/func_02049864.c:
+    complete
+    .text start:0x02049864 end:0x020498f4
 
 src/main/Os_ReserveTimer.c:
     complete
@@ -6071,6 +6159,10 @@ src/main/MIi_CardDmaCopy32.c:
 src/main/Compression_InitLzUnpacker.c:
     complete
     .text start:0x0204b038 end:0x0204b068
+
+src/main/func_0204b068.c:
+    complete
+    .text start:0x0204b068 end:0x0204b174
 
 src/main/func_0204b174.c:
     complete
@@ -6812,6 +6904,10 @@ src/main/func_02050ebc.c:
     complete
     .text start:0x02050ebc end:0x02050fa8
 
+src/main/func_02050fa8.c:
+    complete
+    .text start:0x02050fa8 end:0x0205106c
+
 src/main/PMi_CallCallbackAndUnlock.c:
     complete
     .text start:0x0205106c end:0x020510c0
@@ -6835,6 +6931,10 @@ src/main/RtcGetResultCallback.c:
 src/main/RtcBCD2HEX.c:
     complete
     .text start:0x02051158 end:0x020511dc
+
+src/main/RtcCommonCallback.c:
+    complete
+    .text start:0x020511dc end:0x0205176c
 
 src/main/RTC_GetTime.c:
     complete
@@ -6912,6 +7012,10 @@ src/main/CARDi_OnFifoRecv.c:
     complete
     .text start:0x02051d48 end:0x02051d98
 
+src/main/func_02051d98.c:
+    complete
+    .text start:0x02051d98 end:0x02051f70
+
 src/main/func_02051f70.c:
     complete
     .text start:0x02051f70 end:0x02052058
@@ -6956,6 +7060,10 @@ src/main/CARDi_ReadCard.c:
     complete
     .text start:0x020525d0 end:0x020526d0
 
+src/main/func_020526d0.c:
+    complete
+    .text start:0x020526d0 end:0x02052824
+
 src/main/func_02052824.c:
     complete
     .text start:0x02052824 end:0x02052898
@@ -6983,6 +7091,10 @@ src/main/func_02052aa8.c:
 src/main/Cartridge_SendPxiWord.c:
     complete
     .text start:0x02052be4 end:0x02052c48
+
+src/main/func_02052c48.c:
+    complete
+    .text start:0x02052c48 end:0x02052c88
 
 src/main/CARDi_PulledOutCallback.c:
     complete
@@ -7200,9 +7312,17 @@ src/main/Cartridge_CheckIdentity.c:
     complete
     .text start:0x02055190 end:0x020552ac
 
+src/main/func_020552ac.c:
+    complete
+    .text start:0x020552ac end:0x020552d4
+
 src/main/func_020552d4.c:
     complete
     .text start:0x020552d4 end:0x020552fc
+
+src/main/func_020552fc.c:
+    complete
+    .text start:0x020552fc end:0x02055324
 
 src/main/func_02055324.c:
     complete
@@ -7312,6 +7432,14 @@ src/main/__StringWrite.c:
     complete
     .text start:0x02055b70 end:0x02055bc0
 
+src/main/__pformatter.c:
+    complete
+    .text start:0x02055bc0 end:0x02056440
+
+src/main/func_02056a98.c:
+    complete
+    .text start:0x02056a98 end:0x02056bc8
+
 src/main/func_02056bc8.c:
     complete
     .text start:0x02056bc8 end:0x02056f88
@@ -7420,6 +7548,10 @@ src/main/func_0205ca78.c:
     complete
     .text start:0x0205ca78 end:0x0205ccd0
 
+src/main/func_0205ccd0.c:
+    complete
+    .text start:0x0205ccd0 end:0x0205cf8c
+
 src/main/func_0205cf8c.c:
     complete
     .text start:0x0205cf8c end:0x0205d0ac
@@ -7431,6 +7563,10 @@ src/main/__equals_dec.c:
 src/main/__two_exp.c:
     complete
     .text start:0x0205d1a4 end:0x0205d584
+
+src/main/__str2dec.c:
+    complete
+    .text start:0x0205d584 end:0x0205d648
 
 src/main/__timesdec.c:
     complete
