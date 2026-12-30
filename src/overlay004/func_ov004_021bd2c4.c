@@ -2,7 +2,7 @@ typedef unsigned int u32;
 
 #define REG_DISPCNT (*(volatile u32 *)0x4000000)
 
-int func_ov004_021bd2c4(void) {
+int func_ov004_021bd2c4(int unused) {
     u32 windows;
     u32 planes;
 

@@ -38,7 +38,7 @@ extern void func_ov020_0222c53c(int value);
 extern int func_ov020_0222c4dc(void);
 extern void Ov020_AddTarget(Ov020Effect *effect, int player, int slot);
 
-int func_ov020_0221a18c(Ov020Effect *effect) {
+int func_ov020_0221a18c(Ov020Effect *effect, int unused) {
     switch (data_ov020_02280274.unk4b0) {
     case 0:
         effect->choiceCount = effect->targetCount = 0;

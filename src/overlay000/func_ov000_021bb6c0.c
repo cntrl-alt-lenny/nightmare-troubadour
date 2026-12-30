@@ -1,5 +1,5 @@
-extern void func_ov000_021ba2cc(void);
+extern unsigned int func_ov000_021ba2cc(void *obj);
 
-void func_ov000_021bb6c0(void) {
-    func_ov000_021ba2cc();
+unsigned int func_ov000_021bb6c0(void *obj) {
+    return func_ov000_021ba2cc(obj);
 }

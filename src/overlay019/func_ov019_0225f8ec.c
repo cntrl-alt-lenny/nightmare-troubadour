@@ -47,7 +47,7 @@ extern void func_0203777c(Vec *);
 extern void NNS_G3dGlbFlushP(void);
 extern void func_0203a024(Ov000Obj *obj);
 
-void func_ov019_0225f8ec(Unk_0225f8ec *arg0)
+void func_ov019_0225f8ec(Unk_0225f8ec *arg0, int unused2, int unused3, int unused4)
 {
     if (arg0->unk0 == 0) {
         return;

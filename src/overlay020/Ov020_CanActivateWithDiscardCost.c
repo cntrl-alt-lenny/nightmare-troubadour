@@ -12,7 +12,7 @@ typedef struct {
 extern int func_ov020_021ed83c(Unk_Effect *effect);
 extern int func_ov020_021f3a44(int player, int count, int excludedCopy, int unk3, int unk4);
 
-int Ov020_CanActivateWithDiscardCost(Unk_Effect *effect) {
+int Ov020_CanActivateWithDiscardCost(Unk_Effect *effect, Ov020Effect *previous) {
     int count = func_ov020_021ed83c(effect);
 
     return func_ov020_021f3a44(effect->player, count, effect->unk4_5, 0, 0) != 0;

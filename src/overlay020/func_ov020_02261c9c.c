@@ -25,7 +25,7 @@ extern int func_0201bafc(GraphicsLoadRequest *load);
 extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern SpriteFile data_ov020_0227ea78[];
 
-void func_ov020_02261c9c(void) {
+void func_ov020_02261c9c(int unused) {
     GraphicsLoadRequest load;
     unsigned int i;
 

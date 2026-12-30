@@ -18,7 +18,7 @@ extern void *func_ov000_021bc934(int index);
 extern int func_ov000_021bc994(int id);
 extern void func_ov000_021be684(int mode, void *entries, int count, int arg3);
 
-void func_ov000_021bde20(int mode, int index) {
+void func_ov000_021bde20(int mode, int index, int unused) {
     Unk_0225a858 *state = &data_ov000_0225a858;
     void *entries = func_ov000_021bc934(index);
     int count = func_ov000_021bc994(index);

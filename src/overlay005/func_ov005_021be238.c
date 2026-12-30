@@ -21,7 +21,7 @@ extern int func_0201bafc(GraphicsLoadRequest *load);
 extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern char data_ov005_021c0760[];
 
-int func_ov005_021be238(void) {
+int func_ov005_021be238(int unused) {
     char path[32];
     GraphicsLoadRequest load;
     void *file;

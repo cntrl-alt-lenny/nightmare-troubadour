@@ -4,8 +4,8 @@ typedef struct {
 } Struct_02094160;
 
 extern Struct_02094160 gSharedState;
-extern int data_ov020_0227d744[];
+extern void *data_ov020_0227d744[];
 
-int func_ov020_02256dcc(void) {
+void *func_ov020_02256dcc(void) {
     return data_ov020_0227d744[gSharedState.unkb6c];
 }

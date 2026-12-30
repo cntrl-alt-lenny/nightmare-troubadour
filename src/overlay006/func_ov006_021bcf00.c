@@ -1,14 +1,14 @@
 typedef struct {
     char pad0[0x50];
     int unk50;
-    int unk54;
-    int unk58;
+    int *unk54;
+    int *unk58;
     char pad5C[0x18];
     int unk74;
 } UnkStruct;
 
-extern void func_ov006_021bce90(UnkStruct *self, int a, int b);
+extern int * func_ov006_021bce90(UnkStruct *self, int *a, int b);
 
-void func_ov006_021bcf00(UnkStruct *self, int arg) {
-    func_ov006_021bce90(self, self->unk50 == 0 ? self->unk54 : self->unk58, arg);
+int *func_ov006_021bcf00(UnkStruct *self, int arg) {
+    return func_ov006_021bce90(self, self->unk50 == 0 ? self->unk54 : self->unk58, arg);
 }
