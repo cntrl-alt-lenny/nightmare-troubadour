@@ -3,7 +3,7 @@
 extern u32 Card_GetIcon(int id);
 
 /* Both removal cards (0x132d and 0x137c) test the opposing effect's icon. */
-int Ov020_AiShouldRemoveOpposingBackRow(Ov020Effect *effect, Ov020Effect *previous) {
+int Ov020_AiIsOpposingEffectIcon2To4(Ov020Effect *effect, Ov020Effect *previous) {
     if (previous == 0) {
         return 0;
     }

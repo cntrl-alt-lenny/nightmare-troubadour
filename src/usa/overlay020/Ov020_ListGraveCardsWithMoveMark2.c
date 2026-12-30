@@ -4,7 +4,7 @@
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
 /* The list for 0x148b takes every grave card with move mark 2. */
-void Ov020_ListGraveFusionMaterials(int player, int unusedCard, int unusedFilter) {
+void Ov020_ListGraveCardsWithMoveMark2(int player, int unusedCard, int unusedFilter) {
     u32 i = 0;
 
     if (gOv020_Duel_GraveCount[player & 1].value > i) {
