@@ -497,7 +497,9 @@ def check(root: Path, regions: list[str], base: str | None, listing: bool) -> in
         now = renames.from_disk(root)
         if base is not None:
             path = f"{commit}:{LEDGER.as_posix()}"
-            old = parse_ledger(git(root, "show", path).decode(), path)
+            # ls-tree says "not there" with an empty answer and still fails on every real git error
+            there = git(root, "ls-tree", "--name-only", commit, "--", LEDGER.as_posix()).strip()
+            old = parse_ledger(git(root, "show", path).decode(), path) if there else {}
             allowed = {follow(k, region_of(k[3]), before, now) for k in old}
             added = ledger.keys() - allowed
             renamed = (ledger.keys() & allowed) - old.keys()

@@ -136,6 +136,12 @@ class TestIsRegionSourceExcluded(unittest.TestCase):
         self.assertIn(configure.BASEROM_SHA1["eur"], message)
 
 
+class TestLibrarySourceFolder(unittest.TestCase):
+    def test_a_src_folder_inside_a_library_is_for_every_region(self):
+        for region in configure.KNOWN_REGIONS:
+            self.assertFalse(configure._is_region_source_excluded(Path("libs/nitro/src/mi.c"), region))
+
+
 class TestGetCCppFilesRegion(unittest.TestCase):
     """Integration tests for region-aware C/C++ discovery against
     a synthetic src/ tree."""

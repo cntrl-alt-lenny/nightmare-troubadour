@@ -245,7 +245,7 @@ class TestCallMismatches(unittest.TestCase):
                                   f"src/main/{caller}.c:\n    .text start:0x02000004 end:0x02000008", "test")
             trees.append(tree)
         args = ("--base", "target", "--version", "eur")
-        with patch.object(ccm, "git", side_effect=[b"ancestor\n", (ccm.HEADER + "\n" + old).encode()] * 3) as git, \
+        with patch.object(ccm, "git", side_effect=[b"ancestor\n", b"there\n", (ccm.HEADER + "\n" + old).encode()] * 3) as git, \
                 patch.object(renames, "from_commit", return_value=trees[0]), \
                 patch.object(renames, "from_disk", return_value=trees[1]):
             saved = (self.root / ccm.LEDGER).read_text()
@@ -254,11 +254,25 @@ class TestCallMismatches(unittest.TestCase):
             self.assertEqual(code, 1, out)
             self.assertIn("ADDED: unproved", out)
             self.assertEqual(git.call_args_list[0].args[1:], ("merge-base", "target", "HEAD"))
-            self.assertEqual(git.call_args_list[1].args[2], "ancestor:" + ccm.LEDGER.as_posix())
+            self.assertEqual(git.call_args_list[2].args[2], "ancestor:" + ccm.LEDGER.as_posix())
             self._write(str(ccm.LEDGER), saved)
             self.assertEqual(self._run(*args)[0], 0)
             trees[1]["eur"].add_symbols("arm9", "other kind:function(arm,size=0x4) addr:0x02000000", "test")
             self.assertEqual(self._run(*args)[0], 1)  # ambiguous
+
+    def test_a_base_without_the_ledger_allows_no_row(self):
+        tree = {r: renames.Region() for r in ccm.REGIONS}
+        args = ("--base", "target", "--version", "eur")
+        with patch.object(ccm, "git", side_effect=[b"ancestor\n", b""] * 2), \
+                patch.object(renames, "from_commit", return_value=tree), \
+                patch.object(renames, "from_disk", return_value=tree):
+            self._write(str(ccm.LEDGER), ccm.HEADER + "\n")
+            code, out = self._run(*args)
+            self.assertEqual(code, 0, out)
+            self._write(str(ccm.LEDGER), ccm.HEADER + "\nunproved\ttwo\tsrc/main/two.c\tsrc/main/two.c\twhy\n")
+            code, out = self._run(*args)
+            self.assertEqual(code, 1, out)
+            self.assertIn("ADDED: unproved", out)
 
     def test_git_failure_is_not_an_empty_base(self):
         self._write(str(ccm.LEDGER), ccm.HEADER + "\n")
