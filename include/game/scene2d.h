@@ -9,7 +9,6 @@
 #ifndef GAME_SCENE2D_H_
 #define GAME_SCENE2D_H_
 
-#include "game/sound_fade.h"
 #include "game/display_tables.h"
 
 #include "types.h"

@@ -895,6 +895,28 @@ def read_units(mod: str) -> tuple[str, list[tuple[int, str]]]:
     return head.rstrip("\n") + "\n", [(int(re.search(r"start:(0x\w+)", u)[1], 16), u.strip("\n") + "\n") for u in units]
 
 
+def write_ledger(s: Solver, w: Writer) -> None:
+    """docs/ledger/port-names.tsv: why each name is here; port-doubtful.tsv: what is likely but not proven."""
+    sure, doubt = [], []
+    for k, p, status, why in s.names():
+        old = s.gx.g.at.get(k)
+        if not old or PLACEHOLDER.match(old):
+            continue
+        line = f"{p[0]}\t{p[1]:#010x}\t{w.names.words(old) if status == 'doubtful' else w.names.final.get(old, '')}\t{status}\t{why}\n"
+        (doubt if status == "doubtful" else sure).append(line)
+    done = {h.key for h in s.done.values()}
+    for k, h in s.hits.items():  # identical code, but nothing says which function it is
+        if k in s.done or k in s.place or len(h[0].body.code) < 24:
+            continue
+        for x in h:
+            if len(h) <= 4 and x.key not in done and x.key not in s.back and not s.clash(x):
+                doubt.append(f"{x.key[0]}\t{x.key[1]:#010x}\t{w.names.words(x.body.name)}\tdoubtful\t"
+                             f"identical code, {len(h)} places, {len(s.rivals[x.key])} GX functions with it\n")
+    head = "module\taddress\tname\tstatus\tevidence\n"
+    put(ROOT / "docs/ledger/port-names.tsv", head + "".join(sorted(sure)))
+    put(ROOT / "docs/ledger/port-doubtful.tsv", head + "".join(sorted(doubt)))
+
+
 def fewer_includes(path: Path, text: str, cc: str, obj: bytes) -> str:
     """Without the headers that the one function taken from a file with several does not need."""
     want = match.object_functions(obj)
@@ -910,6 +932,45 @@ def fewer_includes(path: Path, text: str, cc: str, obj: bytes) -> str:
             cs = fewer
     trial.unlink()
     return re.sub(r"\n{3,}", "\n\n", "".join(c.text for c in cs)).strip("\n") + "\n"
+
+
+def drop_unused_headers(w: Writer) -> list[str]:
+    """Take out the headers that give nothing to any C file, and the lines that include them."""
+    have = {p: chunks(t) for p, t in w.headers.items()}
+    where = collections.defaultdict(set)
+    for p, cs in have.items():
+        for c in cs:
+            for n in defines(c):
+                where[n].add(p)
+    texts = [t for t, _ in w.files.values()]
+    mine = set(w.files)
+    texts += [f.read_text(encoding="utf-8") for f in (ROOT / "src").rglob("*.c") if f.relative_to(ROOT).as_posix() not in mine]
+    todo = list({x for t in texts for x in IDENT.findall(strip_comments(t))})
+    seen, used = set(todo), set()
+    while todo:
+        for p in where.get(todo.pop(), ()):
+            if p not in used:  # all of its text has to compile, not only the piece that is wanted
+                used.add(p)
+                new = {x for c in have[p] for x in IDENT.findall(c.code)} - seen
+                seen |= new
+                todo += new
+    spare = {p for p in have if p not in used and not (ROOT / p).exists()}
+
+    def gone(c: Chunk, at: str) -> bool:
+        m = c.kind == "pre" and re.match(r'\s*#\s*include\s+["<]([^">]+)[">]', c.text)
+        if not m:
+            return False
+        roots = [str(Path(at).parent), "include", *(d.relative_to(GX).as_posix() for d in include_dirs(GX))]
+        q = next((q for r in roots if (q := os.path.normpath(f"{r}/{m[1]}").replace("\\", "/")) in have), None)
+        return q in spare
+
+    for p in spare:
+        del w.headers[p]
+    for p in w.headers:
+        w.headers[p] = "".join(c.text for c in have[p] if not gone(c, p))
+    for p, (t, h) in w.files.items():
+        w.files[p] = "".join(c.text for c in chunks(t) if not gone(c, p)).lstrip("\n"), h
+    return sorted(spare)
 
 
 def cmd_write(a) -> None:
@@ -934,6 +995,7 @@ def cmd_write(a) -> None:
             continue
         w.add(k, h)
     print("assembly, not written:", *assembly)
+    print(len(drop_unused_headers(w)), "headers give nothing here and stay out")
     print(f"{len(w.files)} files, {len(w.headers)} headers, {len(w.names.rename)} new names")
     print("\n".join(w.names.trouble))
     rename_symbols(w.names.rename)
@@ -942,6 +1004,7 @@ def cmd_write(a) -> None:
         put(f, merge_header(f.read_text(encoding="utf-8"), text) if f.exists() else text)
     for path, (text, _) in w.files.items():
         put(ROOT / path, text)
+    write_ledger(s, w)
     match.game.cache_clear()
     g = match.Game("eur")
 

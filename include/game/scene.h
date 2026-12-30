@@ -26,7 +26,6 @@ typedef union {
 
 extern volatile SceneModeTarget gSceneModeTargets[58];
 
-#include "scene_random.h"
 
 extern SceneStep Scene_RequestByMode(int mode);
 

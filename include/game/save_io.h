@@ -2,8 +2,6 @@
 #define GAME_SAVE_IO_H_
 
 #include "scene2d.h"
-#include "save_labels.h"
-#include "puzzle_path.h"
 
 /* The sequence number increases once per save. Two consecutive slots get the same data. */
 typedef struct {

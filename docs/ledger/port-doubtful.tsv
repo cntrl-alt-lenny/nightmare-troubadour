@@ -1,0 +1,161 @@
+module	address	name	status	evidence
+itcm	0x01ff8380	OSi_DoBoot	doubtful	used by 1 exact functions, 31% alike
+main	0x020001ae	Os_WaitForVBlank	doubtful	used by 1 exact functions, 0% alike
+main	0x0200125c	Text_DrawGlyph8bpp	doubtful	identical code, 3 places, 2 GX functions with it
+main	0x02001ec0	Text_LayoutSingleByte	doubtful	used by 1 exact functions, 1% alike
+main	0x02002c5c	Text_DrawGlyph8bpp	doubtful	identical code, 3 places, 2 GX functions with it
+main	0x02002f68	Text_DrawOutlineGlyph	doubtful	used by 1 exact functions, 17% alike
+main	0x02003570	Text_DrawHalfWidthGlyph4bpp	doubtful	used by 1 exact functions, 36% alike
+main	0x020062a8	SpriteList_Free	doubtful	used by 1 exact functions, 48% alike
+main	0x020064e8	Bits_Count	doubtful	identical code, 2 places, 5 GX functions with it
+main	0x020064e8	Ov000_CountBits	doubtful	identical code, 2 places, 5 GX functions with it
+main	0x020064e8	Ov008_CountBits	doubtful	identical code, 2 places, 5 GX functions with it
+main	0x020064e8	Ov017_CountBits	doubtful	identical code, 2 places, 5 GX functions with it
+main	0x020064e8	Ov020_CountSetBits	doubtful	identical code, 2 places, 5 GX functions with it
+main	0x02006d70	Memory_Free	doubtful	used by 1 exact functions, 27% alike
+main	0x020074b8	Memory_FreeGroups	doubtful	used by 1 exact functions, 17% alike
+main	0x02007704	Dwc_GetConnectionSlotIndex	doubtful	identical code, 1 places, 1 GX functions with it
+main	0x02007944	Save_WriteRecipe	doubtful	used by 1 exact functions, 32% alike
+main	0x0200d908	Object3d_GetTextureFlipMask	doubtful	identical code, 1 places, 1 GX functions with it
+main	0x0200d930	Object3d_GetTextureRepeatMask	doubtful	identical code, 1 places, 1 GX functions with it
+main	0x0200d958	Object3d_EncodeTextureHeight	doubtful	identical code, 2 places, 2 GX functions with it
+main	0x0200d958	Object3d_EncodeTextureWidth	doubtful	identical code, 2 places, 2 GX functions with it
+main	0x0200d9b0	Object3d_EncodeTextureHeight	doubtful	identical code, 2 places, 2 GX functions with it
+main	0x0200d9b0	Object3d_EncodeTextureWidth	doubtful	identical code, 2 places, 2 GX functions with it
+main	0x02012f0c	Player_GetNextLevelExp	doubtful	identical code, 1 places, 1 GX functions with it
+main	0x02012f38	Duel_GetBaseResultAmount	doubtful	identical code, 1 places, 1 GX functions with it
+main	0x02012f6c	SysWork_StartDayAtTimeZero	doubtful	identical code, 1 places, 1 GX functions with it
+main	0x0201302c	Time_GetSlotBit	doubtful	identical code, 1 places, 1 GX functions with it
+main	0x0201bafc	GraphicsLoad_Init	doubtful	used by 1 exact functions, 31% alike
+main	0x0201bd28	Layer_GetSpriteEngine	doubtful	identical code, 1 places, 1 GX functions with it
+main	0x0201de38	Wh_EndParentKeyShare	doubtful	used by 1 exact functions, 41% alike
+main	0x020208b8	Script_ReleaseLightSet	doubtful	identical code, 2 places, 2 GX functions with it
+main	0x020208b8	Script_ReleaseSharedObject	doubtful	identical code, 2 places, 2 GX functions with it
+main	0x02021a4c	Script_ReleaseLightSet	doubtful	identical code, 2 places, 2 GX functions with it
+main	0x02021a4c	Script_ReleaseSharedObject	doubtful	identical code, 2 places, 2 GX functions with it
+main	0x0202af8c	Card_IsSpecialSummonOnly	doubtful	used by 1 exact functions, 15% alike
+main	0x0202d31c	Sound_FadeCategoryVolume	doubtful	identical code, 1 places, 1 GX functions with it
+main	0x0202d460	Sound_GetPendingWork	doubtful	identical code, 1 places, 1 GX functions with it
+main	0x0202e5a4	Link_FreeMemory	doubtful	identical code, 1 places, 1 GX functions with it
+main	0x0202fa40	Sound_FreeBlockLocked	doubtful	identical code, 1 places, 2 GX functions with it
+main	0x0202fa40	Sound_ReleaseBlockReferences	doubtful	identical code, 1 places, 2 GX functions with it
+main	0x02030e04	Sound_PrepareBankWaveData	doubtful	used by 1 exact functions, 40% alike
+main	0x0203177c	Sound_StartRamp	doubtful	identical code, 1 places, 1 GX functions with it
+main	0x02031804	Sound_StopEntryStream	doubtful	identical code, 1 places, 1 GX functions with it
+main	0x02032a88	Sound_ReadStreamAdpcmBlock	doubtful	used by 1 exact functions, 46% alike
+main	0x02033f78	AllocFromHead_frmheap	doubtful	used by 1 exact functions, 43% alike
+main	0x02034a44	Ov022_AddTask	doubtful	identical code, 2 places, 1 GX functions with it
+main	0x020372c0	updateHintVec_	doubtful	identical code, 2 places, 1 GX functions with it
+main	0x0203a120	updateHintVec_	doubtful	identical code, 2 places, 1 GX functions with it
+main	0x02047794	Os_WaitForWordLock	doubtful	used by 1 exact functions, 36% alike
+main	0x020485a0	OS_WakeupThread	doubtful	used by 1 exact functions, 35% alike
+main	0x02048614	OS_SleepThread	doubtful	used by 1 exact functions, 33% alike
+main	0x020490a0	OS_InitMutex	doubtful	used by 1 exact functions, 29% alike
+main	0x0204d7ac	FS_SuspendArchive	doubtful	used by 1 exact functions, 34% alike
+main	0x0204da50	FS_LoadArchive	doubtful	used by 1 exact functions, 48% alike
+main	0x0204ec44	FSi_OnRomReadDone	doubtful	used by 1 exact functions, 12% alike
+main	0x0204f318	DGT_Hash2CalcHmac	doubtful	used by 1 exact functions, 4% alike
+main	0x02050b54	PM_ForceToPowerOffAsync	doubtful	used by 1 exact functions, 12% alike
+main	0x020539a0	WM_SetPortCallback	doubtful	used by 1 exact functions, 30% alike
+main	0x02054ec8	WM_MeasureChannel	doubtful	used by 1 exact functions, 41% alike
+main	0x02055818	scalbn	doubtful	identical code, 1 places, 1 GX functions with it
+main	0x0205ca78	__num2dec_internal	doubtful	used by 1 exact functions, 32% alike
+main	0x02060908	__register_global_object	doubtful	identical code, 1 places, 1 GX functions with it
+ov000	0x021b6420	Ov000_IsButtonPressed	doubtful	identical code, 1 places, 1 GX functions with it
+ov000	0x021b6bd0	Ov000_SetButtonActive	doubtful	identical code, 1 places, 2 GX functions with it
+ov000	0x021b6bd0	Ov000_SetScrollBarActive	doubtful	identical code, 1 places, 2 GX functions with it
+ov000	0x021b9018	Gt2_CloseSocket	doubtful	identical code, 2 places, 3 GX functions with it
+ov000	0x021b9018	Ov020_DrawBoardTimersAndWaitIcon	doubtful	identical code, 2 places, 3 GX functions with it
+ov000	0x021bb628	Gt2_OpenSocket	doubtful	identical code, 1 places, 2 GX functions with it
+ov000	0x021bb628	Sound_Init	doubtful	identical code, 1 places, 2 GX functions with it
+ov000	0x021c1cb0	Ov000_WriteBackgroundPalettePath	doubtful	identical code, 1 places, 1 GX functions with it
+ov000	0x021c1cd8	Ov000_WriteBackgroundPath	doubtful	identical code, 1 places, 1 GX functions with it
+ov000	0x021c22b4	DwcMatch_IsWorkMissing	doubtful	identical code, 4 places, 6 GX functions with it
+ov000	0x021c22b4	Ov000_CmdWaitBg	doubtful	identical code, 4 places, 6 GX functions with it
+ov000	0x021c22b4	Ov000_CmdWaitMoveToStructure	doubtful	identical code, 4 places, 6 GX functions with it
+ov000	0x021c22b4	Ov000_CmdWinWait	doubtful	identical code, 4 places, 6 GX functions with it
+ov000	0x021c24bc	Ov000_CmdStopBGM	doubtful	identical code, 1 places, 1 GX functions with it
+ov000	0x021c2570	DwcMatch_IsWorkMissing	doubtful	identical code, 4 places, 6 GX functions with it
+ov000	0x021c2570	Ov000_CmdWaitBg	doubtful	identical code, 4 places, 6 GX functions with it
+ov000	0x021c2570	Ov000_CmdWaitMoveToStructure	doubtful	identical code, 4 places, 6 GX functions with it
+ov000	0x021c2570	Ov000_CmdWinWait	doubtful	identical code, 4 places, 6 GX functions with it
+ov000	0x021c2f70	DwcMatch_IsWorkMissing	doubtful	identical code, 4 places, 6 GX functions with it
+ov000	0x021c2f70	Ov000_CmdWaitBg	doubtful	identical code, 4 places, 6 GX functions with it
+ov000	0x021c2f70	Ov000_CmdWaitMoveToStructure	doubtful	identical code, 4 places, 6 GX functions with it
+ov000	0x021c2f70	Ov000_CmdWinWait	doubtful	identical code, 4 places, 6 GX functions with it
+ov000	0x021c7b80	Ov022_FreeSprites	doubtful	identical code, 3 places, 1 GX functions with it
+ov005	0x021bf160	Ov021_EndPairGame	doubtful	identical code, 3 places, 1 GX functions with it
+ov006	0x021beffc	Ov021_EndPairGame	doubtful	identical code, 3 places, 1 GX functions with it
+ov007	0x021b6cf4	Ov021_EndStaffRoll	doubtful	identical code, 1 places, 1 GX functions with it
+ov007	0x021b7c38	Ov021_EndPairGame	doubtful	identical code, 3 places, 1 GX functions with it
+ov010	0x021be8b8	Ov006_FindCardModel	doubtful	identical code, 1 places, 2 GX functions with it
+ov010	0x021be8b8	Ov007_FindMonster	doubtful	identical code, 1 places, 2 GX functions with it
+ov019	0x0225fd68	Ov022_FreeSprites	doubtful	identical code, 3 places, 1 GX functions with it
+ov020	0x021b6430	Ov020_ComputeBattleDamage	doubtful	used by 1 exact functions, 17% alike
+ov020	0x021b7bd8	Ov020_ComputeBattleStats	doubtful	used by 1 exact functions, 19% alike
+ov020	0x021bc208	Ov020_SlotHasEffectKind	doubtful	used by 1 exact functions, 41% alike
+ov020	0x021bcb5c	Ov020_GetSlotLinkKind	doubtful	used by 1 exact functions, 27% alike
+ov020	0x021be634	Ov020_CardWordsEqual	doubtful	identical code, 1 places, 1 GX functions with it
+ov020	0x021be64c	Ov020_SwapCardWords	doubtful	identical code, 1 places, 1 GX functions with it
+ov020	0x021bea3c	Ov020_IsTrapMonster	doubtful	used by 1 exact functions, 13% alike
+ov020	0x021bf7bc	Ov020_MoveDeckTopToHand	doubtful	identical code, 1 places, 1 GX functions with it
+ov020	0x021c023c	Ov020_CanEffectDestroySlot	doubtful	used by 1 exact functions, 6% alike
+ov020	0x021c0420	Ov020_IsUnaffectedBySpell	doubtful	identical code, 1 places, 2 GX functions with it
+ov020	0x021c0420	Ov020_IsUnaffectedByTrap	doubtful	identical code, 1 places, 2 GX functions with it
+ov020	0x021c05c8	Ov020_CanChangeControl	doubtful	used by 1 exact functions, 30% alike
+ov020	0x021c10c0	Ov020_HasDirectAttackBlocker	doubtful	used by 1 exact functions, 33% alike
+ov020	0x021c1150	Ov020_PassesDirectAttackRestrictions	doubtful	used by 1 exact functions, 33% alike
+ov020	0x021c1980	Ov020_PassesAttackRestrictions	doubtful	used by 1 exact functions, 29% alike
+ov020	0x021c2d98	Ov020_IsCurrentFieldSpell	doubtful	used by 1 exact functions, 40% alike
+ov020	0x021c3768	Ov020_CanTributeForSummon	doubtful	used by 1 exact functions, 25% alike
+ov020	0x021c3a58	Ov020_IsZoneUsable	doubtful	used by 1 exact functions, 20% alike
+ov020	0x021c3eac	Ov020_CountFieldCardsIncludingBattle	doubtful	used by 1 exact functions, 15% alike
+ov020	0x021c40b4	Ov020_CountFaceUpMonstersOfAttributeExcept	doubtful	used by 1 exact functions, 18% alike
+ov020	0x021c4148	Ov020_CountFaceUpMonstersOfTypeExcept	doubtful	used by 1 exact functions, 14% alike
+ov020	0x021c4610	Ov020_CountActiveMonstersOfIncludingBattle	doubtful	used by 1 exact functions, 37% alike
+ov020	0x021c4ac8	Ov020_FindFaceUpSpellOrTrap	doubtful	used by 1 exact functions, 39% alike
+ov020	0x021d4470	Ov020_QueueShuffleMonsterSlots	doubtful	used by 1 exact functions, 17% alike
+ov020	0x021d5df0	Ov022_AddTask	doubtful	identical code, 2 places, 1 GX functions with it
+ov020	0x021d5ee8	Ov020_QueueFlipCard	doubtful	used by 1 exact functions, 28% alike
+ov020	0x021d6554	Ov020_QueueLinkSlots	doubtful	used by 1 exact functions, 41% alike
+ov020	0x021da6f8	Bits_Count	doubtful	identical code, 2 places, 5 GX functions with it
+ov020	0x021da6f8	Ov000_CountBits	doubtful	identical code, 2 places, 5 GX functions with it
+ov020	0x021da6f8	Ov008_CountBits	doubtful	identical code, 2 places, 5 GX functions with it
+ov020	0x021da6f8	Ov017_CountBits	doubtful	identical code, 2 places, 5 GX functions with it
+ov020	0x021da6f8	Ov020_CountSetBits	doubtful	identical code, 2 places, 5 GX functions with it
+ov020	0x021dc4f0	Ov020_QueueDrawCards	doubtful	used by 1 exact functions, 29% alike
+ov020	0x021dff9c	Ov020_QueueEffectWithoutValue	doubtful	identical code, 1 places, 1 GX functions with it
+ov020	0x021e5578	Ov020_FitsSlotDestroyAllOtherSpellTraps	doubtful	used by 1 exact functions, 22% alike
+ov020	0x021e5638	Ov020_FitsSlotDestroyOpposingSpellTrapTarget	doubtful	used by 1 exact functions, 42% alike
+ov020	0x021ed7c4	Ov020_GetHandSendCostCount	doubtful	used by 1 exact functions, 40% alike
+ov020	0x021edb44	Ov020_GetLifePointCost	doubtful	used by 1 exact functions, 16% alike
+ov020	0x021ee6d4	Ov020_CollectEffectNegationFlags	doubtful	used by 1 exact functions, 47% alike
+ov020	0x0221e0b8	Ov020_GetCardListArgument	doubtful	used by 1 exact functions, 19% alike
+ov020	0x0222c050	Ov020_CanActivateAreaEffectById	doubtful	identical code, 1 places, 2 GX functions with it
+ov020	0x0222c050	Ov020_TriggerAreaEffectById	doubtful	identical code, 1 places, 2 GX functions with it
+ov020	0x02234f28	Ov020_EndPhaseCard5255	doubtful	identical code, 1 places, 1 GX functions with it
+ov020	0x02234f40	Ov020_EndPhaseDestinyBoard	doubtful	identical code, 1 places, 1 GX functions with it
+ov020	0x02237658	Ov020_StandbyCard5253	doubtful	identical code, 1 places, 1 GX functions with it
+ov020	0x02237684	Ov020_StandbyInspection	doubtful	identical code, 1 places, 1 GX functions with it
+ov020	0x02237f74	Ov020_StandbyMinorGoblinOfficial	doubtful	identical code, 1 places, 1 GX functions with it
+ov020	0x02237f8c	Ov020_StandbyTheEyeOfTruth	doubtful	identical code, 1 places, 1 GX functions with it
+ov020	0x02237fa4	Ov020_StandbySnatchSteal	doubtful	identical code, 1 places, 1 GX functions with it
+ov020	0x0223883c	Ov020_ResolveDestroySelectedSlots	doubtful	identical code, 3 places, 6 GX functions with it
+ov020	0x0223883c	Ov020_RunRemoteTurn	doubtful	identical code, 3 places, 6 GX functions with it
+ov020	0x0223883c	SysWork_ReturnZeroStub	doubtful	identical code, 3 places, 6 GX functions with it
+ov020	0x022410f8	Ov020_StartSpecialSummonAskPosition	doubtful	identical code, 1 places, 1 GX functions with it
+ov020	0x022452a8	Ov020_AiGetHighestAttackAndDefense	doubtful	used by 1 exact functions, 48% alike
+ov020	0x022475bc	Ov020_AiGetCardPositionPreference	doubtful	used by 1 exact functions, 20% alike
+ov020	0x02247f4c	Ov020_AiWeighBattlePosition	doubtful	used by 1 exact functions, 31% alike
+ov020	0x0224e4dc	Ov020_AiChooseEffectTarget	doubtful	used by 1 exact functions, 18% alike
+ov020	0x02252bd8	Ov020_AiAcceptsEquipOnStrongMonster	doubtful	identical code, 2 places, 2 GX functions with it
+ov020	0x02252da0	Ov020_AiAcceptsEquipOnStrongMonster	doubtful	identical code, 2 places, 2 GX functions with it
+ov020	0x0225ec08	Ov020_IsDialogBlocking	doubtful	identical code, 1 places, 1 GX functions with it
+ov020	0x02263d5c	Ov020_MarkDuelBonusSeen	doubtful	identical code, 1 places, 1 GX functions with it
+ov020	0x0226e934	Ov020_EnableDuelStatus	doubtful	identical code, 1 places, 1 GX functions with it
+ov020	0x0226ec84	Ov020_InitCardTextView	doubtful	identical code, 1 places, 1 GX functions with it
+ov020	0x022763fc	Ov020_UpdateSpriteEffects	doubtful	identical code, 1 places, 1 GX functions with it
+ov020	0x02276440	Ov020_InitSpriteEffects	doubtful	identical code, 1 places, 1 GX functions with it
+ov021	0x0225f894	Ov022_FreeCardModel	doubtful	identical code, 2 places, 1 GX functions with it
+ov022	0x0225f320	Ov022_FreeCardModel	doubtful	identical code, 2 places, 1 GX functions with it
+ov022	0x0225f554	Ov022_FreeSprites	doubtful	identical code, 3 places, 1 GX functions with it

@@ -4,7 +4,6 @@
 #include "game/base_ten.h"
 #include "game/string_source.h"
 #include "game/types.h"
-#include "game/wide_print_buffer.h"
 
 extern int Os_FormatText(char *out, const char *format, char *args);
 extern int Os_FormatTextToBuffer(char *out, u32 size, const char *format, char *args);

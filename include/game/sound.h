@@ -39,7 +39,6 @@ typedef struct {
 
 #include "sound_ramp.h"
 
-#include "game/track_ramps.h"
 
 /* ---- The playing sounds (gSoundEntries) ---- */
 

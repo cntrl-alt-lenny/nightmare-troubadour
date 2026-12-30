@@ -1,8 +1,6 @@
 #ifndef GAME_OV020_AI_H_
 #define GAME_OV020_AI_H_
 
-#include "ov020_ai_state.h"
-#include "ov020_core.h"
 #include "ov020_chain.h"
 
 /* Each half of a target mask covers one player's field. */

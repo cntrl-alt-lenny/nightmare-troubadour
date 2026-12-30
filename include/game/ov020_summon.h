@@ -2,7 +2,6 @@
 #define GAME_OV020_SUMMON_H_
 
 #include "ov020_selection.h"
-#include "ov020_event_detail.h"
 #include "ov020_turn.h"
 #include "card_ids.h"
 

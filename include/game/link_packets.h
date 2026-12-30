@@ -1,4 +1,0 @@
-#ifndef GAME_LINK_PACKETS_H_
-#define GAME_LINK_PACKETS_H_
-
-#endif /* GAME_LINK_PACKETS_H_ */

@@ -3,7 +3,6 @@
 
 #include "ov020_ai.h"
 
-#include "ov020_event_detail.h"
 
 typedef Ov020EventDetail Ov020AiEventDetail;
 

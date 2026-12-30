@@ -7,9 +7,7 @@ typedef unsigned short u16;
 typedef unsigned int   u32;
 
 #ifndef M2C_CONTEXT_BUILD   /* not part of the m2c context */
-#include "game/ov020_player_fields.h"
 #endif
-#include "game/ov020_slot_flags.h"
 /* Give type inference the same queue and battle fields as their callers. */
 #ifdef M2C_CONTEXT_BUILD
 #include "game/ov020_duel.h"

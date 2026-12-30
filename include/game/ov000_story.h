@@ -4,11 +4,9 @@
 #define GAME_OV000_STORY_H_
 
 #include "game/vram_banks.h"
-#include "game/system_calls.h"
 #include "game/runtime_math.h"
 #include "game/file_io.h"
 #include "game/cell_animation.h"
-#include "game/file_names.h"
 #include "game/angle_tables.h"
 #include "game/card_data.h"
 #include "ov000_core.h"

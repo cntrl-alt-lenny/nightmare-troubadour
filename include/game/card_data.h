@@ -1,7 +1,6 @@
 #ifndef GAME_CARD_DATA_H_
 #define GAME_CARD_DATA_H_
 
-#include "game/card_tables.h"
 
 #include "card_files.h"
 

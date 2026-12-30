@@ -2,10 +2,8 @@
 #ifndef GAME_OV020_BATTLE_H_
 #define GAME_OV020_BATTLE_H_
 
-#include "game/ov020_slot_flags.h"
 #include "ov020_field.h"
 #include "ov020_effect.h"
-#include "ov020_ai_state.h"
 #include "ov020_command_ids.h"
 
 enum { ATTR_LIGHT = 1, ATTR_DARK = 2, ATTR_WIND = 6 };

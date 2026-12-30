@@ -1,4 +1,0 @@
-#ifndef GAME_LANGUAGE_PATHS_H_
-#define GAME_LANGUAGE_PATHS_H_
-
-#endif

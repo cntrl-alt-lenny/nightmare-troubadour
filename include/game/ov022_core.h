@@ -12,12 +12,10 @@
 #ifndef GAME_OV022_CORE_H_
 #define GAME_OV022_CORE_H_
 
-#include "game/story_events.h"
 #include "game/scene.h"
 #include "game/touch.h"
 #include "game/save_io.h"
 #include "game/vram_reset.h"
-#include "game/link_packets.h"
 #include "game/text.h"
 #include "game/graphics_file.h"
 #include "game/file_io.h"
@@ -29,7 +27,6 @@
 #include "friend.h"
 #include "ov000_curve.h"
 #include "scene2d.h"
-#include <nitro/dwc_friend.h>
 #include <nitro/os_cache.h>
 
 enum { PLAYER_SELF, PLAYER_OPPONENT, PLAYERS };
@@ -380,12 +377,10 @@ enum { LINK_KIND_NONE, LINK_KIND_WIRELESS, LINK_KIND_WIFI };
 /* Link_Receive  receives */
 
 /* What the duel has to know about both players: the first index is the player's place there. */
-#include "duel_players.h"
 #include "deck_cards.h"
 struct NamedDeck;
 
 typedef struct DwcUserData WifiUserRecord;
-#include "duel_rewards.h"
 
 /* Cards */
 extern char *Card_GetName(int id);           /* its name */

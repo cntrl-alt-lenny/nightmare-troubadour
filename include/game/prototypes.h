@@ -4,21 +4,16 @@
 #define GAME_PROTOTYPES_H_
 
 #include "types.h"
-#include "game/dwc_memory.h"
 #include "game/sound_ramp.h"
 #include "game/vram_callbacks.h"
 #include "game/sound_archive.h"
 /* The FSArchive functions are declared in game/file_system.h. */
-#include <nitro/cps_hash.h>
-#include <nitro/cps_soc.h>
-#include <nitro/dwc_friend.h>
 #include <nitro/fs.h>
 #include <nitro/fx_div.h>
 #include <nitro/g2.h>
 #include <nitro/g3.h>
 #include <nitro/gx.h>
 #include <nitro/gx_load.h>
-#include <nitro/math_crc.h>
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
@@ -26,7 +21,6 @@
 #include <nitro/rtc.h>
 #include <nitro/snd.h>
 #include <nitro/vec.h>
-#include <nitro/wcm.h>
 #include <nitro/wm.h>
 #include <nitro/wm_state.h>
 #include <nnsys/fnd.h>
@@ -40,7 +34,6 @@
 #include <nnsys/snd_arc_info.h>
 #include <runtime/stdio.h>
 #include <runtime/string.h>
-#include <runtime/string_size.h>
 
 /* Structures of other headers, by their tags. */
 struct AnimationBank;
@@ -258,7 +251,6 @@ extern void Object3d_SetIdentityMatrix(int *matrix);
 extern void Object3d_ShiftMatrixBasis(int *, int shift);
 extern void Object3d_MakeScaleMatrix(struct Matrix43 *matrix, int x, int y, int z);
 extern void Object3d_MakeTranslationMatrix(struct Matrix43 *matrix, int x, int y, int z);
-#include "map_marks.h"
 extern void Wireless_OnSent(int ok);
 union WmEvent;
 extern void Wireless_OnIndication(union WmEvent *event);
