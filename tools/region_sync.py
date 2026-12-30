@@ -2097,14 +2097,20 @@ def hold_prototypes(region: Region, headers: dict[str, str], verified: set[str],
 
 
 def library_prototypes(root: Path, names: Names, shared: list[str]) -> dict[str, str]:
-    """Regional name -> prototype, for functions that libs/ declares under a name the region does not have.
+    """Regional name -> declaration, for symbols that libs/ declares under a different name.
 
     The headers of libs/ are for all games and cannot follow a region. The compiler accepts a call without a
     prototype and may then make other code.
     """
     out = {}
     for path in sorted((root / "libs").glob("*/include/**/*.h")):
-        for _start, _end, m in prototype_groups(path.read_text(encoding="utf-8")):
+        text = path.read_text(encoding="utf-8")
+        # A shared header can also own a global record. Only copy a single
+        # object of a named type. The caller supplies the type via its includes.
+        for m in re.finditer(r"(?m)^[ \t]*extern\s+(\w+)\s+(\w+)\s*;", top_level(text)):
+            if m[2] in names.eur.address_of and (new := names.name(m[2])) and new != m[2]:
+                out.setdefault(new, f"extern {m[1]} {new};\n")
+        for _start, _end, m in prototype_groups(text):
             body = m[0][len(m["base"]):]
             for a, b in declarator_ranges(body):
                 f = FUNCTION.fullmatch(f"{m['base'].strip()} {body[a:b].strip()};")
@@ -2177,12 +2183,19 @@ def private_externs(port: Port, proposed: str, kept: str, symbols: set[str]) -> 
     missing = symbols.intersection(WORD.findall(code)) - set(WORD.findall(uncommented(kept)))
     for m in EXTERN_ANYWHERE.finditer(code):
         missing.difference_update(WORD.findall(m[0]))
+    missing.difference_update(d.function for d in calls.declarations(calls.blank(port.text)))
     lines = []
     for m in EXTERN.finditer(proposed):
         plain = uncommented(m[0]).strip()
         decl = FUNCTION.fullmatch(plain) or DECLARATOR.fullmatch(plain.removesuffix(";"))
         if decl and decl["name"] in missing and (decl.re is FUNCTION or "," not in plain):
             lines.append(m[0])
+    # A file-scope function prototype can omit extern. Keep it local to the
+    # caller just like an explicit extern missing from the regional header.
+    for _, _, group in prototype_groups(proposed):
+        line = group[0].strip()
+        if not re.match(r"extern\b", line) and (decl := FUNCTION.fullmatch(line)) and decl["name"] in missing:
+            lines.append("extern " + proposed[group.start():group.end()].strip() + "\n")
     insert_externs(port, lines)
 
 

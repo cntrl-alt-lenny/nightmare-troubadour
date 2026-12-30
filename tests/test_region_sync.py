@@ -1163,6 +1163,17 @@ class TestPlan(unittest.TestCase):
 
 
 class TestHeaders(unittest.TestCase):
+    def test_an_own_header_can_lack_a_prototype_written_without_extern(self):
+        line = "void Draw(Dialog *dialog, int row);\n"
+        proposed = line + "static void Hide(Dialog *dialog);\nvoid Unused(void);\n"
+        source = '#include "dialog.h"\nvoid f(Dialog *d) { Draw(d, 0); Hide(d); }\n'
+        for kept in ("", line):
+            port = rs.Port("src/main/f.c", "main", 4, "src/usa/main/f.c", text=source)
+            rs.private_externs(port, proposed, kept, {"Draw", "Hide", "Unused"})
+            self.assertEqual(port.text.count(line), int(not kept))
+            self.assertNotIn("static void Hide", port.text)
+            self.assertNotIn("Unused", port.text)
+
     def test_an_own_header_may_lack_a_nested_extern_used_as_an_argument(self):
         line = "extern void Notify(int code);\n"
         declaration = "extern int keys[4];\n"
@@ -1727,6 +1738,20 @@ class TestHeldPrototypes(unittest.TestCase):
 
 
 class TestLibraryPrototypes(unittest.TestCase):
+    def test_shared_manager_needs_a_private_declaration_under_its_regional_name(self):
+        eur = region("eur", [], extra=[("data_old", BASE), ("data_unused", BASE + 4)])
+        usa = region("usa", [], extra=[("data_new", BASE + 8)])
+        names = rs.Names(eur, usa, {("main", BASE): ("main", BASE + 8)})
+        with tempfile.TemporaryDirectory() as d:
+            header = Path(d) / "libs/lib/include/lib/manager.h"
+            header.parent.mkdir(parents=True)
+            header.write_text('extern "C" {\nextern Manager data_old;\nextern Manager data_unused;\n}\n',
+                              encoding="utf-8")
+            declarations = rs.library_prototypes(Path(d), names, [])
+            self.assertEqual(declarations, {"data_new": "extern Manager data_new;\n"})
+            self.assertIn("data_new", rs.undeclared_uses("return data_new.bytes;"))
+            self.assertNotIn("data_new", rs.undeclared_uses("extern Manager data_new;\nreturn data_new.bytes;"))
+
     def test_a_library_function_without_its_name_in_the_region_keeps_its_prototype(self):
         # The library header says Flush. Its code differs in USA, so there it is still func_02100008.
         unit = "src/main/call.c"
