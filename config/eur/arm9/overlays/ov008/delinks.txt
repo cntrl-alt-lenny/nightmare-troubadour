@@ -29,6 +29,10 @@ src/overlay008/func_ov008_021b6be0.c:
     complete
     .text start:0x021b6be0 end:0x021b6be8
 
+src/overlay008/func_ov008_021b6be8.c:
+    complete
+    .text start:0x021b6be8 end:0x021b6cf4
+
 src/overlay008/func_ov008_021b6cf4.c:
     complete
     .text start:0x021b6cf4 end:0x021b6d3c
