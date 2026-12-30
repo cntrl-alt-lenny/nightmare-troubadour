@@ -10,6 +10,11 @@ typedef struct {
     u16 unk0_15 : 1;
 } Unk_Pos;
 
+typedef union {
+    Unk_Pos place;
+    u16 word;
+} Unk_PosWord;
+
 typedef struct {
     u16 unk0;
     Unk_Pos unk2;
@@ -43,7 +48,7 @@ extern Unk_Player data_ov020_02281060[];
 extern Unk_Player data_ov020_02281068[];
 extern u8 data_ov020_02281048[];
 
-extern u32 Ov020_FindCard(int idx);
+extern u32 Ov020_FindCard(u32 copy);
 extern int func_ov020_021bdd4c(int player, int idx);
 extern int func_ov020_021bdcc0(int player, int idx);
 extern void func_ov020_021c5918(int player, u16 idx);
@@ -61,8 +66,8 @@ extern void func_ov020_021c4d74(int player, int loc, u16 arg, void *card);
 void func_ov020_021cdefc(void) {
     Unk_Pos from;
     Unk_Pos to;
-    Unk_Pos src;
-    Unk_Pos dst;
+    Unk_PosWord src;
+    Unk_PosWord dst;
     int player;
     int loc;
     int idx;
@@ -109,19 +114,19 @@ void func_ov020_021cdefc(void) {
         card->unk0_20 = 0;
         card->unk0_21 = 0;
         func_ov020_021be670(data_ov020_02281048, card);
-        src.unk0_0 = player;
-        src.unk0_1 = loc;
-        src.unk0_6 = slot;
-        src.unk0_15 = func_ov020_021ca540(src.unk0_0, src.unk0_1, src.unk0_6);
-        src.unk0_14 = Ov020_IsCardVisible(src.unk0_0, src.unk0_1, src.unk0_6);
-        dst.unk0_0 = toPlayer;
-        dst.unk0_1 = toLoc + toIdx;
-        dst.unk0_6 = 0;
-        dst.unk0_15 = hi;
-        dst.unk0_14 = lo;
-        func_ov020_021c4e9c(src.unk0_0, src.unk0_1, src.unk0_6);
-        func_ov020_021c4d74(dst.unk0_0, dst.unk0_1, (u8)lo | ((u8)hi << 8), data_ov020_02281048);
-        Ov020_StartScreenCommand(0x18, gOv020_CommandQueue.unk818_0, *(u16 *)&src, *(u16 *)&dst);
+        src.place.unk0_0 = player;
+        src.place.unk0_1 = loc;
+        src.place.unk0_6 = slot;
+        src.place.unk0_15 = func_ov020_021ca540(src.place.unk0_0, src.place.unk0_1, src.place.unk0_6);
+        src.place.unk0_14 = Ov020_IsCardVisible(src.place.unk0_0, src.place.unk0_1, src.place.unk0_6);
+        dst.place.unk0_0 = toPlayer;
+        dst.place.unk0_1 = toLoc + toIdx;
+        dst.place.unk0_6 = 0;
+        dst.place.unk0_15 = hi;
+        dst.place.unk0_14 = lo;
+        func_ov020_021c4e9c(src.place.unk0_0, src.place.unk0_1, src.place.unk0_6);
+        func_ov020_021c4d74(dst.place.unk0_0, dst.place.unk0_1, (u8)lo | ((u8)hi << 8), data_ov020_02281048);
+        Ov020_StartScreenCommand(0x18, gOv020_CommandQueue.unk818_0, src.word, dst.word);
         gOv020_CommandQueue.unk810++;
         break;
     case 2:

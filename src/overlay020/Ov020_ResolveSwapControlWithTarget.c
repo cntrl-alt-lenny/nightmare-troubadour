@@ -28,7 +28,6 @@ typedef struct {
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
-/* Empty list: the callers pass the card id as a third argument, the definition takes only two. */
 extern int func_ov020_021c05c8(int player, int slot, int unused);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);
 extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);

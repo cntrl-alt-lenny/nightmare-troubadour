@@ -31,7 +31,7 @@ typedef struct {
 extern Ov020Summon data_ov020_0227f840;
 extern int Ov020_FindFreeMonsterZoneUncapped(int player);
 extern int Ov020_CountActiveCards(int id);
-extern u32 Ov020_FindCard(int idx);
+extern u32 Ov020_FindCard(u32 copy);
 extern void func_ov020_022414d4(void);
 
 void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags) {

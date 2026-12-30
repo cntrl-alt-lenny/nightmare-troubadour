@@ -1,13 +1,22 @@
 typedef struct {
-    char unk0[0x1248];
-    char unk1248[0x230];
-    char unk1478[0x94];
-    char unk150C[4];
+    unsigned short unk0;
+    unsigned short unk2;
+} Unk_021bb7a0;
+
+/* The other tables that lie between these are the ones of func_ov000_021bc934. */
+typedef struct {
+    Unk_021bb7a0 unk0[0x424];
+    Unk_021bb7a0 unk1090[0x6e];
+    Unk_021bb7a0 unk1248[0x6e];
+    Unk_021bb7a0 unk1400[0x1e];
+    Unk_021bb7a0 unk1478[0x1e];
+    Unk_021bb7a0 unk14F0[7];
+    Unk_021bb7a0 unk150C[1];        /* length not known */
 } Work;
 
 extern Work data_ov000_0225a858;
 
-void *func_ov000_021bb7a0(int index) {
+Unk_021bb7a0 *func_ov000_021bb7a0(int index) {
     Work *work = &data_ov000_0225a858;
 
     switch (index) {

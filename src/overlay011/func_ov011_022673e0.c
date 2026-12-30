@@ -29,7 +29,6 @@ typedef struct {
 
 extern UnkStruct_0227c6c8 data_ov011_0227c6c8;
 extern UnkStruct_0227b6c8 data_ov011_0227b6c8;
-/* Its definition is written as void, but the result in r0 is used here. */
 extern int func_ov011_02268128(void);
 extern void func_ov011_02267510(void);
 extern void func_ov011_02268bd0(void);

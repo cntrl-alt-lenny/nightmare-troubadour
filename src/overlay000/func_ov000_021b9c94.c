@@ -1,4 +1,4 @@
-extern short gSinCosTable[];
+extern const short gSinCosTable[];
 extern void MTX_Identity33_(int *);
 extern void func_02042168(int *, int, int);
 extern void func_02042184(int *, int, int);

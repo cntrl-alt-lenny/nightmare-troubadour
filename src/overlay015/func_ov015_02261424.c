@@ -21,7 +21,7 @@ typedef struct {
 
 extern Ov015State data_ov015_0226b4a8;
 extern Ov015Work data_ov015_0226a4a8;
-extern short gSinCosTable[];
+extern const short gSinCosTable[];
 extern int Fx_Divide(int numerator, int denominator);
 
 void func_ov015_02261424(void) {

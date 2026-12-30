@@ -4,7 +4,7 @@ typedef unsigned short u16;
 #define DB_BG_PALETTE ((u16 *)0x05000400)
 
 extern int data_ov015_0226ba44;
-extern short gSinCosTable[];
+extern const short gSinCosTable[];
 extern int data_ov015_0226a0fc;
 extern void func_ov015_02267654(int *r, int *g, int *b, int angle, int s, int v);
 

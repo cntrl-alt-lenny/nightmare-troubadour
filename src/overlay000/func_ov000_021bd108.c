@@ -5,7 +5,7 @@ typedef struct {
     int unk0;
     int unk4;
     char pad8[0xa4];
-    u16 unkAC[1];
+    u16 unkAC[];
 } Object;
 
 extern int func_ov000_021bc994(int id);

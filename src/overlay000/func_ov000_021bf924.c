@@ -17,7 +17,7 @@ typedef struct {
 } Background;
 
 extern Background data_ov000_0225cf3c;
-extern short gSinCosTable[];
+extern const short gSinCosTable[];
 
 extern void *GraphicsFile_FindBlock(GraphicsFile *file, u32 tag);
 extern void func_ov000_021c2130(int red, int green, int blue, int *hue, int *saturation, int *value);

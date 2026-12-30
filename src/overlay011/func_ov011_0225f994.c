@@ -1,4 +1,4 @@
-extern int data_ov011_0226c2e4[];
+#include "game/ov011_work.h"
 
 void func_ov011_0225f994(int unk0, int unk1, int *a, int *b, int *c, int *d) {
     int x;
@@ -6,7 +6,7 @@ void func_ov011_0225f994(int unk0, int unk1, int *a, int *b, int *c, int *d) {
     int width;
     int height;
 
-    if (data_ov011_0226c2e4[0xd40 / 4] != 0) {
+    if (data_ov011_0226c2e4.unkd40 != 0) {
         switch (unk0) {
         case 0:
         case 1:

@@ -30,9 +30,9 @@ void func_ov020_021cff84(void) {
     u16 bit = gOv020_CommandQueue.a;
 
     if (enabled != 0) {
-        data_ov020_0228104c.unkF98 |= 1 << bit;
+        data_ov020_0228104c.unkF98 |= 1u << bit;
     } else {
-        data_ov020_0228104c.unkF98 &= ~(1 << bit);
+        data_ov020_0228104c.unkF98 &= ~(1u << bit);
     }
     gOv020_CommandQueue.active = 0;
 }

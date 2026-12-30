@@ -1,6 +1,7 @@
 typedef struct {
-    char pad0[0x40];
-    int unk40[1];
+    char pad0[0x2c];
+    int actions[5];
+    int unk40[5];
 } Unk_0226a898;
 
 struct SoundEntry;

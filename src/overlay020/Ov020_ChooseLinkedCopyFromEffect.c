@@ -32,7 +32,7 @@ extern UnkState data_ov020_02280274;
 extern Unk_0228204c data_ov020_0228204c;
 extern int gOv020_PlayerTypes[];
 extern int Ov020_GetSlotEffectValue(int player, int slot, int effectId);
-extern u32 Ov020_FindCard(int idx);
+extern u32 Ov020_FindCard(u32 copy);
 extern Ov020CardWord *Ov020_GetCardWord(int player, int area, int index);
 extern void Ov020_AppendEffectChoice(Ov020Effect *effect, u16 value);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);

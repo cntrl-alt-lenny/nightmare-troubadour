@@ -25,7 +25,7 @@ typedef struct {
 extern Ov000State data_ov000_0225d1d4;
 extern Struct_02096f64 data_02096f64;
 
-extern void func_02007320(char *block);
+extern void func_02007320(void *block);
 extern void NNS_FndFreeToExpHeap(char *o, void *p);
 extern char *func_ov000_021c408c(int arg0);
 extern char *func_ov000_021c2c00(char *text);

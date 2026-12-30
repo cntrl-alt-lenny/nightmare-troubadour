@@ -6,5 +6,5 @@ int func_02007cd0(int index, int bit) {
 
     Recipe_DoNothing();
     flags = data_02094f5c[index];
-    return flags & (1 << bit);
+    return flags & (1u << bit);
 }

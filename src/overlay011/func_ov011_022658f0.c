@@ -1,4 +1,5 @@
 #include "game/ov000_object.h"
+#include "game/ov011_work.h"
 
 typedef struct {
     u8 pad0[0xc30];
@@ -40,16 +41,13 @@ extern Ov000Object data_ov011_02279b80[];
 extern const PositionTable data_ov011_0226bf28;
 extern Ov011_02279a78 data_ov011_02279a78;
 extern const NumberLayoutTable data_ov011_0226bf38;
-extern int data_ov011_0226c2e4[];
 extern Struct_02096fa8 data_02096fa8;
 
 extern u32 func_ov011_02263070(void);
 extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
 /* Its definition names only the first parameter; r1 and r2 are set for it here. */
 extern void func_ov000_021bb654(Ov000Object *obj, int x, int y);
-/* Defined with (void); it passes r0 and r1 on to its callee. */
 extern void func_ov000_021bb5d8(Ov000Object *obj, int value);
-/* Defined with (void); it passes r0 and r1 on to its callee. */
 extern void func_ov000_021bb6b4(Ov000Object *obj, u32 value);
 extern int func_ov000_021bc9f4(int id);
 extern void func_ov011_02263d24(Ov000Object *objs, int arg1, int value, int x, unsigned int y, int width, int count, int fill);
@@ -86,15 +84,15 @@ int func_ov011_022658f0(void) {
         }
     }
 
-    if (data_ov011_0226c2e4[0xd40 / 4] == 1) {
+    if (data_ov011_0226c2e4.unkd40 == 1) {
         Ov000Object *objs = data->unkd10;
-        int value = func_ov000_021bc9f4(2) - data_ov011_0226c2e4[0xd3c / 4];
+        int value = func_ov000_021bc9f4(2) - data_ov011_0226c2e4.unkd3c;
 
         if (value < 0) {
             value = -value;
         }
         func_ov011_02263d24(objs, 6, value, 0x11000, 0x54000, 4, 2, 0);
-    } else if (data_ov011_0226c2e4[0xd40 / 4] == 2) {
+    } else if (data_ov011_0226c2e4.unkd40 == 2) {
         Ov000Object *objs = data->unkd10;
         int value = func_ov000_021bc9f4(4);
 

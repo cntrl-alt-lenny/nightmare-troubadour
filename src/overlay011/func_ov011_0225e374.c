@@ -1,7 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
+#include "game/ov011_work.h"
+
 typedef int BOOL;
 
 #define REG_BLDCNT (*(volatile u16 *)0x04000050)
@@ -42,7 +40,6 @@ typedef struct {
 
 extern Ov011_0227906c data_ov011_0227906c;
 extern Struct_02096fa8 data_02096fa8;
-extern int data_ov011_0226c2e4[];
 extern Struct_02094160 gSharedState;
 extern char data_020975a8[];
 extern Object data_02094d80;
@@ -80,7 +77,7 @@ int func_ov011_0225e374(void) {
     data_02096fa8.unk4_4 = data_ov011_0227906c.unk9ec_16 == 2 ? 1 : 0;
     result = func_ov011_0226bb24();
     gSharedState.unk30 = result;
-    switch (data_ov011_0226c2e4[0xd40 / 4]) {
+    switch (data_ov011_0226c2e4.unkd40) {
     case 0:
         if (result != 0) {
             UnkRequest request;

@@ -30,7 +30,6 @@ extern Ov000Texture *func_ov000_021ba390(Ov000Object *model);
 extern void func_ov000_021ba008(Ov000Object *model, Ov000Texture *res);
 extern int func_ov000_021b90cc(Ov000Texture *texture);
 extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int height);
-/* bb5c0, bb6b4 and bb5d8 are defined with (void); they pass their arguments on. */
 extern void func_ov000_021bb5c0(Ov000Object *model, int width, int height);
 extern void func_ov000_021bb654(Ov000Object *model, int x, int y);
 extern void func_ov000_021bb6b4(Ov000Object *model, unsigned int value);

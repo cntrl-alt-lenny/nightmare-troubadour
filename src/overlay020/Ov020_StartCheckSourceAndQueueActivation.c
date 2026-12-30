@@ -11,7 +11,7 @@ typedef struct {
     u8 unk14;
 } Ov020Effect;
 
-extern u32 Ov020_FindCard(int idx);
+extern u32 Ov020_FindCard(u32 copy);
 extern void func_ov020_021da788(int player, int slot, int bit, int enabled);
 
 int Ov020_StartCheckSourceAndQueueActivation(Ov020Effect *effect) {

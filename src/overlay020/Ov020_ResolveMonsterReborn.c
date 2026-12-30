@@ -36,7 +36,7 @@ extern UnkPlayer data_ov020_0228104c[];
 extern int Ov020_CountActiveCards(int id);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
-extern u32 Ov020_FindCard(int idx);
+extern u32 Ov020_FindCard(u32 copy);
 extern int func_ov020_021c5168(int player, int fromPlayer, int idx);
 extern int Ov020_FindFreeMonsterZone(int player);
 extern void func_ov020_022410f8(int player, UnkCard *card, int arg2, u32 arg3);

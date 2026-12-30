@@ -26,7 +26,6 @@ extern const UnkStruct_0226bc04 data_ov011_0226bc04;
 extern int *func_ov011_0225f5bc(int index);
 extern void func_ov000_021ba008(Ov000Object *model, int *res);
 extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int height);
-/* Defined with (void); it passes r0-r2 on to its callee. */
 extern void func_ov000_021bb5c0(Ov000Object *model, int width, int height);
 
 int func_ov011_0225f2c4(Ov000Object *model, int arg1, int index, int arg3) {

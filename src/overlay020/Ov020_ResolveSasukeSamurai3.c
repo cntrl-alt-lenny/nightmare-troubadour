@@ -1,11 +1,11 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    u16 unk0;
-    u16 unk2_0 : 1;
+typedef struct Ov020Effect {
+    u16 id;
+    u16 player : 1;
     u16 unk2_1 : 15;
-} UnkCard;
+} Ov020Effect;
 
 typedef struct {
     int unk0;
@@ -15,8 +15,8 @@ typedef struct {
 extern UnkPlayer data_ov020_02281058[];
 extern int Ov020_QueueEffectDraw(int player, int count);
 
-int Ov020_ResolveSasukeSamurai3(UnkCard *card) {
-    int player = 1 - card->unk2_0;
+int Ov020_ResolveSasukeSamurai3(Ov020Effect *effect) {
+    int player = 1 - effect->player;
 
     Ov020_QueueEffectDraw(player, 7 - data_ov020_02281058[player & 1].unk0);
     return 0;

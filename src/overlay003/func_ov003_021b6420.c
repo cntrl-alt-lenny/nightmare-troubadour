@@ -17,7 +17,6 @@ extern int func_ov003_021b6e88(void *self);
 extern int func_ov003_021b7c5c(void *self);
 extern int ScriptPlayer_Update(void);
 extern void func_0200b2dc(void);
-/* Empty list: the definition ignores the handle that is passed here. */
 extern int func_ov003_021b6e80(void *self);
 extern int func_ov003_021b7c10(void *self);
 extern int ScriptPlayer_Draw(void);

@@ -18,7 +18,6 @@ extern int func_ov004_021bda0c(void *self);
 extern int func_ov004_021bdb74(UnkStruct *self);
 extern int ScriptPlayer_Update(void);
 extern void func_0200b2dc(void);
-/* Empty lists: these two ignore the object that is passed to them here. */
 extern int func_ov004_021bce9c(void *self);
 extern int func_ov004_021bda04(void *self);
 extern int func_ov004_021bdb44(UnkStruct *self);

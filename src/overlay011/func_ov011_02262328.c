@@ -22,7 +22,6 @@ typedef struct {
 extern Ov011_0227906c data_ov011_0227906c;
 extern u8 data_ov011_0226bb84[];
 
-/* Defined with (void); it passes r0 and r1 on to its callee. */
 extern void func_ov000_021bb6b4(Ov000Object *obj, u32 value);
 extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
 /* Its definition names only the first parameter; r1 and r2 are set for it here. */

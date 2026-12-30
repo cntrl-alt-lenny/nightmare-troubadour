@@ -53,7 +53,7 @@ struct SoundEntry;
 extern Struct_ov002_02261ca4 data_ov002_02261ca4;
 extern int data_ov002_02261ca0;
 extern Vec data_ov002_02261b84;
-extern short gSinCosTable[];
+extern const short gSinCosTable[];
 
 extern int Ov000_IsFadeOver(void);
 extern int func_ov000_021b8c68(Unk021b8cec *obj);

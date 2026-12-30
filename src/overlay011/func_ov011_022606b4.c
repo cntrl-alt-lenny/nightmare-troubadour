@@ -51,8 +51,6 @@ extern Ov011_0227906c data_ov011_0227906c;
 extern Ov011_0226d06c data_ov011_0226d06c;
 
 extern void Touch_GetPoint(int *x, int *y);
-/* Other sources declare fewer parameters for the next three, but r0 and r1
-   are both set here before each call. */
 extern int func_0203aad4(void *obj, int value);
 extern void func_0203ab1c(void *obj, int value);
 extern void func_ov000_021bb5d8(Object *obj, int value);

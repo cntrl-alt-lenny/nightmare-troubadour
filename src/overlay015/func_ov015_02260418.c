@@ -1,5 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov015_entry.h"
 
 typedef struct {
     u8 pad0[0x490];
@@ -7,19 +6,7 @@ typedef struct {
     u8 unk491;
 } Ov015State;
 
-typedef struct {
-    u8 pad0[0x18];
-    u32 unk18_0 : 1;
-    u32 unk18_1 : 1;
-    u32 unk18_2 : 30;
-    u32 unk1C_0 : 21;
-    u32 unk1C_21 : 1;
-    u32 unk1C_22 : 10;
-    u8 pad20[4];
-} Ov015Entry;
-
 extern Ov015State data_ov015_0226b4a8;
-extern Ov015Entry data_ov015_0226b424[];
 
 int func_ov015_02260418(void) {
     Ov015Entry *entries = data_ov015_0226b424;

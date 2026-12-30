@@ -41,7 +41,6 @@ extern const u8 data_ov011_0226bbc0[];
 
 extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
 extern void func_ov000_021bb654(Ov000Object *obj, int x, int y);
-/* Defined with (void); they pass r0 and r1 on to their callees. */
 extern void func_ov000_021bb6b4(Ov000Object *obj, u32 value);
 extern void func_ov000_021bb5d8(Ov000Object *obj, int value);
 extern void func_ov011_02268bd0(void);

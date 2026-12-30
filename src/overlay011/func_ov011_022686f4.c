@@ -22,7 +22,6 @@ extern void *func_02006d98(const char *path, int mode);
 extern void *func_ov000_021b9650(int unk0, void *file);
 extern int func_ov000_021b92ac(Ov000Texture *arg0);
 extern char *func_ov000_021ba390(Ov000Object *self);
-/* The next two, func_ov000_021bb5d8 too, are defined with (void); they pass their arguments on. */
 extern void func_ov000_021bb588(Ov000Object *model, void *res);
 extern void func_ov000_021bb5c0(Ov000Object *model, int width, int height);
 extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int height);

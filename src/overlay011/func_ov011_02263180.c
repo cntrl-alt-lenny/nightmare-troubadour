@@ -1,5 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov011_work.h"
 
 typedef struct {
     u8 pad0[0x9f4];
@@ -25,7 +24,6 @@ typedef struct {
 
 extern Ov011_0227906c data_ov011_0227906c;
 extern Ov011_0226d06c data_ov011_0226d06c;
-extern int data_ov011_0226c2e4[];
 
 extern int Ov000_IsFadeOver(void);
 extern unsigned int Touch_IsHeld(void);
@@ -50,7 +48,7 @@ void func_ov011_02263180(void) {
     index = -1;
     Touch_GetPoint(&x, &y);
     if (x >= 0 && x < 0x2d && y >= 0x10 && y < 0xa0) {
-        switch (data_ov011_0226c2e4[0x350]) {
+        switch (data_ov011_0226c2e4.unkd40) {
         case 0:
             if ((y - 0x10) % 0x30 > 4) {
                 index = (y - 0x10) / 0x30 + 1;

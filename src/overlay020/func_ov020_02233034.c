@@ -3,7 +3,6 @@ typedef unsigned int u32;
 extern int func_ov020_021c2310(int player, int slot, int a);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int func_ov020_021c4a40(int a, int b, u32 c);
-/* Empty list: the definition takes three parameters, but this caller passes a fourth one (4). */
 extern int func_ov020_021bc208(int player, int slot, int effectId, int value);
 extern int func_ov020_021bce40(int player, int slot, int sourceId);
 extern int func_ov020_021bcadc(int player, int sourceId);

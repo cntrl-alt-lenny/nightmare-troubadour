@@ -1,6 +1,5 @@
 #include "game/ov000_object.h"
 
-/* Defined with (void), but called with three arguments, which they leave in place for the function they call. */
 extern void func_ov000_021bb5b4(void *obj, int *x, int *y);
 extern void func_ov000_021bb648(void *obj, int *x, int *y);
 extern u32 Touch_IsHeld(void);

@@ -9,7 +9,7 @@ typedef struct {
 
 extern Unk_0228204c data_ov020_0228204c;
 extern int Ov020_GetSlotEffectValue(int player, int slot, int effectId);
-extern u32 Ov020_FindCard(int idx);
+extern u32 Ov020_FindCard(u32 copy);
 extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);
 

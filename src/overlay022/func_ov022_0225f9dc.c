@@ -5,7 +5,7 @@ typedef unsigned short u16;
 
 extern int data_ov022_02267e40;
 extern int data_ov022_02267aa0;
-extern short gSinCosTable[];
+extern const short gSinCosTable[];
 
 extern void func_ov000_021c1f2c(int *red, int *green, int *blue, int arg3, int arg4, int arg5);
 

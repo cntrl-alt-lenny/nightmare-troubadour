@@ -19,7 +19,6 @@ extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
 /* Its definition names only the first parameter; r1 and r2 are set for it here. */
 extern void func_ov000_021bb654(Ov000Object *obj, int x, int y);
 extern void func_ov000_021bb36c(Ov000Object *obj, int x, int y);
-/* Defined with (void); it passes r0 and r1 on to its callee. */
 extern void func_ov000_021bb6b4(Ov000Object *obj, u32 value);
 extern void func_ov000_021bb68c(Ov000Object *obj, u32 value);
 

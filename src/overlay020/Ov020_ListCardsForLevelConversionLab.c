@@ -7,8 +7,8 @@ typedef struct {
 
 typedef struct {
     char pad0[0x158];
-    UnkCard hand[1];
-    char pad15c[0x670];
+    UnkCard hand[80];
+    char pad298[0x534];
 } UnkPlayer;
 
 extern UnkPlayer data_ov020_0228104c[];

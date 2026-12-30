@@ -1,25 +1,7 @@
 #include "game/ov000_object.h"
+#include "game/ov011_work.h"
 
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
-
-typedef struct {
-    Ov000Object unk0[4];
-    char pad370[4];
-    int unk374;
-    int unk378;
-    int unk37c;
-    int unk380;
-} ObjGroup;
-
-typedef struct {
-    char pad0[0xe4];
-    Ov000Object unke4;
-    char pad1c0[0x7f8];
-    ObjGroup unk9b8;
-    int unkd3c;
-    int unkd40;
-    u8 unkd44;
-} Ov011_0226c2e4;
 
 typedef struct {
     u8 pad0[0xbfe];
@@ -29,7 +11,6 @@ typedef struct {
     u32 unkc00_16 : 1;
 } Ov011_0227da00;
 
-extern Ov011_0226c2e4 data_ov011_0226c2e4;
 extern Ov011_0227da00 data_ov011_0227da00;
 
 extern char *func_ov011_022662d0(void);
@@ -55,7 +36,7 @@ extern int func_ov011_0225fc48(void);
 extern void func_ov011_02264e30(void);
 extern int func_ov011_0226659c(void);
 extern int func_ov011_0226ad44(void);
-extern void func_ov011_0225f6d0(ObjGroup *group);
+extern void func_ov011_0225f6d0(Ov011ObjectGroup *group);
 extern void func_ov011_0225f8e0(Ov000Object *objs);
 extern void func_ov000_021bb740(void);
 extern void SpriteList_Send(int);
@@ -63,7 +44,7 @@ extern void SpriteList_Clear(int);
 extern void Ov000_UpdateScreens(void);
 
 int func_ov011_0225e500(void) {
-    Ov011_0226c2e4 *work = &data_ov011_0226c2e4;
+    Ov011Work *work = &data_ov011_0226c2e4;
     Ov000Object *obj;
 
     if (func_ov011_022662d0() != 0 && work->unkd44 != 4) {

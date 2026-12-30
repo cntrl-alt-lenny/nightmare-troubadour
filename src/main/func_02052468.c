@@ -1,5 +1,5 @@
 extern int func_02051968(void);
 
-void func_02052468(void) {
-    func_02051968();
+int func_02052468(void) {
+    return func_02051968();
 }

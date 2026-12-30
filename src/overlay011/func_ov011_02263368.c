@@ -1,4 +1,5 @@
 #include "game/ov000_object.h"
+#include "game/ov011_work.h"
 
 typedef struct {
     Ov000Object unk0;
@@ -19,12 +20,10 @@ typedef struct {
 
 extern Ov000Object data_ov011_02279088[];
 extern const PositionTable data_ov011_0226bde0;
-extern int data_ov011_0226c2e4[];
 
 extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
 /* Its definition names only the first parameter; r1 and r2 are set for it here. */
 extern void func_ov000_021bb654(Ov000Object *obj, int x, int y);
-/* These two are defined with (void) and pass r0 and r1 on to their callee. */
 extern void func_ov000_021bb6b4(Ov000Object *obj, unsigned int value);
 extern void func_ov000_021bb5d8(Ov000Object *obj, int value);
 
@@ -45,8 +44,8 @@ void func_ov011_02263368(int index) {
         if (column > 2) {
             column = 2;
         }
-        position = &table.unk0[data_ov011_0226c2e4[0x350]][column];
-        func_ov011_0225f2c4(obj, 0, (data_ov011_0226c2e4[0x350] == 2 && index > 1 ? 4 : index) + 8, 0);
+        position = &table.unk0[data_ov011_0226c2e4.unkd40][column];
+        func_ov011_0225f2c4(obj, 0, (data_ov011_0226c2e4.unkd40 == 2 && index > 1 ? 4 : index) + 8, 0);
         func_ov000_021bb654(obj, position->x << 12, position->y << 12);
         func_ov000_021bb5d8(obj, 0x6e);
         func_ov000_021bb6b4(obj, 1);

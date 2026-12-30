@@ -13,7 +13,7 @@ typedef struct {
 typedef struct {
     char pad0[8];
     unsigned int unk8;
-    ArcFile unkc[1];
+    ArcFile unkc[];
 } ArcFat;
 
 typedef struct {

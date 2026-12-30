@@ -11,7 +11,6 @@ extern u32 data_02067c84;
 extern u32 data_02093e54;
 
 extern int func_ov008_021b6be8(Struct_ov008_021b6f70 *);
-/* Defined without parameters, but this caller passes the object in r0. */
 extern int func_ov008_021b6be0(void *self);
 extern int ScriptPlayer_Update(void);
 extern int ScriptPlayer_Draw(void);

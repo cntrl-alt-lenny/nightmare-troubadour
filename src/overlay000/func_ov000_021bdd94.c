@@ -9,12 +9,17 @@ typedef struct {
 
 typedef struct {
     char pad0[0x267c];
-    Unk267C unk267C[1];
+    Unk267C unk267C[4];
 } Unk_0225a858;
 
 extern Unk_0225a858 data_ov000_0225a858;
 
-extern void *func_ov000_021bb7a0(int index);
+typedef struct {
+    unsigned short unk0;
+    unsigned short unk2;
+} Unk_021bb7a0;
+
+extern Unk_021bb7a0 *func_ov000_021bb7a0(int index);
 extern int func_ov000_021bb808(int id);
 extern void func_ov000_021be684(int mode, void *entries, int count, int arg3);
 

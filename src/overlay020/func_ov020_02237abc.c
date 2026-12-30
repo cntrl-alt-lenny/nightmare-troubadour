@@ -18,7 +18,6 @@ typedef struct {
 extern Unk_0228204c data_ov020_0228204c;
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_ov020_021c4a40(int a, int b, u32 c);
-/* Empty list: the definition takes three parameters, but this caller passes a fourth (2). */
 extern int func_ov020_021bc208(int player, int slot, int effectId, int value);
 extern void func_ov020_021ddc08(int player, u16 a, int b);
 extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);

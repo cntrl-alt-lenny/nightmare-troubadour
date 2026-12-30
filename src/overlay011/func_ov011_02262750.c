@@ -30,7 +30,6 @@ extern Ov011_0227269c data_ov011_0227269c;
 
 extern int func_ov000_021bdad8(int id, Ov000Texture **out);
 extern void func_ov000_021bda5c(int id);
-/* 021bb6b4, 021bb5c0 and 021bb5d8 are defined with (void); they pass their arguments on. */
 extern void func_ov000_021bb6b4(Ov000Object *model, u32 value);
 extern void func_ov000_021bb5c0(Ov000Object *model, int width, int height);
 extern void func_ov000_021bb5d8(Ov000Object *model, int value);

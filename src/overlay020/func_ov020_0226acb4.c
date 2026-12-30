@@ -1,6 +1,6 @@
 typedef struct {
     char pad0[0x2c];
-    int actions[1]; /* real length unknown */
+    int actions[5];
 } Ov020ActionMenu;
 
 /* A negative action leaves the button as it is. */

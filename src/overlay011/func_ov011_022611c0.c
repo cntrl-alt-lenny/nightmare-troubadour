@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov011_work.h"
 
 typedef struct {
     u8 pad0[0xc9ea];
@@ -26,7 +24,6 @@ struct SoundEntry;
 
 extern Ov011_0226d06c data_ov011_0226d06c;
 extern Unk02094c60 data_02094c60;
-extern int data_ov011_0226c2e4[];
 
 extern unsigned int Touch_IsHeld(void);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
@@ -56,7 +53,7 @@ void func_ov011_022611c0(void) {
         work->unkc9ec_16 = 0;
         func_ov011_02261b54();
         Sound_PlayEffect(0x46, -1, 0, 1);
-    } else if (data_ov011_0226c2e4[0x350] == 0) {
+    } else if (data_ov011_0226c2e4.unkd40 == 0) {
         if (data_02094c60.unk46 & 0x40) {
             int index = work->unkc9ec_24 - 1;
 

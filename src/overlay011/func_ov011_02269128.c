@@ -20,7 +20,6 @@ extern const UnkStruct_0226c078 data_ov011_0226c078;
 extern UnkStruct_0227b6c8 data_ov011_0227b6c8;
 extern void func_ov000_021ba008(Ov000Object *model, int *res);
 extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int height);
-/* Defined with (void); it passes r0-r2 on to its callee. */
 extern void func_ov000_021bb5c0(Ov000Object *model, int width, int height);
 extern int func_ov011_0225f2c4(Ov000Object *model, int, int, int);
 
