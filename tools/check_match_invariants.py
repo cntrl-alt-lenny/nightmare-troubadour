@@ -286,7 +286,7 @@ def check_missing_tu_sources(
         _module_sections, tus = parse_delinks_file(delinks)
         for tu in tus:
             src = tu.get("source", "")
-            if not src.startswith("src/"):
+            if not src.startswith(("src/", "libs/")):
                 continue
             if (ROOT / src).is_file():
                 continue

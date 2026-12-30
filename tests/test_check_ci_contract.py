@@ -38,6 +38,81 @@ class _Base(unittest.TestCase):
         return cc.resolve_contexts(cc.load_workflows(self.dir))
 
 
+class TestTheRequiredJobIsReal(_Base):
+    """The real workflow, changed so that it could report green without checking."""
+
+    def problems(self, change) -> list[str]:
+        docs = cc.load_workflows()
+        change(docs["checks.yml"], docs["checks.yml"]["jobs"]["checks"])
+        required = cc.load_contract()
+        return cc.check(required, cc.resolve_contexts(docs)) + cc.missing_essentials(required, docs)
+
+    def step(self, job: dict, text: str) -> dict:
+        return next(step for step in job["steps"] if text in str(step.get("run")))
+
+    def test_as_it_is(self):
+        self.assertEqual(self.problems(lambda doc, job: None), [])
+
+    def test_any_other_key_of_the_job(self):
+        for key, value in (("if", "false"), ("if", False), ("if", True), ("needs", []), ("continue-on-error", False),
+                           ("defaults", {"run": {"shell": "true {0}"}}), ("env", {"PYTEST_ADDOPTS": "--collect-only"}),
+                           ("container", "x"), ("strategy", {"matrix": {"a": []}}), ("uses", "./x.yml"),
+                           ("runs-on", "self-hosted")):
+            with self.subTest(key=key, value=value):
+                self.assertTrue(self.problems(lambda doc, job, k=key, v=value: job.update({k: v})))
+
+    def test_any_other_key_of_the_workflow(self):
+        for change in ({"defaults": {"run": {"working-directory": "x"}}}, {"env": {"PYTEST_ADDOPTS": "--co"}},
+                       {"env": {"BASE": "HEAD"}}):
+            with self.subTest(change):
+                self.assertTrue(self.problems(lambda doc, job, c=change: doc.update(c)))
+
+    def test_only_some_events(self):
+        for body in ({"types": ["closed"]}, {"types": "opened"}, {"types": ["opened", "reopened"]}, {"paths": ["x"]},
+                     {"something-new": 1}):
+            with self.subTest(body):
+                self.assertTrue(self.problems(lambda doc, job, b=body: doc[True].update(pull_request=b)))
+        self.assertEqual(self.problems(lambda doc, job: doc[True].update(
+            pull_request={"types": ["opened", "synchronize", "reopened", "ready_for_review"]})), [])
+
+    def test_each_step_that_prepares_the_job(self):
+        for place in range(len(cc.SETUP)):
+            with self.subTest(cc.SETUP[place]):
+                self.assertTrue(self.problems(lambda doc, job, p=place: job["steps"].pop(p)))
+        self.assertTrue(self.problems(lambda doc, job: job["steps"].append(job["steps"].pop(0))))
+
+    def test_a_job_that_does_nothing(self):
+        found = self.problems(lambda doc, job: job.update(steps=[{"run": "true"}]))
+        self.assertEqual(len([problem for problem in found if "NOTHING REQUIRED RUNS" in problem]), len(cc.ESSENTIAL))
+
+    def test_each_command_must_stand_there_exactly(self):
+        for command in cc.ESSENTIAL:
+            for change in (lambda text: "true", lambda text: f"{text} --help", lambda text: f"{text} || true",
+                           lambda text: f"{text} | tail -1", lambda text: f"{text}; true", lambda text: f"# {text}",
+                           lambda text: f"set +e\n{text}\ntrue"):
+                def alter(doc, job, command=command, change=change):
+                    step = next(step for step in job["steps"] if str(step.get("run")).strip() == command)
+                    step["run"] = change(command)
+                with self.subTest(command=command, change=change("...")):
+                    found = self.problems(alter)
+                    self.assertTrue(any(repr(command) in problem for problem in found), found)
+
+    def test_a_step_that_may_not_run_or_not_fail(self):
+        for change in ({"continue-on-error": True}, {"continue-on-error": False}, {"if": "false"}, {"if": False},
+                       {"if": True}, {"if": "${{ failure() }}"}, {"if": "${{ !cancelled() && false }}"},
+                       {"shell": "true {0}"}, {"working-directory": "docs"}, {"env": {"PYTEST_ADDOPTS": "--co"}},
+                       {"run": "python -m pytest -q tests --collect-only"}):
+            with self.subTest(change):
+                self.assertTrue(self.problems(lambda doc, job, c=change: self.step(job, "pytest").update(c)))
+
+    def test_another_step(self):
+        for step in ({"run": "echo PYTEST_ADDOPTS=--co >> $GITHUB_ENV"}, {"uses": "someone/action@v1"}, "text",
+                     {"uses": "actions/checkout@v4", "with": {"fetch-depth": 0, "ref": "main"}},
+                     {"uses": "actions/checkout@v4", "with": {"fetch-depth": False}}):
+            with self.subTest(step):
+                self.assertTrue(self.problems(lambda doc, job, s=step: job["steps"].insert(3, s)))
+
+
 class TestFilterDetection(_Base):
     def test_paths_filtered_required_check_is_an_error(self):
         # PR #1365 regression anchor. A required check whose workflow is

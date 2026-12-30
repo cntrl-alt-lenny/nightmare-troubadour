@@ -34,6 +34,8 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import report_inputs  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -880,7 +882,11 @@ def main() -> int:
 
     # Tier 1 — objdiff-generated report.json. Highest fidelity; requires
     # a post-`ninja report` local build.
-    if report_path.is_file():
+    problem = report_inputs.why_not(report_path, ROOT) if report_path.is_file() else None
+    if problem:
+        print(f"note: {report_path.relative_to(ROOT).as_posix()} {problem} and is not used; "
+              "`ninja report` makes a new one", file=sys.stderr)
+    elif report_path.is_file():
         with report_path.open() as f:
             report = json.load(f)
         measures = report.get("measures", {})

@@ -4,14 +4,15 @@ check_call_mismatches.py — calls that do not fit the function they call.
 
 Each source file declares the functions it calls itself, so the compiler never
 compares a call with the definition in another file. A wrong call still matches
-when the missing value happens to be in its register. This tool compares every
-call in our C and C++ files with our own definition of the function:
+when the missing value happens to be in its register. This tool compares the
+calls it can see in our C and C++ files with our own definition of the function.
+Three kinds of fault in a call, and "declared" below, fail `--check`:
 
   * too few, too many: another number of arguments than the definition takes;
   * result: the caller uses the result of a function that we define as `void`;
   * returned: the caller returns the result of such a function;
 
-and every declaration, in a source file or a header:
+and the declarations, in a source file or a header; of these only "declared" can fail:
 
   * declared: it gives a result to a function that we define as `void`;
   * no result: it says `void` for a function that gives a result;
@@ -67,7 +68,7 @@ from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baseline_renames as renames  # noqa: E402
-from parsers import no_source_yet  # noqa: E402
+from parsers import no_source_yet, parse_delinks_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER = Path("docs") / "ledger" / "call-mismatches.tsv"
@@ -371,14 +372,19 @@ def source_files(root: Path, region: str) -> dict[str, bytes]:
     """The C and C++ files and headers of a region, with libs/, which all regions share, and with
     include/ for EUR: its names are the EUR ones."""
     top = root / "src" if region == "eur" else root / "src" / region
-    if not top.is_dir() and not no_source_yet(root, region):
-        raise FileNotFoundError(f"{top} is missing")
+    # A folder without files is not in a fresh checkout, so ask for the files that config/ names.
+    for delinks in sorted((root / "config" / region).rglob("delinks.txt")):
+        for unit in parse_delinks_file(delinks)[1]:
+            if unit["source"].startswith(("src/", "libs/")) and not (root / unit["source"]).is_file():
+                raise FileNotFoundError(f"{delinks.relative_to(root).as_posix()}: {unit['source']} is missing")
     sources = {}
     for folder in (top, root / "libs", *([root / "include"] if region == "eur" else [])):
         for path in sorted(folder.rglob("*.[ch]*")):
             name = path.relative_to(root).as_posix()
             if path.suffix in (".c", ".cpp", ".h") and (folder != top or region_of(name) == region):
                 sources[name] = path.read_bytes()
+    if not sources and not no_source_yet(root, region):
+        raise FileNotFoundError(f"no source of {region} under {top} or {root / 'libs'}")
     return sources
 
 
