@@ -44,7 +44,7 @@ extern int Ov020_TributeOwnSlot(int player, int slot);
 extern int Ov020_GetSlotAttack(int player, int slot);
 extern int func_ov020_021c6c60(int player, int slot);
 
-int Ov020_StartSelectAndTributeMonster(Ov020Effect *effect) {
+int Ov020_StartSelectAndTributeMonster(Ov020Effect *effect, Ov020Effect *previous) {
     char prompt[0x200];
     int tributeId;
     int player, slot;

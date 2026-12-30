@@ -51,7 +51,7 @@ extern void func_ov020_022410f8(int player, Ov020CardWord *card, int arg2, u32 a
 extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
 extern void Ov020_EndEventGroup(void);
 
-int Ov020_ResolveReviveForBothPlayers(Ov020Effect *effect) {
+int Ov020_ResolveReviveForBothPlayers(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player = data_ov020_0228204c.turnPlayer ^ data_ov020_02280274.unk4A4;
     int canSummon;
     int graveIndex;

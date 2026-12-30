@@ -54,7 +54,7 @@ extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
 extern int func_ov020_0222c4dc(void);
 extern void func_ov020_022410f8(int player, UnkCard *card, int arg2, u32 arg3);
 
-int Ov020_ResolveCallOfTheMummy(Ov020Effect *effect) {
+int Ov020_ResolveCallOfTheMummy(Ov020Effect *effect, struct Ov020Effect *previous) {
     char text[0x100];
     u32 i;
 
