@@ -79,6 +79,9 @@ u16 FX_Atan2Idx(int x, int y) {
     if (y == 0) {
         return 0;
     }
+    /* A mistake of the game: a ratio just under 1, such as 8191 / 8192, is rounded up to 1.0 and reads
+     * entry 128 of a table that ends at 127. gGxTexPlttStartAddrs follows it and begins with 0, so the
+     * angle is 45 degrees off. An x or y of INT_MIN can even read in front of the table. */
     if (add) {
         return base + gAtanIndexTable[Fx_Divide(n, y) >> 5];
     }
