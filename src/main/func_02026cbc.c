@@ -1,0 +1,9 @@
+extern char gEmptyText[];
+extern char *GameText_Get(int id);
+
+char *func_02026cbc(int a) {
+    if (a == 0) {
+        return gEmptyText;
+    }
+    return GameText_Get(a + 0x226);
+}

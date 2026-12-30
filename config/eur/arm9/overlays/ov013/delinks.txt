@@ -3,6 +3,10 @@
     .data       start:0x0225e880 end:0x0225e940 kind:data align:32
     .bss        start:0x0225e940 end:0x0225e960 kind:bss align:32
 
+src/overlay013/func_ov013_0225e2c0.c:
+    complete
+    .text start:0x0225e2c0 end:0x0225e320
+
 src/overlay013/Ov013_FinishLogos.c:
     complete
     .text start:0x0225e320 end:0x0225e34c

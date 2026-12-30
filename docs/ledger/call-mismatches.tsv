@@ -1,4 +1,38 @@
 kind	function	defined_in	caller	reason
+declared	NNS_G2dResetAnimCtrlState	src/main/NNS_G2dResetAnimCtrlState.c	include/game/cell_animation.h	not read yet
 declared	Ov020_DealEffectDamage	src/overlay020/Ov020_DealEffectDamage.c	include/game/ov020_costs.h	not read yet
+declared	func_02012f90	src/main/func_02012f90.c	src/main/func_02018114.c	not read yet
+declared	func_0201345c	src/main/func_0201345c.c	src/overlay015/func_ov015_02261764.c	not read yet
+declared	func_0201345c	src/main/func_0201345c.c	src/overlay015/func_ov015_0226517c.c	not read yet
+declared	func_0201345c	src/main/func_0201345c.c	src/overlay016/func_ov016_0225fa34.c	not read yet
+declared	func_0201345c	src/main/func_0201345c.c	src/overlay016/func_ov016_0225fdf8.c	not read yet
+declared	func_0201345c	src/main/func_0201345c.c	src/overlay016/func_ov016_02260354.c	not read yet
+declared	func_0201345c	src/main/func_0201345c.c	src/overlay016/func_ov016_02261afc.c	not read yet
+declared	func_020189c8	src/main/func_020189c8.c	src/overlay015/func_ov015_022617e4.c	not read yet
+declared	func_020189c8	src/main/func_020189c8.c	src/overlay016/func_ov016_0225fa34.c	not read yet
+declared	func_020189c8	src/main/func_020189c8.c	src/overlay016/func_ov016_0225fdf8.c	not read yet
+declared	func_0203177c	src/main/func_0203177c.c	src/main/func_0203175c.c	not read yet
+declared	func_0203177c	src/main/func_0203177c.c	src/main/func_0203176c.c	not read yet
+declared	func_0203aad4	src/main/func_0203aad4.c	src/overlay000/func_ov000_021bb710.c	not read yet
+declared	func_0203aad4	src/main/func_0203aad4.c	src/overlay011/func_ov011_022606b4.c	not read yet
+declared	func_0203aad4	src/main/func_0203aad4.c	src/overlay015/func_ov015_02263454.c	not read yet
+declared	func_ov020_021d6554	src/overlay020/func_ov020_021d6554.c	src/overlay020/func_ov020_021d66d0.c	not read yet
+result	func_0201345c	src/main/func_0201345c.c	src/overlay015/func_ov015_02261764.c	not read yet
+result	func_0201345c	src/main/func_0201345c.c	src/overlay015/func_ov015_0226517c.c	not read yet
+returned	NNS_G2dResetAnimCtrlState	src/main/NNS_G2dResetAnimCtrlState.c	src/main/NNS_G2dBindAnimCtrl.c	not read yet
+returned	func_02012f90	src/main/func_02012f90.c	src/main/func_02018114.c	not read yet
+returned	func_0203177c	src/main/func_0203177c.c	src/main/func_0203175c.c	not read yet
+returned	func_0203177c	src/main/func_0203177c.c	src/main/func_0203176c.c	not read yet
+returned	func_0203aad4	src/main/func_0203aad4.c	src/overlay000/func_ov000_021bb710.c	not read yet
+returned	func_ov020_021d6554	src/overlay020/func_ov020_021d6554.c	src/overlay020/func_ov020_021d66d0.c	not read yet
+too few	func_0203177c	src/main/func_0203177c.c	src/main/func_0203175c.c	not read yet
+too few	func_0203177c	src/main/func_0203177c.c	src/main/func_0203176c.c	not read yet
 too many	Ov020_ResolveApplyKindTwoToFittingSlots	src/overlay020/Ov020_ResolveApplyKindTwoToFittingSlots.c	src/overlay020/Ov020_ResolveCurseOfAnubis.c	not read yet
+too many	Ov020_StartDiscardCost	src/overlay020/Ov020_StartDiscardCost.c	src/overlay020/Ov020_StartOfferEffectAndApplyCost.c	not read yet
+too many	Snd_ResetInstrumentCursor	src/main/Snd_ResetInstrumentCursor.c	src/main/LoadSingleWaves.c	not read yet
+too many	func_02013834	src/main/func_02013834.c	src/overlay015/func_ov015_0226517c.c	not read yet
+too many	func_0201f454	src/main/func_0201f454.c	src/overlay005/func_ov005_021bf6ec.c	not read yet
+too many	func_ov007_021b6c50	src/overlay007/func_ov007_021b6c50.c	src/overlay007/func_ov007_021b6420.c	not read yet
+too many	func_ov007_021b7b70	src/overlay007/func_ov007_021b7b70.c	src/overlay007/func_ov007_021b6420.c	not read yet
+too many	func_ov020_0223b158	src/overlay020/func_ov020_0223b158.c	src/overlay020/func_ov020_02239144.c	not read yet
 too many	func_ov020_0223bc9c	src/overlay020/func_ov020_0223bc9c.c	src/overlay020/func_ov020_02239144.c	not read yet
