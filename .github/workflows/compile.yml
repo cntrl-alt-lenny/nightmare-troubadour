@@ -1,0 +1,51 @@
+# Compiles the C files that a pull request changes, with the real compilers, on Linux.
+# It proves that they compile, not that they match: only a build with the games does that.
+# Not a required check, because it runs only when there is something to compile.
+name: Compile changed C
+
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'libs/**'
+      - 'include/**'
+      - 'tools/compile_changed.py'
+      - 'tools/compilers.py'
+      - 'tools/configure.py'
+      - 'tools/download_tool.py'
+      - 'tools/tool_hashes.json'
+      - 'tools/transform_dep.py'
+      - '.github/workflows/compile.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+
+      - run: pip install -q -r tools/requirements.txt ninja
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            tools/mwccarm
+            wibo
+          key: compilers-${{ runner.os }}-${{ hashFiles('tools/tool_hashes.json', 'tools/download_tool.py') }}
+
+      - run: python tools/compile_changed.py --base "origin/${{ github.base_ref }}"
