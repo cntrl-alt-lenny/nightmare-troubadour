@@ -1,3 +1,50 @@
 # Relocations of the original that were removed or changed in relocs.txt, one per line, each with its evidence.
 # file<TAB>old line<TAB>new line, or - for none<TAB>reason. Read by tools/check_relocs_kept.py. Each line here
 # lets one relocation go: add one only with evidence from the original code or data, never to make a check pass.
+config/eur/arm9/dtcm/relocs.txt	from:0x027e0280 kind:load to:0x020a01dc module:main	-	number: two neighbouring 16-bit steps of the ADPCM step table (.. 323 357 392 431 476 ..)
+config/eur/arm9/dtcm/relocs.txt	from:0x027e0538 kind:load to:0x020901d9 module:main	-	number: two neighbouring 16-bit steps of the ADPCM step table (.. 323 357 392 431 476 ..)
+config/eur/arm9/overlays/ov015/relocs.txt	from:0x0226a108 kind:load to:0x02080411 module:main	-	number: packed bytes 11 04 08 02, the same in all three games although addresses move
+config/eur/arm9/overlays/ov015/relocs.txt	from:0x0226a110 kind:load to:0x02080411 module:main	-	number: packed bytes 11 04 08 02, the same in all three games although addresses move
+config/eur/arm9/relocs.txt	from:0x02000ad8 kind:load to:0x027e0021 module:dtcm	-	number: memory protection setting written to c6 (base 0x027e0000, size and enable bit), used by the start-up code
+config/eur/arm9/relocs.txt	from:0x02064334 kind:load to:0x02270fdb module:overlay(11)	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/eur/arm9/relocs.txt	from:0x02064338 kind:load to:0x02210fdc module:overlay(0)	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/eur/arm9/relocs.txt	from:0x0206433c kind:load to:0x021b0fdc module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/eur/arm9/relocs.txt	from:0x02064340 kind:load to:0x02150fdd module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/eur/arm9/relocs.txt	from:0x02064344 kind:load to:0x020e0fde module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/eur/arm9/relocs.txt	from:0x02064348 kind:load to:0x02080fdf module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/eur/arm9/relocs.txt	from:0x020665e0 kind:load to:0x0208f021 module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/eur/arm9/relocs.txt	from:0x020665e4 kind:load to:0x020ef022 module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/eur/arm9/relocs.txt	from:0x020665e8 kind:load to:0x0215f023 module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/eur/arm9/relocs.txt	from:0x020665f0 kind:load to:0x0221f024 module:overlay(0)	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/eur/arm9/relocs.txt	from:0x020665f4 kind:load to:0x0227f025 module:overlay(20)	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/jpn/arm9/overlays/ov015/relocs.txt	from:0x0227ee18 kind:load to:0x02080411 module:main	-	number: packed bytes 11 04 08 02, the same in all three games although addresses move
+config/jpn/arm9/overlays/ov015/relocs.txt	from:0x0227ee28 kind:load to:0x02080411 module:main	-	number: packed bytes 11 04 08 02, the same in all three games although addresses move
+config/jpn/arm9/relocs.txt	from:0x02000ad8 kind:load to:0x027e0021 module:dtcm	-	number: memory protection setting written to c6 (base 0x027e0000, size and enable bit), used by the start-up code
+config/jpn/arm9/relocs.txt	from:0x020636bc kind:load to:0x02270fdb module:overlay(0)	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/jpn/arm9/relocs.txt	from:0x020636c0 kind:load to:0x02210fdc module:overlay(0)	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/jpn/arm9/relocs.txt	from:0x020636c4 kind:load to:0x021b0fdc module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/jpn/arm9/relocs.txt	from:0x020636c8 kind:load to:0x02150fdd module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/jpn/arm9/relocs.txt	from:0x020636cc kind:load to:0x020e0fde module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/jpn/arm9/relocs.txt	from:0x020636d0 kind:load to:0x02080fdf module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/jpn/arm9/relocs.txt	from:0x02065968 kind:load to:0x0208f021 module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/jpn/arm9/relocs.txt	from:0x0206596c kind:load to:0x020ef022 module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/jpn/arm9/relocs.txt	from:0x02065970 kind:load to:0x0215f023 module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/jpn/arm9/relocs.txt	from:0x02065978 kind:load to:0x0221f024 module:overlay(0)	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/jpn/arm9/relocs.txt	from:0x0206597c kind:load to:0x0227f025 module:overlays(1,15,20,22)	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/jpn/arm9/relocs.txt	from:0x0206a910 kind:load to:0x0202127c module:main	-	number: record of an 8-byte table: 16-bit id counting up from record to record, then two bytes 02 02
+config/usa/arm9/overlays/ov015/relocs.txt	from:0x02281058 kind:load to:0x02080411 module:main	-	number: packed bytes 11 04 08 02, the same in all three games although addresses move
+config/usa/arm9/overlays/ov015/relocs.txt	from:0x02281068 kind:load to:0x02080411 module:main	-	number: packed bytes 11 04 08 02, the same in all three games although addresses move
+config/usa/arm9/relocs.txt	from:0x02000ad8 kind:load to:0x027e0021 module:dtcm	-	number: memory protection setting written to c6 (base 0x027e0000, size and enable bit), used by the start-up code
+config/usa/arm9/relocs.txt	from:0x020636fc kind:load to:0x02270fdb module:overlay(0)	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/usa/arm9/relocs.txt	from:0x02063700 kind:load to:0x02210fdc module:overlay(0)	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/usa/arm9/relocs.txt	from:0x02063704 kind:load to:0x021b0fdc module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/usa/arm9/relocs.txt	from:0x02063708 kind:load to:0x02150fdd module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/usa/arm9/relocs.txt	from:0x0206370c kind:load to:0x020e0fde module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/usa/arm9/relocs.txt	from:0x02063710 kind:load to:0x02080fdf module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/usa/arm9/relocs.txt	from:0x020659a8 kind:load to:0x0208f021 module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/usa/arm9/relocs.txt	from:0x020659ac kind:load to:0x020ef022 module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/usa/arm9/relocs.txt	from:0x020659b0 kind:load to:0x0215f023 module:main	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/usa/arm9/relocs.txt	from:0x020659b8 kind:load to:0x0221f024 module:overlay(0)	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/usa/arm9/relocs.txt	from:0x020659bc kind:load to:0x0227f025 module:overlays(1,16,20,22)	-	number: (sine, cosine) pair of the 4,096-entry fixed-point table; every entry equals 4096*sin and 4096*cos of its angle
+config/usa/arm9/relocs.txt	from:0x0206a9c0 kind:load to:0x02021288 module:main	-	number: record of an 8-byte table: 16-bit id counting up from record to record, then two bytes 02 02
+config/usa/arm9/relocs.txt	from:0x0206ae78 kind:load to:0x0202154c module:main	-	number: record of an 8-byte table: 16-bit id counting up from record to record, then two bytes 02 02
