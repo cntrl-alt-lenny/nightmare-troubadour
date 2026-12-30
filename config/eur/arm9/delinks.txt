@@ -748,6 +748,10 @@ src/main/func_0200ecd4.c:
     complete
     .text start:0x0200ecd4 end:0x0200ecf8
 
+src/main/func_0200ecf8.c:
+    complete
+    .text start:0x0200ecf8 end:0x0200ed30
+
 src/main/func_0200ed30.c:
     complete
     .text start:0x0200ed30 end:0x0200ed34
@@ -767,6 +771,10 @@ src/main/func_0200f0d4.c:
 src/main/func_0200f1b8.c:
     complete
     .text start:0x0200f1b8 end:0x0200f344
+
+src/main/func_0200f344.c:
+    complete
+    .text start:0x0200f344 end:0x0200f750
 
 src/main/TextureVram_FindTextureSpace.c:
     complete
@@ -2232,6 +2240,10 @@ src/main/func_02020c50.c:
     complete
     .text start:0x02020c50 end:0x02020f20
 
+src/main/func_02020f20.c:
+    complete
+    .text start:0x02020f20 end:0x02021430
+
 src/main/Script_ReleaseCamera.c:
     complete
     .text start:0x02021430 end:0x0202146c
@@ -2295,6 +2307,10 @@ src/main/func_02022054.c:
 src/main/func_0202226c.c:
     complete
     .text start:0x0202226c end:0x02022370
+
+src/main/func_02022370.c:
+    complete
+    .text start:0x02022370 end:0x020227cc
 
 src/main/func_020227cc.c:
     complete
@@ -2420,6 +2436,10 @@ src/main/func_02025c00.c:
     complete
     .text start:0x02025c00 end:0x02025c50
 
+src/main/func_02025c50.c:
+    complete
+    .text start:0x02025c50 end:0x02025cd0
+
 src/main/Script_SendSpriteLists.c:
     complete
     .text start:0x02025cd0 end:0x02025d18
@@ -2467,6 +2487,10 @@ src/main/Script_ReleaseEffect.c:
 src/main/func_02026a34.c:
     complete
     .text start:0x02026a34 end:0x02026a50
+
+src/main/func_02026a50.c:
+    complete
+    .text start:0x02026a50 end:0x02026a88
 
 src/main/func_02026a88.c:
     complete
@@ -2720,6 +2744,10 @@ src/main/CardText_Update.c:
     complete
     .text start:0x02028184 end:0x020281dc
 
+src/main/func_020281dc.c:
+    complete
+    .text start:0x020281dc end:0x02028594
+
 src/main/func_02028780.c:
     complete
     .text start:0x02028780 end:0x02028898
@@ -2747,6 +2775,10 @@ src/main/func_02028d60.c:
 src/main/func_0202903c.c:
     complete
     .text start:0x0202903c end:0x0202904c
+
+src/main/CardText_IsEnabled.c:
+    complete
+    .text start:0x0202904c end:0x0202905c
 
 src/main/func_0202905c.c:
     complete
@@ -3132,6 +3164,10 @@ src/main/func_02030230.c:
     complete
     .text start:0x02030230 end:0x02030278
 
+src/main/func_020306b8.c:
+    complete
+    .text start:0x020306b8 end:0x02030974
+
 src/main/func_02030974.c:
     complete
     .text start:0x02030974 end:0x02030a18
@@ -3151,6 +3187,10 @@ src/main/func_02030ba4.c:
 src/main/Sound_LoadArchiveFile.c:
     complete
     .text start:0x02030ce0 end:0x02030e04
+
+src/main/func_02030e04.c:
+    complete
+    .text start:0x02030e04 end:0x020310b4
 
 src/main/func_020310b4.c:
     complete
@@ -3928,6 +3968,10 @@ src/main/NNSi_G3dAnmBlendVis.c:
     complete
     .text start:0x02037950 end:0x020379c4
 
+src/main/func_020379c4.c:
+    complete
+    .text start:0x020379c4 end:0x02037cc8
+
 src/main/blendScaleVec_.c:
     complete
     .text start:0x02037cc8 end:0x02037d38
@@ -3951,6 +3995,10 @@ src/main/NNSi_G3dFuncSbc_POSSCALE.c:
 src/main/NNSi_G3dFuncSbc_CALLDL.c:
     complete
     .text start:0x020384b8 end:0x0203859c
+
+src/main/func_0203859c.c:
+    complete
+    .text start:0x0203859c end:0x02038c10
 
 src/main/NNSi_G3dFuncSbc_SHP.c:
     complete
@@ -6496,6 +6544,10 @@ src/main/PMi_DummyCallback.c:
     complete
     .text start:0x020510c0 end:0x020510c8
 
+src/main/PMi_WaitBusy.c:
+    complete
+    .text start:0x020510c8 end:0x020510e0
+
 src/main/PMi_Lock.c:
     complete
     .text start:0x020510e0 end:0x02051130
@@ -6887,6 +6939,10 @@ src/main/func_02055400.c:
 src/main/CTRDGi_CallbackForInitModuleInfo.c:
     complete
     .text start:0x02055460 end:0x0205549c
+
+src/main/func_0205549c.c:
+    complete
+    .text start:0x0205549c end:0x02055668
 
 src/main/func_02055668.c:
     complete
