@@ -34,6 +34,8 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import report_inputs  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -764,20 +766,6 @@ def print_by_module(version: str, rows: list[dict]) -> None:
                          for key in ("matched_code", "total_code", "c_bytes", "c_total")}))
 
 
-def newer_than_report(report: Path, config_dir: Path, root: Path) -> Path | None:
-    """A file under config/<region>/, or a source it names, that changed after the report was made."""
-    made = report.stat().st_mtime
-    for path in sorted(config_dir.rglob("*.txt")):
-        files = [path]
-        if path.name == "delinks.txt":
-            files += [root / tu["source"] for tu in parse_delinks_file(path)[1]
-                      if tu["source"].startswith(("src/", "libs/"))]
-        for file in files:
-            if not file.is_file() or file.stat().st_mtime > made:
-                return file
-    return None
-
-
 def print_stub(version: str, total: int) -> None:
     if total == 0:
         print(f"{version}: no symbols.txt files found yet.")
@@ -894,11 +882,10 @@ def main() -> int:
 
     # Tier 1 — objdiff-generated report.json. Highest fidelity; requires
     # a post-`ninja report` local build.
-    changed = newer_than_report(report_path, config_dir, ROOT) if report_path.is_file() else None
-    if changed:
-        print(f"note: {report_path.relative_to(ROOT).as_posix()} is older than "
-              f"{changed.relative_to(ROOT).as_posix()} and is not used; run `ninja report` for a new one",
-              file=sys.stderr)
+    problem = report_inputs.why_not(report_path, ROOT) if report_path.is_file() else None
+    if problem:
+        print(f"note: {report_path.relative_to(ROOT).as_posix()} {problem} and is not used; "
+              "`ninja report` makes a new one", file=sys.stderr)
     elif report_path.is_file():
         with report_path.open() as f:
             report = json.load(f)

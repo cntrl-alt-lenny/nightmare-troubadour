@@ -27,6 +27,9 @@ What this checks, all statically (no network, no token):
      the default branch
   3. no required context is supplied by two different workflows (ambiguous —
      GitHub matches by name, so whichever reports last wins)
+  4. a required job has only the keys, steps and commands listed below (SETUP,
+     ESSENTIAL), each command exactly as written, and none is missing. What the
+     commands themselves do, and their settings (pyproject.toml), is for review.
 
 The required-context list is committed at `.github/required-checks.txt` so this
 runs offline and in CI. `--verify-ruleset` additionally diffs that file against
@@ -88,26 +91,44 @@ BLOCKING_FILTERS = ("paths", "paths-ignore", "branches", "branches-ignore")
 # What `pull_request` does without `types:`. A check that skips one of these lets a commit pass unseen.
 PR_TYPES = {"opened", "synchronize", "reopened"}
 
-# What the required jobs must run together, each as a whole command of a step that can fail the job.
-# The last word of a group may be followed by more.
+# What the workflow of a required job may say. Everything else could keep a command from running or
+# its failure from counting (`defaults`, `env`, `if`, `needs`, `continue-on-error`, `container`, `shell` ...).
+# A change to the workflow is thus a change here as well, for a reviewer to see.
+WORKFLOW_KEYS = {"name", "on", "permissions", "concurrency", "env", "jobs"}
+WORKFLOW_ENV = {"BASE": "origin/${{ github.base_ref || 'main' }}"}
+JOB_KEYS = {"name", "runs-on", "timeout-minutes", "steps"}
+RUNNER = "ubuntu-latest"
+STEP_KEYS = {"name", "if", "run"}
+STEP_IF = "${{ !cancelled() }}"  # run although an earlier step failed
+
+# The steps that prepare the job, exactly as they stand there (without `name`).
+SETUP = (
+    {"uses": "actions/checkout@v4", "with": {"fetch-depth": 0}},
+    {"uses": "actions/setup-python@v5",
+     "with": {"python-version": "3.12", "cache": "pip", "cache-dependency-path": "tools/requirements.txt"}},
+    {"run": "pip install -q -r tools/requirements.txt"},
+)
+
+# What the required jobs must run together: the whole text of `run`, exactly. They may run nothing else.
 ESSENTIAL = (
-    "ruff check",
-    "npx --yes markdownlint-cli2",
+    "ruff check --output-format=github .",
+    "npx --yes markdownlint-cli2@0.25.0",
     "python -m pytest -q tests",
     "python tools/check_ci_contract.py",
-    "python tools/check_delink_dupes.py",
-    "python tools/fix_delink_suffixes.py",
-    "python tools/check_match_invariants.py",
+    "python tools/check_delink_dupes.py && python tools/fix_delink_suffixes.py",
+    """status=0
+for region in eur usa jpn; do
+  python tools/check_match_invariants.py --version "$region" || status=1
+done
+exit $status""",
     "python tools/check_fake_matches.py",
-    "python tools/check_call_mismatches.py --check --base",
+    'python tools/check_call_mismatches.py --check --base "$BASE"',
     "python tools/cross_region_aliases.py --check",
     "python tools/check_open_relocs.py",
-    "python tools/check_relocs_kept.py --base",
-    "python tools/check_baseline_growth.py --base",
-    "python tools/validate_attempts.py --base",
+    'python tools/check_relocs_kept.py --base "$BASE"',
+    'python tools/check_baseline_growth.py --base "$BASE"',
+    'python tools/validate_attempts.py --base "$BASE"',
 )
-# The only conditions a step with an essential command may have: run although an earlier step failed.
-HARMLESS_IF = {"!cancelled()", "always()"}
 
 _MATRIX_REF = re.compile(r"\$\{\{\s*matrix\.([A-Za-z_][A-Za-z0-9_-]*)\s*\}\}")
 _ANY_EXPR = re.compile(r"\$\{\{.*?\}\}")
@@ -146,51 +167,68 @@ def _pr_filters(doc: dict) -> tuple[bool, list[str]]:
     body = trig["pull_request"]
     if not isinstance(body, dict):    # None / empty -> unconditional
         return True, []
-    blocking = [k for k in BLOCKING_FILTERS if k in body]
+    blocking = [k for k in body if k != "types"]  # BLOCKING_FILTERS, and whatever GitHub adds to them
     types = body.get("types")
     if types is not None and not PR_TYPES <= set([types] if isinstance(types, str) else types):
         blocking.append("types")
     return True, blocking
 
 
-def _job_conditions(job: dict) -> list[str]:
-    """What can keep a job from running, or its failure from counting. GitHub takes a skipped
-    job for a success."""
-    return [key for key in ("if", "needs", "continue-on-error") if (job or {}).get(key) not in (None, False)]
+def _same(found: object, wanted: object) -> bool:
+    """Equal, and of the same type: YAML's `false` and `0` are equal in Python."""
+    if isinstance(wanted, dict) and isinstance(found, dict):
+        return found.keys() == wanted.keys() and all(_same(found[key], wanted[key]) for key in wanted)
+    return type(found) is type(wanted) and found == wanted
 
 
-def _commands(job: dict) -> list[str]:
-    """Each shell command of the steps whose failure fails the job."""
-    commands = []
-    for step in (job or {}).get("steps") or []:
-        condition = re.sub(r"^\$\{\{(.*)\}\}$", r"\1", str(step.get("if", "always()")).strip()).strip()
-        if condition not in HARMLESS_IF or step.get("continue-on-error") not in (None, False):
+def _workflow_problems(doc: dict) -> list[str]:
+    """What the workflow of a required job says beside the known."""
+    problems = [f"key {key!r} of the workflow" for key in doc
+                if ("on" if key is True else key) not in WORKFLOW_KEYS]
+    if "env" in doc and not _same(doc["env"], WORKFLOW_ENV):
+        problems.append("another `env` than WORKFLOW_ENV")
+    return problems
+
+
+def _job_problems(job: dict) -> list[str]:
+    """What a required job says beside the known. GitHub takes a skipped job for a success."""
+    problems = [f"key {key!r} of the job" for key in job if key not in JOB_KEYS]
+    if job.get("runs-on") != RUNNER:
+        problems.append(f"another machine than {RUNNER}")
+    for step in job.get("steps") or []:
+        if not isinstance(step, dict):
+            problems.append(f"a step that is no mapping: {step!r}")
             continue
-        script = str(step.get("run") or "").replace("\\\n", " ")
-        for line in script.splitlines():
-            line = line.strip()
-            if line.startswith("#"):
-                continue
-            # `a || status=1` counts when the script ends with `exit $status`, any other `||` hides the failure.
-            if "||" in line and not (line.endswith("|| status=1") and script.rstrip().endswith("exit $status")):
-                continue
-            commands += [part.strip() for part in line.split("&&") if not re.search(r";|[^|]\|[^|]", part)]
-    return commands
+        if any(_same({key: value for key, value in step.items() if key != "name"}, known) for known in SETUP):
+            continue
+        title = repr(step.get("name") or step.get("run") or step.get("uses"))
+        problems += [f"key {key!r} of the step {title}" for key in step if key not in STEP_KEYS]
+        if "if" in step and not _same(step["if"], STEP_IF):
+            problems.append(f"another `if` of the step {title} than {STEP_IF}")
+        if str(step.get("run")).strip() not in ESSENTIAL:
+            problems.append(f"a command that is not in ESSENTIAL, in the step {title}")
+    return problems
 
 
 def missing_essentials(required: list[str], docs: dict[str, dict]) -> list[str]:
-    """The ESSENTIAL commands that no required job runs."""
-    commands = [
-        command
-        for doc in docs.values() if _pr_filters(doc) == (True, [])
-        for job_id, job in (doc.get("jobs") or {}).items()
-        if any(context in required for context, _ in _contexts_for_job(job_id, job))
-        for command in _commands(job)
-    ]
-    return [f"NOTHING REQUIRED RUNS: {wanted!r}. Put it back into a step of a required job that can fail, "
-            f"or take it out of ESSENTIAL in tools/check_ci_contract.py with a reason."
-            for wanted in ESSENTIAL
-            if not any(command == wanted or command.startswith((f"{wanted} ", f"{wanted}@")) for command in commands)]
+    """What the required jobs say beside the known, and the ESSENTIAL commands that none of them runs."""
+    problems = []
+    commands = set()
+    for name, doc in docs.items():
+        if not _pr_filters(doc)[0]:
+            continue
+        for job_id, job in (doc.get("jobs") or {}).items():
+            if not any(context in required for context, _ in _contexts_for_job(job_id, job)):
+                continue
+            unknown = _workflow_problems(doc) + _job_problems(job or {})
+            problems += [f"NOT KNOWN IN A REQUIRED JOB: {name}:{job_id} has {what}. It could pass without "
+                         f"checking; if it is right, add it to the lists in tools/check_ci_contract.py."
+                         for what in unknown]
+            commands |= {str(step.get("run")).strip() for step in (job or {}).get("steps") or []
+                         if isinstance(step, dict)}
+    return problems + [
+        f"NOTHING REQUIRED RUNS: {wanted!r}. Put it back exactly so, or take it out of ESSENTIAL in "
+        f"tools/check_ci_contract.py with a reason." for wanted in ESSENTIAL if wanted not in commands]
 
 
 def _matrix_combos(job: dict) -> list[dict[str, str]]:
@@ -269,7 +307,6 @@ def resolve_contexts(docs: dict[str, dict]) -> dict[str, list[dict]]:
                     "job": job_id,
                     "unconditional": not filters,
                     "filters": filters,
-                    "conditions": _job_conditions(job),
                     "resolvable": resolvable,
                 })
     return index
@@ -326,11 +363,6 @@ def check(required: list[str], index: dict[str, list[dict]]) -> list[str]:
                     f"conclusion, so any PR outside that filter blocks forever. "
                     f"Fix: remove the filter, or drop this check from the "
                     f"required list (both settings must change together)."
-                )
-            if p["conditions"]:
-                problems.append(
-                    f"REQUIRED JOB MAY NOT RUN OR NOT COUNT: {p['workflow']}:{p['job']} has "
-                    f"{', '.join(p['conditions'])}. A skipped job counts as passed."
                 )
             if not p["resolvable"]:
                 problems.append(

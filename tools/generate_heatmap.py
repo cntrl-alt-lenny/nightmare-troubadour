@@ -37,7 +37,7 @@ from parsers import (  # noqa: E402
     DATA_SECTIONS,
     parse_delinks_file,
 )
-from progress import newer_than_report  # noqa: E402
+import report_inputs  # noqa: E402
 
 # Canvas
 WIDTH = 1200
@@ -419,12 +419,10 @@ def main():
     )
 
     config_dir = ROOT / "config" / args.version
-    changed = None
-    if report_path.exists() and args.report is None:
-        changed = newer_than_report(report_path, config_dir, ROOT)
-        if changed:
-            print(f"note: {report_path} is older than {changed} and is not used", file=sys.stderr)
-    if report_path.exists() and not changed:
+    problem = report_inputs.why_not(report_path, ROOT) if report_path.exists() else None
+    if problem:
+        print(f"note: {report_path} {problem} and is not used", file=sys.stderr)
+    if report_path.exists() and not problem:
         with report_path.open("r", encoding="utf-8") as f:
             report = json.load(f)
         source = "report.json"

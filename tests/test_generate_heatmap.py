@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import contextlib
 import io
-import os
 import sys
 import tempfile
 import unittest
@@ -21,6 +20,7 @@ _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
 
 import generate_heatmap  # noqa: E402
+import report_inputs  # noqa: E402
 from generate_heatmap import (  # noqa: E402
     _hsl_to_hex,
     as_int,
@@ -236,26 +236,26 @@ class TestRenderSvg(unittest.TestCase):
         self.assertTrue(svg.endswith("</svg>"))
 
 
-class TestOldReport(unittest.TestCase):
-    def test_a_report_older_than_the_config_is_not_used(self):
+class TestReportInputs(unittest.TestCase):
+    def test_only_a_report_of_the_present_files_is_used(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            delinks = root / "config/eur/arm9/delinks.txt"
-            report = root / "build/eur/report.json"
-            for path, text in ((delinks, "    .text start:0x0 end:0x40 kind:code align:32\n"),
-                               (report, '{"measures": {}, "units": []}')):
+            header, report = root / "include/a.h", root / "build/eur/report.json"
+            for path, text in ((root / "config/eur/arm9/delinks.txt", "    .text start:0x0 end:0x40 kind:code align:32\n"),
+                               (header, "#define VALUE 1\n"), (report, '{"measures": {}, "units": []}')):
                 path.parent.mkdir(parents=True)
                 path.write_text(text, encoding="utf-8")
-            for time, source in ((1000, "(report.json"), (3000, "(delinks.txt fallback")):
-                os.utime(delinks, (time, time))
-                os.utime(report, (2000, 2000))
-                output = io.StringIO()
-                with self.subTest(source), mock.patch.object(generate_heatmap, "ROOT", root), \
-                        mock.patch.object(sys, "argv", ["generate_heatmap.py", "--version", "eur"]), \
-                        contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
-                    generate_heatmap.main()
-                    self.assertIn(source.strip("("), output.getvalue().splitlines()[-1])
-
+            with mock.patch.object(report_inputs, "ROOT", root):
+                report_inputs.main([str(report)])
+            for value, source in ((1, "report.json"), (2, "delinks.txt fallback")):
+                header.write_text(f"#define VALUE {value}\n", encoding="utf-8")
+                for options in ([], ["--report", str(report)]):
+                    output = io.StringIO()
+                    with self.subTest(source, options=options), mock.patch.object(generate_heatmap, "ROOT", root), \
+                            mock.patch.object(sys, "argv", ["generate_heatmap.py", "--version", "eur", *options]), \
+                            contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
+                        generate_heatmap.main()
+                        self.assertIn(source, output.getvalue().splitlines()[-1])
 
 if __name__ == "__main__":
     unittest.main()

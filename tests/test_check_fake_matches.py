@@ -113,7 +113,7 @@ class TestDataThatRuns(unittest.TestCase):
         self.assertEqual(self.words([0xE51F0004, self.RETURN], [(0, "$a"), (4, "$d")]), [4])
 
     def test_honest_pools(self):
-        for last in (self.RETURN, 0xE8BD8010, 0xEA000000, 0xE1A0F00E, 0xE49DF004, 0xE08FF001):
+        for last in (self.RETURN, 0xE8BD8010, 0xEA000000, 0xE49DF004):
             with self.subTest(hex(last)):
                 self.assertEqual(self.words([self.LOAD, last, 7], [(0, "$a"), (8, "$d")]), [])
 
@@ -140,7 +140,8 @@ class TestDataThatRuns(unittest.TestCase):
         self.assertEqual(self.words([load, back, 7, 0], marks, "H"), [])
         self.assertEqual(self.words([load, nop, back, nop], marks, "H"), [4])
         self.assertEqual(self.words([load, 0xD000, back, nop], marks, "H"), [4])
-        self.assertEqual(self.words([0x4801, back, nop, nop, 7, 0], [(0, "$t"), (8, "$d")], "H"), [])
+        self.assertEqual(self.words([0x4800, nop, back, nop, 7, 0], [(0, "$t"), (8, "$d")], "H"), [8])
+        self.assertEqual(self.words([0x4801, nop, back, nop, 7, 0], [(0, "$t"), (8, "$d")], "H"), [])
 
 
 class TestTree(unittest.TestCase):

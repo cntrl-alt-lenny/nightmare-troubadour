@@ -96,8 +96,10 @@ python tools/gate3.py --scope all --log gate.log
 It builds all three games at the same time and compares them with the originals. Then it runs these
 checks, and the tests, also at the same time. The last line is `gate3: GATE EXIT 0` when everything
 passed. `--clean` first deletes `build/<region>/` and the built ROM, so nothing old can help; use it
-after deleting or moving source files. Without it, a region that already passed at this commit is
-skipped, provided no file has changed since and its ROM is still the same.
+after deleting or moving source files. Without it, a region is not built again when it
+passed before at this same commit, `git status` shows no change now (it does not look at ignored
+files, such as those in `build/`), and the built ROM still has the SHA-1 it had then. Nothing else
+of the earlier build is looked at. The checks and the tests always run.
 
 The same bytes are necessary, not enough. So the gate also demands:
 
