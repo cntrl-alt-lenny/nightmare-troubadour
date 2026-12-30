@@ -4,3 +4,35 @@
     .ctor       start:0x021c02dc end:0x021c02ec kind:rodata align:4
     .data       start:0x021c0300 end:0x021c0820 kind:data align:32
     .bss        start:0x021c0820 end:0x021c0f80 kind:bss align:32
+
+src/overlay005/func_ov005_021be230.c:
+    complete
+    .text start:0x021be230 end:0x021be234
+
+src/overlay005/func_ov005_021be234.c:
+    complete
+    .text start:0x021be234 end:0x021be238
+
+src/overlay005/func_ov005_021bf1e0.c:
+    complete
+    .text start:0x021bf1e0 end:0x021bf1e4
+
+src/overlay005/func_ov005_021bf1e4.c:
+    complete
+    .text start:0x021bf1e4 end:0x021bf1e8
+
+src/overlay005/func_ov005_021bf8a4.c:
+    complete
+    .text start:0x021bf8a4 end:0x021bf8a8
+
+src/overlay005/func_ov005_021bf8a8.c:
+    complete
+    .text start:0x021bf8a8 end:0x021bf8ac
+
+src/overlay005/func_ov005_021c0164.c:
+    complete
+    .text start:0x021c0164 end:0x021c0168
+
+src/overlay005/func_ov005_021c0168.c:
+    complete
+    .text start:0x021c0168 end:0x021c016c

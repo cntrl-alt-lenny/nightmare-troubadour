@@ -1,0 +1,54 @@
+#ifndef GAME_CARD_DATA_H_
+#define GAME_CARD_DATA_H_
+
+#include "game/card_tables.h"
+
+#include "card_files.h"
+
+typedef struct {
+    u16 cardId;
+    u16 limit;
+} CardDeckLimit;
+
+enum { CARD_LIMIT_COUNT = 98 };
+
+/* CARD_IntID maps a card number to a row. Row zero is the fallback. The two
+ * combat values in each row count tens, with all nine bits set for "?". */
+enum { CARD_FIRST_ID = 4000, CARD_STAT_UNKNOWN = 0x1ff };
+
+typedef struct PackFiles {
+    union {
+        TextOffsets *offsets;
+        int *words;
+    };
+    char *names, *text;
+} PackFiles;
+
+typedef struct {
+    u16 number, first;
+    u8 count, pad5;
+    u8 variants[6];
+} MonsterPictureEntry;
+typedef struct MonsterPictures {
+    MonsterPictureEntry *entries;
+} MonsterPictures;
+
+/* The three callers supply their own storage independently. */
+typedef struct {
+    CardFiles *cards;
+    PackFiles *packs;
+    MonsterPictures *pictures;
+} CardData;
+extern CardData gCardData;
+
+extern u16 Card_GetIndex(int id);
+extern u32 Card_GetId(int index);
+extern CardRecord *Card_GetData(int id);
+extern char *Card_GetName(int id);
+extern u32 Card_GetKind(int id);
+extern u32 Card_GetAttribute(int id);
+extern int Card_GetFrame(int id);
+
+enum { CARD_MARK_OBTAINED = 0, CARD_MARK_NEW = 3 };
+
+#endif /* GAME_CARD_DATA_H_ */

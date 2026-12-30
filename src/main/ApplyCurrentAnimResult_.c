@@ -1,0 +1,46 @@
+#include "game/cell_animation.h"
+
+/* The members from transform on are the SRT control. */
+#define SRT(anim) ((G2dSrtControl *)&(anim)->transform)
+
+static inline int hasTransferState(const CellAnimation *anim) {
+    return anim->transferHandle != -1 ? 1 : 0;
+}
+
+/* Takes the cell and the SRT values of the present frame into the cell animation. */
+void ApplyCurrentAnimResult_(CellAnimation *anim) {
+    G2dAnimElement *element;
+    G2dCellBank *bank;
+    unsigned int type;
+
+    if (((G2dAnimFrame *)anim->control.frame)->frames == 0) {
+        return;
+    }
+    element = NNS_G2dGetAnimCtrlCurrentElement(&anim->control);
+    bank = (G2dCellBank *)anim->cellBank;
+    anim->currentCell = NNS_G2dGetCellDataByIdx(bank, element->index);
+    type = ((G2dAnimSequence *)anim->control.sequence)->type & 0xff;
+    NNSi_G2dSrtcInitControl(SRT(anim), G2D_SRT_ENABLED);
+    if (type != G2D_ELEMENT_INDEX) {
+        if (type == G2D_ELEMENT_INDEX_T) {
+            NNSi_G2dSrtcSetTrans(SRT(anim), element->u.t.x, element->u.t.y);
+        } else {
+            NNSi_G2dSrtcSetSRTScale(SRT(anim), element->u.srt.scaleX, element->u.srt.scaleY);
+            NNSi_G2dSrtcSetSRTRotZ(SRT(anim), element->rotZ);
+            NNSi_G2dSrtcSetTrans(SRT(anim), element->u.srt.x, element->u.srt.y);
+        }
+    }
+    switch (bank->transfer != 0) {
+    case 0:
+        return;
+    }
+    switch (hasTransferState(anim)) {
+    case 0:
+        return;
+    }
+    {
+        G2dCellTransfer *transfer = &bank->transfer->cells[element->index];
+
+        NNS_G2dSetCellTransferStateRequested(anim->transferHandle, transfer->src, transfer->size);
+    }
+}

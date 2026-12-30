@@ -3,3 +3,143 @@
     .ctor       start:0x02257f38 end:0x02257f38 kind:rodata align:4
     .data       start:0x02257f40 end:0x0225a6a0 kind:data align:32
     .bss        start:0x0225a6a0 end:0x0225e2c0 kind:bss align:32
+
+src/overlay000/Ov000_DrawButton.c:
+    complete
+    .text start:0x021b6468 end:0x021b64ac
+
+src/overlay000/Ov000_FindScrollValue.c:
+    complete
+    .text start:0x021b6c08 end:0x021b6c60
+
+src/overlay000/Ov000_UpdateFade.c:
+    complete
+    .text start:0x021b7ab4 end:0x021b7b78
+
+src/overlay000/Ov000_FadeOut.c:
+    complete
+    .text start:0x021b7b78 end:0x021b7bdc
+
+src/overlay000/Ov000_FadeIn.c:
+    complete
+    .text start:0x021b7bdc end:0x021b7c3c
+
+src/overlay000/Ov000_IsFadeOver.c:
+    complete
+    .text start:0x021b7c3c end:0x021b7c58
+
+src/overlay000/Ov000_WriteScreenWindow.c:
+    complete
+    .text start:0x021b7f4c end:0x021b81b4
+
+src/overlay000/func_ov000_021b9c94.c:
+    complete
+    .text start:0x021b9c94 end:0x021b9d3c
+
+src/overlay000/func_ov000_021b9f58.c:
+    complete
+    .text start:0x021b9f58 end:0x021b9fdc
+
+src/overlay000/func_ov000_021ba118.c:
+    complete
+    .text start:0x021ba118 end:0x021ba1c8
+
+src/overlay000/func_ov000_021ba390.c:
+    complete
+    .text start:0x021ba390 end:0x021ba398
+
+src/overlay000/func_ov000_021bb57c.c:
+    complete
+    .text start:0x021bb57c end:0x021bb588
+
+src/overlay000/func_ov000_021bb588.c:
+    complete
+    .text start:0x021bb588 end:0x021bb594
+
+src/overlay000/func_ov000_021bb5b4.c:
+    complete
+    .text start:0x021bb5b4 end:0x021bb5c0
+
+src/overlay000/func_ov000_021bb5c0.c:
+    complete
+    .text start:0x021bb5c0 end:0x021bb5cc
+
+src/overlay000/func_ov000_021bb5cc.c:
+    complete
+    .text start:0x021bb5cc end:0x021bb5d8
+
+src/overlay000/func_ov000_021bb5d8.c:
+    complete
+    .text start:0x021bb5d8 end:0x021bb5e4
+
+src/overlay000/func_ov000_021bb648.c:
+    complete
+    .text start:0x021bb648 end:0x021bb654
+
+src/overlay000/func_ov000_021bb6b4.c:
+    complete
+    .text start:0x021bb6b4 end:0x021bb6c0
+
+src/overlay000/func_ov000_021bb6c0.c:
+    complete
+    .text start:0x021bb6c0 end:0x021bb6cc
+
+src/overlay000/func_ov000_021bea78.c:
+    complete
+    .text start:0x021bea78 end:0x021bea84
+
+src/overlay000/Ov000_MovePortrait.c:
+    complete
+    .text start:0x021c15ec end:0x021c1624
+
+src/overlay000/Ov000_SetPortraitPosition.c:
+    complete
+    .text start:0x021c1624 end:0x021c1630
+
+src/overlay000/Ov000_UpdatePortrait.c:
+    complete
+    .text start:0x021c171c end:0x021c187c
+
+src/overlay000/Ov000_SetExpression.c:
+    complete
+    .text start:0x021c187c end:0x021c1894
+
+src/overlay000/Ov000_IsPortraitMoving.c:
+    complete
+    .text start:0x021c1ad8 end:0x021c1af0
+
+src/overlay000/func_ov000_021c227c.c:
+    complete
+    .text start:0x021c227c end:0x021c2288
+
+src/overlay000/func_ov000_021c2520.c:
+    complete
+    .text start:0x021c2520 end:0x021c252c
+
+src/overlay000/func_ov000_021c2ac8.c:
+    complete
+    .text start:0x021c2ac8 end:0x021c2ad4
+
+src/overlay000/func_ov000_021c2ad4.c:
+    complete
+    .text start:0x021c2ad4 end:0x021c2ae0
+
+src/overlay000/func_ov000_021c2fec.c:
+    complete
+    .text start:0x021c2fec end:0x021c2ff8
+
+src/overlay000/func_ov000_021c3064.c:
+    complete
+    .text start:0x021c3064 end:0x021c3070
+
+src/overlay000/func_ov000_021c36e0.c:
+    complete
+    .text start:0x021c36e0 end:0x021c36e4
+
+src/overlay000/func_ov000_021c36e4.c:
+    complete
+    .text start:0x021c36e4 end:0x021c36e8
+
+src/overlay000/func_ov000_021c385c.c:
+    complete
+    .text start:0x021c385c end:0x021c386c

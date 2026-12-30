@@ -1,0 +1,4 @@
+#ifndef GAME_SCRIPT_SHARED_H_
+#define GAME_SCRIPT_SHARED_H_
+
+#endif /* GAME_SCRIPT_SHARED_H_ */

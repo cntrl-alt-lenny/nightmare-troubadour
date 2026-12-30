@@ -2,3 +2,7 @@
     .ctor       start:0x0225e824 end:0x0225e824 kind:rodata align:4
     .data       start:0x0225e840 end:0x0225e880 kind:data align:32
     .bss        start:0x0225e880 end:0x0225e8a0 kind:bss align:32
+
+src/overlay012/func_ov012_0225e634.c:
+    complete
+    .text start:0x0225e634 end:0x0225e650
