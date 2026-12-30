@@ -1,1 +1,3 @@
 kind	function	defined_in	caller	reason
+too few	OS_WakeupThreadDirect	src/main/OS_WakeupThreadDirect.c	src/main/func_02048328.c	not read yet
+too many	Ov020_CopyDuelBytes	src/overlay020/Ov020_CopyDuelBytes.c	src/overlay020/Ov020_SendLinkMessage.c	not read yet
