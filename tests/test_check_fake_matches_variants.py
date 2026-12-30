@@ -295,10 +295,10 @@ class TestDataInText(unittest.TestCase):
         self.assertEqual(data_words(make_object(words(0x12345678, 0xE51F000C, 0xE12FFF1E),
                                                 [("$d", 0), ("$a", 4)])), [])
 
-    def test_adr_style_add_pc_is_clean(self):
-        # add r0,pc,#0 at 0 references offset 8
+    def test_adr_style_add_pc_is_a_finding(self):
+        # add r0,pc,#0 at 0 references offset 8, but no compiler of the project writes it
         self.assertEqual(data_words(make_object(words(0xE28F0000, 0xE12FFF1E, 0xCAFEBABE),
-                                                [("$a", 0), ("$d", 8)])), [])
+                                                [("$a", 0), ("$d", 8)])), [(".text", 0)])
 
     def test_thumb_pool_word_is_clean_and_thumb_data_is_flagged(self):
         # ldr r0,[pc,#0] (0x4800) at 0 loads ((0+4)&~3)+0 = 4

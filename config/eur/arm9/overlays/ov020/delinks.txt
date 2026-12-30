@@ -97,6 +97,10 @@ src/overlay020/Ov020_SetListSelectionOrder.c:
     complete
     .text start:0x021b9b3c end:0x021b9b64
 
+src/overlay020/func_ov020_021b9b64.c:
+    complete
+    .text start:0x021b9b64 end:0x021b9d8c
+
 src/overlay020/Ov020_GetListCard.c:
     complete
     .text start:0x021b9e60 end:0x021b9e70
@@ -136,6 +140,10 @@ src/overlay020/func_ov020_021ba6e4.c:
 src/overlay020/Ov020_HasExodiaInHand.c:
     complete
     .text start:0x021ba908 end:0x021ba9b0
+
+src/overlay020/func_ov020_021bab9c.c:
+    complete
+    .text start:0x021bab9c end:0x021badb0
 
 src/overlay020/Ov020_AddToDuelRecord.c:
     complete
@@ -481,6 +489,10 @@ src/overlay020/func_ov020_021c2248.c:
     complete
     .text start:0x021c2248 end:0x021c2310
 
+src/overlay020/func_ov020_021c23cc.c:
+    complete
+    .text start:0x021c23cc end:0x021c25d4
+
 src/overlay020/func_ov020_021c25d4.c:
     complete
     .text start:0x021c25d4 end:0x021c26cc
@@ -653,6 +665,10 @@ src/overlay020/func_ov020_021c4ac8.c:
     complete
     .text start:0x021c4ac8 end:0x021c4b44
 
+src/overlay020/func_ov020_021c4b44.c:
+    complete
+    .text start:0x021c4b44 end:0x021c4d74
+
 src/overlay020/func_ov020_021c4d74.c:
     complete
     .text start:0x021c4d74 end:0x021c4e9c
@@ -660,6 +676,10 @@ src/overlay020/func_ov020_021c4d74.c:
 src/overlay020/func_ov020_021c5014.c:
     complete
     .text start:0x021c5014 end:0x021c5168
+
+src/overlay020/func_ov020_021c5168.c:
+    complete
+    .text start:0x021c5168 end:0x021c536c
 
 src/overlay020/func_ov020_021c5d68.c:
     complete
@@ -684,6 +704,10 @@ src/overlay020/func_ov020_021c61e8.c:
 src/overlay020/func_ov020_021c63d4.c:
     complete
     .text start:0x021c63d4 end:0x021c6474
+
+src/overlay020/func_ov020_021c7000.c:
+    complete
+    .text start:0x021c7000 end:0x021c7238
 
 src/overlay020/func_ov020_021c7238.c:
     complete
@@ -745,6 +769,10 @@ src/overlay020/func_ov020_021ca8b8.c:
     complete
     .text start:0x021ca8b8 end:0x021ca8e0
 
+src/overlay020/func_ov020_021ca8e0.c:
+    complete
+    .text start:0x021ca8e0 end:0x021cab50
+
 src/overlay020/func_ov020_021cab50.c:
     complete
     .text start:0x021cab50 end:0x021cabe8
@@ -781,6 +809,10 @@ src/overlay020/func_ov020_021cb088.c:
     complete
     .text start:0x021cb088 end:0x021cb198
 
+src/overlay020/func_ov020_021cb1e0.c:
+    complete
+    .text start:0x021cb1e0 end:0x021cb450
+
 src/overlay020/func_ov020_021cb450.c:
     complete
     .text start:0x021cb450 end:0x021cb5d8
@@ -788,6 +820,10 @@ src/overlay020/func_ov020_021cb450.c:
 src/overlay020/func_ov020_021cb5d8.c:
     complete
     .text start:0x021cb5d8 end:0x021cb6bc
+
+src/overlay020/func_ov020_021cb830.c:
+    complete
+    .text start:0x021cb830 end:0x021cba44
 
 src/overlay020/func_ov020_021cccac.c:
     complete
@@ -828,6 +864,10 @@ src/overlay020/Ov020_CommandFlipDeckTopDisplay.c:
 src/overlay020/Ov020_CommandReverseDecks.c:
     complete
     .text start:0x021cef28 end:0x021cefa8
+
+src/overlay020/func_ov020_021cf404.c:
+    complete
+    .text start:0x021cf404 end:0x021cf670
 
 src/overlay020/func_ov020_021cf670.c:
     complete
@@ -957,6 +997,10 @@ src/overlay020/Ov020_CommandSwapDecksAndGraves.c:
     complete
     .text start:0x021d04a8 end:0x021d0568
 
+src/overlay020/func_ov020_021d110c.c:
+    complete
+    .text start:0x021d110c end:0x021d1344
+
 src/overlay020/func_ov020_021d16dc.c:
     complete
     .text start:0x021d16dc end:0x021d1808
@@ -984,6 +1028,10 @@ src/overlay020/func_ov020_021d2b8c.c:
 src/overlay020/func_ov020_021d3a50.c:
     complete
     .text start:0x021d3a50 end:0x021d3b14
+
+src/overlay020/Ov020_QueueChangeCappedCounters.c:
+    complete
+    .text start:0x021d3b14 end:0x021d3d54
 
 src/overlay020/func_ov020_021d3e0c.c:
     complete
@@ -1057,6 +1105,10 @@ src/overlay020/func_ov020_021d55b8.c:
     complete
     .text start:0x021d55b8 end:0x021d5660
 
+src/overlay020/func_ov020_021d5660.c:
+    complete
+    .text start:0x021d5660 end:0x021d5884
+
 src/overlay020/func_ov020_021d595c.c:
     complete
     .text start:0x021d595c end:0x021d5aa4
@@ -1076,6 +1128,10 @@ src/overlay020/func_ov020_021d5e10.c:
 src/overlay020/func_ov020_021d5e88.c:
     complete
     .text start:0x021d5e88 end:0x021d5ee8
+
+src/overlay020/func_ov020_021d5ee8.c:
+    complete
+    .text start:0x021d5ee8 end:0x021d6138
 
 src/overlay020/Ov020_FlipCardByEffect.c:
     complete
@@ -1209,6 +1265,10 @@ src/overlay020/Ov020_DestroySlots.c:
     complete
     .text start:0x021d7b20 end:0x021d7b34
 
+src/overlay020/Ov020_MoveSlotsByEffect.c:
+    complete
+    .text start:0x021d7b34 end:0x021d7d60
+
 src/overlay020/func_ov020_021d929c.c:
     complete
     .text start:0x021d929c end:0x021d93dc
@@ -1253,6 +1313,14 @@ src/overlay020/func_ov020_021dbb04.c:
     complete
     .text start:0x021dbb04 end:0x021dbb48
 
+src/overlay020/func_ov020_021dbb48.c:
+    complete
+    .text start:0x021dbb48 end:0x021dbd6c
+
+src/overlay020/func_ov020_021dc4ac.c:
+    complete
+    .text start:0x021dc4ac end:0x021dc4e0
+
 src/overlay020/Ov020_QueueEffectDraw.c:
     complete
     .text start:0x021dc4e0 end:0x021dc4f0
@@ -1296,6 +1364,10 @@ src/overlay020/func_ov020_021dff78.c:
 src/overlay020/func_ov020_021e04ec.c:
     complete
     .text start:0x021e04ec end:0x021e0530
+
+src/overlay020/func_ov020_021e0530.c:
+    complete
+    .text start:0x021e0530 end:0x021e0760
 
 src/overlay020/Ov020_FitsSlotMindHaxorz.c:
     complete
@@ -1593,6 +1665,10 @@ src/overlay020/Ov020_FitsSlotOwnMonsterByOwnerOrLink.c:
     complete
     .text start:0x021e4120 end:0x021e4214
 
+src/overlay020/Ov020_FitsSlotTributeForSpecialSummon.c:
+    complete
+    .text start:0x021e4530 end:0x021e4768
+
 src/overlay020/Ov020_FitsSlotGearfriedTheIronKnight.c:
     complete
     .text start:0x021e4768 end:0x021e487c
@@ -1705,6 +1781,10 @@ src/overlay020/Ov020_FitsSlotAcidTrapHole.c:
     complete
     .text start:0x021e6580 end:0x021e6610
 
+src/overlay020/func_ov020_021e6610.c:
+    complete
+    .text start:0x021e6610 end:0x021e6820
+
 src/overlay020/func_ov020_021e6820.c:
     complete
     .text start:0x021e6820 end:0x021e68a8
@@ -1732,6 +1812,10 @@ src/overlay020/Ov020_FitsSlotTwoProngedAttack.c:
 src/overlay020/Ov020_FitsSlotDestroyAllMonsters.c:
     complete
     .text start:0x021e7170 end:0x021e71fc
+
+src/overlay020/func_ov020_021e71fc.c:
+    complete
+    .text start:0x021e71fc end:0x021e7424
 
 src/overlay020/Ov020_FitsSlotSpellOrSetDestruction.c:
     complete
@@ -1788,6 +1872,10 @@ src/overlay020/func_ov020_021e9528.c:
 src/overlay020/Ov020_StartCursedSealOfTheForbiddenSpell.c:
     complete
     .text start:0x021e95b4 end:0x021e95e8
+
+src/overlay020/Ov020_StartHeartOfTheUnderdog.c:
+    complete
+    .text start:0x021e95e8 end:0x021e97f8
 
 src/overlay020/Ov020_StartStrikeNinja.c:
     complete
@@ -1848,6 +1936,10 @@ src/overlay020/Ov020_StartSpiritReturnOrEffect.c:
 src/overlay020/Ov020_StartDeSpellGermWeapon.c:
     complete
     .text start:0x021ea598 end:0x021ea720
+
+src/overlay020/Ov020_StartEmergencyProvisions.c:
+    complete
+    .text start:0x021ea75c end:0x021ea984
 
 src/overlay020/Ov020_StartRequireSpecialSummon.c:
     complete
@@ -1921,6 +2013,10 @@ src/overlay020/Ov020_StartJigenBakudan.c:
     complete
     .text start:0x021ec7bc end:0x021ec7fc
 
+src/overlay020/Ov020_StartSelectAndTributeMonster.c:
+    complete
+    .text start:0x021ec7fc end:0x021eca20
+
 src/overlay020/func_ov020_021eca20.c:
     complete
     .text start:0x021eca20 end:0x021eca80
@@ -1981,9 +2077,17 @@ src/overlay020/func_ov020_021ed7c4.c:
     complete
     .text start:0x021ed7c4 end:0x021ed83c
 
+src/overlay020/func_ov020_021ee094.c:
+    complete
+    .text start:0x021ee094 end:0x021ee2ec
+
 src/overlay020/Ov020_IsCardNegatedByField.c:
     complete
     .text start:0x021ee2ec end:0x021ee454
+
+src/overlay020/func_ov020_021ee454.c:
+    complete
+    .text start:0x021ee454 end:0x021ee6d4
 
 src/overlay020/func_ov020_021ef124.c:
     complete
@@ -1992,6 +2096,14 @@ src/overlay020/func_ov020_021ef124.c:
 src/overlay020/func_ov020_021ef208.c:
     complete
     .text start:0x021ef208 end:0x021ef2ec
+
+src/overlay020/func_ov020_021ef2ec.c:
+    complete
+    .text start:0x021ef2ec end:0x021ef4f0
+
+src/overlay020/func_ov020_021ef8c8.c:
+    complete
+    .text start:0x021ef8c8 end:0x021efb00
 
 src/overlay020/func_ov020_021f0114.c:
     complete
@@ -2613,6 +2725,10 @@ src/overlay020/Ov020_CanActivateMeteorOfDestruction.c:
     complete
     .text start:0x021f8c44 end:0x021f8c88
 
+src/overlay020/func_ov020_021f8c88.c:
+    complete
+    .text start:0x021f8c88 end:0x021f8cc4
+
 src/overlay020/func_ov020_021f8cc4.c:
     complete
     .text start:0x021f8cc4 end:0x021f8d00
@@ -2717,6 +2833,10 @@ src/overlay020/Ov020_ResolveStopDefense.c:
     complete
     .text start:0x021fa888 end:0x021fa954
 
+src/overlay020/Ov020_ResolveSummonNamedListChoice.c:
+    complete
+    .text start:0x021fa954 end:0x021fab80
+
 src/overlay020/Ov020_ResolveApplyEffectToSelf.c:
     complete
     .text start:0x021fabb8 end:0x021fac90
@@ -2753,6 +2873,10 @@ src/overlay020/Ov020_ResolveDestroyJarAndTurnDragons.c:
     complete
     .text start:0x021fb520 end:0x021fb6d0
 
+src/overlay020/Ov020_ResolveDrawCards.c:
+    complete
+    .text start:0x021fbd08 end:0x021fbf70
+
 src/overlay020/Ov020_ResolveLifePointChanges.c:
     complete
     .text start:0x021fc024 end:0x021fc0e8
@@ -2785,6 +2909,10 @@ src/overlay020/Ov020_ResolveMirrorWall.c:
     complete
     .text start:0x021fd560 end:0x021fd6a8
 
+src/overlay020/Ov020_ResolveEarthshaker.c:
+    complete
+    .text start:0x021fd824 end:0x021fda2c
+
 src/overlay020/Ov020_ResolveApplyOwnPlayerEffectByTurn.c:
     complete
     .text start:0x021fda2c end:0x021fdaa8
@@ -2804,6 +2932,10 @@ src/overlay020/Ov020_ResolveProhibition.c:
 src/overlay020/Ov020_ResolveInspection.c:
     complete
     .text start:0x021fe628 end:0x021fe7f4
+
+src/overlay020/Ov020_ResolveReviveForBothPlayers.c:
+    complete
+    .text start:0x021fe7f4 end:0x021fe9fc
 
 src/overlay020/Ov020_ResolveFlipAndCountEffectMonsters.c:
     complete
@@ -2897,6 +3029,10 @@ src/overlay020/Ov020_ResolveMonsterReborn.c:
     complete
     .text start:0x022020d8 end:0x022022a4
 
+src/overlay020/Ov020_ResolveMagicalArmShield.c:
+    complete
+    .text start:0x02202600 end:0x02202808
+
 src/overlay020/Ov020_ResolveDarkMagicCurtain.c:
     complete
     .text start:0x02202808 end:0x022029a4
@@ -2908,6 +3044,10 @@ src/overlay020/Ov020_ResolveEctoplasmer.c:
 src/overlay020/Ov020_ResolveToggleFirstChoice.c:
     complete
     .text start:0x02202a6c end:0x02202a9c
+
+src/overlay020/Ov020_ResolveSummonSheepOrLambTokens.c:
+    complete
+    .text start:0x02202be0 end:0x02202de8
 
 src/overlay020/Ov020_ResolveRollForMonsterStatChange.c:
     complete
@@ -2964,6 +3104,10 @@ src/overlay020/Ov020_ResolveReverseTrap.c:
 src/overlay020/func_ov020_02205574.c:
     complete
     .text start:0x02205574 end:0x022056c4
+
+src/overlay020/Ov020_ResolveKunaiWithChain.c:
+    complete
+    .text start:0x022056c4 end:0x0220590c
 
 src/overlay020/Ov020_ResolveSwapControlWithTarget.c:
     complete
@@ -3028,6 +3172,14 @@ src/overlay020/Ov020_ResolveSummonSingleToken.c:
 src/overlay020/Ov020_ResolveTimidity.c:
     complete
     .text start:0x022074d0 end:0x022074fc
+
+src/overlay020/Ov020_ResolveCallOfTheMummy.c:
+    complete
+    .text start:0x022074fc end:0x02207728
+
+src/overlay020/func_ov020_02207728.c:
+    complete
+    .text start:0x02207728 end:0x022077bc
 
 src/overlay020/Ov020_ResolveMirageOfNightmare.c:
     complete
@@ -3097,6 +3249,10 @@ src/overlay020/func_ov020_02209cc4.c:
     complete
     .text start:0x02209cc4 end:0x02209e1c
 
+src/overlay020/Ov020_ResolveBaitDoll.c:
+    complete
+    .text start:0x02209e1c end:0x0220a094
+
 src/overlay020/Ov020_ResolveApplyKindFourPlayerEffect.c:
     complete
     .text start:0x0220a114 end:0x0220a148
@@ -3113,6 +3269,10 @@ src/overlay020/Ov020_ResolveSummonFusionWithEffectId.c:
     complete
     .text start:0x0220aafc end:0x0220aca0
 
+src/overlay020/Ov020_ResolveApplySelfSlotEffect.c:
+    complete
+    .text start:0x0220aca0 end:0x0220ad78
+
 src/overlay020/Ov020_ResolveMakiu.c:
     complete
     .text start:0x0220ad78 end:0x0220ae98
@@ -3124,6 +3284,10 @@ src/overlay020/func_ov020_0220afb8.c:
 src/overlay020/Ov020_ResolveCathedralOfNobles.c:
     complete
     .text start:0x0220b23c end:0x0220b394
+
+src/overlay020/Ov020_ResolveDarkSpiritOfTheSilent.c:
+    complete
+    .text start:0x0220b394 end:0x0220b5dc
 
 src/overlay020/Ov020_ResolveDarkNecrofear.c:
     complete
@@ -3164,6 +3328,10 @@ src/overlay020/Ov020_ResolveBurningLand.c:
 src/overlay020/func_ov020_0220d864.c:
     complete
     .text start:0x0220d864 end:0x0220d9a4
+
+src/overlay020/Ov020_ResolveFairyBox.c:
+    complete
+    .text start:0x0220d9a4 end:0x0220dbb0
 
 src/overlay020/Ov020_ResolveMaskOfDispel.c:
     complete
@@ -3433,6 +3601,10 @@ src/overlay020/func_ov020_022188c0.c:
     complete
     .text start:0x022188c0 end:0x022189dc
 
+src/overlay020/func_ov020_02218af0.c:
+    complete
+    .text start:0x02218af0 end:0x02218d20
+
 src/overlay020/func_ov020_02218d20.c:
     complete
     .text start:0x02218d20 end:0x02218d88
@@ -3533,9 +3705,17 @@ src/overlay020/Ov020_ChooseFieldTargetForOptionOne.c:
     complete
     .text start:0x0221b6b4 end:0x0221b704
 
+src/overlay020/Ov020_ChooseGraveTargetsForBothPlayers.c:
+    complete
+    .text start:0x0221b908 end:0x0221bb0c
+
 src/overlay020/func_ov020_0221bd90.c:
     complete
     .text start:0x0221bd90 end:0x0221becc
+
+src/overlay020/Ov020_ChooseReplacementEffectTarget.c:
+    complete
+    .text start:0x0221c238 end:0x0221c45c
 
 src/overlay020/Ov020_FitsAlternateSpellOrTrap.c:
     complete
@@ -3697,6 +3877,10 @@ src/overlay020/func_ov020_02223928.c:
     complete
     .text start:0x02223928 end:0x022239a0
 
+src/overlay020/func_ov020_02223a4c.c:
+    complete
+    .text start:0x02223a4c end:0x02223ac4
+
 src/overlay020/func_ov020_02224590.c:
     complete
     .text start:0x02224590 end:0x022245ec
@@ -3776,6 +3960,10 @@ src/overlay020/func_ov020_02226d58.c:
 src/overlay020/Ov020_ListCardsForDirectFusionSummons.c:
     complete
     .text start:0x02228080 end:0x0222810c
+
+src/overlay020/Ov020_ListCardsForNamedHandOrDeckSummon.c:
+    complete
+    .text start:0x022281b8 end:0x022283ec
 
 src/overlay020/func_ov020_022288b0.c:
     complete
@@ -3901,6 +4089,10 @@ src/overlay020/Ov020_HasChooseEffectHandler.c:
     complete
     .text start:0x0222b680 end:0x0222b6bc
 
+src/overlay020/func_ov020_0222b6bc.c:
+    complete
+    .text start:0x0222b6bc end:0x0222b70c
+
 src/overlay020/Ov020_HasStartEffectHandler.c:
     complete
     .text start:0x0222b70c end:0x0222b748
@@ -3976,6 +4168,10 @@ src/overlay020/func_ov020_0222bf50.c:
 src/overlay020/func_ov020_0222bf90.c:
     complete
     .text start:0x0222bf90 end:0x0222bff0
+
+src/overlay020/func_ov020_0222bff0.c:
+    complete
+    .text start:0x0222bff0 end:0x0222c050
 
 src/overlay020/func_ov020_0222c080.c:
     complete
@@ -4145,6 +4341,10 @@ src/overlay020/func_ov020_02235e28.c:
     complete
     .text start:0x02235e28 end:0x02235e90
 
+src/overlay020/func_ov020_02235e90.c:
+    complete
+    .text start:0x02235e90 end:0x02235ef8
+
 src/overlay020/func_ov020_02237218.c:
     complete
     .text start:0x02237218 end:0x02237290
@@ -4301,6 +4501,10 @@ src/overlay020/func_ov020_0223afd8.c:
     complete
     .text start:0x0223afd8 end:0x0223b158
 
+src/overlay020/func_ov020_0223b654.c:
+    complete
+    .text start:0x0223b654 end:0x0223b858
+
 src/overlay020/func_ov020_0223bfc8.c:
     complete
     .text start:0x0223bfc8 end:0x0223c05c
@@ -4361,6 +4565,10 @@ src/overlay020/func_ov020_02240574.c:
     complete
     .text start:0x02240574 end:0x0224068c
 
+src/overlay020/func_ov020_0224068c.c:
+    complete
+    .text start:0x0224068c end:0x022408a4
+
 src/overlay020/func_ov020_02240ae4.c:
     complete
     .text start:0x02240ae4 end:0x02240cc4
@@ -4400,6 +4608,10 @@ src/overlay020/func_ov020_022448b4.c:
 src/overlay020/Ov020_AiCountPriorityMonsterTargets.c:
     complete
     .text start:0x02244a2c end:0x02244aa4
+
+src/overlay020/func_ov020_02244aa4.c:
+    complete
+    .text start:0x02244aa4 end:0x02244cfc
 
 src/overlay020/func_ov020_02244cfc.c:
     complete
@@ -4456,6 +4668,10 @@ src/overlay020/Ov020_AiPickFallbackTributeFromMask.c:
 src/overlay020/Ov020_AiFindFallbackTribute.c:
     complete
     .text start:0x022468d4 end:0x02246904
+
+src/overlay020/Ov020_AiPickPreferredTributeFromMask.c:
+    complete
+    .text start:0x02246a10 end:0x02246a90
 
 src/overlay020/Ov020_AiFindPreferredTribute.c:
     complete
@@ -4556,6 +4772,10 @@ src/overlay020/Ov020_AiRepliesWithRoyalDecree.c:
 src/overlay020/Ov020_AiRepliesWithImperialOrder.c:
     complete
     .text start:0x0224b010 end:0x0224b064
+
+src/overlay020/Ov020_AiRepliesToOpposingCard.c:
+    complete
+    .text start:0x0224b064 end:0x0224b2a4
 
 src/overlay020/Ov020_AiRepliesWithGraverobber.c:
     complete
@@ -4673,6 +4893,10 @@ src/overlay020/func_ov020_0224da28.c:
     complete
     .text start:0x0224da28 end:0x0224dabc
 
+src/overlay020/func_ov020_0224dabc.c:
+    complete
+    .text start:0x0224dabc end:0x0224dcf4
+
 src/overlay020/Ov020_AiGetTargetMask.c:
     complete
     .text start:0x0224e158 end:0x0224e1c8
@@ -4700,6 +4924,10 @@ src/overlay020/func_ov020_0224fc48.c:
 src/overlay020/Ov020_AiChooseRandomFittingTarget.c:
     complete
     .text start:0x0224fc9c end:0x0224fd68
+
+src/overlay020/func_ov020_0224fd68.c:
+    complete
+    .text start:0x0224fd68 end:0x0224ffac
 
 src/overlay020/func_ov020_022503c0.c:
     complete
@@ -5033,6 +5261,14 @@ src/overlay020/func_ov020_022555e8.c:
     complete
     .text start:0x022555e8 end:0x02255680
 
+src/overlay020/func_ov020_02255680.c:
+    complete
+    .text start:0x02255680 end:0x0225589c
+
+src/overlay020/func_ov020_02256660.c:
+    complete
+    .text start:0x02256660 end:0x022568dc
+
 src/overlay020/func_ov020_022568dc.c:
     complete
     .text start:0x022568dc end:0x02256ab0
@@ -5129,9 +5365,21 @@ src/overlay020/Ov020_DrawResultLabel.c:
     complete
     .text start:0x0225ba8c end:0x0225bb3c
 
+src/overlay020/func_ov020_0225cd10.c:
+    complete
+    .text start:0x0225cd10 end:0x0225cf54
+
 src/overlay020/func_ov020_0225ed84.c:
     complete
     .text start:0x0225ed84 end:0x0225ed9c
+
+src/overlay020/func_ov020_02260038.c:
+    complete
+    .text start:0x02260038 end:0x0226023c
+
+src/overlay020/func_ov020_02260674.c:
+    complete
+    .text start:0x02260674 end:0x022608cc
 
 src/overlay020/func_ov020_02261c9c.c:
     complete
@@ -5304,6 +5552,10 @@ src/overlay020/func_ov020_0226ba58.c:
 src/overlay020/func_ov020_0226bb08.c:
     complete
     .text start:0x0226bb08 end:0x0226bbbc
+
+src/overlay020/func_ov020_0226bbbc.c:
+    complete
+    .text start:0x0226bbbc end:0x0226bc6c
 
 src/overlay020/Ov020_HandleSliderTouch.c:
     complete

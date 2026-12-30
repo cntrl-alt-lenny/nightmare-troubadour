@@ -58,6 +58,20 @@ def collect_legacy_sources(config_dir: Path) -> list[Path]:
     return out
 
 
+def shared_with_plain(config_dir: Path, routed: list[Path]) -> str | None:
+    """What is wrong when a plain source has the object name of a routed one, or None."""
+    names = {buggy_and_fixed_suffixes(source)[0]: source for source in routed}
+    for delinks in sorted(config_dir.rglob("delinks.txt")):
+        for tu in parse_delinks_file(delinks)[1]:
+            source = Path(tu["source"])
+            if source.suffix not in (".c", ".cpp", ".s") or _matching_legacy_suffix(source.name):
+                continue
+            if other := names.get(source.with_suffix(".o").as_posix()):
+                return (f"dsd calls both {source.as_posix()} and {other.as_posix()} "
+                        f"{source.with_suffix('.o').as_posix()}: give one of them another name")
+    return None
+
+
 def buggy_and_fixed_suffixes(source: Path) -> tuple[str, str]:
     """For a legacy-routed source, return (buggy_suffix,
     fixed_suffix) — the path-tails that appear in the dsd-emitted
@@ -131,9 +145,13 @@ def patch_objects_text(text: str, sources: list[Path]) -> tuple[str, int]:
         return text, 0
 
     rewrite_map: dict[str, str] = {}
+    origin: dict[str, Path] = {}
     for src in sources:
         buggy, fixed = buggy_and_fixed_suffixes(src)
-        rewrite_map[buggy] = fixed
+        if rewrite_map.setdefault(buggy, fixed) != fixed:
+            raise ValueError(f"dsd calls both {origin[buggy].as_posix()} and {src.as_posix()} {buggy}: "
+                             "give one of them another name")
+        origin[buggy] = src
 
     out_lines: list[str] = []
     changed = 0
@@ -175,7 +193,13 @@ def patch_file(config_dir: Path, objects_path: Path) -> int:
         print(f"error: could not read {objects_path}: {e}", file=sys.stderr)
         return 1
 
-    new_text, changed = patch_objects_text(original, sources)
+    try:
+        if clash := shared_with_plain(config_dir, sources):
+            raise ValueError(clash)
+        new_text, changed = patch_objects_text(original, sources)
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
     if changed == 0:
         return 0
 

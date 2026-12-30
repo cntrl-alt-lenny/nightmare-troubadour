@@ -37,6 +37,7 @@ from parsers import (  # noqa: E402
     DATA_SECTIONS,
     parse_delinks_file,
 )
+import report_inputs  # noqa: E402
 
 # Canvas
 WIDTH = 1200
@@ -417,7 +418,11 @@ def main():
         ROOT / "assets" / f"progress-heatmap-{args.version}.svg"
     )
 
-    if report_path.exists():
+    config_dir = ROOT / "config" / args.version
+    problem = report_inputs.why_not(report_path, ROOT) if report_path.exists() else None
+    if problem:
+        print(f"note: {report_path} {problem} and is not used", file=sys.stderr)
+    if report_path.exists() and not problem:
         with report_path.open("r", encoding="utf-8") as f:
             report = json.load(f)
         source = "report.json"
@@ -425,7 +430,6 @@ def main():
         # CI fallback: no baserom → no `ninja report` → no report.json.
         # Synthesize per-unit data from delinks.txt so the heatmap
         # regenerates meaningfully in CI instead of silently failing.
-        config_dir = ROOT / "config" / args.version
         report = synthesize_report_from_delinks(config_dir)
         if report is None:
             print(
