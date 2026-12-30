@@ -53,6 +53,10 @@ src/overlay005/func_ov005_021bccc0.c:
     complete
     .text start:0x021bccc0 end:0x021bcef0
 
+src/overlay005/func_ov005_021bcef0.c:
+    complete
+    .text start:0x021bcef0 end:0x021bd700
+
 src/overlay005/func_ov005_021bd700.c:
     complete
     .text start:0x021bd700 end:0x021bdb4c

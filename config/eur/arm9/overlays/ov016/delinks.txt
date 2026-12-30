@@ -36,6 +36,10 @@ src/overlay016/func_ov016_0225fa34.c:
     complete
     .text start:0x0225fa34 end:0x0225fdf8
 
+src/overlay016/func_ov016_0225fdf8.c:
+    complete
+    .text start:0x0225fdf8 end:0x022602ac
+
 src/overlay016/func_ov016_022602ac.c:
     complete
     .text start:0x022602ac end:0x02260300

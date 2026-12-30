@@ -844,6 +844,10 @@ src/overlay000/func_ov000_021c0440.c:
     complete
     .text start:0x021c0440 end:0x021c0460
 
+src/overlay000/func_ov000_021c0460.c:
+    complete
+    .text start:0x021c0460 end:0x021c0988
+
 src/overlay000/func_ov000_021c0988.c:
     complete
     .text start:0x021c0988 end:0x021c09a0
