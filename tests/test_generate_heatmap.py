@@ -8,13 +8,19 @@ once that PR merges — it doesn't yet exist on main.
 
 from __future__ import annotations
 
+import contextlib
+import io
+import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
 
+import generate_heatmap  # noqa: E402
 from generate_heatmap import (  # noqa: E402
     _hsl_to_hex,
     as_int,
@@ -228,6 +234,27 @@ class TestRenderSvg(unittest.TestCase):
         svg = render_svg(report, "eur")
         self.assertTrue(svg.startswith("<svg "))
         self.assertTrue(svg.endswith("</svg>"))
+
+
+class TestOldReport(unittest.TestCase):
+    def test_a_report_older_than_the_config_is_not_used(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            delinks = root / "config/eur/arm9/delinks.txt"
+            report = root / "build/eur/report.json"
+            for path, text in ((delinks, "    .text start:0x0 end:0x40 kind:code align:32\n"),
+                               (report, '{"measures": {}, "units": []}')):
+                path.parent.mkdir(parents=True)
+                path.write_text(text, encoding="utf-8")
+            for time, source in ((1000, "(report.json"), (3000, "(delinks.txt fallback")):
+                os.utime(delinks, (time, time))
+                os.utime(report, (2000, 2000))
+                output = io.StringIO()
+                with self.subTest(source), mock.patch.object(generate_heatmap, "ROOT", root), \
+                        mock.patch.object(sys, "argv", ["generate_heatmap.py", "--version", "eur"]), \
+                        contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
+                    generate_heatmap.main()
+                    self.assertIn(source.strip("("), output.getvalue().splitlines()[-1])
 
 
 if __name__ == "__main__":

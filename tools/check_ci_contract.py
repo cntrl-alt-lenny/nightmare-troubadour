@@ -85,6 +85,30 @@ CONTRACT = ROOT / ".github" / "required-checks.txt"
 # required check.
 BLOCKING_FILTERS = ("paths", "paths-ignore", "branches", "branches-ignore")
 
+# What `pull_request` does without `types:`. A check that skips one of these lets a commit pass unseen.
+PR_TYPES = {"opened", "synchronize", "reopened"}
+
+# What the required jobs must run together, each as a whole command of a step that can fail the job.
+# The last word of a group may be followed by more.
+ESSENTIAL = (
+    "ruff check",
+    "npx --yes markdownlint-cli2",
+    "python -m pytest -q tests",
+    "python tools/check_ci_contract.py",
+    "python tools/check_delink_dupes.py",
+    "python tools/fix_delink_suffixes.py",
+    "python tools/check_match_invariants.py",
+    "python tools/check_fake_matches.py",
+    "python tools/check_call_mismatches.py --check --base",
+    "python tools/cross_region_aliases.py --check",
+    "python tools/check_open_relocs.py",
+    "python tools/check_relocs_kept.py --base",
+    "python tools/check_baseline_growth.py --base",
+    "python tools/validate_attempts.py --base",
+)
+# The only conditions a step with an essential command may have: run although an earlier step failed.
+HARMLESS_IF = {"!cancelled()", "always()"}
+
 _MATRIX_REF = re.compile(r"\$\{\{\s*matrix\.([A-Za-z_][A-Za-z0-9_-]*)\s*\}\}")
 _ANY_EXPR = re.compile(r"\$\{\{.*?\}\}")
 
@@ -122,7 +146,51 @@ def _pr_filters(doc: dict) -> tuple[bool, list[str]]:
     body = trig["pull_request"]
     if not isinstance(body, dict):    # None / empty -> unconditional
         return True, []
-    return True, [k for k in BLOCKING_FILTERS if k in body]
+    blocking = [k for k in BLOCKING_FILTERS if k in body]
+    types = body.get("types")
+    if types is not None and not PR_TYPES <= set([types] if isinstance(types, str) else types):
+        blocking.append("types")
+    return True, blocking
+
+
+def _job_conditions(job: dict) -> list[str]:
+    """What can keep a job from running, or its failure from counting. GitHub takes a skipped
+    job for a success."""
+    return [key for key in ("if", "needs", "continue-on-error") if (job or {}).get(key) not in (None, False)]
+
+
+def _commands(job: dict) -> list[str]:
+    """Each shell command of the steps whose failure fails the job."""
+    commands = []
+    for step in (job or {}).get("steps") or []:
+        condition = re.sub(r"^\$\{\{(.*)\}\}$", r"\1", str(step.get("if", "always()")).strip()).strip()
+        if condition not in HARMLESS_IF or step.get("continue-on-error") not in (None, False):
+            continue
+        script = str(step.get("run") or "").replace("\\\n", " ")
+        for line in script.splitlines():
+            line = line.strip()
+            if line.startswith("#"):
+                continue
+            # `a || status=1` counts when the script ends with `exit $status`, any other `||` hides the failure.
+            if "||" in line and not (line.endswith("|| status=1") and script.rstrip().endswith("exit $status")):
+                continue
+            commands += [part.strip() for part in line.split("&&") if not re.search(r";|[^|]\|[^|]", part)]
+    return commands
+
+
+def missing_essentials(required: list[str], docs: dict[str, dict]) -> list[str]:
+    """The ESSENTIAL commands that no required job runs."""
+    commands = [
+        command
+        for doc in docs.values() if _pr_filters(doc) == (True, [])
+        for job_id, job in (doc.get("jobs") or {}).items()
+        if any(context in required for context, _ in _contexts_for_job(job_id, job))
+        for command in _commands(job)
+    ]
+    return [f"NOTHING REQUIRED RUNS: {wanted!r}. Put it back into a step of a required job that can fail, "
+            f"or take it out of ESSENTIAL in tools/check_ci_contract.py with a reason."
+            for wanted in ESSENTIAL
+            if not any(command == wanted or command.startswith((f"{wanted} ", f"{wanted}@")) for command in commands)]
 
 
 def _matrix_combos(job: dict) -> list[dict[str, str]]:
@@ -201,6 +269,7 @@ def resolve_contexts(docs: dict[str, dict]) -> dict[str, list[dict]]:
                     "job": job_id,
                     "unconditional": not filters,
                     "filters": filters,
+                    "conditions": _job_conditions(job),
                     "resolvable": resolvable,
                 })
     return index
@@ -257,6 +326,11 @@ def check(required: list[str], index: dict[str, list[dict]]) -> list[str]:
                     f"conclusion, so any PR outside that filter blocks forever. "
                     f"Fix: remove the filter, or drop this check from the "
                     f"required list (both settings must change together)."
+                )
+            if p["conditions"]:
+                problems.append(
+                    f"REQUIRED JOB MAY NOT RUN OR NOT COUNT: {p['workflow']}:{p['job']} has "
+                    f"{', '.join(p['conditions'])}. A skipped job counts as passed."
                 )
             if not p["resolvable"]:
                 problems.append(
@@ -353,7 +427,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{ctx}\t{p['workflow']}:{p['job']}{flag}")
         return 0
 
-    problems = check(required, index)
+    problems = check(required, index) + missing_essentials(required, docs)
     exit_code = 0
     if problems:
         print(f"Found {len(problems)} CI-contract problem(s):\n")
@@ -362,7 +436,7 @@ def main(argv: list[str] | None = None) -> int:
         exit_code = 1
     else:
         print(f"OK: all {len(required)} required check(s) resolve to a job that "
-              f"runs on every pull request.")
+              f"runs on every pull request, and together they run the {len(ESSENTIAL)} essential commands.")
 
     if args.verify_ruleset:
         ok, msg = verify_ruleset(required)

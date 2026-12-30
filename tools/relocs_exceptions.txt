@@ -1,8 +1,8 @@
 # Relocations of the original that were removed or changed in relocs.txt, one per line, each with its evidence.
 # file<TAB>old line<TAB>new line, or - for none<TAB>reason. Read by tools/check_relocs_kept.py. Each line here
 # lets one relocation go: add one only with evidence from the original code or data, never to make a check pass.
-config/eur/arm9/dtcm/relocs.txt	from:0x027e0280 kind:load to:0x020a01dc module:main	-	number: two neighbouring 16-bit steps of the ADPCM step table (.. 323 357 392 431 476 ..)
-config/eur/arm9/dtcm/relocs.txt	from:0x027e0538 kind:load to:0x020901d9 module:main	-	number: two neighbouring 16-bit steps of the ADPCM step table (.. 323 357 392 431 476 ..)
+config/eur/arm9/dtcm/relocs.txt	from:0x027e0280 kind:load to:0x020a01dc module:main	-	number: two neighbouring values of a 16-bit table of rising steps (.. 323 357 392 431 476 522 ..); probably the ADPCM step table
+config/eur/arm9/dtcm/relocs.txt	from:0x027e0538 kind:load to:0x020901d9 module:main	-	number: two neighbouring values of a 16-bit table of rising steps (.. 323 355 391 430 473 521 ..); probably the ADPCM step table
 config/eur/arm9/overlays/ov015/relocs.txt	from:0x0226a108 kind:load to:0x02080411 module:main	-	number: packed bytes 11 04 08 02, the same in all three games although addresses move
 config/eur/arm9/overlays/ov015/relocs.txt	from:0x0226a110 kind:load to:0x02080411 module:main	-	number: packed bytes 11 04 08 02, the same in all three games although addresses move
 config/eur/arm9/relocs.txt	from:0x02000ad8 kind:load to:0x027e0021 module:dtcm	-	number: memory protection setting written to c6 (base 0x027e0000, size and enable bit), used by the start-up code
