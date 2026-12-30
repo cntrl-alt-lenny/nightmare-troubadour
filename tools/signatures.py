@@ -75,6 +75,7 @@ class Op(NamedTuple):
     a: int = -1  # mov, add: the source; load, store: the base; jump, call: the target
     b: int = 0  # add, const: the number; frame: 1 or -1 times the register `a`; load, store: the offset; push, sp: how far sp moves
     sure: bool = False  # load, store: `a` is certainly the address
+    index: int = -1  # a register that is multiplied by an element's size and added to an address
 
 
 class Site(NamedTuple):
@@ -95,6 +96,7 @@ class Body(NamedTuple):
     lone: dict[int, str]  # assignments that only one call or a return can use: writer -> "return" or "<offset>.<register>"
     deref: frozenset[int]  # roots used as an address: -1..-4 arguments, call results
     odd: str = ""
+    index: frozenset[int] = frozenset()  # roots used as the number of an element: no address, or not always one
 
 
 class Fact(NamedTuple):
@@ -232,7 +234,7 @@ class Decoder:
             size = 8 if ins.mnemonic.startswith(("ldrd", "strd")) else 4
             if b == 13 and size == 4 and not mem.index:
                 return Op("load" if m[0] == "l" else "store", reads=reads, writes=writes, a=13, b=off, **base)
-            return Op("load" if m[0] == "l" else "store", reads=reads, writes=writes, a=b, b=off, sure=sure, **base)
+            return Op("load" if m[0] == "l" else "store", reads=reads, writes=writes, a=b, b=off, sure=sure, index=num[mem.index] if mem.index and o[-1].shift.value else -1, **base)
         if m[:3] in ("ldm", "stm"):
             return Op("load" if m[0] == "l" else "store", reads=reads, writes=writes, a=regs[0], b=0, sure=True, **base)
         if i in (arm.ARM_INS_ADD, arm.ARM_INS_SUB) and not (flags and not thumb) and o[-1].type == arm.ARM_OP_IMM:
@@ -246,7 +248,7 @@ class Decoder:
         if i in (arm.ARM_INS_MOV, arm.ARM_INS_MVN) and len(o) == 2 and o[1].type == arm.ARM_OP_IMM:
             return Op("const", writes=(regs[0],), flags=flags, b=(o[1].imm if i == arm.ARM_INS_MOV else ~o[1].imm) & 0xFFFFFFFF, **base)
         if i == arm.ARM_INS_ADD and len(o) == 3 and o[2].type == arm.ARM_OP_REG and o[2].shift.value and not flags:
-            return Op("add", reads=reads, writes=writes, a=regs[1], b=1 << 20, **base)  # base + (index << n)
+            return Op("add", reads=reads, writes=writes, a=regs[1], b=1 << 20, index=regs[2], **base)  # base + (index << n)
         if i == arm.ARM_INS_MOV and len(o) == 2 and o[1].type == arm.ARM_OP_REG and not o[1].shift.value:
             return Op("mov", reads=(regs[1],), writes=(regs[0],), flags=flags, a=regs[1], **base)
         if i == arm.ARM_INS_BIC and o[-1].type == arm.ARM_OP_IMM and o[-1].imm == 3 and not flags:
@@ -285,7 +287,7 @@ def analyse(g: match.Game, f: match.Func, d: Decoder) -> Body:
     sites: dict[int, Site] = {}
     returns: dict[int, tuple[dict, dict]] = {}
     seen_reads: dict[int, set[int]] = collections.defaultdict(set)  # writer -> where it is read
-    local, deref, stack, dots = set(), set(), 0, 0
+    local, deref, index, stack, dots = set(), set(), set(), 0, 0
     singles: dict[int, int] = {}  # writer -> its register, for assignments of one register
     numbers: dict[int, int] = {}  # writer -> the constant it writes
     lr_set: dict[int, int] = {}
@@ -461,6 +463,8 @@ def analyse(g: match.Game, f: match.Func, d: Decoder) -> Body:
                     write(state, c, r, -1 - r if r > 3 else me, {-1 - r if r > 3 else -15 if f.thumb else None: c})
                 at = nxt
             else:
+                if op.index >= 0:
+                    index.update(x for x in roots(state, c, op.index) if x is not None)
                 address = op.a if k in ("load", "store") else -1
                 for r in op.reads:
                     if r != 15 and not (r == 13 or r == address and op.sure):
@@ -523,7 +527,7 @@ def analyse(g: match.Game, f: match.Func, d: Decoder) -> Body:
     if dots:
         local, stack = {r for r in local if r < dots}, 0
     return Body(frozenset(local), stack, dots, tuple(sites[a] for a in sorted(sites)), tuple(returns.values()),
-                frozenset(w for w in seen_reads if w >= 0 and w % 4 in (R0, R1)), lone, frozenset(deref), "; ".join(sorted(odd)))
+                frozenset(w for w in seen_reads if w >= 0 and w % 4 in (R0, R1)), lone, frozenset(deref), "; ".join(sorted(odd)), frozenset(index))
 
 
 # ---- all functions together ----
@@ -571,8 +575,9 @@ def _solve(bodies: dict[str, Body], extra: dict[str, dict[int, str]], fill: bool
             for caller, s in callers[n]:
                 came(caller, s.args[r], r, f"r{r} reaches {n}, which needs it")
         else:
-            for held in bodies[n].returns:  # r1 as it came is no upper half of anything
-                came(n, {k: m for k, m in held[r].items() if not (r and k[0] < 0)}, r, f"returns r{r}, which a caller uses")
+            untouched = not r and (fill or all(w == -1 for held in bodies[n].returns for w, _ in held[0]))
+            for held in bodies[n].returns:  # r1 as it came is no upper half of anything, and r0 only if every way out leaves it
+                came(n, {k: m for k, m in held[r].items() if k[0] >= 0 or untouched}, r, f"returns r{r}, which a caller uses")
             for s in bodies[n].sites:
                 if s.tail and s.callee in bodies:
                     todo.append(("use", s.callee, r, f"{n} ends in it"))
@@ -681,7 +686,7 @@ def solve(bodies: dict[str, Body]) -> tuple[dict[str, Fact], dict[str, list[str]
 
 def _pointers(bodies: dict[str, Body], facts: dict[str, Fact]) -> tuple[dict[str, dict[int, str]], dict[str, str]]:
     """Arguments and results that somebody uses as an address, passed on unchanged or with a number added; with the reason."""
-    args: dict[str, dict[int, str]] = {n: {-1 - x: "is an address here" for x in b.deref if -4 <= x < 0} for n, b in bodies.items()}
+    args: dict[str, dict[int, str]] = {n: {-1 - x: "is an address here" for x in b.deref - b.index if -4 <= x < 0} for n, b in bodies.items()}
     results: dict[str, str] = {}
     changed = True
     while changed:
@@ -698,12 +703,12 @@ def _pointers(bodies: dict[str, Body], facts: dict[str, Fact]) -> tuple[dict[str
                 if s.tail and s.callee in bodies and n in results and s.callee not in results:
                     results[s.callee], changed = f"{n} returns it", True
             if n in results:
-                for root in back:
+                for root in back if len(back) == 1 else back - {-1}:  # an argument left in r0 on one way out may be an accident
                     roots.setdefault(root, f"{n} returns it")
             if n not in results and back <= {DATA, HARDWARE} and back:
                 results[n], changed = "the address of something named", True
             for root, why in roots.items():
-                if root in (None, DATA, HARDWARE):
+                if root in (None, DATA, HARDWARE) or root in b.index:
                     continue
                 if -4 <= root < 0:
                     if -1 - root not in args[n]:

@@ -2159,7 +2159,7 @@ Sound_LoadBankWaveArchives	3	value	proven proven	p1 max=3
 Sound_LoadGroup	3	value	proven proven	p1 max=3
 Sound_LoadSequence	3	value	proven proven	p1 max=3
 Sound_LoadSequenceArchive	3	value	proven proven	max=3
-Sound_PlayEffect	4	value	proven proven	p1
+Sound_PlayEffect	4	value	proven proven	
 Sound_ReadStreamPcm	3	value	proven proven	p1
 Sound_ResetStreamBlockFill	1	void	proven likely	p1 max=1
 Sound_StepLinearRamp	1	value	proven proven	p1 max=1
@@ -2485,10 +2485,10 @@ func_020074b8	0	?	likely unknown	max=1
 func_02007564	2	?	proven unknown	max=2
 func_020075e4	0	?	likely unknown	max=2
 func_02007610	0	value	likely proven	max=1
-func_0200761c	2	void	proven likely	p1 max=2
-func_02007690	2	void	proven likely	p1 max=2
-func_02007704	1	value	proven proven	p1 max=1
-func_02007720	1	value	proven proven	p1 rp
+func_0200761c	2	void	proven likely	max=2
+func_02007690	2	void	proven likely	max=2
+func_02007704	1	value	proven proven	max=1
+func_02007720	1	value	proven proven	rp
 func_02007754	0	value	likely proven	max=2
 func_020077cc	2	value	proven proven	
 func_02007944	2	value	proven proven	p2 max=2
@@ -2496,7 +2496,7 @@ func_02007aa4	3	value	proven proven	p3 max=3
 func_02007b34	2	value	proven proven	p2 max=2
 func_02007cc0	1	value	proven proven	
 func_02007cd0	2	value	proven proven	max=2
-func_02007d04	1	value	proven proven	p1 max=2
+func_02007d04	1	value	proven proven	max=2
 func_02007e48	0	?	likely unknown	max=1
 func_02007e64	0	void	likely likely	max=1
 func_02007ef8	0	value	likely proven	max=1
@@ -2516,7 +2516,7 @@ func_020091e4	0	?	likely unknown	max=1
 func_02009238	?	value	unknown proven	
 func_02009240	?	value	unknown proven	
 func_02009e54	0	?	likely unknown	max=1
-func_02009e84	1	?	proven unknown	p1 max=3
+func_02009e84	1	?	proven unknown	max=3
 func_02009f3c	0	value	likely proven	max=1
 func_02009f6c	0	void	likely likely	max=3
 func_02009fb4	0	value	likely proven	
@@ -2594,7 +2594,7 @@ func_02010e7c	?	value	unknown proven
 func_020119d4	?	value	unknown proven	
 func_02011f18	1	?	proven unknown	max=1
 func_02011fa4	2	void	proven likely	
-func_02012000	3	?	proven unknown	p1 max=3
+func_02012000	3	?	proven unknown	max=3
 func_02012060	2	void	proven likely	p2 max=2
 func_020120bc	2	void	proven likely	p2 max=2
 func_02012118	1	value	proven likely	p1 max=1 not-always-set
@@ -2606,7 +2606,7 @@ func_02012c0c	1	value	proven proven	rp max=1
 func_02012c1c	0	value	likely proven	
 func_02012c24	1	value	proven proven	rp max=2
 func_02012c3c	1	value	proven proven	rp max=1
-func_02012c4c	2	value	proven proven	p1 max=2
+func_02012c4c	2	value	proven proven	max=2
 func_02012e1c	1	value	proven proven	max=2
 func_02012ebc	1	value	proven proven	rp max=1
 func_02012ecc	1	value	proven proven	max=1
@@ -2636,7 +2636,7 @@ func_02013834	0	value	likely proven	max=1
 func_02013884	1	value	proven proven	p1 max=2
 func_020138e4	1	value	proven proven	p1 max=1
 func_02013968	0	value	likely proven	max=1
-func_02013984	1	value	proven proven	p1 max=2
+func_02013984	1	value	proven proven	max=2
 func_02013c44	1	value	proven proven	max=1
 func_02013cec	1	?	proven unknown	p1 max=1
 func_02013d9c	1	value	proven proven	p1 max=1
@@ -2718,7 +2718,7 @@ func_020191d8	1	value	proven proven	max=1
 func_02019208	1	?	proven unknown	max=1
 func_02019240	0	?	likely unknown	max=1
 func_020192dc	0	value	likely proven	rp max=1
-func_020192f8	0	value	likely proven	rp
+func_020192f8	0	value	likely proven	
 func_02019394	0	?	likely unknown	max=1
 func_02019818	1	value	proven proven	max=2
 func_02019840	2	?	proven unknown	max=2
@@ -2958,33 +2958,33 @@ func_0202ca10	3	value	proven proven	p1 max=3
 func_0202cae4	2	void	proven likely	p1 max=2
 func_0202cb04	1	?	proven unknown	max=1
 func_0202cb2c	2	value	proven proven	max=2
-func_0202cbe8	5	value	proven proven	p1
+func_0202cbe8	5	value	proven proven	
 func_0202ce40	5	value	proven proven	p1
-func_0202cf1c	2	?	proven unknown	p1 max=2
-func_0202cf30	2	?	proven unknown	p1 max=2
-func_0202cf40	3	value	proven proven	p1
-func_0202cfdc	2	value	proven proven	p1 max=2
-func_0202d03c	4	value	proven proven	p1
-func_0202d0d4	3	value	proven proven	p1 max=3
-func_0202d1d0	3	value	proven proven	p1 max=3
+func_0202cf1c	2	?	proven unknown	max=2
+func_0202cf30	2	?	proven unknown	max=2
+func_0202cf40	3	value	proven proven	
+func_0202cfdc	2	value	proven proven	max=2
+func_0202d03c	4	value	proven proven	
+func_0202d0d4	3	value	proven proven	max=3
+func_0202d1d0	3	value	proven proven	max=3
 func_0202d28c	1	value	proven proven	p1 max=3
 func_0202d31c	3	void	proven likely	
-func_0202d370	1	value	proven proven	p1 max=1
-func_0202d3b4	1	value	proven proven	p1 rp
-func_0202d420	0	value	likely proven	rp max=1
+func_0202d370	1	value	proven proven	max=1
+func_0202d3b4	1	value	proven proven	rp
+func_0202d420	0	value	likely proven	max=1
 func_0202d460	0	value	likely proven	
 func_0202d4a4	3	value	proven proven	rp max=3
-func_0202d504	5	value	proven proven	p1
-func_0202d7fc	4	?	proven unknown	p1
+func_0202d504	5	value	proven proven	
+func_0202d7fc	4	?	proven unknown	
 func_0202d81c	0	value	likely proven	max=1
 func_0202d85c	0	value	likely proven	max=1
-func_0202d92c	4	value	proven proven	p1 rp
+func_0202d92c	4	value	proven proven	rp
 func_0202dcc4	2	void	proven likely	p1 max=2
 func_0202ddd8	4	value	proven proven	
 func_0202dfbc	1	value	proven proven	max=1
 func_0202e118	2	?	proven unknown	p1 max=2
 func_0202e1b4	2	value	proven proven	max=2
-func_0202e214	2	value	proven proven	p1 max=2
+func_0202e214	2	value	proven proven	max=2
 func_0202e33c	2	void	proven likely	p1 max=2
 func_0202e5a4	2	void	proven likely	p1 max=2
 func_0202e5cc	2	void	proven likely	p1
@@ -2993,7 +2993,7 @@ func_0202e818	0	?	likely unknown
 func_0202efdc	2	value	proven proven	p1 max=3
 func_0202f06c	?	?	unknown unknown	
 func_0202f0ac	5	value	proven proven	p1 p2
-func_0202f68c	1	value	proven proven	p1
+func_0202f68c	1	value	proven proven	
 func_0202f708	4	value	proven proven	p1
 func_0202f798	1	void	proven likely	p1 max=1
 func_0202f898	1	void	proven likely	p1 max=1
@@ -3001,9 +3001,9 @@ func_0202f9cc	1	?	proven unknown	p1 max=1
 func_0202fa40	1	?	proven unknown	p1 max=1
 func_0202fa88	1	value	proven proven	rp max=1
 func_0202faec	2	value	proven proven	rp max=2
-func_0202fe44	3	value	proven proven	p1 max=3
-func_0202fe50	2	value	proven proven	p1 max=2
-func_0202fe60	3	value	proven proven	p1
+func_0202fe44	3	value	proven proven	max=3
+func_0202fe50	2	value	proven proven	max=2
+func_0202fe60	3	value	proven proven	
 func_02030040	3	value	proven proven	p1 max=3
 func_02030230	3	void	proven likely	p1 max=3
 func_02030278	0	value	likely proven	
@@ -5688,7 +5688,7 @@ func_ov020_02256434	?	value	unknown proven
 func_ov020_02256660	?	value	unknown proven	
 func_ov020_022568dc	?	value	unknown proven	
 func_ov020_02256b54	?	value	unknown proven	
-func_ov020_02256dcc	0	value	likely proven	rp max=1
+func_ov020_02256dcc	0	value	likely proven	max=1
 func_ov020_02256e00	0	value	likely proven	max=1
 func_ov020_02256e24	1	value	proven proven	p1
 func_ov020_02258cc0	1	?	proven unknown	p1 max=1
