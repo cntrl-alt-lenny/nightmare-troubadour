@@ -9,17 +9,8 @@ typedef struct SoundEntry SoundEntry;
 extern u32 Touch_IsHeld(void);
 extern u32 func_02006590(void);
 extern void Touch_GetPoint(int *x, int *y);
-extern int func_ov003_021b805c(Ov003ScrollBar *bar);
 extern int func_02006498(void);
-extern int func_ov006_021bd510(Ov006_021bb7dc *self);
 extern u32 Touch_IsPressed(void);
-extern int func_ov006_021bcac0(Ov006_021bb7dc *self);
-extern int func_ov006_021bb794(Ov006_021bb7dc *self);
-extern int func_ov006_021bd43c(Ov006_021bb7dc *self, int arg1);
-extern int func_ov006_021bb9bc(Ov006_021bb7dc *self);
-extern int func_ov006_021bc138(Ov006_021bb7dc *self);
-extern int func_ov006_021bba3c(Ov006_021bb7dc *self);
-extern int func_ov006_021bb7dc(Ov006_021bb7dc *self);
 
 int func_ov006_021bd8bc(Ov006_021bb7dc *self) {
     u16 keys;

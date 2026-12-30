@@ -1,3 +1,5 @@
+#include "game/background_load.h"
+#include "game/graphics_file.h"
 #include <nitro/gx_load.h>
 #include <nitro/os_cache.h>
 typedef unsigned char u8;
@@ -6,27 +8,6 @@ typedef short s16;
 typedef unsigned int u32;
 
 #define EXTENDED_SLOT_SIZE 0x2000       /* 16 palettes of 256 colours */
-
-typedef struct {
-    u8 pad0[0x10];
-    s16 paletteOffset;
-    u8 pad12[2];
-    u16 layer : 4;
-    u16 useExtendedPalette : 1;
-    u16 unk14_5 : 11;
-    u8 pad16[2];
-    int unk18_0 : 14;
-    int extendedSlot : 3;
-    int unk18_17 : 15;
-    int paletteBytes;
-} GraphicsLoadRequest;
-
-typedef struct {
-    u32 tag;
-    u32 length;
-    u32 count;
-    u16 colours[1];
-} PaletteBlock;
 
 extern void GX_BeginLoadOBJExtPltt(void);
 extern void Vram_EndSpritePaletteLoad(void);

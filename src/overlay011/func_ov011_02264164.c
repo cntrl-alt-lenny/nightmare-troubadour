@@ -1,3 +1,4 @@
+#include "game/library_objects.h"
 #include "game/ov000_object.h"
 #include "game/ov000_core.h"
 #include <nitro/mi.h>
@@ -6,8 +7,6 @@
 #include "game/save.h"
 #include "game/ov000_shared.h"
 
-typedef struct Model Model;
-
 extern void *func_ov000_021bdbbc(void);
 extern void func_ov000_021bb318(Ov000Object *obj, Ov000Texture *texture);
 extern void func_ov000_021bb6cc(Ov000Object *self, u32 value);
@@ -15,7 +14,6 @@ extern void func_ov011_0226472c(int index, int value);
 extern int func_ov011_0225f2c4(Ov000Object *model, int arg1, int index, int arg3);
 extern void func_ov000_021bb654(Ov000Object *self, int x, int y);
 extern void func_ov000_021bb1e4(Ov000Object *obj, void (*callback)(Ov000Object *));
-extern void func_0203abf4(Model *model, int value);
 extern void func_0203aad4(G3dModel *model, int value);
 extern int func_ov011_02264878(Ov000Button *param);
 extern void func_ov011_02264924(Ov000Object *obj);

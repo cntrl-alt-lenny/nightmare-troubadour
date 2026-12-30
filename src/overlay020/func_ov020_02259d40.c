@@ -6,7 +6,7 @@
 extern int data_ov020_0227d78c[2];
 extern int data_ov020_0227d784[2];
 
-void func_ov020_02259d40(Ov020Point *out, Ov020HandView *hand, int index) {
+Ov020Point func_ov020_02259d40(Ov020HandView *hand, int index) {
     Ov020Point p;
     int spacing, count, localPlayer, player, opponent;
     int lift;
@@ -42,5 +42,5 @@ void func_ov020_02259d40(Ov020Point *out, Ov020HandView *hand, int index) {
     if (gSave.unk4_3) {
         p.x -= 48;
     }
-    *out = p;
+    return p;
 }

@@ -3,8 +3,6 @@
 #include "game/ov020_board.h"
 #include "game/ov020_duel_info.h"
 
-extern void func_ov020_02268c9c(Ov020Point *out, Ov020BoardEntries *board, int player, int area, int index);
-
 void Ov020_UpdateBoardCard(Ov020BoardCard *card) {
     Ov020Point destination, position, out, out0;
 
@@ -34,7 +32,7 @@ void Ov020_UpdateBoardCard(Ov020BoardCard *card) {
                 card->angle = (card->angle - 1 - card->extraRotation) & 31;
             }
         }
-        func_ov020_02268c9c(&out, &data_ov020_02282ec4.entries, card->location.player,
+        out = func_ov020_02268c9c(&data_ov020_02282ec4.entries, card->location.player,
                 card->location.area, card->location.index);
         destination = out;
         card->x = destination.x + card->moveTicks * (card->x - destination.x) / (card->moveTicks + 1);
@@ -44,7 +42,7 @@ void Ov020_UpdateBoardCard(Ov020BoardCard *card) {
         card->flip = card->location.faceUp << 3;
         card->angle = (((card->location.player == (gOv020_DuelInfo.localPlayer ^ 1)) * 2 -
                 card->location.battlePosition) & 3) << 3;
-        func_ov020_02268c9c(&out0, &data_ov020_02282ec4.entries, card->location.player,
+        out0 = func_ov020_02268c9c(&data_ov020_02282ec4.entries, card->location.player,
                 card->location.area, card->location.index);
         position = out0;
         card->x = position.x;

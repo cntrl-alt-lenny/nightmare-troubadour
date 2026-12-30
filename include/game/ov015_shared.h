@@ -254,7 +254,8 @@ typedef struct Ov015_0226b854 {
     u32 unk44_5 : 27;
 } Ov015_0226b854;                   /* 0x48 bytes */
 
-/* The counts at +0x34 also have a separate symbol. */
+/* The counts at +0x34 also have a separate symbol. Declaring the base as a
+ * record changes how the text routines form addresses. */
 extern u8 data_ov015_0226b854[sizeof(Ov015_0226b854)];
 static inline Ov015_0226b854 *Ov015_GetTextTable(void) {
     return (Ov015_0226b854 *)data_ov015_0226b854;

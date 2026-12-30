@@ -1,12 +1,8 @@
+#include "game/ov020_markers.h"
 #include "game/sprite_cell.h"
 #include "nnsys/g2d.h"
 #include "game/ov020_oam.h"
 #include "game/save.h"
-
-typedef struct {
-    char pad0[0x584];
-    int opponentWait;
-} Ov020BoardMarkers;
 
 void func_ov020_02267658(Ov020BoardMarkers *self) {
     Sprite sprite;

@@ -19,4 +19,6 @@ extern u32 Card_GetKind(int id);
 extern u32 Card_GetAttribute(int id);
 extern int Card_GetFrame(int id);
 
+extern u8 func_020275d8(int id);
+
 #endif /* GAME_CARD_DATA_H_ */

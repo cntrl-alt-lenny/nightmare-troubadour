@@ -36,4 +36,7 @@ typedef struct CardFiles {
     u16 *indices;
 } CardFiles;                        /* 0x3c bytes */
 
+extern void func_02027eb8(CardFiles *files);
+extern CardFiles *func_02019aec(void);
+
 #endif

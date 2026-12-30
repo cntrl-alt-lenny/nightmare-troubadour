@@ -1,8 +1,8 @@
+#include <nitro/matrix_types.h>
+#include "game/sprite_load.h"
 #include "game/main_shared.h"
 #include "game/background_load.h"
 #include "game/ov000_core.h"
-#include "game/scene2d.h"
-#include "game/animation_bank.h"
 #include "game/ov015_entry.h"
 #include "game/ov015_shared.h"
 
@@ -13,10 +13,6 @@ typedef unsigned int u32;
 #define ARRAY_COUNT(array) (sizeof(array) / sizeof((array)[0]))
 
 typedef struct CellAnimation CellAnimation;
-
-struct Mtx22 {
-    int m[4];
-};
 
 typedef struct {
     u16 x;
@@ -55,16 +51,12 @@ extern void func_02006d70(void *arg0);
 extern void Ov000_ShowPlanes(int screen, int planes);
 extern void GXS_SetGraphicsMode(unsigned int v);
 extern void SpriteList_MakeMatrix(int scaleX, int scaleY, int angle, int *matrix);
-extern void G2x_SetBGyAffine_(volatile u32 *reg, const struct Mtx22 *mtx, int centerX, int centerY, int scrollX, int scrollY);
 extern void VBlank_SetCallback(void (*callback)(void));
 extern void func_ov000_021bffc4(void);
 extern void func_ov015_02266148(int arg0);
 extern void func_ov015_022651fc(void *arg0);
 extern void Layer_SetSpriteMapping(int layer, int mapping);
 extern void func_0201c2f8(void);
-extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
-    int paletteSize, void **loaded);
 extern void func_ov015_02264d24(void);
 extern void func_ov015_02264a0c(void);
 extern int func_02013010(void);
@@ -157,7 +149,7 @@ int func_ov015_02261b18(void) {
         SpriteFiles files = data_ov015_02269d00;
 
         func_0201c2f8();
-        func_0201bb2c(&data_ov015_0226a4d0, &data_ov015_0226a4d4, data_ov015_0226a4d8, 0x80, 0, 1, files.paths, 0, 0x200, &data_ov015_0226a4e0);
+        func_0201bb2c(&data_ov015_0226a4d0, &data_ov015_0226a4d4, data_ov015_0226a4d8, 0x80, 0, 1, &files, 0, 0x200, &data_ov015_0226a4e0);
     }
     func_ov015_02264d24();
     {

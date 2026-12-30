@@ -1,15 +1,5 @@
+#include "game/object3d.h"
 #include "game/main_shared.h"
-
-typedef struct {
-    int unk0;
-    int unk4;
-    void **curves;
-} MatrixTrack;
-
-typedef struct {
-    int count;
-    MatrixTrack **tracks;
-} MatrixTracks;
 
 extern void func_02007320(void *p);
 extern void NNS_FndFreeToExpHeap(void *heap, void *block);

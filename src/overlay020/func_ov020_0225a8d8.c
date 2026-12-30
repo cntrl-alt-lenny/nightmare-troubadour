@@ -8,11 +8,7 @@
 extern OamManager gOv020_BoardOamManager;
 extern void func_ov020_02258cc0(Ov020BoardCard *card);
 
-/* The base position uses an output pointer. Returning a point adds a copy in the area 10 call. */
 void func_ov020_0225a8d8(Ov020PileView *pile) {
-    Ov020Point position;
-    Sprite icon;
-    Ov020Point result;
     int height, x, y;
 
     if (pile->count == 0) {
@@ -30,8 +26,8 @@ void func_ov020_0225a8d8(Ov020PileView *pile) {
     if (height == 0) {
         return;
     }
-    Ov020_GetPileBasePosition(&result, pile->location.player, pile->location.area);
-    position = result;
+    Ov020Point position = Ov020_GetPileBasePosition(pile->location.player, pile->location.area);
+    Sprite icon;
     x = pile->location.area == 12;
     x ^= pile->location.player == (gOv020_DuelInfo.localPlayer ^ 1);
     height = height - 1 + x * 3;

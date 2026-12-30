@@ -3,13 +3,6 @@
 
 typedef unsigned int u32;
 
-extern int func_ov006_021bc970(Ov006_021bb7dc *self, int show);
-extern int func_ov006_021bc8c0(Ov006_021bb7dc *self);
-extern int func_ov006_021bc7d0(Ov006_021bb7dc *self);
-extern int func_ov006_021bc138(Ov006_021bb7dc *self);
-extern int func_ov006_021bba3c(Ov006_021bb7dc *self);
-extern int func_ov006_021bb9bc(Ov006_021bb7dc *self);
-
 int func_ov006_021be1b0(Ov006_021bb7dc *self) {
     if (self->unkC == 0x3c) {
         func_ov006_021bc970(self, 1);

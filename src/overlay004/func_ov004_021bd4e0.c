@@ -3,8 +3,6 @@
 
 extern char *GameText_Get(int id);
 extern int func_ov004_021bd38c(void *self);
-extern int func_ov004_021bd1dc(Ov004_021bd310 *self, char *text, int arg);
-extern int func_ov004_021bd310(Ov004_021bd310 *self);
 extern int func_ov004_021bd2c4(void *self);
 extern void func_02005be4(void);
 extern void func_02005c1c(int arg);

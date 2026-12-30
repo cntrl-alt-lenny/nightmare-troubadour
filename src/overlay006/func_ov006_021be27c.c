@@ -3,7 +3,6 @@
 #include "game/ov006_shared.h"
 
 extern const u32 data_02092970[];
-extern int func_ov006_021bcac0(Ov006_021bb7dc *self);
 extern int Script_Start(Script *script);
 extern void *Script_FindObject(Script *script, int type, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);

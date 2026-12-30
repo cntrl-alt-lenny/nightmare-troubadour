@@ -8,6 +8,7 @@ extern void *func_02006d98(const char *name, int align);
 extern const char data_ov015_02269f58[];
 
 void func_ov015_02264d24(void) {
+    /* A record symbol changes the loads of the table address here. */
     Ov015_0226b854 *table;
     int i;
 

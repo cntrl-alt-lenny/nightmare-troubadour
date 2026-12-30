@@ -1,12 +1,9 @@
+#include "game/sprite_load.h"
 #include <nnsys/fnd_heap.h>
-#include "game/animation_bank.h"
 #include "game/library_objects.h"
 #include "game/main_shared.h"
-#include "game/scene2d.h"
 #include "game/ov000_shared.h"
 
-extern void *func_0201bf60(G2dCellBank **out, const char *path);
-extern void *func_0201befc(AnimationBank **out, const char *path);
 extern CellAnimation *func_0201bfd4(int arg0);
 extern void DC_StoreAll(void);
 extern void func_02007564(void *arg0, int arg1);

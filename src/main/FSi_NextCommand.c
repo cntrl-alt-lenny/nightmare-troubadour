@@ -1,34 +1,6 @@
 #include <nitro/os_sync.h>
 #include <nitro/fs_inner.h>
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct FSArchive FSArchive;
-typedef struct FsFile FsFile;
-
-struct FsFile {
-    void *unk0;
-    FsFile *next;
-    FSArchive *archive;
-    u32 flags;
-    int command;
-    int result;
-    u16 queue[2];
-    char pad1C[0x24];
-};
-
-typedef int (*FsArchiveProc)(FsFile *file, int command);
-
-struct FSArchive {
-    char pad0[0xe];
-    u16 waitQueue;
-    u32 flags;
-    char pad14[4];
-    FsFile *pendingList;
-    char pad1C[0x2c];
-    FsArchiveProc procHandler;
-    u32 modeBits;
-};
+#include "game/file_system.h"
 
 extern int OS_DisableIrq(void);
 extern int OS_RestoreIrq(int state);
@@ -59,7 +31,7 @@ static inline int is_cancelling(FSArchive *archive) {
 }
 
 static inline int is_suspending(FSArchive *archive) {
-    const u32 *flags = &archive->flags;
+    const volatile unsigned int *flags = &archive->flags;
 
     if (*flags & 0x40) {
         return 1;
@@ -117,12 +89,12 @@ FsFile *FSi_NextCommand(FSArchive *archive) {
             }
             OS_RestoreIrq(irq);
             if (started && (archive->modeBits & 0x200)) {
-                archive->procHandler(file, 9);
+                ((FsArchiveProc *)archive->procHandler)(file, 9);
             }
             irq = OS_DisableIrq();
             file->flags |= 0x40;
             if (is_sync(file) != 0U) {
-                OS_WakeupThread(file->queue);
+                OS_WakeupThread(&file->queue.waiting);
                 OS_RestoreIrq(irq);
                 return 0;
             }
@@ -137,13 +109,13 @@ FsFile *FSi_NextCommand(FSArchive *archive) {
 
             FS_InitFile(&event);
             event.archive = archive;
-            archive->procHandler(&event, 10);
+            ((FsArchiveProc *)archive->procHandler)(&event, 10);
         }
     }
     if (is_suspending(archive) != 0U) {
         archive->flags &= ~0x40;
         archive->flags |= 8;
-        OS_WakeupThread(&archive->waitQueue);
+        OS_WakeupThread(&archive->waitQueue.waiting);
     }
     OS_RestoreIrq(irq);
     return 0;

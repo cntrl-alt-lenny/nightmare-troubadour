@@ -5,14 +5,6 @@
 struct SoundEntry;
 
 extern int func_020202fc(int index, int value);
-extern int func_ov006_021be27c(Ov006_021bb7dc *self);
-extern int func_ov006_021be1b0(Ov006_021bb7dc *self);
-extern int func_ov006_021bb8a8(Ov006_021bb7dc *self);
-extern int func_ov006_021bb7dc(Ov006_021bb7dc *self);
-extern int func_ov006_021bd43c(Ov006_021bb7dc *self, int arg1);
-extern int func_ov006_021bd8bc(Ov006_021bb7dc *self);
-extern int func_ov006_021bd854(Ov006_021bb7dc *self);
-extern int func_ov006_021bd748(Ov006_021bb7dc *self);
 
 int func_ov006_021be41c(Ov006_021bb7dc *self) {
     int flags = Script_GetSharedValue(0);

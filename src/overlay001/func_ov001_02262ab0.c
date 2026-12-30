@@ -1,3 +1,4 @@
+#include <runtime/string.h>
 #include "game/ov000_shared.h"
 #include "game/background_load.h"
 #include "game/ov001_shared.h"
@@ -25,7 +26,6 @@ extern const char data_ov001_022631b4[];
 extern void *func_02006d98(const char *name, int align);
 extern void func_02007320(void *block);
 extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
-extern char *strcat(char *dst, const char *src);
 
 void func_ov001_02262ab0(char *string) {
     GraphicsMapArea area = data_ov001_02262d60;

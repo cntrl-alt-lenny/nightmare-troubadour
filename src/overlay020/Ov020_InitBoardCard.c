@@ -14,7 +14,7 @@ void Ov020_InitBoardCard(Ov020BoardCard *card, int cardId, Ov020BoardLocation *l
     card->flip = card->location.faceUp << 3;
     card->angle = (((card->location.player == (gOv020_DuelInfo.localPlayer ^ 1)) * 2 -
             card->location.battlePosition) & 3) << 3;
-    func_ov020_02268c9c(&out, &data_ov020_02282ec4.entries, card->location.player, card->location.area,
+    out = func_ov020_02268c9c(&data_ov020_02282ec4.entries, card->location.player, card->location.area,
             card->location.index);
     point = out;
     card->x = point.x;

@@ -5,9 +5,6 @@
 
 extern const char data_ov003_021b9aec[];
 extern int sprintf(char *dst, const char *fmt, ...);
-extern int func_ov003_021b7154(Ov003_021bb224 *self);
-extern int func_ov003_021b7794(Ov003_021bb224 *self);
-extern int func_ov003_021b7890(Ov003_021bb224 *self);
 
 int func_ov003_021b7b0c(Ov003_021bb224 *self, int card) {
     char *name;

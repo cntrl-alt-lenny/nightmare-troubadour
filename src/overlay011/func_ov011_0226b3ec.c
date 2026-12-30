@@ -2,15 +2,6 @@
 #include "game/ov011_shared.h"
 #include "game/ov000_shared.h"
 
-typedef struct {
-    Ov000Object unk0;
-    Ov000Texture *unkdc;
-    u32 unke0_0 : 1;
-    u32 unke0_1 : 31;
-} Ov011_0227e0ac;
-
-extern Ov011_0227e0ac data_ov011_0227e0ac[5];
-
 extern unsigned int func_ov000_021bacec(int index);
 typedef void (*DrawText)(TextState *text, const char *string, char *tiles, int x, int y, int size);
 

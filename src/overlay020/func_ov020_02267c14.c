@@ -1,18 +1,5 @@
+#include "game/ov020_markers.h"
 #include "game/ov020_board.h"
-
-typedef union {
-    u16 raw;
-    Ov020BoardLocation location;
-} Ov020Mark;
-
-typedef struct {
-    char pad0[0x596];
-    Ov020Mark marks[5];
-    int markCount;
-    int markFade;
-} Ov020BoardMarkers;
-
-extern void func_ov020_02267cf0(Ov020BoardMarkers *self, int player, int area, int index, int fusion);
 
 void func_ov020_02267c14(Ov020BoardMarkers *self, int player, int area, int index, int fusion) {
     int i;

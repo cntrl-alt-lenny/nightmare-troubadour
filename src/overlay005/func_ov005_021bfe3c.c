@@ -4,10 +4,6 @@
 
 extern const u32 data_0208daf0[];
 
-extern int func_ov005_021bfcd8(Ov005_021c0ef4 *self, int show);
-extern int func_ov003_021b7e18(Ov003_021bb224 *self);
-extern int func_ov003_021b7af0(Ov003_021bb224 *self, int value);
-extern int func_ov003_021b7c5c(Ov003_021bb224 *self);
 extern int func_0201eda0(void);
 
 int func_ov005_021bfe3c(Ov005_021c0ef4 *self) {

@@ -2,6 +2,7 @@
 
 void func_ov015_02264bac(int id) {
     int slot;
+    /* A record symbol changes the loads of the table address here. */
     Ov015_0226b854 *table = Ov015_GetTextTable();
     char *ids = table->unk24;
     u8 *counts = table->unk34;

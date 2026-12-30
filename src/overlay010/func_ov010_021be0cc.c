@@ -12,17 +12,12 @@ extern const u32 data_0208edc0[];
 extern RectTable data_ov010_021bfa60;
 
 extern void func_02007320(void *p);
-extern int func_ov010_021bc54c(Ov010_021bbeb0 *arg0, int show);
-extern int func_ov010_021bc4b0(Ov010_021bbeb0 *arg0);
-extern int func_ov010_021bbeb0(Ov010_021bbeb0 *arg0);
 extern int func_ov010_021bb96c(Ov010_021bbeb0 *arg0);
 extern int func_020202b8(int option, char *value);
 extern int func_ov010_021bf28c(void *self, int value);
 extern int func_ov010_021bf280(void *self, int value);
 extern int func_ov010_021bf274(void *self, int value);
-extern int func_ov010_021bf370(Ov010_021bf204 *self, int value);
 extern int func_ov010_021bf35c(void *self, int value);
-extern int func_ov003_021b8ab4(Ov003ScrollBar *bar);
 
 int func_ov010_021be0cc(Ov010_021bbeb0 *self) {
     void *entries;

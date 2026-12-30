@@ -1,3 +1,4 @@
+#include "game/library_objects.h"
 #include "game/ov011_shared.h"
 #include "game/object3d.h"
 #include "game/ov000_shared.h"
@@ -14,7 +15,6 @@ extern void func_ov011_02263d24(Ov000Object *objs, int arg1, int value, int x, u
 extern int func_ov011_02263ef0(int value);
 extern int func_ov000_021bc7e0(int id, int card);
 extern int func_02027604(int id);
-extern void func_0203abf4(Model *model, int value);
 extern u32 Card_GetAttribute(int id);
 extern u32 Card_GetLevel(int id);
 extern int Card_GetAttack(int id);

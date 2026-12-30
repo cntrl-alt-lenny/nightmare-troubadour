@@ -187,6 +187,9 @@ typedef struct G3dModel {
     unsigned int positionScale, alternatePositionScale;
 } G3dModel;
 
+void func_0203ab1c(G3dModel *model, int value);
+void func_0203abf4(G3dModel *model, int value);
+
 typedef struct {
     unsigned short texDictOffset;  /* to the dictionary of texture names, from here */
     unsigned short plttDictOffset; /* to the dictionary of palette names */

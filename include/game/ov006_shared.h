@@ -96,4 +96,63 @@ extern int func_ov006_021bd00c(Ov006_021bb7dc *self);
 extern int func_ov006_021bcf20(void *self, Ov006_021bd748 *node, Ov006_021bd748 *added, int depth);
 extern Ov006_021bd748 *func_ov006_021bcfac(Ov006_021bb7dc *unusedMenu);
 
+extern int func_ov006_021bb794(Ov006_021bb7dc *self);
+extern int func_ov006_021bba3c(Ov006_021bb7dc *self);
+extern int func_ov006_021bc7d0(Ov006_021bb7dc *self);
+extern int func_ov006_021bc8c0(Ov006_021bb7dc *unused);
+extern int func_ov006_021be79c(Ov006_021c03f4 *self);
+extern int func_ov006_021be8b4(Ov006_021c03f4 *self, int flag);
+extern int func_ov006_021beaf8(Ov006_021c03f4 *self);
+extern int func_ov006_021bf034(Ov006_021c03f4 *self);
+
+extern int func_ov006_021be41c(Ov006_021bb7dc *self);
+
+extern int func_ov006_021bee04(Ov006_021c03f4 *self);
+
+extern int func_ov006_021be6b8(Ov006_021bb7dc *self);
+
+extern int func_ov006_021beffc(Ov006_021c03f4 *self);
+
+extern int func_ov006_021be710(Ov006_021bb7dc *self);
+
+extern int func_ov006_021bc9d8(Ov006_021bb7dc *self, Ov006_021bd748 *node, int store, int depth);
+
+extern int func_ov006_021bca84(Ov006_021bb7dc *self, int arg);
+
+extern int func_ov006_021bed94(Ov006_021c03f4 *self, int arg1);
+
+extern int func_ov006_021bcac0(Ov006_021bb7dc *self);
+
+extern int func_ov006_021bb9bc(Ov006_021bb7dc *self);
+
+extern int func_ov006_021bc138(Ov006_021bb7dc *self);
+
+extern int func_ov006_021bb7dc(Ov006_021bb7dc *self);
+
+extern int func_ov006_021bcc84(Ov006_021bb7dc *self);
+
+extern int func_ov006_021bd510(Ov006_021bb7dc *self);
+
+extern int func_ov006_021bd43c(Ov006_021bb7dc *self, int arg1);
+
+extern int func_ov006_021bc970(Ov006_021bb7dc *arg0, int show);
+
+extern int func_ov006_021be27c(Ov006_021bb7dc *self);
+
+extern int func_ov006_021be1b0(Ov006_021bb7dc *self);
+
+extern int func_ov006_021bb8a8(Ov006_021bb7dc *self);
+
+extern int func_ov006_021bd8bc(Ov006_021bb7dc *self);
+
+extern int func_ov006_021bd854(Ov006_021bb7dc *self);
+
+extern int func_ov006_021bd748(Ov006_021bb7dc *self);
+
+extern int func_ov006_021becec(Ov006_021c03f4 *self);
+
+extern int func_ov006_021beb94(Ov006_021c03f4 *self, int show);
+
+extern int func_ov006_021bebf8(Ov006_021c03f4 *self);
+
 #endif /* GAME_OV006_SHARED_H_ */

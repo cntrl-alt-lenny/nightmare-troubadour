@@ -13,7 +13,7 @@ extern void Wh_SetState(int state);
 extern void Wh_SetError(int code);
 extern void Wh_OnParentPackets(WmEvent *event);
 extern int func_0205427c(WmCallback callback, void *receiveBuffer,
-                         int receiveSize, void *sendBuffer, u16 sendSize, u16 unk14,
+                         u16 receiveSize, void *sendBuffer, u16 sendSize, u16 unk14,
                          u16 unk18, int unk1c, int unk20, int unk24, int unk28);
 
 BOOL func_0201e06c(void) {
@@ -23,7 +23,7 @@ BOOL func_0201e06c(void) {
         return 1;
     }
     Wh_SetState(4);
-    result = func_0205427c(Wh_OnParentPackets, data_02188680, (u16)gWhReceiveBytes,
+    result = func_0205427c(Wh_OnParentPackets, data_02188680, gWhReceiveBytes,
                            gWhSendBuffer, gWhSendBytes, 1, 0, 0, 0, 0, 0);
     if (result == 2) {
         return 1;

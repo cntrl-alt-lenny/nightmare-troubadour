@@ -19,7 +19,6 @@ extern int func_02027984(u32 pack, int *out, int capacity);
 extern int func_020274c8(int cardId);
 extern int sprintf(char *dst, const char *fmt, ...);
 extern int func_020202b8(int option, char *value);
-extern int func_ov003_021b8ab4(Ov003ScrollBar *bar);
 
 static inline void setText(int index, char *name) {
     char *text = data_ov005_021c0b6c[index];

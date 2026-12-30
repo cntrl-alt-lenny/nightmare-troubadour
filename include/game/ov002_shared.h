@@ -25,4 +25,15 @@ typedef struct {
 
 extern Ov002_02261ca4 data_ov002_02261ca4;
 
+typedef struct {
+    const char *unk0[1];
+    const char *unk4[1];
+    const char *unk8[1];
+    char padc[4];
+    int unk10[3];
+    int unk1c[6];
+    void (*unk34)(unsigned short *);
+} Struct_ov002_0225edb4;
+extern Struct_ov002_0225edb4 data_ov002_0225edb4[];
+
 #endif /* GAME_OV002_SHARED_H_ */

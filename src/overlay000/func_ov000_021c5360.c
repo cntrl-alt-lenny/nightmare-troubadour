@@ -9,7 +9,7 @@ extern int func_ov000_021c66a4(void);
 extern void func_ov000_021c693c(void);
 extern int func_ov000_021c6c30(int code);
 extern void func_ov000_021c71f0(int arg0);
-extern char *func_ov000_021c7438(int arg0);
+extern const char *func_ov000_021c7438(int arg0);
 extern int func_ov000_021c7500(int arg0);
 extern void func_ov000_021c7770(Ov000_021c798c *arg0, const char *name);
 
@@ -17,7 +17,7 @@ void func_ov000_021c5360(int key) {
     Ov000_0225dcc4 *state = &data_ov000_0225dcc4;
     int code;
     int index;
-    char *text;
+    const char *text;
     int length;
 
     if (state->unk5c != 3) {
@@ -59,7 +59,7 @@ void func_ov000_021c5360(int key) {
     if (gSave.language == 0) {
         text = func_ov000_021c7438(state->unk5c);
         if (text[index * 2] != 0) {
-            code = (((u8 *)&text[index * 2])[0] << 8) + ((u8 *)&text[index * 2])[1];
+            code = (((const u8 *)&text[index * 2])[0] << 8) + ((const u8 *)&text[index * 2])[1];
         } else {
             code = (data_ov000_0225a58c[0] << 8) + data_ov000_0225a58c[1];
         }
@@ -85,7 +85,7 @@ void func_ov000_021c5360(int key) {
         length = Runtime_GetStringLength(text);
         code = ' ';
         if (index < length) {
-            code = ((u8 *)text)[index];
+            code = ((const u8 *)text)[index];
         }
         if (func_ov000_021c6c30(code) == 0) {
             Sound_PlayEffect(0x46, -1, 0, 1);

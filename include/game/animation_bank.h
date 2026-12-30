@@ -7,8 +7,8 @@
 typedef struct AnimationBank {
     unsigned short count, unk02;
     G2dAnimSequence *sequences;
-    int frames;
-    int contents;
+    G2dAnimFrame *frames;
+    void *contents;
     int unk10;
     int extended; /* zero when there is no extended block */
 } AnimationBank;

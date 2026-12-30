@@ -17,7 +17,7 @@ void OS_SetIrqFunction(unsigned int mask, DtcmIrqHandler callback) {
                 OSi_IrqCallbackTable[index] = callback;
             }
             if (entry) {
-                entry->callback = callback;
+                entry->callback = (IrqCallback)callback;
                 entry->arg = 0;
                 entry->enabled = 1;
             }

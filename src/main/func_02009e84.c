@@ -9,8 +9,8 @@ extern void func_02012000(int duelist, int duelType, int value);
 extern void func_020187f8(int duelist);
 
 void func_02009e84(int duelist) {
-    int value = func_020192dc()->signed2;
-    int duelType = func_020192dc()->signed7;
+    int value = func_020192dc()->unk18_2;
+    int duelType = func_020192dc()->unk18_7;
 
     if (func_02009f3c()) {
         func_02011f18(duelType - 10);

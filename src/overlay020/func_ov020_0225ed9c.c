@@ -1,3 +1,4 @@
+#include "game/scene2d.h"
 #include "game/ov020_dialog.h"
 #include <nitro/mi.h>
 
@@ -26,7 +27,7 @@ void func_ov020_0225ed9c(Ov020Dialog *dialog) {
     Text_InitArea(&data_02093df0, 4, 2);
     i = 0;
     if (count <= 0) return;
-    base = (u8 *)0x6600000;
+    base = (u8 *)SUB_OBJ_TILES;
     dst = base + 0xae00;
     icons = base + 0xde00;
     digits = base + 0xdf00;

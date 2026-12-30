@@ -1,3 +1,4 @@
+#include <runtime/string.h>
 #include "game/ov020_shared.h"
 
 typedef struct {
@@ -7,7 +8,6 @@ typedef struct {
 
 extern Ov020_02276474 *func_ov020_02272c34(void *unused, int id, int allowFallback);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern char *strcat(char *dst, const char *src);
 
 extern const int data_ov020_0227f564[3];
 extern const int data_ov020_0227f570[4];

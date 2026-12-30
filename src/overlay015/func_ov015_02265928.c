@@ -1,3 +1,4 @@
+#include <nitro/matrix_types.h>
 #include <nitro/mi.h>
 #include "game/background_load.h"
 #include "game/ov000_story.h"
@@ -13,10 +14,6 @@ typedef unsigned int u32;
 typedef int s32;
 typedef struct GraphicsFile GraphicsFile;
 
-struct Mtx22 {
-    int m[4];
-};
-
 extern const ScreenRect data_ov015_02269c84;
 extern int data_ov015_0226b984;
 
@@ -31,8 +28,6 @@ extern void Ov000_HidePlanes(int screen, int planes);
 extern void func_ov000_021b7e5c(int screen, int window, ScreenRect rect, int inside, int outside);
 extern void Ov000_UpdateScreens(void);
 extern void SpriteList_MakeMatrix(int scaleX, int scaleY, int angle, int *matrix);
-extern void G2x_SetBGyAffine_(volatile unsigned int *reg, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
-                              s32 scrollX, s32 scrollY);
 extern void func_ov000_021b7df8(int screen, int mask);
 extern void func_ov000_021b7c9c(int screen, int first, int second);
 extern void func_ov015_02265fd0(int value, int y);

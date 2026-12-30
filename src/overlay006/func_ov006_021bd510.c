@@ -8,11 +8,6 @@ typedef struct SoundEntry SoundEntry;
 
 extern Ov006_021bf234 data_ov006_021bf704[192];
 
-extern int func_ov006_021bcac0(Ov006_021bb7dc *self);
-extern int func_ov006_021bb9bc(Ov006_021bb7dc *self);
-extern int func_ov006_021bc138(Ov006_021bb7dc *self);
-extern int func_ov006_021bba3c(Ov006_021bb7dc *self);
-extern int func_ov006_021bb7dc(Ov006_021bb7dc *self);
 extern char *func_02026d90(int id);
 extern char *func_02026d68(int index);
 

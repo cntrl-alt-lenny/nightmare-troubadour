@@ -4,7 +4,6 @@
 extern u32 data_02067c84;
 extern u32 data_02093e54;
 
-extern int func_ov008_021b6be8(Ov008_021b6980 *);
 extern int func_ov008_021b6be0(void *self);
 extern void func_0200b2dc(void);
 extern void func_0200aec4(void);

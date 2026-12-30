@@ -11,14 +11,7 @@
 typedef struct CellAnimation CellAnimation;
 
 typedef struct {
-    const char *unk0;
-    const char *unk4;
-    const char *unk8;
-    const char *unkc;
-} FileNames;
-
-typedef struct {
-    FileNames unk0[3];
+    SpriteFiles unk0[3];
 } FileNameTable;
 
 extern const FileNameTable data_ov018_02260210;
@@ -39,11 +32,10 @@ extern CardFiles data_ov018_022603b0;
 extern void Layer_SetSpriteMapping(int layer, int mapping);
 extern void func_0201c2f8(void);
 extern void func_ov018_0225f024(AnimationBank **bank, CellBank **cellBank, CellAnimation **animations, int imageOffset,
-    int paletteOffset, int engine, FileNames *names, int format);
+    int paletteOffset, int engine, SpriteFiles *names, int format);
 extern void *func_02006d98(const char *path, int mode);
 extern int func_0201b798(GraphicsFile *file);
 extern void func_02006d70(void *arg0);
-extern void func_02027eb8(CardFiles *arg0);
 extern void func_02026fd4(int arg0);
 extern void func_02005c1c(int arg);
 extern void func_02007564(void *arg0, int arg1);

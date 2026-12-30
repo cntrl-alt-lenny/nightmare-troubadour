@@ -136,7 +136,7 @@ void func_ov020_02261258(Ov020Dialog *d, int mode, char *text, u32 arg)
         load.map = -1;
         load.layer = 7;
         load.tileOffset = 0xa040;
-        load.extendedSlot = 7;
+        load.extendedSlot = -1;
         load.paletteOffset = 0x400;
         load.useExtendedPalette = 1;
         GraphicsLoad_Run(&load);

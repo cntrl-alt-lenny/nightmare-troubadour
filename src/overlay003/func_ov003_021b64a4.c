@@ -3,7 +3,6 @@
 extern char data_ov003_021ba710[];
 
 extern int func_ov003_021b6f30(void **handle);
-extern int func_ov003_021b7e18(Ov003_021bb224 *);
 extern int func_0201f2cc(void);
 extern void func_02027bd4(void);
 extern void func_02005be4(void);

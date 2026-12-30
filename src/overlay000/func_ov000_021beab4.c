@@ -54,7 +54,7 @@ void func_ov000_021beab4(int picture, int variant, int partOfDay) {
     load.tileOffset = 0;
     load.paletteOffset = 0;
     load.useExtendedPalette = 1;
-    load.extendedSlot = 7;
+    load.extendedSlot = -1;
     GraphicsLoad_Run(&load);
     background->unk0 = load.file;
     REG_DB_BG0CNT = (REG_DB_BG0CNT & ~3) | 2;
@@ -72,7 +72,7 @@ void func_ov000_021beab4(int picture, int variant, int partOfDay) {
         load.tileOffset = 0;
         load.paletteOffset = 0x200;
         load.useExtendedPalette = 1;
-        load.extendedSlot = 7;
+        load.extendedSlot = -1;
         GraphicsLoad_Run(&load);
         background->unk4 = load.file;
         Ov000_ShowPlanes(1, 2);

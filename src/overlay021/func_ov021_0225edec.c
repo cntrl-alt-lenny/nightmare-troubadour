@@ -41,7 +41,6 @@ extern void GX_SetBankForSubOBJ(int banks);
 extern void GX_SetBankForSubOBJExtPltt(int banks);
 extern void GXS_SetGraphicsMode(unsigned int v);
 extern void Text_SetWidthModeForLanguage(int language);
-extern void func_02027eb8(CardFiles *files);
 extern void func_02026fd4(int unusedLanguage);
 extern void Layer_SetSpriteMapping(int layer, int mapping);
 extern void func_0201c2f8(void);

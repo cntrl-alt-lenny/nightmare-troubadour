@@ -45,4 +45,15 @@ extern int func_ov007_021b7860(Ov007_021b8ecc *self);
 extern int func_ov007_021b7b78(Ov007_021b8ecc *self);
 extern int func_ov007_021b7c38(Ov007_021b8ecc *self);
 
+extern int func_ov007_021b6868(Ov007_021b8e90 *arg0);
+extern int func_ov007_021b6f04(Ov007_021b8ecc *arg0);
+
+extern int func_ov007_021b6c50(Ov007_021b8e90 *unusedState);
+
+extern int func_ov007_021b7b70(Ov007_021b8ecc *unusedState);
+
+extern int func_ov007_021b6d3c(Ov007_021b8e90 *self);
+
+extern int func_ov007_021b7c70(Ov007_021b8ecc *game);
+
 #endif /* GAME_OV007_SHARED_H_ */

@@ -1,13 +1,10 @@
+#include <nitro/matrix_types.h>
 #include "game/ov000_shared.h"
 #include <nitro/vec.h>
 #include "game/ov015_shared.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-
-struct MtxFx33 {
-    int m[9];
-};
 
 typedef struct {
     int unk0;

@@ -73,7 +73,7 @@ void func_ov020_02265370(void) {
     subLoad.map = 0;
     subLoad.tileOffset = 0;
     subLoad.useExtendedPalette = 1;
-    subLoad.extendedSlot = 7;
+    subLoad.extendedSlot = -1;
     subLoad.paletteOffset = 0x200;
     subLoad.file = firstFile;
     GraphicsLoad_Run(&subLoad);
@@ -83,7 +83,7 @@ void func_ov020_02265370(void) {
     subLoad.map = 0;
     subLoad.tileOffset = 0;
     subLoad.useExtendedPalette = 1;
-    subLoad.extendedSlot = 7;
+    subLoad.extendedSlot = -1;
     subLoad.paletteOffset = 0x200;
     subLoad.file = secondFile;
     GraphicsLoad_Run(&subLoad);

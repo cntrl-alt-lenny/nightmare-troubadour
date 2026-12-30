@@ -27,14 +27,11 @@ extern void GXS_SetGraphicsMode(unsigned int v);
 extern void GX_DispOn(void);
 extern void func_02005c1c(int mask);
 extern void Text_SetWidthModeForLanguage(int language);
-extern void func_02027eb8(CardFiles *files);
 extern void func_02027d90(int language);
 extern void func_02026fd4(int unusedLanguage);
 extern void func_02026e80(const char *name);
 extern int func_0201f308(void);
 extern int ScriptPlayer_SetOption(int option, int value);
-extern int func_ov006_021be710(Ov006_021bb7dc *self);
-extern int func_ov006_021bf034(Ov006_021c03f4 *self);
 
 int func_ov006_021bb4e8(void) {
     MI_CpuFillFast(MAIN_OAM, 0xc0, 0x400);

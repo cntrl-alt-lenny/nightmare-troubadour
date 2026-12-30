@@ -19,7 +19,6 @@ typedef struct {
 
 extern char data_ov010_021bfb90[];
 
-extern int func_ov003_021b805c(Ov003ScrollBar *bar);
 extern unsigned int Touch_IsHeld(void);
 extern u32 func_02006590(void);
 extern void Touch_GetPoint(int *x, int *y);
