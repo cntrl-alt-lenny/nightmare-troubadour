@@ -48,7 +48,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HEADER = "func\targs\treturns\tconfidence\tnote"
 ALL = 0xFFFF  # one bit for each of the 16 states of N, Z, C, V
 R0, R1, JUNK = 1, 2, 3  # who wrote a register: 4 * offset of the instruction + 0, or + one of these after a call
-DATA, HARDWARE = -99, -98  # the address of something the game names; of a hardware register
+DATA, HARDWARE, NUMBER = -99, -98, -97  # the address of something the game names or of a local; of a hardware register; no address
 
 
 def _conditions() -> list[int]:
@@ -251,6 +251,8 @@ class Decoder:
             return Op("add", reads=reads, writes=writes, a=regs[1], b=1 << 20, index=regs[2], **base)  # base + (index << n)
         if i == arm.ARM_INS_MOV and len(o) == 2 and o[1].type == arm.ARM_OP_REG and not o[1].shift.value:
             return Op("mov", reads=(regs[1],), writes=(regs[0],), flags=flags, a=regs[1], **base)
+        if i == arm.ARM_INS_MRC:  # capstone calls its register read
+            return Op("plain", writes=tuple(regs[:1]), **base)
         if i == arm.ARM_INS_BIC and o[-1].type == arm.ARM_OP_IMM and o[-1].imm == 3 and not flags:
             return Op("round", reads=reads, writes=writes, **base)
         if i == arm.ARM_INS_EOR and len(regs) == 3 and regs[1] == regs[2]:
@@ -290,6 +292,7 @@ def analyse(g: match.Game, f: match.Func, d: Decoder) -> Body:
     local, deref, index, stack, dots = set(), set(), set(), 0, 0
     singles: dict[int, int] = {}  # writer -> its register, for assignments of one register
     numbers: dict[int, int] = {}  # writer -> the constant it writes
+    walked: set[int] = set()  # writers that only move an address on
     lr_set: dict[int, int] = {}
 
     def name_of(at: int, distance: int) -> str | None:
@@ -486,7 +489,7 @@ def analyse(g: match.Game, f: match.Func, d: Decoder) -> Body:
                 elif k == "add" and op.a < 13:
                     new = roots(state, c, op.a) if op.b >> 24 != 4 else {HARDWARE: c}
                 elif k == "add" and op.a == 13 and sp is not None and op.b < 1 << 20:
-                    slot, new = sp + op.b, {None: c}
+                    slot, new = sp + op.b, {DATA: c}
                     if slot & ~3 in homes and variable_list(nxt, op.writes[0]):
                         dots = homes[slot & ~3] + 1
                     elif slot & ~3 in homes:
@@ -497,11 +500,14 @@ def analyse(g: match.Game, f: match.Func, d: Decoder) -> Body:
                     new = {DATA: c} if not any((m, r.to) in g.at and g.at[m, r.to] in g.funcs for m in r.modules) else {None: c}
                 elif k == "const" or k == "load" and op.a == 15 and 0 <= pool_at(at, op) <= len(code) - 4:
                     numbers[me] = op.b if k == "const" else struct.unpack_from("<I", code, pool_at(at, op))[0]
-                    new = {HARDWARE if numbers[me] >> 24 == 4 else None: c}
+                    new = {HARDWARE if numbers[me] >> 24 == 4 else NUMBER if 0 < numbers[me] < 0x1000000 else None: c}
                 else:
                     new = {None: c}
                 from_hardware = k == "load" and address in range(13) and HARDWARE in roots(state, c, address)  # may be read only to wait
-                if len(op.writes) == 1 and not op.flags and not from_hardware:
+                walks = k == "add" and any(w in walked for w, _ in state[op.a])  # the library's own assembly steps on after `ldm r0!`
+                if address in op.writes:
+                    walked.add(me)
+                elif len(op.writes) == 1 and not op.flags and not from_hardware and not walks:
                     singles[me] = op.writes[0]
                 for r in op.writes:
                     if r < 15:
@@ -687,7 +693,20 @@ def solve(bodies: dict[str, Body]) -> tuple[dict[str, Fact], dict[str, list[str]
 def _pointers(bodies: dict[str, Body], facts: dict[str, Fact]) -> tuple[dict[str, dict[int, str]], dict[str, str]]:
     """Arguments and results that somebody uses as an address, passed on unchanged or with a number added; with the reason."""
     args: dict[str, dict[int, str]] = {n: {-1 - x: "is an address here" for x in b.deref - b.index if -4 <= x < 0} for n, b in bodies.items()}
+    given: dict[tuple[str, int], dict[int, str]] = collections.defaultdict(dict)
+    for n, b in bodies.items():
+        for s in b.sites:
+            for r in range(min(4, facts[s.callee].args) if s.callee in bodies else 0):
+                for _, root in s.args[r]:
+                    given[s.callee, r].setdefault(root, n)
+    for (n, r), by in given.items():  # some arguments are an address for one caller and a number for another
+        passed_on = any(NUMBER in given.get((s.callee, q), ()) for s in bodies[n].sites for q in range(4) if any(root == -1 - r for _, root in s.args[q]))
+        if NUMBER in by:
+            args[n].pop(r, None)
+        elif DATA in by and -1 - r not in bodies[n].index and not passed_on:
+            args[n].setdefault(r, f"{by[DATA]} gives it an address")
     results: dict[str, str] = {}
+    both = {key for key, by in given.items() if NUMBER in by}
     changed = True
     while changed:
         changed = False
@@ -708,10 +727,10 @@ def _pointers(bodies: dict[str, Body], facts: dict[str, Fact]) -> tuple[dict[str
             if n not in results and back <= {DATA, HARDWARE} and back:
                 results[n], changed = "the address of something named", True
             for root, why in roots.items():
-                if root in (None, DATA, HARDWARE) or root in b.index:
+                if root in (None, DATA, HARDWARE, NUMBER) or root in b.index:
                     continue
                 if -4 <= root < 0:
-                    if -1 - root not in args[n]:
+                    if -1 - root not in args[n] and (n, -1 - root) not in both:
                         args[n][-1 - root], changed = why, True
                 elif root >= 0 and root % 4 == R0 and (s := by_at.get(root // 4)) and s.callee in bodies and s.callee not in results:
                     results[s.callee], changed = why, True

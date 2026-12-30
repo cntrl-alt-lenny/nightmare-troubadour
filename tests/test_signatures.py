@@ -60,7 +60,7 @@ def solve(**functions):
 def test_a_wrapper_inherits_arguments_and_result():
     f = solve(leaf=[load(0, 1), 0xE0800002, RET],  # ldr r0, [r1]; add r0, r0, r2
               wrapper=[PUSH, "leaf", POP, RET],
-              caller=[PUSH, number(0, 1), number(1, 2), number(2, 3), "wrapper", compare(0), number(0, 1, 0), number(0, 0, 1), POP, RET])
+              caller=[PUSH, number(0, 1), number(1, 0), number(2, 3), "wrapper", compare(0), number(0, 1, 0), number(0, 0, 1), POP, RET])
     assert (f["wrapper"].args, f["wrapper"].sure_args) == (3, "proven")
     assert (f["wrapper"].returns, f["wrapper"].sure_returns) == ("value", "proven")
     assert f["leaf"].pointers == f["wrapper"].pointers == {2}
@@ -80,7 +80,7 @@ def test_moveq_and_movne_are_one_assignment():
     assert f["caller"].args == 2  # r1 is read, and r0 only below it
     assert "reads r0" not in str(f["caller"])
     one_sided = solve(callee=[load(0, 0), RET],
-                      caller=[PUSH, load(4, 1), compare(4), number(0, 1, 0), "callee", POP, RET])
+                      caller=[PUSH, load(4, 1), compare(4), number(0, 0, 0), "callee", POP, RET])
     assert one_sided["caller"].pointers == {1, 2}
 
 
@@ -111,6 +111,17 @@ def test_stack_arguments_are_counted_above_the_frame():
 def test_a_register_read_after_the_waiting_reads_of_hardware_is_not_a_result():
     f = solve(wait=[0xE3A00301, load(0, 0, 0xB0), RET])  # mov r0, #0x4000000; ldr r0, [r0, #0xb0]
     assert f["wait"].sure_returns != "proven"
+
+
+def test_an_address_for_one_caller_and_a_number_for_another_is_not_called_an_address():
+    callers = {"one": [PUSH, 0xE28D0004, "either", POP, RET], "two": [PUSH, number(0, 7), "either", POP, RET]}  # add r0, sp, #4
+    assert solve(either=[load(0, 0), RET], one=callers["one"])["either"].pointers == {1}
+    assert solve(either=[load(0, 0), RET], **callers)["either"].pointers == frozenset()
+
+
+def test_moving_an_address_on_is_no_result():
+    f = solve(copy=[0xE8B0100C, 0xE2800004, RET])  # ldm r0!, {r2, r3, ip}; add r0, r0, #4
+    assert f["copy"].sure_returns != "proven"
 
 
 def test_the_table_reads_back(tmp_path):

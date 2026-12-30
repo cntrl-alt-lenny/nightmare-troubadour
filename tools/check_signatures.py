@@ -14,8 +14,8 @@ compares with it every definition and every declaration of a function in the sou
   * open list:  empty brackets for a function that takes something.
 
 Only proven facts count, or with --likely the others too. Honest and therefore not reported: a call
-that ignores a result, a parameter that the function gets and never uses, `u32` for an address in the
-functions of LOOSE (memory and cache routines that count with addresses).
+that ignores a result, a parameter that the function gets and never uses, an argument that is
+an address for one caller and a number for another.
 
     python tools/check_signatures.py [--version eur] [--list] [--likely] [FILE ...]
     python tools/check_signatures.py --table    # is signatures.tsv up to date? Needs the unpacked game
@@ -52,11 +52,15 @@ class Shape(NamedTuple):
     def words(self) -> int | None:
         """How many words of arguments; None if one of them has an unknown size."""
         sizes = [WORDS.get(p or "") for p in self.parameters]
-        return None if None in sizes or self.result in ("structure", None) else sum(sizes)
+        return None if None in sizes or self.result is None else sum(sizes) + self.hidden()
+
+    def hidden(self) -> int:
+        """A structure is returned through an address that comes before the arguments."""
+        return int(self.result == "structure")
 
     def position(self, word: int) -> int | None:
         """The parameter that begins at this word (1, 2, ..)."""
-        at = 1
+        at = 1 + self.hidden()
         for i, p in enumerate(self.parameters):
             if at == word:
                 return i
