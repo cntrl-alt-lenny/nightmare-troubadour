@@ -5,9 +5,33 @@
     .data       start:0x021b6e20 end:0x021b6f20 kind:data align:32
     .bss        start:0x021b6f20 end:0x021b6fa0 kind:bss align:32
 
+src/overlay008/func_ov008_021b6420.c:
+    complete
+    .text start:0x021b6420 end:0x021b6488
+
+src/overlay008/func_ov008_021b6980.c:
+    complete
+    .text start:0x021b6980 end:0x021b69e8
+
+src/overlay008/func_ov008_021b69e8.c:
+    complete
+    .text start:0x021b69e8 end:0x021b6ad0
+
+src/overlay008/func_ov008_021b6ad0.c:
+    complete
+    .text start:0x021b6ad0 end:0x021b6b60
+
+src/overlay008/func_ov008_021b6b60.c:
+    complete
+    .text start:0x021b6b60 end:0x021b6be0
+
 src/overlay008/func_ov008_021b6be0.c:
     complete
     .text start:0x021b6be0 end:0x021b6be8
+
+src/overlay008/func_ov008_021b6be8.c:
+    complete
+    .text start:0x021b6be8 end:0x021b6cf4
 
 src/overlay008/func_ov008_021b6cf4.c:
     complete

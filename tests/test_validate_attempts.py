@@ -48,7 +48,7 @@ class Tree(unittest.TestCase):
 
 class TestRows(unittest.TestCase):
     def errors(self, merged=frozenset(), **changes: str) -> str:
-        return "; ".join(va.row_errors(row(**changes), SIZES, merged))
+        return "; ".join(va.row_errors(row(**changes), SIZES, merged, {("main", "0x02000010")}))
 
     def test_good_rows(self) -> None:
         for changes in ({}, {"result": "shipped", "match_pct": "100", "park_class": ""}, {"attempts": ""},
@@ -85,6 +85,40 @@ class TestRows(unittest.TestCase):
             self.assertEqual(self.errors(merged, **piece), "")
         self.assertTrue(self.errors(merged, text_size="16"))
         self.assertTrue(self.errors(merged, text_size="20", result="shipped", match_pct="100"))
+
+
+class TestShippedNeedsASource(Tree):
+    """Nobody can claim a match that is not in the build."""
+
+    def unit(self, source: str, start: int, end: int, status: str = "    complete\n", on_disk: bool = True) -> None:
+        (self.root / "config/eur/arm9/delinks.txt").write_text(
+            "    .text start:0x02000000 end:0x02000100 kind:code align:32\n\n"
+            f"{source}:\n{status}    .text start:{start:#x} end:{end:#x}\n", encoding="utf-8")
+        if on_disk:
+            (self.root / source).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / source).write_text("int f;\n", encoding="utf-8")
+
+    def errors(self) -> list[str]:
+        self.write(row(result="shipped", match_pct="100", park_class=""))
+        return va.audit(self.ledger, self.root)[1]
+
+    def test_no_range_no_source_or_not_all_of_it(self) -> None:
+        self.assertIn("no complete source file", self.errors()[0])
+        for unit in (("libs/gone.c", 0x02000010, 0x02000028, "    complete\n", False),
+                     ("src/main/a.c", 0x02000010, 0x02000028, ""),
+                     ("src/main/a.c", 0x02000010, 0x02000020),
+                     ("src/main/a.c", 0x02000028, 0x02000050)):
+            with self.subTest(unit):
+                self.unit(*unit)
+                self.assertIn("no complete source file", self.errors()[0])
+                with self.assertRaisesRegex(ValueError, "no complete source file"):
+                    record_attempt.record(self.root, "func_02000010", result="shipped")
+
+    def test_a_covered_function(self) -> None:
+        self.unit("src/main/a.c", 0x02000000, 0x02000028)
+        self.assertEqual(self.errors(), [])
+        record_attempt.record(self.root, "func_02000010", result="shipped", brief="r1")
+        self.assertEqual(va.audit(self.ledger, self.root), (2, []))
 
 
 class TestMergedPieces(Tree):
@@ -161,12 +195,12 @@ class TestLedger(Tree):
 
 class TestRecordAttempt(Tree):
     def test_rows_are_filled_from_symbols_and_valid(self) -> None:
-        record_attempt.record(self.root, "func_02000010", result="shipped", brief="r1")
+        record_attempt.record(self.root, "func_02000010", result="parked", percent="75", brief="r1")
         record_attempt.record(self.root, "Named_Second", result="parked", percent="96.4", why="reg-alloc", tries="7")
         record_attempt.record(self.root, "ov003:0x02260000", result="parked", compiler="1.2/sp4")
         self.assertEqual(va.audit(self.ledger, self.root), (3, []))
         first, second, third = va.read_rows(self.ledger)
-        self.assertEqual((first["addr"], first["text_size"], first["match_pct"]), ("0x02000010", "24", "100"))
+        self.assertEqual((first["addr"], first["text_size"], first["match_pct"]), ("0x02000010", "24", "75"))
         self.assertEqual(first["tier"], record_attempt.COMPILERS[".c"])
         self.assertEqual(second["tier"], record_attempt.COMPILERS[".thumb.c"])
         self.assertEqual((third["module"], third["tier"], third["match_pct"]), ("ov003", "1.2/sp4", "unknown"))

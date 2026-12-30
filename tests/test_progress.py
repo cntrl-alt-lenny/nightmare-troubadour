@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import io
+import os
 import sys
 import tempfile
 import unittest
@@ -21,6 +22,7 @@ from pathlib import Path
 _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(_TOOLS))
 
+import report_inputs  # noqa: E402
 import progress as progress_module  # noqa: E402
 from progress import (  # noqa: E402
     CODE_SECTIONS,
@@ -1236,6 +1238,72 @@ class TestFunctionProgress(unittest.TestCase):
             self.assertEqual(json.loads(out.getvalue()), {
                 "total_functions": 8, "named_functions": 6, "without_placeholders": 1,
             })
+
+
+class TestReportInputs(unittest.TestCase):
+    """`ninja report` is no part of the gate, so its file may be about other sources."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        self.report = self.root / "build/eur/report.json"
+        for name, text in (
+            ("config/eur/arm9/delinks.txt", "    .text start:0x0 end:0x40 kind:code align:32\n\n"
+                                            "libs/a.c:\n    complete\n    .text start:0x0 end:0x10\n"),
+            ("config/eur/arm9/symbols.txt", "f kind:function(arm,size=0x10) addr:0x0\n"),
+            ("libs/a.c", '#include "a.h"\nint f(void) { return VALUE; }\n'),
+            ("include/a.h", "#define VALUE 1\n"),
+            ("tools/compilers.py", "FLAGS = 1\n"),
+            ("build/eur/report.json", '{"measures": {"total_code": 999999, "matched_code": 999999}}'),
+        ):
+            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / name).write_text(text, encoding="utf-8")
+        with mock.patch.object(report_inputs, "ROOT", self.root):
+            self.assertEqual(report_inputs.main([str(self.report)]), 0)
+
+    def total(self) -> tuple[int, str]:
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(progress_module, "ROOT", self.root), \
+                mock.patch.object(sys, "argv", ["progress.py", "--version", "eur", "--json"]), \
+                redirect_stdout(out), redirect_stderr(err):
+            self.assertEqual(progress_module.main(), 0)
+        return int(json.loads(out.getvalue())["measures"]["total_code"]), err.getvalue()
+
+    def test_a_report_of_these_files_is_used(self):
+        self.assertEqual(self.total(), (999999, ""))
+        os.utime(self.root / "libs/a.c", (4e9, 4e9))  # a time says nothing
+        self.assertEqual(self.total(), (999999, ""))
+
+    def test_any_changed_input_ends_it(self):
+        """The first one is a header that only a source file names; its time is older than the report."""
+        for name in ("include/a.h", "libs/a.c", "config/eur/arm9/delinks.txt", "config/eur/arm9/symbols.txt",
+                     "tools/compilers.py", "build/eur/report.json"):
+            path = self.root / name
+            before = path.read_bytes()
+            path.write_bytes(before + b"\n")
+            os.utime(path, (1000, 1000))
+            with self.subTest(name):
+                total, note = self.total()
+                self.assertEqual(total, 0x40)
+                self.assertIn("was made from other files", note)
+            path.write_bytes(before)
+        self.assertEqual(self.total()[0], 999999)
+
+    def test_new_and_missing_files_count_too(self):
+        (self.root / "src").mkdir()
+        (self.root / "src/new.h").write_text("", encoding="utf-8")
+        self.assertEqual(self.total()[0], 0x40)
+        (self.root / "src/new.h").unlink()
+        self.assertEqual(self.total()[0], 999999)
+        (self.root / "include/a.h").rename(self.root / "include/b.h")
+        self.assertEqual(self.total()[0], 0x40)
+
+    def test_no_fingerprint_no_report(self):
+        report_inputs.beside(self.report).unlink()
+        total, note = self.total()
+        self.assertEqual(total, 0x40)
+        self.assertIn("has no fingerprint", note)
 
 
 class TestProgressMainFailClosed(unittest.TestCase):

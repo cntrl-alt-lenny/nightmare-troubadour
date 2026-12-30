@@ -3,7 +3,7 @@ typedef struct {
     int unk3c;
     char pad40[0x2c];
     int unk6c;
-    int unk70[1];
+    int unk70[22];
 } Struct_ov000_0225dcc4;
 
 extern Struct_ov000_0225dcc4 data_ov000_0225dcc4;

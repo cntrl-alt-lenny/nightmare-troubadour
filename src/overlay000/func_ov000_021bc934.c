@@ -9,9 +9,11 @@ typedef struct {
 
 typedef struct {
     Entry unk0[0x424];
-    Entry unk1090[0xdc];
-    Entry unk1400[0x3c];
-    Entry unk14F0[1];
+    Entry unk1090[0x6e];
+    Entry unk1248[0x6e];
+    Entry unk1400[0x1e];
+    Entry unk1478[0x1e];
+    Entry unk14F0[7];
 } Unk_0225a858;
 
 extern Unk_0225a858 data_ov000_0225a858;

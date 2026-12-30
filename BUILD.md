@@ -83,8 +83,8 @@ in [`docs/compiler-quirks.md`](docs/compiler-quirks.md).
 
 4. Run `python tools/configure.py eur`, then `python tools/fastmatch.py eur src/main/func_02001234.c`:
    it checks the real file with its entry.
-5. Record it: `python tools/record_attempt.py func_02001234 --result shipped`; or `parked`, with
-   `--pct` and `--why`, when it does not match.
+5. If it does not match, record the try: `python tools/record_attempt.py func_02001234 --result parked`
+   with `--pct` and `--why`. A match needs no record: the source file and its entry say it.
 6. Before a merge: the gate.
 
 ## The gate
@@ -95,17 +95,26 @@ python tools/gate3.py --scope all --log gate.log
 
 It builds all three games at the same time and compares them with the originals. Then it runs these
 checks, and the tests, also at the same time. The last line is `gate3: GATE EXIT 0` when everything
-passed. `--clean` builds everything anew; use it after deleting or moving source files.
+passed. `--clean` first deletes `build/<region>/` and the built ROM, so nothing old can help; use it
+after deleting or moving source files. Without it, a region is not built again when it
+passed before at this same commit, `git status` shows no change now (it does not look at ignored
+files, such as those in `build/`), and the built ROM still has the SHA-1 it had then. Nothing else
+of the earlier build is looked at. The checks and the tests always run.
 
 The same bytes are necessary, not enough. So the gate also demands:
 
 - **The same references** (`check_references.py`): where the original names a function or a variable,
-  ours must name the same one and not write its address as a number.
+  ours must name the same one and not write its address as a number. Each of our functions must have
+  the name that `symbols.txt` has at its address.
 - **No fake matches** (`check_fake_matches.py`): no data written as code, no forced sections or
   registers, no `do { } while (0)`, no `volatile` locals.
-- **Calls that fit** (`check_call_mismatches.py`): each call agrees with the function it calls. What
-  the original really does is explained in
-  [`docs/ledger/call-mismatches.tsv`](docs/ledger/call-mismatches.tsv).
+- **Calls that fit** (`check_call_mismatches.py`), as far as the tool can see. It fails on a call
+  with too few or too many arguments, on a used or returned result of a function that we define as
+  `void`, and on a declaration that gives such a function a result, unless
+  [`docs/ledger/call-mismatches.tsv`](docs/ledger/call-mismatches.tsv) explains it. Other wrong
+  declarations (number or type of the parameters, an empty list, a pointer against a number) do not
+  fail it: only `--list` shows them. It does not see calls through pointers or inside macros, or
+  functions that have no C definition here; the start of the tool lists the rest.
 
 The first two have a list of tolerated findings, a baseline: `tools/reference_baseline.txt` and
 `tools/fake_match_baseline.txt`. Both are empty now and may only shrink. `--prune-baseline` removes

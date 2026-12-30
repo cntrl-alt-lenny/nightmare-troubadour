@@ -1,8 +1,9 @@
 # The attempts ledger
 
-`attempts.tsv` has one row for every function that matched and for every try that did not.
-Rows are only added, at the end, with `python tools/record_attempt.py`; a function may have
-several, because a match can follow a failed try. `python tools/validate_attempts.py` checks
+`attempts.tsv` has a row for every try at a function that did not match. A function that matched
+needs no row: its source file and its range in `delinks.txt` say it. Rows are only added, at the
+end, with `python tools/record_attempt.py`, never changed; a mistake is corrected by another row,
+and a function may have several. `python tools/validate_attempts.py` checks
 them, and with `--base origin/main` also that no earlier row was changed or lost.
 
 | Column | Meaning |
@@ -12,7 +13,7 @@ them, and with `--base origin/main` also that no earlier row was changed or lost
 | `text_size` | Size in bytes, from `symbols.txt`. |
 | `tier` | The compiler that came closest, such as `1.2/sp2p3`. |
 | `shape` | What kind of code it is, in a few words; may be empty. |
-| `result` | `shipped` (it matched), `parked` (it did not) or `not-attempted`. |
+| `result` | `parked` (it did not match), `not-attempted`, or `shipped`: a correction that says it matches after all, accepted only when a complete range with an existing source covers the function. |
 | `match_pct` | Best result in per cent, or `unknown`. `shipped` is always 100. |
 | `park_class` | What kept it from matching; empty for a match. |
 | `park_family` | A wider group for `park_class`; may be empty. |

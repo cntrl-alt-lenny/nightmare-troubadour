@@ -21,7 +21,7 @@ ABS32, PC24 = 2, 1
 
 
 def make_elf(relocs, *, text=b"\0" * 32, local_labels=(), functions=(("func_02000000", 0, 32),),
-             rel=False, before=0) -> bytes:
+             rel=False, before=0, marks=()) -> bytes:
     """A minimal ARM ELF relocatable: .text, .symtab, .strtab, .rel(a).text, .shstrtab.
 
     `before` puts an earlier, separate `.text` of that many bytes in front, as
@@ -29,6 +29,7 @@ def make_elf(relocs, *, text=b"\0" * 32, local_labels=(), functions=(("func_0200
 
     `relocs` is a list of (offset, type, symbol) where symbol is an external
     name, ("local", value) for a label defined in .text, or (name, addend).
+    `marks` are (offset, "$a" | "$t" | "$d") mapping symbols.
     """
     strtab = bytearray(b"\0")
 
@@ -43,6 +44,8 @@ def make_elf(relocs, *, text=b"\0" * 32, local_labels=(), functions=(("func_0200
     for label, value in local_labels:
         index[label] = len(syms)
         syms.append(struct.pack("<IIIBBH", s(label), value, 0, 1, 0, 1))
+    for value, kind in marks:
+        syms.append(struct.pack("<IIIBBH", s(kind), value, 0, 2, 0, 1))  # a function, as mwccarm writes them
     for name, value, size in functions:
         index[name] = len(syms)
         syms.append(struct.pack("<IIIBBH", s(name), value, size, 0x12, 0, 1))
@@ -159,6 +162,10 @@ class _TreeCase(unittest.TestCase):
             ".text start:0x02000000 end:0x02100000 kind:code align:32\n\n"
             "src/main/func_02000000.c:\n    complete\n"
             "    .text start:0x02000000 end:0x02000020\n", encoding="utf-8")
+        (root / "config/eur/arm9/symbols.txt").write_text(
+            "func_02000000 kind:function(arm,size=0x20) addr:0x02000000\n", encoding="utf-8")
+        (root / "src/main").mkdir(parents=True)
+        (root / "src/main/func_02000000.c").write_text("int f;\n", encoding="utf-8")
         for path, data in (("build/eur/delinks/src/main/func_02000000.o", original),
                            ("build/eur/src/main/func_02000000.o", built)):
             (root / path).parent.mkdir(parents=True, exist_ok=True)
@@ -234,6 +241,35 @@ class TestMain(_TreeCase):
         code, out = self._main("--version", "usa", "--root", str(root))
         self.assertEqual(code, 2)
         self.assertIn("build the region first", out)
+
+    def test_an_object_without_its_source_proves_nothing(self):
+        root = self._tree(make_elf([]), make_elf([]))
+        self.assertEqual(self._main("--version", "eur", "--root", str(root))[0], 0)
+        (root / "src/main/func_02000000.c").unlink()
+        code, out = self._main("--version", "eur", "--root", str(root))
+        self.assertEqual(code, 2)
+        self.assertIn("src/main/func_02000000.c: delinks.txt names it, but the source is missing", out)
+
+    def test_function_names_are_those_of_symbols_txt(self):
+        one = ("func_02000000", 0, 32)
+        for functions, message in (
+            ([("another", 0, 32)], "0x02000000 the build has another, symbols.txt func_02000000"),
+            ([("func_02000000", 4, 28)], "0x02000004 the build has func_02000000, symbols.txt no function"),
+            ([one, ("helper", 16, 16)], "0x02000010 the build has helper, symbols.txt no function"),
+            ([], "0x02000000 the build has no function, symbols.txt func_02000000"),
+        ):
+            with self.subTest(message):
+                # The original object has the same functions: only symbols.txt tells the difference.
+                root = self._tree(make_elf([], functions=functions), make_elf([], functions=functions))
+                code, out = self._main("--version", "eur", "--root", str(root))
+                self.assertEqual(code, 1, out)
+                self.assertIn(message, out)
+        thumb = self._tree(make_elf([]), make_elf([], functions=[("func_02000000", 1, 31)]))
+        self.assertEqual(self._main("--version", "eur", "--root", str(thumb))[0], 0)
+
+    def test_a_function_in_a_section_the_unit_does_not_have(self):
+        built = cr.ObjectRelocs({}, {".init": [(0, 4, "f")]})
+        self.assertIn(".init", cr.wrong_names([(".text", 0, 4)], {}, built)[0])
 
     def test_missing_built_object_is_an_input_error(self):
         root = self._tree(make_elf([]), make_elf([]))

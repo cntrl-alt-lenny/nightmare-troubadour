@@ -1,0 +1,13 @@
+extern void Touch_GetPoint(int *x, int *y);
+extern int func_02006590(void);
+
+int func_ov017_0225ed18(void) {
+    int x;
+    int y;
+
+    Touch_GetPoint(&x, &y);
+    if (func_02006590() != 0 && x > 0xf && x < 0xd7 && y > 0x37 && y < 0xaf) {
+        return (y - 0x37) / 20 + 1;
+    }
+    return 0;
+}

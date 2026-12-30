@@ -1,16 +1,8 @@
-typedef struct {
-    char pad0[0x54];
-    void *unk54;
-    int unk58;
-    char pad5c[0x58];
-    unsigned int unkb4_0 : 1;
-    unsigned int unkb4_1 : 1;
-    char padb8[0x24];
-} Obj;
+#include "game/ov000_object.h"
 
-extern void func_ov000_021b9fdc(Obj *obj);
+extern void func_ov000_021b9fdc(Ov000Object *obj);
 
-void func_ov011_0226a174(Obj *objs)
+void func_ov011_0226a174(Ov000Object *objs)
 {
     unsigned int i;
 

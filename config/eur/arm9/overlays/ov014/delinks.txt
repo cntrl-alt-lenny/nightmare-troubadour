@@ -8,6 +8,18 @@ src/overlay014/func_ov014_0225e2c0.c:
     complete
     .text start:0x0225e2c0 end:0x0225e320
 
+src/overlay014/func_ov014_0225e320.c:
+    complete
+    .text start:0x0225e320 end:0x0225e3ec
+
+src/overlay014/func_ov014_0225f048.c:
+    complete
+    .text start:0x0225f048 end:0x0225f25c
+
 src/overlay014/func_ov014_0225f25c.c:
     complete
     .text start:0x0225f25c end:0x0225f278
+
+src/overlay014/func_ov014_0225fc5c.c:
+    complete
+    .text start:0x0225fc5c end:0x0225fca4

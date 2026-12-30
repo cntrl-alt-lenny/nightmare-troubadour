@@ -23,7 +23,9 @@ read the source) and one reads the built objects:
       A `$d` (data) mapping symbol in a code section of a C/C++ unit's built
       object whose words are neither loaded by a pc-relative `ldr`/`add` of
       that section nor relocated. That is a raw word in code however it was
-      spelled. Literal pools and jump tables are referenced, so honest code is
+      spelled. So is a word that the code runs. To know that, every jump of an
+      object with such data must have a form that the compilers use
+      (tools/code_jumps.py); any other is a finding too, at its own offset. Literal pools and jump tables are referenced, so honest code is
       clean: 0 findings over the 7,867 C units of the EUR build.
   section-override
       An explicit section attribute, including a __declspec name from
@@ -64,7 +66,9 @@ Not flagged here, by design:
 
 Known limits: a lexical rule cannot see every macro trick, and the object check
 trusts a pc-relative load to make a word honest, so a `dcd` word that a real
-`ldr` in the same section also happens to load passes. A `$d` word the
+`ldr` in the same section also happens to load passes, unless code runs it.
+A jump to an address that code computed, stored in memory and loaded again
+is not recognised. A `$d` word the
 original also has as data would need the reference check to catch.
 
 Baseline (format 2, `tools/baseline_file.py`): `tools/fake_match_baseline.txt`
@@ -97,6 +101,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import code_jumps  # noqa: E402
 import baseline_file  # noqa: E402
 from check_references import built_units  # noqa: E402
 from parsers import no_source_yet  # noqa: E402
@@ -551,6 +556,10 @@ def scan_tree(root: Path) -> list[Finding]:
 # --- the object check ------------------------------------------------------
 
 SHF_EXECINSTR = 0x4
+SHF_ALLOC = 0x2
+R_ARM_PC24 = 1
+R_ARM_ABS32 = 2
+R_ARM_THM_PC22 = 10
 
 
 class ObjectError(ValueError):
@@ -562,13 +571,43 @@ def _ror(value: int, amount: int) -> int:
     return ((value >> amount) | (value << (32 - amount))) & 0xFFFFFFFF
 
 
+def _strange_targets(buf: bytes, sections: list, symbols: list, spans_of: dict[int, list[tuple[int, int, str]]],
+                     entries: dict[int, set[int]]) -> set[tuple[int, int]]:
+    """(section, offset) of every place in this object's code that a relocation gives and that is no function."""
+    found = set()
+    for s in sections:
+        if s[1] not in (4, 9) or not 0 < s[7] < len(sections) or not sections[s[7]][2] & SHF_ALLOC:
+            continue
+        rela = s[1] == 4
+        for off in range(s[4], s[4] + s[5], 12 if rela else 8):
+            place, info = struct.unpack_from("<II", buf, off)
+            kind = info & 0xFF
+            value, section = symbols[info >> 8]
+            if section not in spans_of:
+                continue
+            if rela:
+                addend, = struct.unpack_from("<i", buf, off + 8)
+            else:
+                addend = 0
+                if kind == R_ARM_ABS32:
+                    addend, = struct.unpack_from("<i", buf, sections[s[7]][4] + place)
+            # The addend of a branch counts from where pc is then: 8 bytes on, in Thumb 4.
+            target = value + addend + {R_ARM_PC24: 8, R_ARM_THM_PC22: 4}.get(kind, 0)
+            if target & ~1 not in entries.get(section, ()):
+                found.add((section, target))
+    return found
+
+
 def data_words_in_code(path: Path) -> list[tuple[str, int]]:
-    """Return (section, offset) of every raw data word in a code section.
+    """Return (section, offset) of every raw data word in a code section, and of every jump
+    of unknown form in an object that has data in its code.
 
     A `$d` mapping symbol marks data in a code section. A word there is
     honest when a pc-relative `ldr` or `add` in the same section loads it (a
     literal pool) or a relocation covers it (a pointer the linker fills in).
-    Anything else is a word somebody wrote into `.text`.
+    Anything else is a word somebody wrote into `.text`. So is a word that runs as an
+    instruction, whether or not something also loads it. What the code does is read by
+    tools/code_jumps.py, which knows the ways of the compilers and calls the rest strange.
     """
     buf = path.read_bytes()
     if buf[:4] != b"\x7fELF" or buf[4] != 1 or buf[5] != 1:
@@ -591,6 +630,8 @@ def data_words_in_code(path: Path) -> list[tuple[str, int]]:
 
     shstr = strtab(shstrndx)
     marks: dict[int, list[tuple[int, str]]] = {}
+    symbols: list[tuple[int, int]] = []
+    entries: dict[int, set[int]] = {}  # where functions begin
     for s in sections:
         if s[1] != 2:  # SHT_SYMTAB
             continue
@@ -598,6 +639,9 @@ def data_words_in_code(path: Path) -> list[tuple[str, int]]:
         for off in range(s[4], s[4] + s[5], 16):
             st_name, st_value, _size, _info, _other, st_shndx = struct.unpack_from("<IIIBBH", buf, off)
             name = cstr(table, st_name)
+            symbols.append((st_value, st_shndx))
+            if _info & 0xF == 2 and not name.startswith("$"):  # STT_FUNC; mwccarm gives its marks this type too
+                entries.setdefault(st_shndx, set()).add(st_value & ~1)
             if name in ("$a", "$t", "$d") and 0 < st_shndx < shnum \
                     and sections[st_shndx][8] & SHF_EXECINSTR:
                 marks.setdefault(st_shndx, []).append((st_value, name))
@@ -609,13 +653,18 @@ def data_words_in_code(path: Path) -> list[tuple[str, int]]:
                 struct.unpack_from("<I", buf, off)[0] for off in range(s[4], s[4] + s[5], size))
 
     bad: list[tuple[str, int]] = []
+    spans_of: dict[int, list[tuple[int, int, str]]] = {}
+    jumps: list[tuple[str, int]] = []
     for index, points in marks.items():
         section = sections[index]
         data = buf[section[4]:section[4] + section[5]]
         points.sort()
         spans = [(start, points[i + 1][0] if i + 1 < len(points) else len(data), kind)
                  for i, (start, kind) in enumerate(points)]
+        spans_of[index] = spans
         loaded: set[int] = set()
+        flow = code_jumps.follow(data, spans, relocated.get(index, set()), entries.get(index, ()))
+        executed = flow.reached
         for start, end, kind in spans:
             if kind == "$a":
                 for off in range(start, end - 3, 4):
@@ -632,12 +681,17 @@ def data_words_in_code(path: Path) -> list[tuple[str, int]]:
                     if half >> 11 in (0x09, 0x14):                  # ldr rd, [pc, #imm8*4] / add rd, pc, #
                         loaded.add(((off + 4) & ~3) + (half & 0xFF) * 4)
         section_name = cstr(shstr, section[0])
+        jumps += [(section_name, off) for off in flow.strange]
         for start, end, kind in spans:
             if kind != "$d":
                 continue
             for off in range(start, end, 4):
-                if off not in loaded and off not in relocated.get(index, ()):
+                if off in executed or (off not in loaded and off not in relocated.get(index, ())):
                     bad.append((section_name, off))
+    jumps += [(cstr(shstr, sections[index][0]), off)
+              for index, off in sorted(_strange_targets(buf, sections, symbols, spans_of, entries))]
+    if any(kind == "$d" and end > start for spans in spans_of.values() for start, end, kind in spans):
+        bad += [jump for jump in jumps if jump not in bad]
     return bad
 
 
@@ -651,6 +705,9 @@ def scan_objects(root: Path, regions: tuple[str, ...]) -> tuple[list[Finding], l
             continue
         for unit in built_units(root, region):
             if not unit.endswith(SUFFIXES):
+                continue
+            if not (root / unit).is_file():
+                problems.append(f"[{region}] {unit}: delinks.txt names it, but the source is missing")
                 continue
             obj = root / "build" / region / Path(unit).with_suffix(".o")
             if not obj.is_file():

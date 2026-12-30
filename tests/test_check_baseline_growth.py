@@ -566,6 +566,18 @@ class TestConfigIsReadStrictly(ConfigCase):
         (self.root / "config/other.tsv").write_text("")
         self.assertEqual(self._run(self.root, V2)[0], 2)
 
+    def test_the_table_of_signatures_is_no_dsd_file(self):
+        self._config()
+        (self.root / "config/eur/signatures.tsv").write_text("func\targs\n")
+        self.assertEqual(self._run(self.root, V2)[0], 0)
+        for name in ("eur/arm9/signatures.tsv", "usa/signatures.tsv", "eur/signatures.txt"):
+            with self.subTest(name=name):                      # only this one place
+                file = self.root / "config" / name
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text("")
+                self.assertEqual(self._run(self.root, V2)[0], 2)
+                file.unlink()
+
     def test_unknown_missing_and_unlisted_files(self):
         self._config()
         for name in ("real.txt", "overlays/ov002/symbols.txt", "overlays/ov002/delinks.txt",

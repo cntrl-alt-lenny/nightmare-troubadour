@@ -582,6 +582,12 @@ def main():
         n.newline()
 
         n.rule(
+            name="report_inputs",
+            command=f"{PYTHON} tools/report_inputs.py $report",
+        )
+        n.newline()
+
+        n.rule(
             name="check_modules",
             command=dsd_command("check modules", DSD_REGION, "--fail"),
         )
@@ -664,6 +670,12 @@ def add_tool_downloads(n: ninja_syntax.Writer):
             variables={"tool": download.tool, "tag": download.tag, "path": download.path},
         )
         n.newline()
+    # What the ROM needs. gate3.py asks for it before it builds several regions at once, so that
+    # no two of them download into the same place.
+    needed = [d.outputs for d in tool_downloads() if d.tool != "objdiff"]
+    n.build(outputs="downloads", rule="phony",
+            inputs=[o for outputs in needed for o in ([outputs] if isinstance(outputs, (str, Path)) else outputs)])
+    n.newline()
 
 
 def add_extract_build(n: ninja_syntax.Writer, project: Project):
@@ -1071,13 +1083,23 @@ def add_objdiff_builds(n: ninja_syntax.Writer, project: Project):
     )
     n.newline()
 
-    n.build(inputs=str(project.objdiff_report()), rule="phony", outputs="report")
+    # Always run: ninja has just made sure that the report is current, whatever file changed.
+    n.build(inputs=[], rule="phony", outputs="always")
+    n.build(
+        inputs=[],
+        implicit=[str(project.objdiff_report()), "tools/report_inputs.py", "always"],
+        rule="report_inputs",
+        outputs=f"{project.objdiff_report()}.inputs",
+        variables={"report": str(project.objdiff_report())},
+    )
+    n.build(inputs=f"{project.objdiff_report()}.inputs", rule="phony", outputs="report")
     n.newline()
 
 
 def add_progress_build(n: ninja_syntax.Writer, project: Project):
     n.build(
         inputs=str(project.objdiff_report()),
+        implicit=[f"{project.objdiff_report()}.inputs"],
         rule="progress",
         outputs="progress",
         variables={"game_version": project.game_version},
@@ -1094,7 +1116,7 @@ def add_heatmap_build(n: ninja_syntax.Writer, project: Project):
     heatmap_path = f"assets/progress-heatmap-{project.game_version}.svg"
     n.build(
         inputs=str(project.objdiff_report()),
-        implicit=["tools/generate_heatmap.py"],
+        implicit=["tools/generate_heatmap.py", f"{project.objdiff_report()}.inputs"],
         rule="heatmap",
         outputs=heatmap_path,
         variables={"game_version": project.game_version},
