@@ -2,8 +2,6 @@
 #include "game/sequence_player.h"
 #include <nnsys/fnd.h>
 
-#include "game/library_objects.h"
-
 extern void EraseSync(void);
 
 /* Dispose blocks in reverse allocation order. Synchronise once if any callback ran. */

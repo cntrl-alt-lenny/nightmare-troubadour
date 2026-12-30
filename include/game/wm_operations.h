@@ -1,9 +1,8 @@
 #ifndef GAME_WM_OPERATIONS_H_
 #define GAME_WM_OPERATIONS_H_
 
-#include "game/wireless_library.h"
-
-/* Control the radio and exchange shared data with other consoles. */
+#include "game/wm_records.h"
+#include "game/wm_sharing.h"
 
 extern int WM_EndScan(WmCallback callback);
 extern unsigned short WM_GetDispersionBeaconPeriod(void);

@@ -1,8 +1,6 @@
 #ifndef GAME_VRAM_RESET_H_
 #define GAME_VRAM_RESET_H_
 
-/* Release video memory banks and return their previous assignment. */
-
 extern int GX_ResetBankForSubBGExtPltt(void);
 extern int GX_ResetBankForSubOBJExtPltt(void);
 extern int Vram_ResetBgBanks(void);

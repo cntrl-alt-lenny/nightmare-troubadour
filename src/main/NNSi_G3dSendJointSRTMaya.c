@@ -1,8 +1,6 @@
 #include "game/model_commands.h"
 #include <nnsys/g3d_ge.h>
 
-#include "game/library_objects.h"
-
 typedef unsigned int u32;
 
 void NNSi_G3dSendJointSRTMaya(G3dJointResult *p) {

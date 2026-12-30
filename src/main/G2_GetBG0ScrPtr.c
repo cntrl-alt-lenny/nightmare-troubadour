@@ -1,3 +1,4 @@
+#include <nitro/g2.h>
 #include "game/scene2d.h"
 
 static inline int GetScrOffset(void) {

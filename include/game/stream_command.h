@@ -2,8 +2,7 @@
 #define GAME_STREAM_COMMAND_H_
 
 typedef struct StreamCommand {
-    char pad00[8];
-    struct SndArcStrmPlayer *player;
+    char unk00[0xc];
 } StreamCommand;
 
 #endif /* GAME_STREAM_COMMAND_H_ */

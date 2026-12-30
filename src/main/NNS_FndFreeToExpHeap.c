@@ -1,18 +1,17 @@
-/* NNS_FndFreeToExpHeap: build a temp record from p - 0x10, add it to the lists at
- * o + 0x24 (RemoveMBlock on the second list, RecycleRegion on the first). */
+/* NNS_FndFreeToExpHeap: takes the block off the list of used ones and gives its region
+ * back to the free ones. */
 #include "game/heap_region.h"
 #include "game/heap_ops.h"
-#include "game/library_objects.h"
 
 extern void GetRegionOfMBlock(HeapRegion *out, FndMBlock *block);
 extern int RecycleRegion(FndMBlockList *list, HeapRegion *region);
 
-void NNS_FndFreeToExpHeap(char *o, int p) {
+void NNS_FndFreeToExpHeap(void *heap, void *block) {
     HeapRegion t;
-    FndExpHeapBody *body = (FndExpHeapBody *)(o + 0x24);
-    FndMBlock *block = (FndMBlock *)p - 1;
+    FndExpHeapBody *body = (FndExpHeapBody *)((char *)heap + 0x24);
+    FndMBlock *head = (FndMBlock *)block - 1;
 
-    GetRegionOfMBlock(&t, block);
-    RemoveMBlock(&body->usedList, block);
+    GetRegionOfMBlock(&t, head);
+    RemoveMBlock(&body->usedList, head);
     RecycleRegion(&body->freeList, &t);
 }

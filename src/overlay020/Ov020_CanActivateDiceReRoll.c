@@ -12,5 +12,5 @@
  */
 
 int Ov020_CanActivateDiceReRoll(Ov020Effect *self) {
-    return func_ov020_021bc208(self->player, PLAYER_EFFECTS, self->id, 2) == 0;
+    return Ov020_SlotHasEffectKind(self->player, PLAYER_EFFECTS, self->id, 2) == 0;
 }

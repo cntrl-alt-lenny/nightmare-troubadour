@@ -10,15 +10,17 @@ extern "C" {
 #endif
 
 /* The thread that runs waits in the queue; NULL is allowed and means no queue. */
-void func_02048614(void *queue);
-void func_020485a0(void *queue);
+void OS_SleepThread(void *queue);
+void OS_WakeupThread(void *queue);
 void OS_WakeupThreadDirect(void *thread);
-void func_020490a0(void *mutex);
+void OS_InitMutex(void *mutex);
 void OS_LockMutex(void *mutex);
 void OS_UnlockMutex(void *mutex);
 /* Bit 0 of flags: wait while the queue is full. Returns 1 when the message was stored. */
+int OS_SendMessage(void *queue, void *message, int flags);
 int OS_ReceiveMessage(void *queue, void *message, int flags);
 /* Returns 0 when the thread is not in the list. */
+int OS_SetThreadPriority(void *thread, int priority);
 void OSi_RescheduleThread(void);
 
 #ifdef __cplusplus

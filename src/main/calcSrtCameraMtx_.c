@@ -3,12 +3,9 @@
 #include "game/model_commands.h"
 #include "game/model_matrices.h"
 
-#include <nitro/fx_mtx.h>
-#include <nitro/types.h>
-
 struct Matrix43;
 extern void MTX_Concat43(struct Matrix43 *left, struct Matrix43 *right, struct Matrix43 *out);
-extern void MTX_ScaleApply43(MtxFx43 *src, MtxFx43 *dst, fx32 x, fx32 y, fx32 z);
+extern void MTX_ScaleApply43(const MtxFx43 *src, MtxFx43 *dst, fx32 x, fx32 y, fx32 z);
 
 void calcSrtCameraMtx_(void) {
     /* the rotation is followed by the translation: together a 4x3 matrix */

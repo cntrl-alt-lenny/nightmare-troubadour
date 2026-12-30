@@ -10,9 +10,9 @@ typedef struct {
     u16 startOK : 1;
 } Ov020Effect;
 
-extern void func_ov020_02238e94(int player, int count);
+extern void Ov020_RequestRandomHandIndexOrRemoval(int player, int count);
 
 int Ov020_StartChooseTwoRandomHandCards(Ov020Effect *effect) {
-    func_ov020_02238e94(effect->player, 2);
+    Ov020_RequestRandomHandIndexOrRemoval(effect->player, 2);
     return 1;
 }

@@ -1,7 +1,6 @@
 #include "game/matrix_ops.h"
 #include "game/runtime_math.h"
 #include <nitro/fx_div.h>
-#include <nitro/fx_mtx.h>
 
 extern void MI_Copy48B(const void *src, void *dst);
 

@@ -1,12 +1,12 @@
 #ifndef GAME_CELL_ANIMATION_H_
 #define GAME_CELL_ANIMATION_H_
 
+#include "game/animation_data.h"
+#include "game/types.h"
 #include "game/g2d_binary_file.h"
 #include "game/library_objects.h"
 #include "game/scene2d.h"
 #include "game/sprite_palette.h"
-
-/* Load sprite resources, step cell animations and control sprite transforms. */
 
 extern void ApplyCurrentAnimResult_(CellAnimation *anim);
 extern u16 CellAnimation_GetFrameCount(CellAnimation *sprite);

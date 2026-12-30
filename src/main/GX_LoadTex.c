@@ -1,5 +1,7 @@
 #include "game/gx_dma.h"
 #include "game/texture_load.h"
+#include <nitro/mi.h>
+#include <nitro/mi_dma.h>
 
 typedef unsigned int u32;
 typedef unsigned char u8;

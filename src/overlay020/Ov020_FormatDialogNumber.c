@@ -1,3 +1,4 @@
+#include "game/dialog_text.h"
 #include "game/ov020_dialog_text.h"
 
 void Ov020_FormatDialogNumber(char *destination, const char *format, int value) {

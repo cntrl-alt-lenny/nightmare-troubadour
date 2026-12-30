@@ -1,3 +1,5 @@
+#include <runtime/string.h>
+
 #define PARENT_MAX 32
 #define PARENT_TIMEOUT 150         /* frames until a parent is forgotten */
 

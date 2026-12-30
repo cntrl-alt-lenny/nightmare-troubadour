@@ -1,5 +1,4 @@
 #include "game/sound_commands.h"
-#include <nitro/snd.h>
 
 /* SND_AllocCommand  returns an address; bit 0 of a: wait until one is free */
 

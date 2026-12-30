@@ -8,7 +8,7 @@ int Card_IsNinja(int id) {
     case CRIMSON_NINJA:
     case STRIKE_NINJA:
     case 5972:
-    case NINJA_GRANDMASTER_SASUKE:
+    case CARD_ID_17DF:
     case 6334:
         return 1;
     default:

@@ -45,10 +45,7 @@ typedef struct Ov020PileView {
 } Ov020PileView;                /* 0x2c */
 
 typedef struct Ov020BoardEntries {
-    Ov020BoardCard field[2][11];
-    Ov020BoardCard extra[2][5]; /* 0x1b8 */
-    Ov020PileView piles[2][4];  /* 0x280 */
-    Ov020HandView hands[2];     /* 0x3e0 */
+    char unk00[0x578];
 } Ov020BoardEntries;
 
 enum { SPRITE_EFFECT_SLOTS = 16, SMALL_CARD_SLOTS = 53, SMALL_CARD_BACK = 0x12800 };
@@ -58,17 +55,11 @@ typedef struct Ov020SpriteEffect {
     int effectId;
 } Ov020SpriteEffect;
 
-/* The whole of gOv020_SpriteEffects: the slots and one word behind them. */
 typedef struct Ov020SpriteEffects {
     Ov020SpriteEffect slots[SPRITE_EFFECT_SLOTS];
     int unk80;
 } Ov020SpriteEffects;
 extern int gOv020_CardRotationAffines[2];
-
-typedef struct Ov020SmallCardCache {
-    int cardIds[SMALL_CARD_SLOTS];
-    int ages[SMALL_CARD_SLOTS];
-} Ov020SmallCardCache;
 
 int Ov020_AreBoardCardsAnimating(Ov020BoardEntries *board);
 void Ov020_ChangeBoardCardPosition(void *board, Ov020BoardLocation *location);
@@ -78,6 +69,7 @@ int Ov020_GetCardAnimationBusyValue(Ov020BoardCard *card);
 void Ov020_InitBoardCard(Ov020BoardCard *card, int cardId, Ov020BoardLocation *location);
 void Ov020_InitHandView(Ov020HandView *hand, int player);
 void Ov020_InitPileView(Ov020PileView *pile, int player, int area);
+void Ov020_InitSpriteEffects(Ov020SpriteEffects *effects);
 int Ov020_IsHandAnimating(Ov020HandView *hand);
 int Ov020_IsHandIndexInView(Ov020HandView *hand, int index);
 int Ov020_IsPileAnimating(Ov020PileView *pile);
@@ -92,5 +84,6 @@ void Ov020_SwapBoardCards(
 void Ov020_UpdateBoardCard(Ov020BoardCard *card);
 void Ov020_UpdateHandView(Ov020HandView *hand);
 void Ov020_UpdatePileView(Ov020PileView *pile);
+void Ov020_UpdateSpriteEffects(Ov020SpriteEffect *slot);
 
 #endif /* GAME_OV020_BOARD_H_ */

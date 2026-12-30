@@ -1,5 +1,4 @@
 #include "game/ov020_battle.h"
-#include "game/ov020_chain.h"
 #include "game/ov020_slot_effects.h"
 
 /* During damage calculation, if this slot attacks or is attacked and has no node of this card with value 0. */

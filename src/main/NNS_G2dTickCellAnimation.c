@@ -1,5 +1,4 @@
 #include "game/cell_animation.h"
-#include "game/scene2d.h"
 struct CellAnimation;
 
 void NNS_G2dTickCellAnimation(CellAnimation *animation, int step) {

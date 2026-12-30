@@ -5,7 +5,7 @@
 
 extern void NNS_G3dGeFlushBuffer(void);
 
-void NNS_G3dGeBufferOP_N(int command, void *parameters, int n) {
+void NNS_G3dGeBufferOP_N(int command, const void *parameters, int n) {
     if (gG3dGeBuffer != 0) {
         if (gNNS_G3dGeIsSendingDL != 0) {
             int idx = gG3dGeBuffer->count;

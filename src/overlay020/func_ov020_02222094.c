@@ -22,7 +22,7 @@ typedef struct {
 } UnkPlayer;
 
 extern UnkCount data_ov020_02281058[];
-extern UnkPlayer data_ov020_0228104c[];
+extern UnkPlayer gOv020_Duel[];
 extern UnkCard data_ov020_0227e068[];
 
 extern int Ov020_IsCardProhibited(int id, int a);
@@ -32,14 +32,14 @@ int func_ov020_02222094(int player, int idx) {
 
     if (i < data_ov020_02281058[player & 1].unk0) {
         do {
-            int id = data_ov020_0228104c[player & 1].unk158[i].unk0_0;
+            int id = gOv020_Duel[player & 1].unk158[i].unk0_0;
             int otherId = data_ov020_0227e068[idx].unk0_0;
 
             if (otherId == id &&!Ov020_IsCardProhibited(id, -1)) {
                 return 1;
             }
             i++;
-        } while (i < data_ov020_0228104c[player & 1].unkC);
+        } while (i < gOv020_Duel[player & 1].unkC);
     }
     return 0;
 }

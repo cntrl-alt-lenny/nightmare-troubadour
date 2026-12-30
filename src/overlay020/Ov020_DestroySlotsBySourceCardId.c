@@ -1,5 +1,5 @@
+#include "game/ov020_areas.h"
 #include "game/ov020_effect.h"
-#include "game/ov020_chain.h"
 #include "game/ov020_leave_field.h"
 
 unsigned int Ov020_DestroySlotsBySourceCardId(int player, int sourceCardId, int mask) {

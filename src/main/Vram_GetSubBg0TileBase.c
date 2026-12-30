@@ -1,3 +1,4 @@
+#include <nitro/g2.h>
 #include "game/scene2d.h"
 
 void *Vram_GetSubBg0TileBase(void) {

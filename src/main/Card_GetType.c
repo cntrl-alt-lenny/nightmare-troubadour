@@ -1,3 +1,4 @@
+#include "game/card_stats.h"
 #include "game/card_data.h"
 
 u32 Card_GetType(int id) {

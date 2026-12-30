@@ -3,9 +3,6 @@
 #include "game/sound_commands.h"
 #include <nitro/os_irq.h>
 #include <nnsys/fnd.h>
-#include "game/library_objects.h"
-
-extern int _u32_div_f(int a, int b);
 
 int NNS_SndStrmSetup(SndStrm *stream, int format, int waveBuffer, int totalBytes,
     int ticksPerSample, int blocksPerBuffer, SndStrmCallback callback, void *arg) {
@@ -17,7 +14,7 @@ int NNS_SndStrmSetup(SndStrm *stream, int format, int waveBuffer, int totalBytes
         NNS_SndStrmStop(stream);
     }
     {
-        int unitsPerBlock = _u32_div_f(totalBytes, stream->channelCount * (blocksPerBuffer << 5));
+        int unitsPerBlock = (unsigned int)totalBytes / (stream->channelCount * (blocksPerBuffer << 5));
         int samples;
 
         stream->bufferSize = (unitsPerBlock * blocksPerBuffer) << 5;
@@ -25,7 +22,7 @@ int NNS_SndStrmSetup(SndStrm *stream, int format, int waveBuffer, int totalBytes
         if (format == 1) {
             samples = (unsigned int)samples >> 1;
         }
-        alarmInterval = _u32_div_f(ticksPerSample * samples, blocksPerBuffer);
+        alarmInterval = (unsigned int)(ticksPerSample * samples) / blocksPerBuffer;
     }
     stream->alarmNo = NNS_SndAllocAlarm();
     if (stream->alarmNo < 0) {

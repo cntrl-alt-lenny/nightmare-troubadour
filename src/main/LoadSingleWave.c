@@ -2,7 +2,6 @@
 #include "game/sound_commands.h"
 #include "game/sound_files.h"
 #include <nitro/os_cache.h>
-#include "game/library_objects.h"
 
 /* Loads one wave of a wave archive. 1 when it is in memory. With a NULL heap a missing wave is not
  * loaded and 0 is returned. */

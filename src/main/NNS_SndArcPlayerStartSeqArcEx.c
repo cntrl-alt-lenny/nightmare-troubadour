@@ -7,10 +7,6 @@
  * NNSi_SndSeqArcGetSeqInfo  a SndSeqArcSeqInfo, or 0
  */
 
-#include "game/library_objects.h"
-
-/* Like NNS_SndArcPlayerStartSeqArc; a negative player group, bank or priority takes the
- * sequence's own. */
 int NNS_SndArcPlayerStartSeqArcEx(SndHandle *handle, int playerGroup, int bankNo, int priority,
     int seqArcNo, int index) {
     unsigned int *arcInfo = NNS_SndArcGetSeqArcInfo(seqArcNo);

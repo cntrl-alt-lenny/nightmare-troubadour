@@ -2,9 +2,8 @@
 #ifndef GAME_OV020_COUNTERS_H_
 #define GAME_OV020_COUNTERS_H_
 
-#include "ov020_effect.h"
-
 int Ov020_CountSpellCountersOf(int player);
+int func_ov020_021bdaa4(int player, int slot);
 /* Return zero for a card without a counter limit. */
 int Ov020_GetSlotSpellCounterCount(int player, int slot);
 

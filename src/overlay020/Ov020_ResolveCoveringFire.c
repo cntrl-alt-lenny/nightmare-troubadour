@@ -1,5 +1,6 @@
+#include "game/ov020_slot_stats.h"
+#include "game/ov020_chain.h"
 #include "game/ov020_battle.h"
-#include "game/ov020_effect_steps.h"
 #include "game/ov020_effects.h"
 
 /* Tries to add the ATK of the targeted monster to that of the attacked one. */

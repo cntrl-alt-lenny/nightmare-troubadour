@@ -1,8 +1,6 @@
 #include "game/sound_commands.h"
 #include <nitro/os_cache.h>
 
-#include "game/library_objects.h"
-
 /* Gives slot `slot` of the bank a wave archive, and moves the slot from the old archive's list of
  * users to the new one's. */
 void SND_AssignWaveArc(SndBank *bank, int slot, SndWaveArc *waveArc) {

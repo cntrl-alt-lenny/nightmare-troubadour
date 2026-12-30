@@ -5,15 +5,13 @@
 
 /* Each sample shifts the press history left. A set bit records the start of a touch. */
 typedef struct {
-    int x, y, previousX, previousY;
-    int startX, startY, releaseX, releaseY;
-    u32 history;
-    int rawHeld;
-    u32 held : 1, pressed : 1, released : 1, pending : 1, : 28;
+    int x, y, unk08, unk0c;
+    int startX, startY, unk18, unk1c;
+    u32 unk20;
+    int unk24;
+    u32 : 1, : 1, : 1, : 1, : 28;
 } TouchState;                       /* 0x2c bytes */
 extern TouchState gTouchState;
-
-#define RECENT_PRESSES 0x3fffffff   /* last 30 samples */
 
 extern void Touch_GetStartPoint(int *x, int *y);
 

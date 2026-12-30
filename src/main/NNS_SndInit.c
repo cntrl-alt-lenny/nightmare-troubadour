@@ -2,7 +2,6 @@
 #include "game/sound_players.h"
 #include "game/sequence_player.h"
 #include "game/sound_commands.h"
-#include "game/library_objects.h"
 #include "game/prototypes.h"
 
 void NNS_SndInit(void) {

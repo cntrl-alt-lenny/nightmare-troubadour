@@ -1,3 +1,4 @@
+#include "game/dialog_text.h"
 #include "game/runtime_data.h"
 #include "game/card_text.h"
 

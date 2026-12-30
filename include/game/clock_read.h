@@ -1,8 +1,6 @@
 #ifndef GAME_CLOCK_READ_H_
 #define GAME_CLOCK_READ_H_
 
-/* Request date and time readings and convert clock values. */
-
 extern int RTC_GetTimeAsync(void *time, void (*callback)(int result, int arg), int arg);
 extern int RTCi_ReadRawTimeAsync(void);
 extern int RtcBCD2HEX(unsigned int bcd);

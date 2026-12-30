@@ -1,5 +1,4 @@
 #include "game/sound_commands.h"
-#include "game/sound_handle.h"
 
 /* Keep an active channel marked as playing while its command is pending. */
 int NNS_SndWaveOutIsPlaying(WaveChannel *output) {

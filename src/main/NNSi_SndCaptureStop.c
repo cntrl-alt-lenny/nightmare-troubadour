@@ -4,9 +4,6 @@
 #include "game/message_queues.h"
 
 #include <nitro/os_sync.h>
-#include <nitro/snd.h>
-
-#include "game/library_objects.h"
 
 /* With an alarm, wait for the stop command and drain queued messages before freeing it. */
 void NNSi_SndCaptureStop(void) {

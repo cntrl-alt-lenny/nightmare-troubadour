@@ -1,5 +1,5 @@
+#include <nitro/g2.h>
 #include "game/card_text.h"
-#include "game/graphics_file.h"
 
 void *Layer_GetTiles(int layer) {
     switch (layer) {

@@ -28,7 +28,9 @@ static inline int has_space(const OamArea *a, u32 needed) {
     return capacity(a) >= needed ? 1u : 0u;
 }
 
-int NNS_G2dEntryOamManagerAffine(OamManager *s, int *values) {
+int NNS_G2dEntryOamManagerAffine(void *manager, const void *matrix) {
+    OamManager *s = manager;
+    const int *values = matrix;
     u16 index;
     u32 base;
     u16 *ptr;

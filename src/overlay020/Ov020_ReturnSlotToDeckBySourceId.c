@@ -1,5 +1,5 @@
+#include "game/ov020_areas.h"
 #include "game/ov020_effect.h"
-#include "game/ov020_chain.h"
 #include "game/ov020_leave_field.h"
 
 int Ov020_ReturnSlotToDeckBySourceId(int player, int slot, int opposingEffect, u16 sourceCardId) {

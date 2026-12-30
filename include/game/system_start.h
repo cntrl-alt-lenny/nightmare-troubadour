@@ -3,8 +3,6 @@
 
 #include <nitro/os_lock.h>
 
-/* Initialise the system, manage arenas and bus locks and reset the console. */
-
 extern void *OS_AllocFromArenaLo(unsigned int idx, unsigned int size, unsigned int alignment);
 extern unsigned int OS_GetArenaHi(unsigned int idx);
 extern unsigned int OS_GetArenaLo(unsigned int idx);

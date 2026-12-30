@@ -2,8 +2,6 @@
 #include "game/sound_capture.h"
 #include <nnsys/fnd.h>
 
-#include "game/library_objects.h"
-
 void NNS_SndStrmInit(SndStrm *strm) {
     if (gSndStrmInitialized == 0) {
         NNS_FndInitList(&gSndStrmList, 0);

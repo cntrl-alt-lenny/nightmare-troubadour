@@ -3,5 +3,5 @@
 
 int Ov020_CanActivateOrderToSmash(Ov020Effect *effect) {
     return Ov020_CountSlotsWhere(effect,
-                   (Ov020SlotTest)func_ov020_021e5638) > 0;
+                   Ov020_FitsSlotDestroyOpposingSpellTrapTarget) > 0;
 }

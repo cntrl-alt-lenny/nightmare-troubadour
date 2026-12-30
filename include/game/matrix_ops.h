@@ -1,10 +1,9 @@
 #ifndef GAME_MATRIX_OPS_H_
 #define GAME_MATRIX_OPS_H_
 
+#include <nitro/types.h>
 #include <nitro/fx_mtx.h>
 #include <nitro/vec.h>
-
-/* Build and invert matrices and transform vectors. */
 
 extern int MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst);
 extern void MTX_Rot22_(int *matrix, int sinAngle, int cosAngle);

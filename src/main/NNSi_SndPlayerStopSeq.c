@@ -1,6 +1,5 @@
 #include "game/sequence_player.h"
 #include <nnsys/snd.h>
-#include "game/library_objects.h"
 
 /* Stops at once when frames is 0, else fades out and drops the priority to 0. */
 void NNSi_SndPlayerStopSeq(SndSeqPlayer *player, int frames) {

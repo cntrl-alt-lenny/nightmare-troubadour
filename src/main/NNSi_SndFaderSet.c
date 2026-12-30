@@ -1,8 +1,9 @@
 #include "game/library_objects.h"
+#include <nnsys/snd.h>
 
-extern int NNSi_SndFaderGet(SndFader *self);
+void NNSi_SndFaderSet(void *fader, int target, int frames) {
+    SndFader *self = fader;
 
-void NNSi_SndFaderSet(SndFader *self, int target, int frames) {
     self->start = NNSi_SndFaderGet(self);
     self->target = target;
     self->frameCount = frames;

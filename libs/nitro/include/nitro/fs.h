@@ -19,6 +19,9 @@ typedef struct FsFileId {
 void FS_InitFile(void *file);
 int FS_OpenFile(void *file, const char *path);
 int FS_CloseFile(void *file);
+/* origin: 0 start, 1 present position, 2 end. The position is kept inside the file. */
+int FS_SeekFile(void *file, int offset, int origin);
+int FS_ReadFile(void *file, void *dst, int size);
 
 #ifdef __cplusplus
 }

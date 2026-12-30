@@ -22,7 +22,7 @@ extern Ov000State data_ov000_0225c858;
 extern Unk_0225a858 data_ov000_0225a858;
 extern Entry data_ov000_0225b8e8[];
 
-extern int Card_IsRitualMonster(int id);
+extern int Card_IsFusion(int id);
 
 int func_ov000_021bcd7c(void) {
     Unk_0225a858 *state = &data_ov000_0225a858;
@@ -33,7 +33,7 @@ int func_ov000_021bcd7c(void) {
     i = 0;
     if (i < data_ov000_0225c858.unk6B8) {
         do {
-            if (!Card_IsRitualMonster(entries[i].unk0)) {
+            if (!Card_IsFusion(entries[i].unk0)) {
                 total += entries[i].unk0_19;
             }
             i++;

@@ -11,7 +11,7 @@ typedef struct {
     int playerStatus;
     unsigned short channelStatus;
     short unk0a;
-    char pad[0x14];
+    char unk0c[0x14];
     PlayerEntry players[16];
     short tail[16];
 } SoundSharedWork;

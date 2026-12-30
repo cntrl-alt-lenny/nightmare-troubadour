@@ -1,6 +1,5 @@
 #include "game/sequence_player.h"
 #include "game/sound_files.h"
-#include "game/library_objects.h"
 
 /* Plays a sequence; it and its bank are loaded into the player's heap if they are not in memory
  * yet. Returns 0 when there is no free player or a file cannot be loaded, else 1. */

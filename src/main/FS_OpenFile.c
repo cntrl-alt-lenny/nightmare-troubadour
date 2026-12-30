@@ -1,5 +1,4 @@
 #include "game/file_system.h"
-#include <nitro/fs.h>
 
 struct FsFile;
 

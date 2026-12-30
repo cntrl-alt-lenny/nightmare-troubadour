@@ -1,7 +1,5 @@
-/* game/power.h: requests to the other processor about power (PM_..., PMi_...).
- *
- * From our own matched code; the names are ours. Only one request runs at a time: PMi_Lock takes
- * the state, PMi_CommonCallback gets the answer and frees it. */
+/* game/power.h: requests to the other processor about power (PM_..., PMi_...). From our own matched
+ * code; the names are ours. */
 #ifndef GAME_POWER_H_
 #define GAME_POWER_H_
 
@@ -14,7 +12,7 @@ typedef struct {
     int busy;
     PowerCallback callback; /* 0x04 */
     int *out;               /* 0x08 */
-    int *ledPattern;        /* 0x0c: where the answer to PM_GET_LED_PATTERN goes */
+    int *unk0c;
 } PowerWork;                /* 0x10 bytes */
 
 typedef struct {
@@ -32,13 +30,9 @@ typedef struct {
 #define PM_SLEEP_START 0x60
 #define PM_SLEEP 0x61 /* (guess) */
 #define PM_UTILITY 0x63
-#define PM_SET_LED_PATTERN 0x66
-#define PM_GET_LED_PATTERN 0x67
-#define PM_REGISTER_ANSWER 0x70 /* plus the number of the register, 0 to 4 */
 
 extern PowerWork gPmiWork;
-extern PowerRegisterRead gPMi_RegisterReadRequests[5];
-/* PMi_CommonCallback sets them, PMi_SendSleepStart waits for the first and clears both. */
+extern PowerRegisterRead gPMi_RegisterReadRequests[];
 extern volatile int gPMi_SleepStartReceived;
 extern volatile int gPMi_Command62Received; /* message 0x62 */
 

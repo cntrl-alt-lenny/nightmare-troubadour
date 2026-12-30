@@ -2,6 +2,7 @@
 #ifndef GAME_OV020_AI_TARGETS_H_
 #define GAME_OV020_AI_TARGETS_H_
 
+#include "game/types.h"
 #include "ov020_ai_filter.h"
 #include "ov020_effect.h"
 
@@ -23,5 +24,7 @@ int Ov020_AiPickFallbackTributeFromMask(int player, int forSummon, u32 mask);
 int Ov020_AiPickPreferredTributeFromMask(int player, int forSummon, u32 mask);
 int Ov020_AiPickRandomListCardExceptId(u32 excludedId);
 int Ov020_AiPickRandomSlot(int player, unsigned int mask);
+int Ov020_AiScoreFaceDownFlipMonster(int player, int slotIndex);
+int Ov020_AiScoreFaceUpFlipMonster(int player, int slot);
 
 #endif /* GAME_OV020_AI_TARGETS_H_ */

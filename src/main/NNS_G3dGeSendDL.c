@@ -9,8 +9,6 @@
 #include "game/model_resources.h"
 #include <nnsys/g3d_ge.h>
 
-#include "game/irq_callback.h"
-
 extern void simpleUnlock_(void *arg);
 
 void NNS_G3dGeSendDL(unsigned char *ptr, unsigned int count) {

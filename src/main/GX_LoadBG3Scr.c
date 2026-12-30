@@ -5,7 +5,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-void GX_LoadBG3Scr(void *src, int offset, u32 size) {
+void GX_LoadBG3Scr(const void *src, u32 offset, u32 size) {
     u8 *p = (u8 *)G2_GetBG3ScrPtr();
     int handle = gGxDmaChannel;
     if (handle != -1 && size > 0x1c) {

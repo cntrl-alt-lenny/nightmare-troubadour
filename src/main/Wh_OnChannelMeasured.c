@@ -22,25 +22,6 @@ enum {
     ERROR_COUNT
 };
 
-enum {
-    WM_STATECODE_PARENT_START = 0,
-    WM_STATECODE_BEACON_SENT = 2,
-    WM_STATECODE_SCAN_START,
-    WM_STATECODE_PARENT_NOT_FOUND,
-    WM_STATECODE_PARENT_FOUND,
-    WM_STATECODE_CONNECT_START,
-    WM_STATECODE_CONNECTED,
-    WM_STATECODE_BEACON_LOST,
-    WM_STATECODE_DISCONNECTED,
-    WM_STATECODE_MP_START,
-    WM_STATECODE_MPEND_IND,
-    WM_STATECODE_MP_IND,
-    WM_STATECODE_MPACK_IND,
-    WM_STATECODE_PORT_RECV = 21,
-    WM_STATECODE_DISCONNECTED_FROM_MYSELF = 26,
-    EVENT_COUNT
-};
-
 #define NO_CHANNEL_LEFT 24 /* no channel left to measure */
 
 typedef void (*TraceFunc)(const char *format, ...);
@@ -57,7 +38,8 @@ void Wh_SetState(int state);
 
 void Wh_SetError(int code);
 
-void Wh_OnChannelMeasured(MeasureCallback *arg) {
+void Wh_OnChannelMeasured(union WmEvent *event) {
+    MeasureCallback *arg = &event->measured;
     int result;
     u16 load, channel;
     if (arg->error != WM_ERRCODE_SUCCESS) {

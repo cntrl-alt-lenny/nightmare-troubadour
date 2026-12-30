@@ -3,8 +3,6 @@
 #include <nnsys/snd_arc.h>
 #include <nnsys/snd_arc_info.h>
 
-#include "game/library_objects.h"
-
 int NNSi_SndArcLoadWaveArc(int waveArchive, unsigned int flags, SndHeap *heap, int setAddress,
     void **out) {
     SoundWaveArcInfo *obj = NNS_SndArcGetWaveArcInfo(waveArchive);

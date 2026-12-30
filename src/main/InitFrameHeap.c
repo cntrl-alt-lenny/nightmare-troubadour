@@ -1,5 +1,4 @@
 #include "game/heap_ops.h"
-#include "game/library_objects.h"
 
 /* Makes [heap, end) an empty frame heap. */
 void *InitFrameHeap(FndHeapHead *heap, void *end, unsigned short flags) {

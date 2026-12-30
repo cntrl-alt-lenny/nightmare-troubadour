@@ -1,3 +1,4 @@
+#include "game/model_lookup.h"
 #include "game/model_resources.h"
 
 typedef unsigned short u16;

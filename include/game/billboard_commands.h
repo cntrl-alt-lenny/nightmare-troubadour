@@ -6,7 +6,7 @@
 
 /* The direct send uses all 18 words. After an inverse matrix, only the last 15 remain. */
 typedef struct {
-    int commands;
+    int unk00;
     int popAndMode[2];
     Vec3 rotation[3];
     int position[3];
@@ -20,7 +20,7 @@ struct BillboardMatrix {
     union {
         Matrix44 value;
         int m[16];
-        struct { Vec3 axis; int w; } rows[4];
+        struct { Vec3 axis; int unk0c;} rows[4];
     };
 };
 

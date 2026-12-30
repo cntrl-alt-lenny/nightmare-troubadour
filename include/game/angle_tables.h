@@ -8,7 +8,7 @@ typedef struct {
 
 /* Indexing the base by halfword keeps the two loads in the rotation functions. */
 extern const short gSinCosTable[];
-extern const SinCosPair gSinCosTable_QuarterTurn[1476];
+extern const SinCosPair gSinCosTable_QuarterTurn[];
 extern const SinCosPair gSinCosTable_Deg270[1024];
 
 #endif

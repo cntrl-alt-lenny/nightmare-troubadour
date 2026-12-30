@@ -20,7 +20,9 @@ static inline int valid_range(OamManager *manager) {
 }
 
 /* Each group of four OAM entries stores one matrix coefficient per entry after six sprite bytes. */
-void NNS_G2dApplyOamManagerToHW(OamManager *manager) {
+void NNS_G2dApplyOamManagerToHW(void *object) {
+    OamManager *manager = object;
+
     if (manager->copyWholeRange) {
         int engine = manager->index;
         unsigned char *ptr = (unsigned char *)gNNS_G2dOamManagerBuffers[engine].sprites

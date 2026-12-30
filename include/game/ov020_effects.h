@@ -2,17 +2,23 @@
 #ifndef GAME_OV020_EFFECTS_H_
 #define GAME_OV020_EFFECTS_H_
 
-#include "ov020_battle.h"
+#include "game/ov020_effect.h"
+#include "game/ov020_duel.h"
+#include "game/ov020_player.h"
+#include "game/types.h"
 
 enum { FIRST_LINK_KIND = 6, FIRST_ATTACHMENT_KIND = 10, CAPTURE_LINK = 13 };
 #define NO_LINK 0xffff
 
-/* Some loops advance from the player base, keeping the slot offset in each load. */
-#define CURSOR_SLOT(cursor) (*(Ov020Slot *)((char *)(cursor) + 0x30))
-#define ROW_BYTES(player) ((char *)&DUEL.players[(player) & 1])
+int Ov020_FindFreeEffectNode(int unused);
+void Ov020_DeleteEffectNode(int index);
 
-int func_ov020_021bcb5c(int player, int slot, int sourcePlayer, int sourceSlot);
+int Ov020_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
 
+void func_ov020_021bd774(int player, int slot, int kindAndParameter, int pair, int value);
+int Ov020_ClearSlotEffectChain(Ov020Slot *slot);
+Ov020Node *Ov020_FindNodeWhereFromSlot(
+        Ov020Slot *slot, int (*test)(Ov020Node *, void *), void *context);
 Ov020Node *Ov020_FindSlotNodeWhere(
         int player, int slot, int (*test)(Ov020Node *, void *), void *context);
 int Ov020_KeepLowestSteelScorpionValue(Ov020Node *node, void *context);

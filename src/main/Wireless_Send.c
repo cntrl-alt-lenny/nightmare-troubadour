@@ -1,4 +1,5 @@
 #include <nitro/os_thread.h>
+#include <nitro/os_sync.h>
 
 #define QUEUE_LENGTH 32
 #define PACKET_SIZE 16             /* two bytes of header, then the data */

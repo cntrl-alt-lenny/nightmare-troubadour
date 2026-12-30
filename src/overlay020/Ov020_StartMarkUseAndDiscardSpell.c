@@ -1,4 +1,3 @@
-#include "game/ov020_effect_steps.h"
 #include "game/ov020_request.h"
 #include "game/ov020_start_effect.h"
 

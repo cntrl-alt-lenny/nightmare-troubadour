@@ -17,8 +17,8 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-extern Unk_021ca8b8 *func_ov020_021ca8b8(int a, int b);
+extern Unk_021ca8b8 *Ov020_GetSlot(int a, int b);
 
 int func_ov020_021f3524(Ov020Effect *self) {
-    return func_ov020_021ca8b8(self->player, self->slot)->unkC != 0;
+    return Ov020_GetSlot(self->player, self->slot)->unkC != 0;
 }

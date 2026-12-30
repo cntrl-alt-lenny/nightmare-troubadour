@@ -15,12 +15,12 @@ typedef struct {
     u8 pad15[3];
 } Ov020Effect;
 
-extern int func_ov020_021bdbe4(int idx);
+extern int Ov020_GetCopyCardId(int idx);
 extern int Card_IsToken(int id);
 
 int Ov020_CanActivateTokenFeastevil(Ov020Effect *effect) {
     if (effect->event != 8) {
         return 0;
     }
-    return Card_IsToken(func_ov020_021bdbe4(effect->unk14));
+    return Card_IsToken(Ov020_GetCopyCardId(effect->unk14));
 }

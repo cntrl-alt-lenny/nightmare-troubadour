@@ -1,8 +1,6 @@
 #include "game/cell_animation.h"
 #include <nnsys/g2d_load.h>
 
-#include "game/library_objects.h"
-
 /* Unpacks the cell bank of a loaded file and gives it out; 0 if the file has none. */
 int NNS_G2dGetUnpackedCellBank(void *file, G2dCellBank **cellBank) {
     char *block = NNS_G2dFindBinaryBlock(file, 0x4345424b); /* 'CEBK' */

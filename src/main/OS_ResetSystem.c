@@ -8,7 +8,6 @@
 #include "game/system_start.h"
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
-#include <nitro/os_lock.h>
 
 extern void OS_HaltForever(void);
 

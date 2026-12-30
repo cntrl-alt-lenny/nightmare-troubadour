@@ -1,4 +1,5 @@
-#include "game/ov020_effect_steps.h"
+#include "game/ov020_slot_stats.h"
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_activation.h"
 
 int Ov020_CanActivateCaptureMonster(Ov020Effect *effect, Ov020Effect *context) {

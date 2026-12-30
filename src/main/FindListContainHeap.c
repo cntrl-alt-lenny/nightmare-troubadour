@@ -1,5 +1,4 @@
 #include "game/heap_ops.h"
-#include "game/library_objects.h"
 
 FndList *FindListContainHeap(void *key) {
     FndList *root = &gRootHeapList;

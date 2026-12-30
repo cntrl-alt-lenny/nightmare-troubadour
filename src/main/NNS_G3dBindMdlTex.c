@@ -1,5 +1,4 @@
 #include "game/model_resources.h"
-#include "game/library_objects.h"
 
 /* Gives the materials of a model their textures. Returns 0 when a texture name is not in the
  * texture resource. */

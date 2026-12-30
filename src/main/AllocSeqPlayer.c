@@ -1,6 +1,5 @@
 #include "game/sequence_player.h"
 #include <nnsys/fnd.h>
-#include "game/library_objects.h"
 
 SndSeqPlayer *AllocSeqPlayer(int lvl) {
     SndSeqPlayer *n = NNS_FndGetNextListObject(&gSndFreeSeqPlayers, 0);

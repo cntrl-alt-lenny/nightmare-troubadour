@@ -1,6 +1,5 @@
 /* OS_GetIrqFunction: the callback for the lowest interrupt in `mask`, or 0. */
 #include "game/irq_control.h"
-#include "game/irq_callback.h"
 
 IrqCallback OS_GetIrqFunction(unsigned int mask) {
     int index = 0;

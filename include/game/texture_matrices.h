@@ -3,8 +3,6 @@
 
 #include "game/library_objects.h"
 
-#include "game/matrix44.h"
-
 extern void G3d_MakeTextureIdentity2(int *p);
 extern void G3d_MakeTextureIdentity3(int *p);
 extern void G3d_MakeTextureRotate2(int *matrix, G3dMatResult *result);

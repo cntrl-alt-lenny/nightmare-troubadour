@@ -8,21 +8,4 @@ typedef struct SoundRamp {
     short frames;                   /* left */
 } SoundRamp;                        /* 0xc bytes */
 
-typedef struct SoundShortRamp {
-    short current;                  /* 8 fraction bits */
-    short target;
-    short step;
-    short frames;                   /* left */
-} SoundShortRamp;
-
-typedef struct {
-    SoundRamp ramp;
-    unsigned short scale, pad0e;
-} CategoryVolume;
-
-typedef struct {
-    unsigned short value;
-    char pad02[sizeof(CategoryVolume) - sizeof(unsigned short)];
-} CategoryScale;
-
 #endif

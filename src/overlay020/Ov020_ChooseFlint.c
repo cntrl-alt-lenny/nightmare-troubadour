@@ -1,10 +1,10 @@
+#include "game/ov020_slot_stats.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_choose_targets.h"
 
 /* Ov020_ChooseFlint: guard chain -- bail -1 if Ov020_FindFreeSpellZone(self->player)
  * is -1, bail -1 if Ov020_CountFittingSlots(self) is 0, else tail-call
  * Ov020_ChooseFieldTarget(self, b). */
-#include "ov020_core.h"
 
 int Ov020_ChooseFlint(Ov020Effect *self, Ov020Effect *b) {
     if (Ov020_FindFreeSpellZone(self->player) == -1) return -1;

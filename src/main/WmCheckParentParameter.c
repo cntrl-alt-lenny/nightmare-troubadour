@@ -1,5 +1,4 @@
 #include "game/wm_operations.h"
-#include "game/wireless_library.h"
 
 int WmCheckParentParameter(WmParentParameter *p) {
     if (p->beaconInfoSize > 0x70) {

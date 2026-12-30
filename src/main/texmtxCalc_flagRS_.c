@@ -1,5 +1,4 @@
 #include "game/texture_matrices.h"
-#include "game/library_objects.h"
 
 /* The texture matrix of a material without rotation whose scale is one: translation only. */
 void texmtxCalc_flagRS_(int texMtx[4][4], const G3dMatResult *material) {

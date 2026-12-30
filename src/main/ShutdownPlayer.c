@@ -1,6 +1,5 @@
 #include "game/sequence_player.h"
 #include <nnsys/fnd.h>
-#include "game/library_objects.h"
 
 /* Detaches a sequence player from its handle, group and heap and puts it back on the free list. */
 void ShutdownPlayer(SndSeqPlayer *player) {

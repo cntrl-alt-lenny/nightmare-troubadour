@@ -1,6 +1,5 @@
 #include "game/model_resources.h"
 #include <nitro/types.h>
-#include "game/library_objects.h"
 
 void G3d_SetAllCullModes(G3dModel *model, int cull) {
     u32 material;

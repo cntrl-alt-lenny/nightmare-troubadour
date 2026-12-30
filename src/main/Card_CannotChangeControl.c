@@ -4,8 +4,8 @@
 int Card_CannotChangeControl(int x) {
     switch (x) {
     case 0x1652:
-    case MATAZA_THE_ZAPPER:
-    case HORUS_THE_BLACK_FLAME_DRAGON_LV4:
+    case CARD_ID_170A:
+    case CARD_ID_17D2:
         return 1;
     }
     return 0;

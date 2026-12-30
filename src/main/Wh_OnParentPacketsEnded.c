@@ -21,25 +21,6 @@ enum {
     ERROR_COUNT
 };
 
-enum {
-    WM_STATECODE_PARENT_START = 0,
-    WM_STATECODE_BEACON_SENT = 2,
-    WM_STATECODE_SCAN_START,
-    WM_STATECODE_PARENT_NOT_FOUND,
-    WM_STATECODE_PARENT_FOUND,
-    WM_STATECODE_CONNECT_START,
-    WM_STATECODE_CONNECTED,
-    WM_STATECODE_BEACON_LOST,
-    WM_STATECODE_DISCONNECTED,
-    WM_STATECODE_MP_START,
-    WM_STATECODE_MPEND_IND,
-    WM_STATECODE_MP_IND,
-    WM_STATECODE_MPACK_IND,
-    WM_STATECODE_PORT_RECV = 21,
-    WM_STATECODE_DISCONNECTED_FROM_MYSELF = 26,
-    EVENT_COUNT
-};
-
 typedef void (*TraceFunc)(const char *format, ...);
 
 extern TraceFunc gWhLog;
@@ -51,9 +32,9 @@ void Wh_Reset(void);
 
 void Wh_SetError(int code);
 
-void Wh_OnParentPacketsEnded(WmEventHeader *arg) {
-    if (arg->error != WM_ERRCODE_SUCCESS) {
-        Wh_SetError(arg->error);
+void Wh_OnParentPacketsEnded(union WmEvent *event) {
+    if (event->head.error != WM_ERRCODE_SUCCESS) {
+        Wh_SetError(event->head.error);
         Wh_Reset();
         return;
     }

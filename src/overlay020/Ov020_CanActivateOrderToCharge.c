@@ -3,5 +3,5 @@
 
 int Ov020_CanActivateOrderToCharge(Ov020Effect *effect) {
     return Ov020_CountSlotsWhere(effect,
-                   (Ov020SlotTest)Ov020_FitsSlotDestroyOpposingMonsters) > 0;
+                   Ov020_FitsSlotDestroyOpposingMonsters) > 0;
 }

@@ -1,3 +1,5 @@
+#include "game/scene2d.h"
+#include <nitro/gx.h>
 #include "game/ov000_core.h"
 
 typedef struct {
@@ -6,6 +8,9 @@ typedef struct {
     u32 pair : 8, : 8;
 } Logos;
 extern Logos gOv013_Logos;
+
+#pragma explicit_zero_data on       /* the original has it in .data, not in .bss */
+#pragma explicit_zero_data off
 
 void Ov013_LoadPictures(int pair);
 

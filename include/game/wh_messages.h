@@ -11,7 +11,7 @@ extern char gWhSendBufferSizeFormat[24];
 extern char gWhChildKeyShareFailedText[40];
 extern char gWhDataSharingOkLog[52];
 extern char gWhSetMpDataFailedLog[36];
-extern char gWhChannelLoadLog[28];
+extern char gWhChannelLoadLog[];
 extern char gWhDecidedChannelFormat[24];
 extern char gWhUnknownConnectModeFormat[28];
 extern char gWhWmNotInitializedMessage[20];

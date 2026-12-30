@@ -1,5 +1,5 @@
+#include "game/scene2d.h"
 #include "game/script_layers.h"
-#include "game/script_objects.h"
 
 int Script_UpdateWindowPlanes(ScriptEffect *effect) {
     u32 mask;

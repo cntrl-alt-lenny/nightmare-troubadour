@@ -10,7 +10,7 @@ int WM_Initialize(void *memory, WmCallback callback, int dma) {
         return result;
     }
 
-    WMi_SetCallbackTable(WM_COMMAND_INITIALIZE, (int)callback);
+    WMi_SetCallbackTable(WM_COMMAND_INITIALIZE, callback);
     work = WMi_GetSystemWork();
     result = WMi_SendCommand(WM_COMMAND_INITIALIZE, 3, work->sharedWork, work->status,
         work->eventBuffer);

@@ -1,7 +1,4 @@
 #include "game/matrix_ops.h"
-#include "nitro/vec.h"
-
-#include <nitro/types.h>
 
 /* result = left x right. An fx32 has 12 fraction bits: each difference of two products has 24 and
  * is rounded back to 12. */

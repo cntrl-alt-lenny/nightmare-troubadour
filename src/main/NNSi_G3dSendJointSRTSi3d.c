@@ -1,8 +1,6 @@
 #include "game/model_commands.h"
 #include <nnsys/g3d_ge.h>
 
-#include "game/library_objects.h"
-
 typedef long long s64;
 
 void NNSi_G3dSendJointSRTSi3d(G3dJointResult *p) {

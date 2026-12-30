@@ -18,33 +18,14 @@ enum {
     ERROR_COUNT
 };
 
-enum {
-    WM_STATECODE_PARENT_START = 0,
-    WM_STATECODE_BEACON_SENT = 2,
-    WM_STATECODE_SCAN_START,
-    WM_STATECODE_PARENT_NOT_FOUND,
-    WM_STATECODE_PARENT_FOUND,
-    WM_STATECODE_CONNECT_START,
-    WM_STATECODE_CONNECTED,
-    WM_STATECODE_BEACON_LOST,
-    WM_STATECODE_DISCONNECTED,
-    WM_STATECODE_MP_START,
-    WM_STATECODE_MPEND_IND,
-    WM_STATECODE_MP_IND,
-    WM_STATECODE_MPACK_IND,
-    WM_STATECODE_PORT_RECV = 21,
-    WM_STATECODE_DISCONNECTED_FROM_MYSELF = 26,
-    EVENT_COUNT
-};
-
 void Wh_SetState(int state);
 
 void Wh_SetError(int code);
 
-void Wh_OnReset(WmEventHeader *arg) {
-    if (arg->error != WM_ERRCODE_SUCCESS) {
+void Wh_OnReset(union WmEvent *event) {
+    if (event->head.error != WM_ERRCODE_SUCCESS) {
         Wh_SetState(WH_SYSSTATE_ERROR);
-        Wh_SetError(arg->error);
+        Wh_SetError(event->head.error);
         return;
     }
     Wh_SetState(WH_SYSSTATE_IDLE);

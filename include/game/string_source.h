@@ -6,21 +6,6 @@
 
 typedef int (*CharSource)(void *context, int ch, int action);
 
-typedef struct StringSource {
-    const char *cursor; /* 0x00 */
-    int atEnd;          /* 0x04: a read has met the NUL */
-} StringSource;
-
-/* What a reader is asked to do. */
-enum {
-    READ_GET = 0,   /* the next character, or -1 at the end */
-    READ_UNGET = 1, /* steps back over `ch`; after the end it only clears atEnd */
-    READ_AT_END = 2 /* whether a read has met the end */
-};
-
-/* gErrno after a number that does not fit. */
-#define ERRNO_OUT_OF_RANGE 0x22
-
 extern unsigned int __strtoul(int base, int limit, CharSource fn, void *src, int *consumed,
     int *negative, int *overflow);
 

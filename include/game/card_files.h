@@ -10,28 +10,21 @@ typedef struct CardRecord {
 } CardRecord;                       /* 8 bytes */
 
 typedef struct {
-    int name, text;                 /* byte offsets in separate files */
+    int unk00, unk04;
 } TextOffsets;
 typedef struct {
-    u16 first, second;              /* the second can also select a test in gCardLinkGroupTests */
+    u16 unk00, unk02;
 } CardLink;
 typedef struct CardFiles {
-    int language;
+    int unk00;
     char *names;
-    union {
-        TextOffsets *offsets;
-        int *words;
-    };
+    int *words;
     u16 *sortOrder;
     int *dialogOffsets;
     char *dialog;
-    int *gameOffsets;
-    char *gameText;
-    char pad20[0xc];
-    int *textureOffsets;            /* 0x2c: 128-pixel pictures */
+    char unk18[0x18];
     CardRecord *cards;
-    u16 *indices;
-    CardLink *links;
+    char unk34[0x8];
 } CardFiles;                        /* 0x3c bytes */
 
 #endif

@@ -5,11 +5,11 @@
 
 /* Each bank has a sprite owner table, the sprites and an affine matrix owner table. */
 typedef struct {
-    unsigned short spriteOwner[128];
+    unsigned short unk00[128];
     Sprite sprites[128];
-    unsigned short affineOwner[32];
+    unsigned short unk500[32];
 } OamBuffers; /* 0x540 bytes */
 
-extern OamBuffers gNNS_G2dOamManagerBuffers[3];
+extern OamBuffers gNNS_G2dOamManagerBuffers[];
 
 #endif

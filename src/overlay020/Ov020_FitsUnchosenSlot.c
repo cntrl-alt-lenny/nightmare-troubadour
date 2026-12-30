@@ -1,4 +1,4 @@
-#include "game/ov020_effect_steps.h"
+#include "game/ov020_field.h"
 #include "game/ov020_choose_targets.h"
 
 /* The slot fits the effect and has not been chosen yet. */

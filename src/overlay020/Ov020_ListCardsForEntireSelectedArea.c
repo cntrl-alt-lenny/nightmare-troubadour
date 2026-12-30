@@ -5,12 +5,12 @@ typedef struct {
     u8 pad4[0x7c8];
 } Unk_Player;
 
-extern Unk_Player data_ov020_0228105c[];
-extern Unk_Player data_ov020_02281060[];
+extern Unk_Player gOv020_Duel_DeckCount[];
+extern Unk_Player gOv020_Duel_GraveCount[];
 extern Unk_Player data_ov020_02281064[];
 extern Unk_Player data_ov020_02281068[];
 
-extern void func_ov020_022222b8(int player, int loc, int idx);
+extern void Ov020_AddToCardList(int player, int loc, int idx);
 
 /* The second parameter is not used. */
 void Ov020_ListCardsForEntireSelectedArea(int player, int unused, int loc) {
@@ -19,7 +19,7 @@ void Ov020_ListCardsForEntireSelectedArea(int player, int unused, int loc) {
 
     switch (loc) {
     case 14:
-        count = data_ov020_02281060[player & 1].unk0;
+        count = gOv020_Duel_GraveCount[player & 1].unk0;
         break;
     case 12:
         count = data_ov020_02281064[player & 1].unk0;
@@ -28,11 +28,11 @@ void Ov020_ListCardsForEntireSelectedArea(int player, int unused, int loc) {
         count = data_ov020_02281068[player & 1].unk0;
         break;
     case 13:
-        count = data_ov020_0228105c[player & 1].unk0;
+        count = gOv020_Duel_DeckCount[player & 1].unk0;
         break;
     }
 
     for (i = 0; i < count; i++) {
-        func_ov020_022222b8(player, loc, i);
+        Ov020_AddToCardList(player, loc, i);
     }
 }

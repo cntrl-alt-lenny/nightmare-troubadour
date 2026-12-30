@@ -1,5 +1,4 @@
 #include "game/ov020_board.h"
-#include "game/ov020_field.h"
 #include "game/ov020_slot_stats.h"
 
 void Ov020_InitPileView(Ov020PileView *pile, int player, int area) {

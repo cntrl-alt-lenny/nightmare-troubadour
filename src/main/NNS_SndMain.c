@@ -2,7 +2,6 @@
 #include "game/sound_capture.h"
 #include "game/sound_commands.h"
 #include "game/sound_files.h"
-#include <nitro/snd.h>
 
 void NNS_SndMain(void) {
     int i = 0;

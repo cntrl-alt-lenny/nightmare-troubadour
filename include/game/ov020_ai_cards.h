@@ -1,8 +1,6 @@
 #ifndef GAME_OV020_AI_CARDS_H_
 #define GAME_OV020_AI_CARDS_H_
 
-#include "ov020_extra_cards.h"
-
 /* Additional English names from CARD_IntID, CARD_Indx_E and CARD_Name_E. */
 enum {
     SANGAN = 0xfd6,                              /* Sangan */
@@ -21,7 +19,7 @@ enum {
     HANE_HANE = 0x11c3,                          /* Hane-Hane */
     NEEDLE_WORM = 0x11d8,                        /* Needle Worm */
     WITCH_OF_THE_BLACK_FOREST = 0x11e4,          /* Witch of the Black Forest */
-    GREENKAPPA = 0x11f0,                         /* Greenkappa */
+    CARD_ID_11F0 = 0x11f0,
     MEGAMORPH = 0x1237,                          /* Megamorph */
     ACID_TRAP_HOLE = 0x1253,                     /* Acid Trap Hole */
     WIDESPREAD_RUIN = 0x1254,                    /* Widespread Ruin */
@@ -34,7 +32,7 @@ enum {
     FISSURE = 0x12e3,                            /* Fissure */
     REMOVE_TRAP = 0x12e6,                        /* Remove Trap */
     DE_SPELL = 0x12eb,                           /* De-Spell */
-    TRIBUTE_TO_THE_DOOMED = 0x12f8,              /* Tribute to The Doomed */
+    TRIBUTE_TO_THE_DOOMED = 0x12f8,              /* Tribute to the Doomed */
     SOUL_RELEASE = 0x12f9,                       /* Soul Release */
     CHANGE_OF_HEART = 0x12fc,                    /* Change of Heart */
     BLOCK_ATTACK = 0x130a,                       /* Block Attack */
@@ -87,9 +85,8 @@ enum {
     THE_WARRIOR_RETURNING_ALIVE = 0x14d2,        /* The Warrior Returning Alive */
     STAMPING_DESTRUCTION = 0x14e1,               /* Stamping Destruction */
     BURST_BREATH = 0x14e4,                       /* Burst Breath */
-    DRAGGED_DOWN_INTO_THE_GRAVE = 0x14e8,        /* Dragged Down into the Grave */
     DE_SPELL_GERM_WEAPON = 0x14ee,               /* De-Spell Germ Weapon */
-    EXCHANGE_OF_THE_SPIRIT = 0x14f0,             /* Exchange of the Spirit */
+    REVERSAL_OF_GRAVES = 0x14f0,             /* Reversal of Graves */
     BLAST_HELD_BY_A_TRIBUTE = 0x14f5,            /* Blast Held by a Tribute */
     FENGSHENG_MIRROR = 0x1509,                   /* Fengsheng Mirror */
     SMOKE_GRENADE_OF_THE_THIEF = 0x150d,         /* Smoke Grenade of the Thief */
@@ -107,21 +104,18 @@ enum {
     A_CAT_OF_ILL_OMEN = 0x1590,                  /* A Cat of Ill Omen */
     METAMORPHOSIS = 0x15a3,                      /* Metamorphosis */
     RAIGEKI_BREAK = 0x15a8,                      /* Raigeki Break */
-    ROULETTE_BARREL = 0x15df,                    /* Roulette Barrel */
     AUTONOMOUS_ACTION_UNIT = 0x15e6,             /* Autonomous Action Unit */
-    ANTE = 0x15e8,                               /* Ante */
     DARK_CORE = 0x15e9,                          /* Dark Core */
     AITSU = 0x160a,                              /* Aitsu */
     EXCAVATION_OF_MAGE_STONES = 0x1638,          /* Excavation of Mage Stones */
     ARSENAL_ROBBER = 0x166b,                     /* Arsenal Robber */
     SOUL_TAKER = 0x166f,                         /* Soul Taker */
-    MAGICAL_DIMENSION = 0x1678,                  /* Magical Dimension */
+    DIMENSION_MAGIC = 0x1678,                  /* Dimension Magic */
     ALTAR_FOR_TRIBUTE = 0x16a0,                  /* Altar for Tribute */
     SAKURETSU_ARMOR = 0x16a7,                    /* Sakuretsu Armor */
-    D_D_DESIGNATOR = 0x16d3,                     /* D.D. Designator */
+    D_D_DESIGNATOR = 0x16d3,                     /* D. D. Designator */
     SPATIAL_COLLAPSE = 0x16df,                   /* Spatial Collapse */
     DARK_MIRROR_FORCE = 0x16e2,                  /* Dark Mirror Force */
-    ORCA_MEGA_FORTRESS_OF_DARKNESS = 0x1708,     /* Orca Mega-Fortress of Darkness */
     SMASHING_GROUND = 0x1711,                    /* Smashing Ground */
     DIMENSION_FUSION = 0x1712,                   /* Dimension Fusion */
     DEDICATION_THROUGH_LIGHT_AND_DARKNESS = 0x1713, /* Dedication through Light and Darkness */
@@ -131,81 +125,28 @@ enum {
     COMPULSORY_EVACUATION_DEVICE = 0x171a,       /* Compulsory Evacuation Device */
     ABYSS_SOLDIER = 0x1727,                      /* Abyss Soldier */
     DANGEROUS_MACHINE_TYPE_6 = 0x1738,           /* Dangerous Machine TYPE-6 */
-    BLOWBACK_DRAGON = 0x174c,                    /* Blowback Dragon */
     LIGHT_OF_JUDGMENT = 0x1764,                  /* Light of Judgment */
     WALL_OF_REVEALING_LIGHT = 0x1766,            /* Wall of Revealing Light */
     NINJITSU_ART_OF_TRANSFORMATION = 0x1768,     /* Ninjitsu Art of Transformation */
     DRAINING_SHIELD = 0x176a,                    /* Draining Shield */
     NIGHT_ASSAILANT = 0x179a,                    /* Night Assailant */
-    KING_OF_THE_SWAMP = 0x179c,                  /* King of the Swamp */
     ORDER_TO_CHARGE = 0x179f,                    /* Order to Charge */
     CURSE_OF_ANUBIS = 0x17b3,                    /* Curse of Anubis */
     ORDER_TO_SMASH = 0x17b8,                     /* Order to Smash */
-    ARMED_DRAGON_LV3 = 0x17d9,                   /* Armed Dragon LV3 */
-    RED_EYES_B_CHICK = 0x17dd,                   /* Red-Eyes B. Chick */
-    MASKED_DRAGON = 0x17e6,                      /* Masked Dragon */
     HAMMER_SHOT = 0x17f2,                        /* Hammer Shot */
     LEVEL_UP = 0x17f5,                           /* Level Up! */
     SPIRIT_BARRIER = 0x17fe,                     /* Spirit Barrier */
     HALLOWED_LIFE_BARRIER = 0x1805,              /* Hallowed Life Barrier */
-    TRICKYS_MAGIC_4 = 0x180e,                    /* Tricky's Magic 4 */
     BACK_TO_SQUARE_ONE = 0x1844,                 /* Back to Square One */
     MONSTER_REINCARNATION = 0x1845,              /* Monster Reincarnation */
-    THE_LIGHT_HEX_SEALED_FUSION = 0x1870,        /* The Light - Hex-Sealed Fusion */
     GOOD_GOBLIN_HOUSEKEEPING = 0x1888,           /* Good Goblin Housekeeping */
     BEAST_SOUL_SWAP = 0x1889,                    /* Beast Soul Swap */
     ASSAULT_ON_GHQ = 0x188a,                     /* Assault on GHQ */
     OVERPOWERING_EYE = 0x1893,                   /* Overpowering Eye */
     KING_OF_THE_SKULL_SERVANTS = 0x18c5,         /* King of the Skull Servants */
     GIFT_OF_THE_MARTYR = 0x18ca,                 /* Gift of the Martyr */
-    BATTERY_CHARGER = 0x18cc,                    /* Battery Charger */
     NITRO_UNIT = 0x18d1,                         /* Nitro Unit */
     ROCK_BOMBARDMENT = 0x18da,                   /* Rock Bombardment */
-    UFOROID = 0x18f4,                            /* UFOroid */
-    WROUGHTWEILER = 0x18f7,                      /* Wroughtweiler */
-    CYBER_TWIN_DRAGON = 0x18fc,                  /* Cyber Twin Dragon */
-    CYBER_END_DRAGON = 0x18fd,                   /* Cyber End Dragon */
-    TRANSCENDENT_WINGS = 0x1907,                 /* Transcendent Wings */
-    BUBBLE_SHUFFLE = 0x1908,                     /* Bubble Shuffle */
-    SPARK_BLASTER = 0x1909,                      /* Spark Blaster */
-    SOITSU = 0x190b,                             /* Soitsu */
-    DOITSU = 0x1917,                             /* Doitsu */
-    FUSION_RECOVERY = 0x191f,                    /* Fusion Recovery */
-    MIRACLE_FUSION = 0x1920,                     /* Miracle Fusion */
-    SPIRITUAL_EARTH_ART_KUROGANE = 0x1927,       /* Spiritual Earth Art - Kurogane */
-    SPIRITUAL_WATER_ART_AOI = 0x1928,            /* Spiritual Water Art - Aoi */
-    SPIRITUAL_FIRE_ART_KURENAI = 0x1929,         /* Spiritual Fire Art - Kurenai */
-    SPIRITUAL_WIND_ART_MIYABI = 0x192a,          /* Spiritual Wind Art - Miyabi */
-    DIMENSION_WALL = 0x1930,                     /* Dimension Wall */
-    ELEMENTAL_HERO_BLADEDGE = 0x194d,            /* Elemental Hero Bladedge */
-    ELEMENTAL_HERO_RAMPART_BLASTER = 0x1956,     /* Elemental Hero Rampart Blaster */
-    ELEMENTAL_HERO_TEMPEST = 0x1957,             /* Elemental Hero Tempest */
-    CHTHONIAN_ALLIANCE = 0x1959,                 /* Chthonian Alliance */
-    POT_OF_AVARICE = 0x196f,                     /* Pot of Avarice */
-    DARK_WORLD_LIGHTNING = 0x1970,               /* Dark World Lightning */
-    THE_LEAGUE_OF_UNIFORM_NOMENCLATURE = 0x1978, /* The League of Uniform Nomenclature */
-    ELEMENTAL_HERO_MADBALLMAN = 0x1981,          /* Elemental Hero Madballman */
-    MAGICAL_MALLET = 0x198d,                     /* Magical Mallet */
-    PROTO_CYBER_DRAGON = 0x19bc,                 /* Proto-Cyber Dragon */
-    KARMA_CUT = 0x19db,                          /* Karma Cut */
-    THE_FLUTE_OF_SUMMONING_KURIBOH = 0x19ec,     /* The Flute of Summoning Kuriboh */
-    GOLDEN_HOMUNCULUS = 0x19f5,                  /* Golden Homunculus */
-    ELEMENTAL_HERO_NEOS = 0x19fd,                /* Elemental Hero Neos */
-    DANDYLION = 0x19fe,                          /* Dandylion */
-    MISFORTUNE = 0x1a0d,                         /* Misfortune */
-    GRAND_CONVERGENCE = 0x1a0e,                  /* Grand Convergence */
-    H_HEATED_HEART = 0x1a0f,                     /* H - Heated Heart */
-    E_EMERGENCY_CALL = 0x1a10,                   /* E - Emergency Call */
-    O_OVERSOUL = 0x1a12,                         /* O - Oversoul */
-    ICARUS_ATTACK = 0x1a35,                      /* Icarus Attack */
-    NEO_SPACIAN_AQUA_DOLPHIN = 0x1a70,           /* Neo-Spacian Aqua Dolphin */
-    OVERLOAD_FUSION = 0x1a7f,                    /* Overload Fusion */
-    SURVIVAL_INSTINCT = 0x1aa2,                  /* Survival Instinct */
-    TAIL_SWIPE = 0x1aa6,                         /* Tail Swipe */
-    ANCIENT_GEAR_EXPLOSIVE = 0x1abb,             /* Ancient Gear Explosive */
-    JUSTI_BREAK = 0x1b00,                        /* Justi-Break */
-    EDGE_HAMMER = 0x1b1e,                        /* Edge Hammer */
-    D_COUNTER = 0x1b28,                          /* D - Counter */
 };
 
 #endif /* GAME_OV020_AI_CARDS_H_ */

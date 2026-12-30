@@ -3,10 +3,9 @@
 
 #include "types.h"
 
-/* Deck_Load reads the fusion cards before the side deck. In memory they come last. */
 typedef struct DeckCards {
-    u32 count, sideCount, fusionCount;
-    u16 cards[80], side[15], fusion[31];
-} DeckCards;                        /* 0x108 bytes */
+    u32 count, unk04, unk08;
+    u16 unk0c[80], unkac[15], unkca[15];
+} DeckCards;                        /* 0xe8 bytes */
 
 #endif /* GAME_DECK_CARDS_H_ */

@@ -1,3 +1,5 @@
+#include "game/ov020_areas.h"
+#include "game/ov020_duel.h"
 #include "game/ov020_ai.h"
 #include "game/ov020_ai_targets.h"
 

@@ -3,11 +3,14 @@
 #define GAME_OV020_SUMMON_RULES_H_
 
 #include "ov020_card_word.h"
-#include "ov020_effect.h"
 
-int Ov020_CanSpecialSummon(int player); /* calls Ov020_CanSpecialSummonExceptSource */
+int func_ov020_021c26cc(int a, int b);
+int Ov020_CanSpecialSummon(int player);
+int Ov020_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
+int func_ov020_021c5014(int player, int cardPlayer, int index);
 int Ov020_CanTribute(int tributingPlayer, int player, int slot);
 int func_ov020_021c3768(int player, int slotPlayer, int slot);
+int Ov020_GetSpecialSummonMask(int player, int copy);
 int Ov020_PassesRevivalMarkCheck(Ov020CardWord *card);
 
 #endif /* GAME_OV020_SUMMON_RULES_H_ */

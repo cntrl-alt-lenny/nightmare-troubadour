@@ -1,5 +1,4 @@
 #include "game/power.h"
-#include "game/library_objects.h"
 
 void PMi_DeleteList(PmCallback **head, PmCallback *node) {
     PmCallback *cur;

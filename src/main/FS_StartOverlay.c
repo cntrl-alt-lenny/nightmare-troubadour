@@ -1,5 +1,8 @@
 #include "game/file_system.h"
 
+#include <nitro/mi.h>
+#include <nitro/os_cache.h>
+
 #include "game/overlay_digest.h"
 
 typedef unsigned char u8;

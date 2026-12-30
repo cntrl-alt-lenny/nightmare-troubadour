@@ -1,3 +1,5 @@
+#include "game/ov020_effect.h"
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_effect_steps.h"
 
 int Ov020_ResolveStaunchDefender(Ov020Effect *effect) {

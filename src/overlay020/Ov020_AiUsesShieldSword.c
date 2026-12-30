@@ -5,8 +5,8 @@ int Ov020_AiUsesShieldSword(Ov020Effect *effect) {
     int A, B, C, D;
     int max_ab;
 
-    func_ov020_022452a8(1 - effect->player, &A, &B, 1);
-    func_ov020_022452a8(effect->player, &C, &D, 1);
+    Ov020_AiGetHighestAttackAndDefense(1 - effect->player, &A, &B, 1);
+    Ov020_AiGetHighestAttackAndDefense(effect->player, &C, &D, 1);
     max_ab = (A > B) ? A : B;
     if (C > max_ab) {
         return 0;

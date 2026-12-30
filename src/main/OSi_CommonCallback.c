@@ -3,8 +3,8 @@
 
 extern void OS_HaltForever(void);
 
-void OSi_CommonCallback(int a, unsigned int b) {
-    if ((((b & 0x7f00) << 8) >> 16) == 0x10) {
+void OSi_CommonCallback(int tag, unsigned int data, int error) {
+    if ((((data & 0x7f00) << 8) >> 16) == 0x10) {
         gOsiResetReady = 1;
         return;
     }

@@ -7,8 +7,8 @@ int Card_IsPlacedByEffectOnly(int card) {
     case SPIRIT_MESSAGE_N:
     case SPIRIT_MESSAGE_A:
     case SPIRIT_MESSAGE_L:
-    case THE_THIRD_SARCOPHAGUS:
-    case THE_SECOND_SARCOPHAGUS:
+    case CARD_ID_17AD:
+    case CARD_ID_17AE:
         return 1;
     }
     return 0;

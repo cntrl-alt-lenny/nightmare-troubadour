@@ -1,5 +1,4 @@
 #include "game/sequence_player.h"
-#include "game/library_objects.h"
 
 void NNSi_SndFaderInit(SndFader *fader) {
     volatile SndFader *f = fader;       /* each value is read back after it is written */

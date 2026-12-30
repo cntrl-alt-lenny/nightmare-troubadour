@@ -2,8 +2,6 @@
 #include "game/sound_files.h"
 #include <nnsys/snd_arc_info.h>
 
-#include "game/library_objects.h"
-
 /* Plays a sequence; a negative player group, bank or priority takes the sequence's own. */
 int NNS_SndArcPlayerStartSeqEx(SndHandle *handle, int playerGroup, int bankNo, int priority,
     int seqNo) {

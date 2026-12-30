@@ -1,4 +1,3 @@
-/* G3d_MakeTextureIdentity2: frameless-leaf struct init (default tier). */
 #include "game/texture_matrices.h"
 
 void G3d_MakeTextureIdentity2(int *p) {

@@ -3,9 +3,7 @@
 
 typedef struct G2dBinaryFile {
     unsigned int tag;
-    unsigned short endian;
-    unsigned short version;
-    unsigned int fileSize;
+    char unk04[0x8];
     unsigned short blockOff;
     unsigned short blockCount;
 } G2dBinaryFile;

@@ -1,5 +1,4 @@
 #include "game/ov020_effect.h"
-#include "game/ov020_ai.h"
 #include "game/ov020_costs.h"
 
 int Ov020_AiWouldLinkLowerOwnLife(Ov020Effect *effect, Ov020Effect *previous) {

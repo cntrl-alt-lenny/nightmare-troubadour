@@ -1,5 +1,4 @@
 #include "game/heap_ops.h"
-#include "game/library_objects.h"
 
 /* Makes object the only one of an empty list. */
 void SetFirstObject(FndList *list, void *object) {

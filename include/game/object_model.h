@@ -3,8 +3,6 @@
 
 #include "game/object3d.h"
 
-/* Prepare 3D models, their materials and display lists for drawing. */
-
 extern int Object3d_CopyDisplayLists(DisplayList *dst, const void *src, void *fileBase,
     unsigned count);
 extern int Object3d_CopyDrawIndices(unsigned char *dst, const unsigned int *src,

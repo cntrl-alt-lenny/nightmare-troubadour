@@ -2,8 +2,6 @@
 #include <nnsys/snd_arc.h>
 #include <nnsys/snd_arc_info.h>
 
-#include "game/library_objects.h"
-
 /* Reuse the loaded sequence or load it and optionally record its address. */
 void *Snd_GetOrLoadSequence(int file, SndHeap *heap, int setAddress) {
     void *address;

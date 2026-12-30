@@ -12,5 +12,5 @@ void OS_InitReset(void) {
     PXI_Init();
     while (!PXI_IsCallbackReady(12, 1)) {
     }
-    PXI_SetFifoRecvCallback(12, (void (*)(int, unsigned int, int))OSi_CommonCallback);
+    PXI_SetFifoRecvCallback(12, OSi_CommonCallback);
 }

@@ -1,7 +1,6 @@
 #ifndef GAME_OWNER_INFO_H_
 #define GAME_OWNER_INFO_H_
 
-/* DwcAuth_FormatDeviceFields reads only the first 24 bytes. */
 typedef struct OwnerInfo {
     unsigned char language;
     unsigned char unk01;

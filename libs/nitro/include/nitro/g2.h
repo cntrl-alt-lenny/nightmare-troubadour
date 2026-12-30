@@ -9,8 +9,7 @@
 extern "C" {
 #endif
 
-/* G2_ is the main screen's engine, G2S_ the sub engine. Char: tile pictures, Scr: the map,
- * 16 bits an entry. */
+/* Char: tile pictures, Scr: the map, 16 bits an entry. */
 void *G2_GetBG0CharPtr(void);
 void *G2_GetBG1CharPtr(void);
 void *G2_GetBG2CharPtr(void);

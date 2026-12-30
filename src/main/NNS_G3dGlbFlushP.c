@@ -1,8 +1,6 @@
 #include "game/model_globals.h"
 #include <nnsys/g3d_ge.h>
 
-#include "game/library_objects.h"
-
 void NNS_G3dGlbFlushP(void) {
     int *p = (int *)&gG3dGlobal;
     int type = *p++;

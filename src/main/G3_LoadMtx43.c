@@ -1,6 +1,8 @@
-extern void GX_SendFifo48B(void *src, void *dst);
+#include <nitro/g3.h>
 
-void G3_LoadMtx43(void *m) {
+extern void GX_SendFifo48B(const void *src, void *dst);
+
+void G3_LoadMtx43(const void *matrix) {
     *(volatile int *)0x4000400 = 0x17;
-    GX_SendFifo48B(m, (void *)0x4000400);
+    GX_SendFifo48B(matrix, (void *)0x4000400);
 }

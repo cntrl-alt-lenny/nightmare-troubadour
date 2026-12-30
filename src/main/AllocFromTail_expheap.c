@@ -2,7 +2,6 @@
  * able to hold size bytes ending on an align boundary; first fit when the
  * pool's flag bit 0 is clear, and an exact fit stops the search. */
 #include "game/heap_ops.h"
-#include "game/library_objects.h"
 
 void *AllocFromTail_expheap(FndHeapHead *h, unsigned int size, unsigned int align) {
     FndExpHeapBody *p = (FndExpHeapBody *)(h + 1);

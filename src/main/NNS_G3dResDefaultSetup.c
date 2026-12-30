@@ -1,6 +1,6 @@
-#include "game/vram_callbacks.h"
+#include "game/model_lookup.h"
+#include "game/texture_vram.h"
 #include "game/model_resources.h"
-#include "game/library_objects.h"
 
 /* The signatures of the other resource files; BTX0 is in the header. */
 #define G3D_SIGNATURE_BMD0 0x30444d42 /* models */

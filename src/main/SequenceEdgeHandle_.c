@@ -1,4 +1,4 @@
-#include "game/scene2d.h"
+#include "game/cell_animation.h"
 
 #define SEQUENCE(control) ((G2dAnimSequence *)(control)->sequence)
 #define ANIM_CALLBACK(control) (&(control)->callback)

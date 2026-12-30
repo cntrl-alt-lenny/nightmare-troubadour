@@ -4,39 +4,35 @@
 /* A request to load backgrounds, sprites and palettes. */
 typedef struct GraphicsLoadRequest {
     void *file;
-    char *spriteData;
-    int map;                        /* 0: that of the layer; -1: none */
+    char unk04[0x8];
     int tileOffset;                 /* in the memory of the layer */
     short paletteOffset;            /* -1: no palette */
-    unsigned short spriteCount;
+    unsigned short unk12;
+    struct {
+        unsigned short layer : 4;
+        unsigned short useExtendedPalette : 1;
+        unsigned short : 2, : 2;
+        unsigned short : 1, : 2, : 4;
+    };
+    unsigned short : 7, : 7;
+    unsigned short : 1;
+    unsigned short : 1;
     union {
-        unsigned short flags;
+        int unk18;
         struct {
-            unsigned short layer : 4;
-            unsigned short useExtendedPalette : 1;
-            unsigned short format : 2, subformat : 2;
-            unsigned short largePalette : 1, : 2, unk14 : 4;
+            unsigned int : 7, : 7;
+            unsigned int : 3;
+            unsigned int : 7, : 2, : 1, : 5;
         };
     };
-    unsigned short mapWidth : 7, mapHeight : 7;
-    unsigned short useArea : 1;                /* only the part of the map given below */
-    unsigned short keepTiles : 1;              /* they are there already */
-    union {
-        int placement;
-        struct {
-            unsigned int x : 7, y : 7;       /* tiles */
-            unsigned int extendedSlot : 3;
-            unsigned int unk18 : 7, : 2, packedMap : 1, : 5;
-        };
-    };
-    unsigned int width : 8;                  /* 32, set by func_0201bafc */
-    unsigned int height : 8;
+    unsigned int : 8;
+    unsigned int : 8;
     unsigned int : 16;
-    int paletteBytes;           /* zero uses the whole palette */
-    unsigned short left : 8;
-    unsigned short top : 8;
-    unsigned short right : 8;
-    unsigned short bottom : 8;
+    int unk20;
+    unsigned short : 8;
+    unsigned short : 8;
+    unsigned short : 8;
+    unsigned short : 8;
 } GraphicsLoadRequest;                   /* 0x28 bytes */
 
 extern int func_0201bafc(GraphicsLoadRequest *load);             /* clears a request */

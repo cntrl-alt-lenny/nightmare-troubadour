@@ -1,11 +1,8 @@
 #include "game/sound_player_data.h"
 #include "game/sound_capture.h"
-#include "game/library_objects.h"
-
-extern int _u32_div_f(int a, int b);
 
 void StrmCallback(SndStrm *strm, int status) {
-    int blockSize = _u32_div_f(strm->bufferSize, strm->interval);
+    int blockSize = (unsigned int)strm->bufferSize / strm->interval;
     int blockOffset = blockSize * strm->curBlock;
     int i;
 

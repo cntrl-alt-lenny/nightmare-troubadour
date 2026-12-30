@@ -11,7 +11,6 @@ extern "C" {
 
 void GX_SetGraphicsMode(unsigned int displayMode, unsigned int bgMode, unsigned int bg0Is3d);
 void GXS_SetGraphicsMode(unsigned int bgMode);
-/* The main engine on. */
 void GX_DispOn(void);
 /* -16 (black) to 16 (white). */
 void GXx_SetMasterBrightness_(unsigned short *reg, int brightness);

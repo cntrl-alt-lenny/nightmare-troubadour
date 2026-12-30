@@ -9,7 +9,7 @@ void SND_Init(void) {
         return;
     }
     gSndInitDone = 1;
-    func_020490a0(&gSndMutex);
+    OS_InitMutex(&gSndMutex);
     SND_CommandInit();
     SND_AlarmInit();
 }

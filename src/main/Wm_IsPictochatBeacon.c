@@ -1,3 +1,5 @@
+#include <nitro/os_cache.h>
+
 typedef unsigned short u16;
 
 typedef struct {

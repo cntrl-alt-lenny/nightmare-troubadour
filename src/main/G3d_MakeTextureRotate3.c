@@ -1,6 +1,5 @@
 #include "game/texture_matrices.h"
 #include <nitro/fx_div.h>
-#include "game/library_objects.h"
 
 /* The 4x4 texture matrix of a material that is only turned. The two divisions (height over width
  * and back) keep the turn square on a texture that is not. */

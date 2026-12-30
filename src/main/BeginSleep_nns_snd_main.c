@@ -1,6 +1,5 @@
 #include "game/sound_capture.h"
 #include "game/sound_commands.h"
-#include <nitro/snd.h>
 
 void BeginSleep_nns_snd_main(void *arg) {
     int saved;

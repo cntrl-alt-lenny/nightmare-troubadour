@@ -467,5 +467,10 @@ def duel_file(rel: str, t: str) -> str:
     return slot_calls(rel, duel_numbers(rel, t))
 
 
-RULES = {"src/overlay002/": duel_file}
+def shared_words(rel: str, t: str) -> str:
+    """Three words of gSharedState without a real name; the number is where they are."""
+    return re.sub(r"\bunkb(68|74|78)\b", lambda m: f"unkb{int(m[1], 16) - 0x18:02x}", t) if "gSharedState" in t else t
+
+
+RULES = {"src/overlay002/": duel_file, "src/": shared_words, "include/game/shared_scene.h": shared_words}
 NEW = {"Ov002_GetSlot": ("ov020", 0x021CA8B8), "Ov002_GetCopyCardId": ("ov020", 0x021BDBE4)}

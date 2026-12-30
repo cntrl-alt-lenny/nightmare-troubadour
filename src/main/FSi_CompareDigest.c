@@ -3,7 +3,7 @@
 #include "game/file_system.h"
 #include <nitro/mi.h>
 
-extern void MI_CpuCopyBytes(void *src, void *dst, int size);
+extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 
 int FSi_CompareDigest(const unsigned long *expected, const unsigned char *data, int size) {
     union {

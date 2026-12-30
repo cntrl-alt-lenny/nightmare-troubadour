@@ -1,3 +1,4 @@
+#include "game/scene2d.h"
 #include "game/ov000_core.h"
 
 typedef struct {
@@ -13,6 +14,9 @@ extern Logos gOv013_Logos;
 #define FADE_OUT_START 180
 #define FADE_OUT_END 240
 #define PAIRS 2
+
+#pragma explicit_zero_data on       /* the original has it in .data, not in .bss */
+#pragma explicit_zero_data off
 
 void Ov013_LoadPictures(int pair);
 

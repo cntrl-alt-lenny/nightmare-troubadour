@@ -1,6 +1,5 @@
 #include "game/sequence_player.h"
 #include "game/sound_commands.h"
-#include "game/library_objects.h"
 
 void NNSi_SndPlayerPause(SndSeqPlayer *player, int paused) {
     if (player == 0) {

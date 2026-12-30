@@ -1,9 +1,8 @@
 #ifndef GAME_TEXTURE_VRAM_H_
 #define GAME_TEXTURE_VRAM_H_
 
+#include "game/types.h"
 #include "game/object3d.h"
-
-/* Reserve video memory for textures and palettes and queue transfers. */
 
 extern u32 (*gNNS_GfdTexVramAllocFunc)(u32 size, u32 mode, int unused);
 extern int (*gGfdFreeTexVramFunc)(u32 key);

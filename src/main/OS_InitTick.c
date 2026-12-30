@@ -1,5 +1,8 @@
 #include "game/alarm_ops.h"
+#include "game/system_start.h"
 #include "game/tick_count.h"
+
+#include <nitro/os_irq.h>
 
 static inline void setup_timer(volatile unsigned short *control,
                                volatile unsigned short *count) {

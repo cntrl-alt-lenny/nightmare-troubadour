@@ -69,16 +69,16 @@ void Wh_SetState(int state);
 
 void Wh_SetError(int code);
 
-void WH_StateOutStartChildMP(WmEventHeader *arg) {
+void WH_StateOutStartChildMP(union WmEvent *event) {
     int result;
-    if (arg->error != WM_ERRCODE_SUCCESS) {
-        if (arg->error == WM_ERRCODE_SEND_FAILED || arg->error == WM_ERRCODE_TIMEOUT
-            || arg->error == WM_ERRCODE_INVALID_POLLBITMAP) return;
-        Wh_SetError(arg->error);
+    if (event->head.error != WM_ERRCODE_SUCCESS) {
+        if (event->head.error == WM_ERRCODE_SEND_FAILED || event->head.error == WM_ERRCODE_TIMEOUT
+            || event->head.error == WM_ERRCODE_INVALID_POLLBITMAP) return;
+        Wh_SetError(event->head.error);
         Wh_Reset();
         return;
     }
-    switch (arg->state) {
+    switch (event->head.state) {
     case WM_STATECODE_MP_START:
         if (gWhRole == ROLE_KEY_CHILD) {
             if (gWhState == WH_SYSSTATE_KEYSHARING) return;
@@ -104,7 +104,7 @@ void WH_StateOutStartChildMP(WmEventHeader *arg) {
         return;
     case WM_STATECODE_MPEND_IND:
     default:
-        LOG((gWhUnknownIndicateLog, arg->state));
+        LOG((gWhUnknownIndicateLog, event->head.state));
         return;
     case WM_STATECODE_MP_IND:
     case WM_STATECODE_MPACK_IND:

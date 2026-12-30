@@ -5,7 +5,7 @@
 int FS_SetDefaultDMA(int newval) {
     int saved = OS_DisableIrq();
     int old = gFsDefaultDmaNo;
-    int result = func_0204d7ac(&gFsRomArchive);
+    int result = FS_SuspendArchive(&gFsRomArchive);
     gFsDefaultDmaNo = newval;
     if (result != 0) {
         FS_ResumeArchive(&gFsRomArchive);

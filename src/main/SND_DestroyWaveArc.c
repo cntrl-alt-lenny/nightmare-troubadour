@@ -5,8 +5,6 @@
 #include "game/sound_commands.h"
 #include <nitro/os_cache.h>
 
-#include "game/library_objects.h"
-
 void SND_DestroyWaveArc(SndWaveArc *obj) {
     SndWaveArcLink *node;
 

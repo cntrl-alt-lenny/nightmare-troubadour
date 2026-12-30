@@ -1,3 +1,4 @@
+#include "game/scene2d.h"
 #include "game/script_objects.h"
 
 /* Gives BG0, the layer of the 3D picture, the priority of the camera. */

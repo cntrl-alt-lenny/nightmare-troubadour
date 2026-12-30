@@ -1,4 +1,4 @@
-#include "game/card_text.h"
+#include "game/dialog_text.h"
 #include "game/card_data.h"
 
 char *DialogText_Get(int index) {

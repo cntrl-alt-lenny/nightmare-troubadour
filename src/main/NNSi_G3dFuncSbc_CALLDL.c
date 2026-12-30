@@ -1,6 +1,5 @@
 #include "game/model_commands.h"
 #include "game/model_resources.h"
-#include "game/library_objects.h"
 
 typedef unsigned char u8;
 

@@ -1,5 +1,4 @@
 #include "game/heap_ops.h"
-#include "game/library_objects.h"
 
 void NNS_FndPrependListObject(FndList *list, void *object) {
     if (list->head == 0) {

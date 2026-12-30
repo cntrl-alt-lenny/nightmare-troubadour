@@ -1,9 +1,14 @@
 #include "game/model_globals.h"
 #include "game/matrix_ops.h"
+#include "game/model_commands.h"
+#include "game/model_resources.h"
 #include "game/geometry_commands.h"
 #include "game/model_matrices.h"
 
 #include "game/display_tables.h"
+
+#include <nitro/g3.h>
+#include <nnsys/g3d_ge.h>
 
 static inline unsigned int packTexCoord(int s, int t) {
     return (unsigned short)(short)(s >> 8) | ((unsigned short)(short)(t >> 8) << 16);

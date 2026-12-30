@@ -4,8 +4,7 @@
 typedef struct Allocator Allocator;
 
 typedef struct {
-    void *(*allocate)(Allocator *allocator, int size);
-    void (*release)(Allocator *allocator, void *block);
+    char unk00[0x8];
 } ExpHeapAllocatorFunctions;
 
 struct Allocator {

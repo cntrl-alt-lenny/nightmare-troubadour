@@ -1,5 +1,3 @@
-#include <nitro/types.h>
-
 /* Where Os_FormatTextToBuffer writes its text. Its third word, the start, is not needed here. */
 typedef struct TextSink {
     unsigned int room;

@@ -124,6 +124,10 @@ src/main/VBlank_SetCallback.c:
     complete
     .text start:0x02005fbc end:0x02005ffc
 
+src/main/Scene_SetFunction.c:
+    complete
+    .text start:0x02005ffc end:0x02006020
+
 src/main/Touch_GetStartPoint.c:
     complete
     .text start:0x020065c0 end:0x020065dc
@@ -131,22 +135,6 @@ src/main/Touch_GetStartPoint.c:
 src/main/Touch_GetPoint.c:
     complete
     .text start:0x020065dc end:0x020065f8
-
-src/main/Overlay_Request.c:
-    complete
-    .text start:0x02006c74 end:0x02006c98
-
-src/main/String_Find.c:
-    complete
-    .text start:0x02006c98 end:0x02006d48
-
-src/main/String_GetLength.c:
-    complete
-    .text start:0x02006d48 end:0x02006d70
-
-src/main/File_Exists.c:
-    complete
-    .text start:0x020070d0 end:0x02007110
 
 src/main/func_020075e4.c:
     complete
@@ -676,6 +664,10 @@ src/main/Script_SetCloseCallback.c:
     complete
     .text start:0x0201ed6c end:0x0201ed7c
 
+src/main/Script_IsOpen.c:
+    complete
+    .text start:0x0201edf0 end:0x0201ee04
+
 src/main/Script_Start.c:
     complete
     .text start:0x0201ef48 end:0x0201ef74
@@ -936,11 +928,11 @@ src/main/Card_IsToken.c:
     complete
     .text start:0x0202c47c end:0x0202c4a0
 
-src/main/Card_IsFusion.c:
+src/main/Card_IsRitualMonster.c:
     complete
     .text start:0x0202c4a0 end:0x0202c4c4
 
-src/main/Card_IsRitualMonster.c:
+src/main/Card_IsFusion.c:
     complete
     .text start:0x0202c4c4 end:0x0202c4e8
 
@@ -951,6 +943,10 @@ src/main/Card_IsEffectMonster.c:
 src/main/Card_HasSameName.c:
     complete
     .text start:0x0202c578 end:0x0202c8a8
+
+src/main/Card_GetFrame.c:
+    complete
+    .text start:0x0202c8a8 end:0x0202ca10
 
 src/main/Sound_StepLinearRamp.c:
     complete
@@ -1143,6 +1139,10 @@ src/main/InitFrameHeap.c:
 src/main/Archive_Unmount.c:
     complete
     .text start:0x0203409c end:0x020340cc
+
+src/main/Archive_MountImage.c:
+    complete
+    .text start:0x020340cc end:0x02034228
 
 src/main/IsValidArchiveBinary.c:
     complete
@@ -1948,6 +1948,66 @@ src/main/NNSi_SndCaptureInit.c:
     complete
     .text start:0x020406d0 end:0x020406f0
 
+src/main/SymbolDisposeCallback.c:
+    complete
+    .text start:0x020406f0 end:0x020406fc
+
+src/main/FatDisposeCallback.c:
+    complete
+    .text start:0x020406fc end:0x02040708
+
+src/main/InfoDisposeCallback.c:
+    complete
+    .text start:0x02040708 end:0x02040714
+
+src/main/NNS_SndArcSetFileAddress.c:
+    complete
+    .text start:0x02040714 end:0x02040730
+
+src/main/NNS_SndArcGetFileAddress.c:
+    complete
+    .text start:0x02040730 end:0x02040758
+
+src/main/NNS_SndArcGetFileID.c:
+    complete
+    .text start:0x02040758 end:0x02040778
+
+src/main/NNS_SndArcReadFile.c:
+    complete
+    .text start:0x02040778 end:0x020407fc
+
+src/main/NNS_SndArcGetFileSize.c:
+    complete
+    .text start:0x020407fc end:0x02040824
+
+src/main/NNS_SndArcGetFileOffset.c:
+    complete
+    .text start:0x02040824 end:0x0204084c
+
+src/main/NNS_SndArcGetGroupInfo.c:
+    complete
+    .text start:0x0204084c end:0x020408b0
+
+src/main/NNS_SndArcGetStrmInfo.c:
+    complete
+    .text start:0x020408b0 end:0x02040914
+
+src/main/NNS_SndArcGetWaveArcInfo.c:
+    complete
+    .text start:0x02040914 end:0x02040978
+
+src/main/NNS_SndArcGetBankInfo.c:
+    complete
+    .text start:0x02040978 end:0x020409dc
+
+src/main/NNS_SndArcGetSeqArcInfo.c:
+    complete
+    .text start:0x020409dc end:0x02040a40
+
+src/main/NNS_SndArcGetSeqInfo.c:
+    complete
+    .text start:0x02040a40 end:0x02040aa4
+
 src/main/NNS_SndArcGetCurrent.c:
     complete
     .text start:0x02040aa4 end:0x02040ab4
@@ -1955,6 +2015,14 @@ src/main/NNS_SndArcGetCurrent.c:
 src/main/NNS_SndArcSetCurrent.c:
     complete
     .text start:0x02040ab4 end:0x02040acc
+
+src/main/NNS_SndArcSetup.c:
+    complete
+    .text start:0x02040acc end:0x02040ce8
+
+src/main/NNS_SndArcInit.c:
+    complete
+    .text start:0x02040ce8 end:0x02040d70
 
 src/main/EraseSync.c:
     complete
@@ -2768,6 +2836,14 @@ libs/nitro/string_put_char.c:
     complete
     .text start:0x020482b4 end:0x020482e0
 
+libs/nitro/OSi_IdleThreadProc.c:
+    complete
+    .text start:0x020482e0 end:0x020482f4
+
+src/main/OS_SetSwitchThreadCallback.c:
+    complete
+    .text start:0x020482f4 end:0x02048328
+
 src/main/func_02048328.c:
     complete
     .text start:0x02048328 end:0x02048334
@@ -2776,13 +2852,61 @@ src/main/func_020483a4.c:
     complete
     .text start:0x020483a4 end:0x020483ac
 
+src/main/OS_SetThreadPriority.c:
+    complete
+    .text start:0x020483ac end:0x02048460
+
+src/main/OS_SelectThread.c:
+    complete
+    .text start:0x02048540 end:0x0204856c
+
 src/main/OS_WakeupThreadDirect.c:
     complete
     .text start:0x0204856c end:0x020485a0
 
+src/main/OSi_RemoveThreadFromList.c:
+    complete
+    .text start:0x02048960 end:0x020489a8
+
+src/main/OSi_InsertThreadToList.c:
+    complete
+    .text start:0x020489a8 end:0x02048a10
+
 src/main/OS_IsRunOnEmulator.c:
     complete
     .text start:0x02048cb4 end:0x02048cbc
+
+src/main/OS_JamMessage.c:
+    complete
+    .text start:0x02048cbc end:0x02048d70
+
+src/main/OS_ReceiveMessage.c:
+    complete
+    .text start:0x02048d70 end:0x02048e1c
+
+src/main/OS_SendMessage.c:
+    complete
+    .text start:0x02048e1c end:0x02048ec4
+
+libs/nitro/OSi_DequeueItem.c:
+    complete
+    .text start:0x02048f0c end:0x02048f30
+
+libs/nitro/OSi_EnqueueTail.c:
+    complete
+    .text start:0x02048f30 end:0x02048f54
+
+src/main/OS_UnlockMutex.c:
+    complete
+    .text start:0x02048fa4 end:0x02049014
+
+src/main/OS_LockMutex.c:
+    complete
+    .text start:0x02049014 end:0x020490a0
+
+src/main/OS_InitMutex.c:
+    complete
+    .text start:0x020490a0 end:0x020490b4
 
 src/main/OS_AllocFromArenaLo.c:
     complete
@@ -3216,6 +3340,58 @@ src/main/PXI_InitFifo.c:
     complete
     .text start:0x0204ca48 end:0x0204cb54
 
+src/main/Fs_BuildPath.c:
+    complete
+    .text start:0x0204cc00 end:0x0204cfc0
+
+src/main/Fs_FindPathComponents.c:
+    complete
+    .text start:0x0204cfc0 end:0x0204d1dc
+
+src/main/Fs_HandleWrite.c:
+    complete
+    .text start:0x0204d384 end:0x0204d3bc
+
+src/main/Fs_HandleRead.c:
+    complete
+    .text start:0x0204d3bc end:0x0204d3f4
+
+src/main/FSi_SeekDirDirect.c:
+    complete
+    .text start:0x0204d458 end:0x0204d48c
+
+src/main/FS_SetArchiveProc.c:
+    complete
+    .text start:0x0204d710 end:0x0204d730
+
+src/main/FS_ResumeArchive.c:
+    complete
+    .text start:0x0204d730 end:0x0204d7ac
+
+src/main/FS_LoadArchiveTables.c:
+    complete
+    .text start:0x0204d85c end:0x0204d988
+
+src/main/FS_UnloadArchive.c:
+    complete
+    .text start:0x0204d988 end:0x0204da50
+
+src/main/FS_LoadArchive.c:
+    complete
+    .text start:0x0204da50 end:0x0204dac8
+
+src/main/FS_ReleaseArchiveName.c:
+    complete
+    .text start:0x0204dac8 end:0x0204db60
+
+src/main/FS_RegisterArchiveName.c:
+    complete
+    .text start:0x0204db60 end:0x0204dc20
+
+src/main/FS_InitArchive.c:
+    complete
+    .text start:0x0204dc20 end:0x0204dc48
+
 src/main/FSi_ExecuteSyncCommand.c:
     complete
     .text start:0x0204de68 end:0x0204deb0
@@ -3232,6 +3408,14 @@ src/main/FSi_ReadMemoryCore.c:
     complete
     .text start:0x0204e1cc end:0x0204e1f0
 
+src/main/FSi_WriteMemCallback.c:
+    complete
+    .text start:0x0204e1f0 end:0x0204e21c
+
+src/main/FSi_ReadMemCallback.c:
+    complete
+    .text start:0x0204e21c end:0x0204e244
+
 src/main/FSi_GetPackedName.c:
     complete
     .text start:0x0204e244 end:0x0204e2a8
@@ -3239,6 +3423,18 @@ src/main/FSi_GetPackedName.c:
 src/main/Fs_OpenDirectoryByPath.c:
     complete
     .text start:0x0204e2a8 end:0x0204e2ec
+
+src/main/Fs_OpenDirectoryByRecord.c:
+    complete
+    .text start:0x0204e2ec end:0x0204e334
+
+src/main/FS_SeekFile.c:
+    complete
+    .text start:0x0204e334 end:0x0204e3a0
+
+src/main/FS_ReadFile.c:
+    complete
+    .text start:0x0204e3a0 end:0x0204e3b0
 
 src/main/FS_WaitAsync.c:
     complete
@@ -3251,6 +3447,30 @@ src/main/FS_CloseFile.c:
 src/main/FS_OpenFile.c:
     complete
     .text start:0x0204e514 end:0x0204e564
+
+src/main/FS_OpenFileFast.c:
+    complete
+    .text start:0x0204e564 end:0x0204e5e0
+
+src/main/FS_OpenFileDirect.c:
+    complete
+    .text start:0x0204e5e0 end:0x0204e638
+
+src/main/FS_ConvertPathToFileID.c:
+    complete
+    .text start:0x0204e638 end:0x0204e67c
+
+src/main/FSi_ReadFileCore.c:
+    complete
+    .text start:0x0204e67c end:0x0204e704
+
+src/main/FSi_FindPath.c:
+    complete
+    .text start:0x0204e704 end:0x0204e864
+
+src/main/FS_InitFile.c:
+    complete
+    .text start:0x0204e864 end:0x0204e88c
 
 libs/nitro/FS_Init.c:
     complete
@@ -3303,6 +3523,14 @@ src/main/FS_StartOverlay.c:
 src/main/FSi_CompareDigest.c:
     complete
     .text start:0x0204ef28 end:0x0204efcc
+
+src/main/FS_LoadOverlayInfo.c:
+    complete
+    .text start:0x0204f06c end:0x0204f180
+
+src/main/FSi_LoadOverlayInfoCore.c:
+    complete
+    .text start:0x0204f180 end:0x0204f290
 
 src/main/FS_GetOverlayFileID.c:
     complete
@@ -3496,6 +3724,10 @@ src/main/CARD_LockRom.c:
     complete
     .text start:0x02051948 end:0x02051968
 
+src/main/CARDi_WaitAsync.c:
+    complete
+    .text start:0x02051968 end:0x020519c4
+
 src/main/CARD_Enable.c:
     complete
     .text start:0x020519c4 end:0x020519d4
@@ -3508,13 +3740,37 @@ src/main/CARD_IsEnabled.c:
     complete
     .text start:0x02051a00 end:0x02051a10
 
+src/main/CARDi_UnlockResource.c:
+    complete
+    .text start:0x02051b24 end:0x02051bc8
+
+src/main/CARDi_LockResource.c:
+    complete
+    .text start:0x02051bc8 end:0x02051c64
+
+src/main/CARDi_OnFifoRecv.c:
+    complete
+    .text start:0x02051d48 end:0x02051d98
+
 src/main/func_02052468.c:
     complete
     .text start:0x02052468 end:0x02052474
 
+src/main/CARDi_ReadCard.c:
+    complete
+    .text start:0x020525d0 end:0x020526d0
+
+src/main/CARDi_SetCardDma.c:
+    complete
+    .text start:0x02052898 end:0x020528f0
+
 src/main/CARDi_SetRomOp.c:
     complete
     .text start:0x020528f0 end:0x02052990
+
+src/main/CARDi_ReadFromCache.c:
+    complete
+    .text start:0x02052a10 end:0x02052aa8
 
 src/main/Cartridge_SendPxiWord.c:
     complete

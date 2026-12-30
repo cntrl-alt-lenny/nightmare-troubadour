@@ -1,5 +1,5 @@
+#include "game/ov020_ai_cards.h"
 #include "game/ov020_ai.h"
-#include "game/ov020_decision_cards.h"
 #include "game/ov020_card_search.h"
 #include "game/ov020_field_counts.h"
 #include "game/ov020_prediction.h"

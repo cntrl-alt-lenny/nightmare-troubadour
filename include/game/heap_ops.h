@@ -3,8 +3,6 @@
 
 #include "game/library_objects.h"
 
-/* Allocate and release heap blocks and manage object lists. */
-
 extern void *AllocFromHead_expheap(FndHeapHead *heap, unsigned int size, unsigned int alignment);
 extern void *func_02033f78(FndFrmHeapBody *a, unsigned int size, unsigned int align);
 extern void *AllocFromTail_expheap(FndHeapHead *h, unsigned int size, unsigned int align);

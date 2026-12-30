@@ -8,65 +8,24 @@ struct Ov020Effect;
 /* Some functions address the duel through a label 0x1000 bytes into it.
  * The offsets here are relative to that label, not the start of Ov020Duel. */
 typedef struct {
-    char pad0[0xd0];
-    u32 flags;
-    u32 leavingSlots;               /* 0xd4: DUEL.leavingSlots */
-    char padd8[8];
-    int over;
-    char pade4[0xc00];
+    char unk00[0x9a8];
     u32 randomSeed;
-    int serial;
-    int turnPlayer;                 /* 0xcec */
+    int unk9ac;
+    int turnPlayer;                 /* 0x9b0 */
     u32 turnCount;
-    int timeUpTurn;
     int phase;
-    int savedPhase;
-    int winner;
-    int duelKind;
-    int lethalCard;
-    int linked;                     /* 0xd0c */
-    int linkEnded;
-    int idle;
-    int duelStep;
-    int turnStep;
-    u32 stepState;
-    u32 phaseSubstep;
+    char unk9bc[0xc];
+    int linked;                     /* 0x9c8 */
+    char unk9cc[0x1c];
     u32 scanIndex;
-    u32 battleStep;
-    char padd30[12];
-    int recheckField;
-    int recheckCount;
-    int dialogResult;
-    union {
-        char padd48[8];
-        struct { int selectionKind, selectionActive; };
-    };
-    int selectionDone;
-    int actionRunning;
-    int selectionCard;
-    int selectedId;
-    int selectedCopy;
-    int selectedAction;
-    int actionState;
+    char unk9ec[0x3c];
     int selectionPlayer;
-    int selectedPlayer;
-    u32 selectedArea;
-    int selectedIndex;
-    char padd7c[4];
-    union { int unkd80, actionBlockReason; };
-    union {
-        int (*filter)(int player, int area, int index); /* kinds 7 and 9 */
-        int (*slotTest)(struct Ov020Effect *, int player, int slot); /* kinds 8 and 10 */
-        int selectionFilter;
-    };
-    char padd88[4];
-    int requestRemote;              /* 0xd8c */
-    int requestActive;
+    char unka2c[0x24];
     int requestPlayer;
     u32 requestKind;
-    int requestState;
-    u16 requestValues[8];
-    u16 replyValues[8];
+    char unka58[0x24];
 } Ov020TurnView;
+
+extern Ov020TurnView data_ov020_0228204c;
 
 #endif

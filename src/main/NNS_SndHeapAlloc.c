@@ -1,7 +1,6 @@
 #include "game/heap_ops.h"
 #include "game/sequence_player.h"
 #include <nnsys/fnd.h>
-#include "game/library_objects.h"
 
 /* Keep the disposal callback and its arguments in the block before the aligned data. */
 void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose,

@@ -1,6 +1,5 @@
 #include "game/sound_commands.h"
 #include "game/sound_files.h"
-#include "game/library_objects.h"
 
 int LoadSingleWaves(SndWaveArc *waveArc, SndBank *bank, int slot, unsigned int file,
     SndHeap *heap) {

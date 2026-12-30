@@ -5,7 +5,7 @@
 
 /* The scan buffer reserves 0x2c0 bytes for a 0xc0-byte record. */
 typedef union {
-    unsigned short words[0x160];
+    unsigned short unk00[0x160];
     ParentInfo parent;
 } WmParentBuffer;
 

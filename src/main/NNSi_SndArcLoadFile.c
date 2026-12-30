@@ -2,8 +2,6 @@
 #include "game/sound_files.h"
 #include <nitro/os_cache.h>
 
-#include "game/library_objects.h"
-
 /* Reserve 32 extra bytes. Return zero for zero size, no heap, allocation failure or a short read. */
 void *NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int disposeArg1, int disposeArg2,
     SndHeap *heap) {

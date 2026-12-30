@@ -9,42 +9,40 @@
 
 /* Filled by Cartridge_WaitForLock, for CTRDGi_UnlockByProcessor. */
 typedef struct {
-    int wasLocked;              /* 0x0: this processor had the slot already */
-    int irq;                    /* 0x4: from OS_DisableIrq */
+    int wasLocked;              /* 0x00: this processor had the slot already */
+    int irq;                    /* 0x04: from OS_DisableIrq */
 } CartridgeLock;
 
 /* The two waiting times in the memory control register, as they were. */
 typedef struct {
-    int first;                  /* 0x0: bits 2 and 3 */
-    int second;                 /* 0x4: bit 4 */
+    int first;                  /* 0x00: bits 2 and 3 */
+    int second;                 /* 0x04: bit 4 */
 } CartridgeAccessCycle;
 
 /* gCtrdgInitState */
 typedef struct {
-    unsigned short infoIsReady; /* 0x0: set by CTRDGi_CallbackForInitModuleInfo */
-    unsigned short lockId;      /* 0x2 */
+    unsigned short infoIsReady; /* 0x00: set by CTRDGi_CallbackForInitModuleInfo */
+    unsigned short lockId;      /* 0x02 */
 } CartridgeWork;
 
 /* The cartridge found at start-up. */
 typedef struct {
-    unsigned short moduleId;    /* 0x0: 0xffff for an empty slot */
-    unsigned char unk02[3];     /* 0x2: the header's unkb5 */
+    unsigned short moduleId;    /* 0x00: 0xffff for an empty slot */
+    unsigned char unk02[3];
     unsigned char isCartridge : 1; /* 0x5 (guess): the game code counts */
     unsigned char wasPulledOut : 1; /* the slot did not show the same codes later */
-    unsigned char unk05_2 : 6;
-    unsigned short makerCode;   /* 0x6 */
-    unsigned int gameCode;      /* 0x8 */
+    unsigned char : 6;
+    unsigned short unk06;
+    unsigned int gameCode;      /* 0x08 */
 } CartridgeInfo;
 
 /* The start of a cartridge. The codes and the fixed value are public knowledge. */
 typedef struct {
     unsigned char unk00[0xac];
     unsigned int gameCode;      /* 0xac */
-    unsigned short makerCode;   /* 0xb0 */
+    unsigned short unkb0;
     unsigned char fixedValue;   /* 0xb2: CARTRIDGE_FIXED_VALUE in every game */
-    unsigned char unkb3[2];
-    unsigned char unkb5[3];
-    unsigned char unkb8[6];
+    char unkb3[0xb];
     unsigned short moduleId;    /* 0xbe */
 } CartridgeHeader;              /* 0xc0 bytes */
 

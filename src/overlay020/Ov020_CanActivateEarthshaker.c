@@ -1,6 +1,5 @@
 /* Ov020_CanActivateEarthshaker: 1 iff either player's type-1 query (Ov020_CountMonstersWithFilters)
  * is non-zero. */
-#include "ov020_core.h"
 #include "game/ov020_field_counts.h"
 
 int Ov020_CanActivateEarthshaker(void) {

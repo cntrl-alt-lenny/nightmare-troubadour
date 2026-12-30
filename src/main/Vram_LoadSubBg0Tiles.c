@@ -1,6 +1,6 @@
+#include <nitro/g2.h>
 #include "game/gx_dma.h"
 #include "game/vram_banks.h"
-#include "game/prototypes.h"
 #include <nitro/mi.h>
 
 typedef unsigned char u8;

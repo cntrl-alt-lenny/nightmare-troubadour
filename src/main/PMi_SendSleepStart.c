@@ -2,8 +2,7 @@
 #include <nitro/pm.h>
 
 /* Announces the sleep, waits for the answer, switches the screens off and sends the sleep request.
- * flags (8 bits) and value (16 bits) come from PM_GoSleepMode. Returns 1 when another request runs,
- * else 0. */
+ * Returns 1 when another request runs, else 0. */
 int PMi_SendSleepStart(int flags, int value) {
     if (PMi_Lock() == 0) {
         return 1;

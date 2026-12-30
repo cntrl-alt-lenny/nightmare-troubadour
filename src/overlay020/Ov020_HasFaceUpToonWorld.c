@@ -2,5 +2,5 @@
 #include "game/ov020_field_counts.h"
 
 int Ov020_HasFaceUpToonWorld(int arg) {
-    return func_ov020_021c4ac8(arg, TOON_WORLD) >= 0;
+    return Ov020_FindFaceUpSpellOrTrap(arg, TOON_WORLD) >= 0;
 }

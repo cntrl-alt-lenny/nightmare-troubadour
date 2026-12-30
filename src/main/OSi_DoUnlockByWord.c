@@ -2,8 +2,6 @@
 #include "game/system_start.h"
 #include <nitro/os_irq.h>
 
-#include <nitro/os_lock.h>
-
 int OSi_DoUnlockByWord(int lockId, OSLockWord *lock, void (*callback)(void), int disableFiq) {
     if (lockId != lock->owner) {
         return -2;

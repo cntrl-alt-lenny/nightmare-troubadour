@@ -1,6 +1,5 @@
-#include "game/script_objects.h"
-
-extern ScriptPlayer gScriptPlayer;
+#include "game/script_layers.h"
+#include "game/script_views.h"
 
 /* Pause the slot and keep drawing the other scripts. */
 int ScriptPlayer_PauseUpdates(Script *slot) {

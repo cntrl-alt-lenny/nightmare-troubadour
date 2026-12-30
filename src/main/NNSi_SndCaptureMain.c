@@ -2,7 +2,6 @@
 #include "game/sound_capture.h"
 #include "game/sound_commands.h"
 #include <nnsys/snd.h>
-#include "game/library_objects.h"
 
 /* Once a frame, for reverb: moves the volume and stops the capture when the fade out ends. */
 void NNSi_SndCaptureMain(void) {

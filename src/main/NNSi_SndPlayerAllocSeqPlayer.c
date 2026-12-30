@@ -2,8 +2,6 @@
 #include "game/sequence_player.h"
 #include <nnsys/fnd.h>
 
-#include "game/library_objects.h"
-
 SndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(SndHandle *a, int idx, int id) {
     SndPlayerGroup *e = &gNNSi_SndPlayers[idx];
     SndSeqPlayer *node;

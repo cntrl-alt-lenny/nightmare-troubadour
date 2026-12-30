@@ -1,4 +1,5 @@
 #include "game/ov020_list_view.h"
+#include "game/scene2d.h"
 
 extern void Touch_GetStartPoint(int *out_a, int *out_b);
 

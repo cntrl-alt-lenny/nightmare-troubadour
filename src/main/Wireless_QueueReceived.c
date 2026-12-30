@@ -1,4 +1,6 @@
 #include <nitro/os_thread.h>
+#include <nitro/mi.h>
+#include <nitro/os_sync.h>
 
 #define QUEUE_LENGTH 32
 

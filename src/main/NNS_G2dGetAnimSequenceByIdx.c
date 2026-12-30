@@ -1,3 +1,4 @@
+#include "game/animation_bank.h"
 #include "game/scene2d.h"
 
 void *NNS_G2dGetAnimSequenceByIdx(AnimationBank *bank, unsigned int index) {

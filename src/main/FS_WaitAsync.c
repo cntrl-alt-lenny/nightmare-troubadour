@@ -12,11 +12,11 @@ int FS_WaitAsync(FsFile *dev) {
         if (acquired) {
             dev->flags |= 4;
             do {
-                func_02048614(&dev->queue);
+                OS_SleepThread(&dev->queue);
             } while (!(dev->flags & 0x40));
         } else {
             do {
-                func_02048614(&dev->queue);
+                OS_SleepThread(&dev->queue);
             } while ((dev->flags & 1) ? 1 : 0);
         }
     }

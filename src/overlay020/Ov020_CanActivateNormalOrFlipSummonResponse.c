@@ -1,4 +1,4 @@
-#include "game/ov020_effect_steps.h"
+#include "game/ov020_effect.h"
 
 int Ov020_CanActivateNormalOrFlipSummonResponse(Ov020Effect *effect) {
     unsigned short field = effect->event;

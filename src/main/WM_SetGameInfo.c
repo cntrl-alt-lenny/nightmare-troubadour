@@ -20,7 +20,7 @@ int WM_SetGameInfo(WmCallback callback, void *data, unsigned int size, int d, un
     }
     MIi_CpuCopy16(data, gWmGameInfoBuffer, size);
     DC_StoreRange(gWmGameInfoBuffer, size);
-    WMi_SetCallbackTable(0x18, (int)callback);
+    WMi_SetCallbackTable(0x18, callback);
     r = WMi_SendCommand(0x18, 5, (int)gWmGameInfoBuffer, size, d, e, f);
     return r == 0 ? 2 : r;
 }

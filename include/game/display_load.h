@@ -4,8 +4,6 @@
 #include "game/types.h"
 #include <nitro/vec.h>
 
-/* Initialise the display engines, upload graphics and set drawing parameters. */
-
 extern void G3X_ClearFifo(void);
 extern int G3X_GetMtxStackLevelPJ(int *level);
 extern int G3X_GetMtxStackLevelPV(int *level);

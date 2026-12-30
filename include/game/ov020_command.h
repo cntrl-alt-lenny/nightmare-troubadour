@@ -2,37 +2,29 @@
 #ifndef GAME_OV020_COMMAND_H_
 #define GAME_OV020_COMMAND_H_
 
+#include "game/ov020_card_word.h"
+#include "game/types.h"
 #include "ov020_command_ids.h"
-#include "ov020_field.h"
 
 typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 10;                 /* Copy or index, depending on the move. */
+    u16 : 1;
+    u16 : 5;
+    u16 : 10;
 } Ov020MoveLocation;
 
 typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
+    u16 : 1;
+    u16 : 5;
+    u16 : 8;
+    u16 : 1;
+    u16 : 1;
 } Ov020CardLocation;
 
 /* P holds the command number and the player in bit 15. A, B and C depend on the handler. */
 typedef struct Ov020Command {
     u16 p;
-    union {
-        u16 a;
-        Ov020MoveLocation source;
-        Ov020CardLocation placement;
-    };
-    union {
-        u16 b;
-        short delta;
-        Ov020MoveLocation destination;
-        Ov020CardLocation handPlacement;
-    };
+    u16 a;
+    u16 b;
     u16 c;
 } Ov020Command;
 
@@ -46,13 +38,8 @@ typedef struct {
         int step;
         u32 ticks;
     };
-    union {
-        int remaining;
-        int sourceArea;
-        int scratch;
-        u32 delay;
-    };
-    Ov020CardWord card;             /* 0x818: copy being moved, also labelled at 022cf168 */
+    char unk814[0x4];
+    Ov020CardWord card;
 } Ov020CommandQueue;              /* 0x81c bytes, cleared together at duel setup */
 
 extern Ov020CommandQueue gOv020_CommandQueue;
@@ -62,6 +49,21 @@ extern Ov020CommandQueue gOv020_CommandQueue;
 
 void Ov020_AppendStoredCommand(u16 command, u16 a, u16 b, u16 c);
 void Ov020_CommandCalculateBattleDamage(void);
+void Ov020_CommandCancelBattleDamage(void);
+void Ov020_CommandCycleHandHighlight(void);
+void Ov020_CommandEndBattleCalculation(void);
+void Ov020_CommandEnterBattlePhase(void);
+void Ov020_CommandEnterDrawPhase(void);
+void Ov020_CommandEnterEndPhase(void);
+void Ov020_CommandEnterMainPhaseOne(void);
+void Ov020_CommandEnterMainPhaseTwo(void);
+void Ov020_CommandEnterStandbyPhase(void);
+void Ov020_CommandGainLifePoints(void);
+void Ov020_CommandLoseLifePoints(void);
+void Ov020_CommandResumeBattleAtStepNine(void);
+void Ov020_CommandSetAttackUsed(void);
+void Ov020_CommandSetHandOpen(void);
+void Ov020_CommandStartBattleCalculation(void);
 void Ov020_CommandStartDuel(void);
 Ov020Command *Ov020_GetStoredCommandStub(void);
 int Ov020_IsAtEndOfStoredCommandsStub(void);

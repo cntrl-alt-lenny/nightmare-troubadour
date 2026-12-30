@@ -12,12 +12,12 @@ typedef struct {
     int unk4a0;
 } UnkState;
 
-extern UnkState data_ov020_02280274;
+extern UnkState gOv020_Chain;
 extern void Ov020_QueueAddPlayerEffect(int player, int id, int arg2, int arg3);
 extern void Ov020_ResolveNegateAndDestroyEffect(UnkCard *card, u16 *arg1);
 
 int Ov020_ResolveCursedSealOfTheForbiddenSpell(UnkCard *card, u16 *arg1) {
-    switch (data_ov020_02280274.unk4a0) {
+    switch (gOv020_Chain.unk4a0) {
     case 0x80:
         Ov020_QueueAddPlayerEffect(1 - card->unk2_0, card->unk0, 5, *arg1);
         return 0x7f;

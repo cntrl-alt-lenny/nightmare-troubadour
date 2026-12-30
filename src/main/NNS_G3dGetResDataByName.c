@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "game/model_resources.h"
 
 static inline G3dResName *nameAt(const G3dDictionary *dict, unsigned int index) {
     G3dDictEntries *entries = (G3dDictEntries *)((char *)dict + dict->entriesOffset);

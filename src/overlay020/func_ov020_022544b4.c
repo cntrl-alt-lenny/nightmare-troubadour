@@ -20,9 +20,9 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-extern Unk_021ca8b8 *func_ov020_021ca8b8(int a, int b);
+extern Unk_021ca8b8 *Ov020_GetSlot(int a, int b);
 
 /* context is unused here, but func_ov020_02254480 passes it on. */
 int func_ov020_022544b4(Ov020Effect *effect, Ov020Effect *context) {
-    return func_ov020_021ca8b8(effect->player, 10)->unk0 == 0;
+    return Ov020_GetSlot(effect->player, 10)->unk0 == 0;
 }

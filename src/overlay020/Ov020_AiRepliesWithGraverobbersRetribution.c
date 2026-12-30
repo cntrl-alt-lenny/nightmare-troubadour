@@ -10,8 +10,8 @@ typedef struct {
     u16 startOK : 1;
 } Ov020Effect;
 
-extern int func_ov020_021c536c(int player);
+extern int Ov020_CountRemovedMonstersExceptValue80(int player);
 
 int Ov020_AiRepliesWithGraverobbersRetribution(Ov020Effect *effect) {
-    return func_ov020_021c536c(1 - effect->player);
+    return Ov020_CountRemovedMonstersExceptValue80(1 - effect->player);
 }

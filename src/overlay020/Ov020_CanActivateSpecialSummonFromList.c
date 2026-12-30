@@ -1,4 +1,4 @@
-#include "game/ov020_effect_steps.h"
+#include "game/ov020_list_actions.h"
 #include "game/ov020_activation_summon.h"
 #include "game/ov020_field_counts.h"
 #include "game/ov020_summon_rules.h"
@@ -14,6 +14,6 @@ int Ov020_CanActivateSpecialSummonFromList(Ov020Effect *effect, Ov020Effect *unu
     if (Ov020_CanSpecialSummon(player) == 0) {
         return 0;
     }
-    filter = func_ov020_0221e0b8(effect);
+    filter = Ov020_GetCardListArgument(effect);
     return Ov020_CountListableCards(player, effect->id, filter) != 0;
 }

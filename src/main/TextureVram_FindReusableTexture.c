@@ -1,5 +1,4 @@
 #include "game/texture_vram.h"
-#include "game/object3d.h"
 
 VramBlock *TextureVram_FindReusableTexture(ModelTexture *query) {
     TextureVram *table = &gTextureVram;

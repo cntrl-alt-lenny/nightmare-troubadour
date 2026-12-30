@@ -1,3 +1,4 @@
+#include "game/dialog_text.h"
 #include "game/ov020_dialog_text.h"
 
 /* format and replacement are each the number of a message or the address of a text, as in

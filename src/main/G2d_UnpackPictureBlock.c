@@ -1,7 +1,6 @@
 #include "game/cell_animation.h"
 #include <nnsys/g2d_load.h>
 
-#include "game/g2d_binary_file.h"
 int G2d_UnpackPictureBlock(G2dBinaryFile *container, void **out)
 {
     char *block = NNS_G2dFindBinaryBlock(container, 0x43484152);

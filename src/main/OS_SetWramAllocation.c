@@ -1,8 +1,4 @@
-/* OS_SetWramAllocation: write NDS hardware MMIO at 0x4000247.
- *
- * 3-insn 0x10 byte function. Found by 3-insn-shape sweep across
- * main's remaining unmatched 0x10 functions.
- */
+/* OS_SetWramAllocation: write NDS hardware MMIO at 0x4000247. 3-insn 0x10 byte function. */
 
 #include "game/system_start.h"
 

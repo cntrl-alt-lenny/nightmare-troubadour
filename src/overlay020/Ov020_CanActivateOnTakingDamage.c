@@ -1,4 +1,3 @@
-#include "game/ov020_effect_steps.h"
 #include "game/ov020_battle.h"
 
 int Ov020_CanActivateOnTakingDamage(Ov020Effect *effect) {

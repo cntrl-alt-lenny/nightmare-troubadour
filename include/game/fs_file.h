@@ -8,9 +8,9 @@
 /* Where a directory is being read. */
 typedef struct {
     struct FSArchive *archive;
-    unsigned short dirId;  /* 0x4 */
-    unsigned short fileId; /* 0x6: of the next file */
-    unsigned int position; /* 0x8: in the table of names */
+    unsigned short dirId;  /* 0x04 */
+    unsigned short fileId; /* 0x06: of the next file */
+    unsigned int position; /* 0x08: in the table of names */
 } FsDirPosition;           /* 0xc bytes */
 
 /* One entry that was read from a directory. */
@@ -27,12 +27,6 @@ typedef struct {
     char name[0x80];         /* 0x14: the length has 7 bits */
 } FsDirEntry;
 
-/* A place in a table of an archive, for FSi_ReadTable. */
-typedef struct FsTableCursor {
-    struct FSArchive *archive;
-    unsigned int offset; /* archive offset, including the table base */
-} FsTableCursor;
-
 typedef struct {
     FsDirPosition start;
     const unsigned char *path;
@@ -47,12 +41,9 @@ typedef struct {
 } FsPathOutput;
 
 typedef struct FsFile {
-    union {
-        FsQueueLink link;
-        struct {
-            struct FsFile *prev;
-            struct FsFile *next;
-        };
+    struct {
+        struct FsFile *prev;
+        struct FsFile *next;
     };
     struct FSArchive *archive;     /* 0x08 */
     volatile unsigned int flags; /* 0x0c: FS_FILE_... */
@@ -62,36 +53,35 @@ typedef struct FsFile {
     union {
         struct {
             unsigned int id;
-            unsigned int top;    /* 0x24: where the file starts in the archive */
-            unsigned int bottom; /* 0x28: and ends */
-            unsigned int position; /* 0x2c */
+            unsigned int top;    /* 0x20: where the file starts in the archive */
+            unsigned int bottom; /* 0x24: and ends */
+            unsigned int position; /* 0x28 */
         } file;
         struct {
-            FsDirPosition next;  /* 0x20 */
-            unsigned int parent; /* 0x2c: its number; for the root, the number of directories */
+            FsDirPosition next;  /* 0x1c */
+            unsigned int parent; /* 0x28: its number; for the root, the number of directories */
         } directory;
-    } open;                 /* 0x20 */
+    } open;                 /* 0x1c */
     union {
         struct {
             void *buffer;
-            int requested;   /* 0x34 */
-            int size;        /* 0x38: cut at the end of the file */
+            int requested;   /* 0x30 */
+            int size;        /* 0x34: cut at the end of the file */
         } io;                /* READ and WRITE */
         struct {
-            unsigned int top;    /* 0x30 */
-            unsigned int bottom; /* 0x34 */
-            unsigned int id;     /* 0x38 */
+            unsigned int top;    /* 0x2c */
+            unsigned int bottom; /* 0x30 */
+            unsigned int id;     /* 0x34 */
         } openDirect;
         FsFileId openById;
         FsDirPosition seekDir;
         struct {
             FsDirEntry *entry;
-            int skipName;        /* 0x34 */
+            int skipName;        /* 0x30 */
         } readDir;
         FsFindRequest find;
         FsPathOutput build;
-        int unk30[6];
-    } arg;                  /* 0x30 */
-} FsFile;                   /* 0x48 bytes */
+    } arg;                  /* 0x2c */
+} FsFile;                   /* 0x44 bytes */
 
 #endif

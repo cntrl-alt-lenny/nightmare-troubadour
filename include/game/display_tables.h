@@ -11,6 +11,6 @@ extern Matrix44 gG3dPrjMapTexMtx;
 typedef struct {
     unsigned short firstAddr, secondAddr, firstBlockSize;
 } TextureBankLoad;
-extern const TextureBankLoad gGxTextureBankLoadTable[16];
+extern const TextureBankLoad gGxTextureBankLoadTable[];
 
 #endif

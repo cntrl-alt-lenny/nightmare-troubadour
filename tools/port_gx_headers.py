@@ -78,6 +78,9 @@ def aggregate(decl: str) -> tuple[str, str, str] | None:
     return decl[:m.end()], decl[m.end():i - 1], decl[i - 1:]
 
 
+BUILT_IN = {"unsigned", "signed", "int", "char", "short", "long", "const", "volatile"}
+
+
 def declared(part: str) -> str | None:
     """The name in one declarator, or in the first one with its type before it."""
     p = COMMENT.sub(" ", part)
@@ -85,7 +88,7 @@ def declared(part: str) -> str | None:
         return m[1]
     p = re.sub(r"\[.*", "", re.sub(r":.*", "", p, flags=re.S), flags=re.S)
     ids = re.findall(r"[A-Za-z_]\w*", p)
-    return ids[-1] if ids else None
+    return ids[-1] if ids and ids[-1] not in BUILT_IN else None
 
 
 class Struct:
@@ -103,7 +106,7 @@ class Struct:
         name = re.match(r"\}\s*(\w+)\s*;", tail) if m[2] else None
         tag = re.match(r"(struct|union)\s+(\w+)", self.head)
         self.name = name[1] if name else f"{tag[1]} {tag[2]}" if tag else ""
-        self.ok = bool(self.name) and (bool(m[2]) or bool(re.match(r"\}\s*;", tail)))
+        self.ok = bool(self.name) and "#" not in self.body and (bool(m[2]) or bool(re.match(r"\}\s*;", tail)))
 
     def walk(self, body: str, path: str, see: Callable[[str, str, bool], None]) -> None:
         for _, decl, _ in members(body):
@@ -125,16 +128,15 @@ class Struct:
         self.walk(self.body, "", lambda n, p, b: out.append((n, p, b)))
         return out
 
-    def rewrite(self, used: set[str], at: dict[Field, tuple[int, int]]) -> str:
+    def rewrite(self, used: set[str], at: dict[Field, tuple[int, int]], whole: bool = False) -> str:
+        """With `whole` a union keeps all its alternatives."""
         taken = {n for n, _, _ in self.fields() if n in used}
 
         def new(name: str, path: str) -> str:
             where = at.get(Field(self.name, path))
             if name in used or where is None:
                 return name
-            n = f"unk{where[0]:02x}"
-            while n in taken:
-                n += "_"
+            n = self.fresh(where[0], taken)
             taken.add(n)
             return n
 
@@ -153,7 +155,7 @@ class Struct:
                     continue
                 if not union and not live and (run := self.run(ms, alive, i, path, at)):
                     done, first, size = run
-                    name = f"unk{first:02x}"
+                    name = self.fresh(first, taken)
                     taken.add(name)
                     out.append(self.quiet(lead) + f"char {name}[{size:#x}];")
                     continue
@@ -164,19 +166,23 @@ class Struct:
                 if a := aggregate(decl):
                     name = declared(a[2][1:])
                     inner = path + (name + "." if name and "[" not in a[2] else name + "[0]." if name else "")
-                    if union and not live and any(alive):
+                    if union and not live and any(alive) and not whole:
                         out.append(self.empty(lead))
                         continue
                     if name and not live and (w := at.get(Field(self.name, path + name))):
-                        out.append(self.quiet(lead) + f"char unk{w[0]:02x}[{w[1]:#x}];")
+                        n = self.fresh(w[0], taken)
+                        taken.add(n)
+                        out.append(self.quiet(lead) + f"char {n}[{w[1]:#x}];")
                         continue
                     body2, _ = go(a[1], inner, a[0].startswith("union"))
                     tail = a[2] if not name else re.sub(rf"\b{name}\b", new(name, path + name), a[2])
                     here = at.get(Field(self.name, path + name)) if name else None
                     decl = a[0] + body2 + tail
+                    if not name and a[0].startswith("union") and (x := self.only(body2)):
+                        decl = x
                     out.append(lead + decl + self.offset(end, here, live))
                     continue
-                if union and not live and any(alive):
+                if union and not live and any(alive) and not whole:
                     out.append(self.empty(lead))
                     continue
                 parts, bits = split(decl), ":" in COMMENT.sub("", decl) and "?" not in decl
@@ -188,17 +194,32 @@ class Struct:
                     here = here or at.get(Field(self.name, path + name))
                     if name in used:
                         continue
-                    if bits:
+                    if union and i and not whole and not bits:
+                        parts[i] = ""
+                    elif bits:
                         parts[i] = re.sub(rf"\b{name}\b\s*(?=:)", "", part)
                     else:
                         parts[i] = re.sub(rf"\b{name}\b", new(name, path + name), part)
-                out.append((lead if live else self.quiet(lead)) + ",".join(parts) + self.offset(end, here, live))
+                out.append((lead if live else self.quiet(lead)) + ",".join(filter(None, parts)) + self.offset(end, here, live))
             return "".join(out), any_used
 
         body, _ = go(self.body, "", self.head.startswith("union"))
         size = at.get(Field(self.name, ""))
         tail = SIZE.sub(lambda m: f"{m[1]}{size[1]:#x}{m[3]}", self.tail) if size else self.tail
         return self.before + self.head + body + tail
+
+    @staticmethod
+    def only(body: str) -> str | None:
+        """The one member of a union without a name, which then can stand by itself."""
+        ms = [m for m in members(body) if m[1]]
+        if len(ms) != 1 or ":" in COMMENT.sub("", ms[0][1]) and not aggregate(ms[0][1]) or not aggregate(ms[0][1]) and len(split(ms[0][1])) > 1:
+            return None
+        return ms[0][1].replace("\n    ", "\n")
+
+    @staticmethod
+    def fresh(offset: int, taken: set[str]) -> str:
+        """unkXX, or unkXXb and so on where a union has several members at one offset."""
+        return next(n for x in ["", *"bcdefghijklmnopqrstuvwxyz"] if (n := f"unk{offset:02x}{'_' if x else ''}{x}") not in taken)
 
     def start(self, decl: str, path: str, at: dict[Field, tuple[int, int]]) -> int | None:
         first = []
@@ -229,7 +250,7 @@ class Struct:
     @staticmethod
     def quiet(lead: str) -> str:
         """The blanks before a member without the comment, which spoke of what the member was in GX."""
-        return re.sub(r"[ \t]*/\*.*?\*/[ \t]*\n?", "", lead, flags=re.S)
+        return re.sub(r"[ \t]*/\*.*?\*/[ \t]*\n?", lambda m: "\n" if not m.start() and m[0][-1] == "\n" else "", lead, flags=re.S)
 
     @staticmethod
     def empty(lead: str) -> str:
@@ -299,6 +320,7 @@ def needed(headers: dict[str, list], texts: list[str], defines: Callable, idents
 
 
 INCLUDE = re.compile(r'\s*#\s*include\s+(["<])([^">]+)[">]')
+FORWARD = re.compile(r"(?:\s|/\*.*?\*/)*(?:typedef\s+)?(?:struct|union)\s+\w+(?:\s+\w+)?\s*;", re.S)
 GUARD = re.compile(r"\s*#\s*define\s+\w+_H_?\s*$")
 
 
@@ -314,6 +336,13 @@ class Arrange:
         self.chunks, self.defines, self.roots = chunks, defines, roots
         self.h = {p: chunks(t) for p, t in headers.items()}
         self.c = {p: chunks(t) for p, t in files.items()}
+        self.closure()
+        declared_in = {h: {n for c in cs for n in defines(c)} for h, cs in self.h.items()}
+        self.saw, self.first = {}, {}  # what each file could see at the start: headers, and names
+        for p, cs in [*self.h.items(), *self.c.items()]:
+            reach = set().union(*(self.reach[q] for c in cs if (m := INCLUDE.match(c.text)) and (q := self.find(p, m[2]))), set())
+            self.saw[p] = reach
+            self.first[p] = set().union(*(declared_in[q] for q in reach), declared_in.get(p, ()))
 
     @staticmethod
     def ids(t: str) -> set[str]:
@@ -360,9 +389,10 @@ class Arrange:
         self.h = {h: [c for i, c in enumerate(cs) if i not in gone[h]] for h, cs in self.h.items()}
 
     def local_externs(self) -> None:
-        """A C file does not declare what a header declares."""
-        known = {n for cs in self.h.values() for c in cs if is_declaration(c) for n in self.defines(c)}
+        """A C file does not declare again what one of its headers declares."""
+        gives = self.closure()
         for p, cs in self.c.items():
+            known = set().union(*(gives[q] for c in cs if (m := INCLUDE.match(c.text)) and (q := self.find(p, m[2]))), set())
             self.c[p] = [c for c in cs if not (is_declaration(c) and (d := self.defines(c)) and d <= known)]
 
     def prune(self) -> None:
@@ -447,50 +477,76 @@ class Arrange:
         self.own = own
         return out
 
+    def provider(self, p: str, name: str) -> str | None:
+        """The header that p takes a name from: one that p has always seen if possible."""
+        have = [h for h in self.where.get(name, ()) if h != p]
+        old = [h for h in have if h in self.saw[p]]
+        if not old and name not in self.first[p]:
+            return None  # a word that only looks like the name of something
+        new = [h for h in have if p not in self.saw[h]]
+        return next(iter(sorted(old or new, key=lambda h: (h not in self.whole[name], h.endswith("prototypes.h"), len(self.saw[h]), h))), None)
+
     def includes(self) -> None:
-        """Each file includes the headers of the names it uses, and no other."""
+        """Each header includes the headers of the names it uses; a C file may also get a name through one of them."""
+        self.full = {}
+        self.where, self.whole = collections.defaultdict(list), collections.defaultdict(set)
+        for h, cs in self.h.items():
+            for c in cs:
+                for n in self.defines(c):
+                    self.where[n].append(h)
+                    if not FORWARD.match(c.text):
+                        self.whole[n].add(h)
         for group in (self.h, self.c):
-            gives = self.closure()
-            where = {}
-            for h, names in sorted(self.own.items(), key=lambda x: (x[0].endswith("prototypes.h"), len(self.reach[x[0]]))):
-                for n in names:
-                    where.setdefault(n, h)
+            strict = group is self.h
+            gives = {} if strict else self.closure()
             for p, cs in group.items():
-                made = {n for c in cs for n in self.defines(c) if group is self.h or c.kind != "function"}
-                uses = self.ids("".join(c.text for c in cs if not INCLUDE.match(c.text)))
-                want = {n for n in uses if n in where} - made
-                got, out = set(), []
+                saw = self.saw[p]
+
+                def covers(q: str, saw: set[str] = saw, gives: dict = gives) -> set[str]:  # a tag alone does not do for a whole structure
+                    return {n for n in gives[q] if not self.whole[n] & saw or self.whole[n] & self.reach[q]}
+                made = {n for c in cs for n in self.defines(c)
+                        if (strict or c.kind != "function") and not (FORWARD.match(c.text) and self.whole[n] & self.saw[p])}
+                uses = self.ids("".join(c.text for c in cs if not INCLUDE.match(c.text))) - made
+                want = {n: q for n in sorted(uses) if (q := self.provider(p, n))}
+                need = set(want.values())
+                out, full, done, got = [], [], set(), set()  # full: with every include that the file had
                 for c in cs:
                     m = INCLUDE.match(c.text) if c.kind == "pre" else None
                     q = self.find(p, m[2]) if m else None
                     if q:
-                        if not gives[q] & want - got and not (group is self.h and gives[q] & want):
+                        full.append(c)
+                        if q in done or (q not in need if strict else not covers(q) & want.keys() - got):
                             continue
-                        got |= gives[q]
+                        done.add(q)
+                        got |= set() if strict else covers(q)
+                    else:
+                        full.append(c)
                     out.append(c)
                 more = []
-                while miss := sorted(want - got):
-                    q = where[miss[0]]
-                    want -= {miss[0]}
-                    if group is self.h and p in self.reach[q]:
-                        continue
-                    got |= gives[q]
-                    more.append(self.line(q))
+                for n, q in want.items():
+                    if q not in done and n not in got:
+                        done.add(q)
+                        got |= set() if strict else covers(q)
+                        more.append(self.line(q))
                 if more:
                     at = next((i for i, c in enumerate(out) if INCLUDE.match(c.text)), None)
                     if at is None:
-                        at = next((i + 1 for i, c in enumerate(out) if GUARD.match(c.text)), 0) if group is self.h else 0
-                        while group is self.c and at < len(out) and out[at].kind == "comment" and out[at + 1].kind == "blank":
+                        at = next((i + 1 for i, c in enumerate(out) if GUARD.match(c.text)), 0) if strict else 0
+                        while not strict and at + 1 < len(out) and out[at].kind == "comment" and out[at + 1].kind == "blank":
                             at += 1
                         more.append("\n")
-                        if group is self.h:
+                        if strict:
                             more.insert(0, "\n")
                     kind = type(cs[0])
                     out[at:at] = [kind("blank" if x == "\n" else "pre", x) for x in more]
+                    full[:0] = [kind("blank" if x == "\n" else "pre", x) for x in more]
                 group[p] = out
+                if not strict:
+                    self.full[p] = full
 
-    def texts(self) -> tuple[dict[str, str], dict[str, str]]:
+    def texts(self) -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
+        """The headers, the C files, and the C files with all their includes, for one that needs a type it does not name."""
         def join(cs: list) -> str:
             t = re.sub(r"\n{3,}", "\n\n", "".join(c.text for c in cs)).strip("\n") + "\n"
             return re.sub(r"\n\n(#endif)", r"\n\n\1", t)
-        return {p: join(cs) for p, cs in self.h.items()}, {p: join(cs) for p, cs in self.c.items()}
+        return {p: join(cs) for p, cs in self.h.items()}, {p: join(cs) for p, cs in self.c.items()}, {p: join(cs) for p, cs in self.full.items()}

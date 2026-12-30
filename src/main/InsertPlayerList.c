@@ -2,8 +2,6 @@
 #include "game/sequence_player.h"
 #include <nnsys/fnd.h>
 
-#include "game/library_objects.h"
-
 void InsertPlayerList(SndPlayerGroup *l, SndSeqPlayer *n) {
     SndSeqPlayer *p = NNS_FndGetNextListObject(&l->playerList, 0);
 

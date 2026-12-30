@@ -1,11 +1,11 @@
-func_ov013_0225e2c0 kind:function(arm,size=0x60) addr:0x0225e2c0
+Ov013_RunLogoScene kind:function(arm,size=0x60) addr:0x0225e2c0
 Ov013_FinishLogos kind:function(arm,size=0x2c) addr:0x0225e320
 Ov013_UpdateLogos kind:function(arm,size=0x168) addr:0x0225e34c
 Ov013_ShowFirstPictures kind:function(arm,size=0xd8) addr:0x0225e4b4
 Ov013_LoadPictures kind:function(arm,size=0x158) addr:0x0225e58c
 func_ov013_0225e6e4 kind:function(arm,size=0x194) addr:0x0225e6e4
 data_ov013_0225e880 kind:data(any) addr:0x0225e880
-data_ov013_0225e884 kind:data(any) addr:0x0225e884
+gOv013_LogoSteps kind:data(any) addr:0x0225e884
 data_ov013_0225e898 kind:data(any) addr:0x0225e898
 data_ov013_0225e8b0 kind:data(any) addr:0x0225e8b0
 data_ov013_0225e8cc kind:data(any) addr:0x0225e8cc

@@ -1,5 +1,4 @@
 #include "game/script_views.h"
-#include "game/script_objects.h"
 
 int Script_FreeCameraMotions(ScriptCamera *o) {
     int i;

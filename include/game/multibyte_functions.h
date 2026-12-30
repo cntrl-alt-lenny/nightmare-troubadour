@@ -10,8 +10,7 @@ typedef struct {
 } MultibyteFunctions;
 
 typedef struct {
-    TimeFormats *timeFormats;
-    CharacterOrder *characterOrder;
+    char unk00[0x8];
     MultibyteFunctions *functions;
 } MultibyteState;
 

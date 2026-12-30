@@ -5,7 +5,6 @@
 #include <nitro/os_cache.h>
 #include <nnsys/snd_arc.h>
 #include <nnsys/snd_arc_info.h>
-#include "game/library_objects.h"
 
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size); /* copies bytes */
 

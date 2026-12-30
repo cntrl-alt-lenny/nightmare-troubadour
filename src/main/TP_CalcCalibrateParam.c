@@ -1,8 +1,6 @@
 #include "game/touch_panel.h"
 #include <nitro/os_irq.h>
 
-#include "game/touch_calibration.h"
-
 int TP_CalcCalibrateParam(TouchCalibration *calibration, unsigned short rawX1, unsigned short rawY1,
     unsigned short screenX1, unsigned short screenY1, unsigned short rawX2, unsigned short rawY2,
     unsigned short screenX2, unsigned short screenY2) {

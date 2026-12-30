@@ -1,4 +1,4 @@
-#include "game/ov020_effect_steps.h"
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_resolve.h"
 
 int Ov020_ResolveApplyEffectToOpponent(Ov020Effect *effect) {

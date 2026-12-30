@@ -1,3 +1,4 @@
+#include <nitro/g2.h>
 #include "game/scene2d.h"
 
 #define SUB_BG_BASE 0x06200000

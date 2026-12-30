@@ -1,3 +1,4 @@
+#include "game/ov020_ai_cards.h"
 #include "game/ov020_decision_cards.h"
 #include "game/card_tests.h"
 #include "game/card_ids.h"

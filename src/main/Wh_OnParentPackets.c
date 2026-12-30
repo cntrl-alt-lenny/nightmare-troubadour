@@ -67,14 +67,14 @@ void Wh_SetState(int state);
 
 void Wh_SetError(int code);
 
-void Wh_OnParentPackets(WmEventHeader *arg) {
+void Wh_OnParentPackets(union WmEvent *event) {
     int result;
-    if (arg->error != WM_ERRCODE_SUCCESS) {
-        Wh_SetError(arg->error);
+    if (event->head.error != WM_ERRCODE_SUCCESS) {
+        Wh_SetError(event->head.error);
         Wh_SetState(WH_SYSSTATE_ERROR);
         return;
     }
-    switch (arg->state) {
+    switch (event->head.state) {
     case WM_STATECODE_MP_START:
         if (gWhRole == ROLE_KEY_PARENT) {
             if (gWhState == WH_SYSSTATE_CONNECTED) {
@@ -103,7 +103,7 @@ void Wh_OnParentPackets(WmEventHeader *arg) {
     case WM_STATECODE_MP_IND:
     case WM_STATECODE_MPACK_IND:
     default:
-        LOG((gWhUnknownIndicateLog, arg->state));
+        LOG((gWhUnknownIndicateLog, event->head.state));
         break;
     case WM_STATECODE_MPEND_IND:
         break;

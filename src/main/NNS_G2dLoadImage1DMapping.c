@@ -5,7 +5,9 @@
 
 extern void G2d_SetImageAddress(int *base, int idx, int value);
 
-void NNS_G2dLoadImage1DMapping(PictureData *h, int offset, int mode, int *out) {
+void NNS_G2dLoadImage1DMapping(const void *image, int offset, int mode, void *proxy) {
+    const PictureData *h = image;
+    int *out = proxy;
     unsigned int flags = h->mappingFlags;
     int v;
 

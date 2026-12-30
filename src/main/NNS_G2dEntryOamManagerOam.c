@@ -29,7 +29,10 @@ static inline int has_space(const OamArea *a, u32 needed) {
     return capacity(a) >= needed ? 1u : 0u;
 }
 
-int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count) {
+int NNS_G2dEntryOamManagerOam(void *object, const void *sprites, int count) {
+    OamManager *manager = object;
+    const Sprite *entries = sprites;
+
     if (has_space(&manager->sprites, count)) {
         int i;
         Sprite *dest;

@@ -4,29 +4,21 @@
 #ifndef GAME_OV000_CURVE_H_
 #define GAME_OV000_CURVE_H_
 
-#include "types.h"
-
-/* The part of the bar at a point. */
-enum {
-    SCROLL_NOTHING = -1, SCROLL_ARROW_UP = 1, SCROLL_ABOVE_THUMB, SCROLL_THUMB, SCROLL_BELOW_THUMB,
-    SCROLL_ARROW_DOWN
-};
-
 typedef struct Ov000Curve {
-    unsigned active : 1;            /* takes input */
-    unsigned shown : 1;             /* set, but nothing here reads it */
-    unsigned dragging : 4;          /* 1: the pen holds the thumb */
-    unsigned x : 9, y : 9, width : 8;
+    unsigned : 1;
+    unsigned : 1;
+    unsigned : 4;
+    unsigned : 9, y : 9, : 8;
     unsigned height : 8, arrowHeight : 8, thumbHeight : 8, : 8;
     unsigned value : 16;            /* 0x08: the first line that is shown */
     unsigned total : 16;
     unsigned page : 8;
-    signed grip : 9;                /* from the pen to the top of the thumb */
+    signed : 9;
     unsigned thumbY : 9;
-    signed action : 4;              /* the part being touched, or SCROLL_NOTHING */
+    signed : 4;
     unsigned : 2;
-    signed touched : 4;             /* 0x10: the part where the pen came down */
-    unsigned repeat : 5, : 23;      /* frames, for repeating a part that stays touched */
+    signed : 4;
+    unsigned : 5, : 23;
 } Ov000Curve;                       /* 0x14 bytes */
 
 #endif /* GAME_OV000_CURVE_H_ */

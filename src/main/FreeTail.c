@@ -6,8 +6,6 @@ typedef struct FrameHeapState {
     struct FrameHeapState *next;
 } FrameHeapState;
 
-#include "game/library_objects.h"
-
 void FreeTail(FndHeapHead *heap) {
     FrameHeapState *node;
     FndFrmHeapBody *body = (FndFrmHeapBody *)(heap + 1);

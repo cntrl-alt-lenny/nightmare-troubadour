@@ -4,9 +4,9 @@
 /* A block starts with the sample and step index. The decoder uses the fourth
  * byte for the channel number when saving the state between reads. */
 typedef struct {
-    short sample;
+    short unk00;
     unsigned char index;
-    unsigned char channel;
+    unsigned char unk03;
 } AdpcmState;
 
 #endif /* GAME_ADPCM_STATE_H_ */

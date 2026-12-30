@@ -1,3 +1,6 @@
+#include <nitro/fs_inner.h>
+#include <nitro/os_irq.h>
+#include <nitro/os_sync.h>
 #include "game/file_system.h"
 
 static inline int is_sync(FsFile *file) {
@@ -19,7 +22,7 @@ void FSi_ExecuteAsyncCommand(FsFile *self) {
         irq = OS_DisableIrq();
         self->flags |= FS_FILE_TURN;
         if (is_sync(self) != 0U) {
-            func_020485a0(&self->queue);
+            OS_WakeupThread(&self->queue);
             OS_RestoreIrq(irq);
             return;
         }

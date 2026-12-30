@@ -1,3 +1,4 @@
+#include "game/card_ids.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_effect_cards.h"
 #include "game/ov020_costs.h"

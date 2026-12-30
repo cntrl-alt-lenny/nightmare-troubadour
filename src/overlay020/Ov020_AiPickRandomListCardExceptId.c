@@ -1,3 +1,5 @@
+#include "game/ov020_list_entries.h"
+#include "game/ov020_duel.h"
 #include "game/ov020_list.h"
 #include "game/ov020_ai_targets.h"
 

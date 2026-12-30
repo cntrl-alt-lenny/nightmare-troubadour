@@ -1,3 +1,4 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_markers.h"
 #include "game/ov020_slot_stats.h"

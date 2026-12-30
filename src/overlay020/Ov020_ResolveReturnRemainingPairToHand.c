@@ -1,0 +1,28 @@
+#include "game/ov020_effect_steps.h"
+#include "game/ov020_leave_field.h"
+
+/* Only runs when choiceCount is 2, the number of targets to test. */
+int Ov020_ResolveReturnRemainingPairToHand(Ov020Effect *effect) {
+    int mask;
+    int i;
+
+    if (effect->effectNegated) {
+        return 0;
+    }
+    if (effect->choiceCount != 2) {
+        goto done;
+    }
+    mask = 0;
+    for (i = 0; i < effect->choiceCount; i++) {
+        int target = Ov020_GetTargetSlot(effect, i);
+        int player = target & 0xff;
+        int slot = ((u16)target >> 8) & 0xff;
+
+        if (Ov020_IsTargetStillThere(effect, i, 0) != 0) {
+            mask |= 1 << (slot + (player << 4));
+        }
+    }
+    Ov020_ReturnSlotsToHand(effect, mask);
+done:
+    return 0;
+}

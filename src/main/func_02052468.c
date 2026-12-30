@@ -1,5 +1,5 @@
-extern void func_02051968(void);
+extern void CARDi_WaitAsync(void);
 
 void func_02052468(void) {
-    func_02051968();
+    CARDi_WaitAsync();
 }

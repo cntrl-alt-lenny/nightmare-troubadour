@@ -1,4 +1,4 @@
-#include "game/ov020_effect_steps.h"
+#include "game/ov020_effect.h"
 #include "game/ov020_request.h"
 
 int Ov020_StartChooseTwoTributes(Ov020Effect *effect) {

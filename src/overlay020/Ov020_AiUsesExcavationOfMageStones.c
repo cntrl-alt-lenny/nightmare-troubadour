@@ -1,5 +1,6 @@
+#include "game/ov020_ai_cards.h"
+#include "game/card_ids.h"
 #include "game/ov020_ai.h"
-#include "game/ov020_decision_cards.h"
 #include "game/ov020_card_search.h"
 
 int Ov020_AiUsesExcavationOfMageStones(Ov020Effect *effect) {

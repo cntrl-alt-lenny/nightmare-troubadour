@@ -14,6 +14,6 @@ extern u32 Card_GetPack(int id);
 extern u16 Card_GetSortOrder(int id);
 extern u32 Card_GetType(int id);
 extern int Card_HasSameName(int first, int second);
-extern void *Card_LoadSmallPicture(int id);
+extern void *func_02027188(int id);
 
 #endif /* GAME_CARD_STATS_H_ */

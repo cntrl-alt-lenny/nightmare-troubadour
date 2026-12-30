@@ -1,4 +1,4 @@
-#include "game/ov020_effect_steps.h"
+#include "game/ov020_slot_stats.h"
 #include "game/ov020_field_counts.h"
 #include "game/ov020_summon_rules.h"
 #include "game/ov020_target_slot.h"
@@ -16,7 +16,7 @@ int Ov020_FitsSlotMagicalDimension(Ov020Effect *effect, int player, int slot) {
         if (effect->player != player) {
             return 0;
         }
-        if (func_ov020_021c3a58(player, slot) == 0) {
+        if (Ov020_IsZoneUsable(player, slot) == 0) {
             return 0;
         }
     }

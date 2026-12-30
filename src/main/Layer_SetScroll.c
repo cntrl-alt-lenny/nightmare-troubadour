@@ -1,3 +1,4 @@
+#include "game/scene2d.h"
 #include "game/graphics_file.h"
 
 void Layer_SetScroll(u32 layer, u32 x, u32 y) {

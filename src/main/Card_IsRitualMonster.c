@@ -2,5 +2,5 @@
 #include "game/card_data.h"
 
 int Card_IsRitualMonster(int id) {
-    return Card_GetFrame(id) == 2;
+    return Card_GetFrame(id) == 3;
 }

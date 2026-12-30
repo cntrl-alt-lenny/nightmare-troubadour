@@ -1,5 +1,4 @@
 #include "game/heap_ops.h"
-#include "game/library_objects.h"
 
 /* A negative alignment requests a block from the end of the heap. */
 

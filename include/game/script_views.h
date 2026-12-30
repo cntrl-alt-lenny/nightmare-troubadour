@@ -1,9 +1,10 @@
 #ifndef GAME_SCRIPT_VIEWS_H_
 #define GAME_SCRIPT_VIEWS_H_
 
+#include "game/script_player.h"
+#include "game/script_state.h"
+#include "game/types.h"
 #include "game/script_objects.h"
-
-/* Set up scripted cameras, lights, effects and model transforms. */
 
 extern int ScriptObject_Compare(ScriptObjectState *object, u32 flags, int index, int right);
 extern int ScriptPlayer_GetOption(int option);

@@ -9,8 +9,6 @@
 extern "C" {
 #endif
 
-typedef int FSCommandFunction(void *file);
-
 struct FsFile;
 int FSi_SendCommand(struct FsFile *file, int command);
 int FSi_TranslateCommand(void *file, int command);

@@ -3,7 +3,7 @@
 #include <nitro/mi.h>
 #include <nitro/mi_dma.h>
 
-void GX_LoadOBJExtPltt(void *src, int offset, int size) {
+void GX_LoadOBJExtPltt(const void *src, unsigned int offset, unsigned int size) {
     char *dst = (char *)gObjExtPlttAddress + offset;
     int handle = gGxDmaChannel;
     if (handle != -1) {

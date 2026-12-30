@@ -1,6 +1,5 @@
 #include "game/sequence_player.h"
 #include "game/sound_files.h"
-#include "game/library_objects.h"
 
 /* Plays sequence index of the archive seqArc, which is in memory; the bank is loaded into the
  * player's heap if it is not in memory yet. Returns 0 when there is no free player or the bank

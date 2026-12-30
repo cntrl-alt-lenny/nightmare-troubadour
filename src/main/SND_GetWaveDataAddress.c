@@ -1,5 +1,4 @@
 #include "game/sound_commands.h"
-#include "game/library_objects.h"
 
 /* The table holds an address, an offset from the start of the archive, or 0. */
 int SND_GetWaveDataAddress(SndWaveArc *waveArc, int index) {

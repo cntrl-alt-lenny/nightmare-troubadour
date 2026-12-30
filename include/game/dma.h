@@ -46,8 +46,7 @@ typedef struct {
 
 extern GxCommandState gMiGxCommandState;
 
-extern void MIi_CheckDma0SourceAddress(unsigned long channel, unsigned long source,
-    unsigned long size, unsigned long direction);
+extern void MIi_CheckDma0SourceAddress(u32 channel, u32 source, u32 size, u32 direction);
 extern void MIi_DmaSetParams(int ch, int sad, int dad, int ctrl);
 extern void MIi_DmaSetParams_noInt(int ch, int sad, int dad, int ctrl);
 

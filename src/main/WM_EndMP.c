@@ -15,7 +15,7 @@ int WM_EndMP(WmCallback callback) {
         return WM_ERRCODE_ILLEGAL_STATE;
     }
 
-    WMi_SetCallbackTable(WM_COMMAND_END_MP, (int)callback);
+    WMi_SetCallbackTable(WM_COMMAND_END_MP, callback);
     result = WMi_SendCommand(WM_COMMAND_END_MP, 0);
 
     return (result == 0) ? WM_ERRCODE_OPERATING : result;

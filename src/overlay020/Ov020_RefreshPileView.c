@@ -1,5 +1,5 @@
+#include "game/ov020_areas.h"
 #include "game/ov020_board.h"
-#include "game/ov020_field.h"
 #include "game/ov020_card_search.h"
 #include "game/ov020_slot_stats.h"
 

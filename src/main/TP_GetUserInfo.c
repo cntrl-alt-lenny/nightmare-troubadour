@@ -1,6 +1,5 @@
 #include "game/console_settings.h"
 #include "game/touch_panel.h"
-#include "game/touch_calibration.h"
 
 int TP_GetUserInfo(TouchCalibration *out) {
     ConsoleSettings *hdr = (ConsoleSettings *)0x027ffc80;

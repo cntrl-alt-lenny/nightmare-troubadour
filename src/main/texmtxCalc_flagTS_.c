@@ -1,6 +1,5 @@
 #include "game/texture_matrices.h"
 #include <nitro/fx_div.h>
-#include "game/library_objects.h"
 
 /* The texture matrix of a material without translation whose scale is one: rotation only. */
 void texmtxCalc_flagTS_(int texMtx[4][4], const G3dMatResult *material) {

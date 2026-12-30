@@ -3,12 +3,11 @@
 
 #include "game/irq_callback.h"
 
-/* Control interrupts and dispatch timer and DMA callbacks. */
-
 extern int OS_DisableInterrupts_IrqAndFiq(void);
+extern void OS_EnableInterrupts(void);
 extern IrqCallback OS_GetIrqFunction(unsigned int mask);
 extern void OS_RestoreInterrupts_IrqAndFiq(int state);
-extern void OSi_CommonCallback(int a, unsigned int b);
+extern void OSi_CommonCallback(int tag, unsigned int data, int error);
 extern void OSi_IrqHandlerDma0(void);
 extern void OSi_IrqHandlerDma1(void);
 extern void OSi_IrqHandlerDma2(void);

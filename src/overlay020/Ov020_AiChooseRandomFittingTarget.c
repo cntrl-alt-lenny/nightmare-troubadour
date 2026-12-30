@@ -1,3 +1,5 @@
+#include "game/ov020_areas.h"
+#include "game/ov020_duel.h"
 #include "game/ov020_ai.h"
 
 int Ov020_AiChooseRandomFittingTarget(Ov020Effect *effect, int player) {

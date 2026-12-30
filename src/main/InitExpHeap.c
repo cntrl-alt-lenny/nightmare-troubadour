@@ -1,5 +1,4 @@
 #include "game/heap_ops.h"
-#include "game/library_objects.h"
 
 /* Makes [heap, end) an exp heap with one free block. */
 void *InitExpHeap(FndHeapHead *heap, void *end, unsigned short flags) {

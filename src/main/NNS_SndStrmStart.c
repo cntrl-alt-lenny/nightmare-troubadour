@@ -1,6 +1,5 @@
 #include "game/sound_capture.h"
 #include "game/sound_commands.h"
-#include "game/library_objects.h"
 
 extern void Pm_PrependSleepCallback(struct PmCallback *arg);
 extern void Pm_AppendWakeCallback(struct PmCallback *arg);

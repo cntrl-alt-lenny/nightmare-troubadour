@@ -1,4 +1,3 @@
-#include "game/vram_callbacks.h"
 #include "game/palette_heap.h"
 #include "game/texture_vram.h"
 

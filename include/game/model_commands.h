@@ -3,8 +3,6 @@
 
 #include "game/library_objects.h"
 
-/* Interpret model commands and apply joint transforms. */
-
 extern void G3dDrawInternal_Loop_(G3dRenderState *state);
 extern void G3d_RunNodeTransformCommand(G3dRenderState *state, int mode);
 extern void NNSi_G3dFuncSbc_BB(G3dRenderState *ctx, int mode);

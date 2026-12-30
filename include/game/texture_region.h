@@ -7,7 +7,7 @@ typedef struct {
     int enabled;
     int useHalfSize;
     unsigned short kind;
-    unsigned short unk12; /* Raw 0xffff bits. Meaning and signedness unknown. */
+    unsigned short unk12;
     unsigned int offset;
 } TextureRegion;
 

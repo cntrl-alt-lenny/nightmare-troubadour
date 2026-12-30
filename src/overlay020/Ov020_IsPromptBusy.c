@@ -1,3 +1,4 @@
+#include "game/ov020_screen.h"
 #include "game/ov020_prompt.h"
 
 int Ov020_IsPromptBusy(void) {

@@ -2,5 +2,5 @@
 #include "game/card_data.h"
 
 int Card_IsFusion(int id) {
-    return Card_GetFrame(id) == 3;
+    return Card_GetFrame(id) == 2;
 }

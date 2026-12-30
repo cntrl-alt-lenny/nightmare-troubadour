@@ -15,12 +15,12 @@ typedef struct {
     u8 pad15[3];
 } Ov020Effect;
 
-extern int func_ov020_021bdbe4(int idx);
-extern int Card_IsRitualMonster(int id);
+extern int Ov020_GetCopyCardId(int idx);
+extern int Card_IsFusion(int id);
 
 int Ov020_CanActivateMispolymerization(Ov020Effect *effect) {
     if (effect->event != 8) {
         return 0;
     }
-    return Card_IsRitualMonster(func_ov020_021bdbe4(effect->unk14));
+    return Card_IsFusion(Ov020_GetCopyCardId(effect->unk14));
 }

@@ -1,3 +1,4 @@
+#include "game/dialog_text.h"
 #include "game/ov020_dialog_text.h"
 #include <runtime/string.h>
 

@@ -1,3 +1,5 @@
+#include "game/ov020_areas.h"
+#include "game/ov020_duel.h"
 #include "game/ov020_command.h"
 #include "game/ov020_piles.h"
 #include "game/ov020_queue_moves.h"

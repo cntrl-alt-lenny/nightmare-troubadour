@@ -1,6 +1,5 @@
 #include "game/model_commands.h"
 #include <nnsys/g3d_ge.h>
-#include "game/library_objects.h"
 
 typedef unsigned char u8;
 

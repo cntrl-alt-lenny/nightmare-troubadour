@@ -1,4 +1,3 @@
-#include "game/ov020_effect_steps.h"
 #include "game/ov020_choose_targets.h"
 
 int Ov020_ChooseFieldTargetForOptionOne(Ov020Effect *effect, Ov020Effect *previous) {

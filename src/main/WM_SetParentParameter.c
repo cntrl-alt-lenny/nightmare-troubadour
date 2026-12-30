@@ -28,7 +28,7 @@ int WM_SetParentParameter(WmCallback callback, WmParentParameter *parameter) {
     }
 
     WmCheckParentParameter(parameter);
-    WMi_SetCallbackTable(7, (int)callback);
+    WMi_SetCallbackTable(7, callback);
     DC_StoreRange(parameter, 0x40);
     if (parameter->beaconInfoSize != 0) {
         DC_StoreRange(parameter->beaconInfo, parameter->beaconInfoSize);

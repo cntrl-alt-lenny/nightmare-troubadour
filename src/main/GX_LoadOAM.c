@@ -2,7 +2,7 @@
 #include "game/display_load.h"
 #include <nitro/mi.h>
 
-#define OAM 0x07000000 /* the main engine's sprites */
+#define OAM 0x07000000
 
 /* `offset` counts bytes from the start of the sprite memory. */
 void GX_LoadOAM(const void *src, unsigned int offset, unsigned int size) {

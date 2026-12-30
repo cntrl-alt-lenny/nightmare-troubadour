@@ -10,7 +10,7 @@ typedef struct {
     unsigned int command;
     int pending;
     void (*alarm)(void);
-    int result;                     /* 0x20: returned by RTC_GetDate and RTC_GetTime */
+    int result;
 } RtcState;
 
 extern RtcState gRtcState;

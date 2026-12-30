@@ -1,7 +1,4 @@
 #include "game/sound_commands.h"
-#include <nitro/snd.h>
-
-#include "game/sound_handle.h"
 
 void Snd_WaitForChannelStop(WaveChannel *handle) {
     if (handle->active == 0) {

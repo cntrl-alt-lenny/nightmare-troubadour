@@ -6,6 +6,6 @@ typedef struct {
     unsigned char firstA, firstB, secondB, secondA;
 } G3dPivotCells;
 
-extern const G3dPivotCells gG3dPivotCells[9];
+extern const G3dPivotCells gG3dPivotCells[];
 
 #endif

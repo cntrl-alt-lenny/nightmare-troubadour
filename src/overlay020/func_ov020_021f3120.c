@@ -10,8 +10,8 @@ typedef struct {
     u16 startOK : 1;
 } Ov020Effect;
 
-extern int func_ov020_021c4ac8(int player, int cardId);
+extern int Ov020_FindFaceUpSpellOrTrap(int player, int cardId);
 
 int func_ov020_021f3120(Ov020Effect *effect) {
-    return func_ov020_021c4ac8(1 - effect->player, 0x1102) >= 0;
+    return Ov020_FindFaceUpSpellOrTrap(1 - effect->player, 0x1102) >= 0;
 }

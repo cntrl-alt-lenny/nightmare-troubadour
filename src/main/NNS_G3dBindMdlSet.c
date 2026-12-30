@@ -1,5 +1,4 @@
 #include "game/model_resources.h"
-#include "game/library_objects.h"
 
 /* Binds the textures and palettes of every model; 0 if any name was not found. */
 int NNS_G3dBindMdlSet(ModelSet *modelSet, G3dTex *tex) {

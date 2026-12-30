@@ -1,5 +1,4 @@
 #include "game/sound_capture.h"
-#include "game/library_objects.h"
 
 void NNS_SndStrmFreeChannel(SndStrm *stream) {
     if (stream->channelMask == 0) {

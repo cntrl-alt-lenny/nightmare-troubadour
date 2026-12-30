@@ -13,7 +13,7 @@ SceneStep Scene_RequestByMode(int mode) {
     }
     entry = &gSceneTable[index];
     if (entry->overlay >= 0) {
-        Overlay_Request(entry->overlay, entry->secondOverlay, 0);
+        func_02006c74(entry->overlay, entry->secondOverlay, 0);
     }
     return gSceneTable[gSceneModeTargets[mode].index].callback;
 }

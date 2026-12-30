@@ -25,30 +25,11 @@ enum {
     ERROR_COUNT
 };
 
-enum {
-    WM_STATECODE_PARENT_START = 0,
-    WM_STATECODE_BEACON_SENT = 2,
-    WM_STATECODE_SCAN_START,
-    WM_STATECODE_PARENT_NOT_FOUND,
-    WM_STATECODE_PARENT_FOUND,
-    WM_STATECODE_CONNECT_START,
-    WM_STATECODE_CONNECTED,
-    WM_STATECODE_BEACON_LOST,
-    WM_STATECODE_DISCONNECTED,
-    WM_STATECODE_MP_START,
-    WM_STATECODE_MPEND_IND,
-    WM_STATECODE_MP_IND,
-    WM_STATECODE_MPACK_IND,
-    WM_STATECODE_PORT_RECV = 21,
-    WM_STATECODE_DISCONNECTED_FROM_MYSELF = 26,
-    EVENT_COUNT
-};
-
 extern int WM_Initialize(void *memory, WmCallback callback, int dma);
 
 extern u8 gWhWmWork[0xf00];
 
-void Wh_OnManagerStarted(WmEventHeader *arg);
+void Wh_OnManagerStarted(union WmEvent *event);
 
 void Wh_SetState(int state);
 
@@ -57,7 +38,7 @@ void Wh_SetError(int code);
 BOOL Wh_StartManager(void) {
     int result;
     Wh_SetState(WH_SYSSTATE_BUSY);
-    result = WM_Initialize(gWhWmWork, (WmCallback)Wh_OnManagerStarted, 0);
+    result = WM_Initialize(gWhWmWork, Wh_OnManagerStarted, 0);
     if (result == WM_ERRCODE_OPERATING) return TRUE;
     Wh_SetError(result);
     Wh_SetState(WH_SYSSTATE_FATAL);

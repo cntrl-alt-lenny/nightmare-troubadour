@@ -1,3 +1,4 @@
+#include "game/card_stats.h"
 #include "game/card_data.h"
 
 int Card_GetDefence(int id) {

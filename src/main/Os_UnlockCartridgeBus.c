@@ -1,5 +1,4 @@
 #include "game/system_start.h"
-#include <nitro/os_lock.h>
 
 #define CARTRIDGE_BUS_LOCK ((OSLockWord *)0x027fffe8)
 

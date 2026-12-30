@@ -1,3 +1,4 @@
+#include "game/ov020_queue.h"
 #include "game/ov020_command_ids.h"
 #include "game/ov020_display_commands.h"
 

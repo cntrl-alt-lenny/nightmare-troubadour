@@ -1,8 +1,6 @@
 #ifndef GAME_RUNTIME_MATH_H_
 #define GAME_RUNTIME_MATH_H_
 
-/* Convert numbers and evaluate floating point functions. */
-
 extern long long FX_GetDivResultFx64c(void);
 extern int FX_GetSqrtResult(void);
 extern void FX_InvAsync(unsigned int x);

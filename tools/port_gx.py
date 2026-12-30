@@ -4,7 +4,7 @@
     python tools/port_gx.py compile            # all GX C with this game's compilers, cached in build/
     python tools/port_gx.py find               # look for it here and spread the names
     python tools/port_gx.py write              # write the C files and headers, the names and the units
-    python tools/port_gx.py clear              # take an earlier write back, so that the next one starts afresh
+    python tools/port_gx.py clear              # take an earlier write back; then find and write afresh
     python tools/port_gx.py check              # compile every C unit again and compare it with the original
 
 Run it again after the function list, the names or the GX project changed: it works by address, leaves units
@@ -32,12 +32,16 @@ import match  # noqa: E402
 import port_gx_cards as cards  # noqa: E402
 import port_gx_declarations as declarations  # noqa: E402
 import port_gx_headers as heads  # noqa: E402
+import proven_objects  # noqa: E402
 from port_gx_layout import COMMANDS_ONLY_IN_GX, LAYOUT, NEW, RULES  # noqa: E402
 
 ROOT = match.ROOT
 GX = Path(os.environ.get("GX_ROOT", "C:/Users/leona/Dev/gx-spirit-caller/brain"))
 OUT = ROOT / "build/port_gx"
 COMPILERS = ("1.2/base",)  # docs/compiler-map.tsv
+
+
+CPLUSPLUS = re.compile(r"(?ms)^#(ifdef|ifndef) __cplusplus\n(.*?)(?:^#else\b[^\n]*\n(.*?))?^#endif[^\n]*\n")
 
 
 @functools.lru_cache(1)
@@ -58,6 +62,8 @@ def for_this_game(rel: str, text: str) -> str:
         text = cards.header(text)
     if const := card_names()[0]:
         text = re.sub(r"\b[A-Z][A-Z0-9_]+\b", lambda m: const.get(m[0], m[0]), text)
+    if rel.startswith("include/game/ov002_"):  # no C++ file here needs its own view of these
+        text = CPLUSPLUS.sub(lambda m: (m[3] or "") if m[1] == "ifdef" else m[2], text)
     if rel == "include/game/save_labels.h":  # 1.2 refuses an array without a size inside a struct
         text = text.replace("fields[];", "fields[1];").replace("paths[];", "paths[1];")
     return re.sub(r"(__memcpy\(void \*\w+, )const (?=void)", r"\1", text)  # its own declaration has no const
@@ -704,7 +710,7 @@ def defines(c: Chunk) -> set[str]:
         for part in flat.rstrip("; \n").split(","):
             if ids := IDENT.findall(re.sub(r"\[[^\]]*\]|:\s*\d+", "", part)):
                 out.add(ids[-1])
-    return out
+    return out - {"enum", "struct", "union"}
 
 
 class Names:
@@ -1119,8 +1125,8 @@ def symbol_spans() -> dict[str, int]:
     return out
 
 
-def probe(headers: dict[str, str], roots: list[str], cc: str, jobs: int) -> dict[heads.Field, tuple[int, int]]:
-    """Offset and size of the members of all structures in the headers, as the compiler has them."""
+def probe(headers: dict[str, str], roots: list[str], cc: str, jobs: int) -> dict[str, dict[heads.Field, tuple[int, int]]]:
+    """For each header offset and size of the members of all its structures, as the compiler has them."""
     def one(path: str) -> dict:
         ask = []
         for c in chunks(headers[path]):
@@ -1148,22 +1154,26 @@ def probe(headers: dict[str, str], roots: list[str], cc: str, jobs: int) -> dict
             ask = [q for i, q in enumerate(ask) if i not in bad]
         return {}
 
-    out = {}
+    paths = [p for p in headers if any(p.startswith(r + "/") for r in roots)]
     with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
-        for r in ex.map(one, [p for p in headers if any(p.startswith(r + "/") for r in roots)]):
-            out.update(r)
-    return out
+        return collections.defaultdict(dict, zip(paths, ex.map(one, paths), strict=True))
 
 
 def spare_numbers(headers: dict[str, str], texts: list[str]) -> dict[str, str]:
     """Without the numbers of cards and messages that this game has no text for, unless a file uses them."""
     used = {x for t in texts for x in IDENT.findall(strip_comments(t))}
     line = re.compile(r"(?m)^ +(CARD_ID_[0-9A-F]{4}|MSG_\d[0-9A-F]{3}) = 0x[0-9a-f]+,?\n")
+    for t in headers.values():
+        used.update(IDENT.findall(strip_comments(line.sub("", t))))
     out = {}
     for p, t in headers.items():
         t = line.sub(lambda m: m[0] if m[1] in used else "", t)
         out[p] = re.sub(r"(?:/\*[^*]*\*/\n)?enum \{\n*\};\n", "", t)
     return out
+
+
+def proven_path(path: str, used: set[str]) -> bool:
+    return all(x.split("[")[0] in used for x in path.split("."))
 
 
 def arrange(w: Writer, others: dict[str, str], cc: str, jobs: int) -> dict[str, str]:
@@ -1172,15 +1182,13 @@ def arrange(w: Writer, others: dict[str, str], cc: str, jobs: int) -> dict[str, 
     a = heads.Arrange(spare_numbers(w.headers, [t for t, _ in w.files.values()] + list(others.values())),
                       {p: t for p, (t, _) in w.files.items()} | others, chunks, defines, roots)
     a.one_place()
-    a.local_externs()
     a.prune()
     a.hollow()
     a.empties()
     a.includes()
-    a.prune()
-    a.hollow()
-    print(len(a.empties()), "more headers are empty then")
-    w.headers, files = a.texts()
+    a.local_externs()
+    w.headers, files, w.full = a.texts()
+    measured = set(re.findall(r"\bsizeof\s*\(\s*(\w+)\s*\)", "".join([*files.values(), *w.headers.values()])))
     for p, t in w.headers.items():
         put(ROOT / p, t)
     at = probe(w.headers, roots, cc, jobs)
@@ -1191,19 +1199,39 @@ def arrange(w: Writer, others: dict[str, str], cc: str, jobs: int) -> dict[str, 
         out = []
         for i, c in enumerate(cs):
             st = heads.Struct(c.text) if c.kind == "decl" else None
-            t = st.rewrite(used[p, i], at) if st and st.ok else c.text
-            if (m := ARRAY.match(t)) and (q := at.get(heads.Field(m[2], ""))) and spans.get(m[2]) and not 0 <= spans[m[2]] - q[1] < 4:
+            t = st.rewrite(used[p, i], at[p]) if st and st.ok else c.text
+            if (m := ARRAY.match(t)) and m[2] not in measured and (q := at[p].get(heads.Field(m[2], ""))) and spans.get(m[2]) and not 0 <= spans[m[2]] - q[1] < 4:
                 t = m[1] + m[2] + "[]" + t[m.end():]  # the table has another length here, not known by itself
             out.append(t)
         w.headers[p] = "".join(out)
         put(ROOT / p, w.headers[p])
-    after = probe(w.headers, roots, cc, jobs)
-    for q, v in at.items():
-        if q in after and after[q] != v:
-            print(f"{q.type} {q.path}: was {v[0]:#x}, {v[1]:#x} bytes, is {after[q][0]:#x}, {after[q][1]:#x} bytes")
+    for whole in (True, False):  # an alternative of a union can have given it its size; if nothing helps, the text of GX stays
+        after = probe(w.headers, roots, cc, jobs)
+        for p, cs in pieces.items():
+            out = []
+            for i, (c, t) in enumerate(zip(cs, chunks(w.headers[p]), strict=True)):
+                st = heads.Struct(c.text) if c.kind == "decl" else None
+                if st and st.ok and any(after[p].get(q := heads.Field(st.name, x)) != at[p].get(q) for x in ["", *(x for _, x, bits in st.fields() if not bits and proven_path(x, used[p, i]))]):
+                    print(f"{p}: {st.name} changed its layout, {'written again' if whole else 'left as in GX'}: "
+                          + ", ".join(f"{x or 'size'} {at[p].get(heads.Field(st.name, x))} {after[p].get(heads.Field(st.name, x))}"
+                                      for x in ["", *(x for _, x, bits in st.fields() if not bits and proven_path(x, used[p, i]))]
+                                      if after[p].get(heads.Field(st.name, x)) != at[p].get(heads.Field(st.name, x)))[:200])
+                    t = Chunk(c.kind, st.rewrite(used[p, i], at[p], whole=True) if whole else c.text)
+                out.append(t.text)
+            w.headers[p] = "".join(out)
+            put(ROOT / p, w.headers[p])
     for p, (_, h) in w.files.items():
         w.files[p] = files[p], h
     return {p: files[p] for p in others if files[p] != others[p]}
+
+
+def proven(g: match.Game, problem: str) -> bool:
+    """A reference by an object's start where the original names a label inside it, for an object in proven_objects.txt."""
+    m = re.search(r"`(\w+)`\+(0x[0-9a-f]+) is the right address, but the original names (\w+)", problem)
+    f = ROOT / "config/eur" / proven_objects.FILE_NAME
+    if not m or not f.exists():
+        return False
+    return any(x.base == m[1] and x.start + int(m[2], 16) < x.end for x in proven_objects.load(ROOT, "eur"))
 
 
 def cmd_write(a) -> None:
@@ -1255,7 +1283,8 @@ def cmd_write(a) -> None:
         if set(funcs) != {name} or own and path in w.files:
             return f"defines {', '.join([*funcs, *own])}"
         r = match.compare(g, g.funcs[name], funcs[name])
-        return "" if r.exact else "; ".join(r.problems[:4])
+        problems = [x for x in r.problems if not proven(g, x)]
+        return "" if r.exact or not problems else "; ".join(problems[:4])
 
     def settle(path: str, texts: list[str]) -> tuple[str, str]:
         """The first of some texts for a file that gives the original; the last one stays if none does."""
@@ -1269,7 +1298,7 @@ def cmd_write(a) -> None:
         return path, first
 
     with concurrent.futures.ThreadPoolExecutor(a.jobs) as ex:
-        results = dict(ex.map(lambda p: settle(p, [w.files[p][0]]), w.files))
+        results = dict(ex.map(lambda p: settle(p, [w.files[p][0], w.full[p]]), w.files))
         theirs = dict(ex.map(lambda p: settle(p, [changed[p], others[p]] if p in changed else [others[p]]), others))
     bad = {p: m for p, m in results.items() if m}
     units = collections.defaultdict(list)

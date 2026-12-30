@@ -1,3 +1,4 @@
+#include "game/scene2d.h"
 #include "game/graphics_file.h"
 
 int Layer_GetSpriteLayer(int engine) {

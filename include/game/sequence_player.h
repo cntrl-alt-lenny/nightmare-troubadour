@@ -1,9 +1,8 @@
 #ifndef GAME_SEQUENCE_PLAYER_H_
 #define GAME_SEQUENCE_PLAYER_H_
 
+#include "game/sound_handle.h"
 #include "game/library_objects.h"
-
-/* Allocate sound players and heaps and control sequence playback. */
 
 extern SndSeqPlayer *AllocSeqPlayer(int lvl);
 extern void ForceStopSeq(SndSeqPlayer *player);
@@ -54,12 +53,5 @@ extern int StartSeq(SndHandle *handle, int playerGroup, int bankNo, int priority
     int seqNo);
 extern int StartSeqArc(SndHandle *handle, int playerGroup, int bankNo, int priority,
     SndSeqArcSeqInfo *info, SndSeqFile *seqArc, int seqArcNo, int index);
-
-typedef struct SndArcPlayerInfo {
-    unsigned char maxPlayableSequences;
-    unsigned char pad1;
-    unsigned short channelMask;
-    int heapSize;
-} SndArcPlayerInfo;
 
 #endif /* GAME_SEQUENCE_PLAYER_H_ */

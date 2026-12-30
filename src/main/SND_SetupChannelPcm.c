@@ -1,5 +1,4 @@
 #include "game/sound_commands.h"
-#include <nitro/snd.h>
 
 /* loop: 1 loops, 2 plays once. words counts 4-byte words. */
 void SND_SetupChannelPcm(int channel, int format, int data, int loop, int loopStart, int words,

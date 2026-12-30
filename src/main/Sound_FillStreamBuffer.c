@@ -1,5 +1,4 @@
 #include "game/sound_stream.h"
-#include "game/sound.h"
 
 /* Cursor 0 can defer an unfinished fill. Cursor 1 retries until full or an ADPCM read fails. */
 int Sound_FillStreamBuffer(SoundStreamPlayer *player, void **dest, int index) {

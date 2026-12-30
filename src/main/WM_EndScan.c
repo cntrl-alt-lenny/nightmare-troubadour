@@ -9,7 +9,7 @@ int WM_EndScan(WmCallback callback) {
     if (r != 0) {
         return r;
     }
-    WMi_SetCallbackTable(11, (int)callback);
+    WMi_SetCallbackTable(11, callback);
     r = WMi_SendCommand(11, 0);
     return r == 0 ? 2 : r;
 }

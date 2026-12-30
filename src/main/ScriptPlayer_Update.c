@@ -1,6 +1,4 @@
-#include "game/script_objects.h"
-
-extern ScriptPlayer gScriptPlayer;
+#include "game/script_layers.h"
 
 int ScriptPlayer_Update(void) {
     ScriptPlayer *player = &gScriptPlayer;

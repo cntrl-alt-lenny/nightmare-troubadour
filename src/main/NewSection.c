@@ -2,8 +2,6 @@
 #include "game/sequence_player.h"
 #include <nnsys/fnd.h>
 
-#include "game/library_objects.h"
-
 int NewSection(SndHeap *p) {
     SndHeapSection *blk = NNS_FndAllocFromFrmHeapEx(p->frameHeap, sizeof(*blk), 4);
 

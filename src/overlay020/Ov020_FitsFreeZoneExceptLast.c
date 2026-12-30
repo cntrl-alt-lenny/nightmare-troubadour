@@ -1,0 +1,25 @@
+#include "game/ov020_areas.h"
+#include "game/ov020_slot_stats.h"
+#include "game/ov020_effect_steps.h"
+#include "game/ov020_choose_targets.h"
+
+/* Only the most recent choice is excluded. */
+int Ov020_FitsFreeZoneExceptLast(Ov020Effect *effect, int player, int slot) {
+    u32 count;
+
+    if (slot > LAST_MONSTER_SLOT) {
+        return 0;
+    }
+    if (Ov020_IsZoneFreeIncludingBattle(player, slot) == 0) {
+        return 0;
+    }
+    count = effect->choiceCount;
+    if (count != 0) {
+        u16 zone = (u8)player | ((u8)slot << 8);
+
+        if (effect->targets[count - 1] == zone) {
+            return 0;
+        }
+    }
+    return 1;
+}

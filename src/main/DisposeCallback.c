@@ -2,8 +2,6 @@
 #include <nitro/os_irq.h>
 #include <nnsys/snd_arc.h>
 
-#include "game/sound_archive.h"
-
 /* For a block of a sound heap that is given up: the sound archive forgets the address of the file
  * if it still is this block. */
 void DisposeCallback(void *memory, int arc, int file) {

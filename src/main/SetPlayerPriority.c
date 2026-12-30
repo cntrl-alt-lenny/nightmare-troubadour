@@ -1,6 +1,5 @@
 #include "game/sequence_player.h"
 #include <nnsys/fnd.h>
-#include "game/library_objects.h"
 
 void SetPlayerPriority(SndSeqPlayer *player, int priority) {
     SndPlayerGroup *group = player->group;

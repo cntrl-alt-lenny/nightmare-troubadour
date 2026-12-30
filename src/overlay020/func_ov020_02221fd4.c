@@ -22,7 +22,7 @@ typedef struct {
 } UnkPlayer;
 
 extern UnkCount data_ov020_02281058[];
-extern UnkPlayer data_ov020_0228104c[];
+extern UnkPlayer gOv020_Duel[];
 
 extern int Card_IsMonster(int id);
 extern int func_ov020_021c6078(int player, int card);
@@ -33,18 +33,18 @@ int func_ov020_02221fd4(int player, int id) {
 
     if (i < data_ov020_02281058[player & 1].unk0) {
         do {
-            int cardId = data_ov020_0228104c[player & 1].unk158[i].unk0_0;
+            int cardId = gOv020_Duel[player & 1].unk158[i].unk0_0;
 
             if (Card_IsMonster(cardId)) {
                 if (cardId == id) {
                     id = -1;
                 } else {
-                    total += func_ov020_021c6078(player, data_ov020_0228104c[player & 1].unk158[i].unk0_22 * 2 +
-                                                             data_ov020_0228104c[player & 1].unk158[i].unk0_13);
+                    total += func_ov020_021c6078(player, gOv020_Duel[player & 1].unk158[i].unk0_22 * 2 +
+                                                             gOv020_Duel[player & 1].unk158[i].unk0_13);
                 }
             }
             i++;
-        } while (i < data_ov020_0228104c[player & 1].unkC);
+        } while (i < gOv020_Duel[player & 1].unkC);
     }
     return total;
 }

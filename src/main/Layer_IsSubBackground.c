@@ -1,4 +1,4 @@
-#include "game/graphics_file.h"
+#include "game/scene2d.h"
 
 int Layer_IsSubBackground(int layer) {
     switch (layer) {

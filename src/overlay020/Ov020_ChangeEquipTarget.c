@@ -2,7 +2,7 @@
 #include "game/ov020_queue.h"
 #include "game/ov020_slot_effects.h"
 
-extern void func_ov020_021d6554(int player, unsigned short source, unsigned short target, int kind);
+extern void Ov020_QueueLinkSlots(int player, unsigned short source, unsigned short target, int kind);
 
 /* Moves the link of an equip card to another slot and keeps its kind. Both arguments hold the
  * player in the low byte and the slot in the high byte. */
@@ -18,8 +18,8 @@ void Ov020_ChangeEquipTarget(u16 equip, u16 target) {
         int oldPlayer = (u8)oldTarget;
         int oldSlot = (oldTarget >> 8) & 0xff;
 
-        kind = func_ov020_021bcb5c(oldPlayer, oldSlot, player, slot);
+        kind = Ov020_GetSlotLinkKind(oldPlayer, oldSlot, player, slot);
         Ov020_QueueRemoveSlotLinkBySource(oldPlayer, oldSlot, equip, 1);
     }
-    func_ov020_021d6554(player, equip, target, kind);
+    Ov020_QueueLinkSlots(player, equip, target, kind);
 }

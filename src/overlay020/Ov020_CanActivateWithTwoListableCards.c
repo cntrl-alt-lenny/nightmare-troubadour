@@ -1,4 +1,4 @@
-#include "game/ov020_effect_steps.h"
+#include "game/ov020_list_actions.h"
 #include "game/ov020_activation.h"
 
 int Ov020_CanActivateWithTwoListableCards(Ov020Effect *effect) {

@@ -1,4 +1,4 @@
-#include "game/graphics_file.h"
+#include "game/scene2d.h"
 
 int Layer_GetBackgroundPlaneBit(int layer) {
     switch (layer) {

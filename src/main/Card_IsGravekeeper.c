@@ -7,7 +7,7 @@ int Card_IsGravekeeper(int id) {
     case 5509:
     case 5510:
     case 5511:
-    case GRAVEKEEPER_S_SPEAR_SOLDIER:
+    case CARD_ID_1588:
     case 5513:
     case 5514:
     case 5515:

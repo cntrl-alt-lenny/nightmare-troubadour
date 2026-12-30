@@ -1,5 +1,4 @@
 #include "game/alarm_ops.h"
-#include "game/alarm.h"
 #include "game/irq_callback.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_time.h>

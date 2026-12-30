@@ -1,5 +1,4 @@
 #include "game/sequence_player.h"
-#include "game/library_objects.h"
 
 typedef struct {
     unsigned char pad00[0x1c];

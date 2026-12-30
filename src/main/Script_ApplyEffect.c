@@ -1,9 +1,8 @@
+#include "game/scene2d.h"
 #include "game/script_layers.h"
 #include "game/script_views.h"
 #include <nitro/g2.h>
 #include <nitro/gx.h>
-
-#include "game/script_objects.h"
 
 extern void Blend_SetWeightsAndBrightness(volatile u16 *ptr, int first, int second, int firstWeight,
     int secondWeight, int brightness);

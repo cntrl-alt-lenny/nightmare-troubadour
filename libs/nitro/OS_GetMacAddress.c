@@ -1,6 +1,5 @@
 #include <nitro/types.h>
 
-/* This console's network address, in the copy of its settings in main memory. */
 #define OWN_MAC_ADDRESS ((const u8 *)0x027ffcf4)
 #define MAC_ADDRESS_SIZE 6
 

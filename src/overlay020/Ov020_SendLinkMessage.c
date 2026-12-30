@@ -1,4 +1,3 @@
-#include "game/ov020_turn.h"
 #include "game/ov020_duel_link.h"
 
 extern void Ov020_CopyDuelBytes(void *destination, void *source, int size);

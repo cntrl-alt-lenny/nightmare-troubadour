@@ -1,3 +1,4 @@
+#include "game/ov020_areas.h"
 #include "game/ov020_chain.h"
 #include "game/ov020_leave_field.h"
 

@@ -1,4 +1,4 @@
-#include "game/ov020_effect_steps.h"
+#include "game/ov020_effect.h"
 
 /* The slot test asks for a Spell or Trap to destroy while targets[1] is 1, and for a face-up Dragon
  * of level 5 or higher of the player's own while it is 0. Both must exist. */

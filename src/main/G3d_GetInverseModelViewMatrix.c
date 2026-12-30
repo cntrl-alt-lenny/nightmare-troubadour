@@ -4,9 +4,6 @@
 #include "game/model_globals.h"
 #include "game/model_matrices.h"
 #include "game/model_commands.h"
-#include <nitro/types.h>
-
-#include "game/library_objects.h"
 
 struct Mtx43;
 

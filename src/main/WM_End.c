@@ -8,7 +8,7 @@ int WM_End(WmCallback callback) {
     if (r != 0) {
         return r;
     }
-    WMi_SetCallbackTable(2, (int)callback);
+    WMi_SetCallbackTable(2, callback);
     r = WMi_SendCommand(2, 0);
     return r == 0 ? 2 : r;
 }

@@ -1,7 +1,6 @@
 #include "game/irq_control.h"
 #include "game/system_start.h"
 #include <nitro/os_irq.h>
-#include <nitro/os_lock.h>
 
 extern unsigned long MI_SwapWord(unsigned long value, volatile unsigned long *dst);
 

@@ -1,9 +1,8 @@
 #ifndef GAME_SOUND_CAPTURE_H_
 #define GAME_SOUND_CAPTURE_H_
 
+#include "game/sound_handle.h"
 #include "game/library_objects.h"
-
-/* Manage capture, stream channels and wave output. */
 
 extern void AlarmCallback_stream(void *a);
 extern void BeginSleep_stream(void *arg);

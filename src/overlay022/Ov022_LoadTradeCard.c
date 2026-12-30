@@ -1,9 +1,11 @@
+#include "game/background_load.h"
+#include "game/card_stats.h"
 #include "game/ov022_core.h"
 
 /* The small picture of a card; slots 0 to 9 are the player's, 10 to 19 the opponent's. */
 void Ov022_LoadTradeCard(int slot, int card) {
     GraphicsLoadRequest picture;
-    void *file = Card_LoadSmallPicture(card);
+    void *file = func_02027188(card);
 
     func_0201bafc(&picture);
     picture.layer = LAYER_DB_OBJ;

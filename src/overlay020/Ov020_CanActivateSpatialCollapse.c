@@ -10,6 +10,6 @@
  */
 
 int Ov020_CanActivateSpatialCollapse(Ov020Effect *self) {
-    if (func_ov020_021c3eac(1 - self->player) > 5) return 0;
-    return func_ov020_021c3eac(self->player) <= 5;
+    if (Ov020_CountFieldCardsIncludingBattle(1 - self->player) > 5) return 0;
+    return Ov020_CountFieldCardsIncludingBattle(self->player) <= 5;
 }

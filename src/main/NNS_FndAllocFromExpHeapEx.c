@@ -1,9 +1,8 @@
 /* A negative alignment requests a block from the end of the heap. */
 #include "game/heap_ops.h"
+#include <nnsys/fnd_heap.h>
 
-struct FndHeapHead;
-
-void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align) {
+void *NNS_FndAllocFromExpHeapEx(void *heap, unsigned int requested, int align) {
     int size = requested;
 
     if (size == 0) {

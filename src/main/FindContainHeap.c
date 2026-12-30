@@ -1,8 +1,6 @@
 #include "game/heap_ops.h"
 #include <nnsys/fnd.h>
 
-#include "game/library_objects.h"
-
 FndHeapHead *FindContainHeap(FndList *node, void *key) {
     void *address;
     FndList *root;

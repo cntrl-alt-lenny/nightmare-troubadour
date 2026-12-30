@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 #include "game/wireless.h"
 #include "game/wm_records.h"
 

@@ -1,5 +1,4 @@
 #include "game/script_layers.h"
-#include "game/script_objects.h"
 
 /* The opposite of Script_EnableWindowEffect. */
 int Script_DisableWindowEffect(ScriptEffect *effect) {

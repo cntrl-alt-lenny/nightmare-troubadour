@@ -1,8 +1,6 @@
 #ifndef GAME_OV020_EXTRA_CARDS_H_
 #define GAME_OV020_EXTRA_CARDS_H_
 
-#include "card_ids.h"
-
 /* Additional IDs for the duel display and results, from the English card table. */
 enum {
     SKULL_SERVANT = 0xfbe,                       /* Skull Servant */
@@ -24,18 +22,10 @@ enum {
     FUSION_GATE = 0x149c,                        /* Fusion Gate */
     ARRAY_OF_REVEALING_LIGHT = 0x14d1,           /* Array of Revealing Light */
     A_LEGENDARY_OCEAN = 0x150b,                  /* A Legendary Ocean */
-    MAGIC_REFLECTOR = 0x1513,                    /* Magic Reflector */
     NECROVALLEY = 0x159d,                        /* Necrovalley */
     DNA_TRANSPLANT = 0x171f,                     /* DNA Transplant */
     THE_SANCTUARY_IN_THE_SKY = 0x175e,           /* The Sanctuary in the Sky */
     CENTRIFUGAL_FIELD = 0x187f,                  /* Centrifugal Field */
-    SKYSCRAPER = 0x18ff,                         /* Skyscraper */
-    CANYON = 0x19f2,                             /* Canyon */
-    ELEMENTAL_ABSORBER = 0x1a19,                 /* Elemental Absorber */
-    DARK_CITY = 0x1a66,                          /* Dark City */
-    MAUSOLEUM_OF_THE_EMPEROR = 0x1a67,           /* Mausoleum of the Emperor */
-    NEO_SPACE = 0x1a77,                          /* Neo Space */
-    JURASSIC_WORLD = 0x1aa7,                     /* Jurassic World */
 };
 
 #endif /* GAME_OV020_EXTRA_CARDS_H_ */

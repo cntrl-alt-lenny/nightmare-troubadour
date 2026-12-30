@@ -1,10 +1,7 @@
 #ifndef GAME_MODEL_RESOURCES_H_
 #define GAME_MODEL_RESOURCES_H_
 
-#include "game/model_lookup.h"
 #include "game/library_objects.h"
-
-/* Bind model resources and load textures and palettes. */
 
 extern void G3d_InstallCommandBuffer(int *p);
 extern void G3d_ResetMatrixStacks(void);
@@ -33,8 +30,7 @@ extern void bindMdlTex_Internal_(G3dMaterialSet *materials, G3dBindList *list, G
 
 /* The model block of a resource file. */
 typedef struct ModelSet {
-    unsigned int signature;
-    unsigned int size;
+    char unk00[0x8];
     G3dDictionary models; /* 0x08: the data of an entry is the offset of a model */
 } ModelSet;
 

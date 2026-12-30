@@ -1,5 +1,4 @@
 #include "game/cell_animation.h"
-#include "game/scene2d.h"
 
 int SetAnimCtrlCurrentFrameImpl_(AnimationControl *p, unsigned int idx) {
     SpriteSequence *inner = p->sequence;

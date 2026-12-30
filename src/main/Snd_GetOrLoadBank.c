@@ -2,8 +2,6 @@
 #include <nnsys/snd_arc.h>
 #include <nnsys/snd_arc_info.h>
 
-#include "game/library_objects.h"
-
 /* Reuse the loaded bank. On a new load, setAddress tells the archive to keep its address. */
 void *Snd_GetOrLoadBank(int file, SndHeap *heap, int setAddress) {
     void *address = NNS_SndArcGetFileAddress(file);

@@ -1,5 +1,4 @@
 #include "game/model_resources.h"
-#include "game/library_objects.h"
 
 /* Gives the materials of a model the addresses of their palettes. Returns 0 when a palette name is
  * not in the texture resource. */

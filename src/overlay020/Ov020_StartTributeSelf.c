@@ -1,4 +1,3 @@
-#include "game/ov020_effect_steps.h"
 #include "game/ov020_leave_field.h"
 #include "game/ov020_start_effect.h"
 

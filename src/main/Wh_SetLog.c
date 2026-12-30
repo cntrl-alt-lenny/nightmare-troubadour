@@ -1,3 +1,5 @@
+#include <nitro/os_irq.h>
+
 typedef void (*TraceFunc)(const char *format, ...);
 
 extern TraceFunc gWhLog;

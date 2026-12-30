@@ -1,5 +1,7 @@
 #include "game/archive_data.h"
 #include "game/file_archives.h"
+#include "game/card_service.h"
+#include <nitro/os_lock.h>
 #include "game/file_system.h"
 
 /* 2 when the program did not start from the game card (guess: from download play). */
@@ -32,7 +34,7 @@ void Fs_InitRomArchive(unsigned int dmaNo) {
         gFsArm7OverlayTable.offset = 0xffffffff;
         gFsArm7OverlayTable.length = 0;
         FS_SetArchiveProc(&gFsRomArchive, FSi_EmptyArchiveProc, 0xffffffff); /* every command */
-        func_0204da50(&gFsRomArchive, 0, 0, 0, 0, 0, Fs_RejectEmptyArchiveRead,
+        FS_LoadArchive(&gFsRomArchive, 0, 0, 0, 0, 0, Fs_RejectEmptyArchiveRead,
             Fs_RejectRomWrite);
     } else {
         const RomRegion *const fnt = GetRomNameTable();
@@ -42,7 +44,7 @@ void Fs_InitRomArchive(unsigned int dmaNo) {
             (1 << FS_COMMAND_WRITE) | (1 << FS_COMMAND_BEGIN) | (1 << FS_COMMAND_END));
         if (fnt->offset != 0xffffffff && fnt->offset != 0 && fat->offset != 0xffffffff
             && fat->offset != 0) {
-            func_0204da50(&gFsRomArchive, 0, fat->offset, fat->length, fnt->offset, fnt->length,
+            FS_LoadArchive(&gFsRomArchive, 0, fat->offset, fat->length, fnt->offset, fnt->length,
                 FSi_ReadRomCallback, Fs_RejectRomWrite);
         }
     }

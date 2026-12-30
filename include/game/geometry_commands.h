@@ -1,9 +1,6 @@
 #ifndef GAME_GEOMETRY_COMMANDS_H_
 #define GAME_GEOMETRY_COMMANDS_H_
 
-/* Both commands store their argument through the command address and submit it
- * through a separate label one word later. */
-enum { TEX_IMAGE_PARAM = 0x2a };
 enum { TEX_COMMAND };  /* Index of the packed command word. */
 
 extern unsigned int gG3dPrjmapTexParamCommand[];

@@ -1,3 +1,4 @@
+#include "game/ov020_effect.h"
 #include "game/ov020_effect_steps.h"
 
 int Ov020_StartMarkSelfSetThisTurn(Ov020Effect *effect) {

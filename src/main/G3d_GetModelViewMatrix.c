@@ -2,10 +2,6 @@
 #include "game/model_commands.h"
 #include "game/model_matrices.h"
 
-#include <nitro/types.h>
-
-#include "game/library_objects.h"
-
 struct Mtx43;
 
 /* Recalculate the model-view matrix only while flag 0x80 is clear. */

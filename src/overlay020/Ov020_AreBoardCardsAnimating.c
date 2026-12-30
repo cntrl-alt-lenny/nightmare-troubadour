@@ -1,5 +1,5 @@
+#include "game/ov020_areas.h"
 #include "game/ov020_board.h"
-#include "game/ov020_field.h"
 
 /* Use one byte pointer for both the hands and the cards to keep the register order. */
 int Ov020_AreBoardCardsAnimating(Ov020BoardEntries *board) {

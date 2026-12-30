@@ -1,5 +1,4 @@
 #include "game/heap_ops.h"
-#include "game/library_objects.h"
 
 /* Searches the free list from its head for a block that holds `size` bytes at a multiple of
  * `alignment`: the first one when bit 0 of allocMode is clear, else the smallest, stopping at one

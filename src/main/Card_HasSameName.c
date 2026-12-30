@@ -1,5 +1,8 @@
+#include "game/ov020_extra_cards.h"
+#include "game/ov020_ai_cards.h"
 #include "game/ov020_decision_cards.h"
 #include "game/ov020_effect_cards.h"
+#include "game/card_stats.h"
 #include "game/card_ids.h"
 
 /* Deck limits count each group together, even when the card IDs differ. */

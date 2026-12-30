@@ -1,6 +1,4 @@
 #include "game/cell_animation.h"
-#include "game/scene2d.h"
-#include "game/library_objects.h"
 
 void NNS_G2dInitCellAnimation(CellAnimation *animation, const void *sequence, CellBank *cellBank) {
     animation->cellBank = cellBank;

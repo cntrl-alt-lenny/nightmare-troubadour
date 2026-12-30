@@ -3,8 +3,6 @@
 
 #include "game/types.h"
 
-/* Initialise the runtime, seed its random generator, sort arrays and handle termination. */
-
 extern void Runtime_SetRandomSeed(u32 seed);
 extern void __call_static_initializers(void);
 extern int rand(void);

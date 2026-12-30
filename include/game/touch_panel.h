@@ -14,7 +14,7 @@ typedef struct TouchSample {
 typedef struct {
     int origin;  /* what reads as pixel 0, in quarters of a unit */
     int dotSize; /* quarters of a unit per 64 pixels */
-    int scale;   /* 0x10000000 / dotSize, or 0 */
+    int scale;   /* 0x08 / dotSize, or 0 */
 } TpAxis;
 
 typedef struct {
@@ -24,9 +24,9 @@ typedef struct {
 typedef struct {
     void (*callback)(int, int, int);
     TouchSample sample;
-    unsigned short index, frequency;
+    unsigned short index, unk0e;
     TouchSample *samples;
-    unsigned short count, pad16;
+    unsigned short count, unk16;
     TpCalibration calibration;  /* 0x18: gTpCalibration */
     unsigned short calibrated;  /* 0x30 */
     volatile unsigned short samplingStatus;

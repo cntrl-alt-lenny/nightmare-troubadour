@@ -1,4 +1,5 @@
-void NNS_G2dInitImageProxy(int *p) {
+void NNS_G2dInitImageProxy(void *proxy) {
+    int *p = proxy;
     int i;
 
     for (i = 0; i < 3; i++) {

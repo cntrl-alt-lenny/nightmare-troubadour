@@ -4,11 +4,7 @@
 #include "game/types.h"
 
 typedef struct {
-    char pad00[0x50];
-    u16 previous, held, pressed, repeated;
-    u16 repeatedFast;
-    u16 repeatFrames, fastFrames;
-    u8 fastDelay, fastInterval;
+    char unk00[0x48];
 } Keys;
 
 #endif /* GAME_KEYS_H_ */

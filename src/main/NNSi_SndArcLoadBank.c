@@ -3,7 +3,6 @@
 #include <nnsys/snd_arc.h>
 #include <nnsys/snd_arc_info.h>
 
-#include "game/library_objects.h"
 #include "game/sound.h"
 
 /* Gets a bank and its wave archives, loading what flags (SND_LOAD_...) allow; *out gets the

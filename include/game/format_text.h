@@ -1,8 +1,6 @@
 #ifndef GAME_FORMAT_TEXT_H_
 #define GAME_FORMAT_TEXT_H_
 
-#include "game/base_ten.h"
-#include "game/string_source.h"
 #include "game/types.h"
 
 extern int Os_FormatText(char *out, const char *format, char *args);

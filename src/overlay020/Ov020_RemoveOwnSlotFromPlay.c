@@ -1,4 +1,6 @@
-#include "game/ov020_chain.h"
+#include "game/ov020_areas.h"
+#include "game/ov020_effect.h"
+#include "game/ov020_leave_field.h"
 
 static inline void Q_init(Ov020Effect *p, int a) {
     int *ip = (int *)p;

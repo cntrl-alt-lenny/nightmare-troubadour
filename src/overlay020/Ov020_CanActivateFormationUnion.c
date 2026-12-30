@@ -1,4 +1,4 @@
-#include "game/ov020_effect_steps.h"
+#include "game/ov020_slot_stats.h"
 #include "game/ov020_activation_summon.h"
 
 int Ov020_CanActivateFormationUnion(Ov020Effect *effect, Ov020Effect *previous) {
