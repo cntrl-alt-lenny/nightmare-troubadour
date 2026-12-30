@@ -3,6 +3,11 @@
 
     python tools/port_gx.py compile            # all GX C with this game's compilers, cached in build/
     python tools/port_gx.py find               # look for it here and spread the names
+    python tools/port_gx.py write              # write the C files and headers, the names and the units
+    python tools/port_gx.py check              # compile every C unit again and compare it with the original
+
+Run it again after the function list, the names or the GX project changed: it works by address, leaves units
+that exist alone and adds to headers only what they lack. Names and evidence: docs/ledger/port-names.tsv.
 """
 from __future__ import annotations
 
@@ -10,18 +15,21 @@ import argparse
 import bisect
 import collections
 import concurrent.futures
-import json
+import functools
+import hashlib
 import os
 import pickle
 import re
 import struct
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import match  # noqa: E402
+from port_gx_layout import COMMANDS_ONLY_IN_GX, LAYOUT, NEW, RULES  # noqa: E402
 
 ROOT = match.ROOT
 GX = Path(os.environ.get("GX_ROOT", "C:/Users/leona/Dev/gx-spirit-caller/brain"))
@@ -29,64 +37,99 @@ OUT = ROOT / "build/port_gx"
 COMPILERS = ("1.2/base",)  # docs/compiler-map.tsv
 
 
-def gx_sources() -> list[Path]:
-    dirs = [GX / "src/main", *sorted(GX.glob("src/overlay*")), GX / "libs"]
-    return [p for d in dirs for p in sorted(d.rglob("*")) if p.suffix in (".c", ".cpp")]
-
-
-def for_old_compiler(rel: str, text: str) -> str:
-    """The few changes that 1.2 needs before it takes a GX file; none of them changes code."""
-    if rel.endswith("game/save_labels.h"):  # 1.2 refuses an array without a size inside a struct
+def for_this_game(rel: str, text: str) -> str:
+    """A GX file as this game needs it: its own layouts and numbers (port_gx_layout.py), and what 1.2 asks for."""
+    if rel in LAYOUT:
+        text = LAYOUT[rel](text)
+    for folder, rule in RULES.items():
+        if rel.startswith(folder):
+            text = rule(rel, text)
+    if rel == "include/game/save_labels.h":  # 1.2 refuses an array without a size inside a struct
         text = text.replace("fields[];", "fields[1];").replace("paths[];", "paths[1];")
     return re.sub(r"(__memcpy\(void \*\w+, )const (?=void)", r"\1", text)  # its own declaration has no const
-
-
-def headers() -> Path:
-    """GX's headers as this compiler takes them."""
-    out = OUT / "include"
-    for root in include_dirs(GX):
-        for src in root.rglob("*.h"):
-            rel = src.relative_to(root).as_posix()
-            text = for_old_compiler(rel, src.read_text(encoding="utf-8"))
-            if not (out / rel).exists() or (out / rel).read_text(encoding="utf-8") != text:
-                (out / rel).parent.mkdir(parents=True, exist_ok=True)
-                (out / rel).write_text(text, encoding="utf-8", newline="\n")
-    return out
 
 
 def include_dirs(root: Path) -> list[Path]:
     return [root / "include", *sorted(p for p in (root / "libs").rglob("include") if p.is_dir())]
 
 
-def compile_one(source: Path, cc: str, inc: list[str]) -> bool:
-    out = OUT / "obj" / cc / source.relative_to(GX).with_suffix(".o")
-    if out.exists() and out.stat().st_size and out.stat().st_mtime > source.stat().st_mtime:
-        return True
-    out.parent.mkdir(parents=True, exist_ok=True)
-    text = source.read_text(encoding="utf-8")
-    use, changed = source.relative_to(GX), for_old_compiler(source.name, text)
-    if changed != text:
-        use = out.with_suffix(source.suffix)
-        use.write_text(changed, encoding="utf-8", newline="\n")
-        inc = [*inc, "-i", str(source.parent)]
-    lang = "c++" if source.suffix == ".cpp" else "c99"
-    p = subprocess.run([str(ROOT / "tools/mwccarm" / cc / "mwccarm.exe"), *match.FLAGS, *inc, f"-lang={lang}", "-d", "eur",
-                        "-c", str(use), "-o", str(out)], cwd=GX, capture_output=True, text=True, errors="replace")
-    if p.returncode or not out.exists():
-        out.write_bytes(b"")
-        out.with_suffix(".err").write_text(p.stdout + p.stderr, encoding="utf-8")
-        return False
-    out.with_suffix(".err").unlink(missing_ok=True)
-    return True
+TREE = OUT / "gx"  # the GX sources as this game's compiler takes them
+
+
+def make_tree() -> dict[str, str]:
+    """Write that tree; gives each C file's fingerprint, its headers included."""
+    texts = {}
+    for d in ("include", "libs", "src/main", *(o.relative_to(GX).as_posix() for o in sorted(GX.glob("src/overlay*")))):
+        for f in sorted((GX / d).rglob("*")):
+            if f.suffix in (".c", ".cpp", ".h"):
+                rel = f.relative_to(GX).as_posix()
+                texts[rel] = for_this_game(rel, f.read_text(encoding="utf-8"))
+    for rel in LAYOUT:
+        if rel not in texts:
+            raise ValueError(f"port_gx_layout.py: no file {rel}")
+    for rel, t in texts.items():
+        put(TREE / rel, t)
+    roots = ["include", *(p.relative_to(GX).as_posix() for p in include_dirs(GX)[1:])]
+    own = {rel: hashlib.sha1(t.encode()).hexdigest() for rel, t in texts.items()}
+    names = {rel: re.findall(r'(?m)^\s*#\s*include\s+["<]([^">]+)[">]', t) for rel, t in texts.items()}
+
+    @functools.lru_cache(None)
+    def direct(rel: str) -> tuple[str, ...]:
+        here = rel.rsplit("/", 1)[0]
+        return tuple(q for n in names[rel] if (q := next((q for r in [here, *roots] if (q := os.path.normpath(f"{r}/{n}").replace("\\", "/")) in texts), "")))
+
+    out = {}
+    for rel in texts:
+        if not rel.endswith(".h"):
+            seen, todo = {rel}, [rel]
+            while todo:
+                for q in direct(todo.pop()):
+                    if q not in seen:
+                        seen.add(q)
+                        todo.append(q)
+            out[rel] = hashlib.sha1("".join(sorted(own[q] for q in seen)).encode()).hexdigest()
+    return out
+
+
+def compile_batch(files: list[str], cc: str) -> dict[str, bytes]:
+    """Objects of many files of the tree: one process for a batch is much faster than one each."""
+    inc = [x for d in include_dirs(TREE) for x in ("-i", d.relative_to(TREE).as_posix())]
+    lang = "c++" if files[0].endswith(".cpp") else "c99"
+    with tempfile.TemporaryDirectory(prefix="nt_") as t:
+        p = subprocess.run([str(ROOT / "tools/mwccarm" / cc / "mwccarm.exe"), *match.FLAGS, *inc, f"-lang={lang}", "-d", "eur", "-c", *files, "-o", t],
+                           cwd=TREE, capture_output=True, text=True, errors="replace", timeout=600)
+        if p.returncode == 0:
+            return {f: (Path(t) / (Path(f).stem + ".o")).read_bytes() for f in files}
+    if len(files) == 1:
+        put(OUT / "errors" / (files[0] + ".txt"), p.stdout + p.stderr)
+        return {files[0]: b""}
+    half = len(files) // 2
+    return compile_batch(files[:half], cc) | compile_batch(files[half:], cc)
 
 
 def cmd_compile(a) -> None:
-    inc = ["-i", str(headers())]
-    src = gx_sources()
+    marks = make_tree()
     for cc in a.cc:
+        store = OUT / f"objects-{cc.replace('/', '-')}.pickle"
+        old = pickle.loads(store.read_bytes()) if store.exists() else {}
+        out = {f: old[f] for f, m in marks.items() if f in old and old[f][0] == m}
+        todo = [f for f in marks if f not in out]
+        batches, stems = [[]], set()
+        for f in sorted(todo, key=lambda f: (f.endswith(".cpp"), f)):
+            stem = Path(f).stem.lower()
+            if len(batches[-1]) >= 40 or stem in stems or batches[-1] and batches[-1][0].endswith(".cpp") != f.endswith(".cpp"):
+                batches.append([])
+                stems = set()
+            batches[-1].append(f)
+            stems.add(stem)
         with concurrent.futures.ThreadPoolExecutor(a.jobs) as ex:
-            ok = sum(ex.map(lambda s: compile_one(s, cc, inc), src))
-        print(f"{cc}: {ok} of {len(src)} files compile", flush=True)
+            for done in ex.map(lambda b: compile_batch(b, cc) if b else {}, batches):
+                out.update({f: (marks[f], o) for f, o in done.items()})
+        store.write_bytes(pickle.dumps(out))
+        for f, (_, o) in out.items():
+            if o:
+                (OUT / "errors" / (f + ".txt")).unlink(missing_ok=True)
+        print(f"{cc}: {len(todo)} files compiled; {sum(bool(o) for _, o in out.values())} of {len(out)} are good", flush=True)
 
 
 Key = tuple[str, int]  # module, address
@@ -149,12 +192,18 @@ def gx_units() -> dict[str, tuple[str, dict[str, tuple[int, int]]]]:
     return out
 
 
+NEW_AT = "new"
+
+
 class GxNames:
     """Which place in GX a name means, seen from one file."""
 
     def __init__(self):
         self.g = match.Game("eur", GX)
         self.units = gx_units()
+        for name in NEW:  # functions that GX lacks, under a place that cannot be real
+            self.g.at[NEW_AT, name] = name
+            self.g.names[name] = [(NEW_AT, name)]
 
     def key(self, name: str, path: str) -> Key | None:
         places = self.g.names.get(name, [])
@@ -168,18 +217,17 @@ class GxNames:
 
 def load_bodies(ccs, gx: GxNames) -> dict[Key, list[Body]]:
     out = collections.defaultdict(list)
-    for src in gx_sources():
-        rel = src.relative_to(GX).as_posix()
-        for cc in ccs:
-            o = OUT / "obj" / cc / Path(rel).with_suffix(".o")
-            if not o.exists() or not o.stat().st_size:
-                continue
-            funcs, data = parse_object(o.read_bytes())
+    for cc in ccs:
+        for rel, (_, obj) in pickle.loads((OUT / f"objects-{cc.replace('/', '-')}.pickle").read_bytes()).items():
+            funcs, data = parse_object(obj) if obj else ({}, {})
             for name, (code, relocs, thumb) in funcs.items():
                 k = gx.key(name, rel)
                 if k and not any(b.code == code and b.relocs == relocs for b in out[k]):
                     out[k].append(Body(k, name, rel, cc, code, relocs, {**data, **funcs}, thumb))
     return out
+
+
+DISPATCH_COMMAND, LAST_SHARED_COMMAND = 0x21D2F9C, 98  # the commands above it have no function of their own here
 
 
 class Hit(NamedTuple):
@@ -310,6 +358,21 @@ def card_table_pairs(g: match.Game, gx: match.Game) -> tuple[dict, dict]:
     return pairs, cards
 
 
+def jump_table(g: match.Game, f: match.Func) -> list[Key | None]:
+    """The first function that each case of a function's first big switch calls."""
+    code = g.code(f)
+    word = [struct.unpack_from("<I", code, i)[0] for i in range(0, len(code) - 3, 4)]
+    at = next((i + 2 for i, w in enumerate(word) if w & 0x0FFFFFF0 == 0x008FF100), len(word))  # addls pc, pc, rN, lsl #2
+    out = []
+    while at < len(word) and word[at] >> 24 == 0xEA:
+        v = word[at] & 0xFFFFFF
+        case = at + 2 + (v - (1 << 24) if v >> 23 else v)
+        calls = [r for i in range(case, min(case + 12, len(word))) if word[i] >> 24 & 15 == 11 and (r := g.refs.get((f.module, f.addr + 4 * i)))]
+        out.append((calls[0].modules[0], calls[0].to) if calls else None)
+        at += 1
+    return out
+
+
 class Solver:
     """Settle which GX function lies where, from bytes, references and order."""
 
@@ -396,7 +459,7 @@ class Solver:
             by = self.votes[k][p] - {k}
             table = sum(1 for b in by if b[0] == "table")
             callers = [b for b in by if b[0] != "table"]
-            text = ", ".join(filter(None, [f"{table} rows of the card tables" if table else "",
+            text = ", ".join(filter(None, [f"{table} rows of the card or command tables" if table else "",
                                            f"used by {len(callers)} exact functions" if callers else ""]))
             if k in self.done:
                 out.append((k, p, "exact", self.why[k] + (f"; {text}" if text else "")))
@@ -467,7 +530,19 @@ class Solver:
                     for i in range(n):
                         self.vote(a, b, ("table", i))
 
+    def from_commands(self) -> None:
+        """Names from the switch that runs the duel's commands: the same commands in the same order, less two."""
+        there = jump_table(self.gx.g, self.gx.g.funcs["Ov002_DispatchCommand"])
+        here = jump_table(self.g, self.here["ov020", DISPATCH_COMMAND])
+        for n, k in enumerate(there):
+            m = n - sum(x < n for x in COMMANDS_ONLY_IN_GX)
+            if n not in COMMANDS_ONLY_IN_GX and k and n < LAST_SHARED_COMMAND and here[m]:
+                self.vote(k, here[m], ("table", n))
+
     def run(self) -> None:
+        self.from_commands()
+        for name, place in NEW.items():
+            self.vote((NEW_AT, name), place, ("table", 0))
         self.from_card_tables()
         for rnd in range(60):
             before = len(self.done)
@@ -779,7 +854,7 @@ class Writer:
         if here in self.headers:
             return
         self.headers[here] = ""
-        cs = drop_unknown(chunks(for_old_compiler(gx, (GX / gx).read_text(encoding="utf-8"))), self.names, set())
+        cs = drop_unknown(chunks((TREE / gx).read_text(encoding="utf-8")), self.names, set())
         self.headers[here] = self.names.text("".join(c.text for c in cs))
         self.includes(cs, gx)
 
@@ -797,7 +872,7 @@ class Writer:
     def add(self, k: Key, h: Hit) -> None:
         name = self.names.final[h.body.name]
         gx = h.body.path
-        cs = chunks(for_old_compiler(gx, (GX / gx).read_text(encoding="utf-8")))
+        cs = chunks((TREE / gx).read_text(encoding="utf-8"))
         folder, whole = gx.rsplit("/", 1)[0], True
         if len([c for c in cs if c.kind == "function"]) > 1 or any(b[0] and not b[2] for n, b in h.body.data.items() if n not in self.s.gx.g.funcs):
             cs, whole = extract(cs, h.body.name), False
@@ -990,7 +1065,7 @@ def cmd_write(a) -> None:
         if not f or f.size != len(h.body.code):
             print(f"{h.body.name}: the function here has another size")
             continue
-        if re.search(r"\basm\b", strip_comments((GX / h.body.path).read_text(encoding="utf-8"))):
+        if re.search(r"\basm\b", strip_comments((TREE / h.body.path).read_text(encoding="utf-8"))):
             assembly.append(h.body.name)
             continue
         w.add(k, h)
@@ -1040,6 +1115,29 @@ def cmd_write(a) -> None:
         print(p, "|", m)
 
 
+def cmd_check(a) -> None:
+    """Compile every C unit of the EUR delinks and compare it with the original."""
+    g, items = match.Game("eur"), []
+    for mod in g.image:
+        for _, u in read_units(mod)[1]:
+            if (path := u.split(":")[0]).endswith(".c"):
+                items.append((mod, path))
+
+    def one(item):
+        mod, path = item
+        obj, msg = match.compile_c(ROOT / path, a.cc)
+        if not obj:
+            return path, "does not compile: " + " ".join(msg.split())[:300]
+        r = [match.compare(g, g.funcs[n], o) if n in g.funcs else None for n, o in match.object_functions(obj).items()]
+        return path, "" if r and all(x and x.exact for x in r) else "; ".join(p for x in r if x for p in x.problems[:3]) or "no known function"
+
+    with concurrent.futures.ThreadPoolExecutor(a.jobs) as ex:
+        bad = [(p, m) for p, m in ex.map(one, items) if m]
+    print(f"{len(items) - len(bad)} of {len(items)} C units are exact with {a.cc}")
+    for p, m in bad:
+        print(p, "|", m)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1055,6 +1153,10 @@ def main() -> int:
     p.add_argument("--hold", nargs="*", default=[], help="GX names of functions to leave out")
     p.add_argument("--jobs", type=int, default=8)
     p.set_defaults(run=cmd_write)
+    p = sub.add_parser("check", help="compile every C unit and compare it with the original")
+    p.add_argument("--cc", default=COMPILERS[0])
+    p.add_argument("--jobs", type=int, default=8)
+    p.set_defaults(run=cmd_check)
     a = ap.parse_args()
     a.run(a)
     return 0
