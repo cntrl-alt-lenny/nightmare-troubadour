@@ -21,8 +21,8 @@ Only `.text start:` lines that sit inside a `src/...:` or `libs/...:` source blo
 the module's top-of-file section headers (`.text/.rodata/...`) are ignored.
 
 Usage:
-    python3.13 tools/check_delink_dupes.py                 # scan all config/**/delinks.txt
-    python3.13 tools/check_delink_dupes.py path/to/delinks.txt ...   # specific files
+    python tools/check_delink_dupes.py                 # scan all config/**/delinks.txt
+    python tools/check_delink_dupes.py path/to/delinks.txt ...   # specific files
 
 Exit codes:
     0   no duplicate .text addresses

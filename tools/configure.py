@@ -76,6 +76,8 @@ args = parser.parse_args()
 
 GAME = "nightmare-troubadour"
 DSD_VERSION = 'v0.11.0'
+# 0.6.16 makes mwccarm miscompile some large functions. A new version needs its checksum
+# in tools/tool_hashes.json.
 WIBO_VERSION = '1.3.0'
 OBJDIFF_VERSION = 'v2.7.1'
 # Known-good SHA-1 hashes of clean baserom dumps, keyed by version.
@@ -186,6 +188,9 @@ elif platform.system == "macos":
 else:
     WINE = args.wine if args.wine is not None else DEFAULT_WIBO_PATH
     WINE_ENV = ""  # wibo has no wineserver/prefix concept
+# Ninja fetches wibo, so every step that runs it must depend on it.
+DOWNLOADS_WIBO = platform.system == "linux" and WINE == DEFAULT_WIBO_PATH
+RUNNER_DEPS = [WINE] if DOWNLOADS_WIBO else []
 DSD = str(args.dsd or os.path.join('.', str(root_path / f"dsd{EXE}")))
 OBJDIFF = os.path.join('.', str(root_path / f"objdiff-cli{EXE}"))
 
@@ -443,7 +448,7 @@ def main():
         # table in tools/compilers.py.
         mwcc_cmd = (f'{WINE_ENV}{WINE} "$cc" {CC_FLAGS} {CC_INCLUDES} $lang'
                     ' -d $game_version -MD -c $in -o $basedir')
-        mwcc_implicit = []
+        mwcc_implicit = [*RUNNER_DEPS]
         if platform.system != "windows":
             transform_dep = "tools/transform_dep.py"
             # WINE_ENV also prefixes this call: transform_dep.py reads WINEPREFIX to
@@ -475,7 +480,7 @@ def main():
         # the .o whenever delinks.txt changes — important because
         # a TU's slot size in delinks.txt drives the trim-protect
         # decision.
-        mwasm_implicit = [ASM, patch_align] + list(project.delinks_files)
+        mwasm_implicit = [ASM, patch_align, *RUNNER_DEPS] + list(project.delinks_files)
         n.rule(
             name="mwasm",
             command=mwasm_cmd,
@@ -646,7 +651,7 @@ def tool_downloads() -> list[ToolDownload]:
         bundle = [LD, ASM, *(mwcc_tool(v, "mwccarm.exe") for v in dict.fromkeys(COMPILERS.values()))]
         downloads.append(ToolDownload("mwccarm", "latest", tools_path, bundle))
     # wibo is Linux-only; macOS uses a system-installed `wine`, so no download there.
-    if platform.system == "linux" and WINE == DEFAULT_WIBO_PATH:
+    if DOWNLOADS_WIBO:
         downloads.append(ToolDownload("wibo", WIBO_VERSION, WINE, WINE))
     return downloads
 
@@ -683,6 +688,7 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
         implicit=[
             LD,
             "tools/wine_link_lock.py",
+            *RUNNER_DEPS,
         ],
         rule="mwld",
         outputs=elf_file,
@@ -892,7 +898,7 @@ def _is_region_source_excluded(path: Path, region: str | None) -> bool:
     doesn't match `region`. Filters cross-region sources out of
     per-region builds.
 
-    Rules (per deliverable-2 strawman):
+    Rules:
       - `src/<R>/...` where R ∈ KNOWN_REGIONS  → for region R only
       - `src/<module>/...` (no region prefix)  → EUR baseline,
         only included in EUR builds
@@ -905,6 +911,8 @@ def _is_region_source_excluded(path: Path, region: str | None) -> bool:
         return False
     parts = path.parts
     for i, p in enumerate(parts):
+        if p == "libs":  # libs/<name>/src/ is a library's own folder
+            return False
         if p == "src" and i + 1 < len(parts):
             sub = parts[i + 1]
             if sub in KNOWN_REGIONS:

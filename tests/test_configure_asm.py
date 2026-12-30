@@ -7,6 +7,9 @@ configure.py reads sys.argv when it is imported, so a harmless one is put there 
 
 from __future__ import annotations
 
+import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -198,6 +201,52 @@ class TestCompileEdges(unittest.TestCase):
         stamp = str(configure.Project("eur").arm9_delink_stamp()).replace("\\", "/")
         self.assertTrue(stamp.endswith("build/eur/delinks/.delink.stamp"))
         self.assertNotIn("delink.yaml", stamp)
+
+
+class TestWholeGraph(unittest.TestCase):
+    """configure.py run as a program, in a folder of its own, as on Linux and as on Windows."""
+
+    def graph(self, system: str) -> dict[str, tuple[str, list[tuple[str, list[str]]]]]:
+        """Rule name to its command and its edges (output, inputs)."""
+        tools = Path(configure.__file__).parent
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            shutil.copytree(tools.parent / "config/eur", root / "config/eur")
+            (root / "src/main").mkdir(parents=True)
+            for name in ("func_1.c", "func_2.thumb.c", "func_3.s"):
+                (root / "src/main" / name).write_text("", encoding="utf-8")
+            code = (f"import platform, runpy, sys\nplatform.system = lambda: {system!r}\n"
+                    f"platform.machine = lambda: 'x86_64'\nsys.path.insert(0, {str(tools)!r})\n"
+                    "sys.argv = ['configure.py', 'eur', '--skip-sha1', '--only-region-file']\n"
+                    f"runpy.run_path({str(tools / 'configure.py')!r}, run_name='__main__')\n")
+            done = subprocess.run([sys.executable, "-c", code], cwd=root, capture_output=True, text=True, check=False)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertFalse((root / "build.ninja").exists())
+            text = re.sub(r"\$\n\s*", "", (root / "build/eur/build.ninja").read_text(encoding="utf-8"))
+        rules = {name: (command, []) for name, command in
+                 re.findall(r"^rule (\S+)\n\s+command = (.*)$", text, re.MULTILINE)}
+        for output, rule, inputs in re.findall(r"^build (.*?): (\S+)(.*)$", text, re.MULTILINE):
+            if rule in rules:
+                rules[rule][1].append((output, inputs.split()))
+        return rules
+
+    def test_on_linux_every_step_that_runs_wibo_waits_for_it(self):
+        rules = self.graph("Linux")
+        runners = {name for name, (command, _) in rules.items() if configure.DEFAULT_WIBO_PATH in command}
+        self.assertEqual(runners, {"mwcc", "mwasm", "mwld"})
+        for name in runners:
+            self.assertTrue(rules[name][1])
+            for output, inputs in rules[name][1]:
+                self.assertIn(configure.DEFAULT_WIBO_PATH, inputs, output)
+        self.assertEqual(len(rules["mwcc"][1]), 2)
+
+    def test_on_windows_every_chain_is_wrapped_and_nothing_needs_wibo(self):
+        rules = self.graph("Windows")
+        chained = {name: command for name, (command, _) in rules.items() if "&&" in command}
+        self.assertLessEqual({"delink", "lcf", "mwasm"}, set(chained))
+        for name, command in chained.items():
+            self.assertTrue(command.startswith('cmd /c "'), name)
+        self.assertNotIn("wibo", str(rules))
 
 
 class TestWrapChainForWindows(unittest.TestCase):
