@@ -14,13 +14,14 @@
 
 <p align="center">
   <a href="#progress"><img src="https://img.shields.io/badge/ROMs_matched-3_of_3-7a4fd0?style=for-the-badge&labelColor=1f2429" alt="3 of 3 ROMs matched"></a>
-  <a href="#progress"><img src="https://img.shields.io/badge/code_in_C-0%25-c43a8c?style=for-the-badge&labelColor=1f2429" alt="No code is in C on this page yet"></a>
-  <a href="#progress"><img src="https://img.shields.io/badge/functions_named-under_1%25-d9a520?style=for-the-badge&labelColor=1f2429" alt="Under 1% of the functions have a name"></a>
+  <a href="#progress"><img src="https://img.shields.io/badge/code_in_C_(Europe)-91%25-c43a8c?style=for-the-badge&labelColor=1f2429" alt="91% of the European code is in C"></a>
+  <a href="#progress"><img src="https://img.shields.io/badge/functions_named_(Europe)-47%25-d9a520?style=for-the-badge&labelColor=1f2429" alt="47% of the European functions have a name"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-5b6675?style=for-the-badge&labelColor=1f2429" alt="MIT licence"></a>
 </p>
 
 <p align="center">
   <a href="#progress">Progress</a> ·
+  <a href="#look-inside">Look inside</a> ·
   <a href="#build-it">Build it</a> ·
   <a href="#contribute">Contribute</a> ·
   <a href="docs/overlays.md">Map of the game</a>
@@ -44,14 +45,14 @@ so what was learned there is checked here and put to use again.
 | | Europe | USA | Japan |
 |---|:---:|:---:|:---:|
 | **ROM rebuilds byte for byte** | ✅ | ✅ | ✅ |
-| **Code in C** | 0% | 0% | 0% |
-| **Functions named** | 0.3% | 0.3% | 0.3% |
+| **Code in C** | 91% | 0% | 0% |
+| **Functions named** | 47% | 0.3% | 0.3% |
 
 </div>
 
-<sub>30 December 2026. The project is one day old: the games, tools and checks are in place, and the first C functions
-are being checked before they come in. Until a function is in C, the build takes it from your own copy of the game,
-which is why the ROMs already match in full. The chart above updates itself.</sub>
+<sub>30 December 2026. The European version comes first; the USA and Japanese C is made from it and follows.
+Until a function is in C, the build takes it from your own copy of the game, which is why all three ROMs already match in full.
+The chart above updates itself.</sub>
 
 <p align="center">
   <img src="assets/game-map.svg" alt="What the game code is made of: the duel 51%, engine and libraries 25%, decks and cards 9%, story and map 9%, menus and the rest 4%, wireless 2%" width="760">
@@ -65,7 +66,32 @@ which is why the ROMs already match in full. The chart above updates itself.</su
 <p align="center"><strong>Japan</strong><br><img src="https://github.com/cntrl-alt-lenny/nightmare-troubadour/raw/progress-visuals/progress-heatmap-jpn.svg" alt="Heatmap of the Japanese version" width="100%"></p>
 </details>
 
-## More to explore
+## Look inside
+
+Can you play Monster Reborn? This is how the game stores the check:
+
+```asm
+ldr   r0, [pc, #48]     @ 0x12fb
+mov   r4, r1
+bl    0x021c4588
+cmp   r0, #0
+addgt sp, sp, #4
+movgt r0, #0
+popgt {r4, r5, lr}
+bxgt  lr
+```
+
+And this is [the same check in our C](src/overlay020/Ov020_CanActivateMonsterReborn.c):
+
+```c
+if (Ov020_CountActiveCards(0x12FB) > 0) {
+    return 0;
+}
+```
+
+The odd part is card `0x12FB`. While it is active nobody may use Monster Reborn, yet the game's own card list has no such card.
+
+More to explore:
 
 <div align="center">
 

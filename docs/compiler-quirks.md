@@ -3,12 +3,13 @@
 What the compilers do that a first attempt at matching a function will not expect. Each entry says
 what you see, why, what to do and which compilers it concerns.
 
-**All of it was learned on another game**, GX Spirit Caller, with the same family of compilers. The
-functions named as examples are in that game, not in this one. There the default was 2.0; this game
-was built with 1.2, so entries marked 2.0 matter only if a part of this game turns out to use it.
-Add what this game teaches, with a function that shows it, and correct what proves wrong here.
+The examples below come from GX Spirit Caller, which used 2.0 by default. Nightmare Troubadour
+most likely used 1.2. Our build defaults to `1.2/base`. Two files in `src/main/`,
+`func_02037754.sp1p2.c` and `func_0203777c.sp1p2.c`, use `2.0/sp1p2`.
 
-Which file name picks which compiler is in [`tools/compilers.py`](../tools/compilers.py).
+See [the compiler table](../tools/compilers.py) for file suffixes and
+[the compiler map](compiler-map.md#quirks) for this game's examples.
+A tier is a compiler version. An epilogue is the sequence of instructions that returns to the caller.
 
 ## Picking the tier
 
@@ -16,10 +17,10 @@ Which file name picks which compiler is in [`tools/compilers.py`](../tools/compi
 
 - **See:** the body matches but the return is `pop {..., pc}` where the target
   has `pop {..., lr}` then `bx lr`.
-- **Cause:** only mwcc 1.2/sp2p3 and earlier emit the two-step return. No flag
-  or pragma makes 2.0 do it (`-O0` does, but also spills arguments).
+- **Cause:** With the project's optimisation settings, only mwcc 1.2 up to sp2p3
+  emits the two-step return. At `-O0`, 2.0 does too, but also spills arguments.
 - **Do:** use such a compiler. In this game it is the default.
-- **Tier:** 1.2/sp2p3.
+- **Tier:** 1.2/base, the default.
 
 ### `push` without r3 plus `sub sp, #4`, returning `pop {..., pc}`
 
@@ -28,7 +29,7 @@ Which file name picks which compiler is in [`tools/compilers.py`](../tools/compi
 - **Cause:** that prologue with a one-step return is 1.2/sp3 and 1.2/sp4 only.
 - **Do:** rename to `.legacy_sp3.c`. Classify by the epilogue first:
   `sub sp, #4` appears in both 1.2 tiers and is sometimes absent from
-  either, so only the pop shape tells sp2p3 from the later two.
+  either, so only the pop shape tells 1.2/base from the later two.
 - **Tier:** 1.2/sp4.
 
 ### Thumb switch: `add r0, pc; bx r0`
@@ -48,7 +49,7 @@ Which file name picks which compiler is in [`tools/compilers.py`](../tools/compi
   rewrites `ands; bne` as `tst; bne` and uses `mvn` where flat thunks had
   `sub`.
 - **Do:** try the same body on 1.2 before reshaping the C.
-- **Tier:** 2.0 (the fix is 1.2/sp2p3).
+- **Tier:** 2.0 (the fix is 1.2/base).
 
 ### One word too long on 2.0/sp1p5
 

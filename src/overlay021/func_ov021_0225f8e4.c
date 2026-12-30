@@ -1,0 +1,55 @@
+#include "game/ov021_shared.h"
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+
+typedef short s16;
+
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) < (b) ? (b) : (a))
+
+static inline void FillMainRow(int value, int row) {
+    u16 *dest = G2_GetBG2ScrPtr() + row * 32;
+
+    MI_CpuFill16(dest, value, 0x40);
+}
+
+static inline void FillSubRow(int value, int row) {
+    u16 *dest = G2S_GetBG2ScrPtr() + row * 32;
+
+    MI_CpuFill16(dest, value, 0x40);
+}
+
+int func_ov021_0225f8e4(void) {
+    Ov021SceneState *const work = &data_ov021_022622e0;
+    int i;
+    int j;
+    int result;
+
+    if (work->unk58 < 0) {
+        for (i = MAX(work->unk8 - 7, 0); i <= MIN(work->unk8, 0x17); i++) {
+            FillMainRow(work->unk8 - i + 1, i);
+        }
+        if (work->unk8 >= 0x18) {
+            for (j = MAX(work->unk8 - 0x1f, 0); j <= MIN(work->unk8 - 0x18, 0xb); j++) {
+                FillSubRow(work->unk8 - 0x17 - j, j);
+                FillSubRow(work->unk8 - 0x17 - j, 0x17 - j);
+            }
+        }
+    } else {
+        for (i = MAX(work->unk8 - 7, 0); i <= MIN(work->unk8, 0x17); i++) {
+            FillSubRow(work->unk8 - i + 1, 0x17 - i);
+        }
+        if (work->unk8 >= 0x18) {
+            for (j = MAX(work->unk8 - 0x1f, 0); j <= MIN(work->unk8 - 0x18, 0xb); j++) {
+                FillMainRow(work->unk8 - 0x17 - j, j);
+                FillMainRow(work->unk8 - 0x17 - j, 0x17 - j);
+            }
+        }
+    }
+    if (work->unk8 - 7 > 0x24) {
+        result = 1;
+    } else {
+        result = 0;
+    }
+    return result;
+}

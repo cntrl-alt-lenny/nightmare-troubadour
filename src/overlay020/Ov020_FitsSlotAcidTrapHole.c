@@ -1,0 +1,17 @@
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
+
+extern int func_ov020_021c0274(int player, int slot);
+
+int Ov020_FitsSlotAcidTrapHole(Ov020Effect *unusedEffect, int player, int slot) {
+    if (slot >= 5) {
+        return 0;
+    }
+    if (Ov020_GetSlot(player, slot)->faceUp != 0) {
+        return 0;
+    }
+    if (Ov020_GetSlot(player, slot)->battlePosition == 0) {
+        return 0;
+    }
+    return func_ov020_021c0274(player, slot) != 0;
+}

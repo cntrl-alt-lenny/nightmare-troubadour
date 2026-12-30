@@ -1,0 +1,90 @@
+#include "game/ov020_rewards.h"
+#include "nitro/g2.h"
+#include "game/main_shared.h"
+#include <nitro/mi.h>
+#include "game/ov020_duel_info.h"
+#include "game/ov020_turn_view.h"
+#include "game/save.h"
+#include "game/text.h"
+
+typedef struct {
+    char bytes[3];
+} ResultDigit;
+
+extern TextState data_02093df0;
+extern const char data_ov020_0227eb00[];
+extern ResultDigit data_ov020_0227e7b4;
+
+extern void *G2S_GetBG2CharPtr(void);
+extern int func_02012118(const DeckCards *deck);
+extern char *DialogText_Get(int index);
+extern int sprintf(char *dst, const char *fmt, ...);
+extern int func_ov020_02263db0(int bonus);
+extern int func_ov020_02260038(Ov020Rewards *rewards, int kind);
+
+int func_ov020_0225fcd0(Ov020Rewards *rewards, int row, int line) {
+    int used = 1;
+    int palette;
+    char *dst;
+    ResultDigit digit;
+    char text[256];
+    int value;
+
+    if (line & 0x8000) {
+        line &= 0x7fff;
+        row = (row - 1) & 15;
+    }
+    row &= 15;
+    if (line != rewards->unk84[row + 0x60]) {
+        rewards->unk84[row + 0x60] = line;
+        dst = (char *)G2S_GetBG2CharPtr() + 0x40 + row * 0x680;
+        Text_InitArea(&data_02093df0, 26, 2);
+        MI_CpuClearFast(dst, 0x680);
+        if (line == 0x5c && data_ov020_0228204c.linked != 0) {
+            int rate = func_02012118((const DeckCards *)&data_02094d80[gOv020_DuelInfo.localPlayer]);
+
+            sprintf(text, data_ov020_0227eb00, DialogText_Get(line + 0x258), rewards->unk48, rate);
+            Text_DrawWithOutline(&data_02093df0, text, dst, 1, 2, 12);
+        } else {
+            Text_DrawWithOutline(&data_02093df0, DialogText_Get(line + 0x258), dst, 1, 2, 12);
+        }
+        palette = 0;
+        if (line == 1) {
+            palette = 3;
+        } else if (line == 2 || line == 0x5c) {
+            palette = 4;
+        } else if (func_ov020_02263db0(line - 3)) {
+            palette = 2;
+        }
+        if (!Text_IsFinished(&data_02093df0) || (u32)data_02093df0.x >= 182 || line == 1) {
+            Text_WriteMap(&data_02093df0, (u16 *)G2S_GetBG2ScrPtr() + row * 64,
+                    row * 52 + 2, palette);
+            row = (row + 1) & 15;
+            rewards->unk84[row + 0x60] = line | 0x8000;
+            dst = (char *)G2S_GetBG2CharPtr() + 0x40 + row * 0x680;
+            MI_CpuClearFast(dst, 0x680);
+            if (!Text_IsFinished(&data_02093df0)) {
+                Text_DrawWithOutline(&data_02093df0, data_02093df0.rest, dst, 1, 2, 12);
+            }
+            used++;
+        }
+        value = func_ov020_02260038(rewards, line);
+        if (line == 1 || line == 0x5c || value > 0) {
+            int x;
+
+            Text_SetWidthModeForLanguage(0);
+            x = 194;
+            do {
+                digit = data_ov020_0227e7b4;
+                digit.bytes[1] += value % 10;
+                Text_DrawWithOutline(&data_02093df0, digit.bytes, dst, x, 2, 12);
+                value /= 10;
+                x -= 10;
+            } while (value != 0);
+            Text_SetWidthModeForLanguage(gSave.language);
+        }
+        Text_WriteMap(&data_02093df0, (u16 *)G2S_GetBG2ScrPtr() + row * 64,
+                row * 52 + 2, palette);
+    }
+    return used;
+}

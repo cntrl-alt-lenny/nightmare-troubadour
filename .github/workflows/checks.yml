@@ -1,6 +1,5 @@
-# Everything that can be checked without a ROM, in one job: a private repository pays for
-# every started minute of every job. It must run on every pull request, without a `paths:`
-# filter, because it is the required check (.github/required-checks.txt).
+# Run all checks that need no ROM on every pull request. Keep this job free of path
+# filters because it is the required check (.github/required-checks.txt).
 name: Checks
 
 on:
@@ -59,9 +58,13 @@ jobs:
         run: |
           status=0
           for region in eur usa jpn; do
-            python tools/check_match_invariants.py --version "$region" || status=1
+            python tools/check_match_invariants.py --version "$region" --names-can-wait || status=1
           done
           exit $status
+
+      - name: No absolute paths into home folders
+        if: ${{ !cancelled() }}
+        run: python tools/check_home_paths.py
 
       - name: No fake matches
         if: ${{ !cancelled() }}
@@ -70,6 +73,10 @@ jobs:
       - name: Calls fit the functions they call
         if: ${{ !cancelled() }}
         run: python tools/check_call_mismatches.py --check --base "$BASE"
+
+      - name: Declarations fit the original code
+        if: ${{ !cancelled() }}
+        run: python tools/check_signatures.py --version eur
 
       - name: Generated list of ambiguous addresses is current
         if: ${{ !cancelled() }}

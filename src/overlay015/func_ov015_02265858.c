@@ -1,0 +1,14 @@
+#include "game/ov015_shared.h"
+#include "game/scene2d.h"
+
+extern void func_ov015_02265d2c(void);
+
+void func_ov015_02265858(void) {
+    data_ov015_0226b9c4.unk68_11 = 1;
+    data_ov015_0226b9c4.unk68_19 = 0x40;
+    Ov000_HidePlanes(1, 0xe);
+    Ov000_UpdateScreens();
+    func_ov015_02265d2c();
+    REG_DB_BG1OFS = 0;
+    REG_DB_BG2OFS = 0;
+}

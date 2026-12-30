@@ -1,0 +1,10 @@
+#include "game/ov000_shared.h"
+#include "game/ov015_shared.h"
+
+extern unsigned char func_02018ba4(void);
+extern int func_02018bf4(void);
+
+void func_ov015_02260488(void) {
+    data_ov015_0226b8a8.unkA4 = func_02018ba4() << 8;
+    data_ov015_0226b4a8.unk4A8 = func_02018bf4();
+}

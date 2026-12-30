@@ -1,0 +1,15 @@
+#include "game/scene2d.h"
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+#define TEXT_SPACE_WIDTH 0x1000000
+
+/* A negative width restores the font's normal spacing. */
+void Text_SetSpaceWidth(TextState *text, int width) {
+    if (width >= 0) {
+        text->space = width & 0xff;
+        text->flags |= TEXT_SPACE_WIDTH;
+    } else {
+        text->flags &= ~TEXT_SPACE_WIDTH;
+    }
+}

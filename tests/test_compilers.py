@@ -43,6 +43,9 @@ class TestTable(unittest.TestCase):
             self.assertRegex(suffix, r"^(\.[a-z0-9_]+)?\.(c|cpp)$")
         self.assertIn(".c", compilers.COMPILERS)
 
+    def test_a_call_without_a_prototype_is_an_error(self) -> None:
+        self.assertIn("-requireprotos", compilers.CC_FLAGS)
+
     def test_every_compiler_has_its_checksum(self) -> None:
         known = json.loads((ROOT / "tools/tool_hashes.json").read_text(encoding="utf-8"))["mwccarm"]
         for version in {*compilers.COMPILERS.values(), compilers.LINKER}:

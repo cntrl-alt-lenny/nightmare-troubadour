@@ -1,0 +1,14 @@
+#include "game/ov020_field.h"
+#include "game/ov020_card_search.h"
+
+/* Position, counted from 1, of this exact card word in the player's Graveyard; 0 if not there. */
+int Ov020_GetGravePositionByWord(int player, Ov020CardWord *card) {
+    u32 i;
+
+    for (i = 0; i < DUEL.players[player & 1].graveCount; i++) {
+        if (Ov020_CardWordsEqual(&DUEL.players[player & 1].grave[i], card) != 0) {
+            return i + 1;
+        }
+    }
+    return 0;
+}

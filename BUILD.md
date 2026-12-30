@@ -62,7 +62,9 @@ moving or deleting a source file. For another region without configuring again:
 
 All are Metrowerks compilers for the DS. The end of a file's name picks one:
 [`tools/compilers.py`](tools/compilers.py) holds the table and the flags, and every tool reads it.
-To move a tier to another compiler, edit its line there and nothing else. The checksums of ten
+A tier is a compiler version. To change it for a file suffix, edit that line.
+The default is `1.2/base`. The two files `func_02037754.sp1p2.c` and `func_0203777c.sp1p2.c`
+in `src/main/` use `2.0/sp1p2`. The checksums of ten
 versions are in [`tools/tool_hashes.json`](tools/tool_hashes.json); a version that is not there needs
 its checksum first. The linker and assembler are 2.0/sp1p5. What the compilers do that surprises is
 in [`docs/compiler-quirks.md`](docs/compiler-quirks.md).
@@ -107,7 +109,8 @@ The same bytes are necessary, not enough. So the gate also demands:
   ours must name the same one and not write its address as a number. Each of our functions must have
   the name that `symbols.txt` has at its address.
 - **No fake matches** (`check_fake_matches.py`): no data written as code, no forced sections or
-  registers, no `do { } while (0)`, no `volatile` locals.
+  registers, no `do { } while (0)`, no volatile locals in sources or headers except the fill value
+  in `MI_CpuFill16`, `MI_CpuFill32` and `MI_CpuFillFast` in `nitro/mi.h`.
 - **Calls that fit** (`check_call_mismatches.py`), as far as the tool can see. It fails on a call
   with too few or too many arguments, on a used or returned result of a function that we define as
   `void`, and on a declaration that gives such a function a result, unless
@@ -115,6 +118,12 @@ The same bytes are necessary, not enough. So the gate also demands:
   declarations (number or type of the parameters, an empty list, a pointer against a number) do not
   fail it: only `--list` shows them. It does not see calls through pointers or inside macros, or
   functions that have no C definition here; the start of the tool lists the rest.
+- **Declaration checks** (`check_signatures.py`) fail on strong evidence of missing arguments,
+  an empty parameter list where arguments are needed, a lost or halved result, or an address
+  declared as a number. Use `--likely` for weaker evidence. The offline check validates the
+  fields in `config/eur/signatures.tsv` and requires one row per function in the EUR symbol files.
+  When EUR is in scope the gate also regenerates the table from the game and compares it.
+- **Home folders** (`check_home_paths.py`) must never appear as absolute paths in tracked files.
 
 The first two have a list of tolerated findings, a baseline: `tools/reference_baseline.txt` and
 `tools/fake_match_baseline.txt`. Both are empty now and may only shrink. `--prune-baseline` removes

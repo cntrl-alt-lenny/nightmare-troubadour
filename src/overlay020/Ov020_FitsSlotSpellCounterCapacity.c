@@ -1,0 +1,17 @@
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
+
+extern int Ov020_GetSlotSpellCounterCount(int player, int slot);
+extern int Card_GetSpellCounterLimit(int id);
+
+int Ov020_FitsSlotSpellCounterCapacity(Ov020Effect *unusedEffect, int player, int slot) {
+    int id = Ov020_GetSlot(player, slot)->card.id;
+
+    if (id == 0) {
+        return 0;
+    }
+    if (Ov020_GetSlot(player, slot)->faceUp != 0) {
+        return Ov020_GetSlotSpellCounterCount(player, slot) < Card_GetSpellCounterLimit(id);
+    }
+    return 0;
+}

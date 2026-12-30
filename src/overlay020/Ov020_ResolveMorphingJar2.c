@@ -1,0 +1,116 @@
+#include "game/ov020_chain_state.h"
+#include "game/ov020_duel.h"
+#include "game/ov020_player_fields.h"
+#include "game/ov020_turn_view.h"
+
+extern Ov020CardWord data_ov020_0228072c[];
+extern int Card_IsMonster(int id);
+extern int Card_IsToken(int id);
+extern int Card_IsFusion(int id);
+extern int Ov020_ReturnSlotsToDeck(Ov020Effect *effect, int mask);
+extern void Ov020_QueueDeckShuffle(int player);
+extern int Ov020_CanSpecialSummon(int player);
+extern void Ov020_BeginEventGroup(void);
+extern void func_ov020_021ddb08(int player, u16 cardId);
+extern int Ov020_IsCardVisible(int player, int area, int index);
+extern void Ov020_QueueFlipDeckTopDisplay(int player);
+extern void Ov020_QueueShowTargetAtDeckTop(int player);
+extern u32 Card_GetLevel(int id);
+extern int func_ov020_021c9d80(int player, int cardId);
+extern int Ov020_CountFreeMonsterZones(int player);
+extern int Card_IsSpecialSummonOnly(int card);
+extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
+extern int Ov020_FindFreeMonsterZone(int player);
+extern void Ov020_SendDeckTopToGrave(int player, int count, int opposingEffect);
+extern void func_ov020_021d4470(int player, u32 mask);
+extern void Ov020_EndEventGroup(void);
+
+int Ov020_ResolveMorphingJar2(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
+    Ov020CardWord *card;
+    int i;
+    int j;
+    int owner;
+    u16 id;
+    int side;
+
+    if (effect->effectNegated) {
+        return 0;
+    }
+    switch (gOv020_Chain.resolveResult) {
+    case 0x80:
+        effect->targets[0] = 0;
+        effect->targets[1] = 0;
+        for (i = 0; i < 2; i++) {
+            for (j = 0; j < 5; j++) {
+                u16 id = Ov020_GetSlot(i, j)->card.id;
+
+                if (Card_IsMonster(id) && !Card_IsToken(id) && !Card_IsFusion(id)) {
+                    effect->targets[Ov020_GetSlot(i, j)->card.player]++;
+                }
+            }
+        }
+        Ov020_ReturnSlotsToDeck(effect, 0x1f001f);
+        for (i = 0; i < 2; i++) {
+            side = data_ov020_0228204c.turnPlayer ^ i;
+            if (effect->targets[side] != 0) {
+                Ov020_QueueDeckShuffle(side);
+            }
+        }
+        return 0x7f;
+    case 0x7f:
+        gOv020_Chain.resolveValue = data_ov020_0228204c.turnPlayer;
+        effect->targets[2] = 0;
+        effect->targets[3] = 0;
+        gOv020_Chain.resolveValue2 = Ov020_CanSpecialSummon(0) | (Ov020_CanSpecialSummon(1) << 1);
+        Ov020_BeginEventGroup();
+        return 0x7e;
+    case 0x7e:
+        side = gOv020_Chain.resolveValue;
+        if (gOv020_Duel_DeckCount[side & 1].value != 0 && effect->targets[side] != 0) {
+            card = gOv020_Duel.players[side & 1].deck;
+            id = card->id;
+            owner = card->player;
+            func_ov020_021ddb08(side, id);
+            if (!Ov020_IsCardVisible(side, 0xd, 0)) {
+                Ov020_QueueFlipDeckTopDisplay(side);
+            }
+            Ov020_QueueShowTargetAtDeckTop(side);
+            if (Card_IsMonster(id)) {
+                effect->targets[side]--;
+                if ((int)Card_GetLevel(id) < 5 && func_ov020_021c9d80(side, id) &&
+                    Ov020_CountFreeMonsterZones(owner) > 0 &&
+                    ((gOv020_Chain.resolveValue2 >> owner) & 1)) {
+                    Ov020_CopyCardWord(data_ov020_0228072c, card);
+                    return 0x7d;
+                }
+            }
+            return 0x7c;
+        }
+        return 0x7b;
+    case 0x7d:
+        /* The cast keeps the address in one register. */
+        card = (Ov020CardWord *)(void *)data_ov020_0228072c;
+        owner = card->player;
+        func_ov020_02241118(owner, card, Card_IsSpecialSummonOnly(card->id), 1, 0);
+        effect->targets[owner + 2] |= 1 << Ov020_FindFreeMonsterZone(owner);
+        return 0x7b;
+    case 0x7c:
+        Ov020_SendDeckTopToGrave(gOv020_Chain.resolveValue, 1,
+                                 gOv020_Chain.resolveValue != effect->player);
+        /* fall through */
+    case 0x7b:
+        if (effect->targets[gOv020_Chain.resolveValue] != 0) {
+            return 0x7e;
+        }
+        gOv020_Chain.resolveValue = 1 - gOv020_Chain.resolveValue;
+        return gOv020_Chain.resolveValue != data_ov020_0228204c.turnPlayer ? 0x7e : 0x78;
+    case 0x78:
+        for (i = 0; i < 2; i++) {
+            side = data_ov020_0228204c.turnPlayer ^ i;
+            func_ov020_021d4470(side, effect->targets[side + 2]);
+        }
+        Ov020_EndEventGroup();
+        return 0;
+    }
+    return 0;
+}

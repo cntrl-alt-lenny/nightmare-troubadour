@@ -116,6 +116,16 @@ class TestCheckCompleteTuRenames(unittest.TestCase):
             self.assertEqual(out[0].module, "ov005")
             self.assertEqual(out[0].check, "complete_tu_rename")
 
+    def test_the_kind_of_the_symbol_counts_not_its_name(self):
+        with tempfile.TemporaryDirectory() as td:
+            config, _ = self._set_up_eur(Path(td))
+            modules = {"ov005": _module("ov005", [
+                _sym("func_ov005_00000100", "ov005", 0x100),
+                _sym("func_ov005_00000110", "ov005", 0x110, type="data"),
+            ])}
+            out = check_complete_tu_renames(modules, config)
+            self.assertEqual([issue.is_function for issue in out], [True, False])
+
     def test_default_severity_is_warn(self):
         # Brief-003 policy: intentional placeholders exist, so default
         # must not break CI. Severity is warn; exit_code_for returns 1
@@ -351,6 +361,30 @@ class TestExitCodeFor(unittest.TestCase):
             Issue("x", "error", None, None, None, "m", "s"),
         ]
         self.assertEqual(exit_code_for(issues), 2)
+
+    def test_names_can_wait_lets_only_unnamed_functions_pass(self):
+        def run(*issues):
+            with patch("check_match_invariants.run_all_checks", return_value=list(issues)), patch(
+                "check_match_invariants.no_source_yet", return_value=False,
+            ), patch("sys.argv", ["check_match_invariants.py", "--version", "eur", "--names-can-wait"]), \
+                    contextlib.redirect_stdout(io.StringIO()) as out:
+                code = main()
+            with patch("check_match_invariants.run_all_checks", return_value=list(issues)), patch(
+                "check_match_invariants.no_source_yet", return_value=False,
+            ), patch("sys.argv", ["check_match_invariants.py", "--names-can-wait", "--json"]), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(main(), code)
+            return code, out.getvalue()
+        unnamed = Issue("complete_tu_rename", "warn", "ov005", 0x100, None, "m1", "s1", is_function=True)
+        data = Issue("complete_tu_rename", "warn", "ov005", 0x200, None, "m4", "s4")
+        orphan = Issue("orphan_extern", "warn", None, None, "src/foo.c:12", "m2", "s2")
+        drift = Issue("cross_file_name_drift", "error", None, None, "src/foo.c:12", "m3", "s3")
+        code, text = run(unnamed)
+        self.assertEqual(code, 0)
+        self.assertIn("1 functions with C have no name yet", text)
+        self.assertEqual(run(unnamed, orphan)[0], 1)
+        self.assertEqual(run(unnamed, data)[0], 1)
+        self.assertEqual(run(unnamed, drift)[0], 2)
 
     def test_empty_config_refuses_vacuous_clean_result(self):
         with tempfile.TemporaryDirectory() as td:

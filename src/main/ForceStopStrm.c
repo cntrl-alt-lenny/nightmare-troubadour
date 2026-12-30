@@ -1,0 +1,22 @@
+#include "game/sound_capture.h"
+#include "game/sound_commands.h"
+
+extern void Pm_RemoveSleepCallback(PmCallback *callback);
+extern void Pm_RemoveWakeCallback(PmCallback *callback);
+
+/* Stops the stream if it is started, then takes it off the list of set up streams. */
+void ForceStopStrm(SndStrm *strm) {
+    if ((int)(strm->flags << 30) >> 31) { /* SND_STRM_STARTED */
+        int alarms = 1 << strm->alarmNo;
+        int tag;
+
+        SND_StopTimer(strm->channelMask, 0, alarms, 0);
+        Pm_RemoveSleepCallback(&strm->sleep);
+        Pm_RemoveWakeCallback(&strm->wake);
+        strm->flags &= ~SND_STRM_STARTED;
+        tag = SND_GetCurrentCommandTag();
+        SND_FlushCommand(1);
+        SND_WaitForCommandProc(tag);
+    }
+    ShutdownStrm(strm);
+}

@@ -403,6 +403,23 @@ def _volatile_declaration(chunk: str, aliases: Aliases) -> bool:
     return False
 
 
+def _mi_fill_local(rel: str, code: str, offset: int, bodies: list[tuple[int, int]]) -> bool:
+    """Only the reconstructed store and reload in each Nitro fill may use a volatile local."""
+    if rel != "libs/nitro/include/nitro/mi.h":
+        return False
+    for start, end in bodies:
+        if start < offset < end:
+            head = code[:start].rstrip()
+            body = " ".join(code[start:end].split())
+            for suffix, width, count in (("16", "short", "(int)size"), ("32", "int", "size"),
+                                         ("Fast", "int", "size")):
+                if re.search(rf"\bMI_CpuFill{suffix}\s*\([^()]*\)$", head) and body == (
+                    f"{{ volatile unsigned {width} data = value; MIi_CpuClear{suffix}(data, dest, {count}); }}"
+                ):
+                    return True
+    return False
+
+
 def scan_source(rel: str, source: str, aliases: Aliases | None = None) -> list[Finding]:
     """Return every lexical fake-match finding in one source file.
 
@@ -455,7 +472,8 @@ def scan_source(rel: str, source: str, aliases: Aliases | None = None) -> list[F
     for m in re.finditer(r"(?:^|[;{}])([^;={}\[\](),]*)(?=[;=,\[])", code):
         offset = m.start(1) + len(m.group(1)) - len(m.group(1).lstrip())
         if in_body(offset) and _volatile_declaration(m.group(1), aliases) \
-                and not _in_aggregate(code, offset, bodies):
+                and not _in_aggregate(code, offset, bodies) \
+                and not _mi_fill_local(rel, code, offset, bodies):
             add("volatile-local", offset)
 
     # Data defined inside `#pragma section X begin ... end`.
@@ -538,11 +556,11 @@ def tree_aliases(root: Path) -> Aliases:
 def scan_tree(root: Path) -> list[Finding]:
     aliases = tree_aliases(root)
     findings: list[Finding] = []
-    for top in SOURCE_DIRS:
+    for top in MACRO_DIRS:
         base = root / top
         if not base.is_dir():
             continue
-        for path in sorted(p for p in base.rglob("*") if p.suffix in SUFFIXES and p.is_file()):
+        for path in sorted(p for p in base.rglob("*") if p.suffix in MACRO_SUFFIXES and p.is_file()):
             rel = path.relative_to(root).as_posix()
             findings.extend(scan_source(rel, _read(path), aliases))
     for source, _where in sorted(text_units(root).items()):

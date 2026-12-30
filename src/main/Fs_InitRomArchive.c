@@ -1,0 +1,51 @@
+#include <nitro/shared_work.h>
+#include "game/archive_data.h"
+#include "game/file_archives.h"
+#include "game/card_service.h"
+#include <nitro/os_lock.h>
+#include "game/file_system.h"
+
+/* 2 when the program did not start from the game card (guess: from download play). */
+#define BOOT_WITHOUT_CARD 2
+
+/* The two tables, in the copy of the ROM header. */
+static inline const RomRegion *GetRomNameTable(void) {
+    return (const RomRegion *)ROM_FILE_NAMES;
+}
+
+static inline const RomRegion *GetRomFileTable(void) {
+    return (const RomRegion *)ROM_FILE_TABLE;
+}
+
+/* Sets up "rom:", the archive of the game card. Without a card every access to it fails. */
+void Fs_InitRomArchive(unsigned int dmaNo) {
+    gFsDefaultDmaNo = dmaNo;
+    gRomArchiveLockId = OS_GetLockID();
+    gFsArm9OverlayTable.offset = 0;
+    gFsArm9OverlayTable.length = 0;
+    gFsArm7OverlayTable.offset = 0;
+    gFsArm7OverlayTable.length = 0;
+    CARD_Init();
+    FS_InitArchive(&gFsRomArchive);
+    FS_RegisterArchiveName(&gFsRomArchive, gFsRomArchiveName, 3);
+    if (BOOT_SOURCE == BOOT_WITHOUT_CARD) {
+        gFsArm9OverlayTable.offset = 0xffffffff;
+        gFsArm9OverlayTable.length = 0;
+        gFsArm7OverlayTable.offset = 0xffffffff;
+        gFsArm7OverlayTable.length = 0;
+        FS_SetArchiveProc(&gFsRomArchive, FSi_EmptyArchiveProc, 0xffffffff); /* every command */
+        FS_LoadArchive(&gFsRomArchive, 0, 0, 0, 0, 0, Fs_RejectEmptyArchiveRead,
+            Fs_RejectRomWrite);
+    } else {
+        const RomRegion *const fnt = GetRomNameTable();
+        const RomRegion *const fat = GetRomFileTable();
+
+        FS_SetArchiveProc(&gFsRomArchive, FSi_RomArchiveProc,
+            (1 << FS_COMMAND_WRITE) | (1 << FS_COMMAND_BEGIN) | (1 << FS_COMMAND_END));
+        if (fnt->offset != 0xffffffff && fnt->offset != 0 && fat->offset != 0xffffffff
+            && fat->offset != 0) {
+            FS_LoadArchive(&gFsRomArchive, 0, fat->offset, fat->length, fnt->offset, fnt->length,
+                FSi_ReadRomCallback, Fs_RejectRomWrite);
+        }
+    }
+}

@@ -1,0 +1,20 @@
+#include "game/ov000_shared.h"
+
+typedef short s16;
+
+void func_ov000_021b8668(int x, int y, int z) {
+    Ov000Work *work = &data_ov000_0225a6fc;
+
+    switch (work->mode) {
+    case 1:
+    case 2:
+    case 4:
+        work->angleX = -x;
+        work->angleY = -y;
+        work->angleZ = z;
+        return;
+    }
+    work->angleX = x;
+    work->angleY = y;
+    work->angleZ = z;
+}

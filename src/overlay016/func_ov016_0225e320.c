@@ -1,0 +1,33 @@
+#include "game/ov016_shared.h"
+#include "game/shared_scene.h"
+#include "game/main_shared.h"
+#include "game/scene2d.h"
+
+extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness);
+extern int func_ov016_02261cac(void);
+extern Main_02019a88 *func_02019a88(void);
+extern void func_020062a8(int);
+extern void func_020074b8(void);
+extern void VBlank_ClearCallback(void);
+extern void func_ov000_021c3658(int arg0);
+extern void func_ov000_021c1c90(int value);
+
+int func_ov016_0225e320(void) {
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
+    if (data_ov016_02269080.unk898 != 2 && data_ov016_02269080.unk898 != 3 && gSharedState.result < 10) {
+        gSharedState.result = func_ov016_02261cac();
+    }
+    if (gSharedState.result == 10 || gSharedState.result == 11 || gSharedState.result == 20) {
+        func_02019a88()->unk488_2 = 15;
+    } else {
+        func_02019a88()->unk488_2 = func_ov016_02261cac();
+    }
+    func_020062a8(1);
+    func_020062a8(2);
+    func_020074b8();
+    VBlank_ClearCallback();
+    func_ov000_021c3658(0);
+    func_ov000_021c1c90(1);
+    return 1;
+}

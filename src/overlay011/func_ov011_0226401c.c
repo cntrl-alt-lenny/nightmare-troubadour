@@ -1,0 +1,44 @@
+#include "game/library_objects.h"
+#include "game/ov000_object.h"
+#include "game/ov011_shared.h"
+#include "game/object3d.h"
+#include "game/ov000_shared.h"
+
+extern char *Card_GetName(int id);
+extern Ov000Texture *func_ov000_021ba398(int a, int b, int index, const char *text, int d, int e, int f);
+extern int func_ov000_021b92ac(Ov000Texture *texture);
+extern Ov000Texture *func_ov000_021ba390(Ov000Object *model);
+extern void func_ov000_021ba008(Ov000Object *model, Ov000Texture *res);
+extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int z, int w);
+extern void func_ov000_021bb5c0(Ov000Object *model, int x, int y);
+
+int func_ov011_0226401c(Ov011Row *obj, int step)
+{
+    Ov011_0226d06c *work = &data_ov011_0226d06c;
+    Ov000Object *model = &obj->unk0[1];
+    Ov000Texture *texture;
+
+    switch (step) {
+    case 1:
+        texture = (Ov000Texture *)func_ov000_021ba398(5, 1, 0, Card_GetName(obj->unk1584), 0x20, 2, 0xc);
+        func_ov000_021b92ac(texture);
+        obj->unk1580 = texture;
+        break;
+    case 2:
+        texture = (Ov000Texture *)(char *)func_ov000_021ba390(model);
+        func_ov000_021ba008(model, (Ov000Texture *)((int *)obj->unk1580));
+        if (obj->unk1588_16) {
+            func_ov000_021b90cc(texture);
+        }
+        func_ov000_021bb628(model, 0, 0, 0x96000, 0xe000);
+        func_ov000_021bb5c0(model, 0x96000, 0xe000);
+        func_ov000_021bb5d8(model, work->unkc9e0);
+        func_ov000_021bb6b4(model, 1);
+        func_0203abf4(model->unk54, 0x7fff);
+        obj->unk1588_16 = 1;
+        return 1;
+    default:
+        return 1;
+    }
+    return 0;
+}

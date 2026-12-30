@@ -1,0 +1,41 @@
+#include "game/irq_callback.h"
+
+#include "game/adpcm_state.h"
+
+void func_01ff8104(AdpcmState *state, const int *in, int count) {
+    int sample;
+    int index;
+    int word;
+    int diff;
+    int i;
+
+    sample = ((const AdpcmState *)in)->sample;
+    index = ((const AdpcmState *)in)->index;
+    in++;
+    for (i = 0; i < count; i++) {
+        if ((i & 7) == 0) {
+            word = *in++;
+        }
+        diff = data_027e0010[word & 7][index];
+        if (word & 8) {
+            sample -= diff;
+            if (sample < -0x8000) {
+                sample = -0x8000;
+            }
+        } else {
+            sample += diff;
+            if (sample > 0x7fff) {
+                sample = 0x7fff;
+            }
+        }
+        index += gDtcmStart[word & 0xf];
+        if (index < 0) {
+            index = 0;
+        } else if (index >= 89) {
+            index = 88;
+        }
+        word >>= 4;
+    }
+    state->sample = sample;
+    state->index = index;
+}

@@ -1,0 +1,69 @@
+#include "game/ov000_object.h"
+#include "game/ov011_shared.h"
+#include "game/ov000_shared.h"
+
+extern unsigned int func_ov000_021bacec(int index);
+typedef void (*DrawText)(TextState *text, const char *string, char *tiles, int x, int y, int size);
+
+extern void func_020011ec(TextState *text, const char *string, char *tiles, int x, int y, int size);
+extern Ov000Texture *func_ov000_021ba414(int, int, const char *, int, int, int, int, unsigned int, unsigned int, int, DrawText);
+extern int func_ov000_021b92ac(Ov000Texture *texture);
+extern Ov000Texture *func_ov000_021ba390(Ov000Object *model);
+extern void func_ov000_021ba008(Ov000Object *model, Ov000Texture *res);
+extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int height);
+extern void func_ov000_021bb5c0(Ov000Object *model, int width, int height);
+extern void func_ov000_021bb654(Ov000Object *model, int x, int y);
+extern void func_ov000_021b9fdc(Ov000Object *model);
+extern void *func_ov000_021b90b4(void *arg);
+
+int func_ov011_0226b3ec(int state) {
+    u32 i;
+    u32 j;
+    u32 k;
+    Ov000Texture *texture;
+    char *text;
+    int x;
+    int y;
+    Ov011_0227e0ac *item = data_ov011_0227e0ac;
+
+    switch (state) {
+    case 1:
+        for (j = 0; j < 5; j++) {
+            text = GameText_Get(j + 0x12b);
+            texture = func_ov000_021ba414(5, 1, text, 0x20, 2, 0xc, 4, func_ov000_021bacec(0), 0x2d28, 0x20, func_020011ec);
+            func_ov000_021b92ac(texture);
+            item->unkdc = texture;
+            item++;
+        }
+        break;
+    case 2:
+        for (i = 0; i < 5; i++) {
+            x = data_ov011_0227da00.unkc00_0;
+            y = data_ov011_0227da00.unkc00_8;
+            texture = func_ov000_021ba390(&item->unk0);
+            func_ov000_021ba008(&item->unk0, item->unkdc);
+            if (item->unke0_0) {
+                func_ov000_021b90cc(texture);
+            }
+            func_ov000_021bb628(&item->unk0, 0, 0, 0xa0000, 0x10000);
+            func_ov000_021bb5c0(&item->unk0, 0xa0000, 0x10000);
+            func_ov000_021bb654(&item->unk0, (x + 0x48) << 12, (y + 0x1e + i * 0x1a) << 12);
+            func_ov000_021bb6b4(&item->unk0, 1);
+            func_ov000_021bb5d8(&item->unk0, 7);
+            item->unke0_0 = 1;
+            item++;
+        }
+        return 1;
+    case 10:
+        for (k = 0; k < 5; k++, item++) {
+            texture = func_ov000_021ba390(&item->unk0);
+            func_ov000_021b9fdc(&item->unk0);
+            func_ov000_021b90b4(texture);
+            item->unke0_0 = 0;
+        }
+        return 1;
+    default:
+        return 1;
+    }
+    return 0;
+}

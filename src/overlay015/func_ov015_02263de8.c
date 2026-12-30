@@ -1,0 +1,111 @@
+#include "nitro/vec.h"
+#include "game/ov015_shared.h"
+
+struct SoundEntry;
+
+extern const Vec3 data_ov015_02269cd0;
+
+extern int VEC_Distance(Vec3 *a, Vec3 *b);
+extern void func_ov015_022648d4(int x, int y, int width, int height, Vec3 *out, int noMargin);
+struct MtxFx33;
+extern void func_ov000_021b9c94(struct MtxFx33 *m, int *v);
+extern u32 func_02019968(void);
+extern int func_020190d8(int id);
+extern void func_ov015_0226433c(int index, int resource, int value, Vec3 *scale, Vec3 *pos, const struct MtxFx33 *rotation);
+extern void func_ov015_022642d8(int index, Vec3 *scale, Vec3 *pos, const struct MtxFx33 *rotation);
+extern int func_ov015_02264b38(int id);
+extern void func_ov015_022643b4(int arg0, int x, int y);
+
+static inline void Vec3_Set(Vec3 *vec, int x, int y, int z) {
+    vec->x = x;
+    vec->y = y;
+    vec->z = z;
+}
+
+void func_ov015_02263de8(Ov015Entry *obj, Vec3 *src, int hidden) {
+    Ov015Work *work;
+    Vec3 scale = data_ov015_02269cd0;
+    Vec3 angle = {0, 0, 0};
+    Vec3 pos;
+    int rotation[9];
+    Vec3 cur;
+    Vec3 dir;
+    int timer;
+    int phase;
+    int speed;
+    int id;
+
+    timer = obj->unk1C_0;
+    phase = obj->unk1C_8;
+    work = &data_ov015_0226a4a8;
+    speed = 0x80 / (phase * 2);
+    id = obj->unk20;
+    if (timer == 0 && phase == 0) {
+        Sound_PlayEffect(0x4b, -1, 0, 1);
+    }
+    timer += 8;
+    if (timer > 0xff) {
+        timer = 0xff;
+    }
+    if (obj->unk18_0) {
+        Vec3_Set(&cur, obj->unk4, obj->unk8, 0);
+        if (VEC_Distance(&cur, &obj->unkC) > 0x5000) {
+            VEC_Subtract(&obj->unkC, &cur, &dir);
+            VEC_Normalize(&dir, &dir);
+            src->x = cur.x + dir.x * 5;
+            src->y = cur.y + dir.y * 5;
+            obj->unk4 = src->x;
+            obj->unk8 = src->y;
+        } else {
+            obj->unk4 = obj->unkC.x;
+            obj->unk8 = obj->unkC.y;
+            obj->unk18_0 = 0;
+            obj->unk18_1 = 1;
+        }
+    }
+    func_ov015_022648d4(src->x >> 12, src->y >> 12, 0x200, 0x200, &pos, 0);
+    if (phase < 4) {
+        if (phase == 0) {
+            pos.y = (speed * timer - timer * timer / 2) * 0xa000 / 0x2000 - 0x5000;
+            if (pos.y < 0 && timer > 0x80) {
+                timer = 0;
+                pos.y = 0;
+                phase++;
+            }
+        } else {
+            pos.y = (speed * timer - timer * timer / 2) * 0x5000 / 0x2000;
+            if (pos.y < 0 && timer >= speed) {
+                timer = 0;
+                pos.y = 0;
+                phase++;
+            }
+        }
+    } else {
+        pos.y = 0;
+    }
+    func_ov000_021b9c94((struct MtxFx33 *)rotation, &angle.x);
+    if (!hidden) {
+        if (func_02019968() && obj->unk21 == 0) {
+            int resource = 0;
+
+            switch (work->unk1494_0) {
+            case 0:
+                resource = 0x27;
+                break;
+            case 1:
+                resource = 0x1f;
+                break;
+            }
+            func_ov015_0226433c(0x12, resource, func_020190d8(id) << 12, &scale, &pos, (struct MtxFx33 *)rotation);
+        }
+        func_ov015_022642d8(3, &scale, &pos, (struct MtxFx33 *)rotation);
+        if (obj->unk21 == 0 && obj->unk1C_22 && obj->unk1C_21) {
+            if (obj->unk1C_23 == 0xff) {
+                obj->unk1C_23 = (u8)func_ov015_02264b38(id);
+            }
+            func_ov015_022643b4(obj->unk1C_23, (src->x - work->unk1448) >> 12, ((src->y - work->unk144C) >> 12) - 0x20);
+        }
+    }
+    obj->unk1C_0 = timer;
+    obj->unk1C_8 = phase;
+}

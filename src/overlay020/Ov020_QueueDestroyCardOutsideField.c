@@ -1,0 +1,163 @@
+#include "game/ov020_events.h"
+#include "game/ov020_slot_effects.h"
+#include "game/ov020_slot_stats.h"
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
+#include "game/ov020_turn_view.h"
+
+#define COPY_AT(card) ((card)->player + ((card)->index << 1))
+#define PLAYER_BIT(player) (((unsigned int)(player) << 31) & 0x80000000)
+
+extern int Ov020_CountActiveCards(int id);
+extern int Card_IsToken(int id);
+extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+extern void func_ov020_0222a378(int side, int count);
+extern int Card_IsMonster(int id);
+extern int Card_IsArchfiend(int id);
+extern int Card_IsFusion(int id);
+extern int Ov020_IsCardProhibited(int cardId, int copy);
+extern void func_ov020_021ddbbc(int player, int area, u16 cardId, int index);
+extern void func_ov020_02220e5c(int event, u32 details);
+
+void Ov020_QueueDestroyCardOutsideField(int player, int area, int unused,
+        const Ov020CardWord *card, int opposing) {
+    u16 id = card->id;
+    int skipGrave = Ov020_CountActiveCards(0x1332) > 0;
+    int pending;
+    int nonTokenToGrave = 0;
+    int destination;
+    int flags;
+    int allowed;
+    int i;
+
+    if (!skipGrave && Card_IsToken(id) == 0) {
+        nonTokenToGrave = 1;
+    }
+    {
+        Ov020PileDeparture event = {0};
+
+        pending = 0;
+        event.copy = COPY_AT(card);
+        event.player = player;
+        event.bit9 = 1;
+        event.sourcePlayer = player ^ opposing;
+        flags = 2;
+        if (skipGrave) {
+            destination = 0xf;
+        } else {
+            destination = 0xe;
+        }
+        event.destination = destination;
+        if (opposing) {
+            flags |= 1;
+        }
+        Ov020_QueueCommand((u16)((player ? 0x8000 : 0) | 0x30),
+                (u16)((u8)area | (event.copy << 8)), (u16)skipGrave, (u16)flags);
+        if (nonTokenToGrave) {
+            func_ov020_0222a378(card->player, 1);
+        }
+        switch (id) {
+        case 0x106d:
+            if (!skipGrave && opposing && area == 0xd) {
+                pending = 1;
+            }
+            break;
+        case 0x1793:
+        case 0x1794:
+        case 0x1799:
+            if (!skipGrave && opposing && area == 0xb && card->player == player) {
+                pending = 1;
+            }
+            break;
+        case 0x179a:
+            if (!skipGrave && area == 0xb) {
+                pending = 1;
+            }
+            break;
+        case 0x1653:
+        case 0x1655:
+            if (!skipGrave && opposing && card->player == player) {
+                pending = 1;
+            }
+            break;
+        case 0x1185:
+        case 0x12a2:
+        case 0x1309:
+        case 0x13e3:
+        case 0x14e9:
+        case 0x163f:
+        case 0x1687:
+        case 0x16f5:
+            if (!skipGrave) {
+                pending = 1;
+            }
+            break;
+        }
+        if (nonTokenToGrave && Card_IsMonster(id) && Card_IsArchfiend(id)) {
+            for (i = 0; i < 2; i++) {
+                if (Ov020_IsCardActiveAt(i, 10, 0x169f)) {
+                    func_ov020_021e04ec(PLAYER_BIT((u32)i) | 0x3c000000 |
+                            (((card->player != i) << 24) & 0x1000000) | 0x2a169f,
+                            (u16)(Ov020_GetSlot(i, 10)->card.player +
+                            (Ov020_GetSlot(i, 10)->card.index << 1)), event.raw);
+                }
+            }
+        }
+        if (nonTokenToGrave && Card_IsFusion(id)) {
+            for (i = 0; i < 2; i++) {
+                if (Ov020_IsCardActiveAt(i, 10, 0x187f)) {
+                    func_ov020_021e04ec(PLAYER_BIT((u32)i) | 0x3c000000 |
+                            (((card->player != i) << 24) & 0x1000000) | 0x2a187f,
+                            (u16)(Ov020_GetSlot(i, 10)->card.player +
+                            (Ov020_GetSlot(i, 10)->card.index << 1)), event.raw);
+                }
+            }
+        }
+        allowed = Ov020_IsCardProhibited(id, COPY_AT(card)) == 0;
+        switch (id) {
+        case 0x14a5:
+        case 0x16f9:
+            if (allowed && nonTokenToGrave) {
+                func_ov020_021ddbbc(card->player, 0xe, card->id, (u16)COPY_AT(card));
+                Ov020_QueueAddPlayerEffect(card->player, id, 1, (u16)COPY_AT(card));
+            }
+            break;
+        case 0x1466:
+            if (player == card->player && nonTokenToGrave && opposing) {
+                Ov020_QueueAddPlayerEffect(player, (u16)card->id, 1, (u16)COPY_AT(card));
+            }
+            break;
+        case 0x1522:
+            if (player == card->player && nonTokenToGrave && opposing) {
+                int turns;
+
+                if (card->player == data_ov020_0228204c.turnPlayer) {
+                    turns = (data_ov020_0228204c.phase != 0) << 1;
+                } else {
+                    turns = 1;
+                }
+                Ov020_QueueAddPlayerEffect(player, id, (u16)(1 | ((u8)(turns & 15) << 4)),
+                        (u16)COPY_AT(card));
+            }
+            break;
+        case 0x185c:
+            if (nonTokenToGrave) {
+                int turns;
+
+                if (card->player == data_ov020_0228204c.turnPlayer) {
+                    turns = (data_ov020_0228204c.phase != 0) << 1;
+                } else {
+                    turns = 1;
+                }
+                Ov020_QueueAddPlayerEffect(card->player, id,
+                        (u16)(1 | ((u8)(turns & 15) << 4)), (u16)COPY_AT(card));
+            }
+            break;
+        }
+        if (pending) {
+            func_ov020_021e04ec(PLAYER_BIT(card->player) | 0x3c4e0000 | (id & 0xffff),
+                    (u16)COPY_AT(card), event.raw);
+        }
+        func_ov020_02220e5c(0x1e, event.raw);
+    }
+}

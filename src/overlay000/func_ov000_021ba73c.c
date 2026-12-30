@@ -1,0 +1,30 @@
+#include <nnsys/fnd_heap.h>
+#include "game/main_shared.h"
+#include "game/ov000_shared.h"
+
+extern void func_02007320(void *p);
+
+int func_ov000_021ba73c(Ov000_0225a844 *node)
+{
+    Ov000_0225a844 **head = &data_ov000_0225a844;
+    Ov000_0225a844 *next = node->unkC;
+    Ov000_0225a844 *prev = node->unk8;
+
+    if (next != 0) {
+        if (prev != 0) {
+            next->unk8 = prev;
+            prev->unkC = next;
+        } else {
+            *head = next;
+            next->unk8 = 0;
+        }
+    } else {
+        if (prev != 0)
+            prev->unkC = 0;
+        else
+            *head = 0;
+    }
+    func_02007320(node);
+    NNS_FndFreeToExpHeap(data_02096f64.unk2c, node);
+    return 1;
+}

@@ -1,0 +1,35 @@
+#include "game/ov020_markers.h"
+#include "game/scene2d.h"
+#include "game/ov020_board.h"
+#include "game/background_load.h"
+
+extern const char data_ov020_0227ef0c[];
+extern void *func_02006d98(const char *path, int mode);
+extern void func_02006d70(void *arg0);
+
+void func_ov020_02267b04(Ov020BoardMarkers *self, int player, int area, int linkNumber) {
+    GraphicsLoadRequest load;
+    Ov020BoardLocation location;
+    void *file;
+    int linkCount = self->linkCount;
+
+    if (linkNumber - 1 != linkCount) {
+        return;
+    }
+    location.player = player;
+    location.area = area;
+    location.index = 0;
+    location.faceUp = 0;
+    location.battlePosition = 0;
+    self->links[self->linkCount++] = location;
+    self->linkTimer = 16;
+    file = func_02006d98(data_ov020_0227ef0c, 4);
+    func_0201bafc(&load);
+    load.file = file;
+    load.layer = 9;
+    load.tileOffset = 0x8f00;
+    load.paletteOffset = -1;
+    GraphicsLoad_Run(&load);
+    func_02006d70(file);
+    Sound_PlayEffect(0x36, -1, 0, 1);
+}

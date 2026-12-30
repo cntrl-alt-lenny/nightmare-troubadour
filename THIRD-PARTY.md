@@ -1,11 +1,13 @@
 # Third-party text
 
-The project's own work is under the [MIT licence](LICENSE). The files below contain text by others, and their
-own terms apply to that text. Each entry covers only what is named in it: no entry gives rights to the game, or
+The project's own work is under the [MIT licence](LICENSE). The table lists third-party text and a close
+comparison whose origin is uncertain. Each entry covers only what is named in it: no entry gives rights to the game, or
 to Nintendo's or any other library's code.
 
 | Source | Licence | Files |
 |---|---|---|
+| Sun Microsystems fdlibm, `s_frexp.c` and `s_scalbn.c` | Keep the [SunSoft notice](#fdlibm) in each file | `src/main/func_0205beac.c` and `src/main/func_0205bf6c.c`, respectively |
+| Five SHA-1 functions closely follow the [RFC 3174 sample code](https://www.rfc-editor.org/rfc/rfc3174#section-7). The source of the game's copy is unknown. | [RFC 3174 terms](#sha-1) for the sample code | Under `src/main/`, `func_0204fa98.c`, `func_0204f8f0.c`, `func_0204f9dc.c`, `func_0204f4a4.c` and `func_0204f5f0.c` |
 | [ninja](https://github.com/ninja-build/ninja), Google: `misc/ninja_syntax.py` | Apache-2.0 | `tools/ninja_syntax.py`, an older version |
 | [zeldaret/ph](https://github.com/zeldaret/ph) | CC0-1.0 | `tools/sha1.py`; parts of `tools/configure.py`, `tools/get_platform.py`, `tools/download_tool.py` |
 | [dtk-template](https://github.com/encounter/dtk-template) | CC0-1.0 | `tools/transform_dep.py` |
@@ -20,13 +22,58 @@ objdiff, and the commands and names that `dsd` and the build rules fix.
 
 They come from the GX Spirit Caller decompilation by the same owner, under the same MIT licence.
 
-## When C files arrive
+## Shared C code
 
-Code that both games share is taken over from that project. Some of it is based on published
-sources with terms of their own. Whoever adds such a file adds its line to the table above, and the
-notice its authors ask for, in the same change. Known from that project: fdlibm by Sun Microsystems
-(the notice must stay in the file), the MD5 reference code by RSA Data Security (notice and a
-sentence of attribution) and the Rijndael reference code (public domain).
+Some C files came from the same owner's GX Spirit Caller project. Keep each third-party notice
+with the code, including regional copies. Add any new source and its terms to the table.
+
+## fdlibm
+
+Both maths files carry this notice.
+
+```text
+Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+
+Developed at SunSoft, a Sun Microsystems, Inc. business.
+Permission to use, copy, modify, and distribute this
+software is freely granted, provided that this notice
+is preserved.
+```
+
+## SHA-1
+
+In table order, the functions correspond to `SHA1Reset`, `SHA1Input`, `SHA1Result`,
+`SHA1PadMessage` and `SHA1ProcessMessageBlock`. The game treats words 6 and 14 differently
+in the last function. The [Full Copyright Statement](https://www.rfc-editor.org/rfc/rfc3174)
+below covers the RFC and its sample code. We cannot establish which terms apply to the game's copy.
+
+```text
+Copyright (C) The Internet Society (2001). All Rights Reserved.
+
+This document and translations of it may be copied and furnished to
+others, and derivative works that comment on or otherwise explain it
+or assist in its implementation may be prepared, copied, published
+and distributed, in whole or in part, without restriction of any
+kind, provided that the above copyright notice and this paragraph are
+included on all such copies and derivative works. However, this
+document itself may not be modified in any way, such as by removing
+the copyright notice or references to the Internet Society or other
+Internet organizations, except as needed for the purpose of
+developing Internet standards in which case the procedures for
+copyrights defined in the Internet Standards process must be
+followed, or as required to translate it into languages other than
+English.
+
+The limited permissions granted above are perpetual and will not be
+revoked by the Internet Society or its successors or assigns.
+
+This document and the information contained herein is provided on an
+"AS IS" basis and THE INTERNET SOCIETY AND THE INTERNET ENGINEERING
+TASK FORCE DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING
+BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION
+HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF
+MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
+```
 
 ## Apache License 2.0
 

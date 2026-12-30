@@ -1,0 +1,44 @@
+#include "game/wh_messages.h"
+
+#include "game/wm_records.h"
+
+typedef int BOOL;
+
+enum {
+    WM_ERRCODE_SUCCESS,
+    WM_ERRCODE_FAILED,
+    WM_ERRCODE_OPERATING,
+    WM_ERRCODE_ILLEGAL_STATE,
+    WM_ERRCODE_FIFO_ERROR = 8,
+    WM_ERRCODE_TIMEOUT,
+    WM_ERRCODE_NO_ENTRY = 11,
+    WM_ERRCODE_OVER_MAX_ENTRY,
+    WM_ERRCODE_INVALID_POLLBITMAP,
+    WM_ERRCODE_SEND_FAILED = 15,
+    WH_ERRCODE_DISCONNECTED = 20,
+    WH_ERRCODE_PARENT_NOT_FOUND,
+    WH_ERRCODE_NO_RADIO,
+    ERROR_COUNT
+};
+
+typedef void (*TraceFunc)(const char *format, ...);
+
+extern TraceFunc gWhLog;
+
+#define LOG(args) if (gWhLog) gWhLog args
+
+BOOL WH_StateInEndParent(void);
+void Wh_Reset(void);
+
+void Wh_SetError(int code);
+
+void Wh_OnParentPacketsEnded(union WmEvent *event) {
+    if (event->head.error != WM_ERRCODE_SUCCESS) {
+        Wh_SetError(event->head.error);
+        Wh_Reset();
+        return;
+    }
+    if (WH_StateInEndParent()) return;
+    LOG((gWhEndParentFailedLog));
+    Wh_Reset();
+}

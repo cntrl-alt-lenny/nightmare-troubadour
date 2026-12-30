@@ -1,0 +1,7 @@
+#include "game/ov000_curve.h"
+
+typedef unsigned int u32;
+
+void func_ov000_021b6bd0(Ov000Curve *flags, u32 value) {
+    flags->active = value;
+}

@@ -1,0 +1,42 @@
+#include "game/ov020_chain_state.h"
+#include "game/ov020_event_detail.h"
+
+extern void func_ov020_021e0530(int queue, u32 trigger, int copy, u32 value);
+
+void func_ov020_021e0254(u32 trigger, int copy) {
+    Ov020Effect effect = {0};
+    u32 i;
+    u16 player, swapPlayer, category, slot;
+
+    player = (trigger & 0x80000000) >> 31;
+    swapPlayer = (trigger & 0x1000000) >> 24;
+    category = (trigger & 0xe00000) >> 21;
+    slot = (trigger & 0x1f0000) >> 16;
+    effect.player = player;
+    effect.swapPlayer = swapPlayer;
+    effect.category = category;
+    effect.id = trigger;
+    effect.slot = slot;
+    effect.copyFlags = (effect.copyFlags & ~0x1fe0) | ((copy & 0xff) << 5);
+    if (gOv020_Chain.eventCount != 0) {
+        for (i = 0; i < gOv020_Chain.eventCount; i++) {
+            effect.event = gOv020_Chain.events[i];
+            effect.value = gOv020_Chain.details[i];
+            if (func_ov020_0222b798(&effect, 0)) {
+                func_ov020_021e0530(0,
+                        (((unsigned int)effect.player << 31) & 0x80000000) | ((effect.event << 25) & 0x7e000000) |
+                                ((effect.swapPlayer << 24) & 0x1000000) |
+                                ((effect.category << 21) & 0xe00000) |
+                                ((effect.slot << 16) & 0x1f0000) | (effect.id & 0xffff),
+                        copy, gOv020_Chain_EventDetails[i].raw);
+                return;
+            }
+        }
+    } else if (func_ov020_0222b798(&effect, 0)) {
+        func_ov020_021e0530(0,
+                (((unsigned int)effect.player << 31) & 0x80000000) | ((effect.swapPlayer << 24) & 0x1000000) |
+                        ((effect.category << 21) & 0xe00000) | ((effect.slot << 16) & 0x1f0000) |
+                        (effect.id & 0xffff),
+                copy, 0);
+    }
+}

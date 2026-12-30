@@ -1,0 +1,92 @@
+#include "game/main_shared.h"
+#include "game/ov018_shared.h"
+#include "game/scene2d.h"
+#include "game/ov000_core.h"
+#include "game/sprite_cell.h"
+
+typedef struct {
+    u32 unk0_0 : 3;
+    u32 unk0_3 : 4;
+    u32 unk0_7 : 9;
+    u32 unk0_16 : 9;
+    u32 unk0_25 : 7;
+    u8 pad4[2];
+    u8 unk6;
+    u8 unk7;
+    u8 unk8;
+    u8 pad9[3];
+    u32 unkc_0 : 1;
+    u32 unkc_1 : 2;
+    u32 unkc_3 : 29;
+} Ov000Item;
+
+extern void G2d_ApplyCellFrame(CellAnimation *sprite, int frame);
+extern unsigned int NNS_G2dGetAnimCtrlCurrentFrame(AnimationControl *control);
+extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, unsigned short affine, int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode, int mosaic);
+
+int func_ov018_0225f4e0(Ov000Item *item)
+{
+    Ov018_022602c0 *state = &data_ov018_022602c0;
+    int arg8 = 0;
+    int arg9 = 0;
+    CellAnimation *sprite = data_ov018_02260380[item->unk6];
+    int frame = item->unk7;
+    int selected = 0;
+    int pos[2];
+
+    pos[0] = item->unk0_7 << 12;
+    pos[1] = item->unk0_16 << 12;
+    if (item->unk0_3 == 1) {
+        selected = 1;
+    }
+    if (item->unk7 != 0xff) {
+        G2d_ApplyCellFrame(sprite, frame);
+    } else {
+        int *active = &sprite->control.active;
+        int mode = item->unkc_1;
+        u32 current;
+
+        *active = 0;
+        if (func_ov000_021b6458((Ov000Button *)item)) {
+            mode = 1;
+        } else if (state->unk2c4_21 != item->unk8) {
+            CellAnimation_SetFrame(sprite, 0);
+        }
+        current = NNS_G2dGetAnimCtrlCurrentFrame(&sprite->control);
+        switch (mode) {
+        case 0:
+            break;
+        case 1:
+            if (current != 2) {
+                *active = 1;
+            } else {
+                mode = 0;
+            }
+            break;
+        case 2:
+            if (current != 0) {
+                *active = 1;
+            } else {
+                mode = 0;
+            }
+            break;
+        }
+        item->unkc_1 = mode;
+    }
+    if (item->unkc_0) {
+        arg8 = 0x4000;
+        arg9 = 0x200;
+    }
+    if (selected) {
+        pos[1] += 0x1000;
+    }
+    if (item->unk8 == 4) {
+        if (selected) {
+            CellAnimation_SetFrame(sprite, 5);
+        } else {
+            CellAnimation_SetFrame(sprite, 3);
+        }
+    }
+    func_0201c010(1, sprite->currentCell, pos, 0, 0, 0, 0x10, 1, arg8, arg9, 0, 0);
+    return 0;
+}

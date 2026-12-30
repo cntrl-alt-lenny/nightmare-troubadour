@@ -1,0 +1,14 @@
+#include "game/wireless_library.h"
+
+#include <nitro/wm.h>
+
+int WM_End(WmCallback callback) {
+    int r = WMi_CheckStateEx(1, 2);
+
+    if (r != 0) {
+        return r;
+    }
+    WMi_SetCallbackTable(2, callback);
+    r = WMi_SendCommand(2, 0);
+    return r == 0 ? 2 : r;
+}

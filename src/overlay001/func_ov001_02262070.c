@@ -1,0 +1,14 @@
+#include "game/ov000_object.h"
+#include "game/ov001_shared.h"
+#include "game/ov000_shared.h"
+
+void func_ov001_02262070(void) {
+    Ov001_022631e8 *work = &data_ov001_022631e8;
+    u32 i;
+
+    for (i = 0; i < 0x6e; i++) {
+        work->unk3f50[i].unke4 = 1;
+        func_ov000_021bb6b4((Ov000Object *)&work->unk3f50[i], 0);
+    }
+    work->unka364 = 0;
+}

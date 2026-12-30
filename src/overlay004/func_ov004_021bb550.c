@@ -1,0 +1,76 @@
+#include "game/card_files.h"
+#include <nitro/mi.h>
+#include "game/ov004_shared.h"
+#include "game/save.h"
+#include "game/ov000_core.h"
+#include "game/scene2d.h"
+
+extern u32 data_02093e54;
+extern u32 data_02067c84;
+extern CardFiles data_ov004_021bece8;
+
+extern void Screen_Reset(void);
+extern void GX_SetBankForLCDC(int banks);
+extern u32 func_02043820(void);
+extern void GX_SetBankForBG(int banks);
+extern void GX_SetBankForOBJ(int banks);
+extern void GX_SetBankForBGExtPltt(int banks);
+extern void GX_SetBankForOBJExtPltt(int banks);
+extern void GX_SetBankForTex(int banks);
+extern void GX_SetBankForTexPltt(int banks);
+extern void GX_SetBankForSubBG(int banks);
+extern void GX_SetBankForSubOBJ(int banks);
+extern void GX_SetGraphicsMode(u32 displayMode, u32 bgMode, u32 bg0Is3d);
+extern void GXS_SetGraphicsMode(unsigned int v);
+extern void GX_DispOn(void);
+extern void func_02005c1c(int mask);
+extern void Text_SetWidthModeForLanguage(int language);
+extern void func_02027d90(int language);
+extern void func_02026fd4(int unusedLanguage);
+extern int func_0201f308(void);
+extern int ScriptPlayer_SetOption(int option, int value);
+extern void func_0200ecf8(void);
+extern int func_02010240(int textureBanks, int paletteBanks, u32 compressedEnd, u32 compressedStart, u32 paletteStart);
+
+int func_ov004_021bb550(void) {
+    MI_CpuFillFast(MAIN_OAM, 0xc0, 0x400);
+    MI_CpuFillFast(SUB_OAM, 0xc0, 0x400);
+    MI_CpuClearFast(BG_PALETTE(0), 0x400);
+    MI_CpuClearFast(DB_BG_PALETTE(0), 0x400);
+    Screen_Reset();
+    GX_SetBankForLCDC(0x1ff);
+    MI_CpuClearFast(VRAM_LCDC, 0xa4000);
+    func_02043820();
+
+    GX_SetBankForBG(1);
+    GX_SetBankForOBJ(2);
+    GX_SetBankForBGExtPltt(0x40);
+    GX_SetBankForOBJExtPltt(0x20);
+    GX_SetBankForTex(0xc);
+    GX_SetBankForTexPltt(0x10);
+    GX_SetBankForSubBG(0x80);
+    GX_SetBankForSubOBJ(0x100);
+    REG_POWCNT1 |= 0x8000;
+    GX_SetGraphicsMode(1, 0, 1);
+    GXS_SetGraphicsMode(0);
+    REG_DISPCNT &= ~0x1f00;
+    GX_DispOn();
+    REG_DB_DISPCNT &= ~0x1f00;
+    REG_DB_DISPCNT |= 0x10000;
+    data_02093e54 = 1;
+    data_02067c84 = 0;
+    func_02005c1c(8);
+
+    Text_SetWidthModeForLanguage(gSave.language);
+    func_02027eb8(&data_ov004_021bece8);
+    func_02027d90(gSave.language);
+    func_02026fd4(gSave.language);
+    func_0201f308();
+    ScriptPlayer_SetOption(0, 1);
+    func_0200ecf8();
+    func_02010240(0xc, 0x10, 0x18000, 0, 0x3000);
+    func_ov004_021bd180(&data_ov004_021bed30);
+    func_ov004_021bdadc(&data_ov004_021beda4);
+    func_ov004_021bdcc8(&data_ov004_021bedd4);
+    return 1;
+}

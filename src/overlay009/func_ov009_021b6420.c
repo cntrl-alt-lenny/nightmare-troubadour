@@ -1,0 +1,12 @@
+#include "game/ov009_shared.h"
+
+extern int func_ov009_021b6794(void *self);
+
+int func_ov009_021b6420(void) {
+    int running = func_ov009_021b679c(&data_ov009_021b6954);
+
+    ScriptPlayer_Update();
+    func_ov009_021b6794(&data_ov009_021b6954);
+    ScriptPlayer_Draw();
+    return running == 0;
+}

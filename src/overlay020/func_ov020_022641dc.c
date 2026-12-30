@@ -1,0 +1,75 @@
+#include "game/scene2d.h"
+#include "game/background_load.h"
+#include "game/ov020_shared.h"
+
+#include "game/ov020_banner.h"
+
+extern const char *data_ov020_0227ed48[];
+extern const char data_ov020_0227ed60[];
+extern const char data_ov020_0227ed78[];
+extern const char data_ov020_0227ed90[];
+extern void func_ov020_02265370(void);
+extern void func_ov020_02264c24(Ov020Banner *banner);
+extern void func_ov020_02264694(Ov020Banner *banner);
+extern void Ov020_SetCardTextView(int view);
+extern int OS_SPrintf(char *dst, const char *format, ...);
+extern void *func_02006d98(const char *path, int mode);
+extern void func_02006d70(void *arg0);
+
+void func_ov020_022641dc(Ov020Banner *banner, int mode, int index) {
+    banner->mode = mode;
+    banner->index = index;
+    banner->step = 0;
+    switch (mode) {
+    case 1:
+        func_ov020_02265370();
+        return;
+    case 2:
+        func_ov020_02264c24(banner);
+        return;
+    case 3:
+        func_ov020_02264694(banner);
+        return;
+    case 4: {
+        char path[32];
+        GraphicsLoadRequest load;
+        void *file;
+
+        if (data_ov020_02282ac8.unkA4 != 0) {
+            Ov020_SetCardTextView(0);
+        }
+        OS_SPrintf(path, data_ov020_0227ed60, data_ov020_0227ed48[index]);
+        file = func_02006d98(path, 4);
+        func_0201bafc(&load);
+        load.file = file;
+        load.layer = 9;
+        load.tileOffset = 0x9f00;
+        load.paletteOffset = -1;
+        GraphicsLoad_Run(&load);
+        func_02006d70(file);
+        OS_SPrintf(path, data_ov020_0227ed78, data_ov020_0227ed48[index]);
+        file = func_02006d98(path, 4);
+        func_0201bafc(&load);
+        load.file = file;
+        load.layer = 4;
+        load.tileOffset = 0x5080;
+        load.paletteOffset = -1;
+        GraphicsLoad_Run(&load);
+        func_02006d70(file);
+        return;
+    }
+    case 5: {
+        GraphicsLoadRequest load;
+
+        func_0201bafc(&load);
+        load.file = func_02006d98(data_ov020_0227ed90, 4);
+        load.layer = 9;
+        load.tileOffset = 0x8f00;
+        load.paletteOffset = -1;
+        GraphicsLoad_Run(&load);
+        func_02006d70(load.file);
+        Sound_PlayEffect(0x61, -1, 0, 1);
+        return;
+    }
+    }
+}

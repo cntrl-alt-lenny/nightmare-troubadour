@@ -1,0 +1,5 @@
+#include "game/ov000_shared.h"
+
+int func_ov000_021c308c(void) {
+    return data_ov000_0225d1d4.unk3c_16;
+}

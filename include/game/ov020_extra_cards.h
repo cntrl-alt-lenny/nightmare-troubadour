@@ -1,0 +1,31 @@
+#ifndef GAME_OV020_EXTRA_CARDS_H_
+#define GAME_OV020_EXTRA_CARDS_H_
+
+/* Additional IDs for the duel display and results, from the English card table. */
+enum {
+    SKULL_SERVANT = 0xfbe,
+    FOREST = 0x10f0,
+    WASTELAND = 0x10f1,
+    MOUNTAIN = 0x10f2,
+    SOGEN = 0x10f3,
+    YAMI = 0x10f5,
+    SPARKS = 0x10fd,
+    CHORUS_OF_SANCTUARY = 0x1323,
+    GAIA_POWER = 0x1344,
+    UMIIRUKA = 0x1345,
+    MOLTEN_DESTRUCTION = 0x1346,
+    RISING_AIR_CURRENT = 0x1347,
+    LUMINOUS_SPARK = 0x1348,
+    MYSTIC_PLASMA_ZONE = 0x1349,
+    DNA_SURGERY = 0x1357,
+    SCROLL_OF_BEWITCHMENT = 0x145b,
+    FUSION_GATE = 0x149c,
+    ARRAY_OF_REVEALING_LIGHT = 0x14d1,
+    A_LEGENDARY_OCEAN = 0x150b,
+    NECROVALLEY = 0x159d,
+    DNA_TRANSPLANT = 0x171f,
+    THE_SANCTUARY_IN_THE_SKY = 0x175e,
+    CENTRIFUGAL_FIELD = 0x187f,
+};
+
+#endif /* GAME_OV020_EXTRA_CARDS_H_ */

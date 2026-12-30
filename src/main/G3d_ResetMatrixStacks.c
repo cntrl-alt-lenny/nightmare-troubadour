@@ -1,0 +1,26 @@
+#include "game/object3d.h"
+#include "game/dma.h"
+#include "game/display_load.h"
+#include "game/model_resources.h"
+
+typedef unsigned int u32;
+
+void G3d_ResetMatrixStacks(void)
+{
+    int a;
+    int b;
+    REG_GXSTAT |= 0x8000;
+    do {
+    } while (G3X_GetMtxStackLevelPV(&a) != 0);
+    do {
+    } while (G3X_GetMtxStackLevelPJ(&b) != 0);
+    REG_MTX_MODE = 3;
+    REG_MTX_IDENTITY = 0;
+    REG_MTX_MODE = 0;
+    if (b != 0) {
+        REG_MTX_POP = b;
+    }
+    REG_MTX_MODE = 2;
+    REG_MTX_POP = a;
+    REG_MTX_IDENTITY = 0;
+}

@@ -1,0 +1,140 @@
+#include "game/save.h"
+#include "game/shared_scene.h"
+#include "game/named_deck.h"
+#include "game/ov022_shared.h"
+#include "game/scene2d.h"
+
+/* The decks start at byte 4 in packet 6 and byte 2 in packet 0x11.
+ * Embedding NamedDeck changes stack alignment in the first and adds padding in the second. */
+typedef struct {
+    char unk0[sizeof(NamedDeck)];
+} UnkRequest;
+
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    UnkRequest unk4;
+} UnkPacket6;
+
+typedef struct {
+    u16 unk0;
+    UnkRequest unk2;
+} UnkPacket11;
+
+extern BOOL Wireless_IsConnected(void);
+extern int func_ov022_02262718(void);
+extern BOOL Wireless_IsBusy(void);
+extern void Wireless_SetActivity(int value);
+extern void func_ov022_0225f590(int arg0);
+extern void func_ov022_02262938(void);
+extern int func_ov022_02262be4(void);
+extern BOOL Wireless_IsParent(void);
+extern BOOL Wireless_Send(int channel, void *buffer, int size);
+extern int func_02007aa4(int group, int index, NamedDeck *request);
+extern void func_ov022_02262488(void);
+extern void func_ov022_0225effc(void);
+
+int func_ov022_02262158(void) {
+    Ov022_02267e44 *scene = &data_ov022_02267e44;
+
+    data_ov022_02268e44.unk190 = -1;
+    if (!Wireless_IsConnected()) {
+        scene->unk40 = 0;
+        scene->unk48 = 0;
+        scene->unk70 = 0;
+    } else if (!func_ov022_02262718() && !Wireless_IsBusy()) {
+        switch (scene->unk48) {
+        case 4:
+            Wireless_SetActivity(0);
+            if (scene->unk1f0) {
+                func_ov022_0225f590(0x18);
+                scene->unk48++;
+            }
+            break;
+        case 5:
+            func_ov022_02262938();
+            if (scene->unk1f4) {
+                scene->unk1f4++;
+            }
+            if (scene->unk1f8) {
+                scene->unk1f8++;
+            }
+            if (scene->unk1f4 > 30 && scene->unk1f8 > 30) {
+                if (func_ov022_02262be4()) {
+                    switch (scene->unk1fc) {
+                    case 0:
+                        Wireless_SetActivity(1);
+                        scene->unk40 = 2;
+                        scene->unk48 = 9;
+                        break;
+                    case 1:
+                        Wireless_SetActivity(2);
+                        scene->unk40 = 2;
+                        scene->unk48 = 9;
+                        break;
+                    case 2:
+                        Wireless_SetActivity(3);
+                        scene->unk40 = 3;
+                        scene->unk48 = 12;
+                        scene->unk11c4[0] = scene->unk11c4[1] = 0;
+                        break;
+                    case 3:
+                        Wireless_SetActivity(4);
+                        scene->unk40 = 7;
+                        scene->unk48 = 16;
+                        break;
+                    case 4:
+                        Wireless_SetActivity(5);
+                        scene->unk48 = 18;
+                        scene->unk64 = 0;
+                        break;
+                    }
+                } else {
+                    scene->unk1f4 = scene->unk1f8 = 0;
+                    func_ov022_0225f590(0x18);
+                    Sound_PlayEffect(0x42, -1, 0, 1);
+                }
+            }
+            break;
+        case 7:
+            scene->unk1fc = scene->unk200 = 1;
+            if (scene->unk1f0) {
+                if (Wireless_IsParent()) {
+                    UnkPacket6 packet;
+
+                    packet.unk0 = 6;
+                    packet.unk2 = gSave.nameLanguage;
+                    func_02012060(0, &packet.unk4);
+                    Wireless_Send(3, &packet, sizeof(packet));
+                }
+                func_ov022_0225f590(2);
+                scene->unk48++;
+            }
+            break;
+        case 17:
+            if (gSharedState.result >= 0) {
+                UnkPacket11 packet;
+
+                packet.unk0 = 0x11;
+                func_02007aa4(0, gSharedState.result, (NamedDeck *)&packet.unk2);
+                Wireless_Send(3, &packet, sizeof(packet));
+            } else {
+                u16 packet = 0x12;
+
+                Wireless_Send(3, &packet, sizeof(packet));
+            }
+            scene->unk48 = 4;
+            scene->unk1fc = scene->unk200 = 0;
+            scene->unk1f0 = 0;
+            scene->unk1f4 = scene->unk1f8 = 0;
+            break;
+        case 20:
+            scene->unk48 = 4;
+            scene->unk1f0 = 1;
+            break;
+        }
+    }
+    func_ov022_02262488();
+    func_ov022_0225effc();
+    return 0;
+}

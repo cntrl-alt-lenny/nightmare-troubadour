@@ -116,14 +116,16 @@ ESSENTIAL = (
     "npx --yes markdownlint-cli2@0.25.0",
     "python -m pytest -q tests",
     "python tools/check_ci_contract.py",
+    "python tools/check_home_paths.py",
     "python tools/check_delink_dupes.py && python tools/fix_delink_suffixes.py",
     """status=0
 for region in eur usa jpn; do
-  python tools/check_match_invariants.py --version "$region" || status=1
+  python tools/check_match_invariants.py --version "$region" --names-can-wait || status=1
 done
 exit $status""",
     "python tools/check_fake_matches.py",
     'python tools/check_call_mismatches.py --check --base "$BASE"',
+    "python tools/check_signatures.py --version eur",
     "python tools/cross_region_aliases.py --check",
     "python tools/check_open_relocs.py",
     'python tools/check_relocs_kept.py --base "$BASE"',

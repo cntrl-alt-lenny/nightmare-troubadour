@@ -9,9 +9,9 @@ checksum in tools/tool_hashes.json; a test says so when one is missing.
 from __future__ import annotations
 
 COMPILERS = {
-    ".c": "1.2/sp2p3",  # the default: functions end `pop {.., lr}; bx lr`. Provisional, still being measured.
-    ".cpp": "1.2/sp2p3",  # C++ on the default compiler
-    ".legacy.c": "1.2/sp2p3",  # the name this compiler had in Spirit Caller
+    ".c": "1.2/base",  # the default: functions end `pop {.., lr}; bx lr`. Evidence: docs/compiler-map.md
+    ".cpp": "1.2/base",  # C++ on the default compiler
+    ".legacy.c": "1.2/sp2p3",  # the oldest compiler Spirit Caller needed; no file here uses it
     ".legacy_sp3.c": "1.2/sp4",  # functions end `pop {.., pc}`, on `sub sp, #4`
     ".sp1p2.c": "2.0/sp1p2",
     ".thumb.c": "1.2/base",  # Thumb code, with `#pragma thumb on` in the file
@@ -33,6 +33,7 @@ CC_FLAGS = [
     "-RTTI off",            # Disable runtime type information
     "-interworking",        # Enable ARM/Thumb interworking
     "-w off",               # Disable warnings
+    "-requireprotos",       # A call without a prototype is an error
     "-sym on",              # Debug info, including line numbers
     "-gccinc",              # Interpret #include "..." and #include <...> equally
     "-nolink",              # Do not link

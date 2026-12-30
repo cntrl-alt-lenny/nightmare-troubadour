@@ -1,0 +1,33 @@
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
+
+extern int Ov020_FindInGrave(int player, int idx);
+extern int Ov020_FindFreeSpellZone(int player);
+extern void Ov020_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer, int slot, int faceUp,
+                                int battlePosition);
+extern void Ov020_QueueEquipLink(int player, u16 equip, u16 target);
+
+int Ov020_ResolveDarkNecrofear(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
+    int targetPlayer, targetSlot, zone;
+    int target;
+
+    if (Ov020_FindInGrave(effect->player, effect->copy) < 0) {
+        return 0;
+    }
+    if (Ov020_FindFreeSpellZone(effect->player) == -1) {
+        return 0;
+    }
+    if (Ov020_IsTargetStillThere(effect, 0, 0) != 0) {
+        target = Ov020_GetTargetSlot(effect, 0);
+        targetPlayer = (u8)target;
+        targetSlot = (u8)((u16)target >> 8);
+        if (targetPlayer != effect->player && Ov020_GetSlot(targetPlayer, targetSlot)->card.id != 0 &&
+            Ov020_GetSlot(targetPlayer, targetSlot)->faceUp != 0) {
+            zone = Ov020_FindFreeSpellZone(effect->player);
+            Ov020_QueueMoveCopyToSlot(effect->player, 0xe, effect->copy, effect->player, zone, 1, 0);
+            Ov020_QueueEquipLink(effect->player, (u16)((u8)effect->player | ((u8)zone << 8)),
+                                (u16)((u8)targetPlayer | ((u8)targetSlot << 8)));
+        }
+    }
+    return 0;
+}

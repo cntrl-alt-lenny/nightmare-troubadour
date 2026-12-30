@@ -1,0 +1,30 @@
+#include "game/ov020_player.h"
+#include "game/ov020_turn_view.h"
+
+extern void Ov020_QueueSetSlotCounter(int player, int slot, int value);
+extern void func_ov020_021ddc08(int player, u16 a, int b);
+extern void Ov020_QueueLoseLifePointsByEffect(int player, int amount, int byOpponent, u16 cardId);
+
+int func_ov020_0222a81c(void) {
+    int changed = 0;
+    int pass, player, slot;
+    int id;
+
+    for (pass = 0; pass < 2; pass++) {
+        player = data_ov020_0228204c.turnPlayer ^ pass;
+        for (slot = 5; slot < 10; slot++) {
+            id = Ov020_GetSlot(player, slot)->card.id;
+            if (id == 0x1306 && Ov020_GetSlot(player, slot)->counter != 0) {
+                Ov020_QueueSetSlotCounter(player, slot, 0);
+                if (~((Ov020_GetSlot(player, slot)->flags >> 1) & 1) &
+                        (Ov020_GetSlot(player, slot)->faceUp &
+                         ~((Ov020_GetSlot(player, slot)->flags >> 5) & 1))) {
+                    func_ov020_021ddc08(player, id, slot);
+                    Ov020_QueueLoseLifePointsByEffect(1 - player, Ov020_GetSlot(player, slot)->counter * 500, 1, 0x1306);
+                    changed = 1;
+                }
+            }
+        }
+    }
+    return changed;
+}

@@ -437,6 +437,14 @@ class TestCheckersDecideTheVerdict(unittest.TestCase):
             self.assertIn([gate3.PY, "tools/check_call_mismatches.py", "--check", "--version", "usa"], calls)
             self.assertIn(f"call-mismatches check did not pass (exit {failure})", output)
 
+    def test_signature_findings_fail_the_gate_and_only_eur_has_the_table(self):
+        code, output, calls = self._gate({"signatures": 1}, scope="usa")
+        self.assertEqual(code, 1, output)
+        signature = [c[2:] for c in calls if c[1:2] == ["tools/check_signatures.py"]]
+        self.assertEqual(signature, [["--version", "eur"]])
+        _, _, calls = self._gate({}, scope="eur")
+        self.assertIn([gate3.PY, "tools/check_signatures.py", "--version", "eur", "--table"], calls)
+
     def test_a_checker_with_no_verdict_is_infrastructure_not_a_pass(self):
         code, output, _ = self._gate({"references": 2})
         self.assertEqual(code, 2)

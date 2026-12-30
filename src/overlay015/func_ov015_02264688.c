@@ -1,0 +1,18 @@
+#include "game/ov000_shared.h"
+#include "game/ov015_shared.h"
+
+int func_ov015_02264688(int *x, int *y) {
+    Ov015Work *work = &data_ov015_0226a4a8;
+
+    if (*x < data_ov015_0226b4a8.unk448) {
+        *x = work->unk1448;
+    } else if (*x > work->unk1448 + 0xff000) {
+        *x = work->unk1448 + 0xff000;
+    }
+    if (*y < work->unk144C) {
+        *y = work->unk144C;
+    } else if (*y > work->unk144C + 0xbf000) {
+        *y = work->unk144C + 0xbf000;
+    }
+    return 0;
+}

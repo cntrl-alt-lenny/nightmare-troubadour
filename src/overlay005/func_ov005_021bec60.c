@@ -1,0 +1,32 @@
+#include "game/ov005_shared.h"
+#include "game/script_player.h"
+
+extern int data_ov005_021c0a30[];
+extern const char data_ov005_021c07d8[];
+extern int func_020274c8(int cardId);
+extern int sprintf(char *dst, const char *fmt, ...);
+
+int func_ov005_021bec60(Ov005_021c0a94 *self) {
+    void *object;
+    int rest;
+    int index;
+
+    if (self->unk8 >= 0x120) {
+        index = (self->unk8 - 0x120) / 50;
+        rest = (self->unk8 - 0x120) % 50;
+        if (index >= 0 && index < 5 && rest == 0) {
+            object = Script_FindObject(self->script, 5, index + 2);
+            ScriptObject_SetValue(object, 0, ScriptObject_GetValueThunk(object, 0) | 1);
+            self->unkb0 = index;
+            self->unkb4 = data_ov005_021c0a30[self->unkb0];
+            if (func_020274c8(self->unkb4) == 0) {
+                object = Script_FindObject(self->script, 5, index + 7);
+                ScriptObject_SetValue(object, 0, ScriptObject_GetValueThunk(object, 0) | 1);
+            }
+            sprintf(self->unkc[index], data_ov005_021c07d8, self->unkb4);
+            func_ov005_021be974(self);
+            func_ov005_021be5d8(self);
+        }
+    }
+    return 1;
+}

@@ -1,0 +1,34 @@
+#include "game/ov020_battle.h"
+#include "game/ov020_command.h"
+
+extern int func_ov020_021bcfa0(int player, int slot, int sourceId);
+extern void func_ov020_021bd774(int player, int slot, int kindAndParameter, int pair, int value);
+extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
+extern int Ov020_IsScreenCommandBusy(int kind);
+
+void Ov020_CommandAttackMonster(void) {
+    int player = (gOv020_CommandQueue.current.p & 0x8000) ? 1 : 0;
+    int slot = gOv020_CommandQueue.current.a;
+    int targetSlot = gOv020_CommandQueue.current.b;
+    int targetPlayer = gOv020_CommandQueue.current.c;
+
+    if (gOv020_CommandQueue.step == 0) {
+        gOv020_Battle.direct = 0;
+        gOv020_Battle.player = player;
+        gOv020_Battle.other = targetPlayer;
+        gOv020_Battle.slot = slot;
+        gOv020_Battle.otherSlot = targetSlot;
+        gOv020_Battle.revealedId = 0;
+        if (Ov020_GetSlot(targetPlayer, targetSlot)->faceUp == 0 &&
+                Ov020_GetSlot(targetPlayer, targetSlot)->battlePosition != 0) {
+            if (func_ov020_021bcfa0(player, slot, 0x1846) != 0) {
+                func_ov020_021bd774(player, 0xb, 4, 0x1846, 0);
+            }
+        }
+        Ov020_StartScreenCommand(0xb, slot, targetPlayer, targetSlot);
+        gOv020_CommandQueue.step++;
+    }
+    if (Ov020_IsScreenCommandBusy(0xb) == 0) {
+        gOv020_CommandQueue.active = 0;
+    }
+}

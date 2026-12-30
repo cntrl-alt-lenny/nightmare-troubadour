@@ -1,0 +1,54 @@
+#include "game/ov020_view.h"
+#include "game/ov020_board.h"
+
+typedef struct {
+    char pad0[0xbbc];
+    int mode;
+    int argument;
+    int unkbc4;
+    int step;
+    int timer;
+    Ov020BoardLocation selected;
+    char padbd2[0xbe4 - 0xbd2];
+    Ov020EffectPoint position;
+    char padbf0[0xc24 - 0xbf0];
+    int recovery;
+} Ov020Animation;
+
+static inline int contains(int id) {
+    int i;
+    Ov020SpriteEffect *p = data_ov020_02284280.slots;
+
+    for (i = 0; i < 16; i++, p++) {
+        if (p->script && p->effectId == id) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+int func_ov020_02271474(Ov020Animation *self) {
+    switch (self->step) {
+    case 0: {
+        Ov020BoardLocation selection = self->selected;
+        Ov020BoardCard *card = Ov020_FetchBoardCardEntry(&data_ov020_02282ec4.entries, selection.player, selection.area, selection.index);
+
+        func_ov020_022761e8(data_ov020_02284280.slots, 0x1c, card->location.battlePosition, &self->position, 0);
+        self->step = 1;
+        self->timer = 0;
+        break;
+    }
+    case 1:
+        if (!contains(0x1c)) {
+            self->step = 2;
+            self->timer = 0;
+        }
+        break;
+    case 2:
+        self->recovery = 12;
+        self->mode = 0;
+        return 0;
+    }
+    self->timer += 1;
+    return 1;
+}

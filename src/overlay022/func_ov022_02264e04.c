@@ -1,0 +1,135 @@
+#include "game/ov022_shared.h"
+#include "game/shared_scene.h"
+#include "game/model_globals.h"
+#include "game/save.h"
+#include <nitro/mi.h>
+#include "game/scene2d.h"
+#include <nitro/vec.h>
+#include "game/model_matrices.h"
+#include "game/angle_tables.h"
+#include "game/ov000_core.h"
+
+typedef struct TextState TextState;
+struct SoundEntry;
+
+extern TextState data_02093df0;
+extern const Vec3 data_ov022_02267ce0;
+extern const Vec3 data_ov022_02267cd4;
+extern unsigned int Touch_IsPressed(void);
+extern void func_ov022_02267528(int card);
+extern void Text_InitArea(TextState *text, int width, int height);
+extern void *Layer_GetTiles(int layer);
+extern char *GameText_Get(int id);
+extern char *Card_GetName(int id);
+extern int OS_SPrintf(char *dst, const char *format, ...);
+extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
+extern u16 *Layer_GetMap(int layer);
+extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
+extern void func_02027538(int arg0, int arg1);
+extern int func_02000b40(TextState *text);
+extern void func_ov022_022674e0(void);
+extern void func_ov022_0226731c(int arg0);
+struct MtxFx33;
+extern void MTX_Identity33_(struct MtxFx33 *dst);
+extern void func_02037754(const Vec3 *src);
+extern void func_0203777c(const Vec3 *src);
+extern void NNS_G3dGlbFlushP(void);
+extern void func_0203a024(G3dRenderObj *obj);
+extern void SpriteList_Send(int list);
+extern void SpriteList_Clear(int list);
+extern void NNS_G3dGeFlushBuffer(void);
+extern void G2x_SetBlendAlpha_(volatile unsigned short *reg, int planes1, int planes2, int weight1, int weight2);
+extern void GXx_SetMasterBrightness_(unsigned short *reg, int brightness);
+
+int func_ov022_02264e04(void) {
+    char text[256];
+    int light;
+    Ov022_02267e44 *scene = &data_ov022_02267e44;
+    int count = gSharedState.newCards;
+    int card = data_02094e60.card;
+    int done = 0;
+    int width;
+
+    if (scene->unk4c > 0) {
+        scene->unk4c--;
+    }
+    if (scene->unk0 >= 0x40 && (Touch_IsPressed() || (data_02094c60.unk44 & 1))) {
+        u32 planes;
+
+        done = 1;
+        planes = (REG_DB_DISPCNT & 0x1f00) >> 8;
+        REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | ((planes & ~2) << 8);
+    }
+    if (scene->unk0 < 0x20) {
+        light = scene->unk0 - 0x14;
+        if (light < 0) {
+            light = 0;
+        }
+        func_ov022_02267528(1);
+    } else {
+        light = 12;
+        func_ov022_02267528(data_02094e60.card);
+    }
+    if (scene->unk0 == 0x20) {
+        char *tiles;
+
+        Text_InitArea(&data_02093df0, 26, 7);
+        tiles = (char *)Layer_GetTiles(6) + 0x20;
+        if (gSave.language) {
+            char *format = GameText_Get(0xd8);
+            char *name = Card_GetName(card);
+
+            OS_SPrintf(text, format, count, name);
+        } else {
+            char *format = GameText_Get(0xd8);
+            char *name = Card_GetName(card);
+
+            OS_SPrintf(text, format, name, count);
+        }
+        Text_DrawWithOutline(&data_02093df0, text, tiles, 1, 1, 12);
+        Text_WriteMap(&data_02093df0, Layer_GetMap(6) + 0x123, 1, 0);
+        func_02027538(card, count);
+        gSharedState.newCards = 0;
+        Sound_PlayEffect(0x6a, -1, 0, 1);
+    }
+    func_02000b40(&data_02093df0);
+    func_ov022_022674e0();
+    width = scene->unk0 - 0x20;
+    if (width < 0) {
+        width = -width;
+    }
+    if (width > 0x20) {
+        width = 0x20;
+    }
+    func_ov022_0226731c(gSinCosTable[((width << 9) >> 4) * 2]);
+    {
+        Vec3 scale = data_ov022_02267ce0;
+        Vec3 position = data_ov022_02267cd4;
+        int rotation[9];
+
+        MTX_Identity33_((struct MtxFx33 *)rotation);
+        MI_Copy36B(rotation, &gG3dGlobal_ModelRotation);
+        gG3dGlobal.flags &= ~0xa4;
+        func_02037754(&scale);
+        func_0203777c(&position);
+        NNS_G3dGlbFlushP();
+        func_0203a024(&data_ov022_0226aaa0);
+    }
+    if (scene->unk0 > 0x20 && done == 0) {
+        func_ov022_0225f3e4(&scene->unk2B40, 2, 0xdc, 0x64, 0, (scene->unk0 & 0x10) ? 0 : 1);
+    }
+    scene->unk0++;
+    SpriteList_Send(1);
+    SpriteList_Send(2);
+    SpriteList_Clear(1);
+    SpriteList_Clear(2);
+    NNS_G3dGlbFlushP();
+    NNS_G3dGeFlushBuffer();
+    REG_SWAP_BUFFERS = 0;
+    G2x_SetBlendAlpha_(&REG_BLDCNT, 1, 0x3f, 16, 0);
+    REG_DB_BG2OFS = ((12 - light) << 18) & 0x1ff0000;
+    G2x_SetBlendAlpha_(&REG_DB_BLDCNT, 4, 0x3f, light, 16 - light);
+    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -scene->unk4c);
+    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -scene->unk4c);
+    return done;
+}

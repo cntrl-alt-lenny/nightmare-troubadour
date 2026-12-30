@@ -1,0 +1,23 @@
+#include "game/main_shared.h"
+#include "game/ov003_shared.h"
+#include "game/ov000_core.h"
+
+extern char data_ov003_021ba710[];
+extern u32 data_02067c84;
+extern u32 data_02093e54;
+extern void func_0200b2dc(void);
+extern int func_ov003_021b6e80(void *self);
+extern void func_0200aec4(void);
+
+int func_ov003_021b6420(void) {
+    func_ov003_021b6e88((Ov003_021b6be8 *)data_ov003_021ba710);
+    func_ov003_021b7c5c((Ov003_021bb224 *)&data_ov003_021bb224);
+    ScriptPlayer_Update();
+    func_0200b2dc();
+    func_ov003_021b6e80(data_ov003_021ba710);
+    func_ov003_021b7c10(&data_ov003_021bb224);
+    ScriptPlayer_Draw();
+    func_0200aec4();
+    REG_SWAP_BUFFERS = (data_02067c84 << 1) | data_02093e54;
+    return data_02094c60.unk44 & 8;
+}
