@@ -444,7 +444,7 @@ def run_tests(invariants: bool) -> bool:
 
 
 def run_checkers(regions: list[str], *, source_lint: bool) -> dict[str, int]:
-    """Run the reference, fake-match and call checks; return name -> exit code.
+    """Run the reference, fake-match, call and signature checks; return name -> exit code.
 
     The reference check needs the built regions. The lint always reads the
     source and, with built regions, the built objects too. Exit 0 is a pass,
@@ -457,6 +457,9 @@ def run_checkers(regions: list[str], *, source_lint: bool) -> dict[str, int]:
     if source_lint:
         commands["fake-matches"] = ["tools/check_fake_matches.py", *versions]
         commands["call-mismatches"] = ["tools/check_call_mismatches.py", "--check", *versions]
+        commands["signatures"] = ["tools/check_signatures.py", "--version", "eur"]
+    if "eur" in regions:
+        commands["signature-table"] = ["tools/check_signatures.py", "--version", "eur", "--table"]
 
     def one(name: str) -> int:
         with _SLOTS:

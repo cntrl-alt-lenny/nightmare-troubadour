@@ -124,6 +124,7 @@ done
 exit $status""",
     "python tools/check_fake_matches.py",
     'python tools/check_call_mismatches.py --check --base "$BASE"',
+    "python tools/check_signatures.py --version eur",
     "python tools/cross_region_aliases.py --check",
     "python tools/check_open_relocs.py",
     'python tools/check_relocs_kept.py --base "$BASE"',

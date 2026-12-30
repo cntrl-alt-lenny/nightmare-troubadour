@@ -115,6 +115,9 @@ The same bytes are necessary, not enough. So the gate also demands:
   declarations (number or type of the parameters, an empty list, a pointer against a number) do not
   fail it: only `--list` shows them. It does not see calls through pointers or inside macros, or
   functions that have no C definition here; the start of the tool lists the rest.
+- **Declarations that fit** (`check_signatures.py`): number of arguments, results and addresses as the
+  original European code shows them in `config/eur/signatures.tsv`. The gate also checks that table
+  against the game.
 
 The first two have a list of tolerated findings, a baseline: `tools/reference_baseline.txt` and
 `tools/fake_match_baseline.txt`. Both are empty now and may only shrink. `--prune-baseline` removes

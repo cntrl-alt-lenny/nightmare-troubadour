@@ -71,6 +71,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: python tools/check_call_mismatches.py --check --base "$BASE"
 
+      - name: Declarations fit the original code
+        if: ${{ !cancelled() }}
+        run: python tools/check_signatures.py --version eur
+
       - name: Generated list of ambiguous addresses is current
         if: ${{ !cancelled() }}
         run: python tools/cross_region_aliases.py --check
