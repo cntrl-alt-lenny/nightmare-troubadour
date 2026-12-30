@@ -16,6 +16,18 @@ src/overlay015/func_ov015_0225e328.c:
     complete
     .text start:0x0225e328 end:0x0225e394
 
+src/overlay015/func_ov015_0225ffd8.c:
+    complete
+    .text start:0x0225ffd8 end:0x0226005c
+
+src/overlay015/func_ov015_0226029c.c:
+    complete
+    .text start:0x0226029c end:0x02260390
+
+src/overlay015/func_ov015_02260390.c:
+    complete
+    .text start:0x02260390 end:0x02260418
+
 src/overlay015/func_ov015_02260418.c:
     complete
     .text start:0x02260418 end:0x02260488
@@ -56,6 +68,10 @@ src/overlay015/func_ov015_02260cd0.c:
     complete
     .text start:0x02260cd0 end:0x02260d20
 
+src/overlay015/func_ov015_02261130.c:
+    complete
+    .text start:0x02261130 end:0x022611e4
+
 src/overlay015/func_ov015_02261200.c:
     complete
     .text start:0x02261200 end:0x02261264
@@ -68,9 +84,17 @@ src/overlay015/func_ov015_02261580.c:
     complete
     .text start:0x02261580 end:0x0226159c
 
+src/overlay015/func_ov015_022615ac.c:
+    complete
+    .text start:0x022615ac end:0x0226166c
+
 src/overlay015/func_ov015_0226166c.c:
     complete
     .text start:0x0226166c end:0x02261680
+
+src/overlay015/func_ov015_02261680.c:
+    complete
+    .text start:0x02261680 end:0x0226171c
 
 src/overlay015/func_ov015_0226171c.c:
     complete
@@ -84,13 +108,33 @@ src/overlay015/func_ov015_02261764.c:
     complete
     .text start:0x02261764 end:0x022617e4
 
+src/overlay015/func_ov015_02261968.c:
+    complete
+    .text start:0x02261968 end:0x02261a1c
+
 src/overlay015/func_ov015_02261a1c.c:
     complete
     .text start:0x02261a1c end:0x02261a34
 
+src/overlay015/func_ov015_02261a34.c:
+    complete
+    .text start:0x02261a34 end:0x02261abc
+
 src/overlay015/func_ov015_02261abc.c:
     complete
     .text start:0x02261abc end:0x02261b18
+
+src/overlay015/func_ov015_02262474.c:
+    complete
+    .text start:0x02262474 end:0x02262528
+
+src/overlay015/func_ov015_02262528.c:
+    complete
+    .text start:0x02262528 end:0x022625c0
+
+src/overlay015/func_ov015_022629c4.c:
+    complete
+    .text start:0x022629c4 end:0x02262a6c
 
 src/overlay015/func_ov015_02262a6c.c:
     complete
@@ -111,6 +155,18 @@ src/overlay015/func_ov015_022642d8.c:
 src/overlay015/func_ov015_0226433c.c:
     complete
     .text start:0x0226433c end:0x022643b4
+
+src/overlay015/func_ov015_022643b4.c:
+    complete
+    .text start:0x022643b4 end:0x02264470
+
+src/overlay015/func_ov015_02264470.c:
+    complete
+    .text start:0x02264470 end:0x02264538
+
+src/overlay015/func_ov015_02264538.c:
+    complete
+    .text start:0x02264538 end:0x02264634
 
 src/overlay015/func_ov015_02264634.c:
     complete
@@ -172,6 +228,10 @@ src/overlay015/func_ov015_02264dec.c:
     complete
     .text start:0x02264dec end:0x02264e38
 
+src/overlay015/func_ov015_0226509c.c:
+    complete
+    .text start:0x0226509c end:0x02265148
+
 src/overlay015/func_ov015_02265148.c:
     complete
     .text start:0x02265148 end:0x0226517c
@@ -196,10 +256,46 @@ src/overlay015/func_ov015_022658d0.c:
     complete
     .text start:0x022658d0 end:0x022658f0
 
+src/overlay015/func_ov015_02265fd0.c:
+    complete
+    .text start:0x02265fd0 end:0x022660b8
+
+src/overlay015/func_ov015_022660b8.c:
+    complete
+    .text start:0x022660b8 end:0x02266148
+
+src/overlay015/func_ov015_02266284.c:
+    complete
+    .text start:0x02266284 end:0x02266328
+
 src/overlay015/func_ov015_02266328.c:
     complete
     .text start:0x02266328 end:0x02266344
 
+src/overlay015/func_ov015_02266344.c:
+    complete
+    .text start:0x02266344 end:0x022663f0
+
 src/overlay015/func_ov015_02266420.c:
     complete
     .text start:0x02266420 end:0x02266480
+
+src/overlay015/func_ov015_02266480.c:
+    complete
+    .text start:0x02266480 end:0x02266508
+
+src/overlay015/func_ov015_022673dc.c:
+    complete
+    .text start:0x022673dc end:0x02267460
+
+src/overlay015/func_ov015_02267460.c:
+    complete
+    .text start:0x02267460 end:0x02267654
+
+src/overlay015/func_ov015_0226947c.c:
+    complete
+    .text start:0x0226947c end:0x02269524
+
+src/overlay015/func_ov015_02269668.c:
+    complete
+    .text start:0x02269668 end:0x0226975c

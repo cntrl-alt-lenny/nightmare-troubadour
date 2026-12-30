@@ -1,6 +1,10 @@
     .text       start:0x01ff8000 end:0x01ff889c kind:code align:32
     .bss        start:0x01ff88a0 end:0x01ff88a0 kind:bss align:32
 
+src/itcm/func_01ff8000.c:
+    complete
+    .text start:0x01ff8000 end:0x01ff8104
+
 src/main/itcm/OSi_ReadCardRom32.c:
     complete
     .text start:0x01ff8444 end:0x01ff8574

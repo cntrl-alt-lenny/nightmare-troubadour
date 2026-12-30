@@ -1,0 +1,39 @@
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+typedef struct {
+    u16 id;
+    u16 player : 1;
+    u16 slot : 5;
+    u16 event : 6;
+    u16 unk2_12 : 4;
+    u16 unk4_0 : 5;
+    u16 copy : 8;
+    u16 unk4_13 : 3;
+} Ov020Effect;
+
+typedef struct {
+    u8 pad0[0x414];
+    u32 unk414[(0x7cc - 0x414) / 4];
+} UnkPlayer;
+
+extern UnkPlayer data_ov020_0228104c[];
+extern int Ov020_CanActivateBattleLossOrStandbyRevival(Ov020Effect *effect, Ov020Effect *previous);
+extern int func_ov020_021bdd4c(int player, int idx);
+extern void func_ov020_02241118(int player, u32 *card, int unk2, int unk3, int unk4);
+
+int Ov020_ResolveRevivalJam(Ov020Effect *effect, Ov020Effect *previous) {
+    int index;
+
+    if (effect->event != 2) {
+        return 0;
+    }
+    if (Ov020_CanActivateBattleLossOrStandbyRevival(effect, previous) == 0) {
+        return 0;
+    }
+    index = func_ov020_021bdd4c(effect->player, effect->copy);
+    func_ov020_02241118(effect->player, &data_ov020_0228104c[effect->player & 1].unk414[index], 1,
+            1, 0x20);
+    return 0;
+}

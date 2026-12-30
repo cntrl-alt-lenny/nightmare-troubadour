@@ -5,6 +5,10 @@
     .data       start:0x021bf960 end:0x021bfbe0 kind:data align:32
     .bss        start:0x021bfbe0 end:0x021c0900 kind:bss align:32
 
+src/overlay010/func_ov010_021bb3e0.c:
+    complete
+    .text start:0x021bb3e0 end:0x021bb490
+
 src/overlay010/func_ov010_021bb490.c:
     complete
     .text start:0x021bb490 end:0x021bb4e4
@@ -13,9 +17,21 @@ src/overlay010/func_ov010_021bb77c.c:
     complete
     .text start:0x021bb77c end:0x021bb7cc
 
+src/overlay010/func_ov010_021bb7cc.c:
+    complete
+    .text start:0x021bb7cc end:0x021bb89c
+
+src/overlay010/func_ov010_021bc00c.c:
+    complete
+    .text start:0x021bc00c end:0x021bc0f0
+
 src/overlay010/func_ov010_021bc0f0.c:
     complete
     .text start:0x021bc0f0 end:0x021bc170
+
+src/overlay010/func_ov010_021bc170.c:
+    complete
+    .text start:0x021bc170 end:0x021bc238
 
 src/overlay010/func_ov010_021bc54c.c:
     complete
@@ -52,6 +68,10 @@ src/overlay010/func_ov010_021beb18.c:
 src/overlay010/func_ov010_021beb2c.c:
     complete
     .text start:0x021beb2c end:0x021beb34
+
+src/overlay010/func_ov010_021beb34.c:
+    complete
+    .text start:0x021beb34 end:0x021bebe4
 
 src/overlay010/func_ov010_021bebe4.c:
     complete

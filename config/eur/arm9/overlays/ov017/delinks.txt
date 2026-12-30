@@ -11,6 +11,14 @@ src/overlay017/func_ov017_0225e320.c:
     complete
     .text start:0x0225e320 end:0x0225e38c
 
+src/overlay017/func_ov017_0225ed18.c:
+    complete
+    .text start:0x0225ed18 end:0x0225ed9c
+
+src/overlay017/func_ov017_0225ed9c.c:
+    complete
+    .text start:0x0225ed9c end:0x0225ef90
+
 src/overlay017/func_ov017_02260240.c:
     complete
     .text start:0x02260240 end:0x0226025c

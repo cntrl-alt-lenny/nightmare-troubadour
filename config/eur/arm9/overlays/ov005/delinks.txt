@@ -5,6 +5,10 @@
     .data       start:0x021c0300 end:0x021c0820 kind:data align:32
     .bss        start:0x021c0820 end:0x021c0f80 kind:bss align:32
 
+src/overlay005/func_ov005_021bb3e0.c:
+    complete
+    .text start:0x021bb3e0 end:0x021bb4a4
+
 src/overlay005/func_ov005_021bb4a4.c:
     complete
     .text start:0x021bb4a4 end:0x021bb504
@@ -12,6 +16,18 @@ src/overlay005/func_ov005_021bb4a4.c:
 src/overlay005/func_ov005_021bb7a8.c:
     complete
     .text start:0x021bb7a8 end:0x021bb7d8
+
+src/overlay005/func_ov005_021bbba8.c:
+    complete
+    .text start:0x021bbba8 end:0x021bbca0
+
+src/overlay005/func_ov005_021bbca0.c:
+    complete
+    .text start:0x021bbca0 end:0x021bbd9c
+
+src/overlay005/func_ov005_021bc688.c:
+    complete
+    .text start:0x021bc688 end:0x021bc740
 
 src/overlay005/func_ov005_021bdb4c.c:
     complete
@@ -37,13 +53,29 @@ src/overlay005/func_ov005_021be2b4.c:
     complete
     .text start:0x021be2b4 end:0x021be334
 
+src/overlay005/func_ov005_021be974.c:
+    complete
+    .text start:0x021be974 end:0x021bea54
+
 src/overlay005/func_ov005_021beb4c.c:
     complete
     .text start:0x021beb4c end:0x021bebb4
 
+src/overlay005/func_ov005_021bebb4.c:
+    complete
+    .text start:0x021bebb4 end:0x021bec60
+
+src/overlay005/func_ov005_021beffc.c:
+    complete
+    .text start:0x021beffc end:0x021bf080
+
 src/overlay005/func_ov005_021bf080.c:
     complete
     .text start:0x021bf080 end:0x021bf088
+
+src/overlay005/func_ov005_021bf088.c:
+    complete
+    .text start:0x021bf088 end:0x021bf160
 
 src/overlay005/func_ov005_021bf160.c:
     complete
@@ -56,6 +88,10 @@ src/overlay005/func_ov005_021bf1e0.c:
 src/overlay005/func_ov005_021bf1e4.c:
     complete
     .text start:0x021bf1e4 end:0x021bf1e8
+
+src/overlay005/func_ov005_021bf3d8.c:
+    complete
+    .text start:0x021bf3d8 end:0x021bf4cc
 
 src/overlay005/func_ov005_021bf6e4.c:
     complete
@@ -84,6 +120,10 @@ src/overlay005/func_ov005_021bfd3c.c:
 src/overlay005/func_ov005_021bfd48.c:
     complete
     .text start:0x021bfd48 end:0x021bfd54
+
+src/overlay005/func_ov005_021bfd54.c:
+    complete
+    .text start:0x021bfd54 end:0x021bfe0c
 
 src/overlay005/func_ov005_021c00a4.c:
     complete
