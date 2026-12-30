@@ -757,6 +757,10 @@ src/overlay020/Ov020_CanAttackMonster.c:
     complete
     .text start:0x021c129c end:0x021c1980
 
+src/overlay020/func_ov020_021c1980.c:
+    complete
+    .text start:0x021c1980 end:0x021c2248
+
 src/overlay020/func_ov020_021c2248.c:
     complete
     .text start:0x021c2248 end:0x021c2310
@@ -3216,6 +3220,10 @@ src/overlay020/func_ov020_021ef208.c:
 src/overlay020/Ov020_CheckEffectActivation.c:
     complete
     .text start:0x021ef2ec end:0x021ef4f0
+
+src/overlay020/func_ov020_021ef4f0.c:
+    complete
+    .text start:0x021ef4f0 end:0x021ef8c8
 
 src/overlay020/Ov020_IsActivationTimingAllowed.c:
     complete
@@ -6896,6 +6904,10 @@ src/overlay020/Ov020_ListCardsForGraveTraps.c:
 src/overlay020/Ov020_ListCardsForSangan.c:
     complete
     .text start:0x022284ec end:0x022285e0
+
+src/overlay020/func_ov020_022285e0.c:
+    complete
+    .text start:0x022285e0 end:0x022288b0
 
 src/overlay020/func_ov020_022288b0.c:
     complete

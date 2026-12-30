@@ -200,6 +200,10 @@ src/overlay015/func_ov015_02262eb4.c:
     complete
     .text start:0x02262eb4 end:0x022630c0
 
+src/overlay015/func_ov015_022630c0.c:
+    complete
+    .text start:0x022630c0 end:0x022631c8
+
 src/overlay015/func_ov015_022631c8.c:
     complete
     .text start:0x022631c8 end:0x022632f0
