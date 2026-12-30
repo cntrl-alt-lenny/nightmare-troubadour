@@ -79,11 +79,16 @@ class Region:
         self.syms: dict[str, list[Sym]] = {}
         self.by: dict[Key, Sym] = {}
         self.refs: dict[Key, Ref] = {}
+        self.consts: dict[str, dict[int, str]] = {}
         cfg = root / "config" / region / "arm9"
         for mod in self.image:
             d = cfg if mod == "main" else cfg / mod if mod.endswith("tcm") else cfg / "overlays" / mod
             self._symbols(mod, d)
+            self.consts[mod] = {}
             for line in (d / "relocs.txt").read_text(encoding="utf-8").splitlines():
+                if word := re.match(r"from:(0x[0-9a-f]+) kind:link_time_const\((\w+)\)", line):
+                    self.consts[mod][int(word[1], 16)] = word[2]
+                    continue
                 m = re.match(r"from:(0x[0-9a-f]+) kind:(\S+) to:(0x[0-9a-f]+)(?: add:(-?0x[0-9a-f]+))? module:(\S+)", line)
                 if m:
                     o = re.match(r"overlays?\(([\d,]+)\)", m[5])
@@ -143,12 +148,14 @@ class Region:
 
     def _mask(self, s: Sym) -> tuple:
         code, refs = self.bytes(s), dict(self.refs_in(s))
+        words = {a - s.addr: name for a, name in self.consts.get(s.module, {}).items()
+                 if s.addr <= a < s.addr + s.size}
         if s.thumb or s.kind != "function":
             b = bytearray(code)
-            for o in refs:
+            for o in (*refs, *words):
                 b[o:o + 4] = b"\xff\xff\xff\xff"
-            return (bytes(b), tuple(refs))
-        return tuple(("ref", w >> 24 if w >> 25 & 7 == 5 else 0) if 4 * i in refs else w
+            return (bytes(b), tuple(refs), tuple(sorted(words.items())))
+        return tuple(("link", words[4 * i]) if 4 * i in words else ("ref", w >> 24 if w >> 25 & 7 == 5 else 0) if 4 * i in refs else w
                      for i, w in enumerate(struct.unpack(f"<{len(code) // 4}I", code[:len(code) // 4 * 4])))
 
     def items(self, s: Sym) -> list[tuple]:
@@ -419,11 +426,24 @@ class Matcher:
         return 1.0 if self.targets(k, v)[0] else 0.99 * alike(tokens(self.e, x), tokens(self.o, y))
 
     def _data(self, votes: dict[Key, Votes]) -> dict[Key, Key]:
-        """The strongest votes first; two places with equally many votes leave an object open."""
+        """The strongest votes first; two places with equally many votes leave an object open. Code that differs
+        may load two objects in another order, so its votes alone never beat bytes that occur once on both sides."""
+        twins = dict(unique_twins(self.e, self.o, "data"))
+        owner = {v: k for k, v in twins.items()}
+        for k, c in votes.items():
+            for v in c.places():
+                if c.exact[v] and self.e.by[k].kind != "function":
+                    if twins.get(k, v) != v:
+                        owner.pop(twins.pop(k), None)
+                    if owner.get(v, k) != k:
+                        twins.pop(owner.pop(v), None)
         wishes = []
         for k, c in votes.items():
             if self.e.by[k].kind != "function":
-                rank = {v: c.weight(v) * (4 if self._telling(k, v) else 1) for v in c.places()}
+                rank = {v: c.weight(v) * (4 if self._telling(k, v) else 1) for v in c.places()
+                        if twins.get(k, v) == v and owner.get(v, k) == k}
+                if not rank:
+                    continue
                 best = max(rank.values())
                 if sum(n == best for n in rank.values()) == 1:
                     wishes.append((best, k, max(rank, key=lambda v: rank[v])))
@@ -433,7 +453,7 @@ class Matcher:
             if v not in taken:
                 out[k] = v
                 taken.add(v)
-        for k, v in unique_twins(self.e, self.o, "data"):
+        for k, v in twins.items():
             if k not in out and v not in taken:
                 out[k] = v
                 taken.add(v)
