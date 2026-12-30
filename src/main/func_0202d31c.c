@@ -1,10 +1,4 @@
-typedef struct {
-    int unk0;
-    int unk4;
-    short unk8;
-    unsigned short unka;
-    int unkc;
-} CategoryVolume;
+#include "game/sound_ramp.h"
 
 extern CategoryVolume data_021ab7a4[];
 extern int Div(int num, int denom);

@@ -1,13 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov020_card_word.h"
 
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Ov020CardWord;
+typedef unsigned char u8;
 
 typedef struct {
     int unk0;

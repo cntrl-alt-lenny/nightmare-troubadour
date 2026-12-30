@@ -42,6 +42,7 @@ int func_02030278(void) {
 
     urgent = 0;
     pending = 0;
+    /* This flag is read as a signed halfword here. Only zero has a special meaning. */
     if ((short)data_021ac29c != 0) {
         OS_LockMutex(data_021ab790);
         block = 0;

@@ -17,7 +17,6 @@ extern int Card_IsMonster(int id);
 extern int Card_GetAttackOrUnknown(int id);
 extern int Card_GetDefenceOrUnknown(int id);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern void *__memcpy(void *dst, void *src, unsigned long n);
 extern void func_02001698(TextState *text, const char *string, char *tiles, int x, int y, int size);
 extern u32 Card_GetIcon(int id);
 extern char *Card_GetIconName(int icon);

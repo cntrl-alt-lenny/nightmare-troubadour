@@ -1,6 +1,4 @@
-typedef struct {
-    short x, y, dx, dy;
-} TouchCalibration;
+#include "game/touch_calibration.h"
 
 extern void TP_Init(void);
 extern int TP_GetUserInfo(TouchCalibration *out);

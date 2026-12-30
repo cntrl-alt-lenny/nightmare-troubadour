@@ -14,8 +14,8 @@ int WM_Disconnect(WmCallback callback, unsigned int aid) {
         if (aid < 1 || aid > 15) {
             return 6;
         }
-        DC_InvalidateRange(&work->status->unk17e, sizeof(work->status->unk17e));
-        if ((work->status->unk17e & (1 << aid)) == 0) {
+        DC_InvalidateRange(&work->status->childAids, sizeof(work->status->childAids));
+        if ((work->status->childAids & (1 << aid)) == 0) {
             return 7;
         }
     } else {

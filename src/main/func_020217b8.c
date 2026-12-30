@@ -1,20 +1,6 @@
 #include <nitro/io.h>
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 id[4];
-} LightIds;
-
-typedef struct {
-    short x, y, z;
-    u16 colour;
-} ScriptLight;
-
-typedef struct {
-    char pad0[0x68];
-    ScriptLight lights[4];
-} ScriptLightSet;
+#include "game/script_lights.h"
+#include "game/script_objects.h"
 
 extern const LightIds data_020699b0;
 

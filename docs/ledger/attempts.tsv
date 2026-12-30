@@ -227,3 +227,4 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0205a848	main	996	1.2/base	readGuard	parked	96.4	codegen	review	fix-final-readGuard	1
 0x0205a400	main	1096	1.2/base	readGuard	parked	96.4	codegen	review	fix-final-readGuard	1
 0x0226b830	ov011	568	1.2/base	staleRecord	parked	unknown	compile	review	fix-final-staleRecord	1
+0x02032e6c	main	112	1.2/base	staleChannelField	parked	unknown	compile	review	fix-small	1

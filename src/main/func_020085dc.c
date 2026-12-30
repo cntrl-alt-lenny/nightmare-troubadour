@@ -1,17 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct {
-    u8 language;
-    u8 unk01;
-    u8 birthday[2];
-    u16 nickname[11];
-    u16 nicknameLength;
-    u16 text[26];
-    u16 textLength;
-} OwnerInfo;
-
-extern void OS_GetOwnerInfo(OwnerInfo *out);
+#include "game/owner_info.h"
 
 int func_020085dc(void) {
     OwnerInfo owner;

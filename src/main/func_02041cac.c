@@ -1,10 +1,6 @@
-struct SndArcStrmPlayer;
+#include "game/stream_command.h"
 
-typedef struct StreamCommand {
-    void *prev;
-    void *next;
-    struct SndArcStrmPlayer *player;
-} StreamCommand;
+struct SndArcStrmPlayer;
 
 extern int OS_DisableIrq(void);
 extern int OS_RestoreIrq(int state);

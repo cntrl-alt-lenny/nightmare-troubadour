@@ -1,11 +1,7 @@
 #include "game/main_shared.h"
 #include "game/ov021_shared.h"
 #include "game/shared_scene.h"
-
-typedef struct {
-    int x;
-    int y;
-} Point;
+#include "game/ov000_story.h"
 
 struct SoundEntry;
 extern int data_02094d74[];

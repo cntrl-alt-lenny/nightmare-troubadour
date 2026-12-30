@@ -1,7 +1,7 @@
 typedef struct {
     int isReady;
-} SoundStreamPlayer;
+} ReadyState;
 
-int func_02031688(SoundStreamPlayer *player) {
-    return player->isReady != 0;
+int func_02031688(ReadyState *state) {
+    return state->isReady != 0;
 }
