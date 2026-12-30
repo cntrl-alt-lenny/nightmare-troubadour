@@ -8,6 +8,10 @@ declared	func_ov000_021bb5cc	src/overlay000/func_ov000_021bb5cc.c	src/overlay000
 declared	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_0225ea6c.c	not read yet
 declared	func_ov000_021bb6c0	src/overlay000/func_ov000_021bb6c0.c	src/overlay000/func_ov000_021bb1ec.c	not read yet
 declared	func_ov000_021bb6c0	src/overlay000/func_ov000_021bb6c0.c	src/overlay000/func_ov000_021bb228.c	not read yet
+declared	func_ov001_02261428	src/overlay001/func_ov001_02261428.c	src/overlay001/func_ov001_02260314.c	not read yet
+declared	func_ov001_02261428	src/overlay001/func_ov001_02261428.c	src/overlay001/func_ov001_02260390.c	not read yet
+declared	func_ov001_02261428	src/overlay001/func_ov001_02261428.c	src/overlay001/func_ov001_022613e8.c	not read yet
+declared	func_ov006_021bcf00	src/overlay006/func_ov006_021bcf00.c	src/overlay006/func_ov006_021bcc84.c	not read yet
 declared	func_ov011_02268128	src/overlay011/func_ov011_02268128.c	src/overlay011/func_ov011_0226700c.c	not read yet
 declared	func_ov011_02268128	src/overlay011/func_ov011_02268128.c	src/overlay011/func_ov011_02267094.c	not read yet
 declared	func_ov011_02268128	src/overlay011/func_ov011_02268128.c	src/overlay011/func_ov011_022673e0.c	not read yet
@@ -21,10 +25,12 @@ result	func_02013010	src/main/func_02013010.c	src/overlay015/func_ov015_02265fd0
 result	func_ov000_021bb5cc	src/overlay000/func_ov000_021bb5cc.c	src/overlay000/func_ov000_021bb434.c	not read yet
 result	func_ov000_021bb6c0	src/overlay000/func_ov000_021bb6c0.c	src/overlay000/func_ov000_021bb1ec.c	not read yet
 result	func_ov000_021bb6c0	src/overlay000/func_ov000_021bb6c0.c	src/overlay000/func_ov000_021bb228.c	not read yet
+result	func_ov006_021bcf00	src/overlay006/func_ov006_021bcf00.c	src/overlay006/func_ov006_021bcc84.c	not read yet
 result	func_ov011_02268128	src/overlay011/func_ov011_02268128.c	src/overlay011/func_ov011_0226700c.c	not read yet
 result	func_ov011_02268128	src/overlay011/func_ov011_02268128.c	src/overlay011/func_ov011_02267094.c	not read yet
 result	func_ov011_02268128	src/overlay011/func_ov011_02268128.c	src/overlay011/func_ov011_022673e0.c	not read yet
 returned	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_0225ea6c.c	not read yet
+returned	func_ov001_02261428	src/overlay001/func_ov001_02261428.c	src/overlay001/func_ov001_022613e8.c	not read yet
 returned	func_ov020_021dd8cc	src/overlay020/func_ov020_021dd8cc.c	src/overlay020/Ov020_DealEffectDamage.c	not read yet
 too few	OS_WakeupThreadDirect	src/main/OS_WakeupThreadDirect.c	src/main/func_02048328.c	not read yet
 too few	func_ov000_021b92ac	src/overlay000/func_ov000_021b92ac.c	src/overlay000/func_ov000_021bdad8.c	not read yet
@@ -63,63 +69,94 @@ too many	Ov020_CopyDuelBytes	src/overlay020/Ov020_CopyDuelBytes.c	src/overlay020
 too many	Ov020_CopyDuelBytes	src/overlay020/Ov020_CopyDuelBytes.c	src/overlay020/func_ov020_02249314.c	not read yet
 too many	Ov020_ResolveApplyKindTwoToFittingSlots	src/overlay020/Ov020_ResolveApplyKindTwoToFittingSlots.c	src/overlay020/Ov020_ResolveCurseOfAnubis.c	not read yet
 too many	func_ov000_021bb57c	src/overlay000/func_ov000_021bb57c.c	src/overlay011/func_ov011_022679f4.c	not read yet
+too many	func_ov000_021bb588	src/overlay000/func_ov000_021bb588.c	src/overlay011/func_ov011_0226251c.c	not read yet
 too many	func_ov000_021bb588	src/overlay000/func_ov000_021bb588.c	src/overlay011/func_ov011_022686f4.c	not read yet
+too many	func_ov000_021bb588	src/overlay000/func_ov000_021bb588.c	src/overlay011/func_ov011_0226b618.c	not read yet
 too many	func_ov000_021bb5b4	src/overlay000/func_ov000_021bb5b4.c	src/overlay000/func_ov000_021bb434.c	not read yet
 too many	func_ov000_021bb5c0	src/overlay000/func_ov000_021bb5c0.c	src/overlay001/func_ov001_022604f0.c	not read yet
+too many	func_ov000_021bb5c0	src/overlay000/func_ov000_021bb5c0.c	src/overlay011/func_ov011_0225f2c4.c	not read yet
+too many	func_ov000_021bb5c0	src/overlay000/func_ov000_021bb5c0.c	src/overlay011/func_ov011_0226251c.c	not read yet
+too many	func_ov000_021bb5c0	src/overlay000/func_ov000_021bb5c0.c	src/overlay011/func_ov011_02262750.c	not read yet
 too many	func_ov000_021bb5c0	src/overlay000/func_ov000_021bb5c0.c	src/overlay011/func_ov011_02263f34.c	not read yet
 too many	func_ov000_021bb5c0	src/overlay000/func_ov000_021bb5c0.c	src/overlay011/func_ov011_0226401c.c	not read yet
+too many	func_ov000_021bb5c0	src/overlay000/func_ov000_021bb5c0.c	src/overlay011/func_ov011_02268374.c	not read yet
 too many	func_ov000_021bb5c0	src/overlay000/func_ov000_021bb5c0.c	src/overlay011/func_ov011_022686f4.c	not read yet
 too many	func_ov000_021bb5c0	src/overlay000/func_ov000_021bb5c0.c	src/overlay011/func_ov011_0226907c.c	not read yet
 too many	func_ov000_021bb5c0	src/overlay000/func_ov000_021bb5c0.c	src/overlay011/func_ov011_02269128.c	not read yet
+too many	func_ov000_021bb5c0	src/overlay000/func_ov000_021bb5c0.c	src/overlay011/func_ov011_0226b3ec.c	not read yet
+too many	func_ov000_021bb5c0	src/overlay000/func_ov000_021bb5c0.c	src/overlay011/func_ov011_0226b618.c	not read yet
 too many	func_ov000_021bb5cc	src/overlay000/func_ov000_021bb5cc.c	src/overlay000/func_ov000_021bb434.c	not read yet
 too many	func_ov000_021bb5d8	src/overlay000/func_ov000_021bb5d8.c	src/overlay001/func_ov001_022604f0.c	not read yet
+too many	func_ov000_021bb5d8	src/overlay000/func_ov000_021bb5d8.c	src/overlay011/func_ov011_0225ea84.c	not read yet
 too many	func_ov000_021bb5d8	src/overlay000/func_ov000_021bb5d8.c	src/overlay011/func_ov011_022606b4.c	not read yet
+too many	func_ov000_021bb5d8	src/overlay000/func_ov000_021bb5d8.c	src/overlay011/func_ov011_0226251c.c	not read yet
+too many	func_ov000_021bb5d8	src/overlay000/func_ov000_021bb5d8.c	src/overlay011/func_ov011_02262750.c	not read yet
 too many	func_ov000_021bb5d8	src/overlay000/func_ov000_021bb5d8.c	src/overlay011/func_ov011_02263368.c	not read yet
 too many	func_ov000_021bb5d8	src/overlay000/func_ov000_021bb5d8.c	src/overlay011/func_ov011_02263f34.c	not read yet
 too many	func_ov000_021bb5d8	src/overlay000/func_ov000_021bb5d8.c	src/overlay011/func_ov011_0226401c.c	not read yet
+too many	func_ov000_021bb5d8	src/overlay000/func_ov000_021bb5d8.c	src/overlay011/func_ov011_022658f0.c	not read yet
 too many	func_ov000_021bb5d8	src/overlay000/func_ov000_021bb5d8.c	src/overlay011/func_ov011_02265b90.c	not read yet
 too many	func_ov000_021bb5d8	src/overlay000/func_ov000_021bb5d8.c	src/overlay011/func_ov011_02267968.c	not read yet
+too many	func_ov000_021bb5d8	src/overlay000/func_ov000_021bb5d8.c	src/overlay011/func_ov011_02268374.c	not read yet
 too many	func_ov000_021bb5d8	src/overlay000/func_ov000_021bb5d8.c	src/overlay011/func_ov011_022686f4.c	not read yet
+too many	func_ov000_021bb5d8	src/overlay000/func_ov000_021bb5d8.c	src/overlay011/func_ov011_0226884c.c	not read yet
+too many	func_ov000_021bb5d8	src/overlay000/func_ov000_021bb5d8.c	src/overlay011/func_ov011_0226b3ec.c	not read yet
+too many	func_ov000_021bb5d8	src/overlay000/func_ov000_021bb5d8.c	src/overlay011/func_ov011_0226b618.c	not read yet
 too many	func_ov000_021bb648	src/overlay000/func_ov000_021bb648.c	src/overlay000/func_ov000_021bb36c.c	not read yet
 too many	func_ov000_021bb648	src/overlay000/func_ov000_021bb648.c	src/overlay000/func_ov000_021bb3d8.c	not read yet
 too many	func_ov000_021bb648	src/overlay000/func_ov000_021bb648.c	src/overlay000/func_ov000_021bb434.c	not read yet
 too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_0225f6d0.c	not read yet
 too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_0225fa74.c	not read yet
+too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_0226251c.c	not read yet
 too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_02263368.c	not read yet
 too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_02263c94.c	not read yet
 too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_02263d24.c	not read yet
 too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_02264878.c	not read yet
+too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_022658f0.c	not read yet
 too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_02265b90.c	not read yet
 too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_02266150.c	not read yet
 too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_02267968.c	not read yet
+too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_02268374.c	not read yet
 too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_022686f4.c	not read yet
+too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_0226884c.c	not read yet
 too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_0226a060.c	not read yet
 too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_0226a498.c	not read yet
 too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_0226add4.c	not read yet
+too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_0226b3ec.c	not read yet
+too many	func_ov000_021bb654	src/overlay000/func_ov000_021bb654.c	src/overlay011/func_ov011_0226b618.c	not read yet
 too many	func_ov000_021bb670	src/overlay000/func_ov000_021bb670.c	src/overlay001/func_ov001_022604f0.c	not read yet
 too many	func_ov000_021bb670	src/overlay000/func_ov000_021bb670.c	src/overlay011/func_ov011_02262328.c	not read yet
+too many	func_ov000_021bb670	src/overlay000/func_ov000_021bb670.c	src/overlay011/func_ov011_02262750.c	not read yet
 too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay001/func_ov001_022604f0.c	not read yet
 too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay001/func_ov001_02262070.c	not read yet
 too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_0225ea6c.c	not read yet
 too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_0225fa74.c	not read yet
 too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_02261b54.c	not read yet
 too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_02262328.c	not read yet
+too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_02262750.c	not read yet
 too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_02262ca0.c	not read yet
+too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_02262cfc.c	not read yet
 too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_02263368.c	not read yet
 too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_02263d24.c	not read yet
 too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_02263f34.c	not read yet
 too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_0226401c.c	not read yet
+too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_022658f0.c	not read yet
 too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_02265b90.c	not read yet
 too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_02267758.c	not read yet
 too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_02267968.c	not read yet
 too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_022680e4.c	not read yet
+too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_02268374.c	not read yet
+too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_0226884c.c	not read yet
 too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_0226a060.c	not read yet
 too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_0226a1a8.c	not read yet
 too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_0226add4.c	not read yet
+too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_0226b3ec.c	not read yet
 too many	func_ov000_021bb6c0	src/overlay000/func_ov000_021bb6c0.c	src/overlay000/func_ov000_021bb1ec.c	not read yet
 too many	func_ov000_021bb6c0	src/overlay000/func_ov000_021bb6c0.c	src/overlay000/func_ov000_021bb228.c	not read yet
+too many	func_ov000_021bb710	src/overlay000/func_ov000_021bb710.c	src/overlay011/func_ov011_02262750.c	not read yet
 too many	func_ov000_021bbbac	src/overlay000/func_ov000_021bbbac.c	src/overlay000/func_ov000_021bbe7c.c	not read yet
 too many	func_ov000_021bc7e0	src/overlay000/func_ov000_021bc7e0.c	src/overlay000/func_ov000_021bd1b4.c	not read yet
+too many	func_ov000_021bc7e0	src/overlay000/func_ov000_021bc7e0.c	src/overlay011/func_ov011_02260850.c	not read yet
 too many	func_ov000_021bc7e0	src/overlay000/func_ov000_021bc7e0.c	src/overlay011/func_ov011_02264ba4.c	not read yet
 too many	func_ov000_021bde20	src/overlay000/func_ov000_021bde20.c	src/overlay000/func_ov000_021bd964.c	not read yet
 too many	func_ov000_021bde20	src/overlay000/func_ov000_021bde20.c	src/overlay011/func_ov011_022630c8.c	not read yet
@@ -129,9 +166,11 @@ too many	func_ov000_021bfeb0	src/overlay000/func_ov000_021bfeb0.c	src/overlay000
 too many	func_ov000_021bfeb0	src/overlay000/func_ov000_021bfeb0.c	src/overlay000/func_ov000_021c2638.c	not read yet
 too many	func_ov000_021bfeb0	src/overlay000/func_ov000_021bfeb0.c	src/overlay000/func_ov000_021c2788.c	not read yet
 too many	func_ov000_021c36e0	src/overlay000/func_ov000_021c36e0.c	src/overlay000/func_ov000_021c3fa8.c	not read yet
+too many	func_ov000_021c7654	src/overlay000/func_ov000_021c7654.c	src/overlay000/func_ov000_021c420c.c	not read yet
 too many	func_ov003_021b6e80	src/overlay003/func_ov003_021b6e80.c	src/overlay003/func_ov003_021b6420.c	not read yet
 too many	func_ov003_021b96f4	src/overlay003/func_ov003_021b96f4.c	src/overlay003/func_ov003_021b9010.c	not read yet
 too many	func_ov004_021bce9c	src/overlay004/func_ov004_021bce9c.c	src/overlay004/func_ov004_021bb3e0.c	not read yet
+too many	func_ov004_021bd2c4	src/overlay004/func_ov004_021bd2c4.c	src/overlay004/func_ov004_021bd4e0.c	not read yet
 too many	func_ov004_021bd2c4	src/overlay004/func_ov004_021bd2c4.c	src/overlay004/func_ov004_021bdaa8.c	not read yet
 too many	func_ov004_021bda04	src/overlay004/func_ov004_021bda04.c	src/overlay004/func_ov004_021bb3e0.c	not read yet
 too many	func_ov005_021bdb4c	src/overlay005/func_ov005_021bdb4c.c	src/overlay005/func_ov005_021bb3e0.c	not read yet
@@ -153,12 +192,15 @@ too many	func_ov020_021bc208	src/overlay020/func_ov020_021bc208.c	src/overlay020
 too many	func_ov020_021bc208	src/overlay020/func_ov020_021bc208.c	src/overlay020/func_ov020_021be9b8.c	not read yet
 too many	func_ov020_021bc208	src/overlay020/func_ov020_021bc208.c	src/overlay020/func_ov020_021bea3c.c	not read yet
 too many	func_ov020_021bc208	src/overlay020/func_ov020_021bc208.c	src/overlay020/func_ov020_021f5a20.c	not read yet
+too many	func_ov020_021bc208	src/overlay020/func_ov020_021bc208.c	src/overlay020/func_ov020_02233034.c	not read yet
 too many	func_ov020_021bc208	src/overlay020/func_ov020_021bc208.c	src/overlay020/func_ov020_02234860.c	not read yet
 too many	func_ov020_021bc208	src/overlay020/func_ov020_021bc208.c	src/overlay020/func_ov020_02237abc.c	not read yet
+too many	func_ov020_021bc208	src/overlay020/func_ov020_021bc208.c	src/overlay020/func_ov020_022393e4.c	not read yet
 too many	func_ov020_021c05c8	src/overlay020/func_ov020_021c05c8.c	src/overlay020/Ov020_FitsSlotEnemyController.c	not read yet
 too many	func_ov020_021c05c8	src/overlay020/func_ov020_021c05c8.c	src/overlay020/Ov020_FitsSlotMagicalArmShield.c	not read yet
 too many	func_ov020_021c05c8	src/overlay020/func_ov020_021c05c8.c	src/overlay020/Ov020_FitsSlotOwnersSeal.c	not read yet
 too many	func_ov020_021c05c8	src/overlay020/func_ov020_021c05c8.c	src/overlay020/Ov020_FitsSlotTakeControlFaceUpByRule.c	not read yet
 too many	func_ov020_021c05c8	src/overlay020/func_ov020_021c05c8.c	src/overlay020/Ov020_ResolveSwapControlWithTarget.c	not read yet
 too many	func_ov020_021d5df0	src/overlay020/func_ov020_021d5df0.c	src/overlay020/func_ov020_021d595c.c	not read yet
+too many	func_ov020_021d5df0	src/overlay020/func_ov020_021d5df0.c	src/overlay020/func_ov020_02238364.c	not read yet
 too many	func_ov020_021f36cc	src/overlay020/func_ov020_021f36cc.c	src/overlay020/Ov020_CanActivateRemoveFromOwnGrave.c	not read yet
