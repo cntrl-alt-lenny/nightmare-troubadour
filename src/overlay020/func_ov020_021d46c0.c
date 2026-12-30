@@ -33,7 +33,8 @@ extern void func_ov020_021daea0(int player, int copy);
 extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void func_ov020_02220e5c(int event, u32 details);
 
-int func_ov020_021d46c0(int player, Unk_Card *card) {
+int func_ov020_021d46c0(int player, Ov020CardWord *record) {
+    Unk_Card *card = (Unk_Card *)record;
     UnkEvent event;
     int copy = card->player + (card->index << 1);
     u32 count = data_ov020_0228105c[player & 1].count;

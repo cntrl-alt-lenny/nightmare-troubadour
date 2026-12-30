@@ -29,7 +29,7 @@ extern Ov015Work data_ov015_0226a4a8;
 extern HeapInfo data_02096f64;
 
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(void *heap, void *p);
+extern void NNS_FndFreeToExpHeap(char *heap, int p);
 extern char *func_ov000_021c2c00(char *text);
 extern void func_ov015_02265784(char *text);
 extern int func_02000b40(void *arg0);
@@ -37,7 +37,7 @@ extern void *func_020060f0(int arg0, int arg1);
 
 static inline void Free(void *p) {
     func_02007320(p);
-    NNS_FndFreeToExpHeap(data_02096f64.unk2c, p);
+    NNS_FndFreeToExpHeap((char *)data_02096f64.unk2c, (int)p);
 }
 
 void func_ov015_02265534(void) {

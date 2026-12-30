@@ -1,6 +1,6 @@
-typedef unsigned char u8;
+#include "game/ov000_object.h"
+
 typedef signed short s16;
-typedef unsigned int u32;
 
 typedef struct {
     int x;
@@ -53,8 +53,8 @@ extern Ov011_0226d06c data_ov011_0226d06c;
 extern void Touch_GetPoint(int *x, int *y);
 extern int func_0203aad4(void *obj, int value);
 extern void func_0203ab1c(void *obj, int value);
-extern void func_ov000_021bb5d8(Object *obj, int value);
-extern int func_ov000_021bb1ec(Object *obj);
+extern void func_ov000_021bb5d8(Ov000Object *obj, int value);
+extern int func_ov000_021bb1ec(Ov000Object *obj);
 
 void func_ov011_022606b4(void) {
     Ov011_0226d06c *work = &data_ov011_0226d06c;
@@ -76,11 +76,11 @@ void func_ov011_022606b4(void) {
         model = obj->unk54;
         func_0203aad4(model, 0x10);
         func_0203ab1c(model, 1);
-        func_ov000_021bb5d8(obj, 10);
-        func_ov000_021bb1ec(obj);
+        func_ov000_021bb5d8((Ov000Object *)obj, 10);
+        func_ov000_021bb1ec((Ov000Object *)obj);
         func_0203aad4(model, 0x1f);
         func_0203ab1c(model, 0);
-        func_ov000_021bb5d8(obj, 0x6c);
+        func_ov000_021bb5d8((Ov000Object *)obj, 0x6c);
     }
     for (i = 0; i < 25; i++) {
         row->unk0[i].unk64 = saved[i];

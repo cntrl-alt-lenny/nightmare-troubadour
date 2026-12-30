@@ -1,5 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov000_object.h"
 
 typedef struct {
     char pad0[0xe4];
@@ -16,7 +15,7 @@ typedef struct {
 
 extern UnkOv001 data_ov001_022631e8;
 /* The definition is a bare forwarder; its callers pass an object and a value. */
-extern void func_ov000_021bb6b4(Ov000Unk *obj, unsigned int value);
+extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
 
 void func_ov001_02262070(void) {
     UnkOv001 *work = &data_ov001_022631e8;
@@ -24,7 +23,7 @@ void func_ov001_02262070(void) {
 
     for (i = 0; i < 0x6e; i++) {
         work->unk3f50[i].unke4 = 1;
-        func_ov000_021bb6b4(&work->unk3f50[i], 0);
+        func_ov000_021bb6b4((Ov000Object *)&work->unk3f50[i], 0);
     }
     work->unka364 = 0;
 }

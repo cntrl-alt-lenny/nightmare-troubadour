@@ -2,7 +2,7 @@
 #include "game/ov022_shared.h"
 
 extern Ov022_02267e44 data_ov022_02267e44;
-extern int func_02012118(Main_02094d80 *deck);
+extern int func_02012118(void *deck);
 extern void *func_02012c3c(int index);
 extern int func_02012b20(Main_02094d80 *deck, void *id);
 

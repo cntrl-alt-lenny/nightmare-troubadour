@@ -2,8 +2,8 @@
 
 typedef struct TextState TextState;
 
-extern void *G2S_GetBG2CharPtr(void);
-extern void *G2S_GetBG2ScrPtr(void);
+extern int G2S_GetBG2CharPtr(void);
+extern int G2S_GetBG2ScrPtr(void);
 extern int Card_IsMonster(int id);
 extern u32 Card_GetIcon(int id);
 extern char *Card_GetName(int id);

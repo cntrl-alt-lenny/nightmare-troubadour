@@ -17,7 +17,7 @@ typedef struct Node {
 
 extern Main_02096fa8 data_02096fa8;
 
-extern Node *func_ov006_021bcf00(Ov006_021bb7dc *self, int arg);
+extern void *func_ov006_021bcf00(Ov006_021bb7dc *self, int arg);
 extern int func_ov006_021bcc2c(Ov006_021bb7dc *self, Node *node);
 
 int func_ov006_021bcc84(Ov006_021bb7dc *self) {

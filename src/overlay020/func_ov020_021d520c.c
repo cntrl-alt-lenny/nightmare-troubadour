@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_card_word.h"
 
 typedef struct {
     u32 id : 13;
@@ -9,8 +8,7 @@ typedef struct {
     u32 unk0_29 : 3;
 } Unk_Card;
 
-extern Unk_Card *Ov020_GetCardWord(int player, int loc, int idx);
-extern void func_ov020_021d52a4(int player, int handIndex, Unk_Card *card, int opposing);
+extern void func_ov020_021d52a4(int player, int handIndex, Ov020CardWord *card, int opposing);
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
 extern void Ov020_QueueShowCardEffect(int player, int cardId);
 extern void func_ov020_021dd8cc(int player, int amount, int byOpponent, u16 cardId);
@@ -22,7 +20,7 @@ void func_ov020_021d520c(int player, int handIndex) {
         return;
     }
     card = Ov020_GetCardWord(player, 0xb, handIndex);
-    func_ov020_021d52a4(player, handIndex, card, 0);
+    func_ov020_021d52a4(player, handIndex, (Ov020CardWord *)card, 0);
     if (Ov020_SlotHasEffectValue(player, 0xb, 0x1379, card->player + (card->index << 1)) != 0) {
         Ov020_QueueShowCardEffect(player, 0x1379);
         func_ov020_021dd8cc(player, 2000, 0, 0x1379);

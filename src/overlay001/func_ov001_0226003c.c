@@ -13,7 +13,7 @@ typedef struct {
 
 extern Ov001_0226d1e8 data_ov001_0226d1e8;
 extern UnkOv001 data_ov001_022631e8;
-extern int func_ov001_022604f0(UnkEntry *entry, int step);
+extern int func_ov001_022604f0(void *entry, int step);
 
 void func_ov001_0226003c(void) {
     UnkOv001 *work = &data_ov001_022631e8;

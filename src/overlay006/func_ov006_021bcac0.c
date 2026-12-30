@@ -13,7 +13,7 @@ extern Ov003ScrollBar data_ov003_021bb310;
 extern RectTable data_ov006_021bf1ac;
 
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
+extern void NNS_FndFreeToExpHeap(char *o, int p);
 extern int func_ov006_021bca84(Ov006_021bc9d8 *self, int arg);
 extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
 extern void func_02007564(void *arg0, int arg1);
@@ -28,7 +28,7 @@ int func_ov006_021bcac0(Ov006_021bc9d8 *self) {
     entries = self->unk6C;
     if (entries != 0) {
         func_02007320(entries);
-        NNS_FndFreeToExpHeap(data_02096f64.unk2c, entries);
+        NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)entries);
         self->unk6C = 0;
     }
     self->unk70 = func_ov006_021bca84(self, 0);

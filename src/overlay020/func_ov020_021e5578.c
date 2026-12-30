@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u32 id : 13;
@@ -20,12 +19,13 @@ typedef struct {
     u16 unk4_0 : 5;
     u16 unk4_5 : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_ov020_021bea3c(int player, int slot);
 
-int func_ov020_021e5578(Ov020Effect *effect, int player, int slot) {
+int func_ov020_021e5578(Ov020Effect *record, int player, int slot) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     if (slot < 5 && func_ov020_021bea3c(player, slot) == 0) {
         return 0;
     }

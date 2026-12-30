@@ -1,3 +1,5 @@
+#include "game/ov000_shared.h"
+
 typedef struct Entry Entry;
 typedef int (*Handler)(Entry *entry);
 
@@ -19,7 +21,8 @@ typedef struct {
 extern const HandlerTable data_ov000_022582a8;
 
 /* The first word of an entry is either an index into the table or the handler itself. */
-Handler func_ov000_021c36e8(Entry *entry) {
+Handler func_ov000_021c36e8(Ov000_021c36e8 *record) {
+    Entry *entry = (Entry *)record;
     HandlerTable table = data_ov000_022582a8;
 
     if (entry->unk0.index & 0xff000000) {

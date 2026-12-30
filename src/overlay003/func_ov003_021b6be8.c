@@ -9,7 +9,7 @@ extern Script *func_0201f130(void *entry);
 extern int func_020202b8(int index, char *text);
 extern u32 Card_GetId(int index);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern int func_ov003_021b7b0c(void *self, int card);
+extern int func_ov003_021b7b0c(Ov003_021bb224 *self, int card);
 
 int func_ov003_021b6be8(Ov003_021b6be8 *self) {
     int i;
@@ -57,7 +57,6 @@ int func_ov003_021b6be8(Ov003_021b6be8 *self) {
         }
     }
 
-    func_ov003_021b7b0c(data_ov003_021bb224,
-        self->unkC[(self->unkB04 + self->unkB00) * 10 + self->unkAFC].unk20);
+    func_ov003_021b7b0c((Ov003_021bb224 *)data_ov003_021bb224, self->unkC[(self->unkB04 + self->unkB00) * 10 + self->unkAFC].unk20);
     return 1;
 }

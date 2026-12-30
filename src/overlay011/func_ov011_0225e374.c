@@ -24,7 +24,7 @@ extern void func_02005be4(void);
 extern u32 func_ov011_0226bb24(void);
 extern void func_ov000_021bd22c(char *dst);
 extern void func_ov011_022654d0(char *dst);
-extern void func_020120bc(int arg0, UnkRequest *request);
+extern void func_020120bc(int arg0, DeckRecord *request);
 extern BOOL Wireless_HasActivity(void);
 extern BOOL Wireless_IsParent(void);
 extern int func_020119d4(void);
@@ -54,7 +54,7 @@ int func_ov011_0225e374(void) {
 
             func_ov000_021bd22c(request.unk0);
             func_ov011_022654d0(request.unk0);
-            func_020120bc(0, &request);
+            func_020120bc(0, (DeckRecord *)&request);
         } else {
             func_ov000_021bd22c(data_020975a8);
             func_ov011_022654d0(data_020975a8);
@@ -71,7 +71,7 @@ int func_ov011_0225e374(void) {
         }
         func_ov000_021bd22c(request.unk0);
         func_ov011_022654d0(request.unk0);
-        func_020120bc(isChild, &request);
+        func_020120bc(isChild, (DeckRecord *)&request);
         func_02005ffc((void (*)(void))func_020119d4);
         break;
     }

@@ -37,7 +37,8 @@ static inline void *AllocClear(int size) {
     return block;
 }
 
-int func_ov000_021b8e24(Unk021b8e24 *arg0) {
+int func_ov000_021b8e24(Ov000_021b8e24 *record) {
+    Unk021b8e24 *arg0 = (Unk021b8e24 *)record;
     G3dResFile *file;
     int count;
     void **unk8;

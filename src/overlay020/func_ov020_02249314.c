@@ -14,7 +14,7 @@ extern Unk_021ca8b8 data_ov020_02281084[5];
 extern Unk_021ca8b8 data_ov020_02281850[5];
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern void Ov020_CopyDuelBytes(void *destination, const void *source, int size);
+extern void Ov020_CopyDuelBytes(void *destination, const void *source, u32 size);
 
 void func_ov020_02249314(Unk_021ca8b8 (*backup)[5], int player) {
     int i;

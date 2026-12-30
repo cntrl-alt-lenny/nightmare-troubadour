@@ -29,7 +29,7 @@ extern void MTX_Identity33_(int *);
 extern void func_02037754(Vec3 *);
 extern void func_0203777c(Vec3 *);
 extern void NNS_G3dGlbFlushP(void);
-extern void func_0203a024(Ov000ObjView *obj);
+extern void func_0203a024(Ov000Obj *obj);
 
 void func_ov019_0225f8ec(Unk_0225f8ec *arg0, int unused2, int unused3, int unused4)
 {
@@ -53,6 +53,6 @@ void func_ov019_0225f8ec(Unk_0225f8ec *arg0, int unused2, int unused3, int unuse
         func_02037754(&scale);
         func_0203777c(&pos);
         NNS_G3dGlbFlushP();
-        func_0203a024(&arg0->unk1C);
+        func_0203a024((Ov000Obj *)&arg0->unk1C);
     }
 }

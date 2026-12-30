@@ -35,7 +35,7 @@ extern int Ov000_IsFadeOver(void);
 extern int func_ov000_021b8c68(Ov000Unk *obj);
 extern unsigned int func_ov000_021b8cb0(Ov000Unk *obj);
 extern void Ov000_FadeOut(int white, int frames);
-extern int func_0201c010(void *arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern int func_0201c010(int arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 extern void func_ov000_021b81f4(void);
 extern void func_ov000_021b8c98(Ov000Unk *obj, unsigned int value);
 extern void func_ov000_021b8c80(Ov000Unk *obj, u32 value);
@@ -43,7 +43,7 @@ extern void func_ov000_021b8cec(Ov000Unk *obj);
 extern void func_02037754(Vec3 *);
 extern void func_0203777c(Vec3 *);
 extern void NNS_G3dGlbFlushP(void);
-extern void func_0203a024(Ov000ObjView *obj);
+extern void func_0203a024(Ov000Obj *obj);
 extern void NNS_G3dGeFlushBuffer(void);
 extern void Ov000_UpdateScreens(void);
 
@@ -61,12 +61,12 @@ int func_ov002_0225e360(void)
     case 1: {
         Ov000Unk *obj = work->unk58[0];
 
-        if (func_ov000_021b8c68(obj) == 0x12c000) {
+        if (func_ov000_021b8c68((Ov000Unk *)obj) == 0x12c000) {
             Sound_PlayEffect(0x5c, -1, 0, 1);
-        } else if (func_ov000_021b8c68(obj) == 0x16a000) {
+        } else if (func_ov000_021b8c68((Ov000Unk *)obj) == 0x16a000) {
             Sound_PlayEffect(0x5d, -1, 0, 1);
         }
-        if (func_ov000_021b8cb0(obj) == 2) {
+        if (func_ov000_021b8cb0((Ov000Unk *)obj) == 2) {
             state = 10;
             Ov000_FadeOut(0, 0x78);
         }
@@ -94,7 +94,7 @@ int func_ov002_0225e360(void)
         pos.x = offset + 0x80000;
         pos.y = 0x60000;
         CellAnimation_SetActive(sprite, 1);
-        func_0201c010((void *)2, sprite->cell, &pos, 0, 0, 0, 0x12, 0, 0, 0, 0, 0);
+        func_0201c010((int)2, sprite->cell, &pos, 0, 0, 0, 0x12, 0, 0, 0, 0, 0);
         NNS_G2dTickCellAnimation(sprite, 0x1000);
     }
 
@@ -105,14 +105,14 @@ int func_ov002_0225e360(void)
         for (i = 0; i < 2; i++) {
             Ov000Unk *obj = work->unk58[i];
 
-            func_ov000_021b8c98(obj, 1);
+            func_ov000_021b8c98((Ov000Unk *)obj, 1);
             switch (i) {
             case 0:
             case 1:
-                func_ov000_021b8c80(obj, 0);
+                func_ov000_021b8c80((Ov000Unk *)obj, 0);
                 break;
             }
-            func_ov000_021b8cec(obj);
+            func_ov000_021b8cec((Ov000Unk *)obj);
         }
     }
     {
@@ -125,7 +125,7 @@ int func_ov002_0225e360(void)
             func_02037754(&scale);
             func_0203777c(&pos);
             NNS_G3dGlbFlushP();
-            func_0203a024(&work->unk0[i]);
+            func_0203a024((Ov000Obj *)&work->unk0[i]);
         }
     }
     NNS_G3dGlbFlushP();

@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -12,7 +10,7 @@ typedef struct {
     u16 unk4_3 : 2;
     u16 copy : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -27,13 +25,12 @@ typedef struct {
 } Unk_021ca8b8;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
 extern int func_ov020_021c05c8(int player, int slot, int unused);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);
 extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 extern void func_ov020_021d54d8(int player, u16 first, u16 second);
 
-int Ov020_ResolveSwapControlWithTarget(Ov020Effect *effect) {
+int Ov020_ResolveSwapControlWithTarget(Ov020EffectView *effect) {
     int target;
 
     if (effect->effectNegated) {
@@ -46,7 +43,7 @@ int Ov020_ResolveSwapControlWithTarget(Ov020Effect *effect) {
     if (func_ov020_021ca8b8(effect->player, effect->slot)->unkC == 0) {
         return 0;
     }
-    if (Ov020_IsTargetStillThere(effect, 0, &target) != 0) {
+    if (Ov020_IsTargetStillThere((Ov020Effect *)effect, 0, &target) != 0) {
         int player = effect->player;
         int slot = effect->slot;
         int other = target & 0xff;

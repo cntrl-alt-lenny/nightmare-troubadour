@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 unk0;
@@ -11,7 +9,7 @@ typedef struct {
     u16 unk4_0 : 5;
     u16 unk4_5 : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -36,10 +34,9 @@ extern int Ov020_GetSlotSpellCounterCount(int player, int slot);
 extern int Ov020_SlotHasCurrentTurnEffect(int player, int slot, int effectId);
 extern int Ov020_CountActiveCards(int id);
 extern int Ov020_CanSpecialSummon(int player);
-extern int func_ov020_0221e0b8(Ov020Effect *effect);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 
-int Ov020_CanActivateSilentMagicianLV4(Ov020Effect *effect) {
+int Ov020_CanActivateSilentMagicianLV4(Ov020EffectView *effect) {
     if (effect->unk4_5 != func_ov020_021ca8b8(effect->player, effect->slot)->player +
                               func_ov020_021ca8b8(effect->player, effect->slot)->index * 2) {
         return 0;
@@ -60,7 +57,7 @@ int Ov020_CanActivateSilentMagicianLV4(Ov020Effect *effect) {
         return 0;
     }
     if (data_ov020_0228105c[effect->player & 1].unk0 == 0 &&
-        Ov020_CountListableCards(effect->player, effect->unk0, func_ov020_0221e0b8(effect)) == 0) {
+        Ov020_CountListableCards(effect->player, effect->unk0, func_ov020_0221e0b8((Ov020Effect *)effect)) == 0) {
         return 0;
     }
     return 1;

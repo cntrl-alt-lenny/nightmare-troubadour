@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -8,7 +6,7 @@ typedef struct {
     u16 unk2_1 : 15;
     u16 unk4_0 : 13;
     u16 targetCount : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -20,13 +18,12 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Card_IsMonster(int id);
 extern int Card_IsToken(int id);
 extern int func_ov020_021c06bc(int player, int slot, int a);
 
-int func_ov020_0224a884(Ov020Effect *effect, Ov020Effect *previous) {
+int func_ov020_0224a884(Ov020EffectView *effect, Ov020EffectView *previous) {
     int i;
     int side, slot, id;
     int pair;
@@ -38,7 +35,7 @@ int func_ov020_0224a884(Ov020Effect *effect, Ov020Effect *previous) {
         return 0;
     }
     for (i = 0; i < previous->targetCount; i++) {
-        pair = Ov020_GetTargetSlot(previous, i);
+        pair = Ov020_GetTargetSlot((Ov020Effect *)previous, i);
         side = (u8)pair;
         slot = (u8)((u16)pair >> 8);
         if (side == effect->player && slot <= 4) {

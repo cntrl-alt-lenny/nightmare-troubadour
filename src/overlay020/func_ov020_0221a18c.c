@@ -33,7 +33,7 @@ extern int Ov020_CountFittingSlots(Ov020Effect *effect);
 extern void func_ov020_021b8a00(int player, int text);
 extern int Ov020_AskYesNo(int text);
 extern int Ov020_EffectFitsSlot(Ov020Effect *effect, int player, int slot);
-extern void func_ov020_0224e1c8(int player, int id, int (*fits)(Ov020Effect *effect, int player, int slot));
+extern void func_ov020_0224e1c8(int player, int id, int (*filter)(Ov020Effect *effect, int player, int slot));
 extern void func_ov020_0222c53c(int (*filter)(Ov020Effect *effect, int player, int slot));
 extern int func_ov020_0222c4dc(void);
 extern void Ov020_AddTarget(Ov020Effect *effect, int player, int slot);

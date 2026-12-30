@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -11,7 +9,7 @@ typedef struct {
     u16 choiceCount : 3;
     u16 unk6_3 : 13;
     u16 targets[6];
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -33,14 +31,13 @@ extern Unk_0228204c data_ov020_0228204c;
 extern int gOv020_PlayerTypes[];
 extern int Ov020_GetSlotEffectValue(int player, int slot, int effectId);
 extern u32 Ov020_FindCard(u32 copy);
-extern Ov020CardWord *Ov020_GetCardWord(int player, int area, int index);
-extern void Ov020_AppendEffectChoice(Ov020Effect *effect, u16 value);
+extern void *Ov020_GetCardWord(int player, int area, int index);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
 extern int Ov020_AskYesNo(int text);
 
-int Ov020_ChooseLinkedCopyFromEffect(Ov020Effect *effect) {
+int Ov020_ChooseLinkedCopyFromEffect(Ov020EffectView *effect) {
     char text[0x100];
     int copy;
     int id;
@@ -52,8 +49,8 @@ int Ov020_ChooseLinkedCopyFromEffect(Ov020Effect *effect) {
         copy = Ov020_GetSlotEffectValue(effect->player, 0xb, 0x1415);
         if (copy >= 0) {
             found = Ov020_FindCard(copy);
-            id = Ov020_GetCardWord((u8)found, (u8)((u16)found >> 8), (u16)(found >> 16))->id;
-            Ov020_AppendEffectChoice(effect, (u16)copy);
+            id = ((Ov020CardWord *)Ov020_GetCardWord((u8)found, (u8)((u16)found >> 8), (u16)(found >> 16)))->id;
+            Ov020_AppendEffectChoice((Ov020Effect *)effect, (u16)copy);
             Ov020_QueueRemoveSlotEffect(effect->player, 0xb, effect->id, 0);
         } else {
             return -1;

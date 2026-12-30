@@ -15,7 +15,7 @@ typedef struct {
 extern CellAnimation *data_ov017_022607f0[];
 
 extern void G2d_ApplyCellFrame(CellAnimation *sprite, int frame);
-extern int func_0201c010(void *arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern int func_0201c010(int arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 
 int func_ov017_0226025c(Item *item) {
     Main_0201c010 pos;
@@ -41,6 +41,6 @@ int func_ov017_0226025c(Item *item) {
             G2d_ApplyCellFrame(sprite, 1);
         }
     }
-    func_0201c010((void *)1, sprite->cell, &pos, 0, 0, 0, 0, 0, 0x80, 0, 0, 0);
+    func_0201c010((int)1, sprite->cell, &pos, 0, 0, 0, 0, 0, 0x80, 0, 0, 0);
     return 0;
 }

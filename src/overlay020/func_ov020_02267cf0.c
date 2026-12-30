@@ -37,7 +37,8 @@ extern int func_0201bafc(GraphicsLoadRequest *load);
 extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern void func_02006d70(void *arg0);
 
-void func_ov020_02267cf0(Ov020BoardMarkers *self, int player, int area, int index, int fusion) {
+void func_ov020_02267cf0(void *record, int player, int area, int index, int fusion) {
+    Ov020BoardMarkers *self = record;
     GraphicsLoadRequest load;
     Ov020Mark mark;
     void *file;

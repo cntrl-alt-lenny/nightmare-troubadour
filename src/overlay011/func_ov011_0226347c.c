@@ -32,7 +32,7 @@ extern void func_ov000_021bb5d8(Ov000Object *model, int value);
 extern int func_ov011_0225f2c4(Ov000Object *model, int arg1, int index, int arg3);
 extern int func_ov000_021b90cc(Ov000Texture *texture);
 
-int func_ov011_0226347c(void *arg0, int step) {
+int func_ov011_0226347c(Ov011_0226d06c *arg0, int step) {
     Ov011_02279088 *work = (Ov011_02279088 *)data_ov011_02279088;
     Ov000Object *model = &work->unk0[2];
     Ov011_0226d06c *state = &data_ov011_0226d06c;

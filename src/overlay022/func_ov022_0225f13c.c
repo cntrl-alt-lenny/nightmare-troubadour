@@ -1,6 +1,7 @@
 #include "game/library_objects.h"
 #include "game/ov022_shared.h"
 #include "nitro/vec.h"
+#include "game/ov000_shared.h"
 
 extern const Vec3 data_ov022_02267ac4;
 extern const Vec3 data_ov022_02267ad0;
@@ -11,7 +12,7 @@ extern void func_02042168(int *, int, int);
 extern void func_02037754(Vec3 *);
 extern void func_0203777c(Vec3 *);
 extern void NNS_G3dGlbFlushP(void);
-extern void func_0203a024(Ov022_0225f13cPart10 *obj);
+extern void func_0203a024(Ov000Obj *obj);
 
 void func_ov022_0225f13c(Ov022_0225f13c *arg0, int x, int y, u32 frame)
 {
@@ -32,6 +33,6 @@ void func_ov022_0225f13c(Ov022_0225f13c *arg0, int x, int y, u32 frame)
         func_02037754(&scale);
         func_0203777c(&pos);
         NNS_G3dGlbFlushP();
-        func_0203a024(&arg0->unk10);
+        func_0203a024((Ov000Obj *)&arg0->unk10);
     }
 }

@@ -18,7 +18,7 @@ typedef struct {
 extern Ov020_02280274 data_ov020_02280274;
 extern Unk_0228204c data_ov020_0228204c;
 extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern int Ov020_StartMarkOncePerTurn(Ov020EffectView *effect, Ov020EffectView *unusedPrevious);
+extern int Ov020_StartMarkOncePerTurn(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_021b9ef0(int player, int kind, int card, int filter);
 extern Ov020CardWord *func_ov020_021b9a04(int index);
@@ -30,7 +30,7 @@ int Ov020_StartStrikeNinja(Ov020EffectView *effect, Ov020EffectView *previous) {
     switch (data_ov020_02280274.startState) {
     case 0:
         Ov020_QueueAddPlayerEffect(effect->player, 0x16b8, 1, effect->unk4_5);
-        Ov020_StartMarkOncePerTurn(effect, previous);
+        Ov020_StartMarkOncePerTurn((Ov020Effect *)effect, (Ov020Effect *)previous);
         func_ov020_021b8a00(effect->player, 0x56);
         data_ov020_02280274.startState++;
         return 0;

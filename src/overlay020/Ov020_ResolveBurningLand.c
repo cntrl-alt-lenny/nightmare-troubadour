@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -11,7 +10,7 @@ typedef struct {
     u16 unk4_3 : 2;
     u16 copy : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 unk0 : 13;
@@ -28,7 +27,7 @@ typedef struct {
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_DestroySlots(Ov020Effect *effect, int mask);
 
-int Ov020_ResolveBurningLand(Ov020Effect *effect) {
+int Ov020_ResolveBurningLand(Ov020EffectView *effect) {
     if (effect->effectNegated) {
         return 0;
     }
@@ -36,6 +35,6 @@ int Ov020_ResolveBurningLand(Ov020Effect *effect) {
             + func_ov020_021ca8b8(effect->player, effect->slot)->player) {
         return 0;
     }
-    Ov020_DestroySlots(effect, (1 << 10) | (1 << 26));
+    Ov020_DestroySlots((Ov020Effect *)effect, (1 << 10) | (1 << 26));
     return 0;
 }

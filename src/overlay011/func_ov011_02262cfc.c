@@ -6,7 +6,7 @@ extern int func_02027604(int id);
 extern u32 Card_GetAttribute(int id);
 /* Its own source declares no parameters, but it hands r0 and r1 on to
    func_ov000_021ba2b4(Ov000Object *, unsigned int). */
-extern void func_ov000_021bb6b4(Ov000Object *obj, u32 value);
+extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
 extern void func_ov000_021bb68c(Ov000Object *self, u32 value);
 
 void func_ov011_02262cfc(Ov011Row *row, u32 value) {

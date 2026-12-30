@@ -27,10 +27,11 @@ extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
 extern int Ov020_AskYesNo(int text);
-extern int Ov020_SendSlotToGrave(Ov020EffectView *effect, int player, int slot);
+extern int Ov020_SendSlotToGrave(Ov020Effect *effect, int player, int slot);
 extern void func_ov020_02238d8c(int player, int id);
 
-int Ov020_StartSilentMagicianLV4(Ov020EffectView *effect, struct Ov020EffectView *arg) {
+int Ov020_StartSilentMagicianLV4(Ov020Effect *record, Ov020Effect *arg) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     char text[0x100];
 
     if (effect->event != 2) {
@@ -52,7 +53,7 @@ int Ov020_StartSilentMagicianLV4(Ov020EffectView *effect, struct Ov020EffectView
         return 0;
     case 1:
         if (data_ov020_0228204c.dialogResult != 0) {
-            Ov020_SendSlotToGrave(effect, effect->player, effect->slot);
+            Ov020_SendSlotToGrave((Ov020Effect *)effect, effect->player, effect->slot);
         } else {
             func_ov020_02238d8c(1 - effect->player, 0x10d6);
             data_ov020_02280274.startState++;

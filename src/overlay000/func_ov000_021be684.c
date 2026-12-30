@@ -22,7 +22,8 @@ extern int func_ov000_021be350(const u16 *a, const u16 *b);
 extern int func_ov000_021be320(const u16 *a, const u16 *b);
 extern void DC_StoreRange(const void *start, u32 size);
 
-void func_ov000_021be684(int mode, Entry *entries, int count, int arg3) {
+void func_ov000_021be684(int mode, void *record, int count, int arg3) {
+    Entry *entries = record;
     Ov000_0225a858 *state = &data_ov000_0225a858;
     int kind = entries[0].unk0_16;
 

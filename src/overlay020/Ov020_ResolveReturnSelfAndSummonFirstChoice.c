@@ -32,12 +32,12 @@ typedef struct {
 
 extern Ov020_02280274 data_ov020_02280274;
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int func_ov020_0222b798(Ov020EffectView *effect, Ov020EffectView *previous);
-extern int Ov020_ReturnSlotToDeck(Ov020EffectView *effect, int player, int slot);
+extern int func_ov020_0222b798(Ov020Effect *effect, Ov020Effect *previous);
+extern int Ov020_ReturnSlotToDeck(Ov020Effect *effect, int player, int slot);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void Ov020_SetChosenListIndex(int index);
-extern Ov020CardWordView *Ov020_GetChosenListCard(void);
-extern void func_ov020_022410f8(int player, Ov020CardWordView *card, int arg2, u32 arg3);
+extern Ov020CardWord *Ov020_GetChosenListCard(void);
+extern void func_ov020_022410f8(int player, Ov020CardWord *card, int arg2, u32 arg3);
 
 int Ov020_ResolveReturnSelfAndSummonFirstChoice(Ov020EffectView *effect, Ov020EffectView *previous) {
     switch (data_ov020_02280274.resolveResult) {
@@ -46,10 +46,10 @@ int Ov020_ResolveReturnSelfAndSummonFirstChoice(Ov020EffectView *effect, Ov020Ef
                 func_ov020_021ca8b8(effect->player, effect->slot)->card.player) {
             return 0;
         }
-        if (func_ov020_0222b798(effect, previous) == 0) {
+        if (func_ov020_0222b798((Ov020Effect *)effect, (Ov020Effect *)previous) == 0) {
             return 0;
         }
-        Ov020_ReturnSlotToDeck(effect, effect->player, effect->slot);
+        Ov020_ReturnSlotToDeck((Ov020Effect *)effect, effect->player, effect->slot);
         return 0x7f;
     case 0x7f:
         Ov020_CountListableCards(effect->player, effect->id, 0);

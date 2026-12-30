@@ -18,7 +18,7 @@ extern Ov011_0227269c data_ov011_0227269c;
 
 extern int func_ov000_021bdad8(int id, Ov000Texture **out);
 extern void func_ov000_021bda5c(int id);
-extern void func_ov000_021bb6b4(Ov000Object *model, u32 value);
+extern void func_ov000_021bb6b4(Ov000Object *model, int value);
 extern void func_ov000_021bb5c0(Ov000Object *model, int width, int height);
 extern void func_ov000_021bb5d8(Ov000Object *model, int value);
 extern void func_ov000_021ba074(Ov000Object *model, Ov000Texture *texture);
@@ -31,8 +31,9 @@ extern void func_ov000_021bb68c(Ov000Object *model, u32 value);
 extern int func_ov000_021bb710(Ov000Object *model, int value);
 extern void func_ov000_021b9fdc(Ov000Object *model);
 
-int func_ov011_02262750(Entry *entry, int message)
+int func_ov011_02262750(Ov011_02262328 *record, int message)
 {
+    Entry *entry = (Entry *)record;
     Ov011_0227269c *list = &data_ov011_0227269c;
     Ov000Object *model = &entry->unk0;
     int x;

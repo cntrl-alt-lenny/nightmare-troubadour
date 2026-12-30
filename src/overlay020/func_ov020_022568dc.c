@@ -51,7 +51,7 @@ extern void *func_02012c0c(int index);
 extern void *func_02006d98(const char *path, int mode);
 extern int func_ov020_021b96fc(char *script);
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
+extern void NNS_FndFreeToExpHeap(char *o, int p);
 extern int func_ov020_021b975c(void);
 extern void Ov020_QueueShowCardEffect(int player, int cardId);
 extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
@@ -84,7 +84,7 @@ int func_ov020_022568dc(void) {
         script = func_02006d98((const char *)func_02012c0c(gSharedState.unkb74), 4);
         func_ov020_021b96fc(script);
         func_02007320(script);
-        NNS_FndFreeToExpHeap(data_02096f64.unk2c, script);
+        NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)script);
     } else {
         func_ov020_021b975c();
         if (gSharedState.part == 2) {

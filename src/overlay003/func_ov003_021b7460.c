@@ -5,7 +5,7 @@ typedef struct {
 } FrameTable;
 
 extern const FrameTable data_ov003_021b9a1c;
-extern void *G2_GetBG2ScrPtr(void);
+extern int G2_GetBG2ScrPtr(void);
 
 int func_ov003_021b7460(Ov003_021b7460 *self, int visible) {
     FrameTable table = data_ov003_021b9a1c;

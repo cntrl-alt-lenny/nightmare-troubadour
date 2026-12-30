@@ -28,7 +28,7 @@ extern Main_02094d80 data_02094d80[2];
 
 extern int func_02012f38(int level);
 extern int func_ov020_02263db0(int bonus);
-extern int func_02012118(Main_02094d80 *deck);
+extern int func_02012118(void *deck);
 extern int func_ov020_02262ac8(int bonus);
 
 int func_ov020_02260038(Ov020Rewards *rewards, int kind) {

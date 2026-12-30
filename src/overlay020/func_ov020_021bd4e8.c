@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_card_word.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -32,7 +30,8 @@ extern Unk_022821f4 data_ov020_022821f4[];
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void func_ov020_021bd8d4(int index);
 
-void func_ov020_021bd4e8(Unk_021bd4e8 *card) {
+void func_ov020_021bd4e8(Ov020CardWord *record) {
+    Unk_021bd4e8 *card = (Unk_021bd4e8 *)record;
     int player;
     int slot;
     int index;

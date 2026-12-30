@@ -15,7 +15,8 @@ extern void func_02037148(void *obj, void *value);
 extern void func_ov000_021b9c68(Ov000_021b8e24 *arg0);
 extern int func_ov000_021b8e24(Ov000_021b8e24 *arg0);
 
-void func_ov000_021c7770(Unk_021c7770 *arg0, const char *name) {
+void func_ov000_021c7770(Ov000_021c7770 *record, const char *name) {
+    Unk_021c7770 *arg0 = (Unk_021c7770 *)record;
     int zero;
     char text[0x20];
     Ov000_021b8e24 params;

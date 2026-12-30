@@ -22,8 +22,8 @@ typedef struct {
 
 extern CellAnimationView *data_ov001_02263220[];
 extern Ov001_022631e8 data_ov001_022631e8;
-extern void G2d_ApplyCellFrame(CellAnimationView *sprite, int frame);
-extern int func_0201c010(void *arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern void G2d_ApplyCellFrame(CellAnimation *sprite, int frame);
+extern int func_0201c010(int arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 
 int func_ov001_02262940(UnkSprite *sprite) {
     Ov001_022631e8 *work = &data_ov001_022631e8;
@@ -43,13 +43,13 @@ int func_ov001_02262940(UnkSprite *sprite) {
         if (selected && (frame == 0xc || frame == 0x26)) {
             frame++;
         }
-        G2d_ApplyCellFrame(cell, frame);
+        G2d_ApplyCellFrame((CellAnimation *)cell, frame);
     } else {
         if (selected) {
             cell->unk8 = 1;
         } else {
             cell->unk8 = 0;
-            G2d_ApplyCellFrame(cell, 0);
+            G2d_ApplyCellFrame((CellAnimation *)cell, 0);
         }
         switch (sprite->unk6) {
         case 8:
@@ -65,6 +65,6 @@ int func_ov001_02262940(UnkSprite *sprite) {
     if (selected) {
         pos.y += 0x1000;
     }
-    func_0201c010((void *)2, cell->unk2c, &pos, 0, 0, 0, 0, 1, unk8, unk9, 0, 0);
+    func_0201c010((int)2, cell->unk2c, &pos, 0, 0, 0, 0, 1, unk8, unk9, 0, 0);
     return 0;
 }

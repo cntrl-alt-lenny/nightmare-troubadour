@@ -40,7 +40,7 @@ extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int
 /* The next four are defined with fewer parameters; they pass their arguments on. */
 extern void func_ov000_021bb5c0(Ov000Object *model, int width, int height);
 extern void func_ov000_021bb654(Ov000Object *model, int x, int y);
-extern void func_ov000_021bb6b4(Ov000Object *model, unsigned int value);
+extern void func_ov000_021bb6b4(Ov000Object *model, int value);
 extern void func_ov000_021bb5d8(Ov000Object *model, int value);
 
 int func_ov011_02268374(int message) {

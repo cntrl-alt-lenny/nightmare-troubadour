@@ -1,12 +1,11 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 player : 1;
     u16 slot : 4;
     u16 copy : 9;
     u16 state : 2;
-} Ov020PackedTarget;
+} Ov020PackedTargetView;
 
 typedef struct {
     u16 id;
@@ -14,14 +13,14 @@ typedef struct {
     u16 unk4 : 13;
     u16 targetCount : 3;
     u16 unk6;
-    Ov020PackedTarget packedTargets[5];
-} Ov020Effect;
+    Ov020PackedTargetView packedTargets[5];
+} Ov020EffectView;
 
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
 extern int func_ov020_021bea3c(int player, int slot);
 
-int func_ov020_021beb44(Ov020Effect *effect) {
-    u32 target = Ov020_GetTargetSlot(effect, 0);
+int func_ov020_021beb44(Ov020Effect *record) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
+    u32 target = Ov020_GetTargetSlot((Ov020Effect *)effect, 0);
     u16 place = target;
     int player = target & 0xff;
     int slot = (place >> 8) & 0xff;

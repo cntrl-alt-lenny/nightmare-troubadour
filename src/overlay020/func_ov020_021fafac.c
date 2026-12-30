@@ -7,15 +7,14 @@ typedef struct {
 
 extern UnkPlayer data_ov020_0228104c[];
 extern int func_ov020_021bdd4c(int player, int idx);
-extern int func_ov020_021d4b3c(Ov020_021d4b3c *effect, int player, u32 *card);
+extern int func_ov020_021d4b3c(Ov020_021d4b3c *effect, int player, Ov020CardWord *card);
 
 int func_ov020_021fafac(Ov020_021d4b3c *effect) {
     if (effect->targetCount != 0) {
         int index = func_ov020_021bdd4c(effect->player, effect->targets[effect->targetCount - 1]);
 
         if (index >= 0) {
-            func_ov020_021d4b3c(effect, effect->player,
-                    &data_ov020_0228104c[effect->player & 1].unk414[index]);
+            func_ov020_021d4b3c(effect, effect->player, (Ov020CardWord *)(&data_ov020_0228104c[effect->player & 1].unk414[index]));
         }
         effect->targetCount--;
         return 0x80;

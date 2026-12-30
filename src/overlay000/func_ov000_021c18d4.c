@@ -33,7 +33,7 @@ extern void func_02036278(PaletteProxy *proxy);
 extern int func_0201bd28(int layer);
 extern void func_0201bd54(void *colours, int offset, int engine, PaletteProxy *proxy, int size);
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
+extern void NNS_FndFreeToExpHeap(char *o, int p);
 
 void func_ov000_021c18d4(Portrait *portrait) {
     int image[9];
@@ -52,6 +52,6 @@ void func_ov000_021c18d4(Portrait *portrait) {
         portrait->unk9e);
     file = portrait->unk70;
     func_02007320(file);
-    NNS_FndFreeToExpHeap(data_02096f64.unk2c, file);
+    NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)file);
     portrait->unk70 = 0;
 }

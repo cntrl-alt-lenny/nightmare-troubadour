@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -12,7 +10,7 @@ typedef struct {
     u16 unk4_0 : 5;
     u16 copy : 8;
     u16 targetCount : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -25,14 +23,15 @@ typedef struct {
 extern int Ov020_CanActivateWithDiscardCost(Ov020Effect *effect, Ov020Effect *previous);
 extern int Card_IsNegationException12D3Or147E(int card);
 extern u32 Card_GetType(int id);
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_ov020_021c6c50(int player, int slot);
 
-int Ov020_CanActivateTheDragonsBead(Ov020Effect *effect, Ov020Effect *previous) {
-    if (Ov020_CanActivateWithDiscardCost(effect, previous) && previous && previous->targetCount == 1 &&
+int Ov020_CanActivateTheDragonsBead(Ov020Effect *record, Ov020Effect *previousArg) {
+    Ov020EffectView *previous = (Ov020EffectView *)previousArg;
+    Ov020EffectView *effect = (Ov020EffectView *)record;
+    if (Ov020_CanActivateWithDiscardCost((Ov020Effect *)effect, (Ov020Effect *)previous) && previous && previous->targetCount == 1 &&
             !Card_IsNegationException12D3Or147E(previous->id) && Card_GetType(previous->id) == 0x17) {
-        int target = Ov020_GetTargetSlot(previous, 0);
+        int target = Ov020_GetTargetSlot((Ov020Effect *)previous, 0);
         int player = (u8)target;
         int slot = (u8)((u16)target >> 8);
 

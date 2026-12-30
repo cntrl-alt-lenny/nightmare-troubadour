@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_card_word.h"
 
 typedef struct {
     u16 command;
@@ -19,10 +17,10 @@ typedef struct {
     u32 unk0_15 : 7;
     u32 index : 7;
     u32 unk0_29 : 3;
-} Ov020CardWord;
+} Ov020CardWordView;
 
 typedef struct {
-    Ov020CardWord card;
+    Ov020CardWordView card;
     int unk4;
     int unk8;
     int unkC;
@@ -41,7 +39,6 @@ typedef struct {
 
 extern UnkCommandQueue gOv020_CommandQueue;
 extern int Ov020_GetRawCardIdAt(int player, int slot, int index);
-extern Ov020CardWord *Ov020_GetCardWord(int player, int area, int index);
 extern void func_ov020_021be508(int player, int slot, Ov020CardWord *card, int value, int active);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void func_ov020_021be388(int player, int slot, Ov020CardWord *card, int active);
@@ -62,21 +59,21 @@ void func_ov020_021cb1e0(void) {
     packed.faceUp = (u16)(flags % 10);
     packed.battlePosition = (u16)(flags / 10);
     if (Ov020_GetRawCardIdAt(player, area, offset) != 0) {
-        Ov020_GetCardWord(player, area, offset)->id = cardId;
+        ((Ov020CardWordView *)Ov020_GetCardWord(player, area, offset))->id = cardId;
     } else {
-        Ov020CardWord slot = {0};
+        Ov020CardWordView slot = {0};
 
         slot.id = cardId;
         slot.player = player;
         slot.unk0_14 = 1;
         if (area < 5) {
-            func_ov020_021be508(player, area, &slot, packed.battlePosition, packed.faceUp);
+            func_ov020_021be508(player, area, (Ov020CardWord *)&slot, packed.battlePosition, packed.faceUp);
             func_ov020_021ca8b8(player, area)->unk14 &= ~0x100000;
         } else if (area <= 10) {
-            func_ov020_021be388(player, area, &slot, packed.faceUp);
+            func_ov020_021be388(player, area, (Ov020CardWord *)&slot, packed.faceUp);
             func_ov020_021ca8b8(player, area)->unk14 &= ~0x80000;
         }
-        Ov020_GetCardWord(player, area, 0)->index = func_ov020_021be5ec(player);
+        ((Ov020CardWordView *)Ov020_GetCardWord(player, area, 0))->index = func_ov020_021be5ec(player);
     }
     Ov020_StartScreenCommand(0x1c, *(u16 *)&packed, cardId, 0);
     gOv020_CommandQueue.active = 0;

@@ -1,13 +1,14 @@
 #include "game/ov004_shared.h"
+#include "game/ov003_shared.h"
 
 extern char data_ov003_021bb224[];
 
-extern int func_ov003_021b7a10(void *self, int show);
-extern int func_ov003_021b7a7c(void *self, int arg1);
-extern int func_ov003_021b7af0(void *self, int value);
-extern int func_ov003_021b7b0c(void *self, int value);
-extern int func_ov003_021b7c5c(void *self);
-extern int func_ov003_021b7e5c(void *self, int value);
+extern int func_ov003_021b7a10(Ov003_021bb224 *self, int show);
+extern int func_ov003_021b7a7c(Ov003_021bb224 *self, int arg1);
+extern int func_ov003_021b7af0(Ov003_021bb224 *self, int value);
+extern int func_ov003_021b7b0c(Ov003_021bb224 *self, int value);
+extern int func_ov003_021b7c5c(Ov003_021bb224 *self);
+extern int func_ov003_021b7e5c(Ov003_021bb224 *self, int value);
 extern int func_0201eda0(void);
 
 int func_ov004_021bdb74(Ov004_021bedd4 *self) {

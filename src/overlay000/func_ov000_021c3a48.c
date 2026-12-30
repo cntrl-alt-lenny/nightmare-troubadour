@@ -12,7 +12,7 @@ struct Entry {
 };
 
 extern Ov000_0225d1ec data_ov000_0225d1ec;
-extern Entry *func_ov000_021c3e48(void);
+extern Ov000_021c36e8 *func_ov000_021c3e48(void);
 extern int func_ov000_021c3bd0(int *args, int arg1, int arg2, int arg3);
 extern void func_ov000_021c3e64(int count);
 

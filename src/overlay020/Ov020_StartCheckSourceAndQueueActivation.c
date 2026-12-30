@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -9,12 +7,13 @@ typedef struct {
     u16 unk2_6 : 10;
     u8 pad4[0x14 - 0x4];
     u8 unk14;
-} Ov020Effect;
+} Ov020EffectView;
 
 extern u32 Ov020_FindCard(u32 copy);
 extern void func_ov020_021da788(int player, int slot, int bit, int enabled);
 
-int Ov020_StartCheckSourceAndQueueActivation(Ov020Effect *effect) {
+int Ov020_StartCheckSourceAndQueueActivation(Ov020Effect *record) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     u32 location = Ov020_FindCard(effect->unk14);
 
     if (effect->player == (u8)location && effect->slot == (u8)((u16)location >> 8)) {

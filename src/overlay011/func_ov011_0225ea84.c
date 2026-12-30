@@ -31,7 +31,7 @@ extern void func_ov011_02265cf8(void);
 extern void func_ov011_02268d74(void);
 extern int func_ov011_0226b830(void);
 extern int func_ov011_0225f150(int *args);
-extern void Main_SetTransferPoll(int (*poll)(int *args));
+extern void Main_SetTransferPoll(int);
 extern void func_ov011_02265530(void);
 extern void func_ov011_022630c8(void);
 extern int func_ov011_022658f0(void);
@@ -91,7 +91,7 @@ int func_ov011_0225ea84(void) {
     func_ov011_02265cf8();
     func_ov011_02268d74();
     func_ov011_0226b830();
-    Main_SetTransferPoll(func_ov011_0225f150);
+    Main_SetTransferPoll((int)func_ov011_0225f150);
     func_ov011_02265530();
     func_ov011_022630c8();
     func_ov011_022658f0();

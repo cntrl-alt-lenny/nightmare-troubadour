@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -10,7 +8,7 @@ typedef struct {
     u16 unk4_0 : 5;
     u16 copy : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -26,22 +24,21 @@ typedef struct {
 } Unk_021ca8b8;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
-extern int Ov020_EffectStillFitsSlot(Ov020Effect *effect, int player, int slot);
 extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 
-int Ov020_ResolveLinkTargetToActiveMonster(Ov020Effect *effect) {
+int Ov020_ResolveLinkTargetToActiveMonster(Ov020Effect *record) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     int location;
 
     if (effect->copy != func_ov020_021ca8b8(effect->player, effect->slot)->copyLow
             + func_ov020_021ca8b8(effect->player, effect->slot)->copyHigh * 2) {
         return 0;
     }
-    if (Ov020_IsTargetStillThere(effect, 0, &location) != 0) {
+    if (Ov020_IsTargetStillThere((Ov020Effect *)effect, 0, &location) != 0) {
         int player = location & 0xff;
         int slot = ((u16)location >> 8) & 0xff;
 
-        if (Ov020_EffectStillFitsSlot(effect, player, slot) != 0) {
+        if (Ov020_EffectStillFitsSlot((Ov020Effect *)effect, player, slot) != 0) {
             Ov020_QueueAddSlotEffect(player, slot,
                     (u16)((u8)effect->player | ((u8)effect->slot << 8)), 0x106, 0);
         }

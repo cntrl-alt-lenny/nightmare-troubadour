@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -13,7 +11,7 @@ typedef struct {
     u16 unk4_4 : 1;
     u16 copy : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -29,12 +27,9 @@ typedef struct {
 } Unk_021ca8b8;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
-extern int Ov020_EffectStillFitsSlot(Ov020Effect *effect, int player, int slot);
 extern void func_ov020_021d66d0(int player, u16 equip, u16 target);
 
-int Ov020_ResolveBlastWithChain(Ov020Effect *effect) {
+int Ov020_ResolveBlastWithChain(Ov020EffectView *effect) {
     if (effect->copy != func_ov020_021ca8b8(effect->player, effect->slot)->index * 2 +
             func_ov020_021ca8b8(effect->player, effect->slot)->player) {
         return 0;
@@ -43,10 +38,10 @@ int Ov020_ResolveBlastWithChain(Ov020Effect *effect) {
         effect->sendToGrave = 1;
         return 0;
     }
-    if (Ov020_IsTargetStillThere(effect, 0, 0) != 0) {
-        int target = Ov020_GetTargetSlot(effect, 0);
+    if (Ov020_IsTargetStillThere((Ov020Effect *)effect, 0, 0) != 0) {
+        int target = Ov020_GetTargetSlot((Ov020Effect *)effect, 0);
 
-        if (Ov020_EffectStillFitsSlot(effect, target & 0xff, ((u16)target >> 8) & 0xff) != 0) {
+        if (Ov020_EffectStillFitsSlot((Ov020Effect *)effect, target & 0xff, ((u16)target >> 8) & 0xff) != 0) {
             func_ov020_021d66d0(effect->player,
                     (u16)((u8)effect->player | ((u8)effect->slot << 8)), (u16)target);
             return 0;

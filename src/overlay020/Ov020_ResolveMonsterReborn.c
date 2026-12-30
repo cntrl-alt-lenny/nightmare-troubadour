@@ -30,7 +30,8 @@ extern int Ov020_FindFreeMonsterZone(int player);
 extern void func_ov020_022410f8(int player, Ov020CardWord *card, int arg2, u32 arg3);
 extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 
-int Ov020_ResolveMonsterReborn(Ov020EffectView *effect) {
+int Ov020_ResolveMonsterReborn(Ov020Effect *record) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     if (effect->effectNegated) {
         return 0;
     }

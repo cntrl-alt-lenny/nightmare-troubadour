@@ -37,14 +37,15 @@ extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
 extern void func_ov020_021b8a00(int player, int text);
 extern int Ov020_EffectFitsSlot(Ov020Effect *effect, int player, int slot);
-extern void func_ov020_0224e1c8(int player, int id, int (*fits)(Ov020Effect *effect, int player, int slot));
+extern void func_ov020_0224e1c8(int player, int id, int (*filter)(Ov020Effect *effect, int player, int slot));
 extern void func_ov020_0222c53c(int (*filter)(Ov020Effect *effect, int player, int slot));
 extern int func_ov020_0222c4dc(void);
 extern int Ov020_TributeOwnSlot(int player, int slot);
 extern int Ov020_GetSlotAttack(int player, int slot);
 extern int func_ov020_021c6c60(int player, int slot);
 
-int Ov020_StartSelectAndTributeMonster(Ov020Effect *effect, Ov020Effect *previous) {
+int Ov020_StartSelectAndTributeMonster(void *record, Ov020Effect *previous) {
+    Ov020Effect *effect = record;
     char prompt[0x200];
     int tributeId;
     int player, slot;

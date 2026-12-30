@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -9,7 +8,7 @@ typedef struct {
     u16 : 4;
     u16 unk4_0 : 5;
     u16 copy : 8;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -28,7 +27,7 @@ extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_ov020_021bc208(int player, int slot, int effectId, int value);
 extern int Ov020_CanActivateOncePerTurn(Ov020Effect *effect, Ov020Effect *unusedContext);
 
-int func_ov020_021f5a20(Ov020Effect *effect, Ov020Effect *context) {
+int func_ov020_021f5a20(Ov020EffectView *effect, Ov020EffectView *context) {
     if (effect->copy != func_ov020_021ca8b8(effect->player, effect->slot)->copyHigh * 2 +
             func_ov020_021ca8b8(effect->player, effect->slot)->copyLow) {
         return 0;
@@ -39,5 +38,5 @@ int func_ov020_021f5a20(Ov020Effect *effect, Ov020Effect *context) {
     if ((func_ov020_021ca8b8(effect->player, effect->slot)->unk14 >> 22) & 1) {
         return 0;
     }
-    return Ov020_CanActivateOncePerTurn(effect, context);
+    return Ov020_CanActivateOncePerTurn((Ov020Effect *)effect, (Ov020Effect *)context);
 }

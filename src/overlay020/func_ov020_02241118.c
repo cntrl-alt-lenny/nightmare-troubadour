@@ -14,7 +14,8 @@ extern int Ov020_CountActiveCards(int id);
 extern u32 Ov020_FindCard(u32 copy);
 extern void func_ov020_022414d4(void);
 
-void func_ov020_02241118(int player, Ov020CardWordView *card, int faceUp, int position, u32 sourceAndFlags) {
+void func_ov020_02241118(int player, Ov020CardWord *record, int faceUp, int position, u32 sourceAndFlags) {
+    Ov020CardWordView *card = (Ov020CardWordView *)record;
     int slot = Ov020_FindFreeMonsterZoneUncapped(player);
 
     if (slot < 0) {

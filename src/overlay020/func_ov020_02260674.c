@@ -13,7 +13,7 @@ typedef struct {
 extern HeapInfo data_02096f64;
 
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(void *heap, void *p);
+extern void NNS_FndFreeToExpHeap(char *heap, int p);
 extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
 extern void func_02007564(void *arg0, int arg1);
 extern int func_ov020_021b9e2c(void);
@@ -25,7 +25,7 @@ extern int Card_IsMonster(int id);
 
 static inline void FreeBlock(void *p) {
     func_02007320(p);
-    NNS_FndFreeToExpHeap(data_02096f64.unk2c, p);
+    NNS_FndFreeToExpHeap((char *)data_02096f64.unk2c, (int)p);
 }
 
 static inline void *AllocBlock(int size) {

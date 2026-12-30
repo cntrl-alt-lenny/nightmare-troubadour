@@ -3,7 +3,7 @@
 
 extern Ov011_0227b6c8 data_ov011_0227b6c8;
 extern Ov000Button data_ov011_0227d97c[];
-extern char *func_ov000_021b6458(Ov000Button *self);
+extern int func_ov000_021b6458(Ov000Button *self);
 extern void func_ov000_021b643c(Ov000Button *item);
 
 int func_ov011_0226a674(void)

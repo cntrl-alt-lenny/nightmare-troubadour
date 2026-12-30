@@ -15,7 +15,8 @@ extern void func_ov000_021bad70(Ov000_021bad70 *obj, int index, Ov000TextureArea
 extern void func_ov000_021bb5e4(Ov000Object *obj, Ov000TextureArea *src);
 extern int func_ov000_021bb228(Ov000Object *obj);
 
-int func_ov000_021bb0e0(Owner *owner) {
+int func_ov000_021bb0e0(Ov000_021bb0d0 *record) {
+    Owner *owner = (Owner *)record;
     Ov000TextureArea frameData;
     Ov000_021bad70 *obj = owner->unk0;
     int index = owner->unkE0_0;

@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -11,7 +9,7 @@ typedef struct {
     u16 choiceCount : 3;
     u16 unk6_3 : 13;
     u16 targets[4];
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u8 pad0[0x590];
@@ -20,9 +18,10 @@ typedef struct {
 
 extern UnkPlayer data_ov020_0228104c[];
 extern int func_ov020_021bdcc0(int player, int idx);
-extern int func_ov020_021d4a08(Ov020Effect *effect, int player, u32 *card);
+extern int func_ov020_021d4a08(Ov020EffectView *effect, int player, u32 *card);
 
-int Ov020_ResolveRecoverRemovedTargets(Ov020Effect *effect) {
+int Ov020_ResolveRecoverRemovedTargets(Ov020Effect *record) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     if (effect->choiceCount) {
         int index = func_ov020_021bdcc0(effect->player, effect->targets[effect->choiceCount - 1]);
 

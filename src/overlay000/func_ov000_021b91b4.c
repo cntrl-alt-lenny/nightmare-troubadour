@@ -3,18 +3,18 @@
 #include "game/ov000_object.h"
 
 extern HeapInfo data_02096f64;
-extern int func_ov000_021b9358(Ov000Texture *texture, int *texKey, int *tex4x4Key, int *plttKey);
+extern int func_ov000_021b9358(G3dTex **texture, u32 *texKey, u32 *tex4x4Key, u32 *plttKey);
 extern void NNS_G3dTexSetTexKey(G3dTex *tex, int texKey, int tex4x4Key);
 extern void DC_StoreAll(void);
 extern void NNS_G3dTexLoad(G3dTex *tex, int beginAndEnd);
 extern void NNS_G3dPlttSetPlttKey(void *tex, int key);
 extern void NNS_G3dPlttLoad(G3dTex *tex, int beginAndEnd);
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
+extern void NNS_FndFreeToExpHeap(char *o, int p);
 
 static inline void FreeBlock(void *block) {
     func_02007320(block);
-    NNS_FndFreeToExpHeap(data_02096f64.unk2c, block);
+    NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)block);
 }
 
 int func_ov000_021b91b4(Ov000Texture *texture) {
@@ -23,7 +23,7 @@ int func_ov000_021b91b4(Ov000Texture *texture) {
     int plttKey;
     G3dTex *tex;
 
-    if (!func_ov000_021b9358(texture, &texKey, &tex4x4Key, &plttKey)) {
+    if (!func_ov000_021b9358((G3dTex **)texture, (u32 *)&texKey, (u32 *)&tex4x4Key, (u32 *)&plttKey)) {
         return 0;
     }
     tex = texture->unk0;

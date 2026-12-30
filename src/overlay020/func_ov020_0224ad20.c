@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -8,7 +6,7 @@ typedef struct {
     u16 unk2_1 : 15;
     u16 unk4_0 : 13;
     u16 targetCount : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -20,11 +18,9 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int Ov020_EffectFitsSlot(Ov020Effect *effect, int player, int slot);
 
-int func_ov020_0224ad20(Ov020Effect *effect, Ov020Effect *previous) {
+int func_ov020_0224ad20(Ov020EffectView *effect, Ov020EffectView *previous) {
     int pair, side, slot;
     int savedC, saved8;
     int result;
@@ -36,15 +32,15 @@ int func_ov020_0224ad20(Ov020Effect *effect, Ov020Effect *previous) {
         return 0;
     }
     if (previous->targetCount == 1) {
-        pair = Ov020_GetTargetSlot(previous, 0);
+        pair = Ov020_GetTargetSlot((Ov020Effect *)previous, 0);
         side = (u8)pair;
         slot = (u8)((u16)pair >> 8);
-        if (Ov020_EffectFitsSlot(effect, side, slot) != 0) {
+        if (Ov020_EffectFitsSlot((Ov020Effect *)effect, side, slot) != 0) {
             savedC = func_ov020_021ca8b8(side, slot)->unkC;
             saved8 = func_ov020_021ca8b8(side, slot)->unk8;
             func_ov020_021ca8b8(side, slot)->unkC = 0;
             func_ov020_021ca8b8(side, slot)->unk8 = 1;
-            result = Ov020_EffectFitsSlot(previous, side, slot);
+            result = Ov020_EffectFitsSlot((Ov020Effect *)previous, side, slot);
             func_ov020_021ca8b8(side, slot)->unkC = savedC;
             func_ov020_021ca8b8(side, slot)->unk8 = saved8;
             if (result == 0) {

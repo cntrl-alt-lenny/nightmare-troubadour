@@ -6,7 +6,7 @@
 extern Ov015State data_ov015_0226b4a8;
 extern Ov015Work data_ov015_0226a4a8;
 extern Ov015Entry *func_ov015_022647a0(Ov015Entry *entries, int count);
-extern u32 func_ov015_02264838(Ov015Entry *entry);
+extern u8 func_ov015_02264838(Ov015Entry *entry);
 extern void func_ov015_0226481c(Ov015Entry *self, u32 value);
 extern int func_0201345c(int id);
 extern int *func_0201312c(int arg0);

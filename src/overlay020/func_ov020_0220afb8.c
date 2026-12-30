@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_card_word.h"
 
 typedef struct {
     u16 id;
@@ -29,7 +28,7 @@ typedef struct {
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_FindFreeMonsterZoneUncapped(int player);
 extern int Ov020_CanSpecialSummon(int player);
-extern void func_ov020_022410f8(int player, UnkCard *card, int arg2, u32 arg3);
+extern void func_ov020_022410f8(int player, Ov020CardWord *card, int arg2, u32 arg3);
 
 int func_ov020_0220afb8(Ov020Effect *effect) {
     if (effect->copy != func_ov020_021ca8b8(effect->player, effect->slot)->card.unk0_13 +
@@ -42,6 +41,6 @@ int func_ov020_0220afb8(Ov020Effect *effect) {
     if (Ov020_CanSpecialSummon(effect->player) == 0) {
         return 0;
     }
-    func_ov020_022410f8(effect->player, &func_ov020_021ca8b8(effect->player, effect->slot)->card, 1, 1);
+    func_ov020_022410f8(effect->player, (Ov020CardWord *)(&func_ov020_021ca8b8(effect->player, effect->slot)->card), 1, 1);
     return 0;
 }

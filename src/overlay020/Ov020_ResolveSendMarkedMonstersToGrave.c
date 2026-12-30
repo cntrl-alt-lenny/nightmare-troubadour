@@ -23,7 +23,7 @@ typedef struct {
 extern Ov020DuelView data_ov020_0228204c;
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov020_SendSlotToGrave(Ov020EffectView *effect, int player, int slot);
+extern int Ov020_SendSlotToGrave(Ov020Effect *effect, int player, int slot);
 
 int Ov020_ResolveSendMarkedMonstersToGrave(Ov020EffectView *effect) {
     int i;
@@ -41,7 +41,7 @@ int Ov020_ResolveSendMarkedMonstersToGrave(Ov020EffectView *effect) {
         side = data_ov020_0228204c.turnPlayer ^ i;
         for (slot = 0; slot < 5; slot++) {
             if (Ov020_SlotHasEffect(side, slot, 0x12ea) != 0) {
-                Ov020_SendSlotToGrave(effect, side, slot);
+                Ov020_SendSlotToGrave((Ov020Effect *)effect, side, slot);
             }
         }
     }

@@ -7,11 +7,11 @@ extern int (*gGfdFreePlttVram)(u32 key);
 extern void func_02037008(void *tex, u32 *texKey, u32 *tex4x4Key);
 extern u32 func_02036f68(void *tex);
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
+extern void NNS_FndFreeToExpHeap(char *o, int p);
 
 static inline void FreeBlock(void *block) {
     func_02007320(block);
-    NNS_FndFreeToExpHeap(data_02096f64.unk2c, block);
+    NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)block);
 }
 
 int func_ov000_021b90cc(Ov000Texture *texture) {

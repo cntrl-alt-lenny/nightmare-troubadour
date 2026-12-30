@@ -14,7 +14,7 @@ extern u32 func_02034dbc(u32 size, int b, int c);
 extern u32 func_02034f90(u32 size, int b, int c);
 extern int func_0201a80c(void *file, u32 texAddr, u32 plttAddr);
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
+extern void NNS_FndFreeToExpHeap(char *o, int p);
 
 void func_ov001_02261708(UnkTexture *texture, const char *path, int size) {
     void *file = func_02006d98(path, 4);
@@ -24,5 +24,5 @@ void func_ov001_02261708(UnkTexture *texture, const char *path, int size) {
     texture->unk8 = func_02034f90(0x200, 0, 0);
     func_0201a80c(file, (texture->unk4 & 0xffff) << 3, (texture->unk8 & 0xffff) << 3);
     func_02007320(file);
-    NNS_FndFreeToExpHeap(data_02096f64.unk2c, file);
+    NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)file);
 }

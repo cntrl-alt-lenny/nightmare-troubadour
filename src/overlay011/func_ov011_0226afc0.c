@@ -1,5 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov000_core.h"
 
 typedef struct {
     u8 pad0[8];
@@ -19,10 +18,9 @@ typedef struct {
 } Ov011_0227da00;
 
 extern Ov011_0227da00 data_ov011_0227da00;
-extern char *func_ov000_021b6458(Ov000Item *self);
-extern void func_ov000_021b643c(Ov000Item *item);
+extern int func_ov000_021b6458(Ov000Button *self);
+extern void func_ov000_021b643c(Ov000Button *item);
 extern int func_ov000_021bc9f4(int arg0);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 int func_ov011_0226afc0(void) {
     u32 i;
@@ -31,8 +29,8 @@ int func_ov011_0226afc0(void) {
     for (i = 0; i < 5; i++) {
         Ov000Item *item = &ptr->unk648[i];
 
-        if (func_ov000_021b6458(item)) {
-            func_ov000_021b643c(item);
+        if (func_ov000_021b6458((Ov000Button *)item)) {
+            func_ov000_021b643c((Ov000Button *)item);
             ptr->unkbfc_0 = item->unk8;
             if (i == 0 && func_ov000_021bc9f4(1) + func_ov000_021bc9f4(2) == 0) {
                 Sound_PlayEffect(0x46, -1, 0, 1);

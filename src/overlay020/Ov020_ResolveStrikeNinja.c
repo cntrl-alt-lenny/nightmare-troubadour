@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -12,7 +10,7 @@ typedef struct {
     u16 unk4_0 : 5;
     u16 copy : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 unk0 : 13;
@@ -35,7 +33,7 @@ extern int Ov020_RemoveSlotFromPlay(Ov020Effect *effect, int player, int slot, i
 extern int func_ov020_021c06bc(int player, int slot, int a);
 extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
-int Ov020_ResolveStrikeNinja(Ov020Effect *effect) {
+int Ov020_ResolveStrikeNinja(Ov020EffectView *effect) {
     if (effect->category == 3) {
         int position;
         int controller;
@@ -47,7 +45,7 @@ int Ov020_ResolveStrikeNinja(Ov020Effect *effect) {
         if (func_ov020_021ca8b8(effect->player, effect->slot)->unkC == 0) {
             return 0;
         }
-        if (Ov020_RemoveSlotFromPlay(effect, effect->player, effect->slot, 0) != 0) {
+        if (Ov020_RemoveSlotFromPlay((Ov020Effect *)effect, effect->player, effect->slot, 0) != 0) {
             position = func_ov020_021ca8b8(effect->player, effect->slot)->unk8;
             controller = func_ov020_021c06bc(effect->player, effect->slot, 1);
             Ov020_QueueAddPlayerEffect(effect->player, effect->id, 1,

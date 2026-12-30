@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -15,7 +13,7 @@ typedef struct {
     u16 unk4_13 : 3;
     u16 unk6;
     u16 targets[4];
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -30,21 +28,21 @@ typedef struct {
 } Unk_021ca8b8;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
 extern int func_ov020_021e78d0(Ov020Effect *effect, int player, int slot);
 extern u32 Card_GetType(int id);
 extern void func_ov020_021d66d0(int player, u16 equip, u16 target);
 extern void func_ov020_021d3e44(int player, int slot, int value);
 
-int Ov020_ResolveEquipTarget(Ov020Effect *effect, Ov020Effect *unusedContext) {
+int Ov020_ResolveEquipTarget(Ov020Effect *record, Ov020Effect *unusedContext) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     int target;
 
     if (effect->copy != func_ov020_021ca8b8(effect->player, effect->slot)->player +
             (func_ov020_021ca8b8(effect->player, effect->slot)->index << 1)) {
         return 0;
     }
-    if (Ov020_IsTargetStillThere(effect, 0, &target) == 0 ||
-            func_ov020_021e78d0(effect, target & 0xff, ((u16)target >> 8) & 0xff) == 0) {
+    if (Ov020_IsTargetStillThere((Ov020Effect *)effect, 0, &target) == 0 ||
+            func_ov020_021e78d0((Ov020Effect *)effect, target & 0xff, ((u16)target >> 8) & 0xff) == 0) {
         effect->sendToGrave = 1;
         return 0;
     }

@@ -1,4 +1,4 @@
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -11,7 +11,7 @@ typedef struct {
 } Unk_021ca8b8;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int func_ov020_021f01f4(int player, int slotPlayer, int slot, void *other);
+extern int func_ov020_021f01f4(int player, int slotPlayer, int slot, Ov020_021f0114 *other);
 
 int func_ov020_0224da28(int player, int targetId) {
     int i;

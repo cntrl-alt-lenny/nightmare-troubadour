@@ -39,7 +39,8 @@ extern int Ov020_AskForCoinChoice(int text);
 extern void func_ov020_02238c34(int player, int slot, int arg2, int arg3);
 extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 
-int Ov020_ResolveFairyBox(Ov020EffectView *effect) {
+int Ov020_ResolveFairyBox(Ov020Effect *record) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     if (effect->unk4_2) {
         return 0;
     }

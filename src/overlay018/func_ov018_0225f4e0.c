@@ -1,20 +1,18 @@
 #include "game/main_shared.h"
 #include "game/ov018_shared.h"
-
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/scene2d.h"
+#include "game/ov000_core.h"
 
 typedef struct {
     u8 pad0[8];
     int unk8;
     u8 padc[0x20];
-} AnimationControl;
+} AnimationControlView;
 
 typedef struct {
-    AnimationControl control;
+    AnimationControlView control;
     void *unk2c;
-} CellAnimation;
+} CellAnimationView;
 
 typedef struct {
     u32 unk0_0 : 3;
@@ -32,20 +30,19 @@ typedef struct {
     u32 unkc_3 : 29;
 } Ov000Item;
 
-extern CellAnimation *data_ov018_02260380[];
+extern CellAnimationView *data_ov018_02260380[];
 extern Ov018_022602c0 data_ov018_022602c0;
 extern void G2d_ApplyCellFrame(CellAnimation *sprite, int frame);
-extern char *func_ov000_021b6458(Ov000Item *self);
-extern void CellAnimation_SetFrame(CellAnimation *sprite, u16 frame);
+extern int func_ov000_021b6458(Ov000Button *self);
 extern unsigned int NNS_G2dGetAnimCtrlCurrentFrame(AnimationControl *control);
-extern int func_0201c010(void *arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern int func_0201c010(int arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 
 int func_ov018_0225f4e0(Ov000Item *item)
 {
     Ov018_022602c0 *state = &data_ov018_022602c0;
     int arg8 = 0;
     int arg9 = 0;
-    CellAnimation *sprite = data_ov018_02260380[item->unk6];
+    CellAnimationView *sprite = data_ov018_02260380[item->unk6];
     int frame = item->unk7;
     int selected = 0;
     Main_0201c010 pos;
@@ -56,19 +53,19 @@ int func_ov018_0225f4e0(Ov000Item *item)
         selected = 1;
     }
     if (item->unk7 != 0xff) {
-        G2d_ApplyCellFrame(sprite, frame);
+        G2d_ApplyCellFrame((CellAnimation *)sprite, frame);
     } else {
         int *active = &sprite->control.unk8;
         int mode = item->unkc_1;
         u32 current;
 
         *active = 0;
-        if (func_ov000_021b6458(item)) {
+        if (func_ov000_021b6458((Ov000Button *)item)) {
             mode = 1;
         } else if (state->unk2c4_21 != item->unk8) {
-            CellAnimation_SetFrame(sprite, 0);
+            CellAnimation_SetFrame((CellAnimation *)sprite, 0);
         }
-        current = NNS_G2dGetAnimCtrlCurrentFrame(&sprite->control);
+        current = NNS_G2dGetAnimCtrlCurrentFrame((AnimationControl *)&sprite->control);
         switch (mode) {
         case 0:
             break;
@@ -98,11 +95,11 @@ int func_ov018_0225f4e0(Ov000Item *item)
     }
     if (item->unk8 == 4) {
         if (selected) {
-            CellAnimation_SetFrame(sprite, 5);
+            CellAnimation_SetFrame((CellAnimation *)sprite, 5);
         } else {
-            CellAnimation_SetFrame(sprite, 3);
+            CellAnimation_SetFrame((CellAnimation *)sprite, 3);
         }
     }
-    func_0201c010((void *)1, sprite->unk2c, &pos, 0, 0, 0, 0x10, 1, arg8, arg9, 0, 0);
+    func_0201c010((int)1, sprite->unk2c, &pos, 0, 0, 0, 0x10, 1, arg8, arg9, 0, 0);
     return 0;
 }

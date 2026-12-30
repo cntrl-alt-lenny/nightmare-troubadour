@@ -34,7 +34,7 @@ extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
 /* Its definition names only the first parameter; r1 and r2 are set for it here. */
 extern void func_ov000_021bb654(Ov000Object *obj, int x, int y);
 extern void func_ov000_021bb5d8(Ov000Object *obj, int value);
-extern void func_ov000_021bb6b4(Ov000Object *obj, u32 value);
+extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
 extern int func_ov000_021bc9f4(int id);
 extern void func_ov011_02263d24(Ov000Object *objs, int arg1, int value, int x, unsigned int y, int width, int count, int fill);
 

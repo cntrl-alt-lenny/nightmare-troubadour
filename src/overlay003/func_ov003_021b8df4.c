@@ -8,7 +8,7 @@ typedef struct {
     int unk18;
 } UnkStruct_021b8df4;
 
-extern int func_ov003_021b8cd4(UnkStruct_021b8df4 *arg0, int arg1, int arg2, int arg3, int *arg4, int *arg5, int *arg6);
+extern int func_ov003_021b8cd4(void *arg0, int arg1, int arg2, int arg3, int *arg4, int *arg5, int *arg6);
 
 int func_ov003_021b8df4(UnkStruct_021b8df4 *arg0, int arg1, int arg2, int arg3) {
     arg0->unk4 = arg1 << 12;

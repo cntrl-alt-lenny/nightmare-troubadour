@@ -33,7 +33,7 @@ extern int func_ov020_021bdd4c(int player, int idx);
 extern int func_ov020_021c5168(int player, int fromPlayer, int idx);
 extern int func_ov020_021bdcc0(int player, int idx);
 extern int func_ov020_021c5014(int player, int cardPlayer, int index);
-extern u32 Ov020_FindCard(int idx);
+extern u32 Ov020_FindCard(u32 idx);
 
 int func_ov020_021b9b64(int index) {
     Ov020CardWord *card = &gOv020_CardListCards[index];

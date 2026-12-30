@@ -1,5 +1,6 @@
 #include "game/ov015_shared.h"
 #include "game/shared_scene.h"
+#include "game/main_shared.h"
 
 typedef struct {
     char pad0[4];
@@ -12,7 +13,7 @@ extern Ov015Work data_ov015_0226a4a8;
 
 extern int func_ov000_021c384c(void);
 extern int func_ov000_021c383c(void);
-extern Struct_020192dc *func_020192dc(void);
+extern Main_020192dc *func_020192dc(void);
 extern void func_ov015_022604d8(int value);
 extern int func_ov015_022646f4(void);
 extern void func_ov015_0226029c(int id);
@@ -66,10 +67,10 @@ void func_ov015_0225fca0(void) {
         gSharedState.extraFrames = -1;
         break;
     default:
-        switch (func_020192dc()->unk4) {
+        switch (((Struct_020192dc *)func_020192dc())->unk4) {
         case 1:
             func_ov015_022604d8(6);
-            gSharedState.extraFrames = func_020192dc()->unk10;
+            gSharedState.extraFrames = ((Struct_020192dc *)func_020192dc())->unk10;
             break;
         case 2:
             func_ov015_022604d8(8);

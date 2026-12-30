@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -12,31 +10,30 @@ typedef struct {
     u16 unk4_0 : 5;
     u16 copy : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
     u32 unk0_13 : 8;
     u32 used : 1;
     u32 unk0_22 : 10;
-} Ov020CardWord;
+} Ov020CardWordView;
 
 extern int Card_IsMonster(int id);
 extern int Card_IsEffectMonster(int id);
-extern u32 Ov020_FindCard(int idx);
+extern u32 Ov020_FindCard(u32 idx);
 extern int Ov020_CountActiveCards(int id);
 extern int func_0202b314(int id);
 extern int Ov020_IsCardVisible(int player, int loc, int idx);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int func_ov020_021ca540(int player, int loc, int idx);
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
-extern Ov020CardWord *Ov020_GetCardWord(int player, int area, int index);
 extern int Ov020_IsCardNegatedByField(int player, int id);
-extern int func_ov020_021bec00(Ov020Effect *effect);
+extern int func_ov020_021bec00(Ov020_021bec00 *effect);
 
-int func_ov020_021ee094(Ov020Effect *self) {
+int func_ov020_021ee094(Ov020EffectView *self) {
     if (Card_IsMonster(self->id) && Card_IsEffectMonster(self->id)) {
-        u32 loc = Ov020_FindCard(self->copy);
+        u32 loc = Ov020_FindCard((u32)self->copy);
         if (Ov020_CountActiveCards(0x148e) && func_0202b314(self->id) == 1) return 1;
         if (self->category != 2) {
             int locArea = (u8)((u16)loc >> 8);
@@ -54,7 +51,7 @@ int func_ov020_021ee094(Ov020Effect *self) {
             if (Ov020_SlotHasEffectValue(self->player, 11, 0x1679, 1)) return 1;
         }
         if (loc != 0x1000) {
-            if (Ov020_GetCardWord((u8)loc, (u8)((u16)loc >> 8), (u16)(loc >> 16))->used) return 1;
+            if (((Ov020CardWordView *)Ov020_GetCardWord((u8)loc, (u8)((u16)loc >> 8), (u16)(loc >> 16)))->used) return 1;
         }
     }
     if (!Card_IsMonster(self->id)) {
@@ -63,6 +60,6 @@ int func_ov020_021ee094(Ov020Effect *self) {
     if (self->slot >= 5 && self->slot <= 10) {
         if (Ov020_IsCardNegatedByField(self->player, self->id)) return 1;
     }
-    if (Ov020_CountActiveCards(0x159d) && func_ov020_021bec00(self)) return 1;
+    if (Ov020_CountActiveCards(0x159d) && func_ov020_021bec00((Ov020_021bec00 *)self)) return 1;
     return 0;
 }

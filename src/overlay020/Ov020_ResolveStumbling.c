@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u32 copy : 8;
@@ -15,7 +13,7 @@ typedef struct {
     u16 unk2_1 : 15;
     u8 pad4[0x14 - 0x4];
     Ov020EffectEvent event;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 unk0 : 13;
@@ -30,17 +28,16 @@ typedef struct {
 } Unk_021ca8b8;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int Ov020_TryChangePosition(Ov020Effect *effect, int player, int slot, int toggleFace,
-        int minFlipKind);
+extern int Ov020_TryChangePosition(Ov020Effect *effect, int player, int slot, int toggleFace, int minFlipKind);
 
-int Ov020_ResolveStumbling(Ov020Effect *effect) {
+int Ov020_ResolveStumbling(Ov020EffectView *effect) {
     Ov020EffectEvent *event = &effect->event;
 
     if (effect->event.copy == func_ov020_021ca8b8(event->player, event->slot)->unk0_13
                     + func_ov020_021ca8b8(event->player, event->slot)->unk0_22 * 2 &&
             func_ov020_021ca8b8(event->player, event->slot)->unkC != 0 &&
             func_ov020_021ca8b8(event->player, event->slot)->unk8 == 0) {
-        Ov020_TryChangePosition(effect, event->player, event->slot, 0, 0);
+        Ov020_TryChangePosition((Ov020Effect *)effect, event->player, event->slot, 0, 0);
     }
     return 0;
 }

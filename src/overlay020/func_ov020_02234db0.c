@@ -21,7 +21,7 @@ extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov020_FindFreeMonsterZone(int player);
 extern int Ov020_CanSpecialSummon(int player);
 extern void func_ov020_021ddc08(int player, u16 a, int b);
-extern void func_ov020_02241118(int player, u32 *card, int unk2, int unk3, int unk4);
+extern void func_ov020_02241118(int player, Ov020CardWord *card, int unk2, int unk3, u32 unk4);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);
 
 int func_ov020_02234db0(int turnPlayer) {
@@ -39,7 +39,7 @@ int func_ov020_02234db0(int turnPlayer) {
             card.id = 0x13fb;
             card.player = player;
             func_ov020_021ddc08(player, id, slot);
-            func_ov020_02241118(player, (u32 *)&card, 1, 0, 1);
+            func_ov020_02241118(player, (Ov020CardWord *)((u32 *)&card), 1, 0, 1);
             Ov020_QueueRemoveSlotEffect(player, slot, 0x12a0, 1);
             return 0;
         }

@@ -8,7 +8,7 @@ typedef struct {
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void func_ov020_021d5884(u16 a, u16 b);
-extern void func_ov020_021d5660(u16 a, u16 b);
+extern void func_ov020_021d5660(int a, int b);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 
 void func_ov020_021d55b8(u16 source, u16 destination) {

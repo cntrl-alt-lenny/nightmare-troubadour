@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u32 id : 13;
@@ -22,14 +21,14 @@ typedef struct {
     u16 targetCount : 3;
     u16 unk6;
     u32 unk8[4];
-} Ov020Effect;
+} Ov020EffectView;
 
-extern Unk_Card *Ov020_GetCardWord(int player, int loc, int idx);
+extern void *Ov020_GetCardWord(int player, int loc, int idx);
 extern int func_ov020_021ef4f0(Ov020Effect *effect);
 
 int func_ov020_021bfc48(int player, int slot, int index) {
     Unk_Card *card;
-    Ov020Effect effect;
+    Ov020EffectView effect;
     int *words;
 
     if (slot <= 4) {
@@ -48,5 +47,5 @@ int func_ov020_021bfc48(int player, int slot, int index) {
     effect.id = card->id;
     effect.copy = card->player + (card->index << 1);
     effect.category = 0;
-    return func_ov020_021ef4f0(&effect);
+    return func_ov020_021ef4f0((Ov020Effect *)&effect);
 }

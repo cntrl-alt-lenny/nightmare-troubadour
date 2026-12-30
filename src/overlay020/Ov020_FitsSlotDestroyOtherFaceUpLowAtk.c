@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -8,7 +7,7 @@ typedef struct {
     u16 unk4_0 : 5;
     u16 unk4_5 : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 /* unk0_13 and unk0_22 together are compared with the 8 bits at unk4_5. */
 typedef struct {
@@ -25,10 +24,9 @@ typedef struct {
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_GetSlotAttack(int player, int slot);
-extern int func_ov020_021c023c(Ov020Effect *card, int side, int slot, int check);
 extern int func_ov020_021c0274(int player, int slot);
 
-int Ov020_FitsSlotDestroyOtherFaceUpLowAtk(Ov020Effect *effect, int player, int slot) {
+int Ov020_FitsSlotDestroyOtherFaceUpLowAtk(Ov020EffectView *effect, int player, int slot) {
     if (func_ov020_021ca8b8(player, slot)->unk0 == 0) {
         return 0;
     }
@@ -41,7 +39,7 @@ int Ov020_FitsSlotDestroyOtherFaceUpLowAtk(Ov020Effect *effect, int player, int 
     if (effect->unk4_5 == func_ov020_021ca8b8(player, slot)->unk0_13 + func_ov020_021ca8b8(player, slot)->unk0_22 * 2) {
         return 0;
     }
-    if (func_ov020_021c023c(effect, player, slot, 1) == 0) {
+    if (func_ov020_021c023c((Ov020Effect *)effect, player, slot, 1) == 0) {
         return 0;
     }
     return func_ov020_021c0274(player, slot) != 0;

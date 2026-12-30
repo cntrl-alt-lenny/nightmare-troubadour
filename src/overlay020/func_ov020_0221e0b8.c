@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -11,12 +9,13 @@ typedef struct {
     u16 unk6;
     u16 targets[6];
     u8 unk14;
-} Ov020Effect;
+} Ov020EffectView;
 
 extern int func_ov020_021bdbe4(int copy);
 extern u32 Card_GetLevel(int id);
 
-int func_ov020_0221e0b8(Ov020Effect *effect) {
+int func_ov020_0221e0b8(Ov020Effect *record) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     switch (effect->id) {
     case 0x140b:
     case 0x15a3:

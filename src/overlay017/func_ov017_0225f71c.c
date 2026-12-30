@@ -11,7 +11,7 @@ extern int func_ov017_0225ed18(void);
 extern int func_ov000_021b6bc8(void *);
 extern void func_ov017_0225fc2c(int flags);
 extern void func_ov017_0225f9b0(int flags, int first, int selected, int keep);
-extern char *func_ov000_021b6458(Ov000Button *self);
+extern int func_ov000_021b6458(Ov000Button *self);
 
 void func_ov017_0225f71c(int force) {
     Ov017_02260770 *state = &data_ov017_02260770;

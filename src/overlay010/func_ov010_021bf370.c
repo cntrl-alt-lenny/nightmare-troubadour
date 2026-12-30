@@ -1,4 +1,5 @@
 #include "game/script_player.h"
+#include "game/ov010_shared.h"
 
 typedef struct {
     Script *unk0;
@@ -18,7 +19,8 @@ extern int func_ov010_021beff4(Unk021bf370 *self);
 extern int func_ov010_021bec68(Unk021bf370 *self);
 extern int func_ov010_021beeac(Unk021bf370 *self, int value);
 
-int func_ov010_021bf370(Unk021bf370 *self, int value) {
+int func_ov010_021bf370(Ov010_021bf204 *record, int value) {
+    Unk021bf370 *self = (Unk021bf370 *)record;
     void *object;
     int flags;
 

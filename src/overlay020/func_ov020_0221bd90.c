@@ -1,5 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -11,7 +10,7 @@ typedef struct {
     u16 choiceCount : 3;
     u16 unk6_3 : 13;
     u16 targets[6];
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u8 pad0[0x4b0];
@@ -27,10 +26,9 @@ extern UnkState data_ov020_02280274;
 extern Unk_02282a4c data_ov020_02282a4c;
 extern void func_ov020_02238d28(int player, int effectId);
 extern void func_ov020_021d3e44(int player, int slot, int value);
-extern void Ov020_AppendEffectChoice(Ov020Effect *effect, u16 value);
 extern void Ov020_RequestCardListChoice(int player, int effectId, int value);
 
-int func_ov020_0221bd90(Ov020Effect *effect) {
+int func_ov020_0221bd90(Ov020EffectView *effect) {
     switch (data_ov020_02280274.choiceState) {
     case 0:
         effect->choiceCount = effect->targetCount = 0;
@@ -39,7 +37,7 @@ int func_ov020_0221bd90(Ov020Effect *effect) {
         return 0;
     case 1:
         func_ov020_021d3e44(effect->player, effect->slot, data_ov020_02282a4c.unk6c + 1);
-        Ov020_AppendEffectChoice(effect, data_ov020_02282a4c.unk6c + 1);
+        Ov020_AppendEffectChoice((Ov020Effect *)effect, data_ov020_02282a4c.unk6c + 1);
         data_ov020_02280274.choiceState++;
         return 0;
     case 2:

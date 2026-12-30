@@ -28,7 +28,7 @@ extern UnkCount data_ov020_02281058[];
 extern void func_ov020_021d520c(int player, int handIndex);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern int func_ov020_021b9e2c(void);
-extern Ov020CardWordView *Ov020_GetListCard(int index);
+extern Ov020CardWord *Ov020_GetListCard(int index);
 
 int Ov020_StartRopeOfLife(Ov020EffectView *effect) {
     int i;
@@ -44,8 +44,8 @@ int Ov020_StartRopeOfLife(Ov020EffectView *effect) {
     case 1:
         Ov020_CountListableCards(effect->player, effect->id, 0);
         for (i = 0; i < func_ov020_021b9e2c(); i++) {
-            Ov020CardWordView *ownerCard = Ov020_GetListCard(i);
-            Ov020CardWordView *indexCard = Ov020_GetListCard(i);
+            Ov020CardWordView *ownerCard = (Ov020CardWordView *)Ov020_GetListCard(i);
+            Ov020CardWordView *indexCard = (Ov020CardWordView *)Ov020_GetListCard(i);
 
             effect->targets[i] = indexCard->index * 2 + ownerCard->player;
         }

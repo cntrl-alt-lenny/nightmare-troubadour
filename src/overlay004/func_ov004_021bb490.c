@@ -16,7 +16,7 @@ extern Main_02096fa8 data_02096fa8;
 
 extern void func_020274b4(int id, int count);
 extern void func_02027538(int id, int count);
-extern int func_ov004_021bd154(void *handle);
+extern int func_ov004_021bd154(void **handle);
 extern int func_ov004_021bdaa8(Ov004_021bdaa8 *self);
 extern int func_ov004_021bdc8c(Ov004_021bedd4 *self);
 extern int func_0201f2cc(void);
@@ -46,7 +46,7 @@ int func_ov004_021bb490(void) {
     } else {
         gSharedState.extraFrames = 0;
     }
-    func_ov004_021bd154(&data_ov004_021bed30);
+    func_ov004_021bd154((void **)&data_ov004_021bed30);
     func_ov004_021bdaa8(&data_ov004_021beda4);
     func_ov004_021bdc8c(&data_ov004_021bedd4);
     func_0201f2cc();

@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -12,7 +10,7 @@ typedef struct {
     u16 unk4_13 : 3;
     u16 unk6;
     u16 targets[4];
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -25,14 +23,12 @@ typedef struct {
 
 extern int func_ov020_021bdd4c(int player, int idx);
 extern int Ov020_FindFreeSpellZone(int player);
-extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void func_ov020_021d4654(int sourcePlayer, int area, int copy, int targetPlayer, int slot, int faceUp,
                                 int battlePosition);
 extern void func_ov020_021d66d0(int player, u16 equip, u16 target);
 
-int Ov020_ResolveDarkNecrofear(Ov020Effect *effect) {
+int Ov020_ResolveDarkNecrofear(Ov020EffectView *effect) {
     int targetPlayer, targetSlot, zone;
     int target;
 
@@ -42,8 +38,8 @@ int Ov020_ResolveDarkNecrofear(Ov020Effect *effect) {
     if (Ov020_FindFreeSpellZone(effect->player) == -1) {
         return 0;
     }
-    if (Ov020_IsTargetStillThere(effect, 0, 0) != 0) {
-        target = Ov020_GetTargetSlot(effect, 0);
+    if (Ov020_IsTargetStillThere((Ov020Effect *)effect, 0, 0) != 0) {
+        target = Ov020_GetTargetSlot((Ov020Effect *)effect, 0);
         targetPlayer = (u8)target;
         targetSlot = (u8)((u16)target >> 8);
         if (targetPlayer != effect->player && func_ov020_021ca8b8(targetPlayer, targetSlot)->id != 0 &&

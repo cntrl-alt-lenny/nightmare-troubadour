@@ -16,8 +16,8 @@ extern void func_ov015_02260bd0(int index);
 extern Ov000Unk *func_ov015_02260ca0(int index);
 extern int func_ov015_02260cd0(void);
 extern void func_ov000_021b8c98(Ov000Unk *obj, unsigned int value);
-extern void func_ov000_021b8c44(void *obj, Ov000Unk *value);
-extern void func_ov000_021b8c34(void *obj, Ov000Unk *value);
+extern void func_ov000_021b8c44(void *obj, void **value);
+extern void func_ov000_021b8c34(void *obj, void **value);
 extern void func_ov000_021b8c74(Ov000Unk *obj, int value);
 extern void func_ov000_021b8c1c(Ov000Unk *obj, u32 value);
 extern unsigned int func_ov000_021b8cb0(Ov000Unk *obj);
@@ -37,14 +37,14 @@ int func_ov015_0226095c(void) {
     case 1:
         func_ov015_02260bd0(0);
         func_ov000_021b8c98(func_ov015_02260ca0(0), 0);
-        func_ov000_021b8c44(list, obj);
+        func_ov000_021b8c44(list, (void **)obj);
         func_ov000_021b8c98(obj, 1);
         func_ov000_021b8c74(obj, 0);
         func_ov000_021b8c1c(obj, 0);
         phase++;
     case 2:
         if (func_ov000_021b8cb0(obj) == 2) {
-            func_ov000_021b8c34(list, obj);
+            func_ov000_021b8c34(list, (void **)obj);
             func_ov000_021b8c98(func_ov015_02260ca0(0), 1);
             work->unk14B0_20 = 1;
             Sound_PlayEffect(0x5b, -1, 0, 1);
@@ -63,7 +63,7 @@ int func_ov015_0226095c(void) {
         phase++;
     case 9:
         if (!func_ov015_02260cd0()) {
-            func_ov000_021b8c44(list, obj);
+            func_ov000_021b8c44(list, (void **)obj);
             func_ov000_021b8c98(obj, 1);
             func_ov000_021b8c74(obj, func_ov000_021b8c54(obj) - 0x1000);
             func_ov000_021b8c1c(obj, 1);
@@ -73,7 +73,7 @@ int func_ov015_0226095c(void) {
         break;
     case 10:
         if (func_ov000_021b8cb0(obj) == 2) {
-            func_ov000_021b8c34(list, obj);
+            func_ov000_021b8c34(list, (void **)obj);
             done = 1;
             phase = 0;
         }

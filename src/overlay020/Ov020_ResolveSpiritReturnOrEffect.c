@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -12,7 +11,7 @@ typedef struct {
     u16 unk4_0 : 5;
     u16 copy : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -35,28 +34,28 @@ extern int Ov020_ResolveLifePointChanges(Ov020Effect *effect, Ov020Effect *unuse
 extern int Ov020_ResolveDestroyFittingSlots(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 extern int Ov020_ResolveSetTargetFaceDownDefence(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 
-int Ov020_ResolveSpiritReturnOrEffect(Ov020Effect *effect, Ov020Effect *previous) {
+int Ov020_ResolveSpiritReturnOrEffect(Ov020EffectView *effect, Ov020EffectView *previous) {
     if (effect->category == 1 && effect->event == 5) {
         if (effect->copy != func_ov020_021ca8b8(effect->player, effect->slot)->player +
                                 (func_ov020_021ca8b8(effect->player, effect->slot)->index << 1)) {
             return 0;
         }
-        Ov020_ReturnSlotToHand(effect, effect->player, effect->slot);
+        Ov020_ReturnSlotToHand((Ov020Effect *)effect, effect->player, effect->slot);
         return 0;
     }
     switch (effect->id) {
     case 0x14ff:
-        return Ov020_ResolveApplyOpposingPlayerEffectByTurn(effect);
+        return Ov020_ResolveApplyOpposingPlayerEffectByTurn((Ov020Effect *)effect);
     case 0x1501:
-        return Ov020_ResolveDrawCards(effect, previous);
+        return Ov020_ResolveDrawCards((Ov020Effect *)effect, (Ov020Effect *)previous);
     case 0x1503:
-        return Ov020_ResolveChangeFittingTargetPosition(effect);
+        return Ov020_ResolveChangeFittingTargetPosition((Ov020Effect *)effect);
     case 0x1506:
-        return Ov020_ResolveLifePointChanges(effect, previous);
+        return Ov020_ResolveLifePointChanges((Ov020Effect *)effect, (Ov020Effect *)previous);
     case 0x1526:
-        return Ov020_ResolveDestroyFittingSlots(effect, previous);
+        return Ov020_ResolveDestroyFittingSlots((Ov020Effect *)effect, (Ov020Effect *)previous);
     case 0x1694:
-        return Ov020_ResolveSetTargetFaceDownDefence(effect, previous);
+        return Ov020_ResolveSetTargetFaceDownDefence((Ov020Effect *)effect, (Ov020Effect *)previous);
     }
     return 0;
 }

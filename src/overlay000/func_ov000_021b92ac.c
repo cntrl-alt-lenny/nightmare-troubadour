@@ -1,7 +1,7 @@
 #include "game/library_objects.h"
 #include "game/ov000_object.h"
 
-extern int func_ov000_021b9358(Ov000Texture *arg0, int *texKey, int *tex4x4Key, int *plttKey);
+extern int func_ov000_021b9358(G3dTex **arg0, u32 *texKey, u32 *tex4x4Key, u32 *plttKey);
 extern void NNS_G3dTexSetTexKey(G3dTex *tex, int texKey, int tex4x4Key);
 extern void NNS_G3dPlttSetPlttKey(void *tex, int key);
 extern void *func_ov000_021ba7b4(int (*callback)(void *), void *arg);
@@ -16,7 +16,7 @@ int func_ov000_021b92ac(Ov000Texture *arg0)
     int plttKey;
     G3dTex *tex;
 
-    if (func_ov000_021b9358(arg0, &texKey, &tex4x4Key, &plttKey) == 0)
+    if (func_ov000_021b9358((G3dTex **)arg0, (u32 *)&texKey, (u32 *)&tex4x4Key, (u32 *)&plttKey) == 0)
         return 0;
     tex = arg0->unk0;
     if (tex4x4Key != 0 || texKey != 0) {

@@ -38,8 +38,9 @@ extern int func_ov000_021b90cc(Ov000Texture *texture);
 extern void func_ov000_021b9fdc(Ov000Object *model);
 extern void *func_ov000_021b90b4(void *arg);
 
-int func_ov011_0226251c(Ov011_0227269cView *list, int message)
+int func_ov011_0226251c(Ov011_0227269c *record, int message)
 {
+    Ov011_0227269cView *list = (Ov011_0227269cView *)record;
     Ov011_0226d06c *work = &data_ov011_0226d06c;
     Ov000Object *model = &list->unk6900;
     int index = data_ov011_0227906c.unk9f4_16 - 1 > 2 ? 2 : work->unkc9f4_16 - 1;

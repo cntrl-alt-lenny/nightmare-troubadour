@@ -17,7 +17,7 @@ extern int Ov020_GetEquippedSlot(int player, int slot);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_ov020_021bcb5c(int player, int slot, int sourcePlayer, int sourceSlot);
 extern int func_ov020_021e7798(Ov020_021e7798 *effect, int player, int slot);
-extern int func_ov020_021e78d0(Ov020_021e7798 *effect, int player, int slot);
+extern int func_ov020_021e78d0(Ov020Effect *effect, int player, int slot);
 
 int func_ov020_021bc568(int player, int slot, int targetPlayer, int targetSlot) {
     int target;
@@ -43,5 +43,5 @@ int func_ov020_021bc568(int player, int slot, int targetPlayer, int targetSlot) 
             return func_ov020_021e7798(&effect, targetPlayer, targetSlot);
         }
     }
-    return func_ov020_021e78d0(&effect, targetPlayer, targetSlot) == 1;
+    return func_ov020_021e78d0((Ov020Effect *)&effect, targetPlayer, targetSlot) == 1;
 }

@@ -19,7 +19,7 @@ typedef struct {
 } Unk_021ca8b8;
 
 extern int func_ov020_021be5ec(int player);
-extern void func_ov020_021be508(int player, int slot, Unk_Card *card, int value, int active);
+extern void func_ov020_021be508(int player, int slot, Ov020CardWord *card, int value, int active);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_IsScreenCommandBusy(int kind);
@@ -48,7 +48,7 @@ void func_ov020_021d110c(void) {
             card.unk0_0 = cardId;
             card.unk0_13 = owner;
             card.unk0_22 = func_ov020_021be5ec(owner);
-            func_ov020_021be508(player, slot, &card, battlePosition, faceUp);
+            func_ov020_021be508(player, slot, (Ov020CardWord *)&card, battlePosition, faceUp);
         }
         func_ov020_021ca8b8(player, slot)->unk14 |= 0x100000;
         func_ov020_021ca8b8(player, slot)->unk14 |= 8;

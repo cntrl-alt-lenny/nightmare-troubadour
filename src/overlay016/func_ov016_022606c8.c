@@ -1,10 +1,7 @@
 #include "game/library_objects.h"
 #include "game/main_shared.h"
 #include "game/ov016_shared.h"
-
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov000_shared.h"
 
 typedef struct {
     u16 sizeUnit;
@@ -31,11 +28,11 @@ extern Ov016Record data_ov016_02262f4c[];
 extern HeapInfo data_02096f64;
 extern void func_0203a608(G3dResFile *file);
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
+extern void NNS_FndFreeToExpHeap(char *o, int p);
 extern void *func_ov000_021b8ff8(const char *path);
 extern unsigned char func_ov000_021b8f6c(G3dResFile *file);
 extern void *NNS_G3dGetMdlSet(G3dResFile *file);
-extern void func_020373f4(Ov016RenderObj *obj, void *model);
+extern void func_020373f4(Ov000RenderObj *obj, void *model);
 
 static inline void *GetDictData(const G3dDict *dict, u32 index) {
     G3dDictEntryHeader *header = (G3dDictEntryHeader *)((u8 *)dict + dict->ofsEntry);
@@ -59,12 +56,12 @@ void func_ov016_022606c8(int index) {
     func_0203a608(work->unk670);
     old = work->unk670;
     func_02007320(old);
-    NNS_FndFreeToExpHeap(data_02096f64.unk2c, old);
+    NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)old);
     file = func_ov000_021b8ff8(record->unk8[index]);
     count = func_ov000_021b8f6c(file);
     work->unk670 = file;
     for (i = first; i < first + count; i++) {
         work->unk5e8[i] = GetModel(NNS_G3dGetMdlSet(file), i - first);
-        func_020373f4(&work->unk0[i], work->unk5e8[i]);
+        func_020373f4((Ov000RenderObj *)&work->unk0[i], work->unk5e8[i]);
     }
 }

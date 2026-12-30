@@ -11,8 +11,8 @@ extern u32 data_02093e54;
 
 extern int func_ov005_021bdb54(void *self);
 extern int func_ov005_021bf088(Ov005_021c0a94 *self);
-extern int func_ov005_021bf6ec(void *self);
-extern int func_ov005_021bfe3c(void *self);
+extern int func_ov005_021bf6ec(Ov005_021bf1e8 *self);
+extern int func_ov005_021bfe3c(Ov005_021c0ef4 *self);
 extern void func_0200b2dc(void);
 extern int func_ov005_021bdb4c(void *self);
 extern int func_ov005_021bf080(void *self);
@@ -26,8 +26,8 @@ int func_ov005_021bb3e0(void) {
 
     first = func_ov005_021bdb54(data_ov005_021c087c);
     func_ov005_021bf088(&data_ov005_021c0a94);
-    second = func_ov005_021bf6ec(data_ov005_021c0b60);
-    func_ov005_021bfe3c(data_ov005_021c0ef4);
+    second = func_ov005_021bf6ec((Ov005_021bf1e8 *)data_ov005_021c0b60);
+    func_ov005_021bfe3c((Ov005_021c0ef4 *)data_ov005_021c0ef4);
     ScriptPlayer_Update();
     func_0200b2dc();
     func_ov005_021bdb4c(data_ov005_021c087c);

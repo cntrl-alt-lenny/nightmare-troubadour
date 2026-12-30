@@ -39,7 +39,7 @@ extern Unk_021ca8b8 data_ov020_0227f9c0;
 extern Unk_021ca8b8 data_ov020_0227f9d8;
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 
-Ov020CardWord *Ov020_GetCardWord(int player, int area, int index) {
+void *Ov020_GetCardWord(int player, int area, int index) {
     int slot;
 
     switch (area) {

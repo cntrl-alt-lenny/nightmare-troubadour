@@ -5,15 +5,15 @@ extern Ov011_0226d06c data_ov011_0226d06c;
 extern char *Card_GetName(int id);
 extern Ov000Texture *func_ov000_021ba398(int a, int b, int index, const char *text, int d, int e, int f);
 extern int func_ov000_021b92ac(Ov000Texture *texture);
-extern char *func_ov000_021ba390(Ov000Object *model);
-extern void func_ov000_021ba008(Ov000Object *model, int *res);
+extern Ov000Texture *func_ov000_021ba390(Ov000Object *model);
+extern void func_ov000_021ba008(Ov000Object *model, Ov000Texture *res);
 extern int func_ov000_021b90cc(Ov000Texture *texture);
 extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int z, int w);
 /* The sources of the next three declare no parameters, but the registers
    are set here and handed on. */
 extern void func_ov000_021bb5c0(Ov000Object *model, int x, int y);
 extern void func_ov000_021bb5d8(Ov000Object *model, int value);
-extern void func_ov000_021bb6b4(Ov000Object *model, unsigned int value);
+extern void func_ov000_021bb6b4(Ov000Object *model, int value);
 extern void func_0203abf4(void *obj, int value);
 
 int func_ov011_0226401c(Ov011Row *obj, int step)
@@ -29,8 +29,8 @@ int func_ov011_0226401c(Ov011Row *obj, int step)
         obj->unk1580 = texture;
         break;
     case 2:
-        texture = (Ov000Texture *)func_ov000_021ba390(model);
-        func_ov000_021ba008(model, (int *)obj->unk1580);
+        texture = (Ov000Texture *)(char *)func_ov000_021ba390(model);
+        func_ov000_021ba008(model, (Ov000Texture *)((int *)obj->unk1580));
         if (obj->unk1588_16) {
             func_ov000_021b90cc(texture);
         }

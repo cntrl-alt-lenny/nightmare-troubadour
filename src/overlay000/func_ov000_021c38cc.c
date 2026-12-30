@@ -1,3 +1,5 @@
+#include "game/ov000_shared.h"
+
 typedef struct {
     int unk0;
     char *unk4;
@@ -6,7 +8,7 @@ typedef struct {
     int unk10;
 } Entry;
 
-extern int func_ov000_021c3ce0(Entry *entry, int arg1, int arg2, int arg3);
+extern int func_ov000_021c3ce0(Ov000_021c36e8 *entry, int arg1, int arg2, int arg3);
 extern int func_ov000_021c396c(char *a, char *b);
 extern void func_ov000_021c3e64(int count);
 
@@ -16,7 +18,7 @@ int func_ov000_021c38cc(Entry *entries) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        offset += func_ov000_021c3ce0(&entries[index], 5, 0, i);
+        offset += func_ov000_021c3ce0((Ov000_021c36e8 *)&entries[index], 5, 0, i);
         index += offset;
         if (index == 0) {
             index = 0;

@@ -21,7 +21,7 @@ typedef struct {
 
 extern Ov020_02280274 data_ov020_02280274;
 extern int func_ov020_021bdbe4(int copy);
-extern int Ov020_CanActivateSpecialSummonWithFreeZone(Ov020EffectView *effect, Ov020EffectView *unusedContext);
+extern int Ov020_CanActivateSpecialSummonWithFreeZone(Ov020Effect *effect, Ov020Effect *unusedContext);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void func_ov020_021b8a00(int player, int text);
 extern int Ov020_CountFreeMonsterZones(int player);
@@ -39,7 +39,7 @@ int func_ov020_0220655c(Ov020EffectView *effect, Ov020EffectView *previous) {
 
     switch (data_ov020_02280274.resolveResult) {
     case 0x80:
-        if (Ov020_CanActivateSpecialSummonWithFreeZone(effect, previous) == 0) {
+        if (Ov020_CanActivateSpecialSummonWithFreeZone((Ov020Effect *)effect, (Ov020Effect *)previous) == 0) {
             return 0;
         }
         effect->targets[1].value = Ov020_CountListableCards(effect->player, effect->id, card);

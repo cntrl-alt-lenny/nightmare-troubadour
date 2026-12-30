@@ -11,7 +11,7 @@ extern int func_ov011_02263f34(Ov011Row *obj, int step);
 extern int func_ov011_0226401c(Ov011Row *obj, int step);
 extern int func_ov011_022636a0(Ov011Row *obj, int step);
 extern void func_ov000_021bb68c(Ov000Object *self, u32 value);
-extern void func_ov011_02262cfc(Ov011Row *obj, int value);
+extern void func_ov011_02262cfc(Ov011Row *obj, u32 value);
 extern void func_ov011_02263c94(Ov011Row *obj, int all);
 
 void func_ov011_02262958(void) {

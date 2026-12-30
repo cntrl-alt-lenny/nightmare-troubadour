@@ -6,7 +6,8 @@ typedef struct {
     u32 unk18_0 : 1;
 } Unk02264150;
 
-void func_ov015_02264150(Unk02264150 *obj, Ov015_02264150 *src) {
+void func_ov015_02264150(Ov015Entry *record, Ov015_02264150 *src) {
+    Unk02264150 *obj = (Unk02264150 *)record;
     obj->unkC = *src;
     obj->unk18_0 = 1;
 }

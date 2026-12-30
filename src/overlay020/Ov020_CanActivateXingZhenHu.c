@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -13,7 +11,7 @@ typedef struct {
     u16 unk4_0 : 5;
     u16 copy : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -28,16 +26,15 @@ typedef struct {
 } Unk_021ca8b8;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int Ov020_EffectFitsSlot(Ov020Effect *effect, int player, int slot);
 
-int Ov020_CanActivateXingZhenHu(Ov020Effect *effect) {
+int Ov020_CanActivateXingZhenHu(Ov020EffectView *effect) {
     int count = 0;
     int player;
     int slot;
 
     for (player = 0; player < 2; player++) {
         for (slot = 0; slot <= 10; slot++) {
-            if (Ov020_EffectFitsSlot(effect, player, slot) != 0) {
+            if (Ov020_EffectFitsSlot((Ov020Effect *)effect, player, slot) != 0) {
                 if (effect->copy != func_ov020_021ca8b8(player, slot)->player +
                         (func_ov020_021ca8b8(player, slot)->index << 1)) {
                     count++;

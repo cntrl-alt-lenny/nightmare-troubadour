@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -13,7 +11,7 @@ typedef struct {
     u16 targetCount : 3;
     u16 unk6_3 : 13;
     u16 targets[4];
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -31,7 +29,8 @@ extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void func_ov020_021d3e44(int player, int slot, int value);
 extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
-int Ov020_ResolveBlockSelectedZones(Ov020Effect *effect) {
+int Ov020_ResolveBlockSelectedZones(Ov020Effect *record) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     int mask, i;
 
     if (effect->copy != func_ov020_021ca8b8(effect->player, effect->slot)->unk0_13 +

@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -10,7 +9,7 @@ typedef struct {
     u16 unk4_13 : 3;
     u16 pad6[7];
     int unk14;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -22,11 +21,10 @@ typedef struct {
 } Unk_021ca8b8;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int func_ov020_021c023c(Ov020Effect *card, int side, int slot, int check);
 extern int func_ov020_021bdef8(int copy);
 extern int func_ov020_021bcc18(int sourcePlayer, int sourceSlot, int player, int targetSlot);
 
-int Ov020_FitsSlotGearfriedTheIronKnight(Ov020Effect *effect, int player, int slot) {
+int Ov020_FitsSlotGearfriedTheIronKnight(Ov020EffectView *effect, int player, int slot) {
     int loc;
     int result;
 
@@ -39,7 +37,7 @@ int Ov020_FitsSlotGearfriedTheIronKnight(Ov020Effect *effect, int player, int sl
     if (slot < 5) {
         return 0;
     }
-    if (func_ov020_021c023c(effect, player, slot, 0) == 0) {
+    if (func_ov020_021c023c((Ov020Effect *)effect, player, slot, 0) == 0) {
         return 0;
     }
     loc = (u16)effect->unk14;

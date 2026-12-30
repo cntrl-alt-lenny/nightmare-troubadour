@@ -13,8 +13,8 @@ typedef struct {
 } Unk_021ca8b8;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int func_ov020_021efeb0(Ov020_021f0114 *effect, Ov020_021f0114 *other);
-extern int func_ov020_021efb00(Ov020_021f0114 *effect, Ov020_021f0114 *other);
+extern int func_ov020_021efeb0(Ov020Effect *effect, Ov020Effect *other);
+extern int func_ov020_021efb00(Ov020Effect *effect, Ov020Effect *other);
 
 int func_ov020_021f01f4(int player, int side, int slot, Ov020_021f0114 *other) {
     Ov020_021f0114 card = {0};
@@ -31,7 +31,7 @@ int func_ov020_021f01f4(int player, int side, int slot, Ov020_021f0114 *other) {
     card.copy = (u16)(func_ov020_021ca8b8(side, slot)->player +
         func_ov020_021ca8b8(side, slot)->index * 2);
     if (func_ov020_021ca8b8(side, slot)->unkC != 0) {
-        return func_ov020_021efeb0(&card, other);
+        return func_ov020_021efeb0((Ov020Effect *)&card, (Ov020Effect *)other);
     }
-    return func_ov020_021efb00(&card, other);
+    return func_ov020_021efb00((Ov020Effect *)&card, (Ov020Effect *)other);
 }

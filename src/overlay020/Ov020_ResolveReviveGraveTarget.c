@@ -1,4 +1,5 @@
 #include "game/ov020_card_word.h"
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -12,7 +13,7 @@ typedef struct {
     u16 targetCount : 3;
     u16 unk6_3 : 13;
     u16 targets[5];
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u8 pad0[0x414];
@@ -26,7 +27,8 @@ extern int func_ov020_021bdd4c(int player, int idx);
 extern int func_ov020_021c5168(int player, int owner, int index);
 extern void func_ov020_022410f8(int player, Ov020CardWord *card, int arg2, u32 arg3);
 
-int Ov020_ResolveReviveGraveTarget(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
+int Ov020_ResolveReviveGraveTarget(Ov020Effect *record, Ov020Effect *unusedPrevious) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     int player = effect->player ^ effect->swapPlayer;
     int index;
 

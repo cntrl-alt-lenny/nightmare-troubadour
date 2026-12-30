@@ -38,7 +38,8 @@ extern void func_ov020_02238d08(int player, int card, int filter);
 extern int func_ov020_021bdd4c(int player, int idx);
 extern void func_ov020_021d45b4(int player, int area, int value);
 
-int Ov020_ChooseGraveTargetsForBothPlayers(Ov020EffectView *effect) {
+int Ov020_ChooseGraveTargetsForBothPlayers(Ov020Effect *record) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     int player = effect->player ^ data_ov020_02280274.unk4b4;
 
     switch (data_ov020_02280274.choiceState) {

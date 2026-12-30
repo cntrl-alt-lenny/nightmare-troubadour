@@ -24,7 +24,7 @@ extern int func_ov020_021c4a40(int a, int b, u32 c);
 extern int func_ov020_021c9e3c(int player);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern void func_ov020_021ddc08(int player, u16 a, int b);
-extern void func_ov020_02241118(int player, u32 *card, int unk2, int unk3, int unk4);
+extern void func_ov020_02241118(int player, Ov020CardWord *card, int unk2, int unk3, u32 unk4);
 
 int func_ov020_022373f4(int player) {
     while (data_ov020_0228204c.unk9E8 < 5) {
@@ -39,7 +39,7 @@ int func_ov020_022373f4(int player) {
             card.bits.id = 0x14fa;
             card.bits.player = player;
             func_ov020_021ddc08(player, id, slot);
-            func_ov020_02241118(player, &card.raw, 1, 0, 1);
+            func_ov020_02241118(player, (Ov020CardWord *)&card.raw, 1, 0, 1);
             data_ov020_0228204c.unk9E8++;
             return 0;
         }

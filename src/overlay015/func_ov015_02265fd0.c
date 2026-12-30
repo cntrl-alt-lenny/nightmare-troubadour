@@ -3,7 +3,7 @@
 #include "game/scene2d.h"
 
 extern Ov015_0226b9c4 data_ov015_0226b9c4;
-extern int func_0201c010(void *arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern int func_0201c010(int arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 extern u32 CellAnimation_GetFrame(CellAnimation *sprite);
 extern int func_02013010(void);
 
@@ -17,7 +17,7 @@ void func_ov015_02265fd0(int value, int y) {
     pos.y = (y + 8) << 12;
     saved = work->unk6C;
     sprite = work->unk8;
-    func_0201c010((void *)2, sprite->cell, &pos, 0, 0, 0, 0x11, 0, 0x80, 0, 0, 0);
+    func_0201c010((int)2, sprite->cell, &pos, 0, 0, 0, 0x11, 0, 0x80, 0, 0, 0);
     if (CellAnimation_GetFrame(sprite) != func_02013010() * 5) {
         CellAnimation_SetActive(sprite, 1);
     } else {

@@ -9,7 +9,7 @@ typedef struct {
 extern Ov020DuelView data_ov020_0228204c;
 extern u8 data_ov020_02282aa8[];
 extern Ov020_0227ff30 data_ov020_0227ff30;
-extern void Ov020_CopyDuelBytes(void *destination, const void *source, int size);
+extern void Ov020_CopyDuelBytes(void *destination, const void *source, u32 size);
 extern void Ov020_SendLinkMessage(int message, int header, void *payload, int bytes);
 
 void func_ov020_0223908c(void) {

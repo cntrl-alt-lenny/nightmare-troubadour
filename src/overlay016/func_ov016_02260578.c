@@ -18,7 +18,7 @@ extern void func_02027d90(int arg0);
 extern void func_02026c5c(Struct_02026c5c *arg0);
 extern void func_02026b9c(int arg0);
 extern void func_02019a50(void);
-extern int func_02027984(int arg0, int *cards, int max);
+extern int func_02027984(void *arg0, int *cards, int max);
 extern int func_020274c8(int arg0);
 extern void func_02019a28(int arg0);
 extern int func_020199d4(void);
@@ -46,7 +46,7 @@ void func_ov016_02260578(void) {
         u32 mask = 1 << i;
         int unlocked = (mask & data_02096fa8.unkc60) ? 1 : 0;
 
-        count = func_02027984(i + 1, cards, 60);
+        count = func_02027984((void *)(i + 1), cards, 60);
         owned = 0;
         for (j = 0; j < count; j++) {
             if (func_020274c8(cards[j]) != 0) {

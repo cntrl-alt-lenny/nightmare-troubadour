@@ -32,7 +32,7 @@ extern Ov020_02280274 data_ov020_02280274;
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_021b9ef0(int player, int mode, int card, int filter);
-extern Ov020CardWordView *Ov020_GetChosenListCard(void);
+extern Ov020CardWord *Ov020_GetChosenListCard(void);
 extern void func_ov020_021dbb04(int player, int copy, int flags);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
@@ -53,7 +53,7 @@ int Ov020_ResolveDifferentDimensionCapsule(Ov020EffectView *effect) {
         func_ov020_021b9ef0(effect->player, 6, effect->id, 0);
         return 0x7e;
     case 0x7e:
-        copy = Ov020_GetChosenListCard()->unk0_13 + Ov020_GetChosenListCard()->unk0_22 * 2;
+        copy = ((Ov020CardWordView *)Ov020_GetChosenListCard())->unk0_13 + ((Ov020CardWordView *)Ov020_GetChosenListCard())->unk0_22 * 2;
         func_ov020_021dbb04(effect->player, copy, 0x80);
         if (effect->copy == func_ov020_021ca8b8(effect->player, effect->slot)->card.unk0_13
                         + func_ov020_021ca8b8(effect->player, effect->slot)->card.unk0_22 * 2) {

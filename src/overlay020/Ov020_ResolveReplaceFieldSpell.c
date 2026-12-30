@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -10,7 +8,7 @@ typedef struct {
     u16 unk4_0 : 5;
     u16 unk4_5 : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 unk0 : 13;
@@ -28,7 +26,8 @@ extern int Ov020_DestroySlotBySourceId(int player, int slot, int opposing, int s
 extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 extern void func_ov020_021d3a50(int cardId);
 
-int Ov020_ResolveReplaceFieldSpell(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
+int Ov020_ResolveReplaceFieldSpell(Ov020Effect *record, Ov020Effect *unusedPrevious) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     u32 opposingFieldId = func_ov020_021ca8b8(1 - effect->player, 10)->unk0;
     int side;
     int slot;

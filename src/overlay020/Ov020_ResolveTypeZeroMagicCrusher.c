@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -13,7 +12,7 @@ typedef struct {
     u16 unk4_13 : 3;
     u16 unk6;
     u16 discardChoice;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 unk0 : 13;
@@ -30,7 +29,8 @@ typedef struct {
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
 
-int Ov020_ResolveTypeZeroMagicCrusher(Ov020Effect *effect) {
+int Ov020_ResolveTypeZeroMagicCrusher(Ov020Effect *record) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     if (effect->effectNegated) {
         return 0;
     }
@@ -39,7 +39,7 @@ int Ov020_ResolveTypeZeroMagicCrusher(Ov020Effect *effect) {
         return 0;
     }
     if (effect->discardChoice != 0) {
-        Ov020_DealEffectDamage(effect, 1 - effect->player, 500);
+        Ov020_DealEffectDamage((Ov020Effect *)effect, 1 - effect->player, 500);
     }
     return 0;
 }

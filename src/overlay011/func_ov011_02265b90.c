@@ -14,7 +14,7 @@ extern int func_ov000_021b92ac(Ov000Texture *arg0);
 extern void func_ov000_021ba0c0(Ov000Object *model, Ov000Texture *res);
 extern void func_ov000_021bb654(Ov000Object *self, int x, int y);
 extern void func_ov000_021bb5d8(Ov000Object *model, int value);
-extern void func_ov000_021bb6b4(Ov000Object *model, unsigned int value);
+extern void func_ov000_021bb6b4(Ov000Object *model, int value);
 extern void func_0203abf4(void *obj, int value);
 extern void func_0200125c(void *context, char *text, int tiles, int x, int y, int size);
 

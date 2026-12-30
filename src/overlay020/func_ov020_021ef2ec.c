@@ -40,21 +40,21 @@ typedef struct {
 extern UnkPlayer data_ov020_0228104c[];
 extern Ov020DuelView data_ov020_0228204c;
 
-extern int func_ov020_021ef4f0(Ov020EffectView *effect);
+extern int func_ov020_021ef4f0(Ov020Effect *effect);
 extern int func_0202a97c(int id);
-extern int func_ov020_021edb44(Ov020EffectView *effect);
+extern int func_ov020_021edb44(Ov020Effect *effect);
 extern int Ov020_CountActiveCards(int id);
 extern u32 Card_GetIcon(int id);
 extern int Ov020_FindFreeSpellZone(int player);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int func_ov020_0222b798(Ov020EffectView *effect, Ov020EffectView *previous);
+extern int func_ov020_0222b798(Ov020Effect *effect, Ov020Effect *previous);
 extern void func_ov020_021bbe28(void *dst, int size);
 
 int func_ov020_021ef2ec(Ov020EffectView *effect, Ov020EffectView *other) {
     int side = effect->player ^ effect->swapPlayer;
     int cost;
 
-    if (func_ov020_021ef4f0(effect)) {
+    if (func_ov020_021ef4f0((Ov020Effect *)effect)) {
         return 0;
     }
     if (other) {
@@ -64,7 +64,7 @@ int func_ov020_021ef2ec(Ov020EffectView *effect, Ov020EffectView *other) {
             return 0;
         }
     }
-    cost = func_ov020_021edb44(effect);
+    cost = func_ov020_021edb44((Ov020Effect *)effect);
     if (effect->slot == 11) {
         cost += Ov020_CountActiveCards(0x132c) * 500;
     }
@@ -82,10 +82,10 @@ int func_ov020_021ef2ec(Ov020EffectView *effect, Ov020EffectView *other) {
         func_ov020_021ca8b8(effect->player, slot)->card =
             *(Ov020CardWordView *)Ov020_GetCardWordByCopy(effect->copy);
         effect->slot = (u16)slot;
-        result = func_ov020_0222b798(effect, other);
+        result = func_ov020_0222b798((Ov020Effect *)effect, (Ov020Effect *)other);
         effect->slot = 11;
         func_ov020_021bbe28(func_ov020_021ca8b8(effect->player, slot), sizeof(Unk_021ca8b8));
         return result;
     }
-    return func_ov020_0222b798(effect, other);
+    return func_ov020_0222b798((Ov020Effect *)effect, (Ov020Effect *)other);
 }

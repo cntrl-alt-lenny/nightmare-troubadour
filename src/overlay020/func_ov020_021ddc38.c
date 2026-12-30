@@ -7,7 +7,7 @@ extern Ov020QueuedEffect data_ov020_02280574[];
 extern int func_ov020_021dee48(void);
 extern int func_ov020_021dddd0(void);
 extern int func_ov020_0221fc2c(void);
-extern void Ov020_CopyDuelBytes(void *destination, const void *source, int size);
+extern void Ov020_CopyDuelBytes(void *destination, const void *source, u32 size);
 
 int func_ov020_021ddc38(void) {
     u32 i;

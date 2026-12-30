@@ -27,7 +27,7 @@ typedef struct {
 
 extern Ov020PlayerCount data_ov020_0228105c[];
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int Ov020_CountHandExceptSource(Ov020EffectView *effect, int player);
+extern int Ov020_CountHandExceptSource(Ov020Effect *effect, int player);
 
 int Ov020_CanActivateCardOfSanctity(Ov020EffectView *effect) {
     int i;
@@ -42,5 +42,5 @@ int Ov020_CanActivateCardOfSanctity(Ov020EffectView *effect) {
             return 1;
         }
     }
-    return Ov020_CountHandExceptSource(effect, effect->player) != 0 ? 1 : 0;
+    return Ov020_CountHandExceptSource((Ov020Effect *)effect, effect->player) != 0 ? 1 : 0;
 }

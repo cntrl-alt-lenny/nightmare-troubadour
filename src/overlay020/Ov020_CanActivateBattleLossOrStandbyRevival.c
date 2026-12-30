@@ -1,5 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -16,7 +15,7 @@ typedef struct {
     u16 trapsProtected : 1;
     u16 copy : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     int unk0;
@@ -28,12 +27,14 @@ extern UnkPlayer data_ov020_0228104c[];
 extern int Ov020_CanActivateSpecialSummonWithFreeZone(Ov020Effect *effect, Ov020Effect *unusedContext);
 extern int func_ov020_021bdd4c(int player, int idx);
 
-int Ov020_CanActivateBattleLossOrStandbyRevival(Ov020Effect *effect, Ov020Effect *context) {
+int Ov020_CanActivateBattleLossOrStandbyRevival(Ov020Effect *record, Ov020Effect *contextArg) {
+    Ov020EffectView *context = (Ov020EffectView *)contextArg;
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     if (effect->event == 0x16) {
         return data_ov020_0228104c[effect->player & 1].unk0 > 1000;
     }
     if (effect->event == 2) {
-        if (Ov020_CanActivateSpecialSummonWithFreeZone(effect, context) == 0) {
+        if (Ov020_CanActivateSpecialSummonWithFreeZone((Ov020Effect *)effect, (Ov020Effect *)context) == 0) {
             return 0;
         }
         return func_ov020_021bdd4c(effect->player, effect->copy) >= 0;

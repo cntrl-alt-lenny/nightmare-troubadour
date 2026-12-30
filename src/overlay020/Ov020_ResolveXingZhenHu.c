@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -12,7 +10,7 @@ typedef struct {
     u16 unk4_13 : 3;
     u16 targetCount : 3;
     u16 unk6_3 : 13;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -28,12 +26,9 @@ typedef struct {
 } Unk_021ca8b8;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
-extern int Ov020_EffectStillFitsSlot(Ov020Effect *effect, int player, int slot);
-extern int Ov020_TryAddSlotEffect(Ov020Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kindAndParameter, u16 value);
+extern int Ov020_TryAddSlotEffect(Ov020Effect *effect, int player, int slot, u16 keyOrSource, u16 kindAndParameter, u16 value);
 
-int Ov020_ResolveXingZhenHu(Ov020Effect *effect) {
+int Ov020_ResolveXingZhenHu(Ov020EffectView *effect) {
     int location;
     int i;
 
@@ -42,13 +37,12 @@ int Ov020_ResolveXingZhenHu(Ov020Effect *effect) {
         return 0;
     }
     for (i = 0; i < effect->targetCount; i++) {
-        if (Ov020_IsTargetStillThere(effect, i, &location) != 0) {
+        if (Ov020_IsTargetStillThere((Ov020Effect *)effect, i, &location) != 0) {
             int player = location & 0xff;
             int slot = ((u16)location >> 8) & 0xff;
 
-            if (Ov020_EffectStillFitsSlot(effect, player, slot) != 0) {
-                Ov020_TryAddSlotEffect(effect, player, slot,
-                        (u16)((u8)effect->player | ((u8)effect->slot << 8)), 0x16, 0);
+            if (Ov020_EffectStillFitsSlot((Ov020Effect *)effect, player, slot) != 0) {
+                Ov020_TryAddSlotEffect((Ov020Effect *)effect, player, slot, (u16)((u8)effect->player | ((u8)effect->slot << 8)), 0x16, 0);
             }
         }
     }

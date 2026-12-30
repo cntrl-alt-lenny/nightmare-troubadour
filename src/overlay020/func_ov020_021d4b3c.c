@@ -19,7 +19,8 @@ extern int Card_IsRitualMonster(int id);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void func_ov020_021daea0(int player, int copy);
 
-int func_ov020_021d4b3c(Ov020_021d4b3c *effect, int player, Unk_Card *card) {
+int func_ov020_021d4b3c(Ov020_021d4b3c *effect, int player, Ov020CardWord *record) {
+    Unk_Card *card = (Unk_Card *)record;
     if (func_ov020_021c56e8(player, card) >= 0) {
         int opposing = effect->player != player ? 1 : 0;
         u32 count = data_ov020_02281058[player & 1].unk0;

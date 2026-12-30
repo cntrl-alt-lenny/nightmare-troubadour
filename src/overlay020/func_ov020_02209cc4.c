@@ -15,7 +15,7 @@ extern int Ov020_CanActivateMiracleDig(Ov020_CanActivateMiracleDigRecord *effect
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_021b9ef0(int player, int mode, int card, int filter);
-extern UnkCard *func_ov020_021b9a04(int index);
+extern Ov020CardWord *func_ov020_021b9a04(int index);
 extern void func_ov020_021d483c(int player, int copy);
 
 int func_ov020_02209cc4(Ov020_CanActivateMiracleDigRecord *effect, Ov020_CanActivateMiracleDigRecord *previous) {
@@ -42,7 +42,7 @@ int func_ov020_02209cc4(Ov020_CanActivateMiracleDigRecord *effect, Ov020_CanActi
         return 0x7d;
     case 0x7d:
         for (i = 0; i < 3; i++) {
-            UnkCard *card = func_ov020_021b9a04(i + 1);
+            UnkCard *card = (UnkCard *)func_ov020_021b9a04(i + 1);
             func_ov020_021d483c(effect->player, card->player + (card->index << 1));
         }
         return 0;

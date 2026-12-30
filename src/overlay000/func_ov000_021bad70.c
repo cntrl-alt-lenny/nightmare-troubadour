@@ -1,4 +1,5 @@
 #include "game/ov000_object.h"
+#include "game/ov000_shared.h"
 
 typedef struct {
     u16 unk0;
@@ -19,7 +20,7 @@ typedef struct {
 typedef struct {
     char pad0[8];
     Animation **unk8;
-} Sprite;
+} SpriteView;
 
 typedef union {
     struct {
@@ -46,8 +47,9 @@ typedef union {
     } b;
 } OamAttr;
 
-void func_ov000_021bad70(Sprite *sprite, int index, Ov000TextureArea *rect)
+void func_ov000_021bad70(Ov000_021bad70 *record, int index, Ov000TextureArea *rect)
 {
+    SpriteView *sprite = (SpriteView *)record;
     OamAttr attr;
     int width;
     int height;

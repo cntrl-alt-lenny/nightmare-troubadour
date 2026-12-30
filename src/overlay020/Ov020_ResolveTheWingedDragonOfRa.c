@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -13,7 +12,7 @@ typedef struct {
     u16 unk4_13 : 3;
     u16 unk6;
     u16 targets[3];
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 unk0 : 13;
@@ -27,23 +26,20 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
-extern int Ov020_EffectStillFitsSlot(Ov020Effect *effect, int player, int slot);
 extern int Ov020_RemoveSlotFromPlay(Ov020Effect *effect, int player, int slot, int flags);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void func_ov020_021d3e44(int player, int slot, int value);
 
-int Ov020_ResolveTheWingedDragonOfRa(Ov020Effect *effect) {
+int Ov020_ResolveTheWingedDragonOfRa(Ov020EffectView *effect) {
     switch (effect->targets[2]) {
     case 1:
-        if (Ov020_IsTargetStillThere(effect, 0, 0)) {
-            int packed = Ov020_GetTargetSlot(effect, 0);
+        if (Ov020_IsTargetStillThere((Ov020Effect *)effect, 0, 0)) {
+            int packed = Ov020_GetTargetSlot((Ov020Effect *)effect, 0);
             int player = packed & 0xff;
             int slot = ((u16)packed >> 8) & 0xff;
 
-            if (Ov020_EffectStillFitsSlot(effect, player, slot)) {
-                Ov020_RemoveSlotFromPlay(effect, player, slot, 2);
+            if (Ov020_EffectStillFitsSlot((Ov020Effect *)effect, player, slot)) {
+                Ov020_RemoveSlotFromPlay((Ov020Effect *)effect, player, slot, 2);
             }
         }
         return 0;

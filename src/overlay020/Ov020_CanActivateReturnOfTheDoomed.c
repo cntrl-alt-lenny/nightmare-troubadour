@@ -1,4 +1,4 @@
-typedef unsigned short u16;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -15,12 +15,13 @@ typedef struct {
     u16 trapsProtected : 1;
     u16 copy : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 extern int Ov020_CountActiveCards(int id);
 extern int func_ov020_021f3a44(int player, int a, int copy, int c, int d);
 
-int Ov020_CanActivateReturnOfTheDoomed(Ov020Effect *effect) {
+int Ov020_CanActivateReturnOfTheDoomed(Ov020Effect *record) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     if (Ov020_CountActiveCards(0x1332) > 0) {
         return 0;
     }

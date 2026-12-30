@@ -21,7 +21,8 @@ extern void Ov020_BeginEventGroup(void);
 extern void func_ov020_022410f8(int player, Ov020CardWord *card, int arg2, u32 arg3);
 extern void Ov020_EndEventGroup(void);
 
-int Ov020_ResolveReviveCompleteMaterialGroup(Ov020EffectView *effect) {
+int Ov020_ResolveReviveCompleteMaterialGroup(Ov020Effect *record) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     int i;
 
     switch (data_ov020_02280274.resolveResult) {

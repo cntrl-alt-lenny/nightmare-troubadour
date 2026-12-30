@@ -44,7 +44,7 @@ extern Unk_02282a4c data_ov020_02282a4c;
 
 extern void func_ov020_02238e58(int player, int effectId);
 extern void func_ov020_02238e74(int player, int effectId, int value);
-extern Unk_Card *Ov020_GetCardWord(int player, int loc, int idx);
+extern void *Ov020_GetCardWord(int player, int loc, int idx);
 extern void func_ov020_021d5450(int player, int index, int onTop);
 extern void Ov020_QueueDeckShuffle(int player);
 
@@ -66,7 +66,7 @@ int Ov020_ResolveTheForcefulSentry(Ov020Effect *effect) {
         return 0x7f;
     case 0x7f:
         index = data_ov020_02282a4c.unk6C;
-        owner = Ov020_GetCardWord(handPlayer, 0xb, index)->player;
+        owner = ((Unk_Card *)Ov020_GetCardWord(handPlayer, 0xb, index))->player;
         func_ov020_021d5450(handPlayer, index, 1);
         Ov020_QueueDeckShuffle(owner);
         return 0x64;

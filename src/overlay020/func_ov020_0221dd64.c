@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -10,7 +9,7 @@ typedef struct {
     u16 choiceCount : 3;
     u16 unk6_3 : 13;
     u16 targets[6];
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u8 pad0[0x4b0];
@@ -27,9 +26,8 @@ extern Unk_02282a4c data_ov020_02282a4c;
 extern void Ov020_RequestTributeChoice(int player, u16 excludedLocation, int options);
 extern int Ov020_GetSlotAttack(int player, int slot);
 extern int Ov020_TributeOwnSlot(int player, int slot);
-extern void Ov020_AppendEffectChoice(Ov020Effect *effect, u16 value);
 
-int func_ov020_0221dd64(Ov020Effect *effect) {
+int func_ov020_0221dd64(Ov020EffectView *effect) {
     int player;
     int slot;
     int attack;
@@ -45,7 +43,7 @@ int func_ov020_0221dd64(Ov020Effect *effect) {
         attack = Ov020_GetSlotAttack(player, slot) + 1;
         Ov020_TributeOwnSlot(player, slot);
         effect->choiceCount = effect->targetCount = 0;
-        Ov020_AppendEffectChoice(effect, attack >> 1);
+        Ov020_AppendEffectChoice((Ov020Effect *)effect, attack >> 1);
         return 1;
     }
     return 0;

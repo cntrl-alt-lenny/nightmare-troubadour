@@ -1,4 +1,5 @@
 #include "game/ov003_shared.h"
+#include "game/ov010_shared.h"
 
 struct SoundEntry;
 
@@ -31,23 +32,24 @@ extern int func_020274a4(int id);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_ov003_021b8e4c(Ov003_021b8e4c *self);
 extern int func_ov003_021b8f04(Ov003_021b8e4c *self);
-extern int func_ov010_021bc00c(Struct_ov010_021bfc3c *self, int arg1);
-extern int func_ov010_021bc0f0(Struct_ov010_021bfc3c *self);
+extern int func_ov010_021bc00c(Ov010_021bbeb0 *self, int arg1);
+extern int func_ov010_021bc0f0(Ov010_021bbeb0 *self);
 extern int func_ov010_021bc238(Struct_ov010_021bfc3c *self);
 extern int func_ov010_021bc364(Struct_ov010_021bfc3c *self);
 extern int func_ov010_021bc5b4(Struct_ov010_021bfc3c *self);
 extern int func_ov010_021bd324(Struct_ov010_021bfc3c *self);
 extern int func_ov010_021bd96c(Struct_ov010_021bfc3c *self);
-extern int func_ov010_021be0cc(Struct_ov010_021bfc3c *self);
+extern int func_ov010_021be0cc(Ov010_021bbeb0 *self);
 
-int func_ov010_021be3b4(Struct_ov010_021bfc3c *self) {
+int func_ov010_021be3b4(void *record) {
+    Struct_ov010_021bfc3c *self = record;
     int flags = Script_GetSharedValue(0);
 
     switch (self->unk8) {
     case 0:
         if (self->unk10 == 6) {
             flags |= 1;
-            func_ov010_021be0cc(self);
+            func_ov010_021be0cc((Ov010_021bbeb0 *)self);
             self->unk2C = 6;
             self->unk8 = 1;
             self->unk10 = 0;
@@ -57,7 +59,7 @@ int func_ov010_021be3b4(Struct_ov010_021bfc3c *self) {
         func_ov010_021bd96c(self);
         if (self->unk10 == 3) {
             func_ov010_021bc364(self);
-            func_ov010_021bc0f0(self);
+            func_ov010_021bc0f0((Ov010_021bbeb0 *)self);
             flags |= 4;
         }
         if (self->unk30 != 0) {
@@ -85,14 +87,14 @@ int func_ov010_021be3b4(Struct_ov010_021bfc3c *self) {
         func_ov010_021bc5b4(self);
         if (self->unk10 == 3) {
             func_ov010_021bc238(self);
-            func_ov010_021bc00c(self, self->unk2B4 > 0 && func_020274a4(*self->unk2B0));
+            func_ov010_021bc00c((Ov010_021bbeb0 *)self, self->unk2B4 > 0 && func_020274a4(*self->unk2B0));
             flags |= 8;
         }
         if (self->unk30 != 0) {
             self->unk30 = 0;
             Sound_PlayEffect(0x42, -1, 0, 1);
             flags = (flags | 1) & ~0xa;
-            func_ov010_021be0cc(self);
+            func_ov010_021be0cc((Ov010_021bbeb0 *)self);
             self->unk2C = 6;
             self->unk8 = 1;
             self->unk10 = 0;

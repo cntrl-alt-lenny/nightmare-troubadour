@@ -37,7 +37,7 @@ extern Unk_0228104c data_ov020_0228104c;
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern void func_ov020_021bd830(int player, int slot);
-extern void Ov020_CopyDuelBytes(void *destination, const void *source, int size);
+extern void Ov020_CopyDuelBytes(void *destination, const void *source, u32 size);
 extern void func_ov020_021bbe28(void *dst, int size);
 
 void func_ov020_021ca8e0(void) {

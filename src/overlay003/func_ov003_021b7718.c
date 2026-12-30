@@ -1,6 +1,6 @@
 #include "game/ov003_shared.h"
 
-extern void *G2_GetBG2ScrPtr(void);
+extern int G2_GetBG2ScrPtr(void);
 
 int func_ov003_021b7718(Ov003_021b7460 *self) {
     u16 *scr = (u16 *)G2_GetBG2ScrPtr();

@@ -1,5 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov020_effect.h"
 
 /* The effect record, with the event detail at 0x14 seen as a byte. */
 typedef struct {
@@ -13,12 +12,13 @@ typedef struct {
     u8 pad4[0x10];
     u8 unk14;
     u8 pad15[3];
-} Ov020Effect;
+} Ov020EffectView;
 
 extern int func_ov020_021bdbe4(int idx);
 extern int Card_IsRitualMonster(int id);
 
-int Ov020_CanActivateMispolymerization(Ov020Effect *effect) {
+int Ov020_CanActivateMispolymerization(Ov020Effect *record) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     if (effect->event != 8) {
         return 0;
     }

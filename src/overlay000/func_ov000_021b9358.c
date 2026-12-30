@@ -6,9 +6,9 @@ extern u32 (*gNNS_GfdTexVramAllocFunc)(u32 size, u32 mode, int unused);
 extern u32 (*gGfdPlttVramAlloc)(u32 size, int flag, int direction);
 extern int (*gGfdFreeTexVramFunc)(u32 key);
 extern int (*gGfdFreePlttVram)(u32 key);
-extern int NNS_G3dTexGetRequiredSize(const G3dTex *tex);
-extern int NNS_G3dTex4x4GetRequiredSize(const G3dTex *tex);
-extern int NNS_G3dPlttGetRequiredSize(const G3dTex *tex);
+extern int NNS_G3dTexGetRequiredSize(const unsigned short *tex);
+extern int NNS_G3dTex4x4GetRequiredSize(const unsigned short *tex);
+extern int NNS_G3dPlttGetRequiredSize(G3dTex *tex);
 extern int func_ov000_021b9630(G3dTex **p);
 extern int func_ov000_021b9640(G3dTex **p);
 extern int func_ov000_021b9620(G3dTex **p);
@@ -22,9 +22,9 @@ int func_ov000_021b9358(G3dTex **arg0, u32 *texKey, u32 *tex4x4Key, u32 *plttKey
     int tex4x4Ok = 1;
     int plttOk = 1;
 
-    texSize = NNS_G3dTexGetRequiredSize(tex);
-    tex4x4Size = NNS_G3dTex4x4GetRequiredSize(tex);
-    plttSize = NNS_G3dPlttGetRequiredSize(tex);
+    texSize = NNS_G3dTexGetRequiredSize((const unsigned short *)tex);
+    tex4x4Size = NNS_G3dTex4x4GetRequiredSize((const unsigned short *)tex);
+    plttSize = NNS_G3dPlttGetRequiredSize((G3dTex *)tex);
     if (func_ov000_021b9630(arg0) != 0) {
         texSize = 0;
     }

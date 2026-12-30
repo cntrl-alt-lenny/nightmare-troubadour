@@ -10,7 +10,7 @@ extern char *func_02026d90(int arg0);
 extern char *func_02026d68(int arg0);
 extern char *func_020059d0(TextState *text);
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(void *heap, void *p);
+extern void NNS_FndFreeToExpHeap(char *heap, int p);
 extern char *func_ov000_021c2c00(char *text);
 extern void func_02000c10(TextState *text, int value, const char *format, char *tiles, int x, int y, int size);
 
@@ -45,7 +45,7 @@ void func_ov017_0225f9b0(int flags, int first, int selected, int keep) {
 
                 if (old != 0) {
                     func_02007320(old);
-                    NNS_FndFreeToExpHeap(data_02096f64.unk2c, old);
+                    NNS_FndFreeToExpHeap((char *)data_02096f64.unk2c, (int)old);
                 }
                 entry->unk0 = func_ov000_021c2c00(source);
                 string = entry->unk0;

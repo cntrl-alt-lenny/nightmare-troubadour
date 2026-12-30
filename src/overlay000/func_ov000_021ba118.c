@@ -6,7 +6,7 @@ extern G3dGlobal gG3dGlobal;
 extern int gG3dGlobal_ModelRotation[];
 extern void func_02037754(Vec3 *);
 extern void func_0203777c(Vec3 *);
-extern void MI_Copy36B(int *, int *);
+extern void MI_Copy36B(const void *, void *);
 extern void NNS_G3dGlbFlushP(void);
 extern void NNS_G3dGeFlushBuffer(void);
 extern void func_ov000_021b8cc0(Ov000Object *);

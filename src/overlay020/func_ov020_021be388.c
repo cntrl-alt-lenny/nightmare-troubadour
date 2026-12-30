@@ -23,18 +23,19 @@ extern Ov020_02281ff4 data_ov020_02281ff4[];
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void func_ov020_021bbe28(void *dst, int size);
-extern void func_ov020_021be670(void *dst, Unk_Card *card);
+extern void func_ov020_021be670(void *dst, Ov020CardWord *card);
 extern void func_ov020_021ca198(int player, int slot, int bit, int enabled);
 extern u32 Card_GetType(int id);
 extern int Ov020_CountActiveCards(int id);
 extern void func_ov020_021bd774(int player, int slot, int kindAndParameter, int pair, int value);
 
-void func_ov020_021be388(int player, int slot, Unk_Card *card, int active) {
+void func_ov020_021be388(int player, int slot, Ov020CardWord *record, int active) {
+    Unk_Card *card = (Unk_Card *)record;
     Unk_021ca8b8 *entry = func_ov020_021ca8b8(player, slot);
     u16 id = card->unk0_0;
 
     func_ov020_021bbe28(entry, sizeof(Unk_021ca8b8));
-    func_ov020_021be670(entry, card);
+    func_ov020_021be670(entry, (Ov020CardWord *)card);
     entry->unk4 = data_ov020_0228204c.unk9AC++;
     entry->unk8 = 0;
     entry->unkC = active;

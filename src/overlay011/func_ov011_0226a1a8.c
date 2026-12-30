@@ -4,7 +4,7 @@
 extern void func_ov011_0226a324(int row, int column, int *x, int *y, int *width, int *height);
 extern void func_ov011_0226a498(Ov011_0226a278 *self, int x, int y, int width, int height, int);
 extern void func_ov011_0226a278(Ov011_0226a278 *self);
-extern void func_ov000_021bb6b4(Ov000Object *obj, unsigned int value);
+extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
 
 void func_ov011_0226a1a8(Ov011_0226a278 *self) {
     u32 i;

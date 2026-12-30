@@ -1,4 +1,4 @@
-typedef unsigned short u16;
+#include "game/ov006_shared.h"
 
 typedef struct Node {
     int unk0;
@@ -11,7 +11,8 @@ typedef struct Node {
     u16 unk16_1 : 1;
 } Node;
 
-Node *func_ov006_021bce90(void *self, Node *node, int id) {
+void *func_ov006_021bce90(Ov006_021bb7dc *self, void *record, int id) {
+    Node *node = record;
     Node *found;
 
     if (node->id == id) {

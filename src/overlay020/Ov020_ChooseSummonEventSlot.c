@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     char pad0[4];
@@ -12,12 +11,11 @@ typedef struct {
     u32 player : 1;
     u32 slot : 4;
     u32 unk14_13 : 19;
-} Ov020Effect;
+} Ov020EffectView;
 
-extern void Ov020_AddTarget(Ov020Effect *effect, int player, int slot);
-
-int Ov020_ChooseSummonEventSlot(Ov020Effect *effect) {
+int Ov020_ChooseSummonEventSlot(Ov020Effect *record) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     effect->choiceCount = effect->targetCount = 0;
-    Ov020_AddTarget(effect, effect->player, effect->slot);
+    Ov020_AddTarget((Ov020Effect *)effect, effect->player, effect->slot);
     return 1;
 }

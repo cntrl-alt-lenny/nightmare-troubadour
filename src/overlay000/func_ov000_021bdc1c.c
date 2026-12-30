@@ -2,9 +2,9 @@
 #include "game/main_shared.h"
 
 extern HeapInfo data_02096f64;
-extern void *func_ov000_021b90b4(Ov000Texture *texture);
-extern void func_02007320(Ov000TextureNode *node);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
+extern void *func_ov000_021b90b4(void *texture);
+extern void func_02007320(void *node);
+extern void NNS_FndFreeToExpHeap(char *o, int p);
 
 int func_ov000_021bdc1c(Ov000TextureNode *node) {
     Ov000TextureList *list = &data_ov000_0225a850;
@@ -24,8 +24,8 @@ int func_ov000_021bdc1c(Ov000TextureNode *node) {
     } else {
         list->unk4 = 0;
     }
-    func_ov000_021b90b4(node->unk0);
-    func_02007320(node);
-    NNS_FndFreeToExpHeap(data_02096f64.unk2c, node);
+    func_ov000_021b90b4((void *)node->unk0);
+    func_02007320((void *)node);
+    NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)node);
     return 1;
 }
