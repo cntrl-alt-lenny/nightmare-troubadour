@@ -38,7 +38,7 @@ int func_ov020_021da624(Ov020Node *node, UnkEvent *event) {
 
         if (player != event->bits.unk0_8) {
             if (func_ov020_021ca8b8(player, slot)->unk0_0 == 0x18d1) {
-                func_ov020_021e04ec(((player << 31) & 0x80000000) | 0x2c4e18d1,
+                func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | 0x2c4e18d1,
                                     (u16)(func_ov020_021ca8b8(player, slot)->unk0_22 * 2 +
                                           func_ov020_021ca8b8(player, slot)->unk0_13),
                                     event->raw);

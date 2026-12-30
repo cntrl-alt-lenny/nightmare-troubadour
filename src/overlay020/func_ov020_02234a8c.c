@@ -20,7 +20,7 @@ int func_ov020_02234a8c(int turnPlayer) {
 
         if (copy > 0) {
             if ((((u16)Ov020_FindCard(copy) >> 8) & 0xff) == 0xe) {
-                func_ov020_021e04ec(((player << 31) & 0x80000000) | 0xa4e1466, (u16)copy, 0);
+                func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | 0xa4e1466, (u16)copy, 0);
             }
             Ov020_QueueRemoveSlotEffect(player, 0xb, 0x1466, 0);
             return 0;

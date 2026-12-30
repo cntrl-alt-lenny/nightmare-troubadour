@@ -1,5 +1,8 @@
 typedef unsigned short u16;
 
+#define DB_BG_PALETTE ((u16 *)0x05000400)
+#define BG_PALETTE ((u16 *)0x05000000)
+
 extern int data_ov022_02267e40;
 extern int data_ov022_02267aa0;
 extern short gSinCosTable[];
@@ -16,6 +19,6 @@ void func_ov022_0225f9dc(void) {
     data_ov022_02267aa0 <<= 12;
     func_ov000_021c1f2c(&red, &green, &blue, data_ov022_02267aa0, 0x4da, 0xd3d);
     data_ov022_02267e40 %= 0xffff;
-    *(u16 *)0x5000400 = (((red * 31 / 255) >> 12) & 0x1f) | ((u16)((((blue * 31 / 255) >> 12) & 0x1f) << 10) | (((green * 31 / 255) >> 12) & 0x1f) << 5);
-    *(u16 *)0x5000000 = *(u16 *)0x5000400;
+    DB_BG_PALETTE[0] = (((red * 31 / 255) >> 12) & 0x1f) | ((u16)((((blue * 31 / 255) >> 12) & 0x1f) << 10) | (((green * 31 / 255) >> 12) & 0x1f) << 5);
+    BG_PALETTE[0] = DB_BG_PALETTE[0];
 }

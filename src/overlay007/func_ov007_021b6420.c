@@ -1,5 +1,7 @@
 typedef unsigned int u32;
 
+#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
+
 typedef struct {
     int unk0;
     int unk4;
@@ -39,6 +41,6 @@ int func_ov007_021b6420(void) {
     func_ov007_021b7b70(&data_ov007_021b8ecc);
     ScriptPlayer_Draw();
     func_0200aec4();
-    *(volatile u32 *)0x4000540 = (data_02067c84 << 1) | data_02093e54;
+    REG_SWAP_BUFFERS = (data_02067c84 << 1) | data_02093e54;
     return running == 0;
 }

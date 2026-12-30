@@ -2,6 +2,9 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
 
+#define REG_BLDCNT (*(volatile u16 *)0x04000050)
+#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
+
 typedef struct {
     char pad0[0x898];
     signed char unk898;
@@ -31,8 +34,8 @@ extern void func_ov000_021c3658(int arg0);
 extern void func_ov000_021c1c90(int value);
 
 int func_ov016_0225e320(void) {
-    G2x_SetPlaneBrightness((volatile u16 *)0x4000050, 0x3f, -16);
-    G2x_SetPlaneBrightness((volatile u16 *)0x4001050, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
     if (data_ov016_02269080.unk898 != 2 && data_ov016_02269080.unk898 != 3 && gSharedState.unk30 < 10) {
         gSharedState.unk30 = func_ov016_02261cac();
     }

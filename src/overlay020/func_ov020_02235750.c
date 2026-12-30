@@ -28,7 +28,7 @@ int func_ov020_02235750(int card) {
         int player = data_ov020_0228204c.unk9B0 ^ (index / 5);
         int slot = index % 5 + 5;
         if (func_ov020_021c4a40(player, slot, card) != 0) {
-            func_ov020_021e04ec(((player << 31) & 0x80000000) | 0xa200000 | ((slot << 16) & 0x1f0000) | (card & 0xffff),
+            func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | 0xa200000 | ((slot << 16) & 0x1f0000) | (card & 0xffff),
                     (u16)(func_ov020_021ca8b8(player, slot)->index * 2 + func_ov020_021ca8b8(player, slot)->player), 0);
             data_ov020_0228204c.unk9E8++;
             return 0;

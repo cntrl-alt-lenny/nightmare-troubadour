@@ -1,5 +1,7 @@
 typedef unsigned short u16;
 
+#define OBJ_PALETTE_ROW_1 ((u16 *)0x05000620)
+
 typedef struct {
     char pad0[0x1c];
     int unk1C;
@@ -28,7 +30,7 @@ int func_ov004_021bbf90(Unk021bbf90 *self) {
         colors[i] = (newR & 0x1f) | ((u16)((newB & 0x1f) << 10) | ((newG & 0x1f) << 5));
     }
     for (i = 0; i < 16; i++) {
-        ((u16 *)0x05000620)[i] = colors[i];
+        OBJ_PALETTE_ROW_1[i] = colors[i];
     }
     self->unk1C++;
     if (self->unk1C >= 60) {

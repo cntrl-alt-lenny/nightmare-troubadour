@@ -13,7 +13,7 @@ int func_ov020_022349fc(int turnPlayer) {
         int copy = Ov020_GetSlotEffectValue(player, 0xb, 0x16f9);
 
         if (copy > 0) {
-            func_ov020_021e04ec(((player << 31) & 0x80000000) | 0xa4e16f9, (u16)copy, 0);
+            func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | 0xa4e16f9, (u16)copy, 0);
             Ov020_QueueRemoveSlotEffect(player, 0xb, 0x16f9, 0);
             return 0;
         }

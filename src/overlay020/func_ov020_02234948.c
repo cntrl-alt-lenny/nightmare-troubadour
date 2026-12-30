@@ -19,7 +19,7 @@ int func_ov020_02234948(int turnPlayer) {
         int copy = func_ov020_021bc19c(player, 0xb, 0x14e2, 1);
 
         if (copy > 0) {
-            func_ov020_021e04ec(((player << 31) & 0x80000000) | 0xa5014e2, (u16)copy, 0);
+            func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | 0xa5014e2, (u16)copy, 0);
             func_ov020_021d672c(player, 0xb, 0x14e2, copy);
             return 0;
         }

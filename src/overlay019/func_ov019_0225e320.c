@@ -1,6 +1,11 @@
 typedef unsigned short u16;
 typedef int s32;
 
+#define REG_MASTER_BRIGHT ((u16 *)0x0400006c)
+#define REG_DB_MASTER_BRIGHT ((u16 *)0x0400106c)
+#define REG_BLDCNT (*(volatile u16 *)0x04000050)
+#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
+
 typedef struct {
     char pad0[0x90];
     void *unk90;
@@ -50,14 +55,14 @@ int func_ov019_0225e320(void)
 
     if (state->unk40 < 0x10) {
         state->unk40++;
-        GXx_SetMasterBrightness_((u16 *)0x400006c, -state->unk40);
-        GXx_SetMasterBrightness_((u16 *)0x400106c, -state->unk40);
+        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -state->unk40);
+        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -state->unk40);
         return 0;
     }
-    G2x_SetPlaneBrightness((volatile u16 *)0x4000050, 0x3f, -16);
-    G2x_SetPlaneBrightness((volatile u16 *)0x4001050, 0x3f, -16);
-    GXx_SetMasterBrightness_((u16 *)0x400006c, 0);
-    GXx_SetMasterBrightness_((u16 *)0x400106c, 0);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
+    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
     gSharedState.unk30 = state->unk48 + 1;
     func_ov019_0225fb00(&state->unk190);
     func_ov019_0225fd68(&state->unk50);

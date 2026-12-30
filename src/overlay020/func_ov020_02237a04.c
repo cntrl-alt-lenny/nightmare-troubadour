@@ -12,7 +12,7 @@ int func_ov020_02237a04(int player, int effectId) {
         u32 packed;
 
         func_ov020_021d672c(player, 0xb, effectId, value);
-        packed = ((player << 31) & 0x80000000) | 0x44e0000;
+        packed = (((unsigned int)player << 31) & 0x80000000) | (0x44eu << 16);
         packed |= effectId & 0xffff;
         func_ov020_021e04ec(packed, (u16)value, 0);
         return 0;

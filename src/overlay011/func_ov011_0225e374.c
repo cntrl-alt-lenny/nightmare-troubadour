@@ -3,6 +3,10 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
 typedef int BOOL;
+
+#define REG_BLDCNT (*(volatile u16 *)0x04000050)
+#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
+
 typedef int (*SceneStep)(void);
 
 typedef struct {
@@ -65,8 +69,8 @@ extern void func_020074b8(void);
 int func_ov011_0225e374(void) {
     u32 result;
 
-    G2x_SetPlaneBrightness((volatile u16 *)0x4000050, 0x3f, -16);
-    G2x_SetPlaneBrightness((volatile u16 *)0x4001050, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
     Main_SetTransferPoll(0);
     func_ov000_021ba5b0();
     func_ov000_021bda24();

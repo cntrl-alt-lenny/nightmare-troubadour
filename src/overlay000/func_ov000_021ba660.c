@@ -1,3 +1,5 @@
+#define REG_VCOUNT (*(volatile unsigned short *)0x04000006)
+
 typedef struct Node {
     int (*unk0)(void *);
     void *unk4;
@@ -13,7 +15,7 @@ extern void func_02048614(int arg0);
 
 static inline int getVCount(void)
 {
-    return *(volatile unsigned short *)0x4000006;
+    return REG_VCOUNT;
 }
 
 void func_ov000_021ba660(void)

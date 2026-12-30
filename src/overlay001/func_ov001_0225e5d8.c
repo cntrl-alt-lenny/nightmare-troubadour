@@ -1,6 +1,10 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
+
+#define REG_BLDCNT (*(volatile u16 *)0x04000050)
+#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
+
 typedef int (*SceneStep)(void);
 
 typedef struct {
@@ -69,8 +73,8 @@ int func_ov001_0225e5d8(void) {
     UnkEntry *entry;
     UnkRequest request;
 
-    G2x_SetPlaneBrightness((volatile u16 *)0x4000050, 0x3f, -16);
-    G2x_SetPlaneBrightness((volatile u16 *)0x4001050, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
     func_ov001_022613a4(&data_ov001_0226d524);
     func_ov001_022613a4(&data_ov001_0226d530);
     Main_SetTransferPoll(0);

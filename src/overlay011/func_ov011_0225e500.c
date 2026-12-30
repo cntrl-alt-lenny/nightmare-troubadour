@@ -1,6 +1,8 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
+#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
+
 typedef struct {
     char pad0[0x54];
     void *unk54;
@@ -126,7 +128,7 @@ int func_ov011_0225e500(void) {
     func_ov011_0225f8e0(work->unk9b8.unk0);
     NNS_G3dGlbFlushP();
     NNS_G3dGeFlushBuffer();
-    *(volatile u32 *)0x4000540 = 0;
+    REG_SWAP_BUFFERS = 0;
     func_ov000_021bb740();
     SpriteList_Send(1);
     SpriteList_Send(2);
