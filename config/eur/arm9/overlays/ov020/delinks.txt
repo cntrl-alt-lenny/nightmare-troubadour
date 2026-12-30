@@ -9,6 +9,10 @@ src/overlay020/Ov020_CalculateLiveBattleDamage.c:
     complete
     .text start:0x021b6420 end:0x021b6430
 
+src/overlay020/func_ov020_021b6430.c:
+    complete
+    .text start:0x021b6430 end:0x021b7a84
+
 src/overlay020/Ov020_RefreshBattleStats.c:
     complete
     .text start:0x021b7bc8 end:0x021b7bd8
@@ -1401,6 +1405,10 @@ src/overlay020/func_ov020_021d929c.c:
     complete
     .text start:0x021d929c end:0x021d93dc
 
+src/overlay020/func_ov020_021d93dc.c:
+    complete
+    .text start:0x021d93dc end:0x021da624
+
 src/overlay020/func_ov020_021da624.c:
     complete
     .text start:0x021da624 end:0x021da6f8
@@ -1480,6 +1488,10 @@ src/overlay020/func_ov020_021ddc08.c:
 src/overlay020/func_ov020_021ddc38.c:
     complete
     .text start:0x021ddc38 end:0x021dddd0
+
+src/overlay020/func_ov020_021dee48.c:
+    complete
+    .text start:0x021dee48 end:0x021df8fc
 
 src/overlay020/func_ov020_021df8fc.c:
     complete
@@ -1993,6 +2005,10 @@ src/overlay020/func_ov020_021e7798.c:
     complete
     .text start:0x021e7798 end:0x021e7884
 
+src/overlay020/func_ov020_021e78d0.c:
+    complete
+    .text start:0x021e78d0 end:0x021e87fc
+
 src/overlay020/func_ov020_021e8928.c:
     complete
     .text start:0x021e8928 end:0x021e89c8
@@ -2372,6 +2388,10 @@ src/overlay020/Ov020_CanActivateWithFreeMonsterZone.c:
 src/overlay020/Ov020_CanActivateSoulRelease.c:
     complete
     .text start:0x021f14c4 end:0x021f1568
+
+src/overlay020/Ov020_CanActivateSpellTrapResponse.c:
+    complete
+    .text start:0x021f1568 end:0x021f1f78
 
 src/overlay020/Ov020_CanActivateUltimateOffering.c:
     complete
@@ -3068,6 +3088,10 @@ src/overlay020/Ov020_ResolveDrawCards.c:
 src/overlay020/Ov020_ResolveLifePointChanges.c:
     complete
     .text start:0x021fc024 end:0x021fc0e8
+
+src/overlay020/Ov020_ComputeEffectLifePointChanges.c:
+    complete
+    .text start:0x021fc0e8 end:0x021fd078
 
 src/overlay020/Ov020_ResolveReplaceFieldSpell.c:
     complete
@@ -4065,6 +4089,10 @@ src/overlay020/Ov020_ChooseFieldTarget.c:
     complete
     .text start:0x0221e1ec end:0x0221e240
 
+src/overlay020/func_ov020_0221e32c.c:
+    complete
+    .text start:0x0221e32c end:0x0221f3d0
+
 src/overlay020/Ov020_IsTargetStillThere.c:
     complete
     .text start:0x0221f440 end:0x0221f564
@@ -4525,6 +4553,10 @@ src/overlay020/func_ov020_0222e1fc.c:
     complete
     .text start:0x0222e1fc end:0x0222e5c8
 
+src/overlay020/func_ov020_0222e5c8.c:
+    complete
+    .text start:0x0222e5c8 end:0x0222f3e4
+
 src/overlay020/func_ov020_0222f3e4.c:
     complete
     .text start:0x0222f3e4 end:0x0222f978
@@ -4532,6 +4564,10 @@ src/overlay020/func_ov020_0222f3e4.c:
 src/overlay020/func_ov020_0222f978.c:
     complete
     .text start:0x0222f978 end:0x0222fdc8
+
+src/overlay020/func_ov020_0222fdc8.c:
+    complete
+    .text start:0x0222fdc8 end:0x02230a14
 
 src/overlay020/func_ov020_02230a14.c:
     complete
@@ -4580,6 +4616,10 @@ src/overlay020/Ov020_CanStillEnterBattlePhase.c:
 src/overlay020/func_ov020_02233400.c:
     complete
     .text start:0x02233400 end:0x022336c0
+
+src/overlay020/func_ov020_02233784.c:
+    complete
+    .text start:0x02233784 end:0x022341c8
 
 src/overlay020/Ov020_EndPhasePikerusSecondSight.c:
     complete
@@ -4688,6 +4728,10 @@ src/overlay020/func_ov020_02235e90.c:
 src/overlay020/func_ov020_02235ef8.c:
     complete
     .text start:0x02235ef8 end:0x022363c0
+
+src/overlay020/func_ov020_022363c0.c:
+    complete
+    .text start:0x022363c0 end:0x02237218
 
 src/overlay020/func_ov020_02237218.c:
     complete
@@ -4985,6 +5029,10 @@ src/overlay020/func_ov020_022414d4.c:
     complete
     .text start:0x022414d4 end:0x02241628
 
+src/overlay020/func_ov020_02241628.c:
+    complete
+    .text start:0x02241628 end:0x02242194
+
 src/overlay020/func_ov020_02242194.c:
     complete
     .text start:0x02242194 end:0x02242520
@@ -4992,6 +5040,10 @@ src/overlay020/func_ov020_02242194.c:
 src/overlay020/func_ov020_02242520.c:
     complete
     .text start:0x02242520 end:0x02242d54
+
+src/overlay020/func_ov020_0224351c.c:
+    complete
+    .text start:0x0224351c end:0x022441e8
 
 src/overlay020/func_ov020_022441e8.c:
     complete
@@ -5229,6 +5281,10 @@ src/overlay020/func_ov020_0224b388.c:
     complete
     .text start:0x0224b388 end:0x0224b814
 
+src/overlay020/func_ov020_0224b814.c:
+    complete
+    .text start:0x0224b814 end:0x0224c35c
+
 src/overlay020/Ov020_AiRepliesWithAssaultOnGHQ.c:
     complete
     .text start:0x0224c35c end:0x0224c3d8
@@ -5352,6 +5408,10 @@ src/overlay020/Ov020_AiGetTargetMask.c:
 src/overlay020/func_ov020_0224e1c8.c:
     complete
     .text start:0x0224e1c8 end:0x0224e4dc
+
+src/overlay020/func_ov020_0224e4dc.c:
+    complete
+    .text start:0x0224e4dc end:0x0224fa80
 
 src/overlay020/func_ov020_0224fa80.c:
     complete

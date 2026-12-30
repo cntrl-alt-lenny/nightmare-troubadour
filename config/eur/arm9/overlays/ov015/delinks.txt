@@ -436,6 +436,10 @@ src/overlay015/func_ov015_02267654.c:
     complete
     .text start:0x02267654 end:0x02267858
 
+src/overlay015/func_ov015_02267858.c:
+    complete
+    .text start:0x02267858 end:0x022681ec
+
 src/overlay015/func_ov015_02268328.c:
     complete
     .text start:0x02268328 end:0x022684dc
