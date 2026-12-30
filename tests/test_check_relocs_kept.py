@@ -8,6 +8,7 @@ from __future__ import annotations
 import contextlib
 import io
 import shutil
+import re
 import subprocess
 import sys
 import tempfile
@@ -215,11 +216,36 @@ class TestRelocsKept(unittest.TestCase):
         self._check(2, base="no-such-ref")
 
 
+REGIONS = ("eur", "usa", "jpn")
+# (the word that dsd took for a pointer, the steps around it that the reason names)
+STEPS = {"from:0x027e0280": "323 357 392 431 476 522", "from:0x027e0538": "323 355 391 430 473 521"}
+
+
+class TestStepTables(unittest.TestCase):
+    def test_the_reason_names_the_values_of_the_word(self):
+        """Each word is two of the 16-bit values that its reason lists."""
+        found = {}
+        for line in (_ROOT / crk.EXCEPTIONS).read_text(encoding="utf-8").splitlines():
+            if "table of rising steps" in line:
+                _file, old, _new, reason = line.split("\t")
+                word = int(re.search(r"to:(0x[0-9a-f]+)", old)[1], 16)
+                steps = re.search(r"\(\.\. ([\d ]+) \.\.\)", reason)[1]
+                self.assertIn(f" {word & 0xFFFF} {word >> 16}", steps)
+                found[old.split()[0]] = steps
+        self.assertEqual(found, STEPS)
+
+
 class TestRealFiles(unittest.TestCase):
     def test_every_committed_line_is_in_the_known_form(self):
         files = sorted((_ROOT / "config").rglob("relocs.txt"))
-        self.assertEqual(len(files), len(list((_ROOT / "config").rglob("delinks.txt"))))
-        self.assertTrue(files)
+        for region in REGIONS:
+            with self.subTest(region):
+                base = _ROOT / "config" / region / "arm9"
+                named = re.findall(r"^\s*relocations: (.+)$", (base / "config.yaml").read_text(encoding="utf-8"), re.M)
+                self.assertGreater(len(named), 3)
+                self.assertEqual({path.parent for path in files if path.is_relative_to(base)},
+                                 {(base / name).parent for name in named})
+        self.assertEqual({path.relative_to(_ROOT / "config").parts[0] for path in files}, set(REGIONS))
         now = {p.relative_to(_ROOT).as_posix(): crk.parse(p.read_bytes().decode(), p.name) for p in files}
         for (name, old), (new, _reason) in crk.read_exceptions(_ROOT / crk.EXCEPTIONS).items():
             place = crk._LINE_RE.fullmatch(old)[1]

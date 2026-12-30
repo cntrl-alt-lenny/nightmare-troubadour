@@ -11,9 +11,10 @@ to Nintendo's or any other library's code.
 | [dtk-template](https://github.com/encounter/dtk-template) | CC0-1.0 | `tools/transform_dep.py` |
 
 `tools/configure.py` came to this project by way of [dqix](https://github.com/StanHash/dqix), which has no licence
-file. Most of what it shares with dqix also stands in zeldaret/ph. The short lines that a comparison in December 2026
-found only in dqix were written anew, except two that can hardly be written otherwise: the import of `get_platform`
-and the version number of objdiff. Commands and names that `dsd` and the build rules fix are still alike.
+file. A comparison in December 2026 found most of what it shares with dqix in zeldaret/ph too. The short lines it
+found only in dqix were meant to be written anew, but this repository starts after that change, so its history cannot
+show which lines those were. Some lines are still alike, such as the import of `get_platform`, the version number of
+objdiff, and the commands and names that `dsd` and the build rules fix.
 
 ## The rest of the tools
 
