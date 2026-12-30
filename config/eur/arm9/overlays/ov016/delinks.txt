@@ -95,3 +95,15 @@ src/overlay016/func_ov016_02262444.c:
 src/overlay016/func_ov016_022624f4.c:
     complete
     .text start:0x022624f4 end:0x022625e4
+
+src/overlay016/func_ov016_022625e4.c:
+    complete
+    .text start:0x022625e4 end:0x022627a8
+
+src/overlay016/func_ov016_022627a8.c:
+    complete
+    .text start:0x022627a8 end:0x0226296c
+
+src/overlay016/func_ov016_02262d1c.c:
+    complete
+    .text start:0x02262d1c end:0x02262f00
