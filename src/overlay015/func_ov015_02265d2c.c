@@ -80,7 +80,7 @@ extern const SinCosPair gSinCosTable_Deg270[1024];
 
 extern void GXS_SetGraphicsMode(unsigned int mode);
 extern void SpriteList_MakeMatrix(int scaleX, int scaleY, int angle, int *matrix);
-extern void G2x_SetBGyAffine_(u32 regAddress, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
+extern void G2x_SetBGyAffine_(void *reg, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
                               s32 scrollX, s32 scrollY);
 extern void *Layer_GetTiles(int layer);
 extern u16 *Layer_GetMap(int layer);
@@ -103,7 +103,7 @@ void func_ov015_02265d2c(void) {
     REG_DB_BG2CNT = (REG_DB_BG2CNT & 0x43) | 0x208;
     REG_DB_BG3CNT = (REG_DB_BG3CNT & 0x43) | 0x430c;
     SpriteList_MakeMatrix(0x1000, 0x1000, 0, matrix.m);
-    G2x_SetBGyAffine_(REG_DB_BG3PA, &matrix, 0x80, 0x60, 0, 0);
+    G2x_SetBGyAffine_((void *)REG_DB_BG3PA, &matrix, 0x80, 0x60, 0, 0);
     MI_CpuClearFast(Layer_GetTiles(8), 0x40);
     MI_CpuClearFast(Layer_GetMap(8), 0x800);
     func_0201bafc(&load);
@@ -141,5 +141,5 @@ void func_ov015_02265d2c(void) {
 
     SpriteList_MakeMatrix(((gSinCosTable_Deg270[0].sine << 12) >> 12) + 0x1040,
                           0x1040 - ((gSinCosTable_QuarterTurn[0].sine << 12) >> 12), 0, scaled.m);
-    G2x_SetBGyAffine_(REG_DB_BG3PA, &scaled, 0x80, 0x60, 0, 0);
+    G2x_SetBGyAffine_((void *)REG_DB_BG3PA, &scaled, 0x80, 0x60, 0, 0);
 }

@@ -1,5 +1,6 @@
 #include "game/memory_clear.h"
 #include "game/ov000_curve.h"
+#include "game/types.h"
 
 #define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
 

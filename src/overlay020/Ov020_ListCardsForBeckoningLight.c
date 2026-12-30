@@ -1,0 +1,24 @@
+#include "game/ov020_areas.h"
+#include "game/ov020_duel.h"
+#include "game/card_text.h"
+#include "game/ov020_list_actions.h"
+#include "game/ov020_slot_stats.h"
+
+void Ov020_ListCardsForBeckoningLight(int player, int unused1, int unused2) {
+    int side = player & 1;
+    unsigned int idx = 0;
+    unsigned int count = gOv020_Duel.players[side].graveCount;
+    if (count > idx) {
+        int id;
+        Ov020CardWord *row = gOv020_Duel.players[side].grave;
+        Ov020Player *base = &gOv020_Duel.players[side];
+        do {
+            id = row->id;
+            if (Card_IsMonster(id) != 0 && Ov020_CardHasAttribute(id, 1) != 0) {
+                Ov020_AddToCardList(player, GRAVE, idx);
+            }
+            idx++;
+            row++;
+        } while (idx < base->graveCount);
+    }
+}

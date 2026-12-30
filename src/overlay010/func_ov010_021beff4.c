@@ -14,6 +14,7 @@ typedef struct {
 
 extern TextState data_02093df0;
 extern void *G2_GetBG2CharPtr(void);
+extern void *G2_GetBG2ScrPtr(void);
 extern char *func_02026aac(int index);
 extern char *GameText_Get(int id);
 extern void Text_InitArea(TextState *text, int width, int height);

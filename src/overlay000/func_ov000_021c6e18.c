@@ -2,6 +2,8 @@
 #include "game/ov000_shared.h"
 #include "game/save.h"
 
+extern void GXS_LoadOBJPltt(const void *src, unsigned int offset, unsigned int size);
+extern void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 extern TextState data_02093df0;
 extern void Text_DrawGlyph(TextState *text, int code, char *tiles, int x, int y, int size);
 

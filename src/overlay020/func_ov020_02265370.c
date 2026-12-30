@@ -12,7 +12,7 @@ extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness
 extern int Vram_ResetBgBanks(void);
 extern int Vram_ResetObjBanks(void);
 extern void GX_SetBankForBG(int banks);
-extern u16 *G2_GetBG2ScrPtr(void);
+extern void *G2_GetBG2ScrPtr(void);
 extern u16 *G2_GetBG3ScrPtr(void);
 extern u16 *G2S_GetBG2ScrPtr(void);
 extern u16 *G2S_GetBG3ScrPtr(void);

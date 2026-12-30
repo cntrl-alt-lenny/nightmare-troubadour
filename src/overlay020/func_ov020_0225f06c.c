@@ -35,8 +35,8 @@ extern const char data_ov020_0227eae8[];
 extern const char data_ov020_0227eaf0[];
 extern const char data_ov020_0227eaf8[];
 
-extern int G2S_GetBG2CharPtr(void);
-extern int G2S_GetBG2ScrPtr(void);
+extern void *G2S_GetBG2CharPtr(void);
+extern void *G2S_GetBG2ScrPtr(void);
 extern int sprintf(char *dst, const char *fmt, ...);
 extern void Text_InitArea(TextState *text, int width, int height);
 extern void func_02001320(TextState *text, const char *string, char *tiles, int x, int y, int size);

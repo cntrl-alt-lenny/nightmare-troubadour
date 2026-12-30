@@ -6,10 +6,11 @@ struct Mtx22 {
     int m[4];
 };
 
+extern void GXS_SetGraphicsMode(unsigned int v);
 extern struct Mtx22 data_ov011_0227b6b4;
 extern const char data_ov011_0226bfc8[];
 extern void SpriteList_MakeMatrix(int scaleX, int scaleY, int angle, int *matrix);
-extern void G2x_SetBGyAffine_(u32 regAddress, const struct Mtx22 *mtx, s32 centerX, s32 centerY, s32 scrollX, s32 scrollY);
+extern void G2x_SetBGyAffine_(void *reg, const struct Mtx22 *mtx, s32 centerX, s32 centerY, s32 scrollX, s32 scrollY);
 extern void *func_02006d98(const char *name, int align);
 extern void func_0202905c(int arg0, int arg1);
 extern void func_02028d60(int arg0);
@@ -27,7 +28,7 @@ void func_ov011_022663d8(void)
     *bg3 = (*bg3 & ~3) | 2;
     *bg3 = (*bg3 & 0x43) | 0x684;
     SpriteList_MakeMatrix(0x1000, 0x1000, 0, data_ov011_0227b6b4.m);
-    G2x_SetBGyAffine_(0x4001030, &data_ov011_0227b6b4, 64, 64, 12, -32);
+    G2x_SetBGyAffine_((void *)0x4001030, &data_ov011_0227b6b4, 64, 64, 12, -32);
     *bg0 = (*bg0 & ~3) | 3;
     *bg0 = (*bg0 & 0x43) | 0x90;
     func_0201bafc(&load);

@@ -21,8 +21,8 @@ typedef struct {
 } Unk021beeac;
 
 extern char data_ov010_021bfbc0[];
-extern int G2_GetBG3CharPtr(void);
-extern int G2_GetBG3ScrPtr(void);
+extern void *G2_GetBG3CharPtr(void);
+extern void *G2_GetBG3ScrPtr(void);
 extern char *func_02026a88(int index);
 extern void Text_InitArea(TextState *text, int width, int height);
 extern void Text_SetSpaceWidth(TextState *text, int width);

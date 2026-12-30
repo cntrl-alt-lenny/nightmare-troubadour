@@ -26,14 +26,14 @@ typedef struct {
 #define REG_BG2OFS (*(volatile u32 *)0x04000018)
 
 extern TextState data_02093df0;
-extern char *G2_GetBG2CharPtr(void);
-extern u16 *G2_GetBG2ScrPtr(void);
+extern void *G2_GetBG2CharPtr(void);
+extern void *G2_GetBG2ScrPtr(void);
 extern char *func_02026aac(int index);
 extern void Text_InitArea(TextState *text, int width, int height);
 extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
 
 int func_ov005_021bfae4(UnkStruct *self) {
-    char *tiles = G2_GetBG2CharPtr() + 0x220;
+    char *tiles = (char *)G2_GetBG2CharPtr() + 0x220;
     u16 *map;
     int tile;
     int row;

@@ -20,7 +20,7 @@ extern unsigned char data_ov010_021bfbb8[];
 extern unsigned char data_ov010_021bfbbc[];
 
 extern char *G2_GetBG3CharPtr(void);
-extern int G2_GetBG3ScrPtr(void);
+extern void *G2_GetBG3ScrPtr(void);
 extern char *GameText_Get(int id);
 extern int OS_SPrintf(char *dst, const char *format, ...);
 extern unsigned char *strcat(unsigned char *dst, const unsigned char *src);
@@ -61,6 +61,6 @@ int func_ov010_021bec68(PackInfo *info) {
     }
     Text_InitArea(&data_02093df0, 32, 2);
     Text_Draw(&data_02093df0, text, tiles, x, 2, 12);
-    Text_WriteMap(&data_02093df0, (u16 *)(G2_GetBG3ScrPtr() + 0x580), 0x91, 2);
+    Text_WriteMap(&data_02093df0, (u16 *)((char *)G2_GetBG3ScrPtr() + 0x580), 0x91, 2);
     return 1;
 }

@@ -7,6 +7,7 @@ typedef enum { BACK_TILES = 2, FRONT_TILES = 5 } BackgroundTiles;
 
 #define REG_DB_BG0CNT (*(volatile u16 *)0x4001008)
 #define REG_DB_BG1CNT (*(volatile u16 *)0x400100a)
+extern void Copy32(const void *src, void *dst, unsigned int size);
 extern void func_ov000_021bfb84(void);
 extern void func_ov000_021c1cd8(int picture, int variant, int partOfDay, int effect, char *path);
 extern u16 *Layer_GetMap(int layer);

@@ -6,6 +6,11 @@
 #define REG16(addr) (*(volatile u16 *)(addr))
 #define REG32(addr) (*(volatile u32 *)(addr))
 
+extern void GX_LoadBGPltt(void *src, int offset, unsigned int size);
+extern void *G2_GetBG1CharPtr(void);
+extern void *G2_GetBG1ScrPtr(void);
+extern void *G2_GetBG2CharPtr(void);
+extern void *G2_GetBG2ScrPtr(void);
 extern const char data_ov000_0225a5c8[];
 extern const char data_ov000_0225a5e0[];
 extern const char data_ov000_0225a5f8[];

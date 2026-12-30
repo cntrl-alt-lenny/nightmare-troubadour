@@ -11,7 +11,7 @@ typedef unsigned int u32;
 extern void *G2S_GetBG2ScrPtr(void);
 extern void *G2S_GetBG3ScrPtr(void);
 extern void GXS_LoadBGPltt(const void *src, unsigned int offset, unsigned int size);
-extern int G2S_GetBG2CharPtr(void);
+extern void *G2S_GetBG2CharPtr(void);
 extern u16 data_02060934[];
 
 int func_ov005_021bea54(void) {

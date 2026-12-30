@@ -10,6 +10,7 @@ typedef struct {
 
 extern TextState data_02093df0;
 extern void *G2_GetBG2CharPtr(void);
+extern void *G2_GetBG2ScrPtr(void);
 extern char *Card_GetName(int id);
 extern void Text_InitArea(TextState *text, int width, int height);
 extern int func_02000d5c(const char *string, int size);

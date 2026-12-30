@@ -18,7 +18,7 @@ extern const char data_ov003_021b9a84[];
 extern int OS_SPrintf(char *dst, const char *format, ...);
 extern void *func_02006d98(const char *name, int align);
 extern void func_02006d70(void *arg0);
-extern int G2_GetBG3CharPtr(void);
+extern void *G2_GetBG3CharPtr(void);
 
 int func_ov003_021b7084(UnkStruct *self, int index) {
     if (self->unk98 != index + 0x16) {

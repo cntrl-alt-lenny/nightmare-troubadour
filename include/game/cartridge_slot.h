@@ -32,7 +32,7 @@ typedef struct {
     unsigned char isCartridge : 1; /* 0x5 (guess): the game code counts */
     unsigned char wasPulledOut : 1; /* the slot did not show the same codes later */
     unsigned char : 6;
-    unsigned short unk06;
+    unsigned short makerCode;   /* 0x06 */
     unsigned int gameCode;      /* 0x08 */
 } CartridgeInfo;
 
@@ -40,9 +40,11 @@ typedef struct {
 typedef struct {
     unsigned char unk00[0xac];
     unsigned int gameCode;      /* 0xac */
-    unsigned short unkb0;
+    unsigned short makerCode;   /* 0xb0 */
     unsigned char fixedValue;   /* 0xb2: CARTRIDGE_FIXED_VALUE in every game */
-    char unkb3[0xb];
+    char unkb3[2];
+    unsigned char unkb5[3];     /* 0xb5: copied to unk02 of CartridgeInfo */
+    char unkb8[6];
     unsigned short moduleId;    /* 0xbe */
 } CartridgeHeader;              /* 0xc0 bytes */
 

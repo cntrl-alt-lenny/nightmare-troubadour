@@ -74,7 +74,7 @@ extern void Ov000_HidePlanes(int screen, int planes);
 extern void func_ov000_021b7e5c(int screen, int window, ScreenRect rect, int inside, int outside);
 extern void Ov000_UpdateScreens(void);
 extern void SpriteList_MakeMatrix(int scaleX, int scaleY, int angle, int *matrix);
-extern void G2x_SetBGyAffine_(u32 regAddress, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
+extern void G2x_SetBGyAffine_(void *reg, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
                               s32 scrollX, s32 scrollY);
 extern void func_ov000_021b7df8(int screen, int mask);
 extern void func_ov000_021b7c9c(int screen, int first, int second);
@@ -144,7 +144,7 @@ void func_ov015_02265928(int value) {
             int base = (step ? 0x40 : 0) + 0x1000;
             SpriteList_MakeMatrix(base + ((gSinCosTable[(step * 0xc000 / 64 >> 4) * 2] << 12) >> 12),
                                   base - ((gSinCosTable[(step * 0x4000 / 64 >> 4) * 2] << 12) >> 12), 0, matrix.m);
-            G2x_SetBGyAffine_(0x04001030, &matrix, 128, 96, 0, 0);
+            G2x_SetBGyAffine_((void *)0x04001030, &matrix, 128, 96, 0, 0);
             func_ov000_021b7df8(1, 1);
             Ov000_HidePlanes(1, 4);
             func_ov000_021b7c9c(1, 8, 0);

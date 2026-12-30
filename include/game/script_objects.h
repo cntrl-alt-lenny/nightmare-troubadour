@@ -30,12 +30,18 @@ typedef struct ScriptMotion {
 } ScriptMotion;                     /* 0x10 bytes */
 
 enum { SCRIPT_CAMERA_MOTIONS = 3 };
+enum { MOTION_TO_TARGET, MOTION_SHAKE };      /* a shake dies down to zero */
 
 typedef struct ScriptCamera {
     ScriptObjectState state;
     ScriptVec eye, target, up;      /* 0x68 */
     ScriptVec shake;                /* 0x8c */
-    ScriptMotion motions[SCRIPT_CAMERA_MOTIONS];
+    union {
+        ScriptMotion motions[SCRIPT_CAMERA_MOTIONS];        /* 0x98 */
+        struct {
+            ScriptMotion eyeMotion, targetMotion, shakeMotion;
+        };
+    };
     short priority;                 /* 0xc8: of BG0, which shows the 3D picture */
     short clearAlpha;               /* 0xca */
     u16 clearColour;                /* 0xcc */

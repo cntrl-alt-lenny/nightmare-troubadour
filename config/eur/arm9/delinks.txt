@@ -548,6 +548,10 @@ src/main/Scene_RecordCurrent.c:
     complete
     .text start:0x0200a0a0 end:0x0200a0e4
 
+src/main/Scene_Push.c:
+    complete
+    .text start:0x0200a0e4 end:0x0200a130
+
 src/main/Scene_GetMode.c:
     complete
     .text start:0x0200a130 end:0x0200a140
@@ -4088,6 +4092,18 @@ src/main/func_0203859c.c:
     complete
     .text start:0x0203859c end:0x02038c10
 
+src/main/NNSi_G3dFuncSbc_BBY.c:
+    complete
+    .text start:0x02038c10 end:0x02038fa8
+
+src/main/NNSi_G3dFuncSbc_BB.c:
+    complete
+    .text start:0x02038fa8 end:0x020392e0
+
+src/main/G3d_RunNodeTransformCommand.c:
+    complete
+    .text start:0x020392e0 end:0x02039728
+
 src/main/NNSi_G3dFuncSbc_SHP.c:
     complete
     .text start:0x02039728 end:0x020397a0
@@ -4388,6 +4404,10 @@ src/main/texmtxCalc_flag_.c:
     complete
     .text start:0x0203da7c end:0x0203db94
 
+src/main/NNSi_G3dGetJointScaleMaya.c:
+    complete
+    .text start:0x0203db94 end:0x0203dce8
+
 src/main/NNSi_G3dSendJointSRTMaya.c:
     complete
     .text start:0x0203dce8 end:0x0203ddc4
@@ -4395,6 +4415,10 @@ src/main/NNSi_G3dSendJointSRTMaya.c:
 src/main/NNSi_G3dSendTexSRTSi3d.c:
     complete
     .text start:0x0203ddc4 end:0x0203df8c
+
+src/main/NNSi_G3dGetJointScaleSi3d.c:
+    complete
+    .text start:0x0203df8c end:0x0203e1c4
 
 src/main/NNSi_G3dSendJointSRTSi3d.c:
     complete
@@ -5600,6 +5624,10 @@ src/main/OSi_IrqHandlerDma0.c:
     complete
     .text start:0x02047180 end:0x02047190
 
+src/main/OSi_PostIrqEvent.c:
+    complete
+    .text start:0x02047190 end:0x0204722c
+
 src/main/func_0204722c.c:
     complete
     .text start:0x0204722c end:0x02047230
@@ -5619,6 +5647,14 @@ src/main/OS_EnableIrqMask.c:
 src/main/OS_SetIrqMask.c:
     complete
     .text start:0x020472e4 end:0x02047318
+
+src/main/OSi_EnterTimerCallback.c:
+    complete
+    .text start:0x02047318 end:0x02047364
+
+src/main/OSi_EnterDmaCallback.c:
+    complete
+    .text start:0x02047364 end:0x020473b0
 
 src/main/OS_GetIrqFunction.c:
     complete
@@ -6200,6 +6236,10 @@ src/main/SND_RecvCommandReply.c:
     complete
     .text start:0x0204becc end:0x0204c000
 
+src/main/SND_CommandInit.c:
+    complete
+    .text start:0x0204c000 end:0x0204c118
+
 src/main/SNDi_CallAlarmHandler.c:
     complete
     .text start:0x0204c118 end:0x0204c178
@@ -6723,6 +6763,10 @@ src/main/PMi_SetLEDAsync.c:
 src/main/Pm_ReadRegister.c:
     complete
     .text start:0x02050cdc end:0x02050d18
+
+src/main/PMi_ReadRegisterAsync.c:
+    complete
+    .text start:0x02050d18 end:0x02050d90
 
 src/main/PM_SendUtilityCommandAsync.c:
     complete

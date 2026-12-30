@@ -251,10 +251,13 @@ typedef void (*G3dSbcCallback)(G3dRenderState *state);
 
 #define G3D_OBJ_RECORD 0x01       /* becomes G3D_STATE_RECORD */
 #define G3D_OBJ_NO_GE_COMMANDS 0x02
+#define G3D_OBJ_HINTS_OLD 0x10    /* the three hint fields have to be made again */
 
 #define G3D_JOINT_SCALE_ONE 0x01
 #define G3D_JOINT_ROT_ZERO 0x02
 #define G3D_JOINT_TRANS_ZERO 0x04
+#define G3D_JOINT_SCALE_FACTOR_ONE 0x08
+#define G3D_JOINT_INVERSE_PARENT_SCALE_ONE 0x10
 
 /* The transform of one joint (node), as its animations leave it. */
 typedef struct {
@@ -268,18 +271,23 @@ typedef struct {
         ScalePair parent; /* 0x10, copied from the parent cache by GetJointScaleSi3d */
         Vec3 parentInverse; /* GetJointScaleMaya copies only the inverse here */
     };
-    int rotation[9];    /* 0x28: three axes */
+    union {
+        int rotation[9];
+        Vec3 axes[3];
+    };                  /* 0x28 */
     int translation[3]; /* 0x4c */
 } G3dJointResult;       /* 0x58 bytes */
 
 struct G3dAnmObj {
-    int unk00, unk04, unk08;
+    int unk00, weight, unk08;
     union {
+        void (*func)(G3dJointResult *joint, G3dAnmObj *object, int index);
         void (*visibility)(unsigned int *visible, G3dAnmObj *object, unsigned int index);
         int (*material)(G3dMatResult *result, G3dAnmObj *object, int index);
     };
     G3dAnmObj *next;                /* 0x10 */
-    char unk14[0x6];
+    unsigned char unk14[5];
+    unsigned char count;
     unsigned short map[1];         /* 0x1a: count entries */
 };
 
@@ -306,7 +314,7 @@ typedef struct G3dRenderObj {
     G3dJointResult *recordedJoints; /* 0x34 */
     G3dMatResult *recordedMaterials; /* 0x38 */
     unsigned int matHints[2];        /* 0x3c: one bit for each material that is animated */
-    unsigned int unk44[2];
+    unsigned int jntHints[2];        /* 0x44 */
     unsigned int visHints[2];        /* 0x4c */
 } G3dRenderObj;
 
@@ -564,7 +572,11 @@ struct SndArcStrmPlayer {
 typedef struct {
     int active;
     int type;   /* 0x04: SND_CAPTURE_... */
-    char unk08[0x18];
+    int unk08;
+    char *buffer[2];           /* 0x0c */
+    unsigned int bufferSize;   /* 0x14: of each */
+    int unk18;
+    int blockIndex;            /* 0x1c */
     int lockedChannels;        /* 0x20 */
     int timerChannels;         /* 0x24: the channels started and stopped with the capture */
     int captureMask;           /* 0x28 */

@@ -33,8 +33,8 @@ extern UnkOv022Deck data_02094d80[2];
 extern const char data_ov020_0227eb00[];
 extern ResultDigit data_ov020_0227e7b4;
 
-extern int G2S_GetBG2CharPtr(void);
-extern int G2S_GetBG2ScrPtr(void);
+extern void *G2S_GetBG2CharPtr(void);
+extern void *G2S_GetBG2ScrPtr(void);
 extern void Text_InitArea(TextState *text, int width, int height);
 extern int func_02012118(const DeckCards *deck);
 extern char *DialogText_Get(int index);

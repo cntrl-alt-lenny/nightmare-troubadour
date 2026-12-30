@@ -17,6 +17,10 @@ src/overlay020/Ov020_RefreshBattleStats.c:
     complete
     .text start:0x021b7bc8 end:0x021b7bd8
 
+src/overlay020/Ov020_DestroyMatchingEquips.c:
+    complete
+    .text start:0x021b86f4 end:0x021b87a4
+
 src/overlay020/Ov020_IsPromptBusy.c:
     complete
     .text start:0x021b87a4 end:0x021b87b4
@@ -173,6 +177,10 @@ src/overlay020/func_ov020_021ba0fc.c:
     complete
     .text start:0x021ba0fc end:0x021ba220
 
+src/overlay020/Ov020_RunTurnStep.c:
+    complete
+    .text start:0x021ba220 end:0x021ba2c4
+
 src/overlay020/Ov020_QueueStoredCommands.c:
     complete
     .text start:0x021ba2c4 end:0x021ba31c
@@ -197,6 +205,10 @@ src/overlay020/Ov020_HasExodiaInHand.c:
     complete
     .text start:0x021ba908 end:0x021ba9b0
 
+src/overlay020/Ov020_GetPileCount.c:
+    complete
+    .text start:0x021ba9b0 end:0x021baa4c
+
 src/overlay020/func_ov020_021baa4c.c:
     complete
     .text start:0x021baa4c end:0x021bab9c
@@ -213,6 +225,14 @@ src/overlay020/Ov020_UpdateDuelRecordMax.c:
     complete
     .text start:0x021bade0 end:0x021bae1c
 
+src/overlay020/Ov020_SetDuelRecord.c:
+    complete
+    .text start:0x021bae1c end:0x021baec4
+
+src/overlay020/Ov020_GetDuelRecord.c:
+    complete
+    .text start:0x021baec4 end:0x021baf0c
+
 src/overlay020/func_ov020_021baf0c.c:
     complete
     .text start:0x021baf0c end:0x021bafa8
@@ -220,6 +240,10 @@ src/overlay020/func_ov020_021baf0c.c:
 src/overlay020/Ov020_DispatchSelectedAction.c:
     complete
     .text start:0x021bafa8 end:0x021bb174
+
+src/overlay020/Ov020_RunFieldSelectionScreen.c:
+    complete
+    .text start:0x021bb174 end:0x021bb1f8
 
 src/overlay020/func_ov020_021bb1f8.c:
     complete
@@ -280,6 +304,10 @@ src/overlay020/Ov020_NextDuelRandom15.c:
 src/overlay020/func_ov020_021bbe8c.c:
     complete
     .text start:0x021bbe8c end:0x021bc058
+
+src/overlay020/Ov020_FindNodeWhereFromSlot.c:
+    complete
+    .text start:0x021bc058 end:0x021bc0b0
 
 src/overlay020/Ov020_FindSlotNodeWhere.c:
     complete
@@ -441,9 +469,17 @@ src/overlay020/func_ov020_021bd774.c:
     complete
     .text start:0x021bd774 end:0x021bd830
 
+src/overlay020/Ov020_RemoveLinksFromSlot.c:
+    complete
+    .text start:0x021bd830 end:0x021bd8d4
+
 src/overlay020/Ov020_DeleteEffectNode.c:
     complete
     .text start:0x021bd8d4 end:0x021bd9a8
+
+src/overlay020/Ov020_FindFreeEffectNode.c:
+    complete
+    .text start:0x021bd9a8 end:0x021bd9e4
 
 src/overlay020/Ov020_GetSlotSpellCounterCount.c:
     complete
@@ -472,6 +508,18 @@ src/overlay020/Ov020_GetCardWordByCopy.c:
 src/overlay020/Ov020_GetCopyCardId.c:
     complete
     .text start:0x021bdbe4 end:0x021bdc34
+
+src/overlay020/Ov020_FindInHand.c:
+    complete
+    .text start:0x021bdc34 end:0x021bdcc0
+
+src/overlay020/Ov020_FindInRemoved.c:
+    complete
+    .text start:0x021bdcc0 end:0x021bdd4c
+
+src/overlay020/Ov020_FindInGrave.c:
+    complete
+    .text start:0x021bdd4c end:0x021bdde0
 
 src/overlay020/func_ov020_021bdde0.c:
     complete
@@ -569,21 +617,53 @@ src/overlay020/Ov020_ReverseDeck.c:
     complete
     .text start:0x021bf57c end:0x021bf5f4
 
+src/overlay020/Ov020_CountInDeck.c:
+    complete
+    .text start:0x021bf5f4 end:0x021bf674
+
+src/overlay020/Ov020_CountMonstersInDeck.c:
+    complete
+    .text start:0x021bf674 end:0x021bf6f4
+
+src/overlay020/Ov020_RemoveExtraDeckCardByWord.c:
+    complete
+    .text start:0x021bf6f4 end:0x021bf7bc
+
 src/overlay020/Ov020_MoveDeckTopToHand.c:
     complete
     .text start:0x021bf7bc end:0x021bf7fc
+
+src/overlay020/Ov020_RemoveDeckCardByWord.c:
+    complete
+    .text start:0x021bf7fc end:0x021bf8c4
 
 src/overlay020/Ov020_TakeDeckCardAt.c:
     complete
     .text start:0x021bf8c4 end:0x021bf980
 
+src/overlay020/Ov020_FindInExtraDeckByName.c:
+    complete
+    .text start:0x021bf980 end:0x021bfa10
+
+src/overlay020/Ov020_FindInDeckByName.c:
+    complete
+    .text start:0x021bfa10 end:0x021bfaa0
+
 src/overlay020/Ov020_ShuffleDeck.c:
     complete
     .text start:0x021bfaa0 end:0x021bfb0c
 
+src/overlay020/Ov020_AddToExtraDeck.c:
+    complete
+    .text start:0x021bfb0c end:0x021bfb60
+
 src/overlay020/Ov020_PutOnBottomOfDeck.c:
     complete
     .text start:0x021bfb60 end:0x021bfbb4
+
+src/overlay020/Ov020_PutOnTopOfDeck.c:
+    complete
+    .text start:0x021bfbb4 end:0x021bfc48
 
 src/overlay020/func_ov020_021bfc48.c:
     complete
@@ -700,6 +780,14 @@ src/overlay020/func_ov020_021c2d98.c:
 src/overlay020/func_ov020_021c2dfc.c:
     complete
     .text start:0x021c2dfc end:0x021c2ed8
+
+src/overlay020/Ov020_CountInGraveByAttribute.c:
+    complete
+    .text start:0x021c2ed8 end:0x021c2f5c
+
+src/overlay020/Ov020_CountInGraveByType.c:
+    complete
+    .text start:0x021c2f5c end:0x021c2fe0
 
 src/overlay020/Ov020_CountSetSpellTraps.c:
     complete
@@ -905,9 +993,41 @@ src/overlay020/Ov020_CanSpecialSummonFromGrave.c:
     complete
     .text start:0x021c5168 end:0x021c536c
 
+src/overlay020/Ov020_CountRemovedMonstersExceptValue80.c:
+    complete
+    .text start:0x021c536c end:0x021c540c
+
+src/overlay020/Ov020_CountMonstersInGrave.c:
+    complete
+    .text start:0x021c540c end:0x021c5494
+
 src/overlay020/Ov020_SwapDeckAndGrave.c:
     complete
     .text start:0x021c5494 end:0x021c552c
+
+src/overlay020/Ov020_RemoveRemovedCardByWord.c:
+    complete
+    .text start:0x021c552c end:0x021c55b8
+
+src/overlay020/Ov020_DeleteRemovedCardAt.c:
+    complete
+    .text start:0x021c55b8 end:0x021c5664
+
+src/overlay020/Ov020_CountInGraveByExactId.c:
+    complete
+    .text start:0x021c5664 end:0x021c56e8
+
+src/overlay020/Ov020_GetGravePositionByWord.c:
+    complete
+    .text start:0x021c56e8 end:0x021c5778
+
+src/overlay020/Ov020_FindLastInGraveByName.c:
+    complete
+    .text start:0x021c5778 end:0x021c57fc
+
+src/overlay020/Ov020_MoveRemovedCopyToEnd.c:
+    complete
+    .text start:0x021c57fc end:0x021c5918
 
 src/overlay020/Ov020_MoveGraveCopyToEnd.c:
     complete
@@ -920,6 +1040,10 @@ src/overlay020/Ov020_RemoveLastGraveCardByWord.c:
 src/overlay020/Ov020_RemoveGraveCardAt.c:
     complete
     .text start:0x021c5ab8 end:0x021c5b60
+
+src/overlay020/Ov020_AddToRemoved.c:
+    complete
+    .text start:0x021c5b60 end:0x021c5c10
 
 src/overlay020/func_ov020_021c5c10.c:
     complete
@@ -941,9 +1065,21 @@ src/overlay020/func_ov020_021c5e0c.c:
     complete
     .text start:0x021c5e0c end:0x021c5e8c
 
+src/overlay020/Ov020_CountMonstersInHand.c:
+    complete
+    .text start:0x021c5e8c end:0x021c5f0c
+
 src/overlay020/func_ov020_021c5f0c.c:
     complete
     .text start:0x021c5f0c end:0x021c5f70
+
+src/overlay020/Ov020_CountInHand.c:
+    complete
+    .text start:0x021c5f70 end:0x021c5ff0
+
+src/overlay020/Ov020_FindSpellInHand.c:
+    complete
+    .text start:0x021c5ff0 end:0x021c6078
 
 src/overlay020/func_ov020_021c6078.c:
     complete
@@ -952,6 +1088,10 @@ src/overlay020/func_ov020_021c6078.c:
 src/overlay020/func_ov020_021c61e8.c:
     complete
     .text start:0x021c61e8 end:0x021c6234
+
+src/overlay020/Ov020_RemoveFromHand.c:
+    complete
+    .text start:0x021c6234 end:0x021c6320
 
 src/overlay020/Ov020_AddToHand.c:
     complete
@@ -1245,6 +1385,10 @@ src/overlay020/Ov020_CommandReverseDecks.c:
     complete
     .text start:0x021cef28 end:0x021cefa8
 
+src/overlay020/Ov020_CommandDeckShuffle.c:
+    complete
+    .text start:0x021cefa8 end:0x021cf0b4
+
 src/overlay020/Ov020_CommandSendDeckTop.c:
     complete
     .text start:0x021cf0b4 end:0x021cf404
@@ -1457,6 +1601,14 @@ src/overlay020/Ov020_CommandShowHandCard.c:
     complete
     .text start:0x021d0d88 end:0x021d0e58
 
+src/overlay020/Ov020_CommandCycleHandHighlight.c:
+    complete
+    .text start:0x021d0e58 end:0x021d0ef0
+
+src/overlay020/Ov020_CommandHandShuffle.c:
+    complete
+    .text start:0x021d0ef0 end:0x021d0fe0
+
 src/overlay020/Ov020_CommandSetSteelScorpionCount.c:
     complete
     .text start:0x021d0fe0 end:0x021d110c
@@ -1540,6 +1692,14 @@ src/overlay020/func_ov020_021d2f9c.c:
 src/overlay020/func_ov020_021d38dc.c:
     complete
     .text start:0x021d38dc end:0x021d3930
+
+src/overlay020/Ov020_AppendStoredCommand.c:
+    complete
+    .text start:0x021d3930 end:0x021d39ac
+
+src/overlay020/Ov020_QueueCommand.c:
+    complete
+    .text start:0x021d39ac end:0x021d3a50
 
 src/overlay020/func_ov020_021d3a50.c:
     complete
@@ -1949,6 +2109,14 @@ src/overlay020/Ov020_QueueHandShuffle.c:
     complete
     .text start:0x021dad3c end:0x021dad84
 
+src/overlay020/Ov020_QueueDeckShuffle.c:
+    complete
+    .text start:0x021dad84 end:0x021dadcc
+
+src/overlay020/Ov020_QueueFlipDeckTopDisplay.c:
+    complete
+    .text start:0x021dadcc end:0x021dae34
+
 src/overlay020/Ov020_QueueSetHandOpen.c:
     complete
     .text start:0x021dae34 end:0x021daea0
@@ -1980,6 +2148,10 @@ src/overlay020/Ov020_DestroyHandCard.c:
 src/overlay020/Ov020_QueueDestroyCardOutsideField.c:
     complete
     .text start:0x021db12c end:0x021db984
+
+src/overlay020/Ov020_QueueReorderDeckCardFromList.c:
+    complete
+    .text start:0x021db984 end:0x021dba28
 
 src/overlay020/Ov020_PlaceDeckCardByName.c:
     complete
@@ -2653,6 +2825,14 @@ src/overlay020/Ov020_StartSilentMagicianLV4.c:
     complete
     .text start:0x021e8d44 end:0x021e8f04
 
+src/overlay020/Ov020_StartOptionalSummonFromHand.c:
+    complete
+    .text start:0x021e8f04 end:0x021e901c
+
+src/overlay020/Ov020_StartWallOfRevealingLight.c:
+    complete
+    .text start:0x021e901c end:0x021e90e4
+
 src/overlay020/Ov020_StartChooseAndDiscardHandCard.c:
     complete
     .text start:0x021e90e4 end:0x021e9264
@@ -2808,6 +2988,10 @@ src/overlay020/Ov020_StartChooseTwoTributes.c:
 src/overlay020/Ov020_StartTributeSelfOrClearEffect.c:
     complete
     .text start:0x021eb5d8 end:0x021eb634
+
+src/overlay020/Ov020_StartTypeZeroMagicCrusher.c:
+    complete
+    .text start:0x021eb634 end:0x021eb744
 
 src/overlay020/Ov020_StartReturnOfTheDoomed.c:
     complete
@@ -3005,6 +3189,10 @@ src/overlay020/Ov020_CanPlayHandOrSetCard.c:
     complete
     .text start:0x021efb00 end:0x021efeb0
 
+src/overlay020/Ov020_CanUseFaceUpEffect.c:
+    complete
+    .text start:0x021efeb0 end:0x021f0114
+
 src/overlay020/func_ov020_021f0114.c:
     complete
     .text start:0x021f0114 end:0x021f01f4
@@ -3033,6 +3221,10 @@ src/overlay020/Ov020_CanActivateTheEyeOfTruth.c:
     complete
     .text start:0x021f050c end:0x021f0540
 
+src/overlay020/Ov020_CanActivateGraverobber.c:
+    complete
+    .text start:0x021f0540 end:0x021f05f8
+
 src/overlay020/Ov020_CanActivateInspection.c:
     complete
     .text start:0x021f05f8 end:0x021f065c
@@ -3053,6 +3245,10 @@ src/overlay020/Ov020_CanActivateWithFiveMonstersInGrave.c:
     complete
     .text start:0x021f0838 end:0x021f088c
 
+src/overlay020/Ov020_CanActivateGamble.c:
+    complete
+    .text start:0x021f088c end:0x021f0934
+
 src/overlay020/Ov020_CanActivateMinorGoblinOfficial.c:
     complete
     .text start:0x021f0934 end:0x021f0978
@@ -3060,6 +3256,10 @@ src/overlay020/Ov020_CanActivateMinorGoblinOfficial.c:
 src/overlay020/Ov020_CanActivateForcedRequisition.c:
     complete
     .text start:0x021f0978 end:0x021f09b4
+
+src/overlay020/Ov020_CanActivateAppropriate.c:
+    complete
+    .text start:0x021f09b4 end:0x021f0a08
 
 src/overlay020/Ov020_CanActivateOnTakingDamage.c:
     complete
@@ -3113,6 +3313,10 @@ src/overlay020/Ov020_CanActivateOnOpposingAttack.c:
     complete
     .text start:0x021f1164 end:0x021f119c
 
+src/overlay020/Ov020_CanActivateLastWill.c:
+    complete
+    .text start:0x021f119c end:0x021f1260
+
 src/overlay020/Ov020_CanActivateHornOfHeaven.c:
     complete
     .text start:0x021f1260 end:0x021f1314
@@ -3124,6 +3328,10 @@ src/overlay020/Ov020_CanActivateSolemnJudgment.c:
 src/overlay020/Ov020_CanActivateWithFreeMonsterZone.c:
     complete
     .text start:0x021f13ec end:0x021f141c
+
+src/overlay020/Ov020_CanActivateWithAnyMonsterInHand.c:
+    complete
+    .text start:0x021f141c end:0x021f14c4
 
 src/overlay020/Ov020_CanActivateSoulRelease.c:
     complete
@@ -3140,6 +3348,10 @@ src/overlay020/Ov020_CanActivateUltimateOffering.c:
 src/overlay020/Ov020_CanActivateRemoveFromOpposingGrave.c:
     complete
     .text start:0x021f2088 end:0x021f2114
+
+src/overlay020/Ov020_CanActivateWithEnoughCardsToDraw.c:
+    complete
+    .text start:0x021f2114 end:0x021f2190
 
 src/overlay020/Ov020_CanActivateMonsterReborn.c:
     complete
@@ -3164,6 +3376,10 @@ src/overlay020/Ov020_CanActivateDarkMagicCurtain.c:
 src/overlay020/Ov020_CanActivateTragedy.c:
     complete
     .text start:0x021f235c end:0x021f23c0
+
+src/overlay020/Ov020_CanActivateCardDestruction.c:
+    complete
+    .text start:0x021f23c0 end:0x021f244c
 
 src/overlay020/func_ov020_021f244c.c:
     complete
@@ -3317,6 +3533,10 @@ src/overlay020/Ov020_CanActivateOncePerTurn.c:
     complete
     .text start:0x021f3828 end:0x021f3868
 
+src/overlay020/Ov020_CountHandExceptSource.c:
+    complete
+    .text start:0x021f3868 end:0x021f38c4
+
 src/overlay020/Ov020_CountFreeMonsterZonesFor.c:
     complete
     .text start:0x021f38c4 end:0x021f38d4
@@ -3381,6 +3601,10 @@ src/overlay020/Ov020_CanActivateFuhRinKaZan.c:
     complete
     .text start:0x021f40e4 end:0x021f427c
 
+src/overlay020/Ov020_CanActivateMindHaxorz.c:
+    complete
+    .text start:0x021f427c end:0x021f42b8
+
 src/overlay020/Ov020_CanActivateXingZhenHu.c:
     complete
     .text start:0x021f42b8 end:0x021f4368
@@ -3392,6 +3616,10 @@ src/overlay020/Ov020_CanActivateDivineWrath.c:
 src/overlay020/Ov020_CanActivateLightenTheLoad.c:
     complete
     .text start:0x021f4414 end:0x021f450c
+
+src/overlay020/Ov020_CanActivateNecklaceOfCommand.c:
+    complete
+    .text start:0x021f450c end:0x021f4568
 
 src/overlay020/Ov020_CanActivateMagiciansUnite.c:
     complete
@@ -3421,6 +3649,14 @@ src/overlay020/Ov020_CanActivateTaunt.c:
     complete
     .text start:0x021f4960 end:0x021f499c
 
+src/overlay020/Ov020_CanActivateAbyssalDesignator.c:
+    complete
+    .text start:0x021f499c end:0x021f49ec
+
+src/overlay020/Ov020_CanActivateMindWipe.c:
+    complete
+    .text start:0x021f49ec end:0x021f4a30
+
 src/overlay020/Ov020_CanActivateOjamaKing.c:
     complete
     .text start:0x021f4a30 end:0x021f4a88
@@ -3440,6 +3676,10 @@ src/overlay020/Ov020_CanActivateHumanWaveTactics.c:
 src/overlay020/Ov020_CanActivateTheLawOfTheNormal.c:
     complete
     .text start:0x021f4ba0 end:0x021f4bd0
+
+src/overlay020/Ov020_CanActivateEnchantingFittingRoom.c:
+    complete
+    .text start:0x021f4bd0 end:0x021f4c24
 
 src/overlay020/Ov020_CanActivateCard7.c:
     complete
@@ -3464,6 +3704,10 @@ src/overlay020/Ov020_CanActivateCorpseOfYataGarasu.c:
 src/overlay020/Ov020_CanActivateBeckoningLight.c:
     complete
     .text start:0x021f4da4 end:0x021f4e0c
+
+src/overlay020/Ov020_CanActivateNinjitsuArtOfTransformation.c:
+    complete
+    .text start:0x021f4e0c end:0x021f4e88
 
 src/overlay020/Ov020_CanActivateSolarRay.c:
     complete
@@ -3512,6 +3756,10 @@ src/overlay020/Ov020_CanActivateManticoreOfDarkness.c:
 src/overlay020/Ov020_CanActivateSpatialCollapse.c:
     complete
     .text start:0x021f5730 end:0x021f5780
+
+src/overlay020/Ov020_CanActivateWithRequiredGraveCount.c:
+    complete
+    .text start:0x021f5780 end:0x021f57e8
 
 src/overlay020/Ov020_CanActivateWithOtherHandCard.c:
     complete
@@ -3589,6 +3837,10 @@ src/overlay020/Ov020_CanActivateJudgmentOfPharaoh.c:
     complete
     .text start:0x021f609c end:0x021f60f8
 
+src/overlay020/Ov020_CanActivateMagicalDimension.c:
+    complete
+    .text start:0x021f60f8 end:0x021f61e0
+
 src/overlay020/Ov020_CanActivateOjamaTrio.c:
     complete
     .text start:0x021f61e0 end:0x021f6234
@@ -3629,6 +3881,14 @@ src/overlay020/Ov020_CanActivateMegaTonMagicalCannon.c:
     complete
     .text start:0x021f65c4 end:0x021f6604
 
+src/overlay020/Ov020_CanActivateWithDeckOrListEntry.c:
+    complete
+    .text start:0x021f6604 end:0x021f6674
+
+src/overlay020/Ov020_CanActivateGatherYourMind.c:
+    complete
+    .text start:0x021f6674 end:0x021f66e4
+
 src/overlay020/Ov020_CanActivatePitchBlackPowerStone.c:
     complete
     .text start:0x021f66e4 end:0x021f6748
@@ -3636,6 +3896,10 @@ src/overlay020/Ov020_CanActivatePitchBlackPowerStone.c:
 src/overlay020/Ov020_CanActivateTribeInfectingVirus.c:
     complete
     .text start:0x021f6748 end:0x021f676c
+
+src/overlay020/Ov020_CanActivateRoyalMagicalLibrary.c:
+    complete
+    .text start:0x021f676c end:0x021f67c0
 
 src/overlay020/Ov020_CanActivateSpendOwnSpellCounters.c:
     complete
@@ -3653,6 +3917,10 @@ src/overlay020/Ov020_CanActivateFormationUnion.c:
     complete
     .text start:0x021f695c end:0x021f69f0
 
+src/overlay020/Ov020_CanActivateSecretBarrel.c:
+    complete
+    .text start:0x021f69f0 end:0x021f6a50
+
 src/overlay020/Ov020_CanActivatePineappleBlast.c:
     complete
     .text start:0x021f6a50 end:0x021f6ae4
@@ -3664,6 +3932,14 @@ src/overlay020/Ov020_CanActivateMeteorain.c:
 src/overlay020/Ov020_CanActivateThunderOfRuler.c:
     complete
     .text start:0x021f6b18 end:0x021f6b4c
+
+src/overlay020/Ov020_CanActivateWithThreeSpecificCards.c:
+    complete
+    .text start:0x021f6b4c end:0x021f6c0c
+
+src/overlay020/Ov020_CanActivateSummonByHandEntry.c:
+    complete
+    .text start:0x021f6c0c end:0x021f6ccc
 
 src/overlay020/Ov020_CanActivateCombinationAttack.c:
     complete
@@ -3689,6 +3965,10 @@ src/overlay020/Ov020_CanActivateUnionEquipOrSummon.c:
     complete
     .text start:0x021f6f88 end:0x021f700c
 
+src/overlay020/Ov020_CanActivateNonAggressionArea.c:
+    complete
+    .text start:0x021f700c end:0x021f7064
+
 src/overlay020/Ov020_CanActivateReversalQuiz.c:
     complete
     .text start:0x021f7064 end:0x021f70f0
@@ -3701,6 +3981,10 @@ src/overlay020/Ov020_CanActivateReasoning.c:
     complete
     .text start:0x021f7174 end:0x021f71ac
 
+src/overlay020/Ov020_CanActivateCardShuffle.c:
+    complete
+    .text start:0x021f71ac end:0x021f7224
+
 src/overlay020/Ov020_CanActivateEnemyOwnedMonsterToGrave.c:
     complete
     .text start:0x021f7224 end:0x021f7304
@@ -3709,9 +3993,21 @@ src/overlay020/Ov020_CanActivateGravekeepersAssailant.c:
     complete
     .text start:0x021f7304 end:0x021f7330
 
+src/overlay020/Ov020_CanActivateSummonWithNonemptyDeck.c:
+    complete
+    .text start:0x021f7330 end:0x021f7384
+
 src/overlay020/Ov020_CanActivateMonsterRelief.c:
     complete
     .text start:0x021f7384 end:0x021f73d0
+
+src/overlay020/Ov020_CanActivateHiddenSoldiers.c:
+    complete
+    .text start:0x021f73d0 end:0x021f74cc
+
+src/overlay020/Ov020_CanActivateHelpoemer.c:
+    complete
+    .text start:0x021f74cc end:0x021f75a8
 
 src/overlay020/Ov020_CanActivateCardOfSanctity.c:
     complete
@@ -3740,6 +4036,10 @@ src/overlay020/Ov020_CanActivateOrdealOfATraveler.c:
 src/overlay020/Ov020_CanActivateCallOfTheMummy.c:
     complete
     .text start:0x021f78e8 end:0x021f7a20
+
+src/overlay020/Ov020_CanActivateMirageOfNightmare.c:
+    complete
+    .text start:0x021f7a20 end:0x021f7a9c
 
 src/overlay020/Ov020_CanActivateTurnMonsterFaceDown.c:
     complete
@@ -3881,6 +4181,10 @@ src/overlay020/Ov020_CanActivateJowgenTheSpiritualist.c:
     complete
     .text start:0x021f893c end:0x021f89a4
 
+src/overlay020/Ov020_CanActivateSummonFromHandList.c:
+    complete
+    .text start:0x021f89a4 end:0x021f8a54
+
 src/overlay020/Ov020_CanActivateMakiu.c:
     complete
     .text start:0x021f8a54 end:0x021f8ab0
@@ -3900,6 +4204,10 @@ src/overlay020/Ov020_CanActivateDestinyBoard.c:
 src/overlay020/Ov020_CanActivateDarkNecrofear.c:
     complete
     .text start:0x021f8b70 end:0x021f8be0
+
+src/overlay020/Ov020_CanActivateWithCardsInBothHands.c:
+    complete
+    .text start:0x021f8be0 end:0x021f8c44
 
 src/overlay020/Ov020_CanActivateMeteorOfDestruction.c:
     complete
@@ -3944,6 +4252,10 @@ src/overlay020/Ov020_CanActivateWithDarkMagician.c:
 src/overlay020/Ov020_CanActivateDiscardSpellOrPlay.c:
     complete
     .text start:0x021f8f94 end:0x021f8ffc
+
+src/overlay020/Ov020_CanActivateMonsterRecovery.c:
+    complete
+    .text start:0x021f8ffc end:0x021f90fc
 
 src/overlay020/Ov020_CanActivateReviveStoredMonster.c:
     complete
@@ -4100,6 +4412,10 @@ src/overlay020/Ov020_ResolveRemoveBothBattleMonsters.c:
 src/overlay020/Ov020_ResolvePenguinKnight.c:
     complete
     .text start:0x021fad5c end:0x021fae08
+
+src/overlay020/Ov020_ResolveReorderDeckTop.c:
+    complete
+    .text start:0x021fae08 end:0x021faf50
 
 src/overlay020/Ov020_ResolveShuffleOwnDeck.c:
     complete
@@ -4441,6 +4757,10 @@ src/overlay020/Ov020_ResolveToggleFirstChoice.c:
     complete
     .text start:0x02202a6c end:0x02202a9c
 
+src/overlay020/Ov020_ResolveCardDestruction.c:
+    complete
+    .text start:0x02202a9c end:0x02202be0
+
 src/overlay020/Ov020_ResolveSummonSheepOrLambTokens.c:
     complete
     .text start:0x02202be0 end:0x02202de8
@@ -4472,6 +4792,10 @@ src/overlay020/Ov020_ResolveTheFluteOfSummoningDragon.c:
 src/overlay020/func_ov020_022036a8.c:
     complete
     .text start:0x022036a8 end:0x0220373c
+
+src/overlay020/Ov020_ResolveLightforceSword.c:
+    complete
+    .text start:0x0220373c end:0x022038a4
 
 src/overlay020/Ov020_ResolveMultiply.c:
     complete
@@ -4581,6 +4905,10 @@ src/overlay020/func_ov020_02205c50.c:
     complete
     .text start:0x02205c50 end:0x02205cfc
 
+src/overlay020/Ov020_ResolveMorphingJar.c:
+    complete
+    .text start:0x02205cfc end:0x02205e3c
+
 src/overlay020/func_ov020_02205e3c.c:
     complete
     .text start:0x02205e3c end:0x02205f04
@@ -4613,6 +4941,10 @@ src/overlay020/Ov020_ResolveExtraDeckChoiceToGraveOrRemove.c:
     complete
     .text start:0x02206288 end:0x02206388
 
+src/overlay020/Ov020_ResolveReturnHandChoicesToDeck.c:
+    complete
+    .text start:0x02206388 end:0x022064a8
+
 src/overlay020/Ov020_GetOwnHandAction.c:
     complete
     .text start:0x022064a8 end:0x022064d8
@@ -4624,6 +4956,10 @@ src/overlay020/Ov020_ResolveApplyKindThreeToTarget.c:
 src/overlay020/func_ov020_0220655c.c:
     complete
     .text start:0x0220655c end:0x02206750
+
+src/overlay020/Ov020_ResolveMonsterRelief.c:
+    complete
+    .text start:0x02206750 end:0x022068e0
 
 src/overlay020/func_ov020_022068e0.c:
     complete
@@ -4648,6 +4984,10 @@ src/overlay020/Ov020_ResolveRecklessGreed.c:
 src/overlay020/Ov020_ResolveTrapDustshoot.c:
     complete
     .text start:0x02206db0 end:0x02206f60
+
+src/overlay020/Ov020_ResolveNeedleWall.c:
+    complete
+    .text start:0x02206f60 end:0x02207004
 
 src/overlay020/Ov020_ResolveDarkCoffin.c:
     complete
@@ -4749,6 +5089,10 @@ src/overlay020/Ov020_ResolveSpiritReturnOrEffect.c:
     complete
     .text start:0x02208ac8 end:0x02208c80
 
+src/overlay020/Ov020_ResolveFiberJar.c:
+    complete
+    .text start:0x02208c80 end:0x02208e84
+
 src/overlay020/Ov020_ResolveSilentFiend.c:
     complete
     .text start:0x02208e84 end:0x02208fac
@@ -4828,6 +5172,10 @@ src/overlay020/func_ov020_02209cc4.c:
 src/overlay020/Ov020_ResolveBaitDoll.c:
     complete
     .text start:0x02209e1c end:0x0220a094
+
+src/overlay020/Ov020_ResolveBlindDestruction.c:
+    complete
+    .text start:0x0220a094 end:0x0220a114
 
 src/overlay020/Ov020_ResolveApplyKindFourPlayerEffect.c:
     complete
@@ -4925,9 +5273,17 @@ src/overlay020/Ov020_ResolveMysticBox.c:
     complete
     .text start:0x0220c1b0 end:0x0220c370
 
+src/overlay020/Ov020_ResolveCreatureSwap.c:
+    complete
+    .text start:0x0220c370 end:0x0220c628
+
 src/overlay020/Ov020_ResolveTypeZeroMagicCrusher.c:
     complete
     .text start:0x0220c628 end:0x0220c6f8
+
+src/overlay020/Ov020_ResolveMonsterRecovery.c:
+    complete
+    .text start:0x0220c6f8 end:0x0220c8c8
 
 src/overlay020/Ov020_ResolveReviveStoredCopy.c:
     complete
@@ -5025,6 +5381,10 @@ src/overlay020/Ov020_ResolveRevivalJam.c:
     complete
     .text start:0x0220e984 end:0x0220ea40
 
+src/overlay020/Ov020_ResolveRigrasLeever.c:
+    complete
+    .text start:0x0220ea40 end:0x0220eb48
+
 src/overlay020/Ov020_ResolveMucusYolk.c:
     complete
     .text start:0x0220eb48 end:0x0220ec50
@@ -5069,6 +5429,10 @@ src/overlay020/Ov020_ResolveReviveCompleteMaterialGroup.c:
     complete
     .text start:0x0220f310 end:0x0220f478
 
+src/overlay020/Ov020_ResolveSwitchFittingPositions.c:
+    complete
+    .text start:0x0220f478 end:0x0220f4fc
+
 src/overlay020/Ov020_ResolveTheWingedDragonOfRa.c:
     complete
     .text start:0x0220f4fc end:0x0220f654
@@ -5101,6 +5465,10 @@ src/overlay020/Ov020_ResolveBurstStreamOfDestruction.c:
     complete
     .text start:0x0220fd18 end:0x0220fe08
 
+src/overlay020/Ov020_ResolveSixthSense.c:
+    complete
+    .text start:0x0220fe08 end:0x0220ff4c
+
 src/overlay020/Ov020_ResolveDangerousMachineTYPE6.c:
     complete
     .text start:0x0220ff4c end:0x02210158
@@ -5124,6 +5492,10 @@ src/overlay020/Ov020_ResolveJadeInsectWhistle.c:
 src/overlay020/Ov020_ResolveDimensionFusion.c:
     complete
     .text start:0x0221051c end:0x022106d4
+
+src/overlay020/Ov020_ResolveChaosEmperorDragonEnvoyOfTheEnd.c:
+    complete
+    .text start:0x022106d4 end:0x0221086c
 
 src/overlay020/Ov020_ResolveDarkMirrorForce.c:
     complete
@@ -5152,6 +5524,10 @@ src/overlay020/Ov020_ResolveSummonRemovedTarget.c:
 src/overlay020/Ov020_ResolveRecoverRemovedTargets.c:
     complete
     .text start:0x02210dd4 end:0x02210e88
+
+src/overlay020/Ov020_ResolveDDDesignator.c:
+    complete
+    .text start:0x02210e88 end:0x022110e8
 
 src/overlay020/Ov020_ResolveStumbling.c:
     complete
@@ -5289,6 +5665,10 @@ src/overlay020/Ov020_ResolveCliffTheTrapRemover.c:
     complete
     .text start:0x02213408 end:0x0221345c
 
+src/overlay020/Ov020_ResolveAddCountersToFittingSlots.c:
+    complete
+    .text start:0x0221345c end:0x022134d0
+
 src/overlay020/Ov020_ResolveAddOneSelfCounter.c:
     complete
     .text start:0x022134d0 end:0x02213578
@@ -5304,6 +5684,10 @@ src/overlay020/Ov020_ResolveMarkFittingMonsterSlots.c:
 src/overlay020/Ov020_ResolveFormationUnion.c:
     complete
     .text start:0x02213684 end:0x02213970
+
+src/overlay020/Ov020_ResolvePineappleBlast.c:
+    complete
+    .text start:0x02213970 end:0x02213a7c
 
 src/overlay020/Ov020_ResolveDestroyAndSendHandToGrave.c:
     complete
@@ -5333,6 +5717,10 @@ src/overlay020/Ov020_ResolveApplyEffectToOpponent.c:
     complete
     .text start:0x02214318 end:0x02214350
 
+src/overlay020/Ov020_ResolveShuffleHandAndRedraw.c:
+    complete
+    .text start:0x02214350 end:0x022144d0
+
 src/overlay020/Ov020_ResolveReversalQuiz.c:
     complete
     .text start:0x022144d0 end:0x02214744
@@ -5352,6 +5740,10 @@ src/overlay020/Ov020_ResolveDifferentDimensionCapsule.c:
 src/overlay020/Ov020_ResolveReasoning.c:
     complete
     .text start:0x02214adc end:0x02214e44
+
+src/overlay020/Ov020_ResolveCardShuffle.c:
+    complete
+    .text start:0x02214e44 end:0x02214edc
 
 src/overlay020/Ov020_ResolveChooseDeckTopOrHand.c:
     complete
@@ -5457,6 +5849,10 @@ src/overlay020/Ov020_ResolveDiscardDeclaredNameOrRandom.c:
     complete
     .text start:0x022169f4 end:0x02216bdc
 
+src/overlay020/Ov020_ResolveHeavySlump.c:
+    complete
+    .text start:0x02216bdc end:0x02216ce4
+
 src/overlay020/Ov020_ResolveApplyTurnTargetEffect.c:
     complete
     .text start:0x02216ce4 end:0x02216d60
@@ -5497,6 +5893,14 @@ src/overlay020/Ov020_ResolveApplyToFittingSlotsAndPlayer.c:
     complete
     .text start:0x02217bbc end:0x02217c6c
 
+src/overlay020/Ov020_ResolveTheLawOfTheNormal.c:
+    complete
+    .text start:0x02217c6c end:0x02217d80
+
+src/overlay020/Ov020_ResolveEnchantingFittingRoom.c:
+    complete
+    .text start:0x02217d80 end:0x022180a0
+
 src/overlay020/Ov020_ResolveCard7.c:
     complete
     .text start:0x022180a0 end:0x02218134
@@ -5520,6 +5924,10 @@ src/overlay020/Ov020_CanActivateFusionFromList.c:
 src/overlay020/func_ov020_022188c0.c:
     complete
     .text start:0x022188c0 end:0x022189dc
+
+src/overlay020/Ov020_FindHandOrFieldFusionMaterial.c:
+    complete
+    .text start:0x022189dc end:0x02218aa4
 
 src/overlay020/Ov020_GetOwnFusionMaterialAction.c:
     complete
@@ -5953,6 +6361,10 @@ src/overlay020/Ov020_ListCardsForReFusion.c:
     complete
     .text start:0x022229dc end:0x02222a88
 
+src/overlay020/Ov020_ListCardsForFulfillmentOfTheContract.c:
+    complete
+    .text start:0x02222a88 end:0x02222b34
+
 src/overlay020/Ov020_ListCardsForCentrifugalField.c:
     complete
     .text start:0x02222b34 end:0x02222bf4
@@ -5964,6 +6376,10 @@ src/overlay020/Ov020_ListCardsForGraveReturnToDeck.c:
 src/overlay020/Ov020_ListCardsForLightenTheLoad.c:
     complete
     .text start:0x02222c6c end:0x02222ce0
+
+src/overlay020/Ov020_ListCardsForMonsterReincarnation.c:
+    complete
+    .text start:0x02222ce0 end:0x02222d74
 
 src/overlay020/Ov020_ListCardsForNamedGraveGroupSummon.c:
     complete
@@ -5985,6 +6401,10 @@ src/overlay020/Ov020_ListCardsForAbyssalDesignator.c:
     complete
     .text start:0x02223088 end:0x022231f8
 
+src/overlay020/Ov020_ListCardsForDarkFactoryOfMassProduction.c:
+    complete
+    .text start:0x022231f8 end:0x0222328c
+
 src/overlay020/Ov020_ListCardsForTypeSummonUpTo1500Atk.c:
     complete
     .text start:0x0222328c end:0x022233b0
@@ -5992,6 +6412,22 @@ src/overlay020/Ov020_ListCardsForTypeSummonUpTo1500Atk.c:
 src/overlay020/Ov020_ListCardsForHumanWaveTactics.c:
     complete
     .text start:0x022233b0 end:0x0222346c
+
+src/overlay020/Ov020_ListCardsForSoulReversal.c:
+    complete
+    .text start:0x0222346c end:0x02223500
+
+src/overlay020/Ov020_ListCardsForNightAssailant.c:
+    complete
+    .text start:0x02223500 end:0x022235c4
+
+src/overlay020/Ov020_ListCardsForGraveContinuousSpells.c:
+    complete
+    .text start:0x022235c4 end:0x02223670
+
+src/overlay020/Ov020_ListCardsForBeckoningLight.c:
+    complete
+    .text start:0x02223670 end:0x02223720
 
 src/overlay020/Ov020_ListCardsForNinjitsuArtOfTransformation.c:
     complete
@@ -6001,21 +6437,85 @@ src/overlay020/func_ov020_02223928.c:
     complete
     .text start:0x02223928 end:0x022239a0
 
+src/overlay020/Ov020_ListCardsForMonsterGate.c:
+    complete
+    .text start:0x022239a0 end:0x02223a4c
+
 src/overlay020/func_ov020_02223a4c.c:
     complete
     .text start:0x02223a4c end:0x02223ac4
+
+src/overlay020/Ov020_ListCardsForJadeInsectWhistle.c:
+    complete
+    .text start:0x02223ac4 end:0x02223b50
 
 src/overlay020/Ov020_ListCardsForDinosaurHandSummon.c:
     complete
     .text start:0x02223b50 end:0x02223bec
 
+src/overlay020/Ov020_ListCardsForSalvage.c:
+    complete
+    .text start:0x02223bec end:0x02223cc0
+
+src/overlay020/Ov020_ListCardsForManjuOfTheTenThousandHands.c:
+    complete
+    .text start:0x02223cc0 end:0x02223d6c
+
+src/overlay020/Ov020_ListCardsForVisibleRemovedSummons.c:
+    complete
+    .text start:0x02223d6c end:0x02223e28
+
+src/overlay020/Ov020_ListCardsForPrimalSeed.c:
+    complete
+    .text start:0x02223e28 end:0x02223ea0
+
+src/overlay020/Ov020_ListCardsForRecycle.c:
+    complete
+    .text start:0x02223ea0 end:0x02223f34
+
+src/overlay020/Ov020_ListCardsForLightOrDarkGraveCost.c:
+    complete
+    .text start:0x02223f34 end:0x02224000
+
+src/overlay020/Ov020_ListCardsForRayOfHope.c:
+    complete
+    .text start:0x02224000 end:0x022240b0
+
+src/overlay020/Ov020_ListCardsForArchfiendsRoar.c:
+    complete
+    .text start:0x022240b0 end:0x0222417c
+
+src/overlay020/Ov020_ListCardsForPandemonium.c:
+    complete
+    .text start:0x0222417c end:0x02224230
+
+src/overlay020/Ov020_ListCardsForDeckEquipSpells.c:
+    complete
+    .text start:0x02224230 end:0x022242bc
+
+src/overlay020/Ov020_ListCardsForDarkScorpionMeanaeTheThorn.c:
+    complete
+    .text start:0x022242bc end:0x022243d4
+
 src/overlay020/Ov020_ListCardsForMagicalDimension.c:
     complete
     .text start:0x022243d4 end:0x02224470
 
+src/overlay020/Ov020_ListCardsForArsenalRobber.c:
+    complete
+    .text start:0x02224470 end:0x022244fc
+
+src/overlay020/Ov020_ListCardsForFairyOfTheSpring.c:
+    complete
+    .text start:0x022244fc end:0x02224590
+
 src/overlay020/func_ov020_02224590.c:
     complete
     .text start:0x02224590 end:0x022245ec
+
+src/overlay020/Ov020_ListCardsForOpponentDeckTop.c:
+    complete
+    .text start:0x022245ec end:0x0222463c
 
 src/overlay020/Ov020_ListCardsForTopThreeDeckCards.c:
     complete
@@ -6045,6 +6545,10 @@ src/overlay020/Ov020_ListCardsForFrontlineBase.c:
     complete
     .text start:0x02224bcc end:0x02224c84
 
+src/overlay020/Ov020_ListCardsForDeckZombiesUpTo1200Def.c:
+    complete
+    .text start:0x02224c84 end:0x02224d40
+
 src/overlay020/Ov020_ListCardsForRopeOfSpirit.c:
     complete
     .text start:0x02224d40 end:0x02224e40
@@ -6052,6 +6556,18 @@ src/overlay020/Ov020_ListCardsForRopeOfSpirit.c:
 src/overlay020/Ov020_ListCardsForMetamorphosis.c:
     complete
     .text start:0x02224e40 end:0x02224ee4
+
+src/overlay020/Ov020_ListCardsForDeckFieldSpells.c:
+    complete
+    .text start:0x02224ee4 end:0x02224f70
+
+src/overlay020/Ov020_ListCardsForDeckExceptMarkedParasite.c:
+    complete
+    .text start:0x02224f70 end:0x02225020
+
+src/overlay020/Ov020_ListCardsForACatOfIllOmen.c:
+    complete
+    .text start:0x02225020 end:0x022250ac
 
 src/overlay020/Ov020_ListCardsForSameNameDeckSummon.c:
     complete
@@ -6065,9 +6581,21 @@ src/overlay020/Ov020_ListCardsForHiddenSoldiers.c:
     complete
     .text start:0x02225248 end:0x0222531c
 
+src/overlay020/Ov020_ListCardsForOtherPlantGraveRevival.c:
+    complete
+    .text start:0x0222531c end:0x022253e8
+
+src/overlay020/Ov020_ListCardsForToonTableOfContents.c:
+    complete
+    .text start:0x022253e8 end:0x02225474
+
 src/overlay020/Ov020_ListCardsForBookOfLife.c:
     complete
     .text start:0x02225474 end:0x022255a8
+
+src/overlay020/Ov020_ListCardsForDeckSpells.c:
+    complete
+    .text start:0x022255a8 end:0x02225634
 
 src/overlay020/Ov020_ListCardsForPyramidTurtle.c:
     complete
@@ -6081,13 +6609,33 @@ src/overlay020/Ov020_ListCardsForLastTurn.c:
     complete
     .text start:0x02225928 end:0x02225a18
 
+src/overlay020/Ov020_ListCardsForEntireOpponentGrave.c:
+    complete
+    .text start:0x02225a18 end:0x02225a90
+
 src/overlay020/Ov020_ListCardsForPairedExtraDeckSummon.c:
     complete
     .text start:0x02225a90 end:0x02225b48
 
+src/overlay020/Ov020_ListCardsForNormalGraveRevival.c:
+    complete
+    .text start:0x02225b48 end:0x02225c14
+
+src/overlay020/Ov020_ListCardsForAgido.c:
+    complete
+    .text start:0x02225c14 end:0x02225cfc
+
+src/overlay020/Ov020_ListCardsForEntireOwnGrave.c:
+    complete
+    .text start:0x02225cfc end:0x02225d74
+
 src/overlay020/Ov020_ListCardsForTheWarriorReturningAlive.c:
     complete
     .text start:0x02225d74 end:0x02225e08
+
+src/overlay020/Ov020_ListCardsForDeckWarriorsUpToLevelFour.c:
+    complete
+    .text start:0x02225e08 end:0x02225ec4
 
 src/overlay020/Ov020_ListCardsForHandSummonUpToLevelFour.c:
     complete
@@ -6173,13 +6721,41 @@ src/overlay020/func_ov020_02226d58.c:
     complete
     .text start:0x02226d58 end:0x02226db4
 
+src/overlay020/Ov020_ListCardsForFoolishBurial.c:
+    complete
+    .text start:0x02226db4 end:0x02226e7c
+
 src/overlay020/Ov020_ListCardsForCathedralOfNobles.c:
     complete
     .text start:0x02226e7c end:0x0222704c
 
+src/overlay020/Ov020_ListCardsForDarkSage.c:
+    complete
+    .text start:0x0222704c end:0x022270d8
+
+src/overlay020/Ov020_ListCardsForBackupSoldier.c:
+    complete
+    .text start:0x022270d8 end:0x02227198
+
+src/overlay020/Ov020_ListGraveRevivalCardsExceptCopy.c:
+    complete
+    .text start:0x02227198 end:0x02227274
+
+src/overlay020/Ov020_ListCardsForOwnGraveRevival.c:
+    complete
+    .text start:0x02227274 end:0x02227320
+
+src/overlay020/Ov020_ListCardsForDeckRitualSpells.c:
+    complete
+    .text start:0x02227320 end:0x022273c4
+
 src/overlay020/Ov020_ListCardsForDeckSummonByExactId.c:
     complete
     .text start:0x022273c4 end:0x02227458
+
+src/overlay020/Ov020_ListCardsForDeckRitualMonsters.c:
+    complete
+    .text start:0x02227458 end:0x02227504
 
 src/overlay020/Ov020_ListCardsForAttributeSummonUpTo1500Atk.c:
     complete
@@ -6189,9 +6765,17 @@ src/overlay020/Ov020_ListCardsForGraverobber.c:
     complete
     .text start:0x02227628 end:0x022276bc
 
+src/overlay020/Ov020_ListCardsForPainfulChoice.c:
+    complete
+    .text start:0x022276bc end:0x022277fc
+
 src/overlay020/Ov020_ListCardsForLastWill.c:
     complete
     .text start:0x022277fc end:0x02227900
+
+src/overlay020/Ov020_ListCardsForSoulRelease.c:
+    complete
+    .text start:0x02227900 end:0x022279bc
 
 src/overlay020/Ov020_ListCardsForAncientTelescope.c:
     complete
@@ -6209,17 +6793,33 @@ src/overlay020/Ov020_ListCardsForHandOrFieldFusion.c:
     complete
     .text start:0x02227b78 end:0x02227c10
 
+src/overlay020/Ov020_ListCardsForMagicalHats.c:
+    complete
+    .text start:0x02227c10 end:0x02227d04
+
 src/overlay020/Ov020_ListCardsForWitchOfTheBlackForest.c:
     complete
     .text start:0x02227d04 end:0x02227df8
+
+src/overlay020/Ov020_ListCardsForGraveSpellRecovery.c:
+    complete
+    .text start:0x02227df8 end:0x02227e8c
 
 src/overlay020/Ov020_ListCardsForNamedDeckSearch.c:
     complete
     .text start:0x02227e8c end:0x02228008
 
+src/overlay020/Ov020_ListCardsForEntireExtraDeck.c:
+    complete
+    .text start:0x02228008 end:0x02228080
+
 src/overlay020/Ov020_ListCardsForDirectFusionSummons.c:
     complete
     .text start:0x02228080 end:0x0222810c
+
+src/overlay020/Ov020_ListCardsForGravePolymerization.c:
+    complete
+    .text start:0x0222810c end:0x022281b8
 
 src/overlay020/Ov020_ListCardsForNamedHandOrDeckSummon.c:
     complete
@@ -6228,6 +6828,10 @@ src/overlay020/Ov020_ListCardsForNamedHandOrDeckSummon.c:
 src/overlay020/Ov020_ListCardsForBigEye.c:
     complete
     .text start:0x022283ec end:0x02228458
+
+src/overlay020/Ov020_ListCardsForGraveTraps.c:
+    complete
+    .text start:0x02228458 end:0x022284ec
 
 src/overlay020/Ov020_ListCardsForSangan.c:
     complete
@@ -6261,6 +6865,14 @@ src/overlay020/Ov020_RecheckConvulsionOfNature.c:
     complete
     .text start:0x02228e3c end:0x02228e98
 
+src/overlay020/Ov020_ApplyDeckDevastationVirus.c:
+    complete
+    .text start:0x02228e98 end:0x02228fe4
+
+src/overlay020/Ov020_ApplyCrushCardVirus.c:
+    complete
+    .text start:0x02228fe4 end:0x02229130
+
 src/overlay020/func_ov020_02229130.c:
     complete
     .text start:0x02229130 end:0x02229224
@@ -6276,6 +6888,10 @@ src/overlay020/func_ov020_022293e4.c:
 src/overlay020/func_ov020_022294b0.c:
     complete
     .text start:0x022294b0 end:0x022295d0
+
+src/overlay020/Ov020_RecheckMysticalBeastSerket.c:
+    complete
+    .text start:0x022295d0 end:0x02229670
 
 src/overlay020/func_ov020_02229670.c:
     complete
@@ -6300,6 +6916,10 @@ src/overlay020/func_ov020_02229c48.c:
 src/overlay020/func_ov020_02229d08.c:
     complete
     .text start:0x02229d08 end:0x02229ec0
+
+src/overlay020/Ov020_RecheckThunderNyanNyan.c:
+    complete
+    .text start:0x02229ec0 end:0x02229f60
 
 src/overlay020/func_ov020_02229f60.c:
     complete
@@ -6533,9 +7153,17 @@ src/overlay020/func_ov020_0222c638.c:
     complete
     .text start:0x0222c638 end:0x0222c6ac
 
+src/overlay020/Ov020_GetChainReplyActionMask.c:
+    complete
+    .text start:0x0222c6ac end:0x0222c774
+
 src/overlay020/func_ov020_0222c774.c:
     complete
     .text start:0x0222c774 end:0x0222c890
+
+src/overlay020/Ov020_GetSpellTrapActionMask.c:
+    complete
+    .text start:0x0222c890 end:0x0222cbc4
 
 src/overlay020/Ov020_GetMonsterActionMask.c:
     complete
@@ -6576,6 +7204,10 @@ src/overlay020/func_ov020_0222d6bc.c:
 src/overlay020/func_ov020_0222d7e0.c:
     complete
     .text start:0x0222d7e0 end:0x0222d8b4
+
+src/overlay020/Ov020_RunBattleStep.c:
+    complete
+    .text start:0x0222d8b4 end:0x0222d920
 
 src/overlay020/func_ov020_0222d920.c:
     complete
@@ -6653,6 +7285,10 @@ src/overlay020/func_ov020_02232e70.c:
     complete
     .text start:0x02232e70 end:0x02232f7c
 
+src/overlay020/Ov020_CancelAttackSelection.c:
+    complete
+    .text start:0x02232f7c end:0x02232fec
+
 src/overlay020/func_ov020_02232fec.c:
     complete
     .text start:0x02232fec end:0x02233034
@@ -6685,6 +7321,10 @@ src/overlay020/func_ov020_022341c8.c:
     complete
     .text start:0x022341c8 end:0x02234274
 
+src/overlay020/Ov020_EndPhaseFinalCountdown.c:
+    complete
+    .text start:0x02234274 end:0x02234330
+
 src/overlay020/Ov020_EndPhasePikerusSecondSight.c:
     complete
     .text start:0x02234330 end:0x02234348
@@ -6696,6 +7336,10 @@ src/overlay020/Ov020_EndPhaseDeckDevastationVirus.c:
 src/overlay020/Ov020_EndPhaseCrushCardVirus.c:
     complete
     .text start:0x02234360 end:0x02234378
+
+src/overlay020/Ov020_UpdateEndPhaseTurnCounter.c:
+    complete
+    .text start:0x02234378 end:0x0223444c
 
 src/overlay020/Ov020_EndPhaseLastTurn.c:
     complete
@@ -7117,6 +7761,10 @@ src/overlay020/Ov020_RequestCardPrompt.c:
     complete
     .text start:0x02238d8c end:0x02238da8
 
+src/overlay020/Ov020_RequestShowOtherDeck.c:
+    complete
+    .text start:0x02238da8 end:0x02238dfc
+
 src/overlay020/Ov020_RequestChooseEffectTarget.c:
     complete
     .text start:0x02238dfc end:0x02238e1c
@@ -7193,6 +7841,10 @@ src/overlay020/func_ov020_0223a558.c:
     complete
     .text start:0x0223a558 end:0x0223a7f0
 
+src/overlay020/Ov020_FilterOtherHandMonster.c:
+    complete
+    .text start:0x0223a7f0 end:0x0223a864
+
 src/overlay020/Ov020_FilterFengshengMirrorSpirit.c:
     complete
     .text start:0x0223a864 end:0x0223a8d8
@@ -7233,6 +7885,10 @@ src/overlay020/func_ov020_0223b160.c:
     complete
     .text start:0x0223b160 end:0x0223b56c
 
+src/overlay020/Ov020_RunShowOtherDeckRequest.c:
+    complete
+    .text start:0x0223b56c end:0x0223b654
+
 src/overlay020/func_ov020_0223b654.c:
     complete
     .text start:0x0223b654 end:0x0223b858
@@ -7260,6 +7916,10 @@ src/overlay020/func_ov020_0223bfc8.c:
 src/overlay020/Ov020_FilterRequestPlayerMonster.c:
     complete
     .text start:0x0223c05c end:0x0223c0c0
+
+src/overlay020/Ov020_FilterControlExchangeMonster.c:
+    complete
+    .text start:0x0223c0c0 end:0x0223c18c
 
 src/overlay020/func_ov020_0223c18c.c:
     complete
@@ -7813,6 +8473,10 @@ src/overlay020/func_ov020_0224c5f8.c:
     complete
     .text start:0x0224c5f8 end:0x0224c6a4
 
+src/overlay020/Ov020_AiRepliesWithFiendComedian.c:
+    complete
+    .text start:0x0224c6a4 end:0x0224c700
+
 src/overlay020/Ov020_AiRepliesWithExchangeOfTheSpirit.c:
     complete
     .text start:0x0224c700 end:0x0224c7bc
@@ -7888,6 +8552,10 @@ src/overlay020/Ov020_AiRepliesWithGraverobbersRetribution.c:
 src/overlay020/Ov020_AiRepliesWithBlindDestruction.c:
     complete
     .text start:0x0224d318 end:0x0224d35c
+
+src/overlay020/Ov020_AiRepliesWithTheRegulationOfTribe.c:
+    complete
+    .text start:0x0224d35c end:0x0224d3e4
 
 src/overlay020/Ov020_AiRepliesWithSebeksBlessing.c:
     complete
@@ -8357,6 +9025,10 @@ src/overlay020/Ov020_AiUsesMassDriver.c:
     complete
     .text start:0x022548ec end:0x0225493c
 
+src/overlay020/Ov020_AiUsesInfiniteCards.c:
+    complete
+    .text start:0x0225493c end:0x02254994
+
 src/overlay020/Ov020_AiUsesBurningLand.c:
     complete
     .text start:0x02254994 end:0x022549f0
@@ -8373,9 +9045,17 @@ src/overlay020/Ov020_AiUsesMesmericControl.c:
     complete
     .text start:0x02254a70 end:0x02254b64
 
+src/overlay020/Ov020_AiUsesToonWorld.c:
+    complete
+    .text start:0x02254b64 end:0x02254c20
+
 src/overlay020/Ov020_AiUsesWindstormOfEtaqua.c:
     complete
     .text start:0x02254c20 end:0x02254d4c
+
+src/overlay020/Ov020_AiUsesSoulRelease.c:
+    complete
+    .text start:0x02254d4c end:0x02254e10
 
 src/overlay020/func_ov020_02254e10.c:
     complete

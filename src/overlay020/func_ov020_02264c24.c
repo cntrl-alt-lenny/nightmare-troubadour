@@ -27,7 +27,7 @@ struct Mtx22 {
 extern const char *const data_ov020_0227ed30[];
 extern const char data_ov020_0227ede4[];
 extern void func_020420c8(int *matrix, int x, int y);
-extern void G2x_SetBGyAffine_(u32 regAddress, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
+extern void G2x_SetBGyAffine_(void *reg, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
                               s32 scrollX, s32 scrollY);
 extern void G2x_SetBlendAlpha_(volatile unsigned short *reg, int planes1, int planes2, int weight1, int weight2);
 
@@ -58,7 +58,7 @@ void func_ov020_02264c24(Ov020Banner *banner) {
     }
     x = gSave.unk4_3 ? -24 : 24;
     func_020420c8(matrix.m, 0xc00, 0xc00);
-    G2x_SetBGyAffine_(0x04001030, &matrix, 128, 16, -x, -72);
+    G2x_SetBGyAffine_((void *)0x04001030, &matrix, 128, 16, -x, -72);
     G2x_SetBlendAlpha_(&REG_DB_BLDCNT, 8, 0x3f, 0, 16);
     planes = (REG_DB_DISPCNT & 0x1f00) >> 8;
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | ((planes | 8) << 8);

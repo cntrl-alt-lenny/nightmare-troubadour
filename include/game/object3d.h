@@ -266,7 +266,7 @@ typedef struct {
 } VramUpload;                       /* 0x18 bytes */
 
 typedef struct {
-    VramBlock unk00[5][64];
+    VramBlock blocks[5][64];        /* one row for each list below */
     VramBlock *textures[3];         /* 0x1900: one list for each range */
     VramBlock *compressed;
     VramBlock *palettes;            /* 0x1910 */

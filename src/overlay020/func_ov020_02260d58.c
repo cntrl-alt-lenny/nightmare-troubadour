@@ -13,7 +13,7 @@ typedef struct {
 
 extern void *func_02006d98(const char *name, int align);
 extern void func_02006d70(void *arg0);
-extern int G2S_GetBG2ScrPtr(void);
+extern void *G2S_GetBG2ScrPtr(void);
 extern const char data_ov020_0227eb80[];
 extern const char data_ov020_0227eb9c[];
 

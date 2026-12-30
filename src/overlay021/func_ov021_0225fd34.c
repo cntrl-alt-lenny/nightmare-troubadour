@@ -1,6 +1,9 @@
 #include "game/memory_clear.h"
 #include "game/ov021_shared.h"
 
+extern void *G2S_GetBG2CharPtr(void);
+extern void *G2S_GetBG2ScrPtr(void);
+extern void GXS_LoadBGPltt(const void *src, unsigned int offset, unsigned int size);
 extern TextState data_02093df0;
 
 #define REG_DB_BG2CNT (*(volatile u16 *)0x400100c)

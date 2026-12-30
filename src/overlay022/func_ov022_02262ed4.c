@@ -17,6 +17,14 @@ typedef struct {
     u16 unkf4;
 } Unk_020974a8;
 
+extern char *GameText_Get(int id);
+extern int sprintf(char *dst, const char *fmt, ...);
+extern unsigned short *G2S_GetBG1ScrPtr(void);
+extern void *G2S_GetBG2ScrPtr(void);
+extern void *G2S_GetBG3CharPtr(void);
+extern void *G2_GetBG3CharPtr(void);
+extern void *Vram_GetSubBg1TileBase(void);
+extern void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 extern const char data_ov022_02267c38[];
 extern const char data_ov022_02267c50[];
 extern const char data_ov022_02267c6c[];
