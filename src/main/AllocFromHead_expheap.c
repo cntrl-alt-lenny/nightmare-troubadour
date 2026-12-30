@@ -38,5 +38,5 @@ void *AllocFromHead_expheap(FndHeapHead *heap, unsigned int size, unsigned int a
     if (best == 0) {
         return 0;
     }
-    return Heap_AllocateFromBlock(body, best, bestStart, size, 0);
+    return Heap_AllocateFromBlock(body, best, (void *)bestStart, size, 0);
 }

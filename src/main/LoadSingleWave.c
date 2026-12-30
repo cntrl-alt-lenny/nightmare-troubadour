@@ -29,7 +29,7 @@ int LoadSingleWave(SndWaveArc *waveArc, unsigned int index, unsigned int file, S
     if (heap == 0) {
         return 0;
     }
-    buffer = NNS_SndHeapAlloc(heap, size + 0x20, SingleWaveDisposeCallback, (int)waveArc, index);
+    buffer = NNS_SndHeapAlloc(heap, size + 0x20, SingleWaveDisposeCallback, waveArc, index);
     if (buffer == 0) {
         return 0;
     }

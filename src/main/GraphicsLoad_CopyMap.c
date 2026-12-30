@@ -10,20 +10,20 @@
 
 extern void Vram_LoadBg0Map(const void *src, int offset, unsigned int size);
 
-void GraphicsLoad_CopyMap(const void *src, int layer, unsigned int target, unsigned int size) {
-    if (target & 0xfff00000) {
-        MIi_CpuCopy16(src, (void *)target, size);
+void GraphicsLoad_CopyMap(const void *src, int layer, void *target, unsigned int size) {
+    if ((unsigned int)target & 0xfff00000) {
+        MIi_CpuCopy16(src, target, size);
         return;
     }
     DC_FlushRange(src, size);
     switch (layer) {
-    case 0: Vram_LoadBg0Map(src, target, size); break;
-    case 1: GX_LoadBG1Scr(src, target, size); break;
-    case 2: GX_LoadBG2Scr(src, target, size); break;
-    case 3: GX_LoadBG3Scr(src, target, size); break;
-    case 5: GXS_LoadBG0Scr(src, target, size); break;
-    case 6: GXS_LoadBG1Scr(src, target, size); break;
-    case 7: Vram_LoadSubBg2Map(src, target, size); break;
-    case 8: Vram_LoadSubBg3Map(src, target, size); break;
+    case 0: Vram_LoadBg0Map(src, (int)target, size); break;
+    case 1: GX_LoadBG1Scr(src, (int)target, size); break;
+    case 2: GX_LoadBG2Scr(src, (int)target, size); break;
+    case 3: GX_LoadBG3Scr(src, (int)target, size); break;
+    case 5: GXS_LoadBG0Scr(src, (int)target, size); break;
+    case 6: GXS_LoadBG1Scr(src, (int)target, size); break;
+    case 7: Vram_LoadSubBg2Map(src, (int)target, size); break;
+    case 8: Vram_LoadSubBg3Map(src, (int)target, size); break;
     }
 }

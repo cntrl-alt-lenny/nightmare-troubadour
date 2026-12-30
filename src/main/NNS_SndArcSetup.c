@@ -11,7 +11,7 @@ int NNS_SndArcSetup(SndArc *o, SndHeap *ctx, int flag) {
         return 0;
     }
     if (ctx) {
-        o->info = NNS_SndHeapAlloc(ctx, o->infoSize, InfoDisposeCallback, (int)o, 0);
+        o->info = NNS_SndHeapAlloc(ctx, o->infoSize, InfoDisposeCallback, o, 0);
         if (!o->info) {
             return 0;
         }
@@ -22,7 +22,7 @@ int NNS_SndArcSetup(SndArc *o, SndHeap *ctx, int flag) {
         if (n != o->infoSize) {
             return 0;
         }
-        o->fat = NNS_SndHeapAlloc(ctx, o->fatSize, FatDisposeCallback, (int)o, 0);
+        o->fat = NNS_SndHeapAlloc(ctx, o->fatSize, FatDisposeCallback, o, 0);
         if (!o->fat) {
             return 0;
         }
@@ -34,7 +34,7 @@ int NNS_SndArcSetup(SndArc *o, SndHeap *ctx, int flag) {
             return 0;
         }
         if (flag && o->symbolSize) {
-            o->symbols = NNS_SndHeapAlloc(ctx, o->symbolSize, SymbolDisposeCallback, (int)o, 0);
+            o->symbols = NNS_SndHeapAlloc(ctx, o->symbolSize, SymbolDisposeCallback, o, 0);
             if (!o->symbols) {
                 return 0;
             }

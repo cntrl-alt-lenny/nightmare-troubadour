@@ -4,7 +4,7 @@
 struct SndBank;
 
 /* The sound heap's callback for a bank file's block that is given up. */
-void Snd_DisposeBank(void *memory, int size, int arc, int file) {
+void Snd_DisposeBank(void *memory, int size, void *arc, int file) {
     DisposeCallback(memory, arc, file);
     SND_InvalidateBankData((int)memory, (int)memory + size);
     SND_DestroyBank(memory);

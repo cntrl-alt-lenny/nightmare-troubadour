@@ -3,12 +3,11 @@
 
 /* Ov020_TakeDeckCardAt  takes a card out of the Deck */
 
-/* Moves the top card of the Deck to the hand. Returns 0 if the Deck is empty. */
-int Ov020_MoveDeckTopToHand(int player) {
+/* Moves the top card of the Deck to the hand. */
+void Ov020_MoveDeckTopToHand(int player) {
     int word;
-    int taken = Ov020_TakeDeckCardAt(player, 0, &word);
-    if (taken == 0) {
-        return taken;
+    if (Ov020_TakeDeckCardAt(player, 0, &word) == 0) {
+        return;
     }
-    return Ov020_AddToHand(player, (Ov020CardWord *)&word);
+    Ov020_AddToHand(player, (Ov020CardWord *)&word);
 }

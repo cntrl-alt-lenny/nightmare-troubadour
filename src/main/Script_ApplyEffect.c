@@ -1,4 +1,3 @@
-#include "game/scene2d.h"
 #include "game/script_layers.h"
 #include "game/script_views.h"
 #include <nitro/g2.h>

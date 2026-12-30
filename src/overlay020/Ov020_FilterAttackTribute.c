@@ -1,4 +1,3 @@
-#include "game/ov020_areas.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_summon_materials.h"
 #include "game/ov020_summon_rules.h"

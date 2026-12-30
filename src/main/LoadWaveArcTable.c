@@ -33,7 +33,7 @@ void *LoadWaveArcTable(unsigned int file, SndHeap *heap, int setAddress) {
         } else {
             arc = NNS_SndArcGetCurrent();
         }
-        waveArc = NNS_SndHeapAlloc(heap, size + 0x20, WaveArcTableDisposeCallback, (int)arc, file);
+        waveArc = NNS_SndHeapAlloc(heap, size + 0x20, WaveArcTableDisposeCallback, arc, file);
         if (waveArc == 0) {
             return 0;
         }

@@ -4,7 +4,7 @@
 
 /* Keep the disposal callback and its arguments in the block before the aligned data. */
 void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose,
-    int disposeArg1, int disposeArg2) {
+    void *owner, int index) {
     int blockSize = ((size + 0x1f) & ~0x1f) + sizeof(SndHeapBlock);
     SndHeapBlock *block = NNS_FndAllocFromFrmHeapEx(heap->frameHeap, blockSize, 0x20);
     SndHeapSection *section;
@@ -15,8 +15,8 @@ void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose,
     section = NNS_FndGetPrevListObject(&heap->sectionList, 0);
     block->size = size;
     block->dispose = dispose;
-    block->arg1 = disposeArg1;
-    block->arg2 = disposeArg2;
+    block->owner = owner;
+    block->index = index;
     NNS_FndAppendListObject(&section->blocks, block);
     return block + 1;
 }

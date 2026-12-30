@@ -2,7 +2,7 @@
 
 extern void RequestCommandProc(void);
 
-int SND_AllocCommand(int flags) {
+SndCommand *SND_AllocCommand(int flags) {
     SndCommand *r;
 
     if (IsCommandAvailable() == 0) {
@@ -10,7 +10,7 @@ int SND_AllocCommand(int flags) {
     }
     r = AllocCommand();
     if (r != 0) {
-        return (int)r;
+        return r;
     }
     if ((flags & 1) == 0) {
         return 0;
@@ -21,7 +21,7 @@ int SND_AllocCommand(int flags) {
         }
         r = AllocCommand();
         if (r != 0) {
-            return (int)r;
+            return r;
         }
     } else {
         SND_FlushCommand(1);
@@ -32,5 +32,5 @@ int SND_AllocCommand(int flags) {
         SND_RecvCommandReply(flags);
         r = AllocCommand();
     } while (r == 0);
-    return (int)r;
+    return r;
 }

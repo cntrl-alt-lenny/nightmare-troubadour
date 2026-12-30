@@ -1,7 +1,10 @@
 #include "game/ov020_areas.h"
 #include "game/ov020_turn.h"
 #include "game/card_ids.h"
+#include "game/ov020_card_search.h"
+#include "game/ov020_leave_field.h"
 #include "game/ov020_recheck.h"
+#include "game/ov020_slot_stats.h"
 
 s32 Ov020_RecheckExodiaNecross(void) {
     s32 player, slot, pass;

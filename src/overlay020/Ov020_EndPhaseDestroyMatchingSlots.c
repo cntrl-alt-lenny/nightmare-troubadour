@@ -1,4 +1,3 @@
-#include "game/ov020_areas.h"
 #include "game/ov020_values.h"
 #include "game/ov020_turn.h"
 #include "game/ov020_battle.h"

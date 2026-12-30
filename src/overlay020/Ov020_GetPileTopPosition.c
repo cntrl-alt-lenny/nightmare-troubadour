@@ -1,7 +1,7 @@
-#include "game/ov020_board.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_position.h"
 #include "game/ov020_duel_info.h"
+#include "game/ov020_view.h"
 
 /* The definition takes Ov020PilePoint *out first. Returning the point keeps the stack layout. */
 extern Ov020Point Ov020_GetPileBasePosition(int player, int area);

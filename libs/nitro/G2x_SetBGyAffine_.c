@@ -5,9 +5,8 @@
 
 /* Writes the four matrix registers and the two start points of a rotated and scaled background,
  * so that it turns around (centerX, centerY) and is scrolled by (scrollX, scrollY), in pixels. */
-void G2x_SetBGyAffine_(u32 regAddress, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
+void G2x_SetBGyAffine_(vu32 *reg, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
                        s32 scrollX, s32 scrollY) {
-    vu32 *reg = (vu32 *)regAddress;
     s32 dx;
     s32 dy;
     fx32 startX;

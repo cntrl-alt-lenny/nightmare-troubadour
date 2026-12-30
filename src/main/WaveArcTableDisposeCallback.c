@@ -3,7 +3,7 @@
 
 struct SndWaveArc;
 
-void WaveArcTableDisposeCallback(void *memory, int size, int arc, int file) {
+void WaveArcTableDisposeCallback(void *memory, int size, void *arc, int file) {
     DisposeCallback(memory, arc, file);
     SND_DestroyWaveArc(memory);
 }

@@ -1,4 +1,3 @@
-#include "game/scene2d.h"
 #include "game/script_layers.h"
 
 int Script_UpdateWindowPlanes(ScriptEffect *effect) {

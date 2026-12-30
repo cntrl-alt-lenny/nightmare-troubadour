@@ -27,7 +27,7 @@ main	0x02012f0c	Player_GetNextLevelExp	doubtful	identical code, 1 places, 1 GX f
 main	0x02012f38	Duel_GetBaseResultAmount	doubtful	identical code, 1 places, 1 GX functions with it
 main	0x02012f6c	SysWork_StartDayAtTimeZero	doubtful	identical code, 1 places, 1 GX functions with it
 main	0x0201302c	Time_GetSlotBit	doubtful	identical code, 1 places, 1 GX functions with it
-main	0x0201bafc	GraphicsLoad_Init	doubtful	used by 1 exact functions, 31% alike
+main	0x0201bafc	GraphicsLoad_Init	doubtful	used by 1 exact functions, 0% alike
 main	0x0201bd28	Layer_GetSpriteEngine	doubtful	identical code, 1 places, 1 GX functions with it
 main	0x0201de38	Wh_EndParentKeyShare	doubtful	used by 1 exact functions, 41% alike
 main	0x020208b8	Script_ReleaseLightSet	doubtful	identical code, 2 places, 2 GX functions with it
@@ -157,7 +157,6 @@ ov020	0x022475bc	Ov020_AiGetCardPositionPreference	doubtful	used by 1 exact func
 ov020	0x02247f4c	Ov020_AiWeighBattlePosition	doubtful	used by 1 exact functions, 32% alike
 ov020	0x0224e4dc	Ov020_AiChooseEffectTarget	doubtful	used by 1 exact functions, 24% alike
 ov020	0x0225ec08	Ov020_IsDialogBlocking	doubtful	identical code, 1 places, 1 GX functions with it
-ov020	0x02263d5c	Ov020_MarkDuelBonusSeen	doubtful	identical code, 1 places, 1 GX functions with it
 ov020	0x0226ac50	Ov020_IsDrawSelectionActive	doubtful	identical code, 1 places, 1 GX functions with it
 ov020	0x0226e934	Ov020_EnableDuelStatus	doubtful	identical code, 1 places, 1 GX functions with it
 ov020	0x0226ec84	Ov020_InitCardTextView	doubtful	identical code, 1 places, 1 GX functions with it

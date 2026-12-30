@@ -12,7 +12,7 @@ void *Snd_GetOrLoadBank(int file, SndHeap *heap, int setAddress) {
         } else {
             arc = 0;
         }
-        address = NNSi_SndArcLoadFile(file, Snd_DisposeBank, (int)arc, file, heap);
+        address = NNSi_SndArcLoadFile(file, Snd_DisposeBank, arc, file, heap);
         if (setAddress != 0 && address != 0) {
             NNS_SndArcSetFileAddress(file, address);
         }

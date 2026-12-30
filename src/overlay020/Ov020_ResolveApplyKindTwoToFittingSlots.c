@@ -1,7 +1,7 @@
 #include "game/ov020_effects.h"
 #include "game/ov020_resolve.h"
 
-int Ov020_ResolveApplyKindTwoToFittingSlots(Ov020Effect *effect) {
+int Ov020_ResolveApplyKindTwoToFittingSlots(Ov020Effect *effect, Ov020Effect *previous) {
     int j;
 
     for (j = 0; j < 2; j++) {

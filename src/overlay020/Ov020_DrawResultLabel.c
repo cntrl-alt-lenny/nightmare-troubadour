@@ -1,6 +1,6 @@
-#include <nnsys/g2d.h>
 #include "game/ov020_status.h"
 #include "game/ov020_oam.h"
+#include "game/card_text.h"
 
 void Ov020_DrawResultLabel(int x, int y, int tileOffset, int palette) {
     Ov020StatusSprite sprite;

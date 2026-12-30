@@ -1,7 +1,7 @@
 #include "game/sound_commands.h"
 
 /* The table holds an address, an offset from the start of the archive, or 0. */
-int SND_GetWaveDataAddress(SndWaveArc *waveArc, int index) {
+void *SND_GetWaveDataAddress(SndWaveArc *waveArc, int index) {
     int address;
     Snd_LockMutex();
     address = waveArc->waveOffset[index];
@@ -13,5 +13,5 @@ int SND_GetWaveDataAddress(SndWaveArc *waveArc, int index) {
         address = 0;
     }
     Snd_UnlockMutex();
-    return address;
+    return (void *)address;
 }

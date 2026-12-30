@@ -35,5 +35,5 @@ void *AllocFromTail_expheap(FndHeapHead *h, unsigned int size, unsigned int alig
     if (best == 0) {
         return 0;
     }
-    return Heap_AllocateFromBlock(p, best, best_addr, size, 1);
+    return Heap_AllocateFromBlock(p, best, (void *)best_addr, size, 1);
 }

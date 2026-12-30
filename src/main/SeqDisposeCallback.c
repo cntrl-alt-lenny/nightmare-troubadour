@@ -3,7 +3,7 @@
 #include "game/sound_commands.h"
 #include "game/sound_files.h"
 
-void SeqDisposeCallback(void *memory, int size, int arc, int file) {
+void SeqDisposeCallback(void *memory, int size, void *arc, int file) {
     DisposeCallback(memory, arc, file);
     SND_InvalidateSeqData((int)memory, (int)memory + size);
 }

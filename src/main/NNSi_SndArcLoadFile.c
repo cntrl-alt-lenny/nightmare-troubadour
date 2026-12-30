@@ -3,7 +3,7 @@
 #include <nitro/os_cache.h>
 
 /* Reserve 32 extra bytes. Return zero for zero size, no heap, allocation failure or a short read. */
-void *NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int disposeArg1, int disposeArg2,
+void *NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, void *owner, int index,
     SndHeap *heap) {
     unsigned int size;
     void *memory;
@@ -15,7 +15,7 @@ void *NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int disposeA
     if (heap == 0) {
         return 0;
     }
-    memory = NNS_SndHeapAlloc(heap, size + 32, dispose, disposeArg1, disposeArg2);
+    memory = NNS_SndHeapAlloc(heap, size + 32, dispose, owner, index);
     if (memory == 0) {
         return 0;
     }

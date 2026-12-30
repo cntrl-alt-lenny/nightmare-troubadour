@@ -1,10 +1,8 @@
 #include "game/sound_commands.h"
 
-/* SND_AllocCommand  returns an address; bit 0 of a: wait until one is free */
-
 /* Puts a command and its arguments at the end of the list to be sent. */
 void PushCommand_impl(int command, int a, int b, int c, int d) {
-    SndCommand *entry = (SndCommand *)SND_AllocCommand(1);
+    SndCommand *entry = SND_AllocCommand(1);
 
     if (entry == 0) {
         return;

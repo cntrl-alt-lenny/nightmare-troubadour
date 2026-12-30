@@ -1,4 +1,3 @@
-#include "game/ov020_areas.h"
 #include "game/ov020_saved_slots.h"
 #include "game/ov020_battle.h"
 

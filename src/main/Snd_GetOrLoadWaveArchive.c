@@ -15,7 +15,7 @@ void *Snd_GetOrLoadWaveArchive(int file, SndHeap *heap, int setAddress) {
             arc = NNS_SndArcGetCurrent();
         }
 
-        address = NNSi_SndArcLoadFile(file, Snd_DisposeWaveArchive, (int)arc, file, heap);
+        address = NNSi_SndArcLoadFile(file, Snd_DisposeWaveArchive, arc, file, heap);
 
         if (setAddress != 0 && address != 0) {
             NNS_SndArcSetFileAddress(file, address);

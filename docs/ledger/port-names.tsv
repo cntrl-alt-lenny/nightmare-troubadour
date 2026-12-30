@@ -37,9 +37,9 @@ main	0x02005df8	Screen_Reset	exact	only place
 main	0x02005eb4	Main_SetTransferPoll	exact	only place
 main	0x02005ef4	VBlank_ClearCallback	exact	only place
 main	0x02005f3c	VBlank_SetSoundCallback	exact	only place
-main	0x02005f7c	VBlank_SetWirelessCallback	exact	named by an exact function; used by 2 exact functions
+main	0x02005f7c	VBlank_SetWirelessCallback	exact	only place; used by 2 exact functions
 main	0x02005fbc	VBlank_SetCallback	exact	only place
-main	0x02005ffc	Scene_SetFunction	exact	1 references, 1 functions near
+main	0x02005ffc	Scene_SetFunction	exact	1 neighbours
 main	0x02006020	SpriteList_Send	sure	used by 2 exact functions, 95% alike
 main	0x0200622c	SpriteList_Clear	sure	used by 2 exact functions, 73% alike
 main	0x02006458	SpriteList_GetAffine	sure	used by 1 exact functions, 85% alike
@@ -52,6 +52,9 @@ main	0x0200787c	Save_EraseRecipe	sure	used by 1 exact functions, 59% alike
 main	0x020078e0	Recipe_Save	exact	only place
 main	0x02007e04	Recipe_SetAvailable	sure	used by 2 exact functions, 40% alike
 main	0x02007ef4	Recipe_DoNothing	exact	named by an exact function; used by 2 exact functions
+main	0x0200a0a0	Scene_RecordCurrent	exact	only place
+main	0x0200a0e4	Scene_Push	exact	only place
+main	0x0200a130	Scene_GetMode	sure	used by 2 exact functions, 80% alike
 main	0x0200a140	Scene_RequestByMode	exact	only place
 main	0x0200c980	Object3d_SetPaletteBase	exact	0 references, 2 functions near
 main	0x0200d174	Object3d_SetZeroAlphaMask	exact	only place
@@ -258,13 +261,13 @@ main	0x0202c30c	Card_HasToonName	exact	only place; used by 1 exact functions
 main	0x0202c410	Card_IsUnion	exact	1 neighbours; used by 1 exact functions
 main	0x0202c434	Card_IsSpirit	exact	1 neighbours; used by 1 exact functions
 main	0x0202c458	Card_IsToon	exact	1 neighbours; used by 1 exact functions
-main	0x0202c47c	Card_IsToken	exact	1 neighbours; used by 2 exact functions
+main	0x0202c47c	Card_IsToken	exact	1 neighbours; used by 3 exact functions
 main	0x0202c4a0	Card_IsRitualMonster	exact	1 neighbours; used by 1 exact functions
 main	0x0202c4c4	Card_IsFusion	exact	1 neighbours; used by 1 exact functions
 main	0x0202c4e8	Card_IsEffectMonster	exact	only place; used by 2 exact functions
 main	0x0202c554	Card_IsMonster	sure	used by 39 exact functions, 56% alike
 main	0x0202c578	Card_HasSameName	exact	only place; used by 9 exact functions
-main	0x0202c8a8	Card_GetFrame	exact	only place; used by 7 exact functions
+main	0x0202c8a8	Card_GetFrame	exact	only place; used by 8 exact functions
 main	0x0202ca60	Sound_StepLinearRamp	exact	only place
 main	0x0202d8e0	Sound_PlayEffect	sure	used by 1 exact functions, 90% alike
 main	0x0202fb84	Sound_LoadGroup	exact	only place
@@ -737,7 +740,7 @@ main	0x02047190	OSi_PostIrqEvent	exact	only place; used by 8 exact functions
 main	0x02047230	OS_ResetRequestIrqMask	exact	only place; used by 3 exact functions
 main	0x02047264	OS_DisableIrqMask	exact	named by an exact function; used by 4 exact functions
 main	0x020472ac	OS_EnableIrqMask	exact	only place; used by 6 exact functions
-main	0x020472e4	OS_SetIrqMask	exact	only place; used by 6 exact functions
+main	0x020472e4	OS_SetIrqMask	exact	named by an exact function; used by 6 exact functions
 main	0x02047318	OSi_EnterTimerCallback	exact	only place; used by 2 exact functions
 main	0x02047364	OSi_EnterDmaCallback	exact	only place; used by 4 exact functions
 main	0x020473b0	OS_GetIrqFunction	exact	only place; used by 1 exact functions
@@ -1225,7 +1228,8 @@ main	0x02093db4	gTwoPow8Digits	sure	used by 1 exact functions
 main	0x02093db8	gFsOverlayDigestBoundary	sure	used by 1 exact functions
 main	0x02093dc4	gTextSettings	sure	used by 3 exact functions
 main	0x02093e2c	gTouchState	sure	used by 2 exact functions
-main	0x02094160	gSharedState	sure	used by 7 exact functions
+main	0x02094160	gSharedState	sure	used by 9 exact functions
+main	0x02096fa8	gSave	sure	used by 2 exact functions
 main	0x02183128	gTextureVram	sure	used by 5 exact functions
 main	0x02186270	gObject3dViews	sure	used by 2 exact functions
 main	0x02186478	gWirelessReceiveTail	sure	used by 2 exact functions
@@ -1380,13 +1384,14 @@ main	0x021b62a0	gWmGameInfoBuffer	sure	used by 1 exact functions
 main	0x021b6320	gCtrdgInitState	sure	used by 3 exact functions
 ov000	0x021b6468	Ov000_DrawButton	exact	only place
 ov000	0x021b6c08	Ov000_FindScrollValue	exact	only place
-ov000	0x021b77d0	Ov000_UpdateScreens	sure	used by 3 exact functions, 26% alike
+ov000	0x021b77d0	Ov000_UpdateScreens	sure	used by 3 exact functions, 0% alike
 ov000	0x021b7ab4	Ov000_UpdateFade	exact	only place
 ov000	0x021b7b78	Ov000_FadeOut	exact	only place
 ov000	0x021b7bdc	Ov000_FadeIn	exact	only place
-ov000	0x021b7c3c	Ov000_IsFadeOver	exact	named by an exact function; used by 1 exact functions
-ov000	0x021b7d2c	Ov000_SetBrightness	sure	used by 2 exact functions, 83% alike
-ov000	0x021b7d88	Ov000_AddBrightPlanes	sure	used by 2 exact functions, 29% alike
+ov000	0x021b7c3c	Ov000_IsFadeOver	exact	1 neighbours; used by 1 exact functions
+ov000	0x021b7c58	Ov000_SetBlendWeights	exact	only place
+ov000	0x021b7d2c	Ov000_SetBrightness	exact	named by an exact function; used by 2 exact functions
+ov000	0x021b7d88	Ov000_AddBrightPlanes	sure	used by 2 exact functions, 45% alike
 ov000	0x021b7db4	Ov000_HidePlanes	exact	1 neighbours
 ov000	0x021b7dd8	Ov000_ShowPlanes	exact	named by an exact function; used by 1 exact functions
 ov000	0x021b7f4c	Ov000_WriteScreenWindow	exact	only place
@@ -1395,14 +1400,14 @@ ov000	0x021c1624	Ov000_SetPortraitPosition	exact	1 neighbours
 ov000	0x021c171c	Ov000_UpdatePortrait	exact	only place
 ov000	0x021c187c	Ov000_SetExpression	exact	1 neighbours
 ov000	0x021c1ad8	Ov000_IsPortraitMoving	exact	0 references, 2 functions near
-ov000	0x0225a6a0	gOv000_Screens	sure	used by 3 exact functions
+ov000	0x0225a6a0	gOv000_Screens	sure	used by 5 exact functions
 ov000	0x0225a6b0	gOv000_ScreenWindows	sure	used by 1 exact functions
 ov000	0x0225a6f8	gOv000_Fade	sure	used by 3 exact functions
 ov013	0x0225e2c0	Ov013_RunLogoScene	exact	only place
 ov013	0x0225e320	Ov013_FinishLogos	exact	1 neighbours
 ov013	0x0225e34c	Ov013_UpdateLogos	exact	only place
 ov013	0x0225e4b4	Ov013_ShowFirstPictures	exact	only place
-ov013	0x0225e58c	Ov013_LoadPictures	sure	used by 2 exact functions, 70% alike
+ov013	0x0225e58c	Ov013_LoadPictures	sure	used by 2 exact functions, 86% alike
 ov013	0x0225e884	gOv013_LogoSteps	sure	used by 1 exact functions
 ov013	0x0225e940	gOv013_Logos	sure	used by 2 exact functions
 ov020	0x021b6420	Ov020_CalculateLiveBattleDamage	exact	named by an exact function; used by 2 exact functions
@@ -1477,7 +1482,7 @@ ov020	0x021bdd4c	Ov020_FindInGrave	exact	only place; used by 8 exact functions
 ov020	0x021bdfa8	Ov020_FindCard	sure	used by 2 exact functions, 57% alike
 ov020	0x021be634	Ov020_CardWordsEqual	exact	named by an exact function; used by 6 exact functions
 ov020	0x021be64c	Ov020_SwapCardWords	exact	named by an exact function; used by 2 exact functions
-ov020	0x021be670	Ov020_CopyCardWord	exact	named by an exact function; used by 11 exact functions
+ov020	0x021be670	Ov020_CopyCardWord	exact	named by an exact function; used by 12 exact functions
 ov020	0x021be67c	Ov020_CardHasAttribute	sure	used by 4 exact functions, 29% alike
 ov020	0x021bea3c	Ov020_IsTrapMonster	sure	used by 4 exact functions, 18% alike
 ov020	0x021beaec	Ov020_IsSpellTrapSetBlocked	exact	only place
@@ -1492,7 +1497,7 @@ ov020	0x021bf8c4	Ov020_TakeDeckCardAt	exact	only place; used by 1 exact function
 ov020	0x021bf980	Ov020_FindInExtraDeckByName	exact	only place; used by 1 exact functions
 ov020	0x021bfa10	Ov020_FindInDeckByName	exact	only place; used by 2 exact functions
 ov020	0x021bfaa0	Ov020_ShuffleDeck	sure	used by 1 exact functions, 71% alike
-ov020	0x021bfb0c	Ov020_AddToExtraDeck	exact	only place
+ov020	0x021bfb0c	Ov020_AddToExtraDeck	exact	only place; used by 1 exact functions
 ov020	0x021bfb60	Ov020_PutOnBottomOfDeck	exact	only place
 ov020	0x021bfbb4	Ov020_PutOnTopOfDeck	exact	only place
 ov020	0x021bff48	Ov020_CountSpellCountersOf	exact	only place; used by 2 exact functions
@@ -1557,7 +1562,7 @@ ov020	0x021c5e8c	Ov020_CountMonstersInHand	exact	only place; used by 1 exact fun
 ov020	0x021c5f70	Ov020_CountInHand	exact	named by an exact function; used by 6 exact functions
 ov020	0x021c5ff0	Ov020_FindSpellInHand	exact	only place; used by 1 exact functions
 ov020	0x021c6234	Ov020_RemoveFromHand	exact	only place
-ov020	0x021c6320	Ov020_AddToHand	sure	used by 1 exact functions, 92% alike
+ov020	0x021c6320	Ov020_AddToHand	exact	named by an exact function; used by 1 exact functions
 ov020	0x021c6fc0	Ov020_GetSlotDefense	exact	named by an exact function; used by 1 exact functions
 ov020	0x021c6fe0	Ov020_GetSlotAttack	exact	named by an exact function; used by 5 exact functions
 ov020	0x021c73f0	Ov020_ComputeCardStats	sure	used by 2 exact functions, 0% alike
@@ -1682,7 +1687,7 @@ ov020	0x021d4b3c	Ov020_ReturnGraveCardToHandOrExtra	sure	used by 3 exact functio
 ov020	0x021d4c5c	Ov020_QueueRemoveHandCardAndCheckPenalty	exact	only place
 ov020	0x021d5140	Ov020_QueueRemoveFromPlayByHandCopy	sure	used by 3 exact functions, 0% alike
 ov020	0x021d5394	Ov020_DiscardHandCard	sure	used by 4 exact functions, 24% alike
-ov020	0x021d53cc	Ov020_QueueMoveCopyGraveToDeck	sure	used by 1 exact functions, 58% alike
+ov020	0x021d53cc	Ov020_QueueMoveCopyGraveToDeck	sure	used by 1 exact functions, 66% alike
 ov020	0x021d5450	Ov020_QueueMoveCopyHandToDeck	sure	used by 5 exact functions, 72% alike
 ov020	0x021d54d8	Ov020_QueueSwapSlots	sure	used by 1 exact functions, 57% alike
 ov020	0x021d55b8	Ov020_QueueMoveSlot	exact	only place
@@ -1744,7 +1749,7 @@ ov020	0x021dba28	Ov020_PlaceDeckCardByName	exact	only place
 ov020	0x021dc1c8	Ov020_SendDeckTopToGrave	sure	used by 7 exact functions, 2% alike
 ov020	0x021dc4e0	Ov020_QueueEffectDraw	exact	named by an exact function; used by 15 exact functions
 ov020	0x021dcc98	Ov020_QueueGainLifePoints	sure	used by 5 exact functions, 89% alike
-ov020	0x021dd8cc	Ov020_QueueLoseLifePointsByEffect	sure	used by 1 exact functions, 73% alike
+ov020	0x021dd8cc	Ov020_QueueLoseLifePointsByEffect	sure	used by 1 exact functions, 79% alike
 ov020	0x021dd9bc	Ov020_DealEffectDamage	sure	used by 6 exact functions, 0% alike
 ov020	0x021dda04	Ov020_QueueLoseLifePointsKindThree	exact	only place
 ov020	0x021dda64	Ov020_QueueLoseLifePointsAsCost	exact	only place; used by 3 exact functions
@@ -2493,7 +2498,6 @@ ov020	0x02211b2c	Ov020_ResolveSummonDistinctDarkScorpions	sure	1 rows of the car
 ov020	0x02211e04	Ov020_GetUnusedDarkScorpionAction	exact	only place
 ov020	0x02211f6c	Ov020_ResolveArchfiendsOath	sure	1 rows of the card or command tables, 78% alike
 ov020	0x02212040	Ov020_ResolveFinalCountdown	exact	named by an exact function; 1 rows of the card or command tables
-ov020	0x022120a0	Ov020_ResolveShuffleSelfFromGraveIntoDeck	sure	1 rows of the card or command tables, 95% alike
 ov020	0x022120e4	Ov020_ResolveDarkScorpionMeanaeTheThorn	sure	1 rows of the card or command tables, 70% alike
 ov020	0x022121e8	Ov020_ResolveDarkScorpionGorgTheStrong	exact	named by an exact function; 1 rows of the card or command tables
 ov020	0x02212244	Ov020_ResolveUnity	sure	1 rows of the card or command tables, 89% alike
@@ -3082,8 +3086,8 @@ ov020	0x02280274	gOv020_Chain	sure	used by 38 exact functions
 ov020	0x02280764	gOv020_Chain_EventDetails	sure	used by 1 exact functions
 ov020	0x02280830	gOv020_CommandQueue	sure	used by 24 exact functions
 ov020	0x02281048	gOv020_MovingCard	sure	1 rows of the card or command tables
-ov020	0x0228104c	gOv020_Duel	sure	used by 267 exact functions
-ov020	0x02281058	gOv020_HandCounts	sure	1 rows of the card or command tables
+ov020	0x0228104c	gOv020_Duel	sure	used by 268 exact functions
+ov020	0x02281058	gOv020_HandCounts	sure	1 rows of the card or command tables, used by 1 exact functions
 ov020	0x0228105c	gOv020_Duel_DeckCount	sure	used by 5 exact functions
 ov020	0x02281060	gOv020_Duel_GraveCount	sure	used by 3 exact functions
 ov020	0x02281084	gOv020_Duel_Slots	sure	used by 1 exact functions

@@ -1,5 +1,6 @@
 /* Copy the sixteen matrix elements only when the result is ready. */
 #include <nitro/g3.h>
+#include <nitro/mi.h>
 #include <nitro/types.h>
 
 int G3X_GetClipMtx(void *matrix) {

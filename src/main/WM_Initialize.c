@@ -4,7 +4,7 @@
 /* Initialise local work before giving the other processor its three buffers. */
 int WM_Initialize(void *memory, WmCallback callback, int dma) {
     WmWork *work;
-    int result = WM_Init((int)memory, dma);
+    int result = WM_Init(memory, dma);
 
     if (result != WM_ERRCODE_SUCCESS) {
         return result;

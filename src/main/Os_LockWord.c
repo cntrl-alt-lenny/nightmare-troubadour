@@ -1,7 +1,7 @@
-/* Os_LockWord: thunk — `func_02047794` with r3 = mov #0x0. */
+/* Waits until this processor has the lock. The callback runs once it has. */
 
 #include "game/system_start.h"
 
-int Os_LockWord(int a, int b, int c) {
-    return func_02047794(a, b, c, 0x0);
+int Os_LockWord(int lockId, OSLockWord *lock, void (*callback)(void)) {
+    return func_02047794(lockId, lock, callback, 0);
 }

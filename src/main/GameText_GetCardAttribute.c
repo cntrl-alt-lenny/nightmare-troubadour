@@ -1,4 +1,3 @@
-#include "game/scene2d.h"
 #include "game/runtime_data.h"
 #include "game/card_text.h"
 

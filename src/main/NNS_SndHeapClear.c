@@ -15,7 +15,7 @@ void NNS_SndHeapClear(SndHeap *heap) {
         block = NNS_FndGetPrevListObject(&section->blocks, 0);
         while (block) {
             if (block->dispose) {
-                block->dispose(block + 1, block->size, block->arg1, block->arg2);
+                block->dispose(block + 1, block->size, block->owner, block->index);
                 disposed = 1;
             }
             block = NNS_FndGetPrevListObject(&section->blocks, block);
