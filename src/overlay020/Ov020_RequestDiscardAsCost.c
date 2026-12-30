@@ -1,0 +1,16 @@
+#include "game/types.h"
+#include "game/ov020_request.h"
+
+enum { MONSTERS_ONLY = 0x1, SPELLS_ONLY = 0x8, AS_COST = 0x10 };
+
+void Ov020_RequestDiscardAsCost(int player, int count, int monstersOnly, int spellsOnly) {
+    u16 flags = 0;
+    if (monstersOnly) {
+        flags |= MONSTERS_ONLY;
+    }
+    if (spellsOnly) {
+        flags |= SPELLS_ONLY;
+    }
+    flags |= AS_COST;
+    Ov020_StartPlayerRequest(player, 2, (u16)count, flags);
+}

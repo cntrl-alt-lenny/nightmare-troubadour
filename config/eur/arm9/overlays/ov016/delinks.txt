@@ -8,13 +8,33 @@ src/overlay016/func_ov016_0225e2c0.c:
     complete
     .text start:0x0225e2c0 end:0x0225e320
 
+src/overlay016/func_ov016_0225f404.c:
+    complete
+    .text start:0x0225f404 end:0x0225f46c
+
 src/overlay016/func_ov016_0225f46c.c:
     complete
     .text start:0x0225f46c end:0x0225f4a8
 
+src/overlay016/func_ov016_022602ac.c:
+    complete
+    .text start:0x022602ac end:0x02260300
+
+src/overlay016/func_ov016_0226045c.c:
+    complete
+    .text start:0x0226045c end:0x022604cc
+
 src/overlay016/func_ov016_022604cc.c:
     complete
     .text start:0x022604cc end:0x0226050c
+
+src/overlay016/func_ov016_0226050c.c:
+    complete
+    .text start:0x0226050c end:0x02260578
+
+src/overlay016/func_ov016_022607c0.c:
+    complete
+    .text start:0x022607c0 end:0x0226080c
 
 src/overlay016/func_ov016_02261cac.c:
     complete
