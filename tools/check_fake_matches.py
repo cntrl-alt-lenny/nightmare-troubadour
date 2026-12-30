@@ -651,7 +651,7 @@ def data_words_in_code(path: Path) -> list[tuple[str, int]]:
         for off in range(s[4], s[4] + s[5], 16):
             st_name, st_value, _size, _info, _other, st_shndx = struct.unpack_from("<IIIBBH", buf, off)
             name = cstr(table, st_name)
-            if _info & 0xF == 2:  # STT_FUNC
+            if _info & 0xF == 2 and not name.startswith("$"):  # STT_FUNC; mwccarm gives its marks this type too
                 entries.setdefault(st_shndx, set()).add(st_value & ~3)
             if name in ("$a", "$t", "$d") and 0 < st_shndx < shnum \
                     and sections[st_shndx][8] & SHF_EXECINSTR:

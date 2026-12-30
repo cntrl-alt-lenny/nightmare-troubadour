@@ -45,7 +45,7 @@ def make_elf(relocs, *, text=b"\0" * 32, local_labels=(), functions=(("func_0200
         index[label] = len(syms)
         syms.append(struct.pack("<IIIBBH", s(label), value, 0, 1, 0, 1))
     for value, kind in marks:
-        syms.append(struct.pack("<IIIBBH", s(kind), value, 0, 0, 0, 1))
+        syms.append(struct.pack("<IIIBBH", s(kind), value, 0, 2, 0, 1))  # a function, as mwccarm writes them
     for name, value, size in functions:
         index[name] = len(syms)
         syms.append(struct.pack("<IIIBBH", s(name), value, size, 0x12, 0, 1))
