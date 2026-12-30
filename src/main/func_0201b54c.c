@@ -1,3 +1,5 @@
+#include <nitro/gx_load.h>
+#include <nitro/os_cache.h>
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
@@ -26,9 +28,7 @@ typedef struct {
     u16 colours[1];
 } PaletteBlock;
 
-extern void DC_FlushRange(void *start, u32 size);
 extern void GX_BeginLoadOBJExtPltt(void);
-extern void GX_LoadOBJExtPltt(void *src, int offset, int size);
 extern void Vram_EndSpritePaletteLoad(void);
 extern void GX_LoadOBJPltt(const void *src, unsigned int offset, unsigned int size);
 extern void Vram_BeginSubSpritePaletteLoad(void);
@@ -38,7 +38,6 @@ extern void GXS_LoadOBJPltt(const void *src, unsigned int offset, unsigned int s
 extern void GX_BeginLoadBGExtPltt(void);
 extern void GX_LoadBGExtPltt(void *src, int offset, int size);
 extern void GX_EndLoadBGExtPltt(void);
-extern void GX_LoadBGPltt(void *src, int offset, unsigned int size);
 extern void Vram_BeginSubBgPaletteLoad(void);
 extern void GXS_LoadBGExtPltt(const void *src, unsigned int offset, unsigned int size);
 extern void Vram_EndSubBgPaletteLoad(void);

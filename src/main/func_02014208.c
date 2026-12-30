@@ -1,36 +1,19 @@
-typedef struct {
-    unsigned char pad0[0x3d0];
-    unsigned int unk3d0_0 : 8;
-    unsigned int unk3d0_8 : 16;
-    unsigned int unk3d0_24 : 8;
-    unsigned char pad3d4[0xb4];
-    unsigned int unk488_0 : 1;
-    unsigned int unk488_1 : 1;
-    unsigned int unk488_2 : 30;
-    unsigned char pad48c[8];
-    unsigned int unk494_0 : 23;
-    unsigned int unk494_23 : 1;
-    unsigned int unk494_24 : 8;
-    unsigned char pad498[0x14];
-    int unk4ac;
-    int unk4b0;
-} UnkStruct_02019a88;
-
-extern UnkStruct_02019a88 *func_02019a88(void);
-extern void func_02017b08(void *arg0);
-extern void func_020175d0(void *arg0);
+#include "game/main_shared.h"
+extern Main_02019a88 *func_02019a88(void);
+extern void func_02017b08(Main_020192dc *arg0);
+extern void func_020175d0(Main_020192dc *arg0);
 extern void func_020170f4(void *arg0);
-extern void func_02016cd4(void *arg0);
-extern void func_02016b20(void *arg0);
-extern void func_0201652c(void *arg0);
-extern void func_02015aa4(void *arg0);
-extern void func_02015290(void *arg0);
-extern void func_02014bbc(void *arg0);
-extern void func_02014774(void *arg0);
-extern void func_02014364(void *arg0);
+extern void func_02016cd4(Main_020192dc *arg0);
+extern void func_02016b20(Main_020192dc *arg0);
+extern void func_0201652c(Main_020192dc *arg0);
+extern void func_02015aa4(Main_020192dc *arg0);
+extern void func_02015290(Main_020192dc *arg0);
+extern void func_02014bbc(Main_020192dc *arg0);
+extern void func_02014774(Main_020192dc *arg0);
+extern void func_02014364(Main_020192dc *arg0);
 
-void func_02014208(void *arg0) {
-    UnkStruct_02019a88 *work = func_02019a88();
+void func_02014208(Main_020192dc *arg0) {
+    Main_02019a88 *work = func_02019a88();
     int prev = work->unk4ac;
 
     work->unk488_1 = 1;
@@ -73,7 +56,7 @@ void func_02014208(void *arg0) {
             break;
         }
     }
-    if (work->unk4ac == 0 && work->unk3d0_8 != 0) {
+    if (work->unk4ac == 0 && work->unk3c0.unk10_8 != 0) {
         work->unk494_23 = 1;
     }
     if (work->unk4ac == 10) {

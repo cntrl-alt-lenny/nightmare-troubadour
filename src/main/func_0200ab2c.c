@@ -1,13 +1,13 @@
+#include <nnsys/fnd_heap.h>
+#include <nitro/mi.h>
 #include "game/main_shared.h"
-#include "game/memory_clear.h"
 #include "game/object3d.h"
 #include "game/ov000_object.h"
 
 extern Object3d *func_0200ae48(void);
 extern void Copy32(const void *src, void *dst, u32 size);
 extern Object3d *func_0200ad58(Object3d *object);
-extern void func_02007320(Ov000TextureNode *p);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
+extern void func_02007320(void *block);
 
 Object3d *func_0200ab2c(void *model, Object3d *parent) {
     Object3d *object = func_0200ae48();

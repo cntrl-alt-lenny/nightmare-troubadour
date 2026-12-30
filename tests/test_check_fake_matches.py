@@ -145,6 +145,32 @@ class TestDataThatRuns(unittest.TestCase):
 
 
 class TestTree(unittest.TestCase):
+    def test_inline_headers_only_allow_the_three_mi_fill_temporaries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            mi = root / "libs/nitro/include/nitro/mi.h"
+            mi.parent.mkdir(parents=True)
+            fills = "".join(
+                f"static inline void MI_CpuFill{name}(void *dest, unsigned {width} value, unsigned int size) {{\n"
+                f"    volatile unsigned {width} data = value;\n"
+                f"    MIi_CpuClear{name}(data, dest, {count});\n}}\n"
+                for name, width, count in (("16", "short", "(int)size"), ("32", "int", "size"),
+                                           ("Fast", "int", "size"))
+            )
+            mi.write_text(fills + "static inline void Other(void) { volatile int v; }\n")
+            header = root / "include/game/test.hpp"
+            header.parent.mkdir(parents=True)
+            header.write_text(fills + "inline void test(void) { do { } while (0); }\n")
+            other = root / "src/extra.h"
+            other.parent.mkdir()
+            other.write_text("inline void f(void) { volatile int x; }\n")
+            findings = cfm.scan_tree(root)
+            self.assertCountEqual([f.rule for f in findings], ["volatile-local"] * 5 + ["do-while-zero"])
+            self.assertEqual([f.line for f in findings if f.path == mi.relative_to(root).as_posix()], [13])
+            mi.write_text(fills.replace("data = value;", "data = value; volatile int extra;"))
+            self.assertTrue(any(f.path == mi.relative_to(root).as_posix() and f.line == 2
+                                and f.rule == "volatile-local" for f in cfm.scan_tree(root)))
+
     def _tree(self, files: dict[str, str]) -> Path:
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

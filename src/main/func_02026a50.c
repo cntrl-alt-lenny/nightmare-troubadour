@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 
 typedef unsigned int u32;
 

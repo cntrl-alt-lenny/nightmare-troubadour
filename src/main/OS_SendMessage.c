@@ -16,7 +16,7 @@ int OS_SendMessage(void *storage, void *message, int flags) {
                 OS_RestoreIrq(saved);
                 return 0;
             }
-            OS_SleepThread(q);
+            OS_SleepThread(&q->sendQueue.waiting);
             if (q->capacity > q->used) {
                 break;
             }
@@ -24,7 +24,7 @@ int OS_SendMessage(void *storage, void *message, int flags) {
     }
     q->slots[(q->first + q->used) % q->capacity] = message;
     q->used = q->used + 1;
-    OS_WakeupThread(&q->recvQueue);
+    OS_WakeupThread(&q->recvQueue.waiting);
     OS_RestoreIrq(saved);
     return 1;
 }

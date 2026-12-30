@@ -1,3 +1,4 @@
+#include <nitro/io.h>
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -84,7 +85,7 @@ int func_02032a88(StreamPlayer *player, int index) {
             source = player->unk74->unk28 + player->unk68 + player->unkb8 * (block << 9);
             source += i * length;
             if (index == 0) {
-                int lines = 0xc0 - *(volatile u16 *)0x04000006;
+                int lines = 0xc0 - REG_VCOUNT;
 
                 if (lines > 0 && lines <= 10) {
                     return 0;

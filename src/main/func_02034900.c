@@ -1,15 +1,9 @@
+#include <nnsys/gfd.h>
 typedef unsigned int u32;
 
-typedef struct Block {
-    u32 start;
-    u32 size;
-    struct Block *prev;
-    struct Block *next;
-} Block;
-
-static inline void Block_Remove(Block **list, Block *block) {
-    Block *prev = block->prev;
-    Block *next = block->next;
+static inline void Block_Remove(VramNode **list, VramNode *block) {
+    VramNode *prev = block->prev;
+    VramNode *next = block->next;
 
     if (prev) {
         prev->next = next;
@@ -21,7 +15,7 @@ static inline void Block_Remove(Block **list, Block *block) {
     }
 }
 
-static inline void Block_Insert(Block **list, Block *block) {
+static inline void Block_Insert(VramNode **list, VramNode *block) {
     if (*list) {
         (*list)->prev = block;
     }
@@ -30,8 +24,8 @@ static inline void Block_Insert(Block **list, Block *block) {
     *list = block;
 }
 
-static inline Block *Block_Take(Block **list) {
-    Block *block = *list;
+static inline VramNode *Block_Take(VramNode **list) {
+    VramNode *block = *list;
 
     if (block) {
         *list = block->next;
@@ -39,19 +33,19 @@ static inline Block *Block_Take(Block **list) {
     return block;
 }
 
-static inline void Block_Init(Block *block, u32 start, u32 size) {
+static inline void Block_Init(VramNode *block, u32 start, u32 size) {
     block->start = start;
     block->size = size;
     block->prev = 0;
     block->next = 0;
 }
 
-int func_02034900(Block **list, Block **pool, u32 *result, u32 size, u32 align) {
+int func_02034900(VramNode **list, VramNode **pool, u32 *result, u32 size, u32 align) {
     u32 start;
     u32 total;
     u32 gap;
-    Block *found = 0;
-    Block *block;
+    VramNode *found = 0;
+    VramNode *block;
 
     for (block = *list; block; block = block->next) {
         if (align > 1) {
@@ -72,7 +66,7 @@ int func_02034900(Block **list, Block **pool, u32 *result, u32 size, u32 align) 
     if (found) {
         switch (gap) {
         default: {
-            Block *rest = Block_Take(pool);
+            VramNode *rest = Block_Take(pool);
 
             if (!rest) {
                 break;

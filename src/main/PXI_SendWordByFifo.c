@@ -1,3 +1,4 @@
+#include <nitro/io.h>
 /* Return -1 on an error and -2 if the queue is full. */
 #include "game/pxi_callbacks.h"
 #include <nitro/pxi.h>
@@ -5,7 +6,7 @@
 
 int PXI_SendWordByFifo(int tag, int data, int flag) {
     PxiWord word;
-    volatile unsigned short *cnt = (volatile unsigned short *)0x04000184;
+    volatile unsigned short *cnt = &REG_IPCFIFOCNT;
     word.bits.tag = tag;
     word.bits.error = flag;
     word.bits.data = data;
@@ -19,7 +20,7 @@ int PXI_SendWordByFifo(int tag, int data, int flag) {
             OS_RestoreIrq(irqState);
             return -2;
         }
-        *(volatile unsigned int *)0x04000188 = word.raw;
+        REG_IPCFIFOSEND = word.raw;
         OS_RestoreIrq(irqState);
         return 0;
     }

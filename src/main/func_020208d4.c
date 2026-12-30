@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/script_state.h"
 
 ScriptObjectState *func_020208d4(const void *script) {

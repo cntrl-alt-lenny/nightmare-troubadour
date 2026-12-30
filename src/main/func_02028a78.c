@@ -1,5 +1,5 @@
+#include <nitro/mi.h>
 #include "game/card_text.h"
-#include "game/memory_clear.h"
 
 extern TextState data_02093df0;
 extern char *Card_GetName(int id);

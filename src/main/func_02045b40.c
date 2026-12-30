@@ -1,3 +1,4 @@
+#include <nitro/io.h>
 typedef int fx32;
 typedef unsigned int u32;
 typedef long long s64;
@@ -6,11 +7,6 @@ typedef unsigned long long u64;
 typedef struct Mtx44 {
     fx32 m[4][4];
 } Mtx44;
-
-#define REG_DIV_NUMER (*(volatile u64 *)0x04000290)
-#define REG_DIV_DENOM (*(volatile u64 *)0x04000298)
-#define REG_MTX_MODE (*(volatile u32 *)0x04000440)
-#define REG_MTX_LOAD_4x4 ((volatile u32 *)0x04000458)
 
 extern void FX_InvAsync(unsigned int x);
 extern long long FX_GetDivResultFx64c(void);
@@ -33,12 +29,12 @@ void func_02045b40(fx32 t, fx32 b, fx32 l, fx32 r, fx32 n, fx32 f, fx32 scaleW, 
     s64 invY;
     s64 invZ;
     fx32 n2;
-    volatile u32 *p;
+    volatile int *p;
 
     FX_InvAsync(r - l);
     if (draw) {
         REG_MTX_MODE = 0;
-        p = REG_MTX_LOAD_4x4;
+        p = &REG_MTX_LOAD_4X4;
     }
     if (mtx) {
         mtx->m[0][1] = 0;

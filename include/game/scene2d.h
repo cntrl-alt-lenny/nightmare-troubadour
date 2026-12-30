@@ -38,6 +38,17 @@
 #define REG_DB_WINOUT (*(volatile u16 *)0x0400104a)
 #define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
 #define REG_DB_MASTER_BRIGHT ((u16 *)0x0400106c)
+#define REG_DB_WIN1H (*(volatile u16 *)0x04001042)
+#define REG_DB_WIN1V (*(volatile u16 *)0x04001046)
+#define REG_BG2PA (*(volatile u16 *)0x04000020)
+#define REG_BG2PD (*(volatile u16 *)0x04000026)
+#define REG_BG3PA (*(volatile u16 *)0x04000030)
+#define REG_BG3PD (*(volatile u16 *)0x04000036)
+#define REG_DB_BG2PA (*(volatile u16 *)0x04001020)
+#define REG_DB_BG2PD (*(volatile u16 *)0x04001026)
+#define REG_DB_BG3PD (*(volatile u16 *)0x04001036)
+#define REG_DB_BG3PA ((void *)0x04001030)
+#define REG_DISP3DCNT (*(volatile u16 *)0x04000060)
 
 #define PLANES_MASK 0x1f00                  /* of DISPCNT */
 enum { PLANE_BG0 = 1, PLANE_BG1 = 2, PLANE_BG2 = 4, PLANE_BG3 = 8, PLANE_OBJ = 16 };
@@ -69,6 +80,7 @@ enum { PLANE_BG0 = 1, PLANE_BG1 = 2, PLANE_BG2 = 4, PLANE_BG3 = 8, PLANE_OBJ = 1
 #define BG_PALETTE(n) ((u16 *)(0x05000000 + (n) * PALETTE_SIZE))
 #define OBJ_PALETTE(n) ((u16 *)(0x05000200 + (n) * PALETTE_SIZE))
 #define DB_BG_PALETTE(n) ((u16 *)(0x05000400 + (n) * PALETTE_SIZE))
+#define DB_OBJ_PALETTE(n) ((u16 *)(0x05000600 + (n) * PALETTE_SIZE))
 
 /* A tile map has 32 columns of 16-bit entries: the tile and its palette. */
 #define MAP_COLUMNS 32
@@ -86,11 +98,7 @@ enum {
 extern void VBlankIntrWait(void);                /* waits a moment */
 extern void func_02006d70(void *block);
 
-typedef struct {
-    const void *functions;
-    int heap;
-    char unk08[0x8];
-} Allocator;
+#include "exp_heap_allocator.h"
 
 /* Sound */
 struct SoundEntry;
@@ -214,4 +222,19 @@ extern void Screen_Reset(void);                /* resets the video memory and th
 extern void G2x_SetPlaneBrightness(volatile u16 *reg, int planes, int brightness);
 extern void Vram_EndSpritePaletteLoad(void);                /* ends what GX_BeginLoadOBJExtPltt began */
 
+#define REG_WIN1H (*(volatile u16 *)0x04000042)
+#define REG_WIN1V (*(volatile u16 *)0x04000046)
+#define BG_VRAM 0x06000000
+#define SUB_BG_VRAM 0x06200000
+
+#define REG_DB_BG2PA_PAIR (*(volatile u32 *)0x04001020)
+#define REG_DB_BG2PC_PAIR (*(volatile u32 *)0x04001024)
+#define REG_DB_BG2X (*(volatile u32 *)0x04001028)
+#define REG_DB_BG2Y (*(volatile u32 *)0x0400102c)
+#define REG_DB_BG3PA_PAIR (*(volatile u32 *)0x04001030)
+#define REG_DB_BG3PC_PAIR (*(volatile u32 *)0x04001034)
+#define REG_DB_BG3X (*(volatile u32 *)0x04001038)
+#define REG_DB_BG3Y (*(volatile u32 *)0x0400103c)
+#define VRAM_LCDC ((void *)0x06800000)
+#define MAIN_OAM ((void *)0x07000000)
 #endif /* GAME_SCENE2D_H_ */

@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 
 typedef unsigned char u8;
 typedef unsigned short u16;

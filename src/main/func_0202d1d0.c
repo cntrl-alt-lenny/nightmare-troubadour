@@ -13,7 +13,7 @@ int func_0202d1d0(unsigned int id, int volume, int frames) {
     if (entry == 0) {
         return 0;
     }
-    entry->unk27 = volume;
+    entry->unkc.unk1b = volume;
     kind = (entry->id >> 20) & 0xf;
     if (kind == 5) {
         volume = func_0202d28c(entry);

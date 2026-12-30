@@ -1,3 +1,5 @@
+#include <nitro/io.h>
+#include "game/object3d.h"
 #include "game/display_load.h"
 
 extern void VEC_CrossProduct(Vec3 *left, Vec3 *right, Vec3 *out);
@@ -16,8 +18,8 @@ void G3i_LookAt_(Vec3 *eye, Vec3 *up, Vec3 *target, int load, int *out) {
     VEC_Normalize(&s, &s);
     VEC_CrossProduct(&f, &s, &u);
     if (load) {
-        *(volatile int *)0x04000440 = 2;
-        port = (volatile int *)0x0400045c;
+        REG_MTX_MODE = 2;
+        port = &REG_MTX_LOAD_4X3;
         *port = s.x;
         *port = u.x;
         *port = f.x;

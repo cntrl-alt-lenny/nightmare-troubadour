@@ -1,3 +1,4 @@
+#include <nitro/shared_work.h>
 #include "game/file_system.h"
 
 #include <nitro/mi.h>
@@ -14,7 +15,6 @@ static inline const OverlayDigest *hashTable(void) {
     return gFsOverlayDigestBoundary;
 }
 
-extern u32 FSi_GetOverlayBinarySize(u8 *overlay);
 extern void OS_HaltForever(void);
 extern void MIi_UncompressBackward(void *p);
 
@@ -25,7 +25,7 @@ void FS_StartOverlay(FsOverlayInfo *p) {
     Init *end;
     u32 size = FSi_GetOverlayBinarySize((u8 *)p);
 
-    if (*(unsigned short *)0x027ffc40 == 2) {
+    if (BOOT_SOURCE == 2) {
         int ok = 0;
 
         if (p->flags & 2) {

@@ -22,7 +22,7 @@ void FSi_ExecuteAsyncCommand(FsFile *self) {
         irq = OS_DisableIrq();
         self->flags |= FS_FILE_TURN;
         if (is_sync(self) != 0U) {
-            OS_WakeupThread(&self->queue);
+            OS_WakeupThread(&self->queue.waiting);
             OS_RestoreIrq(irq);
             return;
         }

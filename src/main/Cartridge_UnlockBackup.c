@@ -4,6 +4,6 @@
 
 extern void CARDi_UnlockResource(int lockId, int resource);
 
-void Cartridge_UnlockBackup(int lock_id) {
+void Cartridge_UnlockBackup(unsigned short lock_id) {
     CARDi_UnlockResource(lock_id, 0x2);
 }

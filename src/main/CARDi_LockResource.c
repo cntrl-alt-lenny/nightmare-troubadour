@@ -18,7 +18,7 @@ void CARDi_LockResource(int lockId, int resource) {
     } else {
         if (service->holderId != CARD_NO_HOLDER) {
             do {
-                OS_SleepThread(&service->lockQueue);
+                OS_SleepThread(&service->lockQueue.waiting);
             } while (service->holderId != CARD_NO_HOLDER);
         }
         service->holderId = lockId;

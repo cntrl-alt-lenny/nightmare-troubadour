@@ -1,13 +1,5 @@
+#include "game/glyph_tiles.h"
 #include "game/text.h"
-
-typedef struct {
-    u32 rows[8];
-} GlyphTile4;
-
-extern char *data_02093dc8[9][2];
-
-extern void Text_BlitOutlineMask(u32 src, int x, int y, int size, int tilesPerRow,
-    GlyphTile4 *dst, int rowBytes);
 
 static inline int SecondLevelIndex(u8 high, u8 low) {
     return (high - 0x88 - (high >= 0xe0 ? 0x40 : 0)) * 188 + (low + 0x170) - (low >> 7);
@@ -78,5 +70,5 @@ void func_02002f68(TextState *text, int code, char *tiles, int x, int y, int siz
         return;
     }
     base += glyphBytes * code;
-    Text_BlitOutlineMask((u32)base, x, y, size, text->width, (GlyphTile4 *)tiles, rowBytes);
+    Text_BlitOutlineMask((const u8 *)base, x, y, size, text->width, (GlyphTile4 *)tiles, rowBytes);
 }

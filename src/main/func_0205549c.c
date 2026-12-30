@@ -1,9 +1,8 @@
+#include <nitro/io.h>
+#include <nitro/mi.h>
 #include "game/cartridge_slot.h"
 
 #define REG_POSTFLG (*(volatile unsigned short *)0x04000300)
-#define REG_IME (*(volatile unsigned short *)0x04000208)
-#define REG_EXMEMCNT (*(volatile unsigned short *)0x04000204)
-#define CARTRIDGE_INFO ((CartridgeInfo *)0x027ffc30)
 
 extern int data_021b6324;
 extern CartridgeHeader data_021b6340;
@@ -11,7 +10,6 @@ extern unsigned char data_021b6344[];
 
 extern unsigned int OS_SetIrqMask(unsigned int value);
 extern void DC_InvalidateRange(void *p, unsigned int size);
-extern void MI_DmaCopy16(unsigned int dmaNo, const void *src, void *dest, unsigned int size);
 extern void Copy32(const void *src, void *dst, unsigned int size);
 extern void func_020490ec(void);
 

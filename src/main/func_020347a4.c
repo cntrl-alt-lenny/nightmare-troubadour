@@ -1,20 +1,14 @@
+#include <nnsys/gfd.h>
 typedef unsigned int u32;
-
-typedef struct Block {
-    u32 start;
-    u32 size;
-    struct Block *prev;
-    struct Block *next;
-} Block;
 
 typedef struct {
     u32 start;
     u32 end;
 } Range;
 
-static inline void Block_Remove(Block **list, Block *block) {
-    Block *prev = block->prev;
-    Block *next = block->next;
+static inline void Block_Remove(VramNode **list, VramNode *block) {
+    VramNode *prev = block->prev;
+    VramNode *next = block->next;
 
     if (prev) {
         prev->next = next;
@@ -26,7 +20,7 @@ static inline void Block_Remove(Block **list, Block *block) {
     }
 }
 
-static inline void Block_Insert(Block **list, Block *block) {
+static inline void Block_Insert(VramNode **list, VramNode *block) {
     if (*list) {
         (*list)->prev = block;
     }
@@ -35,8 +29,8 @@ static inline void Block_Insert(Block **list, Block *block) {
     *list = block;
 }
 
-static inline Block *Block_Take(Block **list) {
-    Block *block = *list;
+static inline VramNode *Block_Take(VramNode **list) {
+    VramNode *block = *list;
 
     if (block) {
         *list = block->next;
@@ -44,8 +38,8 @@ static inline Block *Block_Take(Block **list) {
     return block;
 }
 
-static inline int Block_Add(Block **list, Block **pool, const Range *range) {
-    Block *block = Block_Take(pool);
+static inline int Block_Add(VramNode **list, VramNode **pool, const Range *range) {
+    VramNode *block = Block_Take(pool);
 
     if (!block) {
         return 0;
@@ -58,12 +52,12 @@ static inline int Block_Add(Block **list, Block **pool, const Range *range) {
     return 1;
 }
 
-int func_020347a4(Block **list, Block **pool, u32 start, u32 size) {
+int func_020347a4(VramNode **list, VramNode **pool, u32 start, u32 size) {
     Range range;
     Range merged;
     const Range *region = &range;
-    Block *block;
-    Block *next;
+    VramNode *block;
+    VramNode *next;
 
     range.start = start;
     range.end = start + size;

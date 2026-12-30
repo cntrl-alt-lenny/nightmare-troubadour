@@ -3,7 +3,7 @@ extern int data_021b5800;
 extern void func_02052c48(void);
 extern void OS_HaltForever(void);
 
-void CARDi_PulledOutCallback(int tag, unsigned int data) {
+void CARDi_PulledOutCallback(int tag, unsigned int data, int unusedFlag) {
     int terminate;
 
     if ((data & 0x3f) == 0x11) {

@@ -1,12 +1,10 @@
+#include "game/save_io.h"
+#include <nitro/mi.h>
 #include "game/save.h"
 
-extern void MI_CpuFill8(void *dst, u8 value, u32 size);
-extern int CARD_IsEnabled(void);
 extern int OS_GetLockID(void);
-extern void Cartridge_LockBackup(u16 lock_id);
 extern void func_02009190(void);
 extern int func_02052058(unsigned int dest, const void *source, unsigned int length, void (*callback)(void *argument), void *argument, int async);
-extern void Cartridge_UnlockBackup(u16 lock_id);
 extern void func_02047544(u16 lock_id);
 
 int func_020081c4(void) {

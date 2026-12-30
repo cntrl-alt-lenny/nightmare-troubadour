@@ -1,10 +1,6 @@
+#include "game/wm_records.h"
 typedef int BOOL;
 typedef unsigned short u16;
-
-typedef struct {
-    u16 unk0;
-    u16 error;
-} WmEventHeader;
 
 typedef void (*TraceFunc)(const char *format, ...);
 

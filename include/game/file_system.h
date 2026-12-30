@@ -7,7 +7,7 @@
 
 #include <nitro/types.h>
 #include <nitro/fs.h>
-#include <nitro/fs_archive.h>
+#include "file_archives.h"
 
 typedef struct {
     unsigned int offset;
@@ -17,27 +17,6 @@ typedef struct {
 extern int gFsDefaultDmaNo;
 extern RomRegion gFsArm9OverlayTable;
 extern RomRegion gFsArm7OverlayTable;
-
-/* The header of an archive file (NARC). */
-typedef struct NarcHeader {
-    unsigned int magic;
-    unsigned short byteOrder, version;
-    unsigned int size;
-    unsigned short headerSize, blockCount;
-} NarcHeader;
-
-typedef struct NarcBlock {
-    unsigned int magic;
-    int size; /* with these two words */
-} NarcBlock;
-
-/* An archive file in memory, mounted by Archive_MountImage. */
-typedef struct MountedArchive {
-    FSArchive archive;
-    NarcHeader *file;      /* 0x50 */
-    struct NarcBlock *fat; /* 0x54 */
-    char *image;           /* 0x58 */
-} MountedArchive;          /* 0x5c bytes */
 
 /* Suspending the archive stops a run too. */
 enum {
@@ -134,6 +113,7 @@ void func_0204ec44(void *archive);
 int FSi_FindPath(FsFile *file, const unsigned char *name, void *fileId, FsDirPosition *dir);
 int Fs_OpenDirectoryByRecord(FsFile *file, FsDirPosition *dir);
 
+unsigned int FSi_GetOverlayBinarySize(unsigned char *overlay);
 extern void FS_ClearOverlayImage(FsOverlayInfo *r);
 extern int FS_ConvertPathToFileID(FsFileId *id, const char *path);
 extern void FS_EndOverlay(FsOverlayInfo *range);
@@ -160,8 +140,8 @@ extern int FSi_LoadOverlayInfoCore(FsOverlayInfo *info, int processor, unsigned 
     unsigned int arm7Size);
 extern int FSi_ReadFileCore(FsFile *self, int buffer, int size, int async);
 extern void FSi_SeekDirDirect(void *file, s32 dirId);
-extern int FSi_StrNICmp(const unsigned char *a, const unsigned char *b, unsigned int n);
-extern int Fs_RejectEmptyArchiveRead(void);
-extern int Fs_RejectRomWrite(void);
+extern int FSi_StrNICmp(const unsigned char *a, const unsigned char *b, int n);
+FsArchiveRead Fs_RejectEmptyArchiveRead;
+FsArchiveWrite Fs_RejectRomWrite;
 
 #endif /* GAME_FILE_SYSTEM_H_ */

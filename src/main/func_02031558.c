@@ -1,22 +1,11 @@
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkc;
-    int unk10;
-    int unk14;
-    char pad18[0x42];
-    signed char unk5a;
-    signed char unk5b;
-} LoadRequest;
-
+#include "game/sound_load.h"
 extern unsigned short data_021ac298;
-extern LoadRequest data_021acf48;
+extern SoundLoadRequest data_021acf48;
 
-LoadRequest *func_02031558(int soundId) {
+SoundLoadRequest *func_02031558(int soundId) {
     int i;
-    LoadRequest *request;
-    LoadRequest *found = 0;
+    SoundLoadRequest *request;
+    SoundLoadRequest *found = 0;
 
     data_021ac298 = 0;
     if (soundId & 0x1000000) {
@@ -27,11 +16,11 @@ LoadRequest *func_02031558(int soundId) {
     }
     request = &data_021acf48;
     for (i = 31; i >= 0; i--) {
-        if (request->unk4 == soundId) {
+        if (request->id == soundId) {
             request->unk5a++;
             return request;
         }
-        if (request->unk4 == 0) {
+        if (request->id == 0) {
             found = request;
         }
         request--;

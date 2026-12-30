@@ -1,12 +1,7 @@
+#include "game/main_shared.h"
 typedef unsigned char u8;
 
-typedef struct {
-    char pad0[4];
-    u8 unk4[12];
-} UnkStruct_02060d1c;
-
 extern char *data_02068d4c[];
-extern UnkStruct_02060d1c data_02060d1c[];
 extern u8 data_02060d20[][16];
 
 int func_02012e1c(int index) {

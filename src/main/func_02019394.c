@@ -1,26 +1,18 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u8 pad0[0x4b0];
-    int unk4b0;
-} UnkStruct_02019a88;
-
+#include "game/main_shared.h"
 typedef struct {
     u8 pad0[0xa];
     u16 unka;
     u8 padc[0x10];
 } UnkStruct_02019ac0;
 
-extern UnkStruct_02019a88 *func_02019a88(void);
+extern Main_02019a88 *func_02019a88(void);
 extern unsigned int func_02018b18(void);
 extern void func_02019840(int a, u32 b);
 extern u8 *func_02019ac0(int id);
 extern int func_02019048(int id);
 
 void func_02019394(void) {
-    UnkStruct_02019a88 *state = func_02019a88();
+    Main_02019a88 *state = func_02019a88();
     UnkStruct_02019ac0 *info;
 
     if (func_02018b18() == 10) {

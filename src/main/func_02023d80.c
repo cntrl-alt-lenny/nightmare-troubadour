@@ -1,18 +1,5 @@
-#include "game/memory_clear.h"
-
-typedef struct {
-    const void *unk0;
-    char pad4[0x164];
-} ScriptModel;
-
-typedef struct {
-    unsigned char format;
-    char pad1[3];
-    unsigned short width;
-    unsigned short height;
-    char pad8[0x14];
-    unsigned int opaque;
-} ModelTexture;
+#include "game/script_objects.h"
+#include <nitro/mi.h>
 
 extern ScriptModel data_02190a94[0x80];
 extern ModelTexture data_0219be94;

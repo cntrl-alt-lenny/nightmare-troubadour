@@ -1,3 +1,4 @@
+#include <nitro/shared_work.h>
 #include "game/touch_driver.h"
 
 typedef unsigned short u16;
@@ -37,8 +38,8 @@ void TPi_TpCallback(int unused, unsigned int value, int error) {
             gTpWork.index = 0;
         }
         sample = &gTpWork.samples[gTpWork.index];
-        raw.halves[0] = *(u16 *)0x027fffaa;
-        raw.halves[1] = *(u16 *)0x027fffac;
+        raw.halves[0] = TOUCH_RAW[0];
+        raw.halves[1] = TOUCH_RAW[1];
         sample->x = raw.fields.x;
         sample->y = raw.fields.y;
         sample->touch = (u8)raw.fields.touch;
@@ -57,8 +58,8 @@ void TPi_TpCallback(int unused, unsigned int value, int error) {
         case 0: {
             PackedTouchSample raw;
 
-            raw.halves[0] = *(u16 *)0x027fffaa;
-            raw.halves[1] = *(u16 *)0x027fffac;
+            raw.halves[0] = TOUCH_RAW[0];
+            raw.halves[1] = TOUCH_RAW[1];
             gTpWork.samplingStatus = 0;
             gTpWork.sample.x = raw.fields.x;
             gTpWork.sample.y = raw.fields.y;

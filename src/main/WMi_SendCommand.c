@@ -1,28 +1,15 @@
+#include "game/thread_ops.h"
+#include "game/message_queues.h"
+#include <nitro/os_sync.h>
+#include <nitro/mi.h>
 #include "game/wireless_library.h"
 
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-    void **unk4;
-    int unk8;
-    int unkc;
-    int unk10;
-} MessageQueue;
-
-extern MessageQueue data_021b5810;
-extern int OS_ReceiveMessage(MessageQueue *queue, void *message, int flags);
 extern void DC_InvalidateRange(void *p, unsigned int size);
-extern int OS_JamMessage(MessageQueue *queue, void *message, int flags);
-extern void DC_StoreRange(const void *start, u32 size);
-extern void MI_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
+extern void DC_StoreRange(const void *start, unsigned int size);
 extern int PXI_SendWordByFifo(int tag, int data, int flag);
-extern int OS_SendMessage(MessageQueue *queue, void *message, int flags);
 
 /* The command occupies the first halfword. Word arguments start at byte 4. */
-int WMi_SendCommand(int command, u16 count, ...) {
+int WMi_SendCommand(int command, unsigned short count, ...) {
     WmCommandBuffer *buffer;
     int *argument;
     int i;
@@ -41,7 +28,7 @@ int WMi_SendCommand(int command, u16 count, ...) {
         DC_InvalidateRange(buffer, 0x100);
         MI_DmaCopy32(gWmSystemWork->dma, gWmSystemWork->unk00c, buffer, 0x100);
     }
-    buffer->command = (u16)command;
+    buffer->command = (unsigned short)command;
     argument = (int *)((int)&count & ~3) + 1;
     for (i = 0; i < count; i++) {
         argument++;

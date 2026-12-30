@@ -23,7 +23,7 @@ extern int Card_IsMonster(int id);
 extern u32 Card_GetLevel(int id);
 extern int func_02027604(int id);
 extern int Card_HasSameName(int first, int second);
-extern void func_02007320(Ov000TextureNode *p);
+extern void func_02007320(void *block);
 
 static inline void *AllocForGroup(int size, int align, int group) {
     void *block = NNS_FndAllocFromExpHeapEx(data_02096f64.unk2c, size, align);

@@ -1,3 +1,4 @@
+#include <nitro/io.h>
 /* Restart the console: wait until the other processor has confirmed the reset, load the program
  * again from the card, and jump to the restart code. */
 
@@ -10,7 +11,7 @@ extern void func_01ff8380(void);
 
 void OSi_DoResetSystem(void) {
     while (!gOsiResetReady) {}
-    *(volatile unsigned short *)0x04000208 = 0;
+    REG_IME = 0;
     OSi_ReloadRomData();
     func_01ff8380();
 }

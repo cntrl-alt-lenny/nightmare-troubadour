@@ -1,11 +1,5 @@
+#include <nitro/os_thread.h>
 typedef unsigned short u16;
-
-typedef struct OSThread {
-    char pad0[0x64];
-    int unk64;
-    struct OSThread *unk68;
-    int unk6c;
-} OSThread;
 
 extern OSThread **data_021b2dcc;
 extern int OS_DisableIrq(void);
@@ -19,7 +13,7 @@ void OS_SleepThread(u16 *queue) {
     if (queue != 0) {
         *queue |= (u16)(1 << thread->unk6c);
     }
-    thread->unk64 = 0;
+    thread->state = 0;
     OSi_RescheduleThread();
     OS_RestoreIrq(irq);
 }

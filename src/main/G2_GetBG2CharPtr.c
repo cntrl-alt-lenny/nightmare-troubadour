@@ -1,12 +1,13 @@
+#include "game/scene2d.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
 
 void *G2_GetBG2CharPtr(void) {
-    int mode = *(volatile u32 *)0x04000000 & 7;
-    u16 v = *(volatile u16 *)0x0400000c;
+    int mode = REG_DISPCNT & 7;
+    u16 v = REG_BG2CNT;
 
     if (mode < 5 || !(v & 0x80)) {
-        return (void *)((((*(volatile u32 *)0x04000000 & 0x07000000) >> 24) << 16) + 0x06000000 +
+        return (void *)((((REG_DISPCNT & 0x07000000) >> 24) << 16) + BG_VRAM +
             ((((u32)(v & 0x3c)) >> 2) << 14));
     }
     return 0;

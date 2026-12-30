@@ -1,7 +1,8 @@
+#include <nitro/os_irq.h>
 /* OS_SetIrqFunction: set the callback for every interrupt in `mask`. */
 #include "game/irq_callback.h"
 
-void OS_SetIrqFunction(unsigned int mask, IrqCallback callback) {
+void OS_SetIrqFunction(unsigned int mask, DtcmIrqHandler callback) {
     int index;
 
     for (index = 0; index < IRQ_HANDLER_COUNT; index++, mask >>= 1) {

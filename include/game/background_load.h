@@ -8,6 +8,7 @@ typedef struct GraphicsLoadRequest {
     union {
         int map;                    /* 0: that of the layer; -1: none */
         void *mapBuffer;
+        unsigned short *tileMap;
     };
     int tileOffset;                 /* in the memory of the layer */
     short paletteOffset;            /* -1: no palette */
@@ -18,16 +19,16 @@ typedef struct GraphicsLoadRequest {
             unsigned short layer : 4;
             unsigned short useExtendedPalette : 1;
             unsigned short format : 2, subformat : 2;
-            unsigned short largePalette : 1, : 2, unk14 : 4;
+            unsigned short largePalette : 1, priority : 2, unk14 : 4;
         };
     };
     unsigned short mapWidth : 7, mapHeight : 7;
     unsigned short useArea : 1;                /* only the part of the map given below */
-    unsigned short : 1;
+    unsigned short skipTiles : 1;
     struct {
         unsigned int x : 7, y : 7;       /* tiles */
         unsigned int extendedSlot : 3;
-        unsigned int unk18 : 7, : 2, : 1, : 5;
+        unsigned int unk18 : 7, objectMode : 2, : 1, : 5;
     };
     int paletteBytes;           /* 0x1c: zero uses the whole palette */
     unsigned short left : 8;

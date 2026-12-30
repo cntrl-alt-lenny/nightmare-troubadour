@@ -1,7 +1,7 @@
 #ifndef GAME_CELL_ANIMATION_H_
 #define GAME_CELL_ANIMATION_H_
 
-#include "game/animation_data.h"
+#include "game/animation_bank.h"
 #include "game/types.h"
 #include "game/g2d_binary_file.h"
 #include "game/library_objects.h"
@@ -13,6 +13,7 @@ extern u16 CellAnimation_GetFrameCount(CellAnimation *sprite);
 extern int CellAnimation_IsPlaying(CellAnimation *sprite);
 extern void G2d_ApplyCellFrame(CellAnimation *sprite, int frame);
 extern void G2d_ResolvePictureData(void *picture);
+extern int G2d_UnpackAnimationBank(G2dBinaryFile *file, AnimationBank **bank);
 extern int G2d_UnpackPictureBlock(G2dBinaryFile *container, void **out);
 extern int GetPtrOamArrayHead_(G2dCellBank *bank);
 extern void NNS_G2dBindAnimCtrl(void *animation, const void *sequence);
@@ -27,7 +28,7 @@ extern void NNS_G2dSetCellAnimationSequence(void *animation, const void *sequenc
 extern void NNS_G2dSetCellTransferStateRequested(int handle, int source, int size);
 extern void NNS_G2dSetImagePaletteLocation(SpritePaletteLocation *palette, int engine, int offset);
 extern int NNS_G2dTickAnimCtrl(AnimationControl *control, int step);
-extern void NNS_G2dUnpackNAN(void *bank);
+extern void NNS_G2dUnpackNAN(AnimationBank *bank);
 extern void NNS_G2dUnpackNCE(G2dCellBank *h);
 extern void NNS_G2dUnpackNCL(SpritePalette *palette);
 extern void NNSi_G2dSrtcInitControl(G2dSrtControl *control, int type);

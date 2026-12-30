@@ -1,3 +1,4 @@
+#include <nitro/gx_load.h>
 typedef struct {
     int format;
     int extended;
@@ -12,7 +13,6 @@ typedef struct {
 } SpritePaletteLocation;
 
 extern void GX_BeginLoadOBJExtPltt(void);
-extern void GX_LoadOBJExtPltt(void *src, int offset, int size);
 extern void Vram_EndSpritePaletteLoad(void);
 extern void GX_LoadOBJPltt(const void *src, unsigned int offset, unsigned int size);
 extern void Vram_BeginSubSpritePaletteLoad(void);

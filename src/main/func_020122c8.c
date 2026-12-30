@@ -1,15 +1,7 @@
+#include "game/deck_cards.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    u32 count;
-    u32 sideCount;
-    u32 fusionCount;
-    u16 cards[80];
-    u16 side[15];
-    u16 fusion[15];
-} DeckCards;
 
 extern int func_02007610(void);
 extern u8 func_020275d8(int id);

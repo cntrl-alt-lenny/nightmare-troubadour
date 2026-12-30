@@ -8,7 +8,7 @@ int CARDi_WaitAsync(void) {
     int irq = OS_DisableIrq();
     if (p->flags & CARD_FLAG_BUSY) {
         do {
-            OS_SleepThread(&p->busyQueue);
+            OS_SleepThread(&p->busyQueue.waiting);
         } while (p->flags & CARD_FLAG_BUSY);
     }
     OS_RestoreIrq(irq);

@@ -1,6 +1,6 @@
 #include "game/file_system.h"
 
-int Fs_HandleRead(void *file) {
+int Fs_HandleRead(FsFile *file) {
     FsFile *self = file;
     int position = self->open.file.position;
     int size = self->arg.io.size;

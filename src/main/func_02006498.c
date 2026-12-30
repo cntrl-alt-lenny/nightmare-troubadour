@@ -1,10 +1,10 @@
 #include "game/touch.h"
 
-extern int func_020064e8(u32 bits);
+extern unsigned int func_020064e8(u32 bits);
 
 int func_02006498(void) {
     if (gTouchState.pressed) {
-        if (func_020064e8(gTouchState.history & 0x3fffffff) >= 2) {
+        if ((int)func_020064e8(gTouchState.history & 0x3fffffff) >= 2) {
             return 1;
         }
     }

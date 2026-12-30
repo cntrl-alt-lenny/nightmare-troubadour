@@ -27,7 +27,11 @@ struct OSMutex {
 };
 
 struct OSThread {
-    char unk00[0x64];
+    u32 unk0;
+    void *unk4;
+    char pad8[0x34];
+    void (*unk3c)(void);
+    char pad40[0x24];
     u32 state;
     OSThread *nextInList; /* 0x68: OS_SelectThread walks it */
     u32 unk6c;
@@ -35,7 +39,9 @@ struct OSThread {
     u32 unk74;
     OSMutex *wantedMutex; /* 0x78: set by OS_LockMutex while it waits */
     OSMutexQueue mutexes; /* 0x7c: the mutexes it holds */
-    char unk84[0x10];
+    u32 *unk84, *unk88;
+    int unk8c;
+    OSThreadQueue joinQueue; /* 0x90 */
 }; /* 0x94 bytes, from gOsIdleThread to the next label and within CardService */
 
 #define OS_THREAD_READY 1

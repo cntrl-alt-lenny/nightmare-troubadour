@@ -28,7 +28,7 @@ typedef struct {
     int mapSize;
     u16 width, height;
     int unk14, tileSize;
-    u16 map[1];
+    u16 map[];                      /* mapSize bytes, followed by the aligned tiles */
 } BackgroundBlock;
 typedef struct {
     GraphicsBlock unk00;

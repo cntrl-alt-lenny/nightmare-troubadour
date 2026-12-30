@@ -16,6 +16,7 @@ typedef struct {
 extern NanText data_02093c68;
 extern float data_02093a1c;
 extern double data_02093a24;
+/* Using arithmetic operators changes the references to _fsub, _dsub, _dls and _dgr. */
 extern float func_0205faf0(float a, float b);
 extern double _f2d(float x);
 extern double nan(const char *tag);

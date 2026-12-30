@@ -9,11 +9,16 @@ typedef struct SoundRamp {
 } SoundRamp;                        /* 0xc bytes */
 
 typedef struct {
-    char unk00[0x10];
+    int unk0;
+    int unk4;
+    short unk8;
+    unsigned short unka;
+    int unkc;
 } CategoryVolume;
 
 typedef struct {
-    char unk00[0x10];
+    unsigned short unk0;
+    char pad2[0xe];
 } CategoryScale;
 
 #endif

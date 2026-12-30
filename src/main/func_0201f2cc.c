@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/script_player.h"
 
 extern int func_0201f3b8(void);

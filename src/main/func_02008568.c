@@ -1,12 +1,8 @@
+#include "game/main_shared.h"
+#include <nitro/mi.h>
 #include "game/save.h"
 
-typedef struct {
-    char pad0[0xf4];
-    unsigned short unkf4;
-} Unk_020974a8;
-
-extern Unk_020974a8 data_020974a8;
-extern void MI_CpuFill8(void *dst, u8 value, u32 size);
+extern Main_020974a8 data_020974a8;
 extern void func_02019240(void);
 extern void func_02007e64(void);
 extern int func_020085dc(void);

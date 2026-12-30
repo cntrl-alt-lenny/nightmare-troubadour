@@ -83,7 +83,7 @@ typedef struct SoundStreamChannel {
 /* A place in a stream. A player's state memory starts with two of them. */
 typedef struct SoundStreamCursor {
     union { unsigned int pos; int samplePosition; };
-    short blockCount;              /* 0x04 */
+    unsigned short blockCount;              /* 0x04 */
     unsigned short filled;          /* 0x06: decoded PCM samples so far */
     SoundStreamChannel channels[2];
 } SoundStreamCursor;                /* 0x20 bytes */
@@ -121,7 +121,7 @@ typedef struct SoundStreamPlayer {
     unsigned short blockSamples;    /* 0xb2 */
     unsigned short unkb4, unkb6;
     unsigned short channelCount;    /* 0xb8 */
-    unsigned short unkba;
+    short unkba;
     unsigned char unkbc, unkbd;
     unsigned char sampleBytes;      /* 0xbe: Sound_ReadStreamPcm */
     unsigned char decodeAdpcm;
@@ -130,7 +130,7 @@ typedef struct SoundStreamPlayer {
     char unkc2[0x2];
 } SoundStreamPlayer;                /* 0xc4 bytes */
 
-void *func_02030e04(SoundLoadRequest *request, int bankNo, int waveArcNo, int flags);
+SoundBlock *func_02030e04(SoundLoadRequest *request, int bankNo, int waveArcNo, int flags);
 void *Sound_LoadArchiveFile(int fileId, int type, int flags);
 int Sound_LoadBankWaveArchives(SoundLoadRequest *request, int bankNo, int flags);
 int Sound_LoadBank(SoundLoadRequest *request, int bankNo, int flags);

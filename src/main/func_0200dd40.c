@@ -1,21 +1,6 @@
+#include "game/object3d.h"
+#include <nitro/mi.h>
 #include "game/main_shared.h"
-#include "game/memory_clear.h"
-
-typedef struct {
-    u16 count, duration;
-    unsigned char *values;
-} ColourCurve;
-
-typedef struct {
-    int active, unk4;
-    u16 unk8, unkA;
-    ColourCurve **curves;
-} ColourTrack;
-
-typedef struct {
-    int count;
-    ColourTrack **tracks;
-} ColourTracks;
 
 typedef struct {
     int active, unk4;
@@ -28,10 +13,10 @@ typedef struct {
     int valueOffset;
 } ColourFileCurve;
 
-typedef struct {
+struct ColourTrackFile {
     char pad00[0x18];
     int count, trackOffset;
-} ColourTrackFile;
+};
 
 extern void *NNS_FndAllocFromExpHeapEx(void *heap, unsigned int requested, int align);
 extern void func_02007564(void *block, int group);
@@ -83,7 +68,7 @@ ColourTracks *func_0200dd40(ColourTrackFile *file) {
             if (tracks[i].active) {
                 animation->tracks[i]->unk4 = tracks[i].unk4;
                 animation->tracks[i]->unk8 = tracks[i].unk8;
-                animation->tracks[i]->unkA = tracks[i].unkA;
+                animation->tracks[i]->unk0a = tracks[i].unkA;
                 for (j = 0; j < 13; j++) {
                     animation->tracks[i]->curves[j]->count = curves[j].count;
                     animation->tracks[i]->curves[j]->duration = curves[j].duration;

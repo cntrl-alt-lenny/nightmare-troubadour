@@ -1,13 +1,7 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/object3d.h"
 
 /* The same state from 0x1000 on. */
-typedef struct {
-    char pad0[0x914];
-    u32 rangeCount;
-} TextureVramLists;
-
-extern TextureVramLists data_02184128;
 extern void GX_SetBankForTex(int banks);
 extern void GX_SetBankForTexPltt(int banks);
 

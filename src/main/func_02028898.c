@@ -1,5 +1,5 @@
+#include <nitro/mi.h>
 #include "game/card_text.h"
-#include "game/memory_clear.h"
 
 extern TextState data_021ab6c0;
 extern const char data_02069d4c[];

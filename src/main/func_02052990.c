@@ -13,7 +13,7 @@ void func_02052990(void) {
     service->request->result = 0;
     saved = OS_DisableIrq();
     service->flags &= ~(CARD_FLAG_BUSY | CARD_FLAG_TASK_SET);
-    OS_WakeupThread(&service->busyQueue);
+    OS_WakeupThread(&service->busyQueue.waiting);
     if (service->flags & 0x10) {
         OS_WakeupThreadDirect(&service->taskThread);
     }

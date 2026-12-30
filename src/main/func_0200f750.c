@@ -1,12 +1,5 @@
 #include "game/object3d.h"
 
-typedef struct {
-    char pad0[0x910];
-    struct VramBlock *palettes;
-} VramLists;
-
-extern VramLists data_02184128;
-
 u32 func_0200f750(ModelPalette *palette) {
     TextureVram *vram = &gTextureVram;
     u32 size;

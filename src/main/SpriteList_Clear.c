@@ -1,19 +1,4 @@
-typedef struct SpriteEntry {
-    int unk0;
-    int unk4;
-    short next;
-    short unka;
-} SpriteEntry;
-
-typedef struct SpriteQueue {
-    unsigned char output[0x400];
-    SpriteEntry entries[0x80];
-    short count;
-    short first[0x20];
-} SpriteQueue;
-
-extern SpriteQueue *data_02093e24;
-extern SpriteQueue *data_02093e28;
+#include "game/sprite_list.h"
 
 extern void func_020061cc(int engine);
 

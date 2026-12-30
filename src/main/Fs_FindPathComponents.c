@@ -10,7 +10,7 @@ static inline int isNameChar(int c) {
     return result;
 }
 
-int Fs_FindPathComponents(void *file) {
+int Fs_FindPathComponents(FsFile *file) {
     FsFile *self = file;
     FsDirEntry entry;
     const unsigned char *path = self->arg.find.path;

@@ -1,3 +1,4 @@
+#include <nitro/io.h>
 #include "game/gx_dma.h"
 
 typedef unsigned int u32;
@@ -53,7 +54,7 @@ void func_0200bde8(Object3d *object, int nodeIndex) {
                 listIndex = object->unk10[next];
                 MI_SendGXCommand(gGxDmaChannel, object->unk4[listIndex].commands,
                     object->unk4[listIndex].size);
-                *(volatile u32 *)0x04000480 = 0x7fff;
+                REG_COLOR = 0x7fff;
             }
         }
     }

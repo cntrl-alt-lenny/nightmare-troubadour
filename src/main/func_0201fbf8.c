@@ -1,29 +1,7 @@
+#include "game/script_objects.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct ScriptMotionCommand {
-    u32 durationAndMode;
-    u32 xy;
-    u32 z;
-} ScriptMotionCommand;
-
-typedef struct ScriptObjectState {
-    ScriptMotionCommand *pc;
-} ScriptObjectState;
-
-typedef struct ScriptVec {
-    int x;
-    int y;
-    int z;
-} ScriptVec;
-
-typedef struct ScriptMotion {
-    ScriptVec from;
-    short slot;
-    char kind;
-    u8 active : 1;
-} ScriptMotion;
 
 typedef void (*ScriptMotionFunction)(int time, int duration, ScriptMotion *motion,
     ScriptVec *target, ScriptVec *result);
@@ -46,13 +24,13 @@ int func_0201fbf8(ScriptObjectState *object, ScriptMotion *motion, ScriptVec *va
     int start;
 
     now = func_02020314();
-    target.x = (short)ScriptObject_ReadOperand(object, (object->pc->durationAndMode >> 20) & 15,
-        object->pc->xy & 0xffff) << 4;
-    target.y = (short)ScriptObject_ReadOperand(object, (object->pc->durationAndMode >> 20) & 15,
-        (object->pc->xy >> 16) & 0xffff) << 4;
-    target.z = (short)ScriptObject_ReadOperand(object, (object->pc->durationAndMode >> 20) & 15,
-        object->pc->z & 0xffff) << 4;
-    duration = (short)object->pc->durationAndMode;
+    target.x = (short)ScriptObject_ReadOperand(object, (object->motionCommand->durationAndMode >> 20) & 15,
+        object->motionCommand->xy & 0xffff) * 16;
+    target.y = (short)ScriptObject_ReadOperand(object, (object->motionCommand->durationAndMode >> 20) & 15,
+        (object->motionCommand->xy >> 16) & 0xffff) * 16;
+    target.z = (short)ScriptObject_ReadOperand(object, (object->motionCommand->durationAndMode >> 20) & 15,
+        object->motionCommand->z & 0xffff) * 16;
+    duration = (short)object->motionCommand->durationAndMode;
     if (duration == 0) {
         if (motion->active) {
             Script_FreeMotionSlot(motion->slot);
@@ -66,17 +44,17 @@ int func_0201fbf8(ScriptObjectState *object, ScriptMotion *motion, ScriptVec *va
         }
         motion->from = target;
         *value = target;
-        object->pc++;
+        object->motionCommand++;
         return 0;
     }
-    switch ((object->pc->durationAndMode >> 16) & 15) {
+    switch ((object->motionCommand->durationAndMode >> 16) & 15) {
     case 2:
         if (motion->active) {
             Script_FreeMotionSlot(motion->slot);
             motion->slot = -1;
             motion->active = 0;
         }
-        object->pc++;
+        object->motionCommand++;
         break;
     case 0:
         if (motion->active) {
@@ -97,7 +75,7 @@ int func_0201fbf8(ScriptObjectState *object, ScriptMotion *motion, ScriptVec *va
                 Script_FreeMotionSlot(motion->slot);
                 motion->slot = -1;
                 motion->active = 0;
-                object->pc++;
+                object->motionCommand++;
             } else {
                 data_0206997c[motion->kind](now - start, duration, motion, &target, &result);
                 *value = result;
@@ -112,7 +90,7 @@ int func_0201fbf8(ScriptObjectState *object, ScriptMotion *motion, ScriptVec *va
             motion->slot = func_0201ffa4(func_02020314());
             func_0201ff04(motion->slot, (int *)&object->pc, 1);
             motion->active = 1;
-            object->pc++;
+            object->motionCommand++;
         }
         break;
     }

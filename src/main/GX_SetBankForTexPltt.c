@@ -12,9 +12,6 @@ typedef unsigned short u16;
 #define BANK_F 0x20
 #define BANK_G 0x40
 
-#define REG_VRAMCNT_E (*(u8 *)0x04000244)
-#define REG_VRAMCNT_F (*(u8 *)0x04000245)
-#define REG_VRAMCNT_G (*(u8 *)0x04000246)
 /* Switched on for texture palettes, place is the bank's offset, 0 to 3. */
 #define TEX_PLTT_AT(place) (0x83 | (place) << 3)
 

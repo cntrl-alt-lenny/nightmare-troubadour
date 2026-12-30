@@ -4,10 +4,10 @@
 /* Stops at once when frames is 0, else fades out and drops the priority to 0. */
 void NNSi_SndPlayerStopSeq(SndSeqPlayer *player, int frames) {
     if (player == 0) {
-        goto noPlayer; /* the two gotos are needed for the match */
+        return;
     }
     if (player->status == SND_SEQPLAYER_STOPPED) {
-        goto alreadyStopped;
+        return;
     }
     if (frames == 0) {
         ForceStopSeq(player);
@@ -16,9 +16,4 @@ void NNSi_SndPlayerStopSeq(SndSeqPlayer *player, int frames) {
     NNSi_SndFaderSet(&player->fader, 0, frames);
     SetPlayerPriority(player, 0);
     player->status = SND_SEQPLAYER_FADING_OUT;
-    return;
-noPlayer:
-    return;
-alreadyStopped:
-    return;
 }

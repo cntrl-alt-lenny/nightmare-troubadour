@@ -1,9 +1,7 @@
+#include "game/cell_animation.h"
 #include "game/main_shared.h"
 
-typedef struct G2dBinaryFile G2dBinaryFile;
-
 extern void *func_0201bfc4(const char *path);
-extern int NNS_G2dGetUnpackedPaletteData(G2dBinaryFile *container, void **out);
 extern void func_02007320(void *p);
 extern void NNS_FndFreeToExpHeap(void *heap, void *block);
 

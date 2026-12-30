@@ -1,9 +1,9 @@
+#include <nitro/os_sync.h>
+#include <nitro/fs_inner.h>
 #include "game/file_system.h"
 
 extern int OS_DisableIrq(void);
-extern void OS_WakeupThread(OSThreadQueue *queue);
 extern int OS_RestoreIrq(int state);
-extern void FSi_ReleaseCommand(FsFile *file, int result);
 
 static inline int is_async(FSArchive *archive) {
     return (archive->flags & FS_ARCHIVE_ASYNC_WAIT) ? 1 : 0;
@@ -27,7 +27,7 @@ void func_0204dc48(FSArchive *archive, int result) {
 
         file->result = result;
         archive->flags &= ~FS_ARCHIVE_SYNC_WAIT;
-        OS_WakeupThread(&archive->syncQueue);
+        OS_WakeupThread(&archive->syncQueue.waiting);
         OS_RestoreIrq(irq);
     }
 }

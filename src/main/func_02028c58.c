@@ -1,5 +1,5 @@
+#include <nitro/mi.h>
 #include "game/card_text.h"
-#include "game/memory_clear.h"
 
 extern BOOL Wireless_HasActivity(void);
 extern void func_02028780(int visible);

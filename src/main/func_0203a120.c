@@ -7,7 +7,7 @@ typedef struct AnmObj {
     struct AnmObj *next;
     char pad14[5];
     u8 unk19;
-    u16 unk1A[1];
+    u16 unk1A[];
 } AnmObj;
 
 void func_0203a120(u32 *bits, AnmObj *obj) {
@@ -16,7 +16,7 @@ void func_0203a120(u32 *bits, AnmObj *obj) {
     while (obj != 0) {
         for (i = 0; i < obj->unk19; i++) {
             if (obj->unk1A[i] & 0x100) {
-                bits[i >> 5] |= 1 << (i & 0x1f);
+                bits[i >> 5] |= 1u << (i & 0x1f);
             }
         }
         obj = obj->next;

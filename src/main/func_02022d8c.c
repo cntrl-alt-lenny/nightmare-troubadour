@@ -1,41 +1,8 @@
-#include "game/memory_clear.h"
+#include "game/script_objects.h"
+#include <nitro/mi.h>
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct {
-    int x, y, z;
-} ScriptVec;
-typedef struct {
-    int unk0[26];
-} ScriptObjectState;
-typedef struct {
-    int unk0[7];
-    ScriptVec pos;
-    int flags;
-} ScriptMeshData;
-typedef struct {
-    ScriptVec from;
-    short slot;
-    signed char kind;
-    u8 active : 1;
-} ScriptMotion;
-typedef struct ScriptModel {
-    ScriptObjectState state;
-    ScriptMeshData mesh;
-    char pad94[0x24];
-    ScriptVec pos, rot, scale, alpha, shake, brightness;
-    ScriptMotion motions[6];
-    char pad160[6];
-    u16 active : 1;
-    u16 isMesh : 1;
-    u16 visible : 1;
-    u16 unk166_3 : 2;
-    u16 whiteDiffuse : 1;
-    u16 unk166_6 : 2;
-    u16 lightMask : 4;
-    u16 unk166_12 : 4;
-} ScriptModel;
-
 extern int func_020227e0(ScriptModel *model);
 
 int func_02022d8c(ScriptModel *model, const ScriptMeshData *mesh) {
@@ -56,8 +23,8 @@ int func_02022d8c(ScriptModel *model, const ScriptMeshData *mesh) {
     model->alpha.x = 0x1f0;
     model->alpha.y = 0;
     model->alpha.z = 0;
-    model->visible = 1;
     model->isMesh = 1;
+    model->visible = 1;
     model->active = 1;
     model->whiteDiffuse = 0;
     model->lightMask = 15;

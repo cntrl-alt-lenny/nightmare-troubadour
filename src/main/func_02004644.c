@@ -1,5 +1,6 @@
 typedef unsigned int u32;
 
+/* ARM gives zero for a shift of 32. Guards and 64-bit shifts both enlarge this loop. */
 static inline u32 readword(const void *src) {
     u32 a = (u32)src;
     u32 shift = (a & 3) * 8;

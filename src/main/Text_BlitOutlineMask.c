@@ -1,7 +1,7 @@
 #include "game/glyph_tiles.h"
-typedef unsigned int u32;
 
-static inline u32 readword(u32 src) {
+/* ARM gives zero for a shift of 32. Guards and 64-bit shifts both enlarge this loop. */
+static inline u32 readword(const u8 *src) {
     u32 a = (u32)src;
     u32 shift = (a & 3) * 8;
     const u32 *p = (const u32 *)(a & ~3);
@@ -21,16 +21,18 @@ static inline u32 mask(u32 x) {
 }
 
 /* Extend the glyph mask into neighbouring pixels for the outline. */
-void Text_BlitOutlineMask(u32 src, int x, int y, int size, int tilesPerRow,
+/* Indexing adjacent tiles separately changes the loop. The row offsets span whole tiles. */
+void Text_BlitOutlineMask(const u8 *glyph, int x, int y, int size, int tilesPerRow,
         GlyphTile4 *dst, int rowBytes) {
+    u32 src = (u32)glyph;
     int row;
     int offset = x & 7;
     int shift = offset * 4;
 
     if (size + 2 + offset > 16) {
         for (row = 0; row < size; row++) {
-            u32 a = pixels(readword(src));
-            u32 b = pixels(readword(src + 4)) & (0xffffffffU >> (32 - (size - 8) * 4));
+            u32 a = pixels(readword((const u8 *)src));
+            u32 b = pixels(readword((const u8 *)(src + 4))) & (0xffffffffU >> (32 - (size - 8) * 4));
 
             b = b | ((a >> 28) | (a >> 24) | (b << 4) | (b << 8));
             a = a | ((a << 4) | (a << 8));
@@ -52,8 +54,8 @@ void Text_BlitOutlineMask(u32 src, int x, int y, int size, int tilesPerRow,
         }
     } else {
         for (row = 0; row < size; row++) {
-            u32 a = pixels(readword(src));
-            u32 b = pixels(readword(src + 4)) & (0xffffffffU >> (32 - (size - 8) * 4));
+            u32 a = pixels(readword((const u8 *)src));
+            u32 b = pixels(readword((const u8 *)(src + 4))) & (0xffffffffU >> (32 - (size - 8) * 4));
 
             b = b | ((a >> 28) | (a >> 24) | (b << 4) | (b << 8));
             a = a | ((a << 4) | (a << 8));

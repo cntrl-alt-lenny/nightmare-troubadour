@@ -1,3 +1,4 @@
+#include <nitro/fs.h>
 #include <nnsys/fnd_heap.h>
 #include "game/main_shared.h"
 
@@ -10,10 +11,9 @@ typedef struct {
 
 extern const char *data_02060954[5][2];
 extern const char data_02067c78[];
-extern void *data_02093dc8[9][2];
+#include "game/text.h"
 
 extern void func_02005be4(void);
-extern void FS_InitFile(void *file);
 extern int OS_SPrintf(char *dst, const char *format, ...);
 extern int FS_OpenFile(void *file, const char *name);
 extern void func_02007564(void *block, int group);

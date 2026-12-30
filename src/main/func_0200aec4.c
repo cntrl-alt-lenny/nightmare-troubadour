@@ -1,59 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    int m[12];
-} Matrix43;
-
-typedef struct Object3dView {
-    Matrix43 position;
-    Matrix43 direction;
-    char pad60[0x48];
-    int enabled;
-    char padac[4];
-    void (*update)(struct Object3dView *view);
-} Object3dView;
-
-typedef struct {
-    int x;
-    int y;
-    int z;
-    u16 rotationX;
-    u16 rotationY;
-    u16 rotationZ;
-    u16 pad12;
-    int scaleX;
-    int scaleY;
-} Transform;
-
-typedef struct Object3d {
-    char pad0[0x30];
-    Transform transform;
-    char pad4c[0x10];
-    void (*draw)(struct Object3d *object, int unk1);
-    char pad60[8];
-    u32 used : 1;
-    u32 uploading : 1;
-    u32 ready : 1;
-    u32 unk68_3 : 7;
-    u32 rotateXFirst : 1;
-    u32 unk68_11 : 21;
-    char pad6c[0x14];
-    u32 unk80_0 : 21;
-    u32 view : 4;
-    u32 unk80_25 : 7;
-    void *nodeAnimation;
-    int nodeAnimationOn : 1;
-    int unk88_1 : 31;
-    char pad8c[0xcd8];
-    struct Object3d *parent;
-} Object3d;
-
-#define REG_MTX_MODE (*(volatile u32 *)0x4000440)
-#define REG_MTX_IDENTITY (*(volatile u32 *)0x4000454)
-
-extern Object3d data_02117d28[0x80];
-
+#include "game/object3d.h"
 extern Object3dView *Object3d_GetView(int index);
 extern void func_0200a1c0(void);
 extern void Object3d_CopyMatrix(Matrix43 *src, Matrix43 *dst);
@@ -70,7 +15,7 @@ void func_0200aec4(void) {
     int viewIndex, i;
     Object3dView *view;
     Object3d *object;
-    Transform *transform;
+    ObjectTransform *transform;
     Matrix43 position, direction, temp, viewPosition, viewDirection;
 
     Object3d_GetView(0);
@@ -138,7 +83,7 @@ void func_0200aec4(void) {
                         Object3d_MultiplyMatrices(&position, &temp, &position);
                     }
                     if (object->nodeAnimation) {
-                        if (object->nodeAnimationOn) {
+                        if (object->nodeState.on) {
                             func_0200ca78(object, 0, position, direction);
                         }
                     } else {

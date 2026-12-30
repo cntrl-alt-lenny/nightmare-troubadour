@@ -1,3 +1,4 @@
+#include <nitro/os_sync.h>
 typedef unsigned short u16;
 
 typedef struct Archive Archive;
@@ -16,7 +17,6 @@ typedef struct TableCursor {
 } TableCursor;
 
 extern int OS_DisableIrq(void);
-extern void OS_SleepThread(u16 *queue);
 extern int OS_RestoreIrq(int state);
 
 static inline int is_waiting(Archive *archive) {

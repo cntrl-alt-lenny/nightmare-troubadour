@@ -12,13 +12,14 @@ extern TextSettings gTextSettings;
 
 #define TEXT_SPACE_WIDTH 0x01000000
 
+extern char *data_02093dc8[9][2];
+
 typedef void (*DrawGlyph)(TextState *text, int code, char *tiles, int x, int y, int size);
 extern void Text_Layout(TextState *text, const char *string, char *tiles, int x, int y, int size,
     DrawGlyph draw);
 extern void Text_SetPadding(TextState *text, u32 right, u32 bottom);
 extern void Text_SetSpaceWidth(TextState *text, int width);
 extern void Text_DrawGlyph(TextState *text, int code, char *tiles, int x, int y, int size);
-/* The empty callback ignores its third argument, which the library declares as a word. */
 extern void Text_SkipGlyph(TextState *text, int code, char *tiles, int x, int y, int size);
 
 extern void func_02003570(TextState *text, int code, char *tiles, int x, int y,
@@ -33,4 +34,8 @@ extern void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles,
 extern void func_02001ec0(TextState *ctx, const char *text, char *tiles, int x, int y,
     int size, DrawGlyph draw);
 
+void func_02002c5c(TextState *text, int code, char *tiles, int x, int y, int size);
+void func_02002cb8(TextState *text, int code, char *tiles, int x, int y, int size);
+void func_02002e58(TextState *text, int code, char *tiles, int x, int y, int size);
+void func_02003160(TextState *text, int code, char *tiles, int x, int y, int size);
 #endif /* GAME_TEXT_H_ */

@@ -1,3 +1,6 @@
+#include "game/scene2d.h"
+#include "game/object3d.h"
+#include "game/dma.h"
 #include "game/model_lookup.h"
 #include "game/model_resources.h"
 
@@ -6,13 +9,13 @@ typedef unsigned int u32;
 
 void G3d_ResetDrawingState(void)
 {
-    while (*(volatile u32 *)0x04000600 & 0x08000000) {
+    while (REG_GXSTAT & 0x08000000) {
     }
-    *(volatile u32 *)0x04000600 |= 0x8000;
-    *(volatile u16 *)0x04000060 |= 0x2000;
-    *(volatile u16 *)0x04000060 |= 0x1000;
+    REG_GXSTAT |= 0x8000;
+    REG_DISP3DCNT |= 0x2000;
+    REG_DISP3DCNT |= 0x1000;
     G3d_ResetMatrixStacks();
-    *(volatile u32 *)0x040004a4 = 0x1f0080;
-    *(volatile u32 *)0x040004a8 = 0;
-    *(volatile u32 *)0x040004ac = 0;
+    REG_POLYGON_ATTR = 0x1f0080;
+    REG_TEXIMAGE_PARAM = 0;
+    REG_PLTT_BASE = 0;
 }

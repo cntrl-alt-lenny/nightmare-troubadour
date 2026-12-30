@@ -1,17 +1,9 @@
+#include "game/scene2d.h"
+#include "game/object3d.h"
 typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 
-typedef struct {
-    int active;
-    int value;
-    s16 start;
-    s16 end;
-    s16 duration;
-    s16 elapsed;
-} FadeState;
-
-extern FadeState data_02117c7c;
 extern float func_0205f8bc(int x);
 extern float func_0205f404(float a, float b);
 extern float func_0205f904(float a, float b);
@@ -37,5 +29,5 @@ void func_0200a1c0(void) {
         ratio = func_0205f404(func_0205f8bc(fade->elapsed), func_0205f8bc(duration));
         fade->value = start + func_0205f840(func_0205f904(ratio, func_0205f8bc(fade->end - start)));
     }
-    G2x_SetPlaneBrightness((volatile u16 *)0x4000050, 3, fade->value);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 3, fade->value);
 }

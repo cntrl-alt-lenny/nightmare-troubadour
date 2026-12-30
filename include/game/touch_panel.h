@@ -5,7 +5,10 @@
 #include "game/touch_calibration.h"
 
 typedef struct TouchSample {
-    short x, y;              /* as read, or in pixels once calibrated */
+    union {
+        struct { unsigned short x, y; };   /* raw readings and final screen coordinates */
+        struct { short pixelX, pixelY; };  /* calibration may go negative before clipping */
+    };
     unsigned short touch;    /* nonzero while the stylus is down */
     unsigned short validity; /* 0: both coordinates can be used */
 } TouchSample;

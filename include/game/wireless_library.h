@@ -108,15 +108,25 @@ typedef struct {
     unsigned short mpReceiveSize; /* 0x3e: from one console */
     unsigned char unk40[6];
     unsigned short receivedSize; /* 0x46: bytes invalidated by func_02052d48 */
-    char unk48[0x74];
+    char unk48[8];
+    void *unk50;
+    char pad54[0x32];
+    unsigned short unk86;
+    char pad88[0x34];
     unsigned short linkLevel;   /* 0xbc */
-    char unkbe[0x3a];
+    char unkbe[4];
+    unsigned short unkc2;
+    char padc4[0x34];
     unsigned short maxChildren; /* 0xf8 (guess): packets the parent makes room for */
-    unsigned char unkfa[0x88];
+    unsigned char unkfa[0x84];
+    unsigned short unk17e;
+    unsigned short unk180;
     unsigned short childAids;   /* 0x182: the children connected to this parent */
-    unsigned char unk184[4];
+    unsigned short ownAid, unk186;
     unsigned short isChild;     /* 0x188 (guess): 0 on the parent; may be a child's own aid */
-    unsigned char unk18a[0x676];
+    unsigned char unk18a[4];
+    unsigned short unk18e;
+    unsigned char pad190[0x670];
 } WmStatus;                     /* 0x800 bytes */
 
 typedef struct {
@@ -131,7 +141,7 @@ typedef struct {
     WmCallback callbacks[WM_COMMAND_COUNT]; /* 0x18: by command */
     WmCallback indicationCallback; /* 0xbc */
     WmCallback portCallbacks[WM_PORT_COUNT]; /* 0xc0 */
-    int portArgs[WM_PORT_COUNT]; /* 0x100 */
+    void *portArgs[WM_PORT_COUNT]; /* 0x100 */
     char unk140[0xc];
     unsigned int unk14c;
     unsigned short aid;         /* 0x150: this console's */
@@ -153,16 +163,16 @@ int WM_Initialize(void *work, WmCallback callback, int dma);
 int WM_Reset(WmCallback callback);
 int WM_End(WmCallback callback);
 int WM_SetIndCallback(WmCallback callback);
-int func_020539a0(int port, WmCallback callback, int arg);
+int func_020539a0(int port, WmCallback callback, void *arg);
 int WM_SetParentParameter(WmCallback callback, WmParentParameter *parameter);
-int WMi_StartParentEx(void *callback, int option);
+int WMi_StartParentEx(WmCallback callback, int option);
 int WM_SetGameInfo(WmCallback callback, void *info, unsigned int size, int gameGroup,
     unsigned short groupId, unsigned char flags);
 int WM_StartScan(WmCallback callback, WmScanParameter *parameter);
 int WM_Disconnect(WmCallback callback, unsigned int aid);
 
 int WM_EndMP(WmCallback callback);
-int WM_SetMPDataToPortEx(WmCallback callback, void *arg, void *data, unsigned int size,
+int WM_SetMPDataToPortEx(WmCallback callback, void *arg, void *data, int size,
     unsigned short aids, unsigned short port, unsigned short priority);
 
 #endif /* GAME_WIRELESS_LIBRARY_H_ */

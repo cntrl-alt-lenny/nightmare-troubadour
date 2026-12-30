@@ -1,16 +1,15 @@
+#include <nitro/io.h>
+#include <nitro/mi.h>
 #include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
 
 #define QUEUE_LENGTH 32
-#define REG_IME (*(volatile u16 *)0x04000208)
 
 extern u16 gWirelessReceivedData[0x200];
 extern u16 gWirelessReceiveSizes[QUEUE_LENGTH];
 extern OSMutex gWirelessReceiveMutex;
 extern u32 gWirelessReceiveHead;
 extern u32 gWirelessReceiveTail;
-
-extern void MIi_CpuCopy16(const void *src, void *dst, int size);
 
 static inline u16 DisableInterrupts(void) {
     u16 old = REG_IME;

@@ -6,40 +6,82 @@
 
 struct SoundStreamPlayer;
 
+typedef struct SoundBlock SoundBlock;
+
 typedef struct SoundLoadRequest {
     int unk0;
     int id;           /* 0x04: 0: free */
     unsigned int unk08;
     int unkc;
-    char unk10[0x4c];
+    SoundBlock *unk10;
+    SoundBlock *unk14;
+    unsigned int unk18[8];
+    SoundBlock *unk38[8];
+    unsigned char unk58;
+    unsigned char unk59;
+    signed char unk5a;
+    signed char unk5b;
 } SoundLoadRequest;                 /* 0x5c bytes */
 
-typedef struct { int x, y; } SoundPosition;
-typedef struct SoundEntry SoundEntry;
-struct SoundEntry {
-    SoundLoadRequest *unk00;
-    union { struct SoundStreamPlayer *stream; SndHandle handle; };
-    WaveChannel *unk8;
-    char unk0c[0xe];
-    unsigned short speed;                   /* 0x1a (guess) */
-    char unk1c[0xb];
-    signed char unk27;
-    char unk28[4];
-    unsigned char unk2c;
-    char unk2d[0x3];
-    unsigned char unk30[4];
-    unsigned int id;                        /* 0x34 */
-    int unk38;
-    int options;                            /* 0x3c: the flags it was started with */
-    SoundRamp unk40;
+typedef struct SoundParams {
+    void *unk0;
+    SoundRamp unk4;
+    short unk10;
+    unsigned short unk12;
+    unsigned short unk14;
+    unsigned short unk16;
+    unsigned char unk18;
+    unsigned char unk19;
+    unsigned char unk1a;
+    signed char unk1b;
+    unsigned char unk1c;
+    unsigned char unk1d;
+    unsigned char unk1e;
+    unsigned char unk1f;
+    signed char unk20;
+    unsigned char unk21;
+    unsigned char unk22;
+    unsigned char unk23;
+    unsigned char unk24;
+    char pad25[3];
+} SoundParams;
+
+typedef struct StreamHandle {
+    struct SoundStreamPlayer *player;
+} StreamHandle;
+
+/* The loop in func_0202efdc advances through 26 entries at 0x58 bytes each. */
+typedef struct SoundEntry {
+    SoundLoadRequest *unk0;
     union {
-        struct { int x, y; };
-        unsigned short unk4c;
-        SoundPosition position;         /* 0x4c */
+        SndHandle handle;
+        StreamHandle streamHandle;
+        struct SoundStreamPlayer *stream;
+        void *owner;
     };
-    char unk54[0x6];
-    unsigned short unk5a;
-    char unk5c[0x1c];
-};                                          /* 0x78 bytes */
+    WaveChannel *unk8;
+    SoundParams unkc;
+    unsigned int id;           /* 0x34 */
+    int unk38;
+    int options;
+    SoundRamp unk40;
+    unsigned short unk4c;
+    signed char unk4e;
+    char pad4f;
+    signed char unk50, unk51, unk52, unk53;
+    char unk54;
+    char pad55[3];
+} SoundEntry;
+
+typedef struct {
+    unsigned char unk0, unk1;
+    unsigned short unk2, unk4;
+    unsigned char unk6, unk7;
+} Unk021ab734;
+
+extern SoundEntry data_021ab8f4[26];
+extern SoundEntry *data_021ab760[];
+extern SoundEntry *data_021ab73c, *data_021ab740;
+extern Unk021ab734 *data_021ab734;
 
 #endif

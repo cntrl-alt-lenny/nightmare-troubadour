@@ -1,17 +1,15 @@
+#include "game/cell_animation.h"
 #include "game/main_shared.h"
 
-typedef struct G2dBinaryFile G2dBinaryFile;
-
 extern void *func_0201bfc4(const char *path);
-extern int G2d_UnpackPictureBlock(G2dBinaryFile *container, void **out);
 extern void func_02007320(void *p);
 extern void NNS_FndFreeToExpHeap(void *heap, void *block);
 
-void *func_0201be98(void **colours, const char *path) {
+void *func_0201be98(void **picture, const char *path) {
     void *file = func_0201bfc4(path);
 
     if (file != 0) {
-        if (G2d_UnpackPictureBlock(file, colours) != 0) {
+        if (G2d_UnpackPictureBlock(file, picture) != 0) {
             return file;
         }
         func_02007320(file);

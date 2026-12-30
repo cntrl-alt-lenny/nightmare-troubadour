@@ -1,3 +1,4 @@
+#include <nitro/gx_load.h>
 #include <nitro/g2.h>
 
 typedef unsigned short u16;
@@ -7,7 +8,6 @@ typedef struct TextState TextState;
 extern u16 data_02060934[];
 extern TextState data_02093df0;
 
-extern void GX_LoadBGPltt(void *src, int offset, unsigned int size);
 extern void GXS_LoadBGPltt(const void *src, unsigned int offset, unsigned int size);
 extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 extern char *GameText_Get(int id);

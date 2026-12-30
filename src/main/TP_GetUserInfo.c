@@ -1,8 +1,9 @@
+#include <nitro/shared_work.h>
 #include "game/console_settings.h"
 #include "game/touch_panel.h"
 
 int TP_GetUserInfo(TouchCalibration *out) {
-    ConsoleSettings *hdr = (ConsoleSettings *)0x027ffc80;
+    ConsoleSettings *hdr = (ConsoleSettings *)CONSOLE_SETTINGS_ADDRESS;
     unsigned short rawX1 = hdr->rawX1;
     unsigned short rawY1 = hdr->rawY1;
     unsigned char screenX1 = hdr->screenX1;

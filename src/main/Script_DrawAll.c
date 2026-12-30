@@ -1,33 +1,10 @@
-typedef struct ScriptLightSet ScriptLightSet;
-typedef struct ScriptSprite ScriptSprite;
-typedef struct ScriptEffect ScriptEffect;
-
-typedef struct {
-    int type;
-    void *object;
-    int unk8;
-} ScriptEntry;
-
-typedef struct {
-    unsigned int paused : 1;
-    void *commands;
-    int pad8[3];
-    int count;
-    ScriptEntry entries[128];
-} Script;
-
-typedef struct {
-    int unk0;
-    int current;
-    int pad8[3];
-    Script slots[8];
-} ScriptPlayer;
+#include "game/script_objects.h"
 
 extern void G3d_ResetDrawingState(void);
-extern int func_02020c50(void *camera);
+extern int func_02020c50(ScriptCamera *camera);
 extern int func_020217b8(ScriptLightSet *set);
-extern int func_02022f48(void *model);
-extern int func_02024664(void *background);
+extern int func_02022f48(ScriptModel *model);
+extern int func_02024664(ScriptBackground *background);
 extern int func_0202561c(ScriptSprite *sprite);
 extern int Script_ApplyEffect(ScriptEffect *effect);
 extern int Script_SendSpriteLists(void);

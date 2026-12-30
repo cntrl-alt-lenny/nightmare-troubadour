@@ -19,6 +19,7 @@ static inline int ToUpper(int c) {
     return (c < 0 || c >= 128) ? c : gUpperCaseTable[c];
 }
 
+/* The caller must supply base 0 or 2 to 36 and a positive limit. */
 u64 __strtoull(int base, int limit, CharSource read, void *context, int *consumed, int *negative,
     int *overflow) {
     int state = 1;
@@ -26,6 +27,7 @@ u64 __strtoull(int base, int limit, CharSource read, void *context, int *consume
     int spaces = 0;
     u64 value = 0;
     u64 cutoff = 0;
+    /* Initialising c for invalid input changes the code. The caller must meet the limits above. */
     int c;
 
     *negative = *overflow = 0;

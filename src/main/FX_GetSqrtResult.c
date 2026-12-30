@@ -1,8 +1,9 @@
+#include <nitro/io.h>
 #include "game/runtime_math.h"
 
 int FX_GetSqrtResult(void) {
-    while (*(volatile unsigned short *)0x040002b0 & 0x8000) {
+    while (REG_SQRTCNT & 0x8000) {
         ;
     }
-    return (*(volatile unsigned int *)0x040002b4 + 0x200) >> 10;
+    return (REG_SQRT_RESULT + 0x200) >> 10;
 }

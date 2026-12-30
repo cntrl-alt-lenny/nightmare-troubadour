@@ -1,29 +1,7 @@
+#include "game/library_objects.h"
 typedef unsigned char u8;
 
-typedef struct {
-    void *head;
-    void *tail;
-    unsigned short count;
-    unsigned short offset;
-} NNSFndList;
-
-typedef struct SndArcStrmPlayer {
-    u8 pad0[0x5c];
-    u8 file[0xb0];
-    int active : 1;
-    int playing : 1;
-    int startRequested : 1;
-    u8 pad110[0xc];
-    int channelRefs;
-} SndArcStrmPlayer;
-
-typedef struct {
-    u8 pad0[0x4ac];
-    NNSFndList unk4AC;
-} StreamWork;
-
-extern NNSFndList data_021b2790;
-extern StreamWork *data_021b22d4;
+extern FndList data_021b2790;
 
 extern void func_02041d20(SndArcStrmPlayer *player);
 extern int FS_CloseFile(void *arg);

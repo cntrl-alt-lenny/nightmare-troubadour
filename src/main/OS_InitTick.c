@@ -1,3 +1,4 @@
+#include <nitro/io.h>
 #include "game/alarm_ops.h"
 #include "game/system_start.h"
 #include "game/tick_count.h"
@@ -13,17 +14,12 @@ static inline void setup_timer(volatile unsigned short *control,
 
 /* Reserve timer zero once and count its overflows by interrupt. */
 void OS_InitTick(void) {
-    unsigned int counter;
-
     if (gOSi_IsTickInitialised == 0) {
         gOSi_IsTickInitialised = 1;
         Os_ReserveTimer(0);
-        /* Keep the address in an integer so both stores use the same base. */
-        counter = (unsigned int)&gOsTickOverflows;
-        *(unsigned int *)counter = 0;
-        *(unsigned int *)(counter + sizeof(unsigned int)) = 0;
-        setup_timer((volatile unsigned short *)0x04000102,
-                    (volatile unsigned short *)0x04000100);
+        gOsTickOverflows = 0;
+        setup_timer(&REG_TM0CNT_H,
+                    &REG_TM0CNT_L);
         OS_SetIrqFunction(8, OSi_CountUpTick);
         OS_EnableIrqMask(8);
         gOsTickResetPending = 0;

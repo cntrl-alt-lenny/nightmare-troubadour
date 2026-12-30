@@ -1,135 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    int frameCount;
-} NodeAnimation;
-
-typedef struct {
-    int on : 1;
-    int forward : 1;
-    int backward : 1;
-    int stepForward : 1;
-    int stepBackward : 1;
-    int loop : 1;
-    int frame : 16;
-    int done : 1;
-} NodeState;
-
-typedef struct {
-    u32 count;
-    char pad4[8];
-    u16 *durations;
-} MatrixCurve;
-
-typedef struct {
-    int unk0;
-    char pad4[4];
-    MatrixCurve **curves;
-} MatrixTrack;
-
-typedef struct {
-    u32 count;
-    MatrixTrack **tracks;
-} MatrixTracks;
-
-typedef struct {
-    short tick;
-    short index;
-} StateValue;
-
-typedef struct {
-    NodeState flags;
-    StateValue values[5];
-} MatrixState;
-
-typedef struct {
-    u16 count;
-    u16 duration;
-} ColourCurve;
-
-typedef struct {
-    int unk0;
-    char pad4[8];
-    ColourCurve **curves;
-} ColourTrack;
-
-typedef struct {
-    u32 count;
-    ColourTrack **tracks;
-} ColourTracks;
-
-typedef struct {
-    int index : 10;
-    int frame : 10;
-} ColourValue;
-
-typedef struct {
-    int on : 1;
-    int forward : 1;
-    int backward : 1;
-    int stepForward : 1;
-    int stepBackward : 1;
-    int loop : 1;
-    int done : 1;
-} StateFlags;
-
-typedef struct {
-    StateFlags flags;
-    ColourValue values[13];
-} ColourState;
-
-typedef struct {
-    u16 count;
-    u16 duration;
-    char pad4[8];
-    u16 *starts;
-} TextureCurve;
-
-typedef struct {
-    char pad0[4];
-    TextureCurve curve;
-} TextureTrack;
-
-typedef struct {
-    u32 count;
-    TextureTrack **tracks;
-} TextureTracks;
-
-typedef struct {
-    int index : 10;
-    int previous : 10;
-    int tick : 10;
-} FramePosition;
-
-typedef struct {
-    StateFlags flags;
-    FramePosition pos;
-} FrameState;
-
-typedef struct Object3d {
-    char pad0[0x68];
-    u32 used : 1;
-    u32 uploading : 1;
-    u32 ready : 1;
-    u32 unk68_3 : 1;
-    u32 unk68_4 : 28;
-    char pad6c[0x18];
-    NodeAnimation *nodeAnimation;
-    NodeState nodeState;
-    MatrixTracks *matrixTracks;
-    MatrixState matrixStates[32];
-    ColourTracks *colourTracks;
-    ColourState colourStates[32];
-    TextureTracks *textureTracks;
-    int unka98;
-    FrameState textureStates[32];
-    char padb9c[0x1c8];
-    struct Object3d *parent;
-} Object3d;
-
-extern Object3d data_02117d28[0x80];
-
+#include "game/object3d.h"
 extern void func_0200bd58(Object3d *object);
 extern int func_0200a4f0(Object3d *o, u32 mode, int val, int flag);
 extern int func_0200a750(Object3d *object, u32 mode, u32 val, int flag);
@@ -194,7 +63,7 @@ void func_0200b2dc(void) {
                 ColourTrack *track = object->colourTracks->tracks[j];
                 ColourState *state = &object->colourStates[j];
 
-                if (track && track->unk0 && !state->flags.done) {
+                if (track && track->active && !state->flags.done) {
                     for (k = 0; k < 13; k++) {
                         ColourCurve *curve = track->curves[k];
                         ColourValue *value = &state->values[k];
@@ -248,7 +117,7 @@ void func_0200b2dc(void) {
             for (j = 0; j < object->matrixTracks->count; j++) {
                 MatrixState *state = &object->matrixStates[j];
 
-                if (tracks[j] && tracks[j]->unk0 && !state->flags.done && state->flags.on) {
+                if (tracks[j] && tracks[j]->active && !state->flags.done && state->flags.on) {
                     for (k = 0; k < 5; k++) {
                         if (state->flags.forward || state->flags.stepForward) {
                             short tick = state->values[k].tick;

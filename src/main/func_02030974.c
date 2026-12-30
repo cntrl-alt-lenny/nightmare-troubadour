@@ -1,3 +1,4 @@
+#include <nnsys/snd_arc_info.h>
 typedef struct {
     unsigned int unk0;
     unsigned short unk4[4];
@@ -11,8 +12,6 @@ typedef struct {
 typedef struct SndBank SndBank;
 typedef struct SndWaveArc SndWaveArc;
 
-extern SndArcBankInfo *NNS_SndArcGetBankInfo(int bankNo);
-extern SndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(int waveArcNo);
 extern void *NNS_SndArcGetFileAddress(unsigned int id);
 extern void SND_AssignWaveArc(SndBank *bank, int slot, SndWaveArc *waveArc);
 

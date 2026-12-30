@@ -15,7 +15,7 @@ typedef struct {
 typedef struct {
     char pad0[8];
     unsigned int unk8;
-    ArcFile unkc[1];
+    ArcFile unkc[];
 } ArcFat;
 
 typedef struct {
@@ -25,7 +25,7 @@ typedef struct {
 
 extern WaveArcEntry *data_021ab71c;
 extern int func_020314e4(int *romBase, unsigned int id, char *dst, unsigned int size, int offset);
-extern int func_0202f708(int *romBase, unsigned int source, char *dst, unsigned int size);
+extern int func_0202f708(int *romBase, int source, void *dst, int size);
 
 int func_02031418(int *romBase, unsigned int id, char *dst, unsigned int size, int offset,
         int fileOffset) {

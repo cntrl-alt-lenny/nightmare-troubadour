@@ -1,9 +1,6 @@
-typedef struct StreamPlayer {
-    unsigned char pad0[0xc4];
-} StreamPlayer;
+#include "game/sound.h"
+extern SoundStreamPlayer data_021ad2a4[];
 
-extern StreamPlayer data_021ad2a4[];
-
-StreamPlayer *func_0203169c(int idx) {
+SoundStreamPlayer *func_0203169c(int idx) {
     return &data_021ad2a4[idx];
 }

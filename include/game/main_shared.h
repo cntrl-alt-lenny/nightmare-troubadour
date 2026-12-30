@@ -53,46 +53,85 @@ typedef struct DeckRecord {
     };
 } DeckRecord;                       /* 0x100 bytes */
 
+/* The current entry at data_02096fb0 + 0x3c0, also copied by func_020138e4.
+ * The two five-bit values are read as signed in the scene tests. */
 typedef struct Main_020192dc {
-    int unk0;
-    int unk4;
-    u8 pad8[8];
+    int unk0, unk4;
+    u32 unk8_0 : 4, : 28;
+    int unkc;
     union {
-        unsigned char unk10;
-        struct {
-            u32 : 24;
-            unsigned int unk10_24 : 6;
-        };
+        u8 unk10;
+        struct { u32 unk10_0 : 8, unk10_8 : 16, unk10_24 : 6, : 2; };
     };
-    u16 unk14;
-    u16 unk16;
-    unsigned int unk18_0 : 1;
-    unsigned int unk18_1 : 1;
-    unsigned int unk18_2 : 5;
-    unsigned int unk18_7 : 5;
-    unsigned int unk18_12 : 20;
+    u16 unk14, unk16;
+    union {
+        struct { u32 unk18_0 : 1, unk18_1 : 1, unk18_2 : 5, unk18_7 : 5, : 20; };
+        struct { s32 : 2, signed2 : 5, signed7 : 5, : 20; };
+    };
 } Main_020192dc;                    /* 0x1c bytes */
 
 typedef struct PaletteProxy {
     int unk0[5];
 } PaletteProxy;                     /* 0x14 bytes */
 
+/* func_02019240 clears the whole state and sets unkc in all 40 entries. */
+typedef struct {
+    u32 unk0_0 : 4, : 28;
+    int unk4, unk8;
+    short unkc;
+    u16 unke;
+    u32 unk10_0 : 1, unk10_1 : 8, : 23;
+    u8 unk14[4];
+} MainEntry;                        /* 0x18 bytes */
+
+typedef struct {
+    u32 unk0_0 : 1, unk0_1 : 1, unk0_2 : 6, : 24;
+} MainFlags;
+
 typedef struct Main_02019a88 {
-    u8 pad0[0x488];
-    u32 unk488_0 : 2;
-    u32 unk488_2 : 4;
-    u32 unk488_6 : 26;
-    u8 pad48C[8];
-    u32 unk494_0 : 7;
-    u32 unk494_7 : 1;
-    u32 : 11;
-    u32 unk494_19 : 1;
-    u32 : 2;
-    u32 unk494_22 : 1;
-    u32 unk494_23 : 9;
-    u8 pad498[0x14];
-    int unk4ac;
-} Main_02019a88;                    /* 0x4b0 bytes */
+    MainEntry entries[40];
+    Main_020192dc unk3c0;
+    MainFlags unk3dc[37];           /* counted by func_02019840 */
+    u8 pad470[0xc];
+    union {
+        struct { u32 unk47c_0 : 4, unk47c_4 : 8, unk47c_12 : 4, : 16; };
+        struct { u16 pad47c; u8 unk47e, pad47f; };
+    };
+    union {
+        u32 word480;
+        struct { u16 unk480; s8 unk482, pad483; };
+        struct { u32 unk480_0 : 16, : 8, unk480_24 : 1, : 7; };
+    };
+    u32 unk484;
+    union {
+        u32 unk488;
+        struct { u32 unk488_0 : 1, unk488_1 : 1, unk488_2 : 4, : 26; };
+    };
+    u32 unk48c;
+    union {
+        u32 unk490;
+        struct {
+            u32 unk490_0 : 1, unk490_1 : 1, unk490_2 : 1, unk490_3 : 1;
+            u32 unk490_4 : 1, unk490_5 : 1, unk490_6 : 1, unk490_7 : 1, : 24;
+        };
+    };
+    union {
+        u32 unk494;
+        struct {
+            u32 unk494_0 : 1, unk494_1 : 1, unk494_2 : 1, unk494_3 : 1;
+            u32 unk494_4 : 1, unk494_5 : 1, unk494_6 : 1, unk494_7 : 1;
+            u32 unk494_8 : 1, unk494_9 : 1, unk494_10 : 1, unk494_11 : 1;
+            u32 unk494_12 : 1, unk494_13 : 1, unk494_14 : 2, unk494_16 : 1, : 1;
+            u32 unk494_18 : 1, unk494_19 : 1, unk494_20 : 2, unk494_22 : 1, unk494_23 : 1, : 8;
+        };
+    };
+    u32 pad498;
+    int unk49c, unk4a0, unk4a4, unk4a8, unk4ac, unk4b0;
+    u32 unk4b4, unk4b8;
+    int unk4bc;
+} Main_02019a88;                    /* 0x4c0 bytes */
+
+extern Main_02019a88 data_02096fb0;
 
 /* data_0206c0e0 */
 typedef struct Main_0206c0e0 {
@@ -121,5 +160,60 @@ extern Main_0206c0e0 data_0206c0e0[];
 extern Main_02094c60 data_02094c60;
 extern HeapInfo data_02096f64;
 extern Main_0201c010 data_ov014_0225fca4[];
+
+typedef struct {
+    u16 unk0, unk2, unk4, unk6;
+    char pad8[2];
+    u16 unka, unkC, unke;
+    char pad10[2];
+    u16 unk12, unk14, unk16, unk18;
+    char pad1a[2];
+} UnkStruct_0206130c; /* 0x1c */
+
+typedef struct {
+    char pad0[4];
+    u8 unk4[12];
+} UnkStruct_02060d1c;
+
+extern UnkStruct_0206130c data_0206130c[];
+extern UnkStruct_02060d1c data_02060d1c[];
+
+typedef struct {
+    int unk0, unk4;
+} UnkOffsets_021ab294;
+
+typedef struct {
+    UnkOffsets_021ab294 *unk0;
+    char *unk4, *unk8;
+} UnkStruct_021ab294;
+
+extern UnkStruct_021ab294 *data_021ab294;
+
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+} UnkStruct_0206176c_14;
+
+typedef struct {
+    u16 unk0[5];
+    u16 unka[5];
+    UnkStruct_0206176c_14 unk14[3];
+} UnkStruct_0206176c;
+
+typedef struct {
+    unsigned int unk0 : 16;
+    unsigned int unk2 : 16;
+} UnkStruct_02018270;
+
+typedef struct {
+    u8 unk0[0x10];
+    u8 unk10[0x10];
+    char pad20[0x20];
+    u8 unk40[0x10];
+} UnkStruct_02060f9c;
+
+extern UnkStruct_02060f9c data_02060f9c[];
+UnkStruct_0206176c *func_02019aac(int id);
+void func_02018270(int arg0, int arg1, UnkStruct_02018270 *arg2, int *arg3);
 
 #endif /* GAME_MAIN_SHARED_H_ */
