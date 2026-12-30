@@ -5,20 +5,20 @@
 #define GAME_OV000_CURVE_H_
 
 typedef struct Ov000Curve {
-    unsigned : 1;
-    unsigned : 1;
-    unsigned : 4;
-    unsigned : 9, y : 9, : 8;
+    unsigned active : 1;            /* takes input */
+    unsigned shown : 1;             /* set, but nothing here reads it */
+    unsigned dragging : 4;          /* 1: the pen holds the thumb */
+    unsigned x : 9, y : 9, width : 8;
     unsigned height : 8, arrowHeight : 8, thumbHeight : 8, : 8;
     unsigned value : 16;            /* 0x08: the first line that is shown */
     unsigned total : 16;
     unsigned page : 8;
-    signed : 9;
+    signed grip : 9;                /* from the pen to the top of the thumb */
     unsigned thumbY : 9;
-    signed : 4;
+    signed action : 4;              /* the part being touched, or SCROLL_NOTHING */
     unsigned : 2;
-    signed : 4;
-    unsigned : 5, : 23;
+    signed touched : 4;             /* 0x10: the part where the pen came down */
+    unsigned repeat : 5, : 23;      /* frames, for repeating a part that stays touched */
 } Ov000Curve;                       /* 0x14 bytes */
 
 #endif /* GAME_OV000_CURVE_H_ */

@@ -20,7 +20,7 @@ extern SndCommand *AllocCommand(void);
 extern int IsCommandAvailable(void);
 extern void SND_AlarmInit(void);
 /* Return the command address or zero. Bit 0 requests a wait for a free command. */
-extern int SND_AllocCommand(int flags);
+extern SndCommand *SND_AllocCommand(int flags);
 extern void SND_AssignWaveArc(SndBank *bank, int slot, SndWaveArc *waveArc);
 extern unsigned short SND_CalcChannelVolume(int v);
 extern void SND_CommandInit(void);
@@ -29,7 +29,7 @@ extern void SND_DestroyBank(SndBank *o);
 extern void SND_DestroyWaveArc(SndWaveArc *obj);
 extern int SND_GetChannelStatus(void);
 extern int SND_GetNextInstData(SndBank *bank, SndInstData *inst, SndInstCursor *cursor);
-extern int SND_GetWaveDataAddress(SndWaveArc *waveArc, int index);
+extern void *SND_GetWaveDataAddress(SndWaveArc *waveArc, int index);
 extern int SND_GetWaveDataCount(SndWaveArc *waveArc);
 extern void SND_Init(void);
 extern void SND_InvalidateBankData(int start, int end);

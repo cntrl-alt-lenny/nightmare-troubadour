@@ -4,18 +4,42 @@
 #include "game/types.h"
 
 enum { PLAYER_STOPPED, PLAYER_RUNNING, PLAYER_DRAW_ONLY };
+enum { REQUEST_CLOSE = 1, REQUEST_PAUSE = 2, REQUEST_START = 4, REQUEST_REPLACED = 8 };
 enum { OPERAND_NUMBER, OPERAND_VALUE };
+enum { SCRIPT_EVENTS = 4, SCRIPT_CALLS = 4, SCRIPT_ITEMS = 256 };
 
 typedef struct ScriptObjectState {
-    u32 *pc;
-    int unk04;
+    union {
+        u32 *pc;
+        const void *commands;       /* initial address from the script entry */
+    };
+    int timer;
     short values[32];
-    char unk48[0x20];
+    u32 *events[SCRIPT_EVENTS];
+    u32 *stack[SCRIPT_CALLS];
 } ScriptObjectState;
 
 typedef struct {
+    int id;
+    union {
+        int motionData[3];
+        struct ScriptMotionCommand *command;
+    };
+} ScriptItemState;
+
+enum { LOAD_TEXTURE, LOAD_BACKGROUND, LOAD_SPRITE };    /* ScriptLoadRequest.type */
+enum { SCRIPT_LOADS = 0x90 };
+
+#include "script_load_request.h"
+
+typedef struct {
     u32 frame;
-    char unk04[0x34a4];
+    char unk04[0x44];
+    ScriptItemState items[SCRIPT_ITEMS];
+    ScriptObjectState objects[1];   /* 0x1048: the shared ones; limit says how many are used */
+    char unk10b0[0x204];
+    ScriptLoadRequest loads[SCRIPT_LOADS];      /* 0x12b4: a ring */
+    char unk3474[0x34];
 } ScriptShared;                     /* 0x34a8 bytes */
 extern ScriptShared gScriptShared;
 

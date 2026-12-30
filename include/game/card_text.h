@@ -1,10 +1,17 @@
 #ifndef GAME_CARD_TEXT_H_
 #define GAME_CARD_TEXT_H_
 
+#include "game/scene2d.h"
 #include "game/types.h"
 
 typedef struct CardTextState {
-    char unk00[0x70];
+    int visible, unk04;
+    int nameWidth, unk0c, scroll;   /* pixels */
+    int phase, unk18;
+    int unk1c, icon;
+    int unk24, unk28, unk2c;
+    TextState description;
+    char unk64[0xc];
 } CardTextState;                            /* 0x70 bytes */
 extern CardTextState gCardText;
 

@@ -17,6 +17,8 @@ enum {
 #define DUEL gOv020_Duel
 #define COPY(word) ((word).index * 2 + (word).player)
 #define COPY_AT(entry) COPY(*(entry))
+#define EFFECT_ACTIVE(face, flags) \
+    (((face) & ~(((flags) >> 5) & 1)) & ~(((flags) >> 1) & 1))
 
 int Ov020_HasChosenSlot(Ov020Effect *effect, u32 player, u32 slot);
 int Ov020_IsSpellTrapSetBlocked(int cardId);

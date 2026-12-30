@@ -24,7 +24,7 @@ typedef struct Ov020CardWord {
 } Ov020CardWord;
 
 void Ov020_AddToExtraDeck(int player, const Ov020CardWord *card);
-int Ov020_AddToHand(int player, const Ov020CardWord *card);
+void Ov020_AddToHand(int player, const Ov020CardWord *card);
 void Ov020_AddToRemoved(const Ov020CardWord *card, int value);
 int Ov020_CardWordsEqual(Ov020CardWord *a, Ov020CardWord *b);
 void Ov020_CopyCardWord(Ov020CardWord *dst, const Ov020CardWord *src);

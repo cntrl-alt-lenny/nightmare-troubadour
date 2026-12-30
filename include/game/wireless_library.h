@@ -94,6 +94,8 @@ enum {
     WM_STATE_CHILD_DCF = 11
 };
 
+#define WM_PORT_COUNT 16
+
 #include "wm_records.h"
 
 /* Written by the other processor. */
@@ -101,18 +103,37 @@ typedef struct {
     unsigned short state;       /* 0x00: WM_STATE_... */
     unsigned char unk02[0xa];
     int mpStarted;              /* 0x0c: packets are being exchanged */
-    char unk10[0x7f0];
+    char unk10[0x2c];
+    unsigned short mpSendSize;  /* 0x3c */
+    unsigned short mpReceiveSize; /* 0x3e: from one console */
+    unsigned char unk40[0x32];
+    unsigned short receivedSize; /* 0x72: how much of a received buffer leaves the cache */
+    char unk74[0x48];
+    unsigned short linkLevel;   /* 0xbc */
+    char unkbe[0x3a];
+    unsigned short maxChildren; /* 0xf8 (guess): packets the parent makes room for */
+    unsigned char unkfa[0x88];
+    unsigned short childAids;   /* 0x182: the children connected to this parent */
+    unsigned char unk184[4];
+    unsigned short isChild;     /* 0x188 (guess): 0 on the parent; may be a child's own aid */
+    unsigned char unk18a[0x676];
 } WmStatus;                     /* 0x800 bytes */
 
 typedef struct {
     void *sharedWork; /* 0x00: 0x300 bytes */
     WmStatus *status;           /* 0x04 */
-    char unk08[0x8];
+    unsigned int unk08;
+    void *unk00c;               /* 0x0c: 0x100 bytes */
     WmEvent *eventBuffer;       /* 0x10: WM_EVENT_BUFFER_SIZE bytes; an event that lies elsewhere
                                  * is in a command buffer, which is free again after it */
-    char unk14[0x4];
+    unsigned short dma;         /* 0x14 */
+    unsigned short skipStatusInvalidate; /* 0x16 */
     WmCallback callbacks[WM_COMMAND_COUNT]; /* 0x18: by command */
-    char unkc8[0x8c];
+    WmCallback indicationCallback; /* 0xc8 */
+    WmCallback portCallbacks[WM_PORT_COUNT]; /* 0xcc */
+    int portArgs[WM_PORT_COUNT]; /* 0x10c */
+    unsigned int unk14c;
+    unsigned short aid;         /* 0x150: this console's */
 } WmWork;                       /* 0x154 bytes; the next area starts at 0x200 */
 
 extern WmWork *gWmSystemWork;
@@ -124,7 +145,7 @@ void WMi_SetCallbackTable(int index, WmCallback callback);
 int WMi_SendCommand(int command, unsigned short count, ...);
 void WmClearFifoRecvFlag(void);
 
-int WM_Init(int work, int dma);
+int WM_Init(void *memory, int dma);
 int WM_Initialize(void *work, WmCallback callback, int dma);
 int WM_Reset(WmCallback callback);
 int WM_End(WmCallback callback);

@@ -34,11 +34,15 @@ extern SndStreamChannel gNNS_SndStrmChannels[16];
 
 /* The start of every heap. */
 typedef struct FndHeapHead {
-    char unk00[0xc];
+    unsigned int signature; /* 'EXPH', 'FRMH' */
+    FndLink unk04;
     FndList children;
     void *start;            /* 0x18: of the memory the heap hands out */
     void *end;              /* 0x1c */
-    char unk20[0x4];
+    union {
+        unsigned int flags; /* 0x20 */
+        volatile unsigned int optionWord;
+    };
 } FndHeapHead;              /* 0x24 bytes */
 
 #define FND_EXPHEAP_SIGNATURE 0x45585048u /* 'EXPH' */
@@ -84,13 +88,14 @@ typedef struct SndHeap {
     FndList sectionList; /* list of SndHeapSection */
 } SndHeap;               /* 0x10 bytes */
 
-typedef void (*SndHeapDisposeCallback)(void *memory, int size, int arg1, int arg2);
+typedef void (*SndHeapDisposeCallback)(void *memory, int size, void *owner, int index);
 
 typedef struct {
     FndLink unk00;
     int size;                       /* 0x08: as asked for */
     SndHeapDisposeCallback dispose; /* 0x0c */
-    int arg1, arg2;                 /* 0x10: for dispose */
+    void *owner;                    /* 0x10: what the memory belongs to, for dispose */
+    int index;                      /* 0x14: for dispose */
     int unk18[2];
 } SndHeapBlock; /* 0x20 bytes, the memory follows */
 
@@ -127,7 +132,8 @@ typedef struct G2dCellBank {
     unsigned char *cells;
     int unk08;
     G2dCellTransferData *transfer; /* 0x0c: NULL when pictures are not streamed */
-    char unk10[0x8];
+    int unk10;
+    void *unk14;
 } G2dCellBank;
 
 typedef struct {
@@ -142,9 +148,10 @@ typedef struct {
 
 /* A named table inside a resource file. */
 typedef struct {
-    unsigned char unk00;
+    unsigned char unk0;
     unsigned char entryCount;
-    char unk02[0x4];
+    unsigned short unk02;
+    unsigned short unk4;
     unsigned short entriesOffset; /* 0x06: to the G3dDictEntries, from the dictionary */
     G3dDictNode nodes[1];         /* 0x08 */
 } G3dDictionary;
@@ -166,9 +173,14 @@ typedef struct G3dResFile {
 #define G3D_SIGNATURE_BTX0 0x30585442 /* 'BTX0' */
 
 typedef struct G3dModel {
-    char unk00[0x8];
+    unsigned int unk00;
+    unsigned int sbcOffset;      /* 0x04: the commands */
     unsigned int materialOffset; /* 0x08: to the G3dMaterialSet, from the model */
-    char unk0c[0xc];
+    unsigned int shapeOffset;
+    char unk10[0x5];
+    unsigned char jointMode;
+    unsigned char textureMatrixMode;
+    unsigned char unk17;
     unsigned char materialCount; /* 0x18: G3d_SetAllCullModes */
     unsigned char unk19[3];
     unsigned int positionScale, alternatePositionScale;
@@ -237,6 +249,9 @@ typedef struct G3dRenderState G3dRenderState;
 extern G3dRenderState *gG3dRenderState;
 typedef void (*G3dSbcCallback)(G3dRenderState *state);
 
+#define G3D_OBJ_RECORD 0x01       /* becomes G3D_STATE_RECORD */
+#define G3D_OBJ_NO_GE_COMMANDS 0x02
+
 #define G3D_JOINT_SCALE_ONE 0x01
 #define G3D_JOINT_ROT_ZERO 0x02
 #define G3D_JOINT_TRANS_ZERO 0x04
@@ -274,7 +289,7 @@ typedef int G3dBlendVis(unsigned int *visible, G3dAnmObj *anm, int node);
 
 typedef struct G3dRenderObj {
     unsigned int flags; /* G3D_OBJ_... */
-    G3dModel *unk04;
+    G3dModel *model;
     G3dAnmObj *matAnm;  /* 0x08 */
     G3dBlendMat *matAnmFunc;
     G3dAnmObj *jntAnm;  /* 0x10 */
@@ -282,9 +297,12 @@ typedef struct G3dRenderObj {
     G3dAnmObj *visAnm;  /* 0x18 */
     G3dBlendVis *visAnmFunc; /* asked by NODE when visAnm is set */
     G3dSbcCallback callback; /* 0x20 */
-    unsigned char unk24;
+    unsigned char callbackCommand;
     unsigned char callbackTiming;
-    char unk26[0xe];
+    unsigned char unk26[2];
+    G3dSbcCallback initCallback; /* 0x28: called before the first command */
+    void *unk2c;
+    unsigned char *sbc; /* 0x30: commands to run instead of the model's */
     G3dJointResult *recordedJoints; /* 0x34 */
     G3dMatResult *recordedMaterials; /* 0x38 */
     unsigned int matHints[2];        /* 0x3c: one bit for each material that is animated */
@@ -515,6 +533,29 @@ typedef struct SndStrm {
     unsigned char channelNo[0x24]; /* 0x4c: channelCount of them; where the stream ends is open:
                                     * sound.h gives it only 0x5c bytes */
 } SndStrm;                         /* 0x70 bytes as declared (guess) */
+
+typedef struct SndArcStrmPlayer SndArcStrmPlayer;
+
+struct SndArcStrmPlayer {
+    SndStrm strm;
+    unsigned char unk70[0x78];
+    SndFader fader; /* 0xe8 */
+    unsigned char unkf8[0x18];
+    struct {
+        int active : 1;
+        int playing : 1;
+        int startRequested : 1;
+        int fadingOut : 1;
+    } unk110;          /* 0x110 */
+    int unk114;
+    int prepared;     /* 0x118: a requested start waits for this (guess) */
+    unsigned char unk11c[4];
+    int channelRefs;
+    char unk124[0x30];
+    int initialVolume;
+    int decibel;        /* 0x158: the volume last set, in tenths of a decibel */
+    char unk15c[0x14];
+}; /* 0x170 bytes */
 
 #define SND_CAPTURE_REVERB 0
 #define SND_CAPTURE_EFFECT 1

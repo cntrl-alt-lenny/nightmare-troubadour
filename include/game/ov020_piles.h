@@ -12,7 +12,7 @@ void Ov020_DestroyDeckCard(int player, int index, int opposing);
 void Ov020_DestroyExtraDeckCard(int player, int index, int opposing);
 void Ov020_DiscardHandCard(int player, int handIndex, int opposing);
 int Ov020_QueueEffectDraw(int player, int count);
-int Ov020_MoveDeckTopToHand(int player);
+void Ov020_MoveDeckTopToHand(int player);
 void Ov020_MoveGraveCopyToEnd(int player, int copy);
 void Ov020_MoveRemovedCopyToEnd(int player, u16 copy);
 int Ov020_PlaceDeckCardByName(int player, int cardId, int slot);

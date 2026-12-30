@@ -26,5 +26,6 @@ int Ov020_AiPickRandomListCardExceptId(u32 excludedId);
 int Ov020_AiPickRandomSlot(int player, unsigned int mask);
 int Ov020_AiScoreFaceDownFlipMonster(int player, int slotIndex);
 int Ov020_AiScoreFaceUpFlipMonster(int player, int slot);
+int Ov020_AiWantsOpponentForTribute(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 
 #endif /* GAME_OV020_AI_TARGETS_H_ */

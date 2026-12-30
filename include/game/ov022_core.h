@@ -10,6 +10,26 @@
 
 #define TRADE_CARD_PICTURES 0x10000
 
+/* The state of all three scenes. The size is known from the three functions that clear it with one
+ * call; some screens use a word for something of their own. */
+typedef struct {
+    char unk00[0x609c];
+} ConnectScene;                     /* 0x609c bytes */
+
+/* The original reaches these two as words of the whole scene, and with the members a loop compiles
+ * differently. */
+#define SCENE_WORD(member) ((u32)&((ConnectScene *)0)->member / 4)
+#define CARD_COUNT(scene, player) ((int *)(scene))[(player) + SCENE_WORD(cardCount)]
+
+typedef struct {
+    char unk00[0x1c];
+} Dialog;                           /* 0x1c bytes */
+
+/* The player's record as it is sent. */
+typedef struct {
+    char unk00[0x56];
+} PlayerPacket;
+
 extern void Wireless_ClearReceived(void);                /* forgets what has been received */
 extern int Wireless_Send(int channel, void *buffer, int size);  /* sends */
 extern int Wireless_IsConnected(void);                 /* is there a connection? */
@@ -29,6 +49,7 @@ extern int Wh_GetState(void);                 /* the state of the wireless part,
 /* What a console says about itself, while it waits or joins. */
 extern void Wh_SetGameInfo(const void *info, int open);
 
+#include "game/types.h"
 struct NamedDeck;
 
 /* The page with the text of a card, on two layers. */

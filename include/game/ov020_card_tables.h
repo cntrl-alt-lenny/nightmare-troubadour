@@ -8,20 +8,49 @@ typedef int CardFunction();
 
 /* What one card does; 0 where it has nothing of its own for that step. */
 typedef struct {
-    unsigned int unk00;
+    unsigned int card;
     CardFunction *resolve;          /* 0x04: carries the effect out */
     CardFunction *fitsSlot;         /* 0x08: does the effect concern the card in this slot? */
-    CardFunction *unk0c;
+    CardFunction *canActivate;      /* 0x0c: may it be used now? */
     CardFunction *start;            /* 0x10: the first step: a question, a cost, a mark */
     CardFunction *choose;           /* 0x14: the second step, mostly the choice of a target */
 } CardEffect;                       /* 0x18 bytes */
 
+/* The computer's test whether to use a card. */
+typedef struct {
+    unsigned int card;
+    CardFunction *function;
+} CardFunctionEntry;                /* 8 bytes */
+
 /* A card that can act from the Extra Deck, the Deck or the Graveyard. */
 typedef struct {
     unsigned int card;
-    char unk04[0xc];
+    char unk04[0x8];
+    CardFunction *run;              /* called with player, card and copy; some ignore the copy */
 } AreaAction;                       /* 0x10 bytes */
 
 extern const AreaAction gOv020_AreaActions[];
+
+/* Both list callers pass all three arguments and read the count from gOv020_CardList. */
+typedef void CardListFunction(int player, int card, int arg);
+
+typedef struct {
+    unsigned int card;
+    CardListFunction *unk04;
+} CardListEntry;                    /* 8 bytes */
+
+extern CardListEntry gOv020_CardListHandlers[];
+
+extern const CardFunctionEntry gOv020_AiChainReplyRules[44];
+extern const CardFunctionEntry gOv020_AiEventReplyCards[130];
+extern const CardFunctionEntry gOv020_AiClosingPlayCards[43];
+extern const CardFunctionEntry gOv020_AiOpeningPlayRules[46];
+extern const CardFunctionEntry gOv020_AiBattleCards[4];
+extern const CardFunctionEntry gOv020_AiCardRules[97];
+extern const CardFunctionEntry gOv020_AiMainPhaseOneCards[139];
+extern const CardEffect gOv020_Category0Effects[574];
+extern const CardEffect gOv020_Category1EffectRecords[226];
+extern const CardEffect gOv020_Category2EffectRecords[94];
+extern const CardEffect gOv020_PlayerStartedEffects[107];
 
 #endif /* GAME_OV020_CARD_TABLES_H_ */

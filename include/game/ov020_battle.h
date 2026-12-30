@@ -1,6 +1,7 @@
 #ifndef GAME_OV020_BATTLE_H_
 #define GAME_OV020_BATTLE_H_
 
+#include "game/ov020_areas.h"
 #include "game/ov020_player.h"
 #include "game/types.h"
 #include "ov020_effect.h"
@@ -29,30 +30,66 @@ enum {
     EVENT_END_BATTLE = 23
 };
 
+#define CARD_TRIGGER(bits, p, s, id) \
+    ((((u32)(p) << 31) & 0x80000000) | (bits) | (((u32)(s) << 16) & 0x1f0000) | (u16)(id))
+
+/* One of the two cards in the battle. */
+typedef struct {
+    int player;
+    int slot;
+    int mode;                       /* 0x08: not 0 when the card defends */
+    int packed;                     /* 0x0c: the copy of the card, index * 2 + player */
+    int id;
+    char unk14[0x8];
+    int destroy;                    /* 0x1c */
+    char unk20[0x8];
+} Ov020BattleCard;                  /* 0x28 bytes */
+
 typedef struct {
     u32 amount;
-    int unk04, slot;
-    int target, unk10;
+    int source, slot;
+    int target, targetSlot;
 } Ov020BattleDamage;                /* 0x14 bytes */
 
 /* The replay check compares the attacker and all five possible targets. */
 typedef struct {
-    char unk00[0x44];
+    int attackerCopy;
+    int attackerCount;
+    int targetCopy[MONSTER_SLOTS];
+    int targetCount[MONSTER_SLOTS];
+    int canAttack[MONSTER_SLOTS];
 } AttackSnapshot;                   /* 0x44 bytes */
 
 typedef struct {
     int player;
     int other;
     int direct;                     /* 0x08: the attack goes to the other player */
-    char unk0c[0xc];
+    int unk0c;
+    int fieldCostHandled;           /* 0x10: Gravekeeper's Servant and Toll */
+    int shortRoute;                 /* 0x14: request 20 starts in step 6 */
     int replay;                     /* 0x18: choose again, also set for a repeat attack */
     int slot;                       /* 0x1c */
     int otherSlot;                  /* 0x20 */
-    char unk24[0x54];
+    int revealedId;                 /* 0x24: raw ID of the face-down target, else zero */
+    Ov020BattleCard sides[2];       /* 0x28 */
     Ov020BattleDamage damage[2];    /* 0x78 */
     Ov020Slot savedSlots[2];        /* 0xa0: attacker first, then target, regardless of player */
-    AttackSnapshot unkd0;
+    AttackSnapshot snapshot;        /* 0xd0 */
 } Ov020Battle;                      /* 0x114 bytes */
+
+typedef union {
+    struct {
+        u32 copy : 8;
+        u32 player : 1;
+        u32 slot : 4;
+        u32 mode : 1;
+        u32 revealed : 1;
+        u32 unk15 : 1;
+        u32 : 1;
+        u32 : 15;
+    } bits;
+    u32 packed;
+} FlipEvent;
 
 extern Ov020Battle gOv020_Battle;
 #define BATTLE gOv020_Battle

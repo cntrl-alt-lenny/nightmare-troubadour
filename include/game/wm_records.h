@@ -4,89 +4,115 @@
 typedef union WmEvent WmEvent;
 typedef void (*WmCallback)(WmEvent *event);
 
+/* WMi_SendCommand starts words at byte 4. */
+typedef struct {
+    unsigned short command;
+    int arguments[63];
+} WmCommandBuffer;
+
 /* WM_EVENT_PORT. */
 typedef struct {
-    unsigned short unk00;
+    unsigned short command;
     unsigned short error;
     unsigned short state;       /* 0x04 */
     unsigned short port;        /* 0x06 */
-    void *unk08;
+    void *buffer;               /* 0x08: what was received, in the library's buffer */
     void *data;                 /* 0x0c: the part for this port */
     unsigned short length;      /* 0x10 */
     unsigned short aid;         /* 0x12: whom it is about */
-    char unk14[0x30];
+    unsigned char mac[6];       /* 0x14 */
+    unsigned short sequence;    /* 0x1a: 0xffff when nothing was received */
+    int arg;                    /* 0x1c: from func_020539a0 */
+    unsigned short ownAid;      /* 0x20 */
+    unsigned short unk22;
+    unsigned char ssid[0x18];   /* 0x24 (guess) */
+    char unk3c[0x8];
 } WmPortEvent;                  /* 0x44 bytes, cleared in func_020539a0 */
 
 /* WM_COMMAND_START_PARENT: also when children come and go. */
 typedef struct {
-    unsigned short unk00;
+    unsigned short command;
     unsigned short error;
     unsigned short unk04[2];
     unsigned short state;       /* 0x08 */
-    unsigned char unk0a[6];
+    unsigned char mac[6];       /* 0x0a */
     unsigned short aid;         /* 0x10 */
-    char unk12[0x1e];
+    unsigned short unk12;
+    unsigned char ssid[0x18];   /* 0x14 (guess) */
+    char unk2c[0x4];
 } WmParentEvent;
 
 /* WM_COMMAND_START_CONNECT: also when the connection ends. */
 typedef struct {
-    unsigned short unk00;
+    unsigned short command;
     unsigned short error;
     unsigned short unk04[2];
     unsigned short state;       /* 0x08 */
     unsigned short aid;         /* 0x0a: this console's */
-    char unk0c[0xe];
+    char unk0c[0x4];
+    unsigned char mac[6];       /* 0x10 */
+    unsigned short unk16;
+    unsigned short unk18;
 } WmConnectEvent;
 
 /* WM_COMMAND_START_MP: also for every exchange of packets. */
 typedef struct {
-    unsigned short unk00;
+    unsigned short command;
     unsigned short error;
     unsigned short state;       /* 0x04 */
-    char unk06[0x6];
+    unsigned short unk06;
+    void *received;             /* 0x08: parent: a WmReceivedData */
 } WmPacketEvent;
 
 /* WM_COMMAND_DISCONNECT. */
 typedef struct {
-    unsigned short unk00;
+    unsigned short command;
     unsigned short error;
-    char unk04[0x8];
+    unsigned short unk04[3];
+    unsigned short aids;        /* 0x0a: disconnected */
 } WmDisconnectEvent;
 
 /* WM_COMMAND_SET_MP_DATA, and WM_EVENT_DATA_SENT. */
 typedef struct {
-    unsigned short unk00;
+    unsigned short command;
     unsigned short error;
     unsigned short unk04[3];
     unsigned short port;        /* 0x0a */
-    char unk0c[0x14];
-    void (*done)(int ok); /* 0x20 */
+    unsigned short unk0c[7];
+    unsigned short sequence;    /* 0x1a */
+    WmCallback callback;        /* 0x1c: both from WM_SetMPDataToPortEx */
+    union { void *arg; void (*done)(int ok); }; /* 0x20 */
 } WmSentEvent;
 
 /* WM_COMMAND_START_SCAN. */
 typedef struct {
-    unsigned short unk00;
+    unsigned short command;
     unsigned short error;
     unsigned short unk04[2];
     unsigned short state;       /* 0x08 */
-    char unk0a[0x2e];
+    unsigned char mac[6];       /* 0x0a: the parent found */
+    unsigned short unk10[3];
+    unsigned char unk16[0x20];
+    unsigned short infoSize;    /* 0x36 */
     union {
         unsigned int unk38[32];
         struct {
-            unsigned short unk38_b, unk3a;
+            unsigned short unk38_b, unk02;
             unsigned int gameGroup;
-            unsigned char unk40[3], unk43;
+            unsigned char unk08[3], unk43;
         } unk38_c;
     } unk38_d;                     /* 0x38: the parent's game information */
 } WmScanEvent;                  /* 0xb8 bytes */
 
 /* WM_COMMAND_START_SCAN_EX. */
 typedef struct {
-    unsigned short unk00;
+    unsigned short command;
     unsigned short error;
     unsigned short unk04[2];
     unsigned short state;       /* 0x08 */
-    char unk0a[0x66];
+    char unk0a[0x4];
+    unsigned short count;       /* 0x0e: of the networks found */
+    char unk10[0x60];
 } WmScanExEvent;                /* 0x70 bytes */
 
 typedef struct WirelessReply {
@@ -110,13 +136,13 @@ typedef struct {
 } HostNotice;
 
 typedef struct Callback {
-        unsigned short unk00;
+        unsigned short command;
         unsigned short error;
         unsigned short state;   /* 0x04: of the indications too */
 } WmEventHeader;
 
 typedef struct MeasureCallback {
-    unsigned short unk00, error;
+    unsigned short command, error;
     unsigned char unk04[4];
     unsigned short channel, load;
 } MeasureCallback;
@@ -129,12 +155,12 @@ union WmEvent {
     ScanResults unk00_c;
     WmPortEvent port;
     WmParentEvent parent;
-    WmConnectEvent unk00_d;
-    WmPacketEvent unk00_e;
-    WmDisconnectEvent unk00_f;
+    WmConnectEvent connect;
+    WmPacketEvent packet;
+    WmDisconnectEvent unk00_d;
     WmSentEvent sent;
-    WmScanEvent unk00_g;
-    WmScanExEvent unk00_h;
+    WmScanEvent unk00_e;
+    WmScanExEvent unk00_f;
 };
 
 /* What a parent is told to be: WM_SetParentParameter. */

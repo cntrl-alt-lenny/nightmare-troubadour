@@ -8,7 +8,7 @@ typedef struct {
 typedef struct {
     int index;
     OamArea sprites, matrices;
-    unsigned short unk10, unk12;
+    unsigned short id, unk12;
     int copyWholeRange;
 } OamManager;
 

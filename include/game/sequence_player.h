@@ -13,7 +13,7 @@ extern int NNS_SndAllocAlarm(void);
 extern void NNS_SndFreeAlarm(int bit);
 extern void NNS_SndHandleReleaseSeq(SndHandle *handle);
 extern void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose,
-    int disposeArg1, int disposeArg2);
+    void *owner, int index);
 extern void NNS_SndHeapClear(SndHeap *heap);
 extern void *NNS_SndHeapCreate(char *ptr, int size);
 extern void NNS_SndInit(void);

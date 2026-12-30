@@ -34,7 +34,8 @@ typedef struct {
     char unk04[0x8];
     unsigned int source;        /* 0x0c */
     unsigned int dest;          /* 0x10 */
-    char unk14[0x4c];
+    unsigned int size;          /* 0x14 */
+    char unk18[0x48];
 } CardRequest;
 
 typedef struct CardService {
@@ -48,15 +49,17 @@ typedef struct CardService {
     unsigned int dest;          /* 0x1c */
     unsigned int remaining;     /* 0x20 */
     int dma;                    /* 0x24: above 3 or negative: not used */
-    char unk28[0xc];
+    void (*callback)(void *arg); /* 0x28 */
+    void *callbackArg;          /* 0x2c */
+    void (*task)(struct CardService *service); /* 0x30: what the thread runs next */
     volatile unsigned int flags; /* 0x34: CARD_FLAG_... */
-    unsigned char unk38[0x98];
+    unsigned char taskThread[0x98]; /* 0x38 */
     OSThread *requestThread;    /* 0xd0: woken by the other processor's answer */
     OSThreadQueue busyQueue;    /* 0xd4: waiting until CARD_FLAG_BUSY is off */
 } CardService;                  /* what follows is not known yet */
 
 typedef struct CardRomReader {
-    void (*unk00)(struct CardRomReader *reader);
+    void (*read)(struct CardRomReader *reader);
     unsigned int ctrl;
     unsigned int cachedAddress;
     unsigned char unk0c[0x14];

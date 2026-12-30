@@ -123,7 +123,8 @@ FsFile *FSi_NextCommand(FSArchive *archive);
 void FSi_ExecuteAsyncCommand(FsFile *self);
 FsArchiveRead FSi_ReadMemCallback;
 FsArchiveWrite FSi_WriteMemCallback;
-FsArchiveRead FSi_ReadMemoryCore;
+/* For tables in memory. The offset that it gets is an address. */
+int FSi_ReadMemoryCore(FSArchive *archive, void *dst, const void *source, int size);
 FsArchiveRead FSi_ReadRomCallback;
 FsArchiveProc FSi_EmptyArchiveProc;
 FsArchiveProc FSi_RomArchiveProc;

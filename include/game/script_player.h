@@ -14,7 +14,7 @@ typedef struct Script {
     union {
         u32 flags;
         struct {
-            u32 paused : 1, : 1, : 30;
+            u32 paused : 1, checkEvents : 1, : 30;
         };
     };
     const u32 *commands;            /* zero marks a free slot */
@@ -26,8 +26,8 @@ typedef struct Script {
 } Script;                           /* 0x618 bytes */
 
 typedef struct {
-    int state, current, unk08;
-    int options[2];
+    int state, current, users;
+    char unk0c[0x8];
     Script slots[SCRIPT_SLOTS];     /* 0x14 */
 } ScriptPlayer;                     /* 0x30d4 bytes */
 extern ScriptPlayer gScriptPlayer;

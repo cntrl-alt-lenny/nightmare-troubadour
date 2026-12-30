@@ -5,6 +5,11 @@
 #include "game/ov020_effect.h"
 #include "game/ov020_player.h"
 
+/* The prediction copied to AI_STATE.direct and the seven words after it. */
+typedef struct {
+    char unk00[0x20];
+} Ov020AttackPrediction;
+
 typedef Ov020Slot Ov020MonsterRow[MONSTER_SLOTS];
 
 int Ov020_AiChooseHandMonsterPosition(int player, int cardId, int faceUp, int defaultPosition);

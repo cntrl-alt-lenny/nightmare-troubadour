@@ -12,7 +12,7 @@ typedef struct {
     int busy;
     PowerCallback callback; /* 0x04 */
     int *out;               /* 0x08 */
-    int *unk0c;
+    int *ledPattern;        /* 0x0c: where the answer to PM_GET_LED_PATTERN goes */
 } PowerWork;                /* 0x10 bytes */
 
 typedef struct {

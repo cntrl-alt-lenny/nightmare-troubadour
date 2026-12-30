@@ -6,7 +6,7 @@ typedef struct {
     unsigned short unk00, unk02;
     int unk04;
     unsigned int mappingFlags;
-    int unk0c;
+    int unkc;
     int dataSize;
     union {
         unsigned int offset;        /* from the start of this record in the file */

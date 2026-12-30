@@ -2,14 +2,15 @@
 #define GAME_SPRITE_PALETTE_H_
 
 typedef struct SpritePalette {
-    char unk00[0xc];
+    int format, extended;
+    unsigned int unk08;
     union {
         unsigned int dataOffset; /* from the start of the palette block */
         void *data;
     };
 } SpritePalette;
 typedef struct SpritePaletteLocation {
-    int unk00, unk04;
+    int format, extended;
     int location[3];
 } SpritePaletteLocation;
 

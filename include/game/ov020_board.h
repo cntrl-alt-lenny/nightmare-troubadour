@@ -45,7 +45,10 @@ typedef struct Ov020PileView {
 } Ov020PileView;                /* 0x2c */
 
 typedef struct Ov020BoardEntries {
-    char unk00[0x578];
+    Ov020BoardCard field[2][11];
+    Ov020BoardCard extra[2][5]; /* 0x1b8 */
+    Ov020PileView piles[2][4];  /* 0x280 */
+    Ov020HandView hands[2];     /* 0x3e0 */
 } Ov020BoardEntries;
 
 enum { SPRITE_EFFECT_SLOTS = 16, SMALL_CARD_SLOTS = 53, SMALL_CARD_BACK = 0x12800 };
@@ -60,6 +63,11 @@ typedef struct Ov020SpriteEffects {
     int unk80;
 } Ov020SpriteEffects;
 extern int gOv020_CardRotationAffines[2];
+
+typedef struct Ov020SmallCardCache {
+    int cardIds[SMALL_CARD_SLOTS];
+    int ages[SMALL_CARD_SLOTS];
+} Ov020SmallCardCache;
 
 int Ov020_AreBoardCardsAnimating(Ov020BoardEntries *board);
 void Ov020_ChangeBoardCardPosition(void *board, Ov020BoardLocation *location);

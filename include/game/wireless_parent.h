@@ -6,7 +6,7 @@ typedef struct {
 } ListRow;                          /* 0x20 bytes */
 
 typedef struct ParentInfo {
-    int unk00;
+    int unk0;
     unsigned char scanKey[12];                 /* compared by Wireless_AddParent */
     char unk10[0x2c];
     unsigned short gameInfoLength;   /* 0x3c */

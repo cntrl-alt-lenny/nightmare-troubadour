@@ -8,4 +8,12 @@ typedef struct SoundRamp {
     short frames;                   /* left */
 } SoundRamp;                        /* 0xc bytes */
 
+typedef struct {
+    char unk00[0x10];
+} CategoryVolume;
+
+typedef struct {
+    char unk00[0x10];
+} CategoryScale;
+
 #endif

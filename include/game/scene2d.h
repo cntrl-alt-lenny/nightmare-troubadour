@@ -8,6 +8,9 @@
 /* Registers. REG_DB_ is the sub engine. */
 #define REG_DISPCNT (*(volatile u32 *)0x04000000)
 #define REG_BG0CNT (*(volatile u16 *)0x04000008)
+#define REG_BG1CNT (*(volatile u16 *)0x0400000a)
+#define REG_BG2CNT (*(volatile u16 *)0x0400000c)
+#define REG_BG3CNT (*(volatile u16 *)0x0400000e)
 #define REG_BG0OFS (*(volatile u32 *)0x04000010)
 #define REG_BG1OFS (*(volatile u32 *)0x04000014)
 #define REG_BG2OFS (*(volatile u32 *)0x04000018)
@@ -16,12 +19,14 @@
 #define REG_WIN0V (*(volatile u16 *)0x04000044)
 #define REG_WININ (*(volatile u16 *)0x04000048)
 #define REG_WINOUT (*(volatile u16 *)0x0400004a)
+#define REG_MOSAIC_OBJ (*(volatile u8 *)0x0400004d)
 #define REG_BLDCNT (*(volatile u16 *)0x04000050)
 #define REG_MASTER_BRIGHT ((u16 *)0x0400006c)
 #define REG_POWCNT1 (*(volatile u16 *)0x04000304)
 #define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
 #define REG_DB_BG0CNT (*(volatile u16 *)0x04001008)
 #define REG_DB_BG1CNT (*(volatile u16 *)0x0400100a)
+#define REG_DB_BG2CNT (*(volatile u16 *)0x0400100c)
 #define REG_DB_BG3CNT (*(volatile u16 *)0x0400100e)
 #define REG_DB_BG0OFS (*(volatile u32 *)0x04001010)
 #define REG_DB_BG1OFS (*(volatile u32 *)0x04001014)
@@ -34,11 +39,14 @@
 #define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
 #define REG_DB_MASTER_BRIGHT ((u16 *)0x0400106c)
 
+#define PLANES_MASK 0x1f00                  /* of DISPCNT */
 enum { PLANE_BG0 = 1, PLANE_BG1 = 2, PLANE_BG2 = 4, PLANE_BG3 = 8, PLANE_OBJ = 16 };
+#define ALL_PLANES (PLANE_BG0 | PLANE_BG1 | PLANE_BG2 | PLANE_BG3 | PLANE_OBJ)
 
 #define SPRITE_MAPPING_MASK 0x300010        /* of DISPCNT */
 #define SPRITE_MAPPING_1D_128K 0x200010
 #define DISPLAY_ON 0x10000                  /* of DISPCNT */
+#define WINDOWS_MASK 0xe000                 /* of DISPCNT */
 #define WINDOW_EFFECTS 0x20
 
 /* BGCNT: where the tiles (steps of 0x4000) and the map (steps of 0x800) of a layer are. */
@@ -59,6 +67,7 @@ enum { PLANE_BG0 = 1, PLANE_BG1 = 2, PLANE_BG2 = 4, PLANE_BG3 = 8, PLANE_OBJ = 1
 
 #define PALETTE_SIZE 0x20                   /* 16 colours */
 #define BG_PALETTE(n) ((u16 *)(0x05000000 + (n) * PALETTE_SIZE))
+#define OBJ_PALETTE(n) ((u16 *)(0x05000200 + (n) * PALETTE_SIZE))
 #define DB_BG_PALETTE(n) ((u16 *)(0x05000400 + (n) * PALETTE_SIZE))
 
 /* A tile map has 32 columns of 16-bit entries: the tile and its palette. */
@@ -121,7 +130,10 @@ typedef struct AnimationControl {
 
 typedef struct CellAnimation {
     AnimationControl control;
-    SpriteCell *currentCell;
+    union {
+        char *cell;                 /* byte address, some scenes add multiples of CELL_SIZE */
+        SpriteCell *currentCell;
+    };
     CellBank *cellBank;
     int transferHandle;         /* -1 when there is no cell transfer */
     int transform;
@@ -133,6 +145,10 @@ typedef struct CellAnimation {
 
 extern void NNS_G2dInitAnimCtrl(AnimationControl *self); /* initialises */
 
+/* The other way: whole sprite sets, and one list of sprites for each engine. */
+typedef struct SpriteFiles {
+    char *unk00, *unk04, *unk08, *unk0c;
+} SpriteFiles;
 extern void func_020062a8(int engine);                       /* frees the list */
 extern void SpriteList_Send(int engine);                      /* sends the list to the hardware */
 extern void SpriteList_Clear(int engine);                      /* empties the list */
@@ -147,17 +163,20 @@ struct TextState {
     u32 width, height;              /* tiles */
     int x, y;                       /* pixels: where the last text ended */
     int advance, lineHeight;        /* 0: the size of the letters */
-    int unk18;
-    u32 : 8;
+    int space;
+    u32 delay : 8;                  /* frames between two letters; 255: all in one call */
     u32 : 8;
     u32 startX : 9, : 7;
-    struct {
-        u32 : 9;
-        u32 startY : 9;
-        u32 size : 4;
-        u32 full : 1;           /* there was no room for the next line */
-        u32 : 1;
-        u32 : 1, : 7;
+    union {
+        u32 flags;                  /* 0x20: TEXT_... */
+        struct {
+            u32 : 9;
+            u32 startY : 9;
+            u32 size : 4;
+            u32 full : 1;           /* there was no room for the next line */
+            u32 : 1;
+            u32 : 1, : 7;
+        };
     };
     struct {
         u32 : 8;

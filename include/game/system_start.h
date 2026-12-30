@@ -31,9 +31,10 @@ extern void OSi_SendToPxi(int a);
 extern void OSi_UnlockVram(unsigned int mask, unsigned int owner);
 extern void *Os_GetInitialArenaLow(unsigned int area);
 extern int Os_LockCardBus(int lockId);
-extern int Os_LockWord(int a, int b, int c);
+extern int Os_LockWord(int lockId, OSLockWord *lock, void (*callback)(void));
 extern void Os_ReserveTimer(int bit);
 extern int Os_UnlockCardBus(int lockId);
-extern int func_02047794(int a, int b, int c, int d);
+extern int func_02047794(int lockId, OSLockWord *lock, void (*callback)(void),
+    int disableFiq);
 
 #endif /* GAME_SYSTEM_START_H_ */

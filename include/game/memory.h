@@ -3,6 +3,15 @@
 
 #include "types.h"
 
+/* func_02006c74 records two indices. Group numbers belong to allocations. */
+typedef struct {
+    int unk00, unk04;
+    int unk08, unk0c;
+    u32 : 1, pending : 1, : 30;
+    int (*start)(void);
+    char unk18[0x8];
+} MemoryState;                      /* 0x20 bytes */
+
 /* The state of the unpacking of a file in chunks, which can end anywhere in the packed data. */
 typedef struct Unpacker {
     u8 *dst;                        /* where the next byte goes */

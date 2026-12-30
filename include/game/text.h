@@ -10,6 +10,8 @@ typedef struct {
 } TextSettings;
 extern TextSettings gTextSettings;
 
+#define TEXT_SPACE_WIDTH 0x01000000
+
 typedef void (*DrawGlyph)(TextState *text, int code, char *tiles, int x, int y, int size);
 extern void Text_Layout(TextState *text, const char *string, char *tiles, int x, int y, int size,
     DrawGlyph draw);

@@ -22,13 +22,27 @@ typedef union {
         u32 skipCheck : 1;
         u32 : 9;
     };
+    u32 raw;
 } SlotDepartureEvent;
+
+typedef union {
+    u32 raw;
+    struct {
+        u32 copy : 8;
+        u32 : 1;
+        u32 bit9 : 1;
+        u32 sourcePlayer : 1;
+        u32 destination : 4;
+        u32 : 17;
+    };
+    struct { u32 : 8, player : 1, : 23; };
+} Ov020PileDeparture;
 
 typedef struct {
     u32 copy : 8;
     u32 player : 1;
     u32 slot : 4;
-    u32 : 1;
+    u32 position : 1;
     u32 faceUp : 1;
     u32 : 1;
     u32 : 1;
@@ -38,13 +52,14 @@ typedef struct {
 
 /* The pre-damage event leaves the direct bit unwritten. */
 typedef union {
+    u32 packed;
     struct {
-        u32 : 16;
-        u32 : 1;
+        u32 amount : 16;
+        u32 source : 1;
         u32 slot : 4;
         u32 target : 1;
-        u32 : 4;
-        u32 : 1;
+        u32 targetSlot : 4;
+        u32 direct : 1;
         u32 : 5;
     } bits;
 } DamageEvent;
@@ -56,17 +71,19 @@ typedef union {
         u32 player : 1;
         u32 slot : 4;
         u32 : 2;
-        u32 : 1;
+        u32 bit15 : 1;
         u32 : 16;
     };
+    u32 raw;
     DamageEvent damage;
     SlotDepartureEvent departure;
+    struct { u32 : 9, bit9 : 1, : 22; };
     Ov020SummonEvent summon;
     struct { u32 copy : 8, player : 1, hasReason : 1, : 22; } draw;
 } Ov020EventDetail;
 
 typedef struct {
-    u16 player : 1, slot : 4, copy : 8, : 2;
+    u16 player : 1, slot : 4, copy : 8, state : 2;
 } Ov020PackedTarget;
 
 typedef struct Ov020Effect {
@@ -79,17 +96,20 @@ typedef struct Ov020Effect {
             u16 event : 6;
             u16 category : 2;        /* selects the handler table */
             u16 swapPlayer : 1;      /* XOR with player for the acting side */
-            u16 : 1;
+            u16 startOK : 1;
         };
     };
-    struct {
-        u16 : 1;
-        u16 : 1;
-        u16 effectNegated : 1;
-        u16 : 1;
-        u16 : 1;
-        u16 copy : 8;
-        u16 targetCount : 3;
+    union {
+        u16 copyFlags;
+        struct {
+            u16 choiceOK : 1;
+            u16 activationNegated : 1;
+            u16 effectNegated : 1;
+            u16 sendToGrave : 1;
+            u16 trapsProtected : 1;
+            u16 copy : 8;
+            u16 targetCount : 3;
+        };
     };
     struct { u16 choiceCount : 3, : 13; };
     union {
@@ -109,10 +129,10 @@ typedef struct Ov020Effect {
             u32 eventCopy : 8;
             u32 eventPlayer : 1;
             u32 eventSlot : 4;
+            u32 valueBit13 : 1;
+            u32 valueBit14 : 1;
             u32 : 1;
-            u32 : 1;
-            u32 : 1;
-            u32 : 1;
+            u32 valueBit16 : 1;
             u32 : 1;
             u32 : 4;
             u32 : 10;
@@ -138,7 +158,7 @@ int Ov020_CountFittingSlotsOf(Ov020Effect *effect, int player);
 int Ov020_EffectFitsSlot(Ov020Effect *effect, int player, int slot);
 int Ov020_EffectStillFitsSlot(Ov020Effect *effect, int player, int slot);
 void Ov020_FlipCardByEffect(const Ov020Effect *effect, int player, int slot, int checkFlip);
-int Ov020_GetFittingSlots(void *effect);
+int Ov020_GetFittingSlots(Ov020Effect *effect);
 int Ov020_GetFittingSlotsInCurrentMode(Ov020Effect *effect);
 int func_ov020_021c0448(int player, int slot);
 /* The effect holds five targets. Further targets wrap around a shared buffer. */

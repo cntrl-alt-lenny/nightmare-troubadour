@@ -5,12 +5,13 @@
 struct NegationFlags {
     int trapsNegated[2];            /* 1: all Traps; 2: all but Royal Decree */
     int spellsNegated[2];
-    char unk10[0xc];
+    int monsterEffectsNegated[2];   /* 1, or the serial of the card that negates */
+    int flipEffectsNegated;
     int continuousTrapsNegated;
     int continuousSpellsNegated;
     int fieldSpellsNegated;
     int equipsNegated;
-    int unk2c;
+    int defenceMonstersNegated;
 };
 
 void func_ov020_021ee6d4(struct NegationFlags *state);

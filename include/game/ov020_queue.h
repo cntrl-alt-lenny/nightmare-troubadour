@@ -13,7 +13,7 @@ void func_ov020_021d5ee8(int player, int index, int checkFlip, int card, int ext
 void Ov020_QueueGainLifePoints(int side, int amount);
 void Ov020_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
 void Ov020_QueueLoseLifePointsAsCost(int player, int amount);
-int Ov020_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
+void Ov020_QueueLoseLifePointsByEffect(int player, int amount, int byOpponent, u16 cardId);
 /* This loss of life points is not a cost. */
 void Ov020_QueueLoseLifePointsKindThree(int player, int amount);
 void Ov020_QueueRemoveSlotEffect(int player, int slot, int effect, int all);

@@ -9,7 +9,7 @@ extern Matrix44 gG3dPrjMapTexMtx;
 /* Each set of banks takes up to two blocks in units of 0x1000 bytes.
  * secondAddr is zero for a single block. */
 typedef struct {
-    unsigned short firstAddr, secondAddr, firstBlockSize;
+    unsigned short firstAddr, unk02, unk04;
 } TextureBankLoad;
 extern const TextureBankLoad gGxTextureBankLoadTable[];
 

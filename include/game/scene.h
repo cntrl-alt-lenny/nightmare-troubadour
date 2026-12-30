@@ -21,10 +21,13 @@ typedef union {
 extern volatile SceneModeTarget gSceneModeTargets[69];
 
 extern SceneStep Scene_RequestByMode(int mode);
+extern int Scene_GetMode(void);
 extern void Scene_SetFunction(SceneStep scene);
+extern void Scene_Push(void);
 
 extern void Main_SetTransferPoll(int (*poll)(void));
 extern void func_02006c74(int first, int second, SceneStep start);
+extern void Scene_RecordCurrent(void);
 extern void VBlank_SetSoundCallback(void (*callback)(void));
 
 #endif /* GAME_SCENE_H_ */

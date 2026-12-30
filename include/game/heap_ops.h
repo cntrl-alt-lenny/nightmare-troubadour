@@ -11,7 +11,7 @@ extern FndHeapHead *FindContainHeap(FndList *node, void *key);
 extern FndList *FindListContainHeap(void *key);
 extern void FreeHead(FndHeapHead *heap);
 extern void FreeTail(FndHeapHead *heap);
-extern void *Heap_AllocateFromBlock(FndExpHeapBody *h, FndMBlock *n, unsigned int addr,
+extern void *Heap_AllocateFromBlock(FndExpHeapBody *h, FndMBlock *n, void *address,
     unsigned int size, unsigned short flag);
 extern int Heap_SetBestFit(FndHeapHead *heap, int bestFit);
 extern int Heap_TrimUnusedTail(FndHeapHead *heap);

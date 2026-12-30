@@ -5,6 +5,10 @@
 #ifndef GAME_SOUND_H_
 #define GAME_SOUND_H_
 
+typedef struct {
+    char unk00[0xc];
+} SoundDef;                         /* 0xc bytes */
+
 #include "sound_entry.h"
 
 typedef struct {
@@ -49,17 +53,61 @@ enum {
     SOUND_BLOCK_TYPE_WAVEARC_HEAD = 7   /* a wave archive without its waves */
 };
 
+/* The start of a stream file, as read into a block. */
+typedef struct {
+    char unk00[0x19];
+    unsigned char loop;
+    unsigned char channelCount;     /* 0x1a */
+    unsigned char unk1b;
+    unsigned short unk1c;
+    unsigned short timer;           /* 0x1e: (guess) */
+    int loopStart;                  /* 0x20 */
+    int sampleCount;                /* 0x24 */
+    int dataOffset;                 /* 0x28: in the file */
+    int blockCount;                 /* 0x2c */
+    int unk30;
+    int blockSamples;               /* 0x34 */
+    char unk38[0x8];
+} SoundStreamHeader;                /* 0x40 bytes */
+
+#include "game/adpcm_state.h"
+
+typedef struct SoundStreamChannel {
+    AdpcmState adpcm;
+    unsigned int offset;
+    unsigned short filled, unk0a;
+} SoundStreamChannel;
+
 /* A place in a stream. A player's state memory starts with two of them. */
 typedef struct SoundStreamCursor {
-    char unk00[0x20];
+    union { unsigned int pos; int samplePosition; };
+    short blockCount;              /* 0x04 */
+    unsigned short filled;          /* 0x06: decoded PCM samples so far */
+    SoundStreamChannel channels[2];
 } SoundStreamCursor;                /* 0x20 bytes */
 
 typedef struct SoundStreamPlayer {
-    char unk00[0x78];
+    char unk00[0x60];
+    int romBase[2];
+    unsigned int pos;               /* 0x68: start in ms, then the archive offset of the file */
+    int channelOffset;              /* 0x6c: from the first channel's data to the second's */
+    unsigned int end;               /* 0x70: in samples */
+    SoundStreamHeader *header;      /* 0x74 */
     SoundStreamCursor *cursors;     /* 0x78: 0xe0 bytes of state */
-    char unk7c[0x43];
+    void *unk7c;
+    char *ringBuffer;               /* 0x80: 0x1000 bytes per channel */
+    unsigned char (*adpcm)[2][0x200];
+    char unk88[0x28];
+    unsigned short flags;           /* 0xb0: SOUND_STREAM_... */
+    unsigned short blockSamples;    /* 0xb2 */
+    char unkb4[0x4];
+    unsigned short channelCount;    /* 0xb8 */
+    char unkba[0x4];
+    unsigned char sampleBytes;      /* 0xbe: Sound_ReadStreamPcm */
     unsigned char decodeAdpcm;
-    char unkc0[0x4];
+    signed char unkc0;
+    unsigned char isReady;          /* 0xc1 */
+    char unkc2[0x2];
 } SoundStreamPlayer;                /* 0xc4 bytes */
 
 void *func_02030e04(SoundLoadRequest *request, int bankNo, int waveArcNo, int flags);

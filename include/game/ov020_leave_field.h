@@ -30,7 +30,7 @@ int Ov020_SendSlotToGrave(Ov020Effect *effect, int player, int slot);
 int Ov020_SendSlotToGraveBySourceCardId(int player, int slot, int opposingEffect,
     unsigned short sourceCardId);
 int Ov020_SendSlotsToGrave(Ov020Effect *effect, int mask);
-void Ov020_TributeOwnSlot(int player, int slot);
+int Ov020_TributeOwnSlot(int player, int slot);
 int Ov020_TryDestroySlot(Ov020Effect *effect, int player, int slot);
 
 #endif /* GAME_OV020_LEAVE_FIELD_H_ */

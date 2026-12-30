@@ -3,6 +3,7 @@
 #ifndef GAME_PROTOTYPES_H_
 #define GAME_PROTOTYPES_H_
 
+#include "game/deck_cards.h"
 #include "game/ov020_card_word.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_duel.h"
@@ -13,10 +14,14 @@
 
 /* Structures of other headers, by their tags. */
 struct AnimationBank;
+struct Button;
 struct CardFiles;
 struct CardRecord;
 struct CardTextState;
 struct CellAnimation;
+struct Deck;
+struct DeckCards;
+struct Dialog;
 struct FndList;
 struct G2dCellBank;
 struct G3dMatResult;
@@ -25,6 +30,7 @@ struct G3dResFile;
 struct GraphicsFile;
 struct ListRow;
 struct Matrix43;
+struct ModelView;
 struct MtxFx43;
 struct OSMutex;
 struct OSMutexQueue;
@@ -33,32 +39,41 @@ struct OSThreadQueue;
 struct Ov000Button;
 struct Ov000Curve;
 struct Ov020ActionMenu;
+struct Ov020Animation;
+struct Ov020Banner;
 struct Ov020BoardCard;
 struct Ov020BoardMarkers;
 struct Ov020CardText;
 struct Ov020CardWord;
 struct Ov020Dialog;
+struct Ov020DuelStatus;
 struct Ov020Effect;
 struct Ov020HandView;
 struct Ov020Node;
 struct Ov020PileView;
+struct Ov020SmallCardCache;
 struct Ov020SpriteEffect;
 struct Ov020SpriteEffects;
+struct Ov020StatusPanel;
 struct Portrait;
 struct Script;
+struct ScriptBackground;
+struct ScriptSprite;
+struct ScrollBar;
 struct SndBank;
 struct SndHandle;
 struct SndInstCursor;
 struct SndStrm;
 struct SoundEntry;
 struct SoundLoadRequest;
+struct SpriteFiles;
 struct TextState;
 struct VramBlock;
 
 extern void FS_Init(u32);
 struct FsOverlayInfo;
 struct Mtx22;
-extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, fx32, fx32, fx32, fx32);
+extern void G2x_SetBGyAffine_(volatile u32 *reg, const struct Mtx22 *, fx32, fx32, fx32, fx32);
 struct ListNode;
 extern int List_Unlink(struct ListNode *node);
 extern void MTX_ScaleApply43(const struct MtxFx43 *src, struct MtxFx43 *dst, fx32 x, fx32 y,
@@ -78,8 +93,12 @@ extern void Recipe_DoNothing(void);
 extern int Recipe_Delete(int group, int slot);
 struct Object3d;
 struct Model;
+struct ColourTracks;
+struct MatrixTracks;
+struct TextureTracks;
 struct DisplayList;
 struct ModelPalette;
+struct FilePalette;
 struct NodeAnimation;
 struct Object3dView;
 extern void Wireless_OnSent(int ok);
@@ -132,15 +151,18 @@ extern void Wh_Reset(void);
 extern int Wh_End(void);
 extern void Wh_OnGameInfoSet(union WmEvent *event);
 struct ScriptObjectState;
+struct ScriptMotionCommand;
 struct ScriptCamera;
 extern int Script_ReleaseCamera(struct ScriptCamera *camera);
 struct ScriptVec;
 struct ScriptLightSet;
+struct ScriptModel;
 struct ScriptEffect;
 extern int Script_ReleaseEffect(struct ScriptEffect *effect);
 extern unsigned int Card_GetRarity(int id);
 struct SoundStreamCursor;
 struct SoundStreamPlayer;
+typedef int (*Compare)(const void *, const void *);
 struct OSThread;
 struct FndHeapHead;
 struct FndMBlock;
@@ -230,19 +252,28 @@ struct WmDataSharing;
 extern void CTRDGi_CallbackForInitModuleInfo(int, int);
 extern u8 Math_CountSetBits(u32);
 extern void * memchr(const void *data, s32 value, s32 size);
+struct Point;
 extern int Ov013_ShowFirstPictures(void);
 extern int Ov013_UpdateLogos(void);
 extern int Ov013_FinishLogos(void);
 extern int Ov013_RunLogoScene(void);
 struct Ov020Slot;
+extern int Ov020_FitsSlotTwoProngedAttack(struct Ov020Effect *self, int player, int idx);
+extern int Ov020_FitsSlotAcidTrapHole(struct Ov020Effect *self, int player, int idx);
+extern int Ov020_FitsSlotWoodlandSprite(struct Ov020Effect *effect, int player, int slot);
+extern int Ov020_FitsSlotDimensionhole(struct Ov020Effect *effect, int player, int idx);
 extern int Ov020_FitsSlotBurstBreath(struct Ov020Effect *self, int player, int slot);
 extern int Ov020_FitsSlotGuardianSphinx(struct Ov020Effect *effect, int player, int idx);
+extern int Ov020_FitsSlotTributeDoll(struct Ov020Effect *obj, int side, int state);
 extern int Ov020_StartDiscardSelfFromHand(struct Ov020Effect *effect);
+extern int Ov020_StartCocoonOfEvolution(void);
 extern int Ov020_StartTheLittleSwordsmanOfAile(struct Ov020Effect *self);
 extern int Ov020_StartMarkOnceWhileFaceUp(struct Ov020Effect *effect);
 extern int Ov020_StartOptionalSelfTribute(struct Ov020Effect *effect, struct Ov020Effect *previous);
 extern int Ov020_StartOptionalGraveReturnWithMark(struct Ov020Effect *effect,
         struct Ov020Effect *previous);
+extern int Ov020_StartOptionalPaymentExceptStandby(struct Ov020Effect *self,
+        struct Ov020Effect *arg);
 extern int Ov020_StartJigenBakudan(struct Ov020Effect *self);
 extern int Ov020_StartParasiteParacide(struct Ov020Effect *effect);
 extern int Ov020_StartHornOfHeaven(struct Ov020Effect *self);
@@ -254,9 +285,11 @@ extern int Ov020_StartChooseTwoRandomHandCards(struct Ov020Effect *p);
 extern int Ov020_StartJowgenTheSpiritualist(struct Ov020Effect *self);
 extern int Ov020_StartRequireSpecialSummon(struct Ov020Effect *effect,
         struct Ov020Effect *previous);
+extern int Ov020_StartSpellReproduction(struct Ov020Effect *effect);
 extern int Ov020_StartMarkSelfSetThisTurn(struct Ov020Effect *effect);
 extern int Ov020_StartRequireSummonFromList(struct Ov020Effect *effect, struct Ov020Effect *previous);
 extern int Ov020_StartHelpoemer(struct Ov020Effect *effect);
+extern int Ov020_StartWaveMotionCannon(struct Ov020Effect *effect);
 extern int Ov020_StartSpendOwnSpellCounters(struct Ov020Effect *effect);
 extern int Ov020_StartGatherYourMind(struct Ov020Effect *self);
 extern int Ov020_StartPayLifePointsAndMarkUse(struct Ov020Effect *effect,
@@ -264,6 +297,7 @@ extern int Ov020_StartPayLifePointsAndMarkUse(struct Ov020Effect *effect,
 extern int Ov020_StartMarkUseAndDiscardSpell(struct Ov020Effect *effect,
         struct Ov020Effect *previous);
 extern int Ov020_StartCursedSealOfTheForbiddenSpell(struct Ov020Effect *self);
+extern int Ov020_StartSilentMagicianLV4(struct Ov020Effect *self, struct Ov020Effect *arg);
 extern int Ov020_CanActivateLifePointChange(struct Ov020Effect *effect);
 extern int Ov020_CanActivateTheLittleSwordsmanOfAile(struct Ov020Effect *self);
 extern int Ov020_CanActivateAxeOfDespair(struct Ov020Effect *self);
@@ -272,6 +306,10 @@ extern int Ov020_CanActivateWithOpposingZoneOrStandby(struct Ov020Effect *self);
 extern int Ov020_CanActivateRiryoku(struct Ov020Effect *effect, struct Ov020Effect *previous);
 extern int Ov020_CanActivateOutsideBattlePhase(void);
 extern int Ov020_CanActivateGearGolemTheMovingFortress(struct Ov020Effect *self, struct Ov020Effect *);
+extern int Ov020_CanActivateTheFluteOfSummoningDragon(struct Ov020Effect *effect,
+        struct Ov020Effect *context);
+extern int Ov020_CanActivateDarkMagicCurtain(struct Ov020Effect *effect,
+        struct Ov020Effect *context);
 extern int Ov020_CanActivateNormalOrFlipSummonResponse(struct Ov020Effect *effect);
 extern int Ov020_CanActivateTwoProngedAttack(struct Ov020Effect *self);
 extern int Ov020_CanActivateMonsterReborn(struct Ov020Effect *effect, struct Ov020Effect *previous);
@@ -284,14 +322,20 @@ extern int Ov020_CanActivateTheEyeOfTruth(struct Ov020Effect *self);
 extern int Ov020_CanActivateEarthshaker(void);
 extern int Ov020_CanActivateTheWingedDragonOfRa(struct Ov020Effect *self);
 extern int Ov020_CanActivateInMainPhaseOne(void);
+extern int Ov020_CanActivateReturnOfTheDoomed(struct Ov020Effect *self);
 extern int Ov020_CanActivateTornadoWall(int _unused, int, int, int);
+extern int Ov020_CanActivateFairyBox(struct Ov020Effect *self);
 extern int Ov020_CanActivateTorrentialTribute(struct Ov020Effect *p);
+extern int Ov020_CanActivateSpecialSummonByTribute(struct Ov020Effect *effect);
 extern int Ov020_CanActivateWithTwoTributableMonsters(struct Ov020Effect *effect);
 extern int Ov020_CanActivateDestructionOfDestiny(struct Ov020Effect *self);
 extern int Ov020_CanActivateInAttackPosition(struct Ov020Effect *effect);
+extern int Ov020_CanActivateInDefencePosition(struct Ov020Effect *effect);
 extern int Ov020_CanActivateWithCardsInBothHands(struct Ov020Effect *effect);
 extern int Ov020_CanActivateDestinyBoard(struct Ov020Effect *self);
+extern int Ov020_CanActivateCathedralOfNobles(struct Ov020Effect *self);
 extern int Ov020_CanActivateEmbodimentOfApophis(struct Ov020Effect *effect, struct Ov020Effect *previous);
+extern int Ov020_CanActivateJowgenTheSpiritualist(struct Ov020Effect *self);
 extern int Ov020_CanActivateDealOfPhantom(struct Ov020Effect *self);
 extern int Ov020_CanActivateSummonFromListWithDiscard(struct Ov020Effect *effect, struct Ov020Effect *context);
 extern int Ov020_CanActivateTributeSelf(struct Ov020Effect *effect);
@@ -299,6 +343,7 @@ extern int Ov020_CanActivateAFeintPlan(void);
 extern int Ov020_CanActivateAWingbeatOfGiantDragon(struct Ov020Effect *effect, struct Ov020Effect *unusedPrevious);
 extern int Ov020_CanActivateDragonsGunfire(struct Ov020Effect *effect,
         struct Ov020Effect *previous);
+extern int Ov020_CanActivateFiendComedian(struct Ov020Effect *self);
 extern int Ov020_CanActivateNeedleCeiling(struct Ov020Effect *self);
 extern int Ov020_CanActivateTrapDustshoot(struct Ov020Effect *self);
 extern int Ov020_CanActivateMonsterRelief(struct Ov020Effect *self, struct Ov020Effect *);
@@ -321,10 +366,15 @@ extern int Ov020_CanActivateMiracleRestoring(struct Ov020Effect *effect,
         struct Ov020Effect *previous);
 extern int Ov020_CanActivateListWithDiscard(struct Ov020Effect *effect,
         struct Ov020Effect *context);
+extern int Ov020_CanActivateOjamaTrio(struct Ov020Effect *self);
 extern int Ov020_CanActivateJudgmentOfPharaoh(struct Ov020Effect *self);
 extern int Ov020_CanActivateDiceReRoll(struct Ov020Effect *self);
 extern int Ov020_CanActivateWithTwoOrMoreListableCards(struct Ov020Effect *effect);
+extern int Ov020_CanActivateOnceIfNotAttacked(struct Ov020Effect *effect, struct Ov020Effect *context);
+extern int Ov020_CanActivateDimensionDistortion(struct Ov020Effect *effect,
+        struct Ov020Effect *previous);
 extern int Ov020_CanActivateSpatialCollapse(struct Ov020Effect *self);
+extern int Ov020_CanActivateAbyssSoldier(struct Ov020Effect *self, struct Ov020Effect *);
 extern int Ov020_CanActivateSolarRay(struct Ov020Effect *self);
 extern int Ov020_CanActivateNinjitsuArtOfTransformation(struct Ov020Effect *self);
 extern int Ov020_CanActivateCorpseOfYataGarasu(struct Ov020Effect *self);
@@ -332,6 +382,8 @@ extern int Ov020_CanActivateOrderToCharge(struct Ov020Effect *effect);
 extern int Ov020_CanActivateEnchantingFittingRoom(struct Ov020Effect *effect,
         struct Ov020Effect *previous);
 extern int Ov020_CanActivateTheLawOfTheNormal(struct Ov020Effect *self);
+extern int Ov020_CanActivateHumanWaveTactics(struct Ov020Effect *effect,
+        struct Ov020Effect *context);
 extern int Ov020_CanActivateOrderToSmash(struct Ov020Effect *self);
 extern int Ov020_CanActivateOjamaKing(struct Ov020Effect *self);
 extern int Ov020_CanActivateMindWipe(struct Ov020Effect *effect);
@@ -354,9 +406,13 @@ extern int Ov020_ResolveDestroyUpToTwoTargets(struct Ov020Effect *effect);
 extern int Ov020_ResolveTheBistroButcher(struct Ov020Effect *self);
 extern int Ov020_ResolveReverseTrap(struct Ov020Effect *p);
 extern int Ov020_ResolveContinuousNoOp(void);
+extern int Ov020_ResolveTheFluteOfSummoningDragon(struct Ov020Effect *effect,
+        struct Ov020Effect *previous);
 extern int Ov020_ResolveToggleFirstChoice(struct Ov020Effect *effect, struct Ov020Effect *previous);
+extern int Ov020_ResolveMonsterReborn(struct Ov020Effect *);
 extern int Ov020_ResolveWaboku(struct Ov020Effect *self);
 extern int Ov020_ResolveTheEyeOfTruth(struct Ov020Effect *self);
+extern int Ov020_ResolveSebeksBlessing(struct Ov020Effect *self);
 extern int Ov020_ResolveColdWave(struct Ov020Effect *p);
 extern int Ov020_ResolveOfferingsToTheDoomed(struct Ov020Effect *effect);
 extern int Ov020_ResolveApplyKindFourPlayerEffect(struct Ov020Effect *effect);
@@ -366,10 +422,14 @@ extern int Ov020_ResolveDragonsGunfire(struct Ov020Effect *self, struct Ov020Eff
 extern int Ov020_ResolveExchangeOfTheSpirit(struct Ov020Effect *x);
 extern int Ov020_ResolveBottomlessTrapHole(struct Ov020Effect *effect);
 extern int Ov020_ResolveDropOff(struct Ov020Effect *effect);
+extern int Ov020_ResolveSetSelfFaceDownDefence(struct Ov020Effect *effect);
 extern int Ov020_ResolveGuardianSphinx(struct Ov020Effect *effect);
+extern int Ov020_ResolveCallOfTheMummy(struct Ov020Effect *effect, struct Ov020Effect *previous);
 extern int Ov020_ResolveTimidity(struct Ov020Effect *p);
 extern int Ov020_ResolveHieroglyphLithograph(struct Ov020Effect *self);
 extern int Ov020_ResolveMillOneOpponentCard(struct Ov020Effect *self);
+extern int Ov020_ResolveMarkPlayerAndSummonFromList(struct Ov020Effect *effect,
+        struct Ov020Effect *previous);
 extern int Ov020_ResolveCliffTheTrapRemover(struct Ov020Effect *effect);
 extern int Ov020_ResolveDarkScorpionGorgTheStrong(struct Ov020Effect *self,
         struct Ov020Effect *arg);
@@ -382,19 +442,27 @@ extern int Ov020_ResolveDarkMirrorForce(struct Ov020Effect *effect);
 extern int Ov020_ResolveSelfDestructButton(struct Ov020Effect *self);
 extern int Ov020_ResolveSilentMagicianLV4(struct Ov020Effect *self, struct Ov020Effect *arg);
 extern int Ov020_ResolveShiftingShadows(struct Ov020Effect *self);
-struct FusionRecipe;
+extern int Ov020_ResolvePikerusSecondSight(struct Ov020Effect *self);
 extern int Ov020_ChooseOwnPlayer(struct Ov020Effect *effect);
+extern int Ov020_ChooseSummonEventSlot(struct Ov020Effect *effect);
 extern int Ov020_ChooseFieldTargetForOptionOne(struct Ov020Effect *effect,
         struct Ov020Effect *previous);
 extern int Ov020_ChooseUnionEquipTarget(struct Ov020Effect *effect, struct Ov020Effect *previous);
+extern int Ov020_CanActivateRitualSummon(struct Ov020Effect *request);
 extern void Ov020_ListCardsForOpponentDeckTop(int player, int, int);
+extern void Ov020_ListCardsForMagicalDimension(int player, int, int idx);
+extern void Ov020_ListCardsForDinosaurHandSummon(int player, int, int filter);
 extern void Ov020_ListCardsForLevelConversionLab(int player, int unusedCard, int handIndex);
 extern int Ov020_CanActivateNever(void);
 extern int Ov020_CanActivateAreaEffectById(int player, unsigned int cardId);
+extern int Ov020_StartDeckSummon(int player, int, int copy);
+extern int Ov020_StartExtraDeckSummon(int player, int, int copy);
 extern int Ov020_AiRepliesWithMaskOfRestrict(struct Ov020Effect *effect);
+extern int Ov020_AiRepliesWithBlindDestruction(struct Ov020Effect *effect);
 extern int Ov020_AiRepliesWithGraverobbersRetribution(struct Ov020Effect *effect);
 extern int Ov020_AiRepliesWithDestructionRing(struct Ov020Effect *effect);
 extern int Ov020_AiRepliesWithJustDesserts(struct Ov020Effect *effect);
+extern int Ov020_AiRepliesWithGiftOfTheMysticalElf(struct Ov020Effect *effect);
 extern int Ov020_AiRepliesWithTheEyeOfTruth(void);
 extern int Ov020_AiRepliesWithAquaChorus(struct Ov020Effect *effect);
 extern int Ov020_AiRepliesWithCurseOfFiend(struct Ov020Effect *effect);
@@ -410,6 +478,7 @@ extern int Ov020_AiRepliesWithSnakeFang(struct Ov020Effect *effect, struct Ov020
 extern int Ov020_AiHasFittingOwnSlot(struct Ov020Effect *effect);
 extern int Ov020_AiUsesColdWave(struct Ov020Effect *effect);
 extern int Ov020_AiUsesHarpiesFeatherDuster(struct Ov020Effect *effect);
+extern int Ov020_AiHasPriorityOpposingBackRow(struct Ov020Effect *effect);
 extern int Ov020_AiUsesTheDarkDoor(struct Ov020Effect *effect, struct Ov020Effect *previous);
 extern int Ov020_AiUsesGroundCollapse(struct Ov020Effect *effect);
 extern int Ov020_AiUsesInfiniteCards(struct Ov020Effect *effect, struct Ov020Effect *previous);
@@ -417,12 +486,15 @@ extern int Ov020_AiUsesMassDriver(struct Ov020Effect *effect, struct Ov020Effect
 extern int Ov020_AiUsesInsectBarrier(struct Ov020Effect *effect, struct Ov020Effect *previous);
 extern int Ov020_AiUsesLastWill(struct Ov020Effect *effect);
 extern int Ov020_AiUsesMultiplicationOfAnts(struct Ov020Effect *effect);
+extern int Ov020_AiUsesHarpiesHuntingGround(struct Ov020Effect *effect,
+        struct Ov020Effect *previous);
 extern int Ov020_AiUsesBlackIllusionRitual(struct Ov020Effect *effect);
 extern int Ov020_AiUsesFinalDestiny(struct Ov020Effect *effect);
 extern int Ov020_AiUsesShareThePain(struct Ov020Effect *effect);
 extern int Ov020_AiUsesMysticBox(struct Ov020Effect *effect);
 extern int Ov020_AiUsesDarkMagicCurtain(struct Ov020Effect *effect);
 extern int Ov020_AiUsesExchange(struct Ov020Effect *effect);
+extern int Ov020_AiUsesMetalmorph(struct Ov020Effect *effect);
 extern int Ov020_AiUsesRiryoku(struct Ov020Effect *effect);
 extern int Ov020_AiUsesCallOfTheMummy(struct Ov020Effect *effect, struct Ov020Effect *previous);
 extern int Ov020_AiUsesExcavationOfMageStones(struct Ov020Effect *effect);
@@ -442,6 +514,7 @@ extern void Ov020_StoreCommandStub(struct Ov020Command *);
 
 extern void Ov020_AdvanceStoredCommandStub(void);
 extern void Ov020_CopyDuelBytes(void *destination, const void *source, unsigned int size);
+struct Ov020CardInfo;
 extern void string_put_char(struct TextSink *out, char c);
 
 #endif /* GAME_PROTOTYPES_H_ */

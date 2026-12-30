@@ -2,6 +2,7 @@
 #define GAME_FS_FILE_H_
 
 #include <nitro/fs.h>
+#include <nitro/fs_queue.h>
 #include <nitro/os_thread_queue.h>
 
 /* Where a directory is being read. */
@@ -40,9 +41,12 @@ typedef struct {
 } FsPathOutput;
 
 typedef struct FsFile {
-    struct {
-        struct FsFile *prev;
-        struct FsFile *next;
+    union {
+        FsQueueLink link;
+        struct {
+            struct FsFile *prev;
+            struct FsFile *next;
+        };
     };
     struct FSArchive *archive;     /* 0x08 */
     volatile unsigned int flags; /* 0x0c: FS_FILE_... */
