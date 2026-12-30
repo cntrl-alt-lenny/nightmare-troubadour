@@ -1,17 +1,9 @@
-typedef void (*WmCallback)(void *event);
-
-typedef struct WmSystemWork {
-    char pad0[0xc];
-    unsigned short *unkC;
-} WmSystemWork;
-
+#include "game/wireless_library.h"
 extern void *WMi_GetSystemWork(void);
 extern int WMi_CheckStateEx(int count, ...);
-extern void WMi_SetCallbackTable(int index, WmCallback callback);
-extern int WMi_SendCommand(int command, int count, ...);
 
 int func_02054ec8(WmCallback callback, int how, int threshold, int channel, unsigned short time) {
-    WmSystemWork *work = WMi_GetSystemWork();
+    WmWork *work = WMi_GetSystemWork();
     unsigned short *command;
     int result = WMi_CheckStateEx(1, 2);
 
@@ -19,7 +11,7 @@ int func_02054ec8(WmCallback callback, int how, int threshold, int channel, unsi
         return result;
     }
     WMi_SetCallbackTable(0x1e, callback);
-    command = work->unkC;
+    command = work->unk00c;
     command[0] = 0x1e;
     command[1] = how;
     command[2] = threshold;

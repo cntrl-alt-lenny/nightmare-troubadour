@@ -1,8 +1,5 @@
+#include "game/glyph_tiles.h"
 #include "game/text.h"
-
-extern char *data_02093dc8[9][2];
-
-extern void func_020052d8(void *glyph, int x, int y, int size, int width, void *tiles, int rowBytes);
 
 static inline int GetLevel1Index(u8 lead, u8 trail) {
     return (lead - 0x88 - (lead >= 0xe0 ? 0x40 : 0)) * 188 + (trail + 0x170) - (trail >> 7);
@@ -12,7 +9,7 @@ static inline int GetSymbolIndex(u8 lead, u8 trail) {
     return (lead - 0x81) * 188 + (trail - 0x40) - (trail >> 7);
 }
 
-void func_02003160(TextState *text, int code, void *tiles, int x, int y, int size) {
+void func_02003160(TextState *text, int code, char *tiles, int x, int y, int size) {
     int glyphBytes;
     int rowBytes;
     char *base = 0;
@@ -83,5 +80,5 @@ void func_02003160(TextState *text, int code, void *tiles, int x, int y, int siz
         return;
     }
     base += glyphBytes * code;
-    func_020052d8(base, x, y, size, text->width, tiles, rowBytes);
+    func_020052d8((const u8 *)base, x, y, size, text->width, (GlyphTile4 *)tiles, rowBytes);
 }

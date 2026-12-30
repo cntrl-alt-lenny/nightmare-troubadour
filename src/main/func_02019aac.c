@@ -1,7 +1,4 @@
-typedef struct {
-    char unk0[0x20];
-} UnkStruct_0206176c;
-
+#include "game/main_shared.h"
 extern UnkStruct_0206176c data_0206176c[];
 
 UnkStruct_0206176c *func_02019aac(int id) {

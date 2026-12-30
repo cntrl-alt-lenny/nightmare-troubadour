@@ -1,6 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/card_service.h"
 
+/* Backup setup uses bytes +4 and +0x18..0x3f left unnamed in CardRequest. */
 typedef struct {
     int result;
     int backupType;
@@ -15,22 +15,18 @@ typedef struct {
     int unk34;
     int unk38;
     int unk3c;
-} CardRequest;
+} BackupRequest;
 
-typedef struct {
-    CardRequest *request;
-} CardService;
-
-extern CardService gCartridgeState;
 extern void MI_CpuFill8(void *dst, int value, u32 size);
 
 void func_02051d98(int backupType) {
-    CardRequest *backup = gCartridgeState.request;
+    BackupRequest *backup = (BackupRequest *)gCartridgeState.request;
 
     MI_CpuFill8(&backup->capacity, 0, 0x28);
     backup->backupType = backupType;
     if (backupType != 0) {
-        int capacity = 1 << ((backupType >> 8) & 0xff);
+        /* Valid backup types encode exponents below 32. A guard changes the ARM shift. */
+        int capacity = 1u << ((backupType >> 8) & 0xff);
         int kind = backupType & 0xff;
 
         backup->capacity = capacity;

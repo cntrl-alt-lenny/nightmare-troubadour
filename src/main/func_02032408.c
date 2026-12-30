@@ -1,26 +1,7 @@
-#include "game/memory_clear.h"
+#include "game/sound.h"
+#include <nitro/mi.h>
 
 typedef unsigned short u16;
-typedef struct SoundStreamCursor {
-    char pad0[4];
-    u16 blockCount;
-    char pad6[0x1a];
-} SoundStreamCursor;
-
-typedef struct SoundStreamPlayer {
-    char pad0[0x78];
-    SoundStreamCursor *cursors;
-    void *waveBuffer;
-    char *ringBuffer;
-    char pad84[0x2c];
-    u16 flags;
-    char padB2[6];
-    u16 channelCount;
-    char padBA[4];
-    unsigned char sampleBytes;
-    char padBF[5];
-} SoundStreamPlayer;
-
 typedef SoundStreamPlayer StreamPlayer;
 extern char data_021ab768[];
 extern StreamPlayer data_021ad2a4[];

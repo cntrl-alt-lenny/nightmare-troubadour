@@ -1,44 +1,14 @@
-typedef struct {
-    int unk0;
-    int unk4;
-    unsigned int unk8_0 : 4;
-    unsigned int unk8_4 : 28;
-    int unkc;
-    unsigned int unk10_0 : 8;
-    unsigned int unk10_8 : 16;
-    unsigned int unk10_24 : 8;
-    int unk14;
-    unsigned int unk18_0 : 1;
-    unsigned int unk18_1 : 1;
-    unsigned int unk18_2 : 5;
-    unsigned int unk18_7 : 5;
-    unsigned int unk18_12 : 20;
-} UnkStruct_020138e4;
-
-typedef struct {
-    char pad0[0x3c0];
-    UnkStruct_020138e4 unk3c0;
-    char pad3dc[0x494 - 0x3dc];
-    unsigned int unk494_0 : 9;
-    unsigned int unk494_9 : 1;
-    unsigned int unk494_10 : 1;
-    unsigned int unk494_11 : 1;
-    unsigned int unk494_12 : 1;
-    unsigned int unk494_13 : 19;
-    char pad498[0x4ac - 0x498];
-    int unk4ac;
-} UnkStruct_02019a88;
-
-extern UnkStruct_02019a88 *func_02019a88(void);
+#include "game/main_shared.h"
+extern Main_02019a88 *func_02019a88(void);
 extern void func_02019394(void);
 extern unsigned int func_020189e0(void);
 extern int func_ov000_021c402c(int row, int column);
-extern void func_02013cec(UnkStruct_020138e4 *a);
-extern void func_020133b8(UnkStruct_020138e4 *a);
+extern void func_02013cec(Main_020192dc *a);
+extern void func_020133b8(Main_020192dc *a);
 extern int rand(void);
 extern int func_02007d04(int id);
 extern int func_02013984(int id);
-extern int func_02013884(UnkStruct_020138e4 *a);
+extern int func_02013884(Main_020192dc *a);
 extern void func_02013680(void);
 extern void func_02013420(void);
 extern int func_02019af8(void);
@@ -48,10 +18,10 @@ extern int func_02018910(void);
 extern void func_02013570(void);
 extern void func_02013484(void);
 
-UnkStruct_020138e4 *func_0201312c(void) {
-    UnkStruct_020138e4 copy;
-    UnkStruct_02019a88 *work = func_02019a88();
-    UnkStruct_020138e4 *a = &work->unk3c0;
+Main_020192dc *func_0201312c(void) {
+    Main_020192dc copy;
+    Main_02019a88 *work = func_02019a88();
+    Main_020192dc *a = &work->unk3c0;
     int id;
 
     func_02019394();

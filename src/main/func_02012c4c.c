@@ -1,11 +1,6 @@
+#include "game/main_shared.h"
 #include "game/save.h"
 
-typedef struct {
-    char pad0[4];
-    u8 unk4[12];
-} UnkStruct_02060d1c;
-
-extern UnkStruct_02060d1c data_02060d1c[];
 extern char *data_02068d4c[];
 
 extern unsigned char func_02007704(int id);

@@ -2,29 +2,6 @@
 
 typedef unsigned char u8;
 
-typedef struct {
-    u8 unk0;
-    short requestedDigits;
-} DigitRequestView;
-
-typedef struct {
-    u8 negative;
-    short power10;
-    u8 used;
-    u8 digitBytes[32];
-} BaseTenView;
-
-typedef struct {
-    u8 justify;
-    u8 sign;
-    u8 unk2;
-    u8 alternate;
-    u8 unk4;
-    u8 conversion;
-    int width;
-    int precision;
-} PrintfFormatView;
-
 extern const char data_02093c34[];
 extern const char data_02093c04[];
 extern const char data_02093c0c[];
@@ -38,10 +15,10 @@ extern const char data_02093c30[];
 extern double Runtime_AbsoluteDouble(double value);
 extern int func_0205eefc(double a, double b);
 extern char *strcpy(char *dst, const char *src);
-extern u8 *func_02057270(unsigned int value, u8 *end, PrintfFormatView format);
+extern u8 *func_02057270(unsigned int value, u8 *end, PrintfFormat format);
 
 /* The %a and %A conversions, written backwards from `end`. */
-u8 *func_02056bc8(double value, u8 *end, PrintfFormatView format) {
+u8 *func_02056bc8(double value, u8 *end, PrintfFormat format) {
     u8 *p;
     u8 *mantissa;
     u8 digit;
@@ -51,16 +28,16 @@ u8 *func_02056bc8(double value, u8 *end, PrintfFormatView format) {
     int i;
     u8 *bytes;
     unsigned int exponent;
-    DigitRequestView request;
-    PrintfFormatView exponentFormat;
-    BaseTenView decimal;
+    DigitRequest request;
+    PrintfFormat exponentFormat;
+    BaseTen decimal;
 
     if (format.precision > 509) {
         return 0;
     }
-    request.unk0 = 0;
+    request.unk00 = 0;
     request.requestedDigits = 32;
-    __num2dec((const DigitRequest *)&request, value, (BaseTen *)&decimal);
+    __num2dec(&request, value, &decimal);
     if (func_0205eefc(0.0, Runtime_AbsoluteDouble(value))) {
         p = end - 6;
         strcpy((char *)p, data_02093c34);
@@ -104,9 +81,9 @@ u8 *func_02056bc8(double value, u8 *end, PrintfFormatView format) {
     }
     exponentFormat.justify = 1;
     exponentFormat.sign = 1;
-    exponentFormat.unk2 = 0;
+    exponentFormat.hasPrecision = 0;
     exponentFormat.alternate = 0;
-    exponentFormat.unk4 = 0;
+    exponentFormat.length = 0;
     exponentFormat.width = 0;
     exponentFormat.precision = 1;
     exponentFormat.conversion = 'd';

@@ -1,3 +1,4 @@
+#include "game/scene2d.h"
 #include <nitro/gx_load.h>
 #include <nitro/os_cache.h>
 
@@ -15,10 +16,10 @@ void NNS_G2dLoadImage1DMapping(const void *image, int offset, int mode, void *pr
     case 0:
         break;
     case 1:
-        *(unsigned int *)0x04000000 = (*(unsigned int *)0x04000000 & 0xffcfffef) | flags;
+        REG_DISPCNT = (REG_DISPCNT & 0xffcfffef) | flags;
         break;
     case 2:
-        *(unsigned int *)0x04001000 = (*(unsigned int *)0x04001000 & 0xffcfffef) | flags;
+        REG_DB_DISPCNT = (REG_DB_DISPCNT & 0xffcfffef) | flags;
         break;
     }
     DC_FlushRange(h->data, h->dataSize);

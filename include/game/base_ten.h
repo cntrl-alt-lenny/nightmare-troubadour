@@ -6,7 +6,7 @@
 #define BASE_TEN_DIGITS 32
 
 typedef struct BaseTen {
-    signed char negative;                      /* 0x00 */
+    unsigned char negative;                      /* 0x00 */
     unsigned char unk01;
     short power10;                             /* 0x02 */
     unsigned char used;                        /* 0x04: digits in use */

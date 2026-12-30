@@ -1,3 +1,4 @@
+#include <nitro/os_irq.h>
 #include <nitro/shared_work.h>
 #include "game/card_service.h"
 
@@ -12,7 +13,6 @@ extern void DC_StoreRange(const void *start, u32 size);
 extern void DC_InvalidateRange(void *p, unsigned int size);
 extern void IC_InvalidateRange(void *ptr, int size);
 extern void DC_WaitWriteBufferEmpty(void);
-extern void OS_SetIrqFunction(unsigned int mask, IrqCallback callback);
 extern unsigned int OS_ResetRequestIrqMask(unsigned int value);
 extern unsigned int OS_EnableIrqMask(unsigned int mask);
 extern void func_02052824(void);

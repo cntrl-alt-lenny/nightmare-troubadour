@@ -5,6 +5,7 @@
 #ifndef GAME_DMA_H_
 #define GAME_DMA_H_
 
+#include <nitro/io.h>
 #include "game/types.h"
 
 #include "game/irq_callback.h"
@@ -26,7 +27,6 @@
 #define DMA_FILL_ADDRESS(channel) (0x040000e0 + (channel) * 4)
 
 #define GX_FIFO_ADDRESS 0x04000400
-#define REG_GXSTAT (*(volatile unsigned int *)0x04000600)
 #define GXSTAT_FIFO_UNDER_HALF 0x02000000
 #define GXSTAT_IRQ_MASK 0xc0000000u     /* when the 3D engine interrupts */
 #define GXSTAT_IRQ_UNDER_HALF 0x40000000
@@ -59,5 +59,9 @@ extern void MI_SendGXCommandAsyncFast(int channel, void *source, unsigned int si
     IrqCallback callback, void *arg);
 extern void MIi_CheckAnotherAutoDMA(int channel, unsigned int mode);
 extern void MIi_DmaSetParams_wait_noInt(u32 dmaNo, u32 src, void *dest, u32 ctrl);
+
+#define REG_DMA0SAD 0x040000b0
+#define REG_DMA0CNT 0x040000b8
+#define REG_GXFIFO (*(volatile int *)GX_FIFO_ADDRESS)
 
 #endif /* GAME_DMA_H_ */

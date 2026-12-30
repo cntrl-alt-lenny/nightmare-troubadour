@@ -1,12 +1,10 @@
+#include "game/wm_parent_info.h"
+#include <nitro/os_cache.h>
 #include "game/wh_messages.h"
 
 typedef int BOOL;
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef union {
-    u16 words[0x160];
-} WmParentBuffer;
 
 typedef void (*TraceFunc)(const char *format, ...);
 
@@ -20,7 +18,6 @@ extern WmParentBuffer gWhParentInfo;
 extern void OS_HaltForever(void);
 extern void Wh_SetState(int state);
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
-extern void DC_FlushRange(void *start, u32 size);
 extern BOOL func_0201d730(void);
 
 BOOL func_0201c640(int role, const void *parent) {

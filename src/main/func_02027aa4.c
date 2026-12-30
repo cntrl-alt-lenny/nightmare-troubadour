@@ -1,3 +1,5 @@
+#include <nitro/fs.h>
+#include <nitro/os_cache.h>
 #include "game/card_data.h"
 
 typedef struct {
@@ -13,12 +15,9 @@ extern const char data_02069b5c[];
 extern char data_021ab29c[];
 
 extern int OS_SPrintf(char *dst, const char *format, ...);
-extern void FS_InitFile(void *file);
 extern int FS_OpenFile(void *file, const char *name);
-extern int FS_SeekFile(File *file, int offset, int origin);
 extern int FS_ReadFile(void *file, void *dst, int length);
 extern int FS_CloseFile(void *arg);
-extern void DC_FlushRange(void *start, u32 size);
 
 char *func_02027aa4(int id) {
     File file;

@@ -1,3 +1,4 @@
+#include <nitro/io.h>
 #include "game/sound_commands.h"
 #include "game/system_start.h"
 #include <nitro/os_irq.h>
@@ -9,8 +10,8 @@ int IsCommandAvailable(void) {
         return 1;
     }
     saved = OS_DisableIrq();
-    *(volatile int *)0x04fff200 = 0x10;
-    val = *(volatile int *)0x04fff200;
+    REG_EMULATOR_PORT = 0x10;
+    val = REG_EMULATOR_PORT;
     OS_RestoreIrq(saved);
     return val != 0;
 }

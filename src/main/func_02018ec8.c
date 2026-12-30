@@ -1,11 +1,5 @@
-typedef struct {
-    unsigned char pad0[0x12];
-    unsigned short unk12;
-    unsigned char pad14[8];
-} UnkStruct_0206130c;
-
-extern UnkStruct_0206130c data_0206130c[];
-extern void *func_02019a88(void);
+#include "game/main_shared.h"
+extern Main_02019a88 *func_02019a88(void);
 extern int func_02018fb8(int id);
 extern int func_020190ac(int id);
 extern void func_0201906c(int id, int value);

@@ -1,13 +1,8 @@
-#include "game/memory_clear.h"
+#include "game/library_objects.h"
+#include <nitro/mi.h>
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    void *headAlloc;
-    void *tailAlloc;
-    void *states;
-} FndFrmHeapBody;
 
 void *func_02033f78(FndFrmHeapBody *body, u32 size, u32 align) {
     u32 bottom = (u32)body->headAlloc;

@@ -13,7 +13,7 @@ int func_02052128(unsigned int source, void *dest, unsigned int length,
     int saved = OS_DisableIrq();
 
     while (service->flags & CARD_FLAG_BUSY) {
-        OS_SleepThread(&service->busyQueue);
+        OS_SleepThread(&service->busyQueue.waiting);
     }
     service->flags |= CARD_FLAG_BUSY;
     OS_RestoreIrq(saved);

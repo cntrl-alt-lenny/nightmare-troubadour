@@ -1,32 +1,8 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct Script Script;
-
-typedef struct {
-    char pad0[0x84];
-    void *unk84;
-    char pad88[4];
-    void *unk8C;
-} Object3d;
-
-typedef struct {
-    void *file;
-    void *animationFiles[7];
-    Object3d *object;
-    short source;
-    u16 borrowed : 1;
-} ScriptModelResources;
-
-typedef struct {
-    char pad0[0x90];
-    ScriptModelResources resources;
-} ScriptModel;
-
+#include "game/script_objects.h"
 extern Script *Script_GetCurrent(void);
 extern void *Script_FindObject(Script *script, int type, int index);
 extern int func_0200eaf4(void *block);
-extern int func_0200e8c4(void *block);
+extern int func_0200e8c4(MatrixTracks *block);
 extern void func_02006d70(void *arg0);
 
 int func_02021bc4(ScriptModel *model, int slot, u32 flags) {
@@ -46,13 +22,13 @@ int func_02021bc4(ScriptModel *model, int slot, u32 flags) {
     if (file == 0) {
         return 1;
     }
-    if ((flags & 1) && resources->object->unk84 != 0) {
-        func_0200eaf4(resources->object->unk84);
-        resources->object->unk84 = 0;
+    if ((flags & 1) && resources->object->nodeAnimation != 0) {
+        func_0200eaf4(resources->object->nodeAnimation);
+        resources->object->nodeAnimation = 0;
     }
-    if ((flags & 4) && resources->object->unk8C != 0) {
-        func_0200e8c4(resources->object->unk8C);
-        resources->object->unk8C = 0;
+    if ((flags & 4) && resources->object->matrixTracks != 0) {
+        func_0200e8c4(resources->object->matrixTracks);
+        resources->object->matrixTracks = 0;
     }
     if (!resources->borrowed && slot >= 0 && resources->animationFiles[slot] != 0) {
         func_02006d70(resources->animationFiles[slot]);

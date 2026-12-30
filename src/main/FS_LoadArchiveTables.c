@@ -3,7 +3,7 @@
 #include "game/file_system.h"
 
 /* One of the two tables: `*table` is its place in the image, `*size` its length. */
-static inline void LoadTable(FsFile *file, FSArchive *archive, void **table, u32 *size,
+static inline void LoadTable(FsFile *file, FSArchive *archive, void **table, unsigned int *size,
     char *dst) {
     if (FS_OpenFileDirect(file, archive, (unsigned int)*table,
             (unsigned int)*table + *size, -1)) {

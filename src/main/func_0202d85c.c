@@ -1,16 +1,7 @@
+#include "game/sound_entry.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct SoundEntry {
-    char pad0[0x34];
-    u32 unk34;
-    char pad38[0x14];
-    u16 unk4c;
-    signed char unk4e;
-    char pad4f[9];
-} SoundEntry;
-
-extern SoundEntry *data_021ab760[];
 extern short data_021ab714;
 
 int func_0202d85c(void) {

@@ -1,13 +1,13 @@
+#include "game/wm_records.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct MeasureCallback MeasureCallback;
 
 extern int WM_GetAllowedChannel(void);
 extern void Wh_SetError(int code);
 extern void Wh_SetState(int state);
-extern int Wh_StartMeasuring(void (*callback)(MeasureCallback *), int channel);
-extern void Wh_OnChannelMeasured(MeasureCallback *arg);
+extern int Wh_StartMeasuring(void (*callback)(WmEvent *), int channel);
+extern void Wh_OnChannelMeasured(WmEvent *arg);
 
 int Wh_MeasureNextChannel(int channel) {
     int channels = WM_GetAllowedChannel();

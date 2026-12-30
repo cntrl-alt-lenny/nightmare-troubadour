@@ -1,3 +1,4 @@
+#include <nitro/shared_work.h>
 #include "game/archive_data.h"
 #include "game/file_archives.h"
 #include "game/card_service.h"
@@ -5,16 +6,15 @@
 #include "game/file_system.h"
 
 /* 2 when the program did not start from the game card (guess: from download play). */
-#define BOOT_SOURCE (*(unsigned short *)0x027ffc40)
 #define BOOT_WITHOUT_CARD 2
 
 /* The two tables, in the copy of the ROM header. */
 static inline const RomRegion *GetRomNameTable(void) {
-    return (const RomRegion *)0x027ffe40;
+    return (const RomRegion *)ROM_FILE_NAMES;
 }
 
 static inline const RomRegion *GetRomFileTable(void) {
-    return (const RomRegion *)0x027ffe48;
+    return (const RomRegion *)ROM_FILE_TABLE;
 }
 
 /* Sets up "rom:", the archive of the game card. Without a card every access to it fails. */

@@ -1,14 +1,7 @@
-typedef struct {
-    char pad0[0x4c];
-    unsigned short unk4c;
-    signed char unk4e;
-    char pad4f[9];
-} Unk021ab8f4;
-
-extern Unk021ab8f4 data_021ab8f4[26];
+#include "game/sound_entry.h"
 
 int func_0202d81c(void) {
-    Unk021ab8f4 *entry = data_021ab8f4;
+    SoundEntry *entry = data_021ab8f4;
     int i;
 
     for (i = 0; i < 26; i++, entry++) {

@@ -1,14 +1,7 @@
-typedef struct BaseTen {
-    signed char negative;
-    unsigned char unk01;
-    short power10;
-    unsigned char used;
-    unsigned char digitBytes[32];
-} BaseTen;
+#include "game/base_ten.h"
 
-extern void __dorounddecup(BaseTen *number, int count);
-
-void __str2dec(BaseTen *out, const unsigned char *text, int power10) {
+void __str2dec(BaseTen *out, const char *source, int power10) {
+    const unsigned char *text = (const unsigned char *)source;
     int i;
     unsigned char next;
 

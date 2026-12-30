@@ -1,3 +1,4 @@
+#include <nitro/shared_work.h>
 #include "game/wm_operations.h"
 
 extern void OS_GetMacAddress(unsigned char *out);
@@ -11,7 +12,7 @@ unsigned short WM_GetDispersionBeaconPeriod(void) {
     for (i = 0, sum = 0; i < 6; i++) {
         sum += mac[i];
     }
-    sum += *(int *)0x027ffc3c;
+    sum += SHARED_FRAME_COUNT;
     sum = sum * 7;
     return sum % 20 + 200;
 }

@@ -1,16 +1,10 @@
+#include "game/library_objects.h"
 typedef unsigned char u8;
 
-typedef struct AnmObj {
-    u8 pad0[0x10];
-    struct AnmObj *next;
-    u8 pad14[4];
-    u8 unk18;
-} AnmObj;
-
-void func_02037338(AnmObj **list, AnmObj *obj) {
-    AnmObj *cur;
-    AnmObj *next;
-    AnmObj *last;
+void func_02037338(G3dAnmObj **list, G3dAnmObj *obj) {
+    G3dAnmObj *cur;
+    G3dAnmObj *next;
+    G3dAnmObj *last;
 
     cur = *list;
     if (cur == 0) {
@@ -19,7 +13,7 @@ void func_02037338(AnmObj **list, AnmObj *obj) {
     }
     next = cur->next;
     if (next == 0) {
-        if (cur->unk18 > obj->unk18) {
+        if (cur->unk14[4] > obj->unk14[4]) {
             last = obj;
             while (last->next != 0) {
                 last = last->next;
@@ -32,7 +26,7 @@ void func_02037338(AnmObj **list, AnmObj *obj) {
         return;
     }
     while (next != 0) {
-        if (next->unk18 >= obj->unk18) {
+        if (next->unk14[4] >= obj->unk14[4]) {
             last = obj;
             while (last->next != 0) {
                 last = last->next;

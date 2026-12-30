@@ -1,3 +1,4 @@
+#include "game/digest_state.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 
@@ -5,26 +6,19 @@ typedef struct {
     u32 k[4];
 } Sha1Constants;
 
-typedef struct {
-    u32 h[5];
-    char pad14[8];
-    int unk1C;
-    u8 block[0x40];
-} Sha1Context;
-
 extern int data_021b4d64;
 extern const Sha1Constants data_02093a0c;
 
 #define ROTL(x, n) (((x) << (n)) | ((x) >> (32 - (n))))
 
-void func_0204f5f0(Sha1Context *ctx) {
+void func_0204f5f0(Sha1Ctx *ctx) {
     Sha1Constants k = data_02093a0c;
     int i;
     u32 t;
     u32 w[80];
     u32 a, b, c, d, e;
     u32 saved0, saved1;
-    u32 *words = (u32 *)ctx->block;
+    u32 *words = (u32 *)ctx->buf;
 
     if (data_021b4d64) {
         saved0 = words[6];
@@ -33,10 +27,10 @@ void func_0204f5f0(Sha1Context *ctx) {
         words[14] = 0;
     }
     for (i = 0; i < 16; i++) {
-        w[i] = ctx->block[i * 4] << 24;
-        w[i] |= ctx->block[i * 4 + 1] << 16;
-        w[i] |= ctx->block[i * 4 + 2] << 8;
-        w[i] |= ctx->block[i * 4 + 3];
+        w[i] = ctx->buf[i * 4] << 24;
+        w[i] |= ctx->buf[i * 4 + 1] << 16;
+        w[i] |= ctx->buf[i * 4 + 2] << 8;
+        w[i] |= ctx->buf[i * 4 + 3];
     }
     for (i = 16; i < 80; i++) {
         t = w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16];
@@ -84,7 +78,7 @@ void func_0204f5f0(Sha1Context *ctx) {
     ctx->h[2] += c;
     ctx->h[3] += d;
     ctx->h[4] += e;
-    ctx->unk1C = 0;
+    ctx->unk1c = 0;
     if (data_021b4d64) {
         words[6] = saved0;
         words[14] = saved1;

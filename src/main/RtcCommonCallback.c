@@ -8,12 +8,23 @@ typedef struct {
     int weekday;
 } RtcDate;
 
+typedef struct {
+    int hour, minute, second;
+} RtcTime;
+
+typedef struct {
+    int weekday, hour, minute, enabled;
+} RtcAlarm;
+
 extern int RtcBCD2HEX(unsigned int bcd);
 extern int RTCi_WriteRawStatus2Async(void);
 
 void RtcCommonCallback(int unused, unsigned int message, int error) {
     void (*callback)(int, int);
     RtcDate *out;
+    RtcTime *time;
+    RtcAlarm *alarm;
+    int *enabled;
     int result;
     unsigned int type;
     unsigned int status;
@@ -51,10 +62,10 @@ void RtcCommonCallback(int unused, unsigned int message, int error) {
             out->weekday = RTC_TRANSFER->first.date.weekday;
             break;
         case 1:
-            out = gRtcState.out;
-            out->year = RtcBCD2HEX(RTC_TRANSFER->second.time.second);
-            out->month = RtcBCD2HEX(RTC_TRANSFER->second.time.minute);
-            out->day = RtcBCD2HEX(RTC_TRANSFER->second.time.hour);
+            time = gRtcState.out;
+            time->hour = RtcBCD2HEX(RTC_TRANSFER->second.time.hour);
+            time->minute = RtcBCD2HEX(RTC_TRANSFER->second.time.minute);
+            time->second = RtcBCD2HEX(RTC_TRANSFER->second.time.second);
             break;
         case 2:
             out = gRtcState.out;
@@ -62,44 +73,44 @@ void RtcCommonCallback(int unused, unsigned int message, int error) {
             out->month = RtcBCD2HEX(RTC_TRANSFER->first.date.month);
             out->day = RtcBCD2HEX(RTC_TRANSFER->first.date.day);
             out->weekday = RTC_TRANSFER->first.date.weekday;
-            out = gRtcState.out2;
-            out->year = RtcBCD2HEX(RTC_TRANSFER->second.time.second);
-            out->month = RtcBCD2HEX(RTC_TRANSFER->second.time.minute);
-            out->day = RtcBCD2HEX(RTC_TRANSFER->second.time.hour);
+            time = gRtcState.out2;
+            time->hour = RtcBCD2HEX(RTC_TRANSFER->second.time.hour);
+            time->minute = RtcBCD2HEX(RTC_TRANSFER->second.time.minute);
+            time->second = RtcBCD2HEX(RTC_TRANSFER->second.time.second);
             break;
         case 6:
-            out = gRtcState.out;
+            enabled = gRtcState.out;
             switch (RTC_TRANSFER->first.control.status.mode) {
             case 4:
-                out->year = 1;
+                *enabled = 1;
                 break;
             default:
-                out->year = 0;
+                *enabled = 0;
                 break;
             }
             break;
         case 7:
-            out = gRtcState.out;
+            enabled = gRtcState.out;
             if (RTC_TRANSFER->first.control.status.flag) {
-                out->year = 1;
+                *enabled = 1;
             } else {
-                out->year = 0;
+                *enabled = 0;
             }
             break;
         case 8:
-            out = gRtcState.out;
-            out->year = RTC_TRANSFER->second.alarm.mode;
-            out->month = RtcBCD2HEX(RTC_TRANSFER->second.alarm.minute);
-            out->day = RtcBCD2HEX(RTC_TRANSFER->second.alarm.hour);
-            out->weekday = 0;
+            alarm = gRtcState.out;
+            alarm->weekday = RTC_TRANSFER->second.alarm.weekday;
+            alarm->hour = RtcBCD2HEX(RTC_TRANSFER->second.alarm.hour);
+            alarm->minute = RtcBCD2HEX(RTC_TRANSFER->second.alarm.minute);
+            alarm->enabled = 0;
             if (RTC_TRANSFER->second.alarm.flag0) {
-                out->weekday += 1;
+                alarm->enabled += 1;
             }
             if (RTC_TRANSFER->second.alarm.flag1) {
-                out->weekday += 2;
+                alarm->enabled += 2;
             }
             if (RTC_TRANSFER->second.alarm.flag2) {
-                out->weekday += 4;
+                alarm->enabled += 4;
             }
             break;
         case 9:

@@ -1,15 +1,13 @@
+#include "game/save_io.h"
 #include "game/save.h"
 
 extern int data_02096f98;
 
 extern int func_020081ac(void);
 extern void func_02008568(void);
-extern int CARD_IsEnabled(void);
 extern int OS_GetLockID(void);
-extern void Cartridge_LockBackup(u16 lock_id);
 extern int func_02052128(unsigned int source, void *dest, unsigned int length, void (*callback)(void *argument), void *argument, int async);
 extern void func_0204ae18(const void *src, void *dst);
-extern void Cartridge_UnlockBackup(u16 lock_id);
 extern void func_02047544(u16 lockId);
 extern void func_02007e64(void);
 extern int func_020085dc(void);

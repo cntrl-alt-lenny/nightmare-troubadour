@@ -1,3 +1,4 @@
+#include <nitro/io.h>
 typedef unsigned short u16;
 typedef unsigned int u32;
 
@@ -23,10 +24,10 @@ int func_020217b8(ScriptLightSet *set) {
     ScriptLight *light = set->lights;
 
     for (i = 0; i < 4; i++, light++) {
-        *(volatile u32 *)0x040004c8 = ((light->x >> 3) & 0x3ff) |
+        REG_LIGHT_VECTOR = ((light->x >> 3) & 0x3ff) |
             (((light->y >> 3) & 0x3ff) << 10) |
             (((light->z >> 3) & 0x3ff) << 20) | (ids.id[i] << 30);
-        *(volatile u32 *)0x040004cc = light->colour | (ids.id[i] << 30);
+        REG_LIGHT_COLOR = light->colour | (ids.id[i] << 30);
     }
     return 1;
 }

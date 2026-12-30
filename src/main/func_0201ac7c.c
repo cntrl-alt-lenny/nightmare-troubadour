@@ -1,3 +1,5 @@
+#include <nitro/gx_load.h>
+#include <nitro/os_cache.h>
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -35,9 +37,6 @@ typedef struct {
     u32 unk18_24 : 8;
 } GraphicsLoadRequest;
 
-extern void DC_FlushRange(void *start, u32 size);
-extern void GX_LoadOBJ(void *src, int off, u32 len);
-extern void GXS_LoadOBJ(void *src, int off, u32 len);
 
 int func_0201ac7c(GraphicsLoadRequest *load, SpriteBlock *sprites) {
     char *data = sprites->data;

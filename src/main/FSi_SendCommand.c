@@ -1,41 +1,12 @@
-typedef unsigned short u16;
-
-typedef struct File File;
-
-typedef struct Node {
-    struct Node *prev;
-    struct Node *next;
-} Node;
-
-typedef struct Archive {
-    char pad0[0xc];
-    u16 syncQueue;
-    u16 waitQueue;
-    unsigned int flags;
-    Node list;
-    char pad1c[0x2c];
-    int (*proc)(File *file, int command);
-    unsigned int procMask;
-} Archive;
-
-struct File {
-    Node link;
-    Archive *archive;
-    unsigned int flags;
-    int command;
-    int result;
-    u16 queue;
-};
+#include "game/file_system.h"
+#include <nitro/fs_inner.h>
+#include <nitro/os_sync.h>
 
 extern int OS_DisableIrq(void);
 extern int OS_RestoreIrq(int state);
-extern void OS_SleepThread(u16 *queue);
-extern void FSi_ReleaseCommand(File *file, int result);
-extern void func_0204e8c8(Node *node, Node *list);
-extern void FSi_ExecuteAsyncCommand(File *file);
-extern int FSi_ExecuteSyncCommand(File *file);
+extern void func_0204e8c8(FsQueueLink *node, FsQueueLink *list);
 
-static inline int is_sync(File *file) {
+static inline int is_sync(FsFile *file) {
     if (file->flags & 4) {
         return 1;
     } else {
@@ -43,7 +14,7 @@ static inline int is_sync(File *file) {
     }
 }
 
-static inline int is_suspended(const Archive *archive) {
+static inline int is_suspended(const FSArchive *archive) {
     if (archive->flags & 8) {
         return 1;
     } else {
@@ -51,16 +22,16 @@ static inline int is_suspended(const Archive *archive) {
     }
 }
 
-static inline int is_running(Archive *archive) {
+static inline int is_running(FSArchive *archive) {
     if (archive->flags & 0x10) {
         return 1;
     } else {
         return 0;
     }
 }
-int FSi_SendCommand(File *file, int command) {
-    Archive *archive = file->archive;
-    int bit = 1 << command;
+int FSi_SendCommand(FsFile *file, int command) {
+    FSArchive *archive = file->archive;
+    int bit = 1u << command;
     int irq;
 
     file->command = command;
@@ -75,12 +46,12 @@ int FSi_SendCommand(File *file, int command) {
     if (bit & 0x1fc) {
         file->flags |= 4;
     }
-    func_0204e8c8(&file->link, &archive->list);
+    func_0204e8c8(&file->link, (FsQueueLink *)&archive->unk14);
     if (is_suspended(archive) == 0U && is_running(archive) == 0U) {
         archive->flags |= 0x10;
         OS_RestoreIrq(irq);
-        if (archive->procMask & 0x200) {
-            archive->proc(file, 9);
+        if (archive->modeBits & 0x200) {
+            ((FsArchiveProc *)archive->procHandler)(file, 9);
         }
         irq = OS_DisableIrq();
         file->flags |= 0x40;
@@ -96,7 +67,7 @@ int FSi_SendCommand(File *file, int command) {
             return 1;
         }
         do {
-            OS_SleepThread(&file->queue);
+            OS_SleepThread(&file->queue.waiting);
         } while (!(file->flags & 0x40));
         OS_RestoreIrq(irq);
     }

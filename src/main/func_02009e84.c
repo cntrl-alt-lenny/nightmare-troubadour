@@ -1,13 +1,5 @@
-typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0x18];
-    int unk18_0 : 2;
-    int unk18_2 : 5;
-    int unk18_7 : 5;
-} UnkStruct_020192dc;
-
-extern UnkStruct_020192dc *func_020192dc(void);
+#include "game/main_shared.h"
+extern Main_020192dc *func_020192dc(void);
 extern int func_02009f3c(void);
 extern void func_02011f18(int arg0);
 extern u32 func_020188ec(void);
@@ -17,8 +9,8 @@ extern void func_02012000(int duelist, int duelType, int value);
 extern void func_020187f8(int duelist);
 
 void func_02009e84(int duelist) {
-    int value = func_020192dc()->unk18_2;
-    int duelType = func_020192dc()->unk18_7;
+    int value = func_020192dc()->signed2;
+    int duelType = func_020192dc()->signed7;
 
     if (func_02009f3c()) {
         func_02011f18(duelType - 10);

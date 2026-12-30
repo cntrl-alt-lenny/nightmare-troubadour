@@ -1,8 +1,7 @@
+#include <nitro/io.h>
+#include <nitro/mi.h>
 #include <nitro/shared_work.h>
 #include "game/types.h"
-#include "game/memory_clear.h"
-
-#define REG_EXMEMCNT (*(volatile u16 *)0x04000204)
 
 extern int data_021b2dc4;
 extern int Os_LockWord(int id, OSLockWord *lock, void (*callback)(void));

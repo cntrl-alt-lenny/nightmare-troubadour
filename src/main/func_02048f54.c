@@ -1,33 +1,17 @@
-typedef struct ThreadQueue {
-    void *head;
-} ThreadQueue;
+#include <nitro/os_thread.h>
+#include <nitro/os_sync.h>
 
-typedef struct Mutex {
-    ThreadQueue queue;
-    void *unk4;
-    int unk8;
-    struct Mutex *unkc;
-    struct Mutex *unk10;
-} Mutex;
+extern OSMutex *func_02048ee4(OSThread *thread);
 
-typedef struct Thread {
-    char pad0[0x7c];
-    Mutex *unk7c;
-    Mutex *unk80;
-} Thread;
-
-extern Mutex *func_02048ee4(Thread *thread);
-extern void OS_WakeupThread(ThreadQueue *queue);
-
-void func_02048f54(Thread *thread) {
-    if (thread->unk7c == 0) {
+void func_02048f54(OSThread *thread) {
+    if (thread->mutexes.head == 0) {
         return;
     }
     do {
-        Mutex *mutex = func_02048ee4(thread);
+        OSMutex *mutex = func_02048ee4(thread);
 
-        mutex->unk8 = 0;
-        mutex->unk4 = 0;
-        OS_WakeupThread(&mutex->queue);
-    } while (thread->unk7c != 0);
+        mutex->count = 0;
+        mutex->thread = 0;
+        OS_WakeupThread(&mutex->waiting.waiting);
+    } while (thread->mutexes.head != 0);
 }

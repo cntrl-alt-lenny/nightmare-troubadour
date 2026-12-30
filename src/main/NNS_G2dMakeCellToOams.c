@@ -77,7 +77,7 @@ static inline void setEffect(Sprite *p, u32 e, u16 idx) {
     if (e != 0x100 && e != 0x300) {
         p->attr01 = (p->attr01 & 0xc1fffcff) | e;
     } else {
-        p->attr01 = (p->attr01 & 0xc1fffcff) | e | (idx << 25);
+        p->attr01 = (p->attr01 & 0xc1fffcff) | e | ((u32)idx << 25);
     }
 }
 
@@ -102,8 +102,8 @@ u32 NNS_G2dMakeCellToOams(Sprite *out, u32 count, const SpriteCell *cell,
         if (m || offset) {
             CellPosition pos;
 
-            pos.x = getX(p) << 12;
-            pos.y = getY(p) << 12;
+            pos.x = getX(p) * 4096;
+            pos.y = getY(p) * 4096;
             if (m) {
                 u32 e = effect(p);
                 int isdouble;

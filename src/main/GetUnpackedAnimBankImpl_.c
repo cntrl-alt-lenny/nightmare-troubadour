@@ -9,7 +9,7 @@ int GetUnpackedAnimBankImpl_(G2dBinaryFile *container, struct AnimationBank **ou
         *out = 0;
         return 0;
     }
-    NNS_G2dUnpackNAN(block + 8);
+    NNS_G2dUnpackNAN((AnimationBank *)(block + 8));
     *out = (struct AnimationBank *)(block + 8);
     return 1;
 }

@@ -67,16 +67,13 @@ typedef struct {
     };
     int gameResult;             /* 0xdf0: of one game: 1 won, 2 lost, 3 drawn */
     union {
-        char pade60[8];
+        char paddf4[8];
         struct {
-            char pade60Menu[4];
+            char paddf4Menu[4];
             unsigned paletteSwap : 1, aging : 1, : 30; /* aging also drives duel dialogue */
         };
     };
-    union {
-        struct { int unkdfc, unke00; };
-        struct { u16 wifiExperience, experience, points, pade6e; };
-    };
+    int unkdfc, unke00;
 } SharedState;                      /* 0xe04 bytes */
 extern SharedState gSharedState;
 

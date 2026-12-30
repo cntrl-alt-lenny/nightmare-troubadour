@@ -2,7 +2,7 @@
 
 #include "game/string_source.h"
 
-extern unsigned int _u32_div_f(unsigned int, unsigned int);
+#include "game/runtime_math.h"
 
 static inline int IsSpace(int c) {
     return (c < 0 || c >= 128) ? 0 : (gCharClasses[c] & 0x100);
@@ -20,6 +20,7 @@ static inline int ToUpper(int c) {
     return (c < 0 || c >= 128) ? c : gUpperCaseTable[c];
 }
 
+/* The caller must supply base 0 or 2 to 36 and a positive limit. */
 unsigned int __strtoul(int base, int limit, CharSource fn, void *src, int *consumed, int *negative,
     int *overflow) {
     int state = 1;
@@ -27,6 +28,7 @@ unsigned int __strtoul(int base, int limit, CharSource fn, void *src, int *consu
     int spaces = 0;
     unsigned int value = 0;
     unsigned int cutoff = 0;
+    /* Initialising c for invalid input changes the code. The caller must meet the limits above. */
     int c;
 
     *negative = *overflow = 0;

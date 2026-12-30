@@ -1,20 +1,14 @@
-#include "game/memory_clear.h"
+#include "game/script_objects.h"
+#include <nitro/mi.h>
 
-typedef struct {
-    int id;
-    unsigned char data[0x1c8];
-} Entry;
-
-extern Entry data_0219c534[128];
-
-Entry *func_02025c50(int id) {
-    Entry *table = data_0219c534;
+ScriptSprite *func_02025c50(const void *commands) {
+    ScriptSprite *table = data_0219c534;
     int i;
-    Entry *entry;
-    Entry *cursor = table;
+    ScriptSprite *entry;
+    ScriptSprite *cursor = table;
     i = 0;
     do {
-        if (!cursor->id) {
+        if (!cursor->state.commands) {
             break;
         }
         cursor++;
@@ -25,6 +19,6 @@ Entry *func_02025c50(int id) {
     }
     entry = &table[i];
     MI_CpuClear32(entry, sizeof(*entry));
-    entry->id = id;
+    entry->state.commands = commands;
     return entry;
 }

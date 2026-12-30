@@ -3,7 +3,7 @@
 typedef struct {
     unsigned char pad00[0x1c];
     unsigned int count;
-    SndSeqArcSeqInfo entries[1];
+    SndSeqArcSeqInfo entries[];
 } SequenceArchive;
 
 void *NNSi_SndSeqArcGetSeqInfo(void *seqArc, int index) {

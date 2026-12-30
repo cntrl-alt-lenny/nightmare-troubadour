@@ -1,41 +1,10 @@
+#include "game/display_load.h"
+#include "game/script_objects.h"
+#include <nitro/io.h>
 typedef unsigned short u16;
 
-typedef struct Vec3 {
-    int x, y, z;
-} Vec3;
-
-typedef struct Matrix43 {
-    int m[12];
-} Matrix43;
-
-typedef struct Object3dView {
-    Matrix43 position;
-    Matrix43 direction;
-    Vec3 eye;
-    Vec3 target;
-    Vec3 up;
-    char pad84[0x1c];
-    float unkA0;
-} Object3dView;
-
-typedef struct ScriptCamera {
-    char pad0[0x68];
-    Vec3 eye;
-    Vec3 target;
-    Vec3 up;
-    Vec3 shake;
-    char pad98[0x36];
-    u16 active : 1;
-} ScriptCamera;
-
-#define REG_MTX_MODE (*(volatile unsigned int *)0x04000440)
-#define REG_MTX_IDENTITY (*(volatile unsigned int *)0x04000454)
-
-extern void G3i_LookAt_(Vec3 *eye, Vec3 *up, Vec3 *target, int load, int *out);
-extern Object3dView *Object3d_GetView(int index);
 extern void func_020422d8(int *in, int *out);
 extern int func_0201f37c(const Matrix43 *src);
-extern void G3i_PerspectiveW_(int a, int b, int aspect, int nearz, int farz, int scale, int load, int *out);
 
 int func_02020c50(ScriptCamera *camera) {
     Matrix43 matrix, billboard;
@@ -45,15 +14,15 @@ int func_02020c50(ScriptCamera *camera) {
     if (!camera->active) {
         return 1;
     }
-    camera->eye.x <<= 4;
-    camera->eye.y <<= 4;
-    camera->eye.z <<= 4;
-    camera->target.x <<= 4;
-    camera->target.y <<= 4;
-    camera->target.z <<= 4;
-    camera->shake.x <<= 4;
-    camera->shake.y <<= 4;
-    camera->shake.z <<= 4;
+    camera->eye.x = (u32)camera->eye.x << 4;
+    camera->eye.y = (u32)camera->eye.y << 4;
+    camera->eye.z = (u32)camera->eye.z << 4;
+    camera->target.x = (u32)camera->target.x << 4;
+    camera->target.y = (u32)camera->target.y << 4;
+    camera->target.z = (u32)camera->target.z << 4;
+    camera->shake.x = (u32)camera->shake.x << 4;
+    camera->shake.y = (u32)camera->shake.y << 4;
+    camera->shake.z = (u32)camera->shake.z << 4;
     eye.x = camera->eye.x + camera->shake.x;
     eye.y = camera->eye.y + camera->shake.y;
     eye.z = camera->eye.z + camera->shake.z;

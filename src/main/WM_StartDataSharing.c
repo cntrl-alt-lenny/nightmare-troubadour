@@ -1,58 +1,18 @@
-#include "game/memory_clear.h"
+#include "game/wireless_library.h"
+#include "game/wm_sharing.h"
+#include <nitro/mi.h>
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef void (*WmCallback)(void *event);
-
-typedef struct {
-    u16 aids;
-    u16 receivedAids;
-    unsigned char data[0x1fc];
-} WmSharedSet;
-
-typedef struct {
-    WmSharedSet sets[4];
-    u16 sequences[4];
-    u16 fillIndex;
-    u16 sentIndex;
-    u16 readIndex;
-    u16 aids;
-    u16 stride;
-    u16 count;
-    u16 setSize;
-    u16 port;
-    u16 isDouble;
-    u16 readSequence;
-    u16 status;
-    u16 unk81e;
-} WmDataSharing;
-
-typedef struct {
-    char pad0[0xc];
-    int unkC;
-    char pad10[0x76];
-    u16 unk86;
-    char pad88[0xfc];
-    u16 unk184;
-} WmStatus;
-
-typedef struct {
-    char pad0[4];
-    WmStatus *unk4;
-} WmSystemWork;
-
 extern void *WMi_GetSystemWork(void);
 extern int WMi_CheckStateEx(int count, ...);
 extern void DC_InvalidateRange(void *p, unsigned int size);
 extern u8 Math_CountSetBits(u32 bits);
-extern int func_020539a0(int port, WmCallback callback, void *arg);
-extern int WM_SetMPDataToPortEx(WmCallback callback, void *arg, void *data, int size,
-    unsigned short aids, unsigned short port, unsigned short priority);
-extern void func_02054800(void *event);
-extern void func_02054914(void *event);
-extern void func_020546d0(void *event);
+extern void func_02054800(WmEvent *event);
+extern void func_02054914(WmEvent *event);
+extern void func_020546d0(WmEvent *event);
 
 int WM_StartDataSharing(WmDataSharing *sharing, u32 port, u32 aids, int stride, int isDouble) {
     int i;
@@ -61,14 +21,14 @@ int WM_StartDataSharing(WmDataSharing *sharing, u32 port, u32 aids, int stride, 
     u16 allAids;
     u16 count;
     u16 readyAids = 1;
-    WmStatus *status = ((WmSystemWork *)WMi_GetSystemWork())->unk4;
+    WmStatus *status = ((WmWork *)WMi_GetSystemWork())->status;
 
     result = WMi_CheckStateEx(2, 9, 10);
     if (result != 0) {
         return result;
     }
-    DC_InvalidateRange(&status->unkC, 4);
-    if (status->unkC == 0) {
+    DC_InvalidateRange(&status->mpStarted, 4);
+    if (status->mpStarted == 0) {
         return 3;
     }
     if (sharing == 0) {
@@ -80,8 +40,8 @@ int WM_StartDataSharing(WmDataSharing *sharing, u32 port, u32 aids, int stride, 
     if (aids == 0) {
         return 6;
     }
-    DC_InvalidateRange(&status->unk184, 2);
-    ownAid = status->unk184;
+    DC_InvalidateRange(&status->ownAid, 2);
+    ownAid = status->ownAid;
     if (ownAid == 0) {
         DC_InvalidateRange(&status->unk86, 2);
         readyAids = status->unk86;

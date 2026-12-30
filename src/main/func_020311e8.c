@@ -1,36 +1,19 @@
+#include "game/sound_load.h"
+#include "game/library_objects.h"
 #include <nnsys/fnd_heap.h>
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    char pad0[8];
-    int unk8;
-    int unkc;
-    unsigned int unk10;
-    int unk14;
-    u8 unk18;
-    u8 unk19;
-    u8 unk1a;
-    u8 unk1b;
-    char pad1c[4];
-} Unk0202fa88;
-
-typedef struct {
-    char pad0[0x10];
-    Unk0202fa88 *unk10;
-} Unk020311e8;
-
 extern void *data_021ab74c;
-extern char data_021ac2b0[];
+extern FndList data_021ac2b0;
 extern u16 data_021ac29c;
-extern Unk0202fa88 *func_0202fa88(unsigned int id);
 extern int func_0202cb2c(int id, int wantSize);
 extern int func_02031418(int *romBase, unsigned int id, char *dst, unsigned int size, int offset, int fileOffset);
 extern void NNS_FndAppendListObject(void *list, void *object);
 
-Unk0202fa88 *func_020311e8(Unk020311e8 *owner, unsigned int id, int flags) {
-    Unk0202fa88 *block;
+SoundBlock *func_020311e8(SoundLoadRequest *owner, unsigned int id, int flags) {
+    SoundBlock *block;
     int size;
 
     block = func_0202fa88(id);
@@ -41,7 +24,7 @@ Unk0202fa88 *func_020311e8(Unk020311e8 *owner, unsigned int id, int flags) {
         if (size <= 0) {
             return 0;
         }
-        block = NNS_FndAllocFromExpHeapEx(data_021ab74c, size + sizeof(Unk0202fa88), 4);
+        block = NNS_FndAllocFromExpHeapEx(data_021ab74c, size + sizeof(SoundBlock), 4);
         if (block == 0) {
             return 0;
         }
@@ -60,7 +43,7 @@ Unk0202fa88 *func_020311e8(Unk020311e8 *owner, unsigned int id, int flags) {
         } else {
             block->unk19 = 2;
         }
-        NNS_FndAppendListObject(data_021ac2b0, block);
+        NNS_FndAppendListObject(&data_021ac2b0, block);
         owner->unk10 = block;
     }
     data_021ac29c = 1;

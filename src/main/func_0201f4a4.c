@@ -1,10 +1,5 @@
+#include "game/graphics_file.h"
 #include "game/script_state.h"
-
-typedef struct {
-    char pad0[0xc];
-    u16 headerSize;
-    u16 count;
-} GraphicsFile;
 
 extern const char data_02069984[];
 extern const char data_02069990[];

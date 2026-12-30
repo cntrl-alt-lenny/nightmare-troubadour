@@ -1,44 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct Script Script;
-
-typedef struct {
-    char pad0[0x84];
-    void *unk84;
-    char pad88[4];
-    void *unk8C;
-} Object3d;
-
-typedef struct {
-    void *file;
-    void *animationFiles[3];
-    void *unk10;
-    void *unk14;
-    void *unk18;
-    void *unk1C;
-    Object3d *object;
-    short source;
-    u16 borrowed : 1;
-} ScriptModelResources;
-
-typedef struct {
-    char pad0[0x90];
-    ScriptModelResources resources;
-} ScriptModel;
-
-typedef struct {
-    const char *archive;
-    int unk4;
-    const char *unk8;
-    int unkC;
-    const char *unk10;
-} ScriptModelData;
-
-typedef struct {
-    u32 unk0[23];
-} MountedArchive;
-
+#include "game/file_archives.h"
+#include "game/script_objects.h"
 extern const char data_020699f8[];
 extern const char data_020699fc[];
 
@@ -46,14 +7,12 @@ extern void func_02006d70(void *arg0);
 extern Script *Script_GetCurrent(void);
 extern void *Script_FindObject(Script *script, int type, int index);
 extern void *func_0200ecd4(const char *path);
-extern int Archive_MountImage(MountedArchive *archive, const char *name, void *file);
+
 extern int func_0200eaf4(void *block);
 extern int sprintf(char *dst, const char *fmt, ...);
 extern void *func_02034048(const char *path);
-extern void *func_0200e2e8(void *file);
 extern int func_0200a928(Object3d *object, int mode, u32 val, int flag);
-extern int func_0200e8c4(void *block);
-extern void *func_0200e024(void *file);
+extern int func_0200e8c4(MatrixTracks *block);
 extern int func_0200a750(Object3d *object, u32 mode, u32 val, int flag);
 extern int Archive_Unmount(void *self);
 
@@ -82,34 +41,34 @@ int func_02021cbc(ScriptModel *model, int slot, u32 flags, const ScriptModelData
     if (Archive_MountImage(&archive, data_020699f8, file) == 0) {
         return 0;
     }
-    if ((flags & 1) && (resources->object->unk84 == 0 || !(flags & 0x80))) {
-        if (resources->object->unk84 != 0) {
-            func_0200eaf4(resources->object->unk84);
-            resources->object->unk84 = 0;
+    if ((flags & 1) && (resources->object->nodeAnimation == 0 || !(flags & 0x80))) {
+        if (resources->object->nodeAnimation != 0) {
+            func_0200eaf4(resources->object->nodeAnimation);
+            resources->object->nodeAnimation = 0;
         }
         if (data->unk8 != 0) {
             void *animation;
 
             sprintf(name, data_020699fc, data->unk8);
             animation = func_02034048(name);
-            resources->object->unk84 = func_0200e2e8(animation);
-            resources->unk10 = animation;
+            resources->object->nodeAnimation = func_0200e2e8(animation);
+            resources->animationFiles[3] = animation;
             func_0200a928(resources->object, 0, 0, 1);
             func_0200a928(resources->object, 1, 0, 1);
         }
     }
-    if ((flags & 4) && (resources->object->unk8C == 0 || !(flags & 0x80))) {
-        if (resources->object->unk8C != 0) {
-            func_0200e8c4(resources->object->unk8C);
-            resources->object->unk8C = 0;
+    if ((flags & 4) && (resources->object->matrixTracks == 0 || !(flags & 0x80))) {
+        if (resources->object->matrixTracks != 0) {
+            func_0200e8c4(resources->object->matrixTracks);
+            resources->object->matrixTracks = 0;
         }
         if (data->unk10 != 0) {
             void *animation;
 
             sprintf(name, data_020699fc, data->unk10);
             animation = func_02034048(name);
-            resources->object->unk8C = func_0200e024(animation);
-            resources->unk18 = animation;
+            resources->object->matrixTracks = func_0200e024(animation);
+            resources->animationFiles[5] = animation;
             func_0200a750(resources->object, 0, 0, 1);
             func_0200a750(resources->object, 1, 0, 1);
         }

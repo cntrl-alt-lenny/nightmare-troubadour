@@ -1,3 +1,4 @@
+#include "game/dma.h"
 /* Queue the command and its words together. Flush first if the whole command will not fit. */
 #include "game/geometry_state.h"
 #include "game/model_resources.h"
@@ -29,6 +30,6 @@ void NNS_G3dGeBufferOP_N(int command, const void *parameters, int n) {
     } else if (gNNS_G3dGeIsSendingDL != 0) {
         NNS_G3dGeWaitSendDL();
     }
-    *(int *)0x04000400 = command;
-    MIi_CpuSend32(parameters, (void *)0x04000400, n * 4);
+    REG_GXFIFO = command;
+    MIi_CpuSend32(parameters, (void *)GX_FIFO_ADDRESS, n * 4);
 }

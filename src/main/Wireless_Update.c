@@ -1,12 +1,9 @@
+#include "game/wireless_parent.h"
 typedef int BOOL;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
 #define PARENT_MAX 32
-
-typedef struct {
-    u8 pad0[0xc0];
-} ParentInfo;
 
 typedef void (*ScanCallback)(ParentInfo *parent);
 

@@ -1,48 +1,6 @@
+#include "game/object3d.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    u16 count;
-    u16 duration;
-} ColourCurve;
-
-typedef struct {
-    u32 pad0[3];
-    ColourCurve **curves;
-} ColourTrack;
-
-typedef struct {
-    u32 count;
-    ColourTrack **tracks;
-} ColourTracks;
-
-typedef struct {
-    u32 index : 10;
-    u32 frame : 10;
-    u32 unk14 : 12;
-} ColourValue;
-
-typedef struct {
-    u32 on : 1;
-    u32 forward : 1;
-    u32 backward : 1;
-    u32 stepForward : 1;
-    u32 stepBackward : 1;
-    u32 loop : 1;
-    u32 done : 1;
-    u32 unk7 : 25;
-} ColourFlags;
-
-typedef struct {
-    ColourFlags flags;
-    ColourValue values[13];
-} ColourState;
-
-typedef struct {
-    char pad0[0x390];
-    ColourTracks *colourTracks;
-    ColourState colourStates[1];
-} Object3d;
 
 int func_0200a4f0(Object3d *o, u32 mode, int val, int flag) {
     if (o != 0 && o->colourTracks != 0) {

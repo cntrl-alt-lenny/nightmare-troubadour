@@ -1,5 +1,7 @@
+typedef struct Node Node;
+
 typedef struct {
-    int unk0;
+    Node *head;
     int unk4;
 } UnkEntry;
 
@@ -11,11 +13,11 @@ typedef struct {
     UnkEntry unk18;
 } UnkObj;
 
-extern int func_020371b0(UnkEntry *entry, void *arg);
+extern int func_020371b0(Node **list, Node *node);
 
-void func_02037148(UnkObj *obj, void *arg) {
-    if (func_020371b0(&obj->unk8, arg) != 0 || func_020371b0(&obj->unk10, arg) != 0 ||
-        func_020371b0(&obj->unk18, arg) != 0) {
+void func_02037148(UnkObj *obj, Node *arg) {
+    if (func_020371b0(&obj->unk8.head, arg) != 0 || func_020371b0(&obj->unk10.head, arg) != 0 ||
+        func_020371b0(&obj->unk18.head, arg) != 0) {
         obj->unk0 |= 0x10;
     }
 }

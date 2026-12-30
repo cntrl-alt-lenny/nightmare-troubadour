@@ -1,8 +1,9 @@
+#include "game/scene2d.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
 
 void *G2_GetBG0CharPtr(void) {
-    int screen = (*(volatile u16 *)0x04000008 & 0x3c) >> 2;
-    int base = ((*(volatile u32 *)0x04000000 & 0x07000000) >> 24) << 16;
-    return (void *)(0x06000000 + base + (screen << 14));
+    int screen = (REG_BG0CNT & 0x3c) >> 2;
+    int base = ((REG_DISPCNT & 0x07000000) >> 24) << 16;
+    return (void *)(BG_VRAM + base + (screen << 14));
 }

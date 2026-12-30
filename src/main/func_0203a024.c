@@ -1,6 +1,6 @@
+#include <nitro/mi.h>
 #include "game/model_commands.h"
 #include "game/library_objects.h"
-#include "game/memory_clear.h"
 
 typedef unsigned int u32;
 typedef G3dAnmObj AnmObj;

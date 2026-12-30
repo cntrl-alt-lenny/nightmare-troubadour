@@ -1,4 +1,7 @@
-#include "game/memory_clear.h"
+#include "game/library_objects.h"
+#include "game/object3d.h"
+#include <nitro/g3.h>
+#include <nitro/mi.h>
 
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -18,36 +21,14 @@ typedef struct {
     Mtx33 nrm;
 } CachedMtx;
 
-typedef struct {
-    u8 pad0[0x10];
-    u32 envelopeOffset;
-} G3dModel;
-
-typedef struct {
-    u32 unk0;
-    G3dModel *model;
-} G3dRenderObj;
-
-typedef struct {
-    u8 *pc;
-    G3dRenderObj *renderObj;
-    u8 pad8[0xc4];
-    u32 nodeMixCached[2];
-} G3dRenderState;
-
 extern CachedMtx data_021aff44[];
 extern u8 data_021aff84[];
 extern void NNS_G3dGeFlushBuffer(void);
 extern void G3_MultMtx43(const void *matrix);
-extern int G3X_GetClipMtx(int *out);
 extern void G3_MultMtx33(const void *matrix);
 extern int G3X_GetVectorMtx(int *out);
-extern void G3_LoadMtx43(void *m);
 
-#define REG_MTX_MODE (*(volatile u32 *)0x04000440)
-#define REG_MTX_STORE (*(volatile u32 *)0x0400044c)
 #define REG_MTX_RESTORE (*(volatile u32 *)0x04000450)
-#define REG_MTX_IDENTITY (*(volatile u32 *)0x04000454)
 
 static inline int isBitSet(const u32 *bits, u32 n) {
     return bits[n >> 5] & (1u << (n & 31));
@@ -92,11 +73,11 @@ void func_0203859c(G3dRenderState *ctx) {
     REG_MTX_MODE = 2;
     for (i = 0; i < count; i++) {
         u32 jointIndex = entry[1];
-        int cached = isBitSet(ctx->nodeMixCached, jointIndex);
+        int cached = isBitSet(ctx->unkcc, jointIndex);
 
         mtx = &data_021aff44[jointIndex].pos;
         if (!cached) {
-            setBit(ctx->nodeMixCached, jointIndex);
+            setBit(ctx->unkcc, jointIndex);
             REG_MTX_RESTORE = entry[0];
             REG_MTX_MODE = 1;
             G3_MultMtx43(&envelope[jointIndex].invPos);

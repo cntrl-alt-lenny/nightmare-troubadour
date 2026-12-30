@@ -1,10 +1,4 @@
-typedef struct {
-    void *unk0;
-    void *unk4;
-    void *unk8;
-} UnkStruct_021ab294;
-
-extern UnkStruct_021ab294 *data_021ab294;
+#include "game/main_shared.h"
 extern const char *data_020631c0[];
 extern const char data_02069a7c[];
 extern const char data_02069a90[];

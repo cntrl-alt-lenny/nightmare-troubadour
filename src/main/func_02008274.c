@@ -1,3 +1,4 @@
+#include "game/save_io.h"
 #include "game/save.h"
 
 typedef struct {
@@ -8,14 +9,10 @@ typedef struct {
 extern int data_02096f98;
 extern const char data_02067d78[];
 
-extern int CARD_IsEnabled(void);
 extern int OS_GetLockID(void);
-extern void Cartridge_LockBackup(u16 lock_id);
 extern int func_02052128(unsigned int source, void *dest, unsigned int length, void (*callback)(void *argument), void *argument, int async);
-extern int strncmp(const char *left, const char *right, u32 count);
-extern u32 func_02009154(void *data, u32 size);
+extern int strncmp(const unsigned char *left, const unsigned char *right, u32 count);
 extern void func_0204ae18(const void *src, void *dst);
-extern void Cartridge_UnlockBackup(u16 lock_id);
 extern void func_02047544(u16 lock_id);
 extern int func_020081c4(void);
 
@@ -33,7 +30,7 @@ int func_02008274(void) {
             Cartridge_LockBackup(lock_id);
             data_02096f98 |= !func_02052128(0, &data_02096f9c, sizeof(data_02096f9c), 0, 0, 0);
             if (!data_02096f98) {
-                if (strncmp(data_02096f9c.unk0, data_02067d78, 8) == 0 && (u8)((data_02096f9c.unk8 & 0xf0) >> 4) == 1) {
+                if (strncmp((const u8 *)data_02096f9c.unk0, (const u8 *)data_02067d78, 8) == 0 && (u8)((data_02096f9c.unk8 & 0xf0) >> 4) == 1) {
                     if (data_02096f9c.unk9) {
                         data_02096f9c.unk9 = 0;
                         data_02096f98 |= !func_02052128(12, &header, 8, 0, 0, 0);

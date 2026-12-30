@@ -11,8 +11,8 @@ extern "C" {
 
 struct FsFile;
 int FSi_SendCommand(struct FsFile *file, int command);
-int FSi_TranslateCommand(void *file, int command);
-void FSi_ReleaseCommand(void *file, int result);
+int FSi_TranslateCommand(struct FsFile *file, int command);
+void FSi_ReleaseCommand(struct FsFile *file, int result);
 
 #ifdef __cplusplus
 }

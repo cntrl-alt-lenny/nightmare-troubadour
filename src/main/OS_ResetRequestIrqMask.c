@@ -1,6 +1,7 @@
+#include <nitro/io.h>
 unsigned int OS_ResetRequestIrqMask(unsigned int value) {
-    volatile unsigned short *ime = (volatile unsigned short *)0x04000208;
-    volatile unsigned int *reg = (volatile unsigned int *)0x04000214;
+    volatile unsigned short *ime = &REG_IME;
+    volatile unsigned int *reg = &REG_IF;
     unsigned short saved_ime = *ime;
     unsigned int old;
     *ime = 0;

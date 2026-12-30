@@ -1,19 +1,11 @@
+#include "game/wireless_library.h"
+#include "game/wm_records.h"
 #include "game/wh_messages.h"
 
 typedef int BOOL;
 typedef unsigned short u16;
 
-typedef struct {
-    u16 unk0;
-    u16 error;
-    u16 pad4[2];
-    u16 state;
-    u16 pada[3];
-    u16 aid;
-} WmParentEvent;
-
 typedef void (*TraceFunc)(const char *format, ...);
-typedef void (*WmCallback)(void *event);
 
 extern TraceFunc gWhLog;
 extern BOOL (*gWhAcceptChild)(WmParentEvent *event);
@@ -23,10 +15,10 @@ extern const char data_02069930[];
 
 extern void Wh_SetError(int code);
 extern void Wh_SetState(int state);
-extern int WM_Disconnect(WmCallback callback, unsigned int aid);
 extern BOOL func_0201e06c(void);
 
-void Wh_OnParentEvent(WmParentEvent *event) {
+void Wh_OnParentEvent(WmEvent *response) {
+    WmParentEvent *event = &response->parent;
     u16 bit = 1 << event->aid;
     int result;
 

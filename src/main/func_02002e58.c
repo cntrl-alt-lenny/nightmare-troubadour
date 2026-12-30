@@ -1,13 +1,8 @@
-typedef struct {
-    int unk0;
-} TextState;
-
-extern char *data_02093dc8[9][2];
+#include "game/glyph_tiles.h"
+#include "game/text.h"
 extern int data_02093dc0;
 
-extern void func_02004ba8(void *glyph, int x, int y, int size, int colour, int width, void *tiles, int rowBytes);
-
-void func_02002e58(TextState *text, int code, void *tiles, int x, int y, int size) {
+void func_02002e58(TextState *text, int code, char *tiles, int x, int y, int size) {
     int glyphBytes;
     int rowBytes;
     char *base = 0;
@@ -43,5 +38,5 @@ void func_02002e58(TextState *text, int code, void *tiles, int x, int y, int siz
         return;
     }
     base += glyphBytes * code;
-    func_02004ba8(base, x, y, size, data_02093dc0, text->unk0, tiles, rowBytes);
+    func_02004ba8((const u8 *)base, x, y, size, data_02093dc0, text->width, (GlyphTile8 *)tiles, rowBytes);
 }

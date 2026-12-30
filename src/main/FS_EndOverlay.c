@@ -1,31 +1,25 @@
+#include "game/file_system.h"
 typedef struct DestructorNode {
     struct DestructorNode *next;
     void (*dtor)(void *obj);
     void *obj;
 } DestructorNode;
 
-typedef struct OverlayInfo {
-    int id;
-    char *ramStart;
-    unsigned int ramSize;
-    unsigned int bssSize;
-} OverlayInfo;
-
 extern DestructorNode *data_021b6404;
 
 extern int OS_DisableIrq(void);
 extern int OS_RestoreIrq(int state);
 
-static inline unsigned int total_size(OverlayInfo *info) {
+static inline unsigned int total_size(FsOverlayInfo *info) {
     return info->ramSize + info->bssSize;
 }
 
-void FS_EndOverlay(OverlayInfo *info) {
+void FS_EndOverlay(FsOverlayInfo *info) {
     for (;;) {
         DestructorNode *head = 0;
         DestructorNode *tail = 0;
         int ramSize = info->ramSize;
-        char *start = info->ramStart;
+        char *start = (char *)info->ramStart;
         unsigned int totalSize = total_size(info);
         char *end = start + ramSize;
         char *bssEnd = end + (totalSize - ramSize);

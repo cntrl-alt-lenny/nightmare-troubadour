@@ -1,17 +1,11 @@
+#include <nitro/os_sync.h>
+#include <nitro/fs_archive.h>
 typedef unsigned short u16;
 
-typedef struct Archive {
-    char pad0[0xc];
-    u16 syncQueue;
-    u16 waitQueue;
-    unsigned int flags;
-} Archive;
-
 extern int OS_DisableIrq(void);
-extern void OS_SleepThread(u16 *queue);
 extern int OS_RestoreIrq(int state);
 
-static inline int is_suspended(const Archive *archive) {
+static inline int is_suspended(const FSArchive *archive) {
     if (archive->flags & 8) {
         return 1;
     } else {
@@ -19,7 +13,7 @@ static inline int is_suspended(const Archive *archive) {
     }
 }
 
-static inline int is_running(Archive *archive) {
+static inline int is_running(FSArchive *archive) {
     if (archive->flags & 0x10) {
         return 1;
     } else {
@@ -27,7 +21,7 @@ static inline int is_running(Archive *archive) {
     }
 }
 
-static inline int is_suspending(Archive *archive) {
+static inline int is_suspending(FSArchive *archive) {
     if (archive->flags & 0x40) {
         return 1;
     } else {
@@ -35,7 +29,7 @@ static inline int is_suspending(Archive *archive) {
     }
 }
 
-int FS_SuspendArchive(Archive *archive) {
+int FS_SuspendArchive(FSArchive *archive) {
     int acquired;
     int irq;
 
@@ -47,7 +41,7 @@ int FS_SuspendArchive(Archive *archive) {
         if (running != 0) {
             archive->flags |= 0x40;
             do {
-                OS_SleepThread(&archive->waitQueue);
+                OS_SleepThread(&archive->waitQueue.waiting);
             } while (is_suspending(archive) != 0U);
         } else {
             archive->flags |= 8;

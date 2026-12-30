@@ -1,5 +1,6 @@
-unsigned char *strcat(unsigned char *dst, const unsigned char *src) {
-    unsigned char *p = dst;
+char *strcat(char *dst, const char *source) {
+    const unsigned char *src = (const unsigned char *)source;
+    unsigned char *p = (unsigned char *)dst;
 
     while (*p++) {
     }

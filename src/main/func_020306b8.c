@@ -1,66 +1,28 @@
-#include "game/memory_clear.h"
+#include "game/sound_load.h"
+#include <nitro/mi.h>
 #include "game/sound_commands.h"
 
-typedef struct {
-    char pad0[8];
-    void *unk8;
-    int unkc;
-    unsigned int unk10;
-    int unk14;
-    unsigned char unk18;
-    char unk19;
-    unsigned char unk1a;
-    unsigned char unk1b;
-    char pad1c[4];
-} Block;
-
-typedef Block Unk0202fa88;
-
-typedef struct {
-    Block *unk0;
-    int unk4;
-    unsigned short unk8;
-    unsigned short unka;
-    unsigned short unkc;
-    unsigned short unke;
-    short unk10;
-    short unk12;
-    Block *unk14[];
-} BankWork;
-
-typedef struct {
-    char pad0[0x10];
-    Block *unk10;
-    Block *unk14;
-    char pad18[0x40];
-    unsigned char unk58;
-} Request;
+typedef SoundBlock SoundBlock;
 
 extern void *data_021ab74c;
-extern Unk0202fa88 *func_0202fa88(unsigned int id);
 
 typedef unsigned int u32;
 typedef struct FndExpHeap FndExpHeap;
-typedef struct {
-    char pad0[0x38];
-    u32 waveCount;
-    u32 waveOffset[];
-} SndWaveArcView;
 
 extern int SND_GetWaveDataCount(SndWaveArc *waveArc);
 extern void Copy32(const void *src, void *dst, unsigned int size);
 extern void DC_StoreRange(const void *start, u32 size);
 extern u32 func_02033638(FndExpHeap *heap, void *memory, u32 size);
-extern Block *func_020310b4(Block *block, SndWaveArcView *waveArc, int waveArcNo, unsigned int waveNo, int flags);
+extern SoundBlock *func_020310b4(SoundBlock *block, SndWaveArc *waveArc, int waveArcNo, unsigned int waveNo, int flags);
 extern void SND_SetWaveDataAddress(SndWaveArc *waveArc, int index, int address);
 extern int func_02030974(int bankNo);
 
-int func_020306b8(Request *request, int flags) {
+int func_020306b8(SoundLoadRequest *request, int flags) {
     BankWork *work;
-    Block **waves;
+    SoundBlock **waves;
     SndBank *bank;
-    SndWaveArcView *waveArc;
-    Block *block;
+    SndWaveArc *waveArc;
+    SoundBlock *block;
     int i;
     SndInstCursor cursor;
     SndInstData inst;
@@ -80,10 +42,10 @@ int func_020306b8(Request *request, int flags) {
     if (block->unk19 != 1) {
         return 0;
     }
-    waveArc = (SndWaveArcView *)(block + 1);
+    waveArc = (SndWaveArc *)(block + 1);
     if (!(request->unk58 & 0x80)) {
         int waveArcNo;
-        Block *first;
+        SoundBlock *first;
 
         block = func_0202fa88(work->unka);
         if (!block) {
@@ -95,7 +57,7 @@ int func_020306b8(Request *request, int flags) {
         bank = (SndBank *)(block + 1);
         work->unk12 = 0;
         {
-            int count = SND_GetWaveDataCount((SndWaveArc *)waveArc);
+            int count = SND_GetWaveDataCount(waveArc);
             int twice = count * 2;
             int bytes = count * 4;
 
@@ -131,7 +93,8 @@ int func_020306b8(Request *request, int flags) {
                     work->unk12 = i;
                     return 0;
                 }
-                SND_SetWaveDataAddress((SndWaveArc *)waveArc, i, (int)(block + 1));
+                /* The table holds file offsets until a wave is loaded, then its address. */
+                SND_SetWaveDataAddress(waveArc, i, (int)(block + 1));
             }
         }
         work->unk12 = i;

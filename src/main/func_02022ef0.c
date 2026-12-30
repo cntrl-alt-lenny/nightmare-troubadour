@@ -1,8 +1,5 @@
-typedef struct {
-    char pad0[0xb0];
-    char *unkb0;
-} Unk020059a4;
+#include "game/script_objects.h"
 
-char *func_02022ef0(Unk020059a4 *self) {
-    return self->unkb0;
+Object3d *func_02022ef0(ScriptModel *self) {
+    return self->resources.object;
 }

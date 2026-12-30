@@ -1,3 +1,4 @@
+#include <nnsys/snd.h>
 #include "game/library_objects.h"
 
 extern short data_02067604[];
@@ -7,7 +8,6 @@ extern void *NNS_FndGetNextListObject(void *list, void *object);
 extern int SND_IsFinishedCommandTag(unsigned int arg);
 extern void ShutdownPlayer(SndSeqPlayer *player);
 extern void NNSi_SndFaderUpdate(SndFader *fader);
-extern int NNSi_SndFaderGet(SndFader *self);
 extern void SND_SetPlayerVolume(int player, int volume);
 extern int NNSi_SndFaderIsFinished(SndFader *fader);
 extern void ForceStopSeq(SndSeqPlayer *player);

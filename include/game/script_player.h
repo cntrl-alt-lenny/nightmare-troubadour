@@ -43,4 +43,10 @@ extern void ScriptObject_SetValue(void *object, int index, int value);     /* se
 extern int ScriptObject_GetValueThunk(void *object, int index);                  /* gets it */
 extern int Script_GetSharedValue(int index);                /* gets it */
 
+int func_020202b8(int option, char *value);
+
+char *func_020202a8(int index);
+
+extern char *data_0218e908[];
+
 #endif /* GAME_SCRIPT_PLAYER_H_ */

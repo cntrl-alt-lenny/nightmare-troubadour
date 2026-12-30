@@ -1,9 +1,9 @@
+#include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
 #include "game/thread_state.h"
 #include <nitro/os_irq.h>
 
 extern void OSi_DequeueItem(OSThread *thread, OSMutex *mutex);
-extern void OS_WakeupThread(void *c);
 
 void OS_UnlockMutex(void *object) {
     OSMutex *mutex = object;
@@ -14,7 +14,7 @@ void OS_UnlockMutex(void *object) {
         if (mutex->count == 0) {
             OSi_DequeueItem(thread, mutex);
             mutex->thread = 0;
-            OS_WakeupThread(&mutex->waiting);
+            OS_WakeupThread(&mutex->waiting.waiting);
         }
     }
     OS_RestoreIrq(irq);

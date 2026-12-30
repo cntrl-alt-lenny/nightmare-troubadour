@@ -1,24 +1,16 @@
+#include "game/sprite_list.h"
 typedef unsigned short u16;
 
-typedef struct Sprite {
-    u16 attr0;
-    u16 attr1;
-    u16 attr2;
-    u16 affine;
-} Sprite;
-
-extern Sprite *data_02093e24;
-extern Sprite *data_02093e28;
 
 Sprite *SpriteList_GetAffine(int engine, int index) {
     Sprite *output;
 
     switch (engine) {
     case 1:
-        output = data_02093e24;
+        output = data_02093e24->output;
         break;
     case 2:
-        output = data_02093e28;
+        output = data_02093e28->output;
         break;
     default:
         output = 0;

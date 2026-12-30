@@ -1,25 +1,10 @@
-#include "game/memory_clear.h"
+#include "game/heap_region.h"
+#include "game/library_objects.h"
+#include <nitro/mi.h>
 
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned char u8;
-
-typedef struct HeapRegion {
-    u8 *start, *end;
-} HeapRegion;
-
-typedef struct FndMBlock {
-    u16 signature;
-    u16 attribute;
-    u32 size;
-    struct FndMBlock *prev;
-    struct FndMBlock *next;
-} FndMBlock;
-
-typedef struct FndMBlockList {
-    FndMBlock *head;
-    FndMBlock *tail;
-} FndMBlockList;
 
 typedef struct FndExpHeap {
     u8 pad0[0x20];
@@ -62,7 +47,7 @@ u32 func_02033638(FndExpHeap *heap, void *memory, u32 size) {
     if (size > oldSize) {
         u8 *end = (u8 *)(oldSize + (u32)(block + 1));
         HeapRegion region;
-        u8 *oldStart;
+        u32 oldStart;
         FndMBlock *prev;
 
         for (next = list->head; next; next = next->next) {
@@ -76,20 +61,20 @@ u32 func_02033638(FndExpHeap *heap, void *memory, u32 size) {
         GetRegionOfMBlock(&region, next);
         prev = RemoveMBlock(list, next);
         oldStart = region.start;
-        region.start = (u8 *)(size + (u32)memory);
+        region.start = (size + (u32)memory);
         if ((u32)(region.end - region.start) < sizeof(FndMBlock)) {
             region.start = region.end;
         }
-        block->size = region.start - (u8 *)memory;
+        block->size = region.start - (u32)memory;
         if ((u32)(region.end - region.start) >= sizeof(FndMBlock)) {
             InsertMBlock(list, InitMBlock((void **)&region, 0x4652), prev);
         }
-        FillFreeMemory(heap, oldStart, region.start - oldStart);
+        FillFreeMemory(heap, (void *)oldStart, region.start - oldStart);
     } else {
         HeapRegion region;
 
-        region.start = (u8 *)(size + (u32)memory);
-        region.end = (u8 *)(block->size + (u32)(block + 1));
+        region.start = (size + (u32)memory);
+        region.end = (block->size + (u32)(block + 1));
         block->size = size;
         if (!RecycleRegion(list, &region)) {
             block->size = oldSize;

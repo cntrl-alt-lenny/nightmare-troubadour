@@ -1,38 +1,25 @@
-typedef struct {
-    unsigned char unk0;
-    unsigned char unk1;
-    unsigned short unk2;
-    unsigned short unk4;
-    unsigned char unk6;
-    unsigned char unk7;
-} Unk021ab734;
+#include "game/sound_load.h"
+typedef struct SoundStreamPlayer SoundStreamPlayer;
 
-typedef struct Block Block;
-typedef struct LoadRequest LoadRequest;
-typedef struct StreamPlayer StreamPlayer;
-
-extern Unk021ab734 *data_021ab734;
-extern int *data_021ac2ac;
-extern Block **data_021ac2a8;
+extern unsigned int *data_021ac2ac;
+extern SoundBlock **data_021ac2a8;
 extern unsigned int func_0202f68c(unsigned int id);
-extern LoadRequest *func_02031558(int soundId);
-extern void func_020313ac(LoadRequest *request);
-extern int Sound_LoadSequence(LoadRequest *request, int seqNo, int flags);
-extern int Sound_LoadBank(LoadRequest *request, int bankNo, int flags);
-extern StreamPlayer *func_0203169c(int idx);
+extern SoundLoadRequest *func_02031558(int soundId);
+extern void func_020313ac(SoundLoadRequest *request);
+extern int Sound_LoadSequence(SoundLoadRequest *request, int seqNo, int flags);
+extern int Sound_LoadBank(SoundLoadRequest *request, int bankNo, int flags);
+extern SoundStreamPlayer *func_0203169c(int idx);
 extern int func_02030ba4(void *player, int soundNo, int flags);
-extern int Sound_LoadGroup(LoadRequest *request, int groupNo, int flags);
-extern int Sound_LoadSequenceArchive(LoadRequest *request, int seqArcNo, int flags);
-extern int func_020306b8(LoadRequest *request, int flags);
+extern int Sound_LoadSequenceArchive(SoundLoadRequest *request, int seqArcNo, int flags);
+extern int func_020306b8(SoundLoadRequest *request, int flags);
 extern int func_0202cb2c(int id, int wantSize);
-extern int func_020311e8(LoadRequest *request, unsigned int id, int flags);
-extern void func_02030230(LoadRequest *request, int soundId, int flags);
-extern void func_0202f798(LoadRequest *request);
+extern void func_02030230(SoundLoadRequest *request, int soundId, int flags);
+extern void func_0202f798(SoundLoadRequest *request);
 
-LoadRequest *func_0202fe60(unsigned int soundId, int flags, int player) {
+SoundLoadRequest *func_0202fe60(unsigned int soundId, int flags, int player) {
     Unk021ab734 *def;
     int ok;
-    LoadRequest *request;
+    SoundLoadRequest *request;
 
     def = &data_021ab734[soundId & 0xffff];
     soundId = func_0202f68c(soundId);

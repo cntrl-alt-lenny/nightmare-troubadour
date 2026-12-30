@@ -1,3 +1,4 @@
+#include "game/script_player.h"
 #include "game/script_objects.h"
 
 typedef struct {
@@ -14,7 +15,6 @@ extern int func_02022d0c(ScriptModel *model);
 extern int func_0202226c(ScriptModel *model);
 extern int func_0201fbf8(ScriptObjectState *object, ScriptMotion *motion, ScriptVec *value);
 extern int func_0200d2e0(Object3d *object, int index, int amount);
-extern int func_020202a8(int index);
 extern int func_020227e0(ScriptModel *model);
 extern int func_02021b18(ScriptModel *model, int index, int on);
 extern int Object3d_SetAlphaScaleMask(Object3d *object, int bit, int enabled);
@@ -144,7 +144,7 @@ int func_020230d4(ScriptModel *model) {
                 break;
             case 2:
                 index = ScriptObject_ReadOperand(object, (word >> 20) & 15, word & 0xffff);
-                model->mesh.texture = (char *)func_020202a8(index);
+                model->mesh.texture = func_020202a8(index);
                 object->pc++;
                 break;
             }

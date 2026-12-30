@@ -34,7 +34,7 @@ void NNSi_G3dFuncSbc_NODE(G3dRenderState *state) {
         if (skip == 0) {
             G3dRenderObj *object = state->renderObj;
 
-            if (object->visAnm == 0 || !(object->visHints[(u32)nodeIndex >> 5] & (1 << (nodeIndex & 0x1f))) ||
+            if (object->visAnm == 0 || !(object->visHints[(u32)nodeIndex >> 5] & (1u << (nodeIndex & 0x1f))) ||
                 !object->visAnmFunc(state->visibilityResult, object->visAnm, nodeIndex)) {
                 *state->visibilityResult = state->pc[2] & 1;
             }

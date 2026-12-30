@@ -20,7 +20,7 @@ typedef struct DirEntry {
     } id;
     unsigned int isDirectory;
     unsigned int nameLength;
-    char name[1];
+    char name[];
 } DirEntry;
 
 typedef struct File {

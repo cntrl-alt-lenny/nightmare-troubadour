@@ -1,9 +1,5 @@
+#include <nitro/mi.h>
 typedef unsigned short u16;
-
-typedef union {
-    short s;
-    u16 u;
-} FillValue;
 
 typedef struct {
     u16 aids;
@@ -29,8 +25,6 @@ typedef struct {
 } WmDataSharing;
 
 extern void *WmGetSharedDataAddress(WmDataSharing *grid, int mask, unsigned char *data, int bits);
-extern void MIi_CpuCopy16(const void *src, void *dst, int size);
-extern void MIi_CpuClear16(unsigned short value, void *dst, int size);
 extern int OS_DisableIrq(void);
 extern int OS_RestoreIrq(int state);
 
@@ -57,10 +51,8 @@ void func_020545c4(WmDataSharing *sharing, int aid, void *src) {
     if (src != 0) {
         MIi_CpuCopy16(src, dst, sharing->stride);
     } else {
-        FillValue fill;
 
-        fill.s = 0;
-        MIi_CpuClear16(fill.u, dst, sharing->stride);
+        MI_CpuClear16(dst, sharing->stride);
     }
     irq = OS_DisableIrq();
     sharing->sets[index].aids &= ~mask;

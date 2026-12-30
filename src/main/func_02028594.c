@@ -1,33 +1,12 @@
+#include "game/graphics_file.h"
+#include "game/background_load.h"
+#include <nitro/mi.h>
 #include "game/card_text.h"
-#include "game/memory_clear.h"
-
-typedef struct {
-    char pad0[0xc];
-    u16 headerSize;
-    u16 count;
-} GraphicsFile;
-
-typedef struct {
-    GraphicsFile *file;
-    int unk4;
-    int map;
-    int tileOffset;
-    short paletteOffset;
-    u16 spriteCount;
-    u16 layer : 4;
-    u16 unk14_4 : 12;
-    u16 unk16;
-    int unk18;
-    int unk1c;
-    int unk20;
-} GraphicsLoadRequest;
 
 extern const char *data_02063330[];
 extern const char data_02069d1c[];
 extern int OS_SPrintf(char *dst, const char *format, ...);
-extern int func_0201bafc(void *dest);
 extern void *func_02006d98(const char *name, int align);
-extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern void func_02006d70(void *arg0);
 
 void func_02028594(int attribute) {

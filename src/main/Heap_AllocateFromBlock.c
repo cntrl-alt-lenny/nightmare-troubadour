@@ -1,6 +1,6 @@
+#include <nitro/mi.h>
 #include "game/heap_region.h"
 #include "game/library_objects.h"
-#include "game/memory_clear.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;

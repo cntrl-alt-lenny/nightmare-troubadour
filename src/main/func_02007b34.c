@@ -1,15 +1,12 @@
+#include "game/save_io.h"
+#include <nitro/os_cache.h>
 #include "game/named_deck.h"
 
 extern int data_02096f98;
 
-extern int CARD_IsEnabled(void);
 extern int OS_GetLockID(void);
-extern void Cartridge_LockBackup(u16 lock_id);
-extern void DC_FlushRange(void *start, u32 size);
 extern int func_02052128(unsigned int source, void *dest, unsigned int length, void (*callback)(void *argument), void *argument, int async);
 extern int func_02052058(unsigned int dest, const void *source, unsigned int length, void (*callback)(void *argument), void *argument, int async);
-extern u32 func_02009154(void *data, u32 size);
-extern void Cartridge_UnlockBackup(u16 lock_id);
 extern void func_02047544(u16 lockId);
 
 int func_02007b34(int index, NamedDeck *entry) {

@@ -1,10 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 rows[16];
-} GlyphTile8;
-
+#include "game/glyph_tiles.h"
+/* ARM gives zero for a shift of 32. Guards and 64-bit shifts both enlarge this loop. */
 static inline u32 readword(const u8 *src) {
     u32 shift = ((u32)src & 3) * 8;
     const u32 *p = (const u32 *)((u32)src & ~3);
@@ -34,6 +29,7 @@ static inline void put(u32 *out, u32 v, u32 palette) {
 }
 
 /* Expand four-bit pixels into bytes, with the palette in the high nibble. */
+/* Indexing adjacent tiles separately changes the loop. The row offsets span whole tiles. */
 void func_02004ba8(const u8 *src, int x, int y, int size, u32 paletteIndex,
                    int tilesPerRow, GlyphTile8 *dst, u32 rowBytes) {
     int row;

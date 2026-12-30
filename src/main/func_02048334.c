@@ -1,3 +1,4 @@
+#include <nitro/os_sync.h>
 typedef unsigned int u32;
 typedef unsigned long long u64;
 
@@ -16,7 +17,6 @@ extern int OS_DisableIrq(void);
 extern int OS_RestoreIrq(int state);
 extern void OS_SetAlarm(Alarm *alarm, u64 delay, void (*handler)(void *), void *arg);
 extern void func_02048328(void *thread);
-extern void OS_SleepThread(void *queue);
 
 /* 33514 / 64 ticks per millisecond */
 void func_02048334(u32 delay) {

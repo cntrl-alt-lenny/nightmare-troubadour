@@ -1,65 +1,23 @@
-#define REG_VCOUNT (*(volatile unsigned short *)0x04000006)
-
-typedef struct Slot Slot;
-
-typedef struct {
-    char pad0[8];
-    Slot *unk8;
-    int unkc;
-    unsigned int unk10;
-    int unk14;
-    unsigned char unk18;
-    char unk19;
-    char unk1a;
-    unsigned char unk1b;
-    char pad1c[4];
-} Block;
-
-struct Slot {
-    int unk0;
-    Block *unk4;
-    void *unk8;
-    int unkc;
-    unsigned int unk10;
-    int unk14;
-    int unk18;
-    unsigned short unk1c;
-    short unk1e;
-    unsigned short unk20;
-    unsigned short unk22;
-};
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkc;
-    Block *unk10;
-    int unk14;
-    unsigned int unk18[8];
-    Block *unk38[8];
-    char unk58;
-    unsigned char unk59;
-    char unk5a;
-    char unk5b;
-} Request;
+#include <nitro/io.h>
+#include "game/sound_load.h"
+#include "game/library_objects.h"
 
 extern short data_021ac29c;
 extern char data_021ab790[];
 extern int data_021ac2a0;
-extern char data_021ac2b0[];
-extern Slot data_021ac2bc[];
+extern FndList data_021ac2b0;
+extern SoundReadSlot data_021ac2bc[];
 extern unsigned short data_021ab718;
-extern Request data_021ac424[];
+extern SoundLoadRequest data_021ac424[];
 extern void OS_LockMutex(void *mutex);
 extern void OS_UnlockMutex(void *mutex);
 extern void *NNS_FndGetNextListObject(void *list, void *object);
-extern Slot *func_020315ec(Block *block);
+extern SoundReadSlot *func_020315ec(SoundBlock *block);
 extern void NNS_SndArcSetFileAddress(unsigned int id, void *address);
 extern int func_02031418(int *slot, unsigned int id, char *dst, unsigned int size, int offset, int fileOffset);
-extern int func_020306b8(Request *request, int flags);
-extern Block *func_0202faec(unsigned int id, Block *start);
-extern void func_0202f798(Request *request);
+extern int func_020306b8(SoundLoadRequest *request, int flags);
+extern SoundBlock *func_0202faec(unsigned int id, SoundBlock *start);
+extern void func_0202f798(SoundLoadRequest *request);
 extern int func_02031958(void);
 extern void func_02032408(int a);
 
@@ -75,12 +33,12 @@ int func_02030278(void) {
     int pending;
     int result;
     int i;
-    Block *block;
-    Request *request;
+    SoundBlock *block;
+    SoundLoadRequest *request;
     int urgent;
-    Block *start;
+    SoundBlock *start;
     int n;
-    Slot *slot;
+    SoundReadSlot *slot;
 
     urgent = 0;
     pending = 0;
@@ -93,7 +51,7 @@ int func_02030278(void) {
             if (UnlockIfInterrupted()) {
                 return 1;
             }
-            block = NNS_FndGetNextListObject(data_021ac2b0, block);
+            block = NNS_FndGetNextListObject(&data_021ac2b0, block);
             if (block == 0) {
                 break;
             }
@@ -199,7 +157,7 @@ int func_02030278(void) {
 
     request = data_021ac424;
     for (n = 0; n < 32; n++, request++) {
-        if (request->unk4 != 0 && request->unk59 != 1) {
+        if (request->id != 0 && request->unk59 != 1) {
             pending++;
             OS_LockMutex(data_021ab790);
             if (UnlockIfInterrupted()) {
@@ -212,7 +170,7 @@ int func_02030278(void) {
                     pending--;
                 }
             } else {
-                Block *found;
+                SoundBlock *found;
                 int j;
 
                 start = 0;

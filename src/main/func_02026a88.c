@@ -1,15 +1,4 @@
-typedef struct {
-    int unk0;
-    int unk4;
-} UnkOffsets_021ab294;
-
-typedef struct {
-    UnkOffsets_021ab294 *unk0;
-    char *unk4;
-    char *unk8;
-} UnkStruct_021ab294;
-
-extern UnkStruct_021ab294 *data_021ab294;
+#include "game/main_shared.h"
 
 char *func_02026a88(int index) {
     UnkStruct_021ab294 *files = data_021ab294;

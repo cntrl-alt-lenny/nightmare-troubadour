@@ -1,12 +1,13 @@
+#include <nitro/io.h>
+#include "game/scene2d.h"
+#include <nitro/os_irq.h>
+#include <nitro/mi.h>
 #include "game/gx_dma.h"
-#include "game/memory_clear.h"
 #include "game/shared_scene.h"
 #include "game/thread_state.h"
 
 typedef void (*IrqCallback)(void);
 
-#define REG_IME (*(volatile u16 *)0x4000208)
-#define REG_POWCNT1 (*(volatile u16 *)0x4000304)
 extern void *data_02093e58;
 extern int data_02093e5c[];
 
@@ -16,7 +17,6 @@ extern void func_020435f8(void);
 extern void PXI_Init(void);
 extern void RTC_Init(void);
 extern void func_020067fc(void);
-extern void OS_SetIrqFunction(unsigned int mask, IrqCallback callback);
 extern unsigned int OS_EnableIrqMask(unsigned int mask);
 extern int GX_VBlankIntr(int enable);
 extern int OS_EnableInterrupts(void);

@@ -1,10 +1,6 @@
+#include "game/wm_records.h"
 typedef int BOOL;
 typedef unsigned short u16;
-
-typedef struct {
-    u16 unk0;
-    u16 error;
-} WmEventHeader;
 
 typedef void (*TraceFunc)(const char *format, ...);
 
@@ -16,9 +12,9 @@ extern void Wh_SetState(int state);
 extern void Wh_SetError(int code);
 extern BOOL func_0201d730(void);
 
-void WH_StateOutEndScan(WmEventHeader *event) {
-    if (event->error != 0) {
-        Wh_SetError(event->error);
+void WH_StateOutEndScan(WmEvent *event) {
+    if (event->head.error != 0) {
+        Wh_SetError(event->head.error);
         return;
     }
     Wh_SetState(1);

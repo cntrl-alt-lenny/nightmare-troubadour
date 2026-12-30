@@ -1,5 +1,5 @@
 extern int data_021b6328;
-extern void (*data_021b632c)(void);
+extern int (*data_021b632c)(void);
 
 extern void Cartridge_InitLock(void);
 extern void PXI_Init(void);

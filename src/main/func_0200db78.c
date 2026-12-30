@@ -1,11 +1,12 @@
+#include "game/object3d.h"
 #include "game/main_shared.h"
 #include "game/memory_clear.h"
 
-typedef struct {
+struct TextureTrackFile {
     char pad0[0x18];
     int count;
     int trackOffset;
-} TextureTrackFile;
+};
 
 typedef struct {
     u16 keyCount;
@@ -20,20 +21,6 @@ typedef struct {
     TextureFileData data;
     int unk14;
 } TextureFileTrack;
-
-typedef struct {
-    int active;
-    u16 keyCount;
-    u16 frameCount;
-    void *textures;
-    void *palettes;
-    void *frames;
-} TextureTrack;
-
-typedef struct {
-    int count;
-    TextureTrack **tracks;
-} TextureTracks;
 
 extern void *NNS_FndAllocFromExpHeapEx(void *heap, unsigned int requested, int align);
 extern void func_02007564(void *block, int group);
@@ -75,11 +62,12 @@ TextureTracks *func_0200db78(TextureTrackFile *base) {
 
             animation->tracks[i]->active = src->active;
             if (src->active != 0) {
-                animation->tracks[i]->keyCount = data->keyCount;
-                animation->tracks[i]->frameCount = data->frameCount;
-                animation->tracks[i]->textures = (void *)(data->textureOffset + (unsigned int)base);
-                animation->tracks[i]->palettes = (void *)(data->paletteOffset + (unsigned int)base);
-                animation->tracks[i]->frames = (void *)(data->frameOffset + (unsigned int)base);
+                animation->tracks[i]->curve.count = data->keyCount;
+                animation->tracks[i]->curve.duration = data->frameCount;
+                /* Adding byte pointers changes the three offset loads. These offsets are relative to the file base. */
+                animation->tracks[i]->curve.textures = (void *)(data->textureOffset + (unsigned int)base);
+                animation->tracks[i]->curve.palettes = (void *)(data->paletteOffset + (unsigned int)base);
+                animation->tracks[i]->curve.starts = (void *)(data->frameOffset + (unsigned int)base);
             }
         }
     }

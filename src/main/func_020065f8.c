@@ -1,15 +1,5 @@
+#include "game/touch_panel.h"
 #include "game/touch.h"
-
-typedef struct TouchSample {
-    u16 x;
-    u16 y;
-    u16 touch;
-    u16 validity;
-} TouchSample;
-
-extern void TP_RequestSamplingAsync(void);
-extern int TP_WaitRawResult(TouchSample *out);
-extern void TP_GetCalibratedPoint(TouchSample *result, const TouchSample *raw);
 
 void func_020065f8(void) {
     TouchSample raw;

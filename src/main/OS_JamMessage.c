@@ -11,13 +11,13 @@ int OS_JamMessage(OSMessageQueue *c, void *value, int flagarg) {
                 OS_RestoreIrq(irq);
                 return 0;
             }
-            OS_SleepThread(c);
+            OS_SleepThread(&c->sendQueue.waiting);
         } while (c->capacity <= c->used);
     }
     c->first = (c->first + c->capacity - 1) % c->capacity;
     c->slots[c->first] = value;
     c->used = c->used + 1;
-    OS_WakeupThread(&c->recvQueue);
+    OS_WakeupThread(&c->recvQueue.waiting);
     OS_RestoreIrq(irq);
     return 1;
 }

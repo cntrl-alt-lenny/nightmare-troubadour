@@ -1,3 +1,4 @@
+#include <nitro/mi.h>
 #include "game/script_objects.h"
 
 typedef struct {
@@ -8,7 +9,6 @@ typedef struct {
 extern const SpriteDimension data_02069a04[];
 extern const SpriteDimension data_02069a08[];
 extern Sprite *func_020060f0(int engine, int order);
-extern void MIi_CpuCopy16(const void *src, void *dst, int size);
 
 static inline void pack(Sprite *s, int x, int y, int priority, u32 size, int mode, u32 tile, u32 palette) {
     s->attr01 = (((size & 12) << 12) | ((size & 3) << 30)) |

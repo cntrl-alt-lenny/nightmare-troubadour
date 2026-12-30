@@ -3,7 +3,7 @@
 #include "game/ov000_object.h"
 #include <nnsys/fnd_heap.h>
 
-extern void func_02007320(Ov000TextureNode *p);
+extern void func_02007320(void *block);
 
 static inline void FreeBlock(void *block) {
     func_02007320(block);

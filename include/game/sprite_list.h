@@ -25,4 +25,6 @@ typedef struct {
 extern Sprite *SpriteList_GetAffine(int engine, int index);
 extern void SpriteList_MakeMatrix(int scaleX, int scaleY, int angle, int *matrix);
 
+extern SpriteQueue *data_02093e24, *data_02093e28;
+
 #endif /* GAME_SPRITE_LIST_H_ */

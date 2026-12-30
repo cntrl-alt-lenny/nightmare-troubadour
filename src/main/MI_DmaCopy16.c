@@ -11,7 +11,7 @@ void MI_DmaCopy16(int channel, const void *src, void *dst, u32 size) {
         return;
     }
     MIi_CheckDma0SourceAddress(channel, (u32)src, size, 0);
-    cnt = (u32 *)0x040000b0 + (channel * 3 + 2);
+    cnt = (u32 *)REG_DMA0SAD + (channel * 3 + 2);
     while (*(volatile u32 *)cnt & 0x80000000) {
     }
     MIi_DmaSetParams_wait(channel, (u32)src, (u32)dst, (size >> 1) | 0x80000000);

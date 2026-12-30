@@ -1,13 +1,7 @@
+#include <nnsys/gfd.h>
 typedef unsigned int u32;
 
-typedef struct Node {
-    u32 unk0;
-    u32 unk4;
-    struct Node *prev;
-    struct Node *next;
-} Node;
-
-Node *func_02034ad8(Node *nodes, u32 count) {
+VramNode *func_02034ad8(VramNode *nodes, u32 count) {
     u32 i;
 
     for (i = 0; i < count - 1; i++) {

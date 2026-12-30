@@ -1,9 +1,10 @@
+#include "game/main_shared.h"
 #include "game/save.h"
 
-extern void *func_02019a88(void);
 
 /* The result of func_02019a88 is not used here. */
+extern Main_02019a88 *func_02019a88(void);
 void func_02018af0(int count) {
     func_02019a88();
-    gSave.titles[0] += count;
+    gSave.points += count;
 }

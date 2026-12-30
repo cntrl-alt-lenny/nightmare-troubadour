@@ -1,3 +1,4 @@
+#include "game/script_player.h"
 #include "game/script_objects.h"
 
 extern int func_0202542c(ScriptSprite *sprite, ScriptSpriteData *def);
@@ -7,7 +8,6 @@ extern int func_02024f4c(ScriptSprite *sprite);
 extern int func_0201fbf8(ScriptObjectState *object, ScriptMotion *motion, ScriptVec *value);
 extern int func_02024cbc(ScriptSprite *sprite, int paused, int playbackFlags, int index, int frame);
 extern int func_02024c6c(ScriptSprite *sprite, int index, int on);
-extern int func_020202a8(int index);
 extern int func_02025240(ScriptSprite *sprite);
 extern int func_02020324(ScriptObjectState *object);
 extern int func_02024e74(ScriptSprite *sprite);
@@ -83,8 +83,8 @@ int func_0202566c(ScriptSprite *sprite) {
             ScriptVec *position = &sprite->pos;
             ScriptMotion *motion = &sprite->motion;
 
-            position->x = (short)OPERAND(sprite->state.pc[1]) << 4;
-            position->y = (short)OPERAND(sprite->state.pc[1] >> 16) << 4;
+            position->x = (short)OPERAND(sprite->state.pc[1]) * 16;
+            position->y = (short)OPERAND(sprite->state.pc[1] >> 16) * 16;
             motion->from = *position;
             sprite->state.pc += 3;
             break;
@@ -134,7 +134,7 @@ int func_0202566c(ScriptSprite *sprite) {
                 break;
             }
             case 2:
-                sprite->still.data.file = (const char *)func_020202a8(OPERAND4(*sprite->state.pc));
+                sprite->still.data.file = func_020202a8(OPERAND4(*sprite->state.pc));
                 sprite->state.pc++;
                 break;
             }

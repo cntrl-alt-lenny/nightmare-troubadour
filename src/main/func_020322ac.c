@@ -1,4 +1,5 @@
-#include "game/memory_clear.h"
+#include "game/library_objects.h"
+#include <nitro/mi.h>
 
 typedef unsigned short u16;
 
@@ -22,9 +23,9 @@ typedef struct {
     unsigned int unk14;
 } StreamNode;
 
-extern char data_021acfa8[];
-extern char data_021acfb4[];
-extern char data_021acfd0[];
+extern FndList data_021acfa8;
+extern FndList data_021acfb4;
+extern FndList data_021acfd0;
 extern int OS_DisableIrq(void);
 extern int OS_RestoreIrq(int state);
 extern void *NNS_FndGetNextListObject(void *list, void *object);
@@ -45,7 +46,7 @@ void func_020322ac(int status, int channelCount, void **buffers, unsigned int le
     if (player->unkba >= 3) {
         node = 0;
         do {
-            node = NNS_FndGetNextListObject(data_021acfa8, node);
+            node = NNS_FndGetNextListObject(&data_021acfa8, node);
         } while (node != 0 && node->unk8 != player);
         i = 0;
         do {
@@ -53,16 +54,16 @@ void func_020322ac(int status, int channelCount, void **buffers, unsigned int le
             i++;
         } while (i < player->unkb8);
         player->unk78->unk24++;
-        NNS_FndRemoveListObject(data_021acfa8, node);
+        NNS_FndRemoveListObject(&data_021acfa8, node);
         player->unkba--;
         irq = OS_DisableIrq();
-        NNS_FndAppendListObject(data_021acfb4, node);
+        NNS_FndAppendListObject(&data_021acfb4, node);
         OS_RestoreIrq(irq);
     }
     irq = OS_DisableIrq();
-    node = NNS_FndGetNextListObject(data_021acfb4, 0);
+    node = NNS_FndGetNextListObject(&data_021acfb4, 0);
     if (node != 0) {
-        NNS_FndRemoveListObject(data_021acfb4, node);
+        NNS_FndRemoveListObject(&data_021acfb4, node);
     }
     OS_RestoreIrq(irq);
     if (node == 0) {
@@ -73,6 +74,6 @@ void func_020322ac(int status, int channelCount, void **buffers, unsigned int le
     node->unkc[1] = buffers[1];
     node->unk14 = length;
     player->unkba++;
-    NNS_FndAppendListObject(data_021acfa8, node);
-    OS_WakeupThreadDirect(data_021acfd0);
+    NNS_FndAppendListObject(&data_021acfa8, node);
+    OS_WakeupThreadDirect(&data_021acfd0);
 }

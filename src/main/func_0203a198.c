@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/model_callbacks.h"
 #include "game/model_commands.h"
 

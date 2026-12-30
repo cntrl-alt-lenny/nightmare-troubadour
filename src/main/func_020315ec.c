@@ -1,23 +1,9 @@
-typedef struct {
-    int unk0;
-    int unk4;
-    char pad8[0x18];
-    unsigned short unk20;
-    unsigned short unk22;
-} Slot;
+#include "game/sound_load.h"
+extern SoundReadSlot data_021ac2bc[];
 
-typedef struct {
-    char pad0[0x10];
-    unsigned int unk10;
-    char pad14[7];
-    unsigned char unk1b;
-} Block;
-
-extern Slot data_021ac2bc[];
-
-Slot *func_020315ec(Block *block) {
+SoundReadSlot *func_020315ec(SoundBlock *block) {
     int count;
-    Slot *slot = data_021ac2bc;
+    SoundReadSlot *slot = data_021ac2bc;
     int i;
     int used;
 

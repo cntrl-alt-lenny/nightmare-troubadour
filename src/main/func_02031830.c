@@ -8,8 +8,8 @@ typedef struct {
 
 extern char data_021ab77c[];
 extern char data_021ab768[];
-extern char data_021acfa8[];
-extern char data_021acfb4[];
+extern FndList data_021acfa8;
+extern FndList data_021acfb4;
 extern void OS_LockMutex(void *mutex);
 extern void OS_UnlockMutex(void *mutex);
 extern void func_02032268(SoundStreamPlayer *player);
@@ -43,14 +43,14 @@ void func_02031830(SoundStreamPlayer *player, int fadeFrames) {
     irq = OS_DisableIrq();
     node = 0;
     for (;;) {
-        node = NNS_FndGetNextListObject(data_021acfa8, node);
+        node = NNS_FndGetNextListObject(&data_021acfa8, node);
         if (node == 0) {
             break;
         }
         if (node->unk8 == player) {
-            NNS_FndRemoveListObject(data_021acfa8, node);
+            NNS_FndRemoveListObject(&data_021acfa8, node);
             irq2 = OS_DisableIrq();
-            NNS_FndAppendListObject(data_021acfb4, node);
+            NNS_FndAppendListObject(&data_021acfb4, node);
             OS_RestoreIrq(irq2);
         }
     }

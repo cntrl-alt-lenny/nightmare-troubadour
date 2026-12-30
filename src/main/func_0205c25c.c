@@ -1,20 +1,12 @@
+#include "game/base_ten.h"
 typedef unsigned int u32;
 typedef unsigned long long u64;
-
-typedef struct BaseTen {
-    unsigned char negative;
-    unsigned char unk01;
-    short power10;
-    unsigned char used;
-    unsigned char digitBytes[32];
-} BaseTen;
 
 extern float data_02093a1c;
 extern const char data_02093cbc[];
 extern const double data_02093c7c[8];
 
 extern double Runtime_CopyDoubleSign(double magnitude, double sign);
-extern void __str2dec(BaseTen *out, const char *text, int power10);
 extern int func_0205cf8c(const BaseTen *left, const BaseTen *right);
 extern double func_0205df08(u32 value);
 extern double func_0205df44(int value);
@@ -24,11 +16,11 @@ extern int func_0205eefc(double a, double b);
 extern double func_0205c250(double x, double y);
 extern double func_02060378(double a, double b);
 extern double func_0205bf6c(double x, int n);
-extern void func_0205ca78(BaseTen *out, double value);
 extern int __equals_dec(const BaseTen *left, const BaseTen *right);
 extern void func_0205ccd0(BaseTen *difference, const BaseTen *larger, const BaseTen *smaller);
 extern double func_0205e48c(double a, double b);
 
+/* A union for the double and its words changes the generated rounding loop. */
 static inline int classify(double x) {
     switch (((int *)&x)[1] & 0x7ff00000) {
     case 0x7ff00000:

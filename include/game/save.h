@@ -17,8 +17,6 @@ typedef union {
     u8 bytes[0xc94];
     struct {
         u32 unk00;
-        /* duelLayout: bit 0 the phase bar at the right edge; bit 1 field and phase bar 16 pixels
-         * higher, the card name at the bottom */
         union {
             struct { u32 language : 3, : 2, : 27; };
             struct { u32 : 3, unk4_3 : 1, unk4_4 : 1, : 27; };
@@ -36,8 +34,12 @@ typedef union {
         u32 unk5ec;
         u32 unk5f0;
         u32 unk5f4;
-        u32 clothesAndDisks;
-        u32 titles[2];              /* 0x5fc */
+        /* The old spellings remain for overlays built separately during migration. */
+        union { u32 experienceTowardsNextLevel; u32 clothesAndDisks; }; /* 0x5f8 */
+        union {
+            struct { u32 points, unk600; }; /* 0x5fc */
+            u32 titles[2];
+        };
         union {
             u32 : 16;
             u32 unk604;

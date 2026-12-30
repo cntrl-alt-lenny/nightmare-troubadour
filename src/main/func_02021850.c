@@ -1,25 +1,6 @@
+#include "game/script_objects.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    short x, y, z;
-} ScriptLightDirection;
-
-typedef struct {
-    ScriptLightDirection direction;
-    u16 colour;
-} ScriptLight;
-
-typedef struct {
-    u32 *pc;
-    int timer;
-} ScriptObjectState;
-
-typedef struct {
-    ScriptObjectState state;
-    char pad8[0x60];
-    ScriptLight lights[4];
-} ScriptLightSet;
 
 extern int func_02020324(ScriptObjectState *object);
 extern int Script_ResetLights(ScriptLightSet *o);

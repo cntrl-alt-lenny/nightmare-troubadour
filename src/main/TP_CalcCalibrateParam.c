@@ -1,3 +1,4 @@
+#include <nitro/io.h>
 #include "game/touch_panel.h"
 #include <nitro/os_irq.h>
 
@@ -16,33 +17,33 @@ int TP_CalcCalibrateParam(TouchCalibration *calibration, unsigned short rawX1, u
         return 1;
     }
     irq = OS_DisableIrq();
-    scaledDeltaX = (rawX1 - rawX2) << 8;
+    scaledDeltaX = (rawX1 - rawX2) * 256;
     screenDeltaX = screenX1 - screenX2;
-    *(volatile unsigned short *)0x04000280 = 0;
-    *(volatile int *)0x04000290 = scaledDeltaX;
-    *(volatile unsigned long long *)0x04000298 = (unsigned int)screenDeltaX;
+    REG_DIVCNT = 0;
+    REG_DIV_NUMER_L = scaledDeltaX;
+    REG_DIV_DENOM = (unsigned int)screenDeltaX;
     deltaY = rawY1 - rawY2;
     screenDeltaY = screenY1 - screenY2;
-    while (*(volatile unsigned short *)0x04000280 & 0x8000) {
+    while (REG_DIVCNT & 0x8000) {
     }
-    dx = *(volatile int *)0x040002a0;
-    *(volatile unsigned short *)0x04000280 = 0;
-    *(volatile int *)0x04000290 = deltaY << 8;
-    *(volatile unsigned long long *)0x04000298 = (unsigned int)screenDeltaY;
+    dx = REG_DIV_RESULT_L;
+    REG_DIVCNT = 0;
+    REG_DIV_NUMER_L = deltaY * 256;
+    REG_DIV_DENOM = (unsigned int)screenDeltaY;
     if (dx >= 0x8000 || dx < -0x8000) {
         OS_RestoreIrq(irq);
         return 1;
     }
     calibration->dx = dx;
-    offsetX = (((rawX1 + rawX2) << 8) - calibration->dx * (screenX1 + screenX2)) << 9 >> 16;
+    offsetX = (int)((unsigned int)(((rawX1 + rawX2) << 8) - calibration->dx * (screenX1 + screenX2)) << 9) >> 16;
     if (offsetX >= 0x8000 || offsetX < -0x8000) {
         OS_RestoreIrq(irq);
         return 1;
     }
     calibration->x = offsetX;
-    while (*(volatile unsigned short *)0x04000280 & 0x8000) {
+    while (REG_DIVCNT & 0x8000) {
     }
-    dy = *(volatile int *)0x040002a0;
+    dy = REG_DIV_RESULT_L;
     OS_RestoreIrq(irq);
     if (dy >= 0x8000 || dy < -0x8000) {
         return 1;

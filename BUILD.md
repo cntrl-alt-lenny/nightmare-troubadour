@@ -109,7 +109,8 @@ The same bytes are necessary, not enough. So the gate also demands:
   ours must name the same one and not write its address as a number. Each of our functions must have
   the name that `symbols.txt` has at its address.
 - **No fake matches** (`check_fake_matches.py`): no data written as code, no forced sections or
-  registers, no `do { } while (0)`, no `volatile` locals.
+  registers, no `do { } while (0)`, no volatile locals in sources or headers except the fill value
+  in `MI_CpuFill16`, `MI_CpuFill32` and `MI_CpuFillFast` in `nitro/mi.h`.
 - **Calls that fit** (`check_call_mismatches.py`), as far as the tool can see. It fails on a call
   with too few or too many arguments, on a used or returned result of a function that we define as
   `void`, and on a declaration that gives such a function a result, unless

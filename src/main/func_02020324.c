@@ -1,17 +1,10 @@
+#include "game/script_state.h"
 typedef unsigned int u32;
 typedef unsigned short u16;
 
-typedef struct ScriptObjectState {
-    u32 *pc;
-    int timer;
-    char pad8[0x40];
-    u32 *events[4];
-    u32 *stack[4];
-} ScriptObjectState;
-
 typedef struct ScriptBranch {
     u32 word;
-    u32 *targets[1];
+    u32 *targets[];
 } ScriptBranch;
 
 extern int ScriptObject_ReadOperand(ScriptObjectState *object, int mode, int operand);

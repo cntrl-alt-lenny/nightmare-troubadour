@@ -1,9 +1,5 @@
+#include "game/glyph_tiles.h"
 #include "game/text.h"
-
-extern char *data_02093dc8[9][2];
-
-extern void func_02003c38(char *src, int x, int y, int size, int tilesPerRow, char *tiles,
-    int rowBytes);
 
 static inline int SecondLevelIndex(u8 high, u8 low) {
     return (high - 0x88 - (high >= 0xe0 ? 0x40 : 0)) * 188 + (low + 0x170) - (low >> 7);
@@ -81,5 +77,5 @@ void func_020023dc(TextState *text, int code, char *tiles, int x, int y, int siz
         }
     }
     base += glyphBytes * code;
-    func_02003c38(base, x, y, size, text->width, tiles, rowBytes);
+    func_02003c38(base, x, y, size, text->width, (u32 *)tiles, rowBytes);
 }

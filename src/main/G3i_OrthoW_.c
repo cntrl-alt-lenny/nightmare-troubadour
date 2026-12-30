@@ -1,3 +1,5 @@
+#include <nitro/io.h>
+#include "game/object3d.h"
 #include "game/display_load.h"
 #include "game/runtime_math.h"
 
@@ -5,16 +7,16 @@ typedef long long s64;
 typedef unsigned long long u64;
 extern s64 _ll_sdiv(s64 numerator, s64 denominator);
 
-void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, int scale, int load,
+void G3i_OrthoW_(int top, int bottom, int left, int right, int nearz, int farz, int scale, int load,
     int *out) {
-    s64 z, y, x;
+    s64 x, y, z;
     int a, b, c;
-    int *port;
+    volatile int *port;
 
-    FX_InvAsync(farz - nearz);
+    FX_InvAsync(right - left);
     if (load) {
-        *(int *)0x04000440 = 0;
-        port = (int *)0x04000458;
+        REG_MTX_MODE = 0;
+        port = &REG_MTX_LOAD_4X4;
     }
     if (out) {
         out[1] = 0;
@@ -28,13 +30,13 @@ void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, 
         out[11] = 0;
         out[15] = scale;
     }
-    z = FX_GetDivResultFx64c();
-    *(u64 *)0x04000290 = 0x100000000000ULL;
-    *(u64 *)0x04000298 = (unsigned int)(top - bottom);
+    x = FX_GetDivResultFx64c();
+    REG_DIV_NUMER = 0x100000000000ULL;
+    REG_DIV_DENOM = (unsigned int)(top - bottom);
     if (scale != 0x1000) {
-        z = _ll_sdiv(z * scale, 0x1000);
+        x = _ll_sdiv(x * scale, 0x1000);
     }
-    a = ((z << 13) + 0x80000000LL) >> 32;
+    a = ((x * 8192) + 0x80000000LL) >> 32;
     if (load) {
         *port = a;
         *port = 0;
@@ -46,12 +48,12 @@ void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, 
         out[0] = a;
     }
     y = FX_GetDivResultFx64c();
-    *(u64 *)0x04000290 = 0x100000000000ULL;
-    *(u64 *)0x04000298 = (unsigned int)(left - right);
+    REG_DIV_NUMER = 0x100000000000ULL;
+    REG_DIV_DENOM = (unsigned int)(nearz - farz);
     if (scale != 0x1000) {
         y = _ll_sdiv(y * scale, 0x1000);
     }
-    b = ((y << 13) + 0x80000000LL) >> 32;
+    b = ((y * 8192) + 0x80000000LL) >> 32;
     if (load) {
         *port = b;
         *port = 0;
@@ -62,11 +64,11 @@ void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, 
     if (out) {
         out[5] = b;
     }
-    x = FX_GetDivResultFx64c();
+    z = FX_GetDivResultFx64c();
     if (scale != 0x1000) {
-        x = _ll_sdiv(x * scale, 0x1000);
+        z = _ll_sdiv(z * scale, 0x1000);
     }
-    c = ((x << 13) + 0x80000000LL) >> 32;
+    c = ((z * 8192) + 0x80000000LL) >> 32;
     if (load) {
         *port = c;
         *port = 0;
@@ -74,9 +76,9 @@ void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, 
     if (out) {
         out[10] = c;
     }
-    a = (z * -(farz + nearz) + 0x80000000LL) >> 32;
+    a = (x * -(right + left) + 0x80000000LL) >> 32;
     b = (y * -(top + bottom) + 0x80000000LL) >> 32;
-    c = (x * (right + left) + 0x80000000LL) >> 32;
+    c = (z * (farz + nearz) + 0x80000000LL) >> 32;
     if (load) {
         *port = a;
         *port = b;

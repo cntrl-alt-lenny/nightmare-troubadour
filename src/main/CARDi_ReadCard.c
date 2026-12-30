@@ -1,9 +1,10 @@
+#include <nitro/io.h>
 #include "game/card_service.h"
 
 void CARDi_ReadCard(CardRomReader *req) {
     CardService *const c = &gCartridgeState;
-    unsigned int *rctrl = (unsigned int *)0x040001a4;
-    unsigned int *rdata = (unsigned int *)0x04100010;
+    volatile unsigned int *rctrl = &REG_CARD_CNT;
+    volatile unsigned int *rdata = &REG_CARD_DATA;
     unsigned int *dst;
     unsigned int *buf = req->cache.words;
 

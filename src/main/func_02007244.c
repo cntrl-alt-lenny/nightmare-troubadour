@@ -1,5 +1,6 @@
+#include <nnsys/fnd_heap.h>
+#include <nitro/mi.h>
 #include "game/main_shared.h"
-#include "game/memory_clear.h"
 #include "game/memory.h"
 
 extern unsigned int OS_GetArenaLo(unsigned int idx);
@@ -9,7 +10,6 @@ extern void *NNS_FndCreateExpHeapEx(void *address, unsigned int len, unsigned sh
 extern void func_020075e4(void);
 extern unsigned int OS_EnableIrqMask(unsigned int mask);
 extern int FS_TryLoadTable(void *buffer, int size);
-extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
 extern void func_02007564(void *block, int group);
 
 void func_02007244(void) {

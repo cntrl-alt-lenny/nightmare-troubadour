@@ -1,13 +1,9 @@
+#include "game/text.h"
+#include <nitro/mi.h>
 #include "game/card_text.h"
-#include "game/memory_clear.h"
 #include "game/save.h"
 
-typedef struct {
-    int halfWidth;
-} TextSettings;
-
 extern TextState data_02093df0;
-extern TextSettings gTextSettings;
 extern char data_02069cf4[9];
 extern const char data_02069d00[];
 extern char data_02069d08[9];

@@ -1,50 +1,23 @@
+#include "game/sound_load.h"
+#include "game/library_objects.h"
 #include <nnsys/fnd_heap.h>
-
-typedef struct {
-    void *head;
-    void *tail;
-    unsigned short count;
-    unsigned short linkOffset;
-} FndList;
-
-typedef struct {
-    char pad0[8];
-    void *unk8;
-    int unkc;
-    unsigned int unk10;
-    int unk14;
-    unsigned char unk18;
-    unsigned char unk19;
-    unsigned char unk1a;
-    unsigned char unk1b;
-    char pad1c[4];
-    char unk20[0x40];
-} Block;
-
-typedef struct {
-    unsigned short unk0;
-    unsigned short unk2;
-    char pad4[4];
-} Unk021ab734;
 
 typedef struct {
     unsigned int unk0;
 } StrmInfo;
 
-extern Unk021ab734 *data_021ab734;
 extern void *data_021ab74c;
 extern unsigned short data_021ac298;
 extern FndList data_021ac2b0;
 extern unsigned short data_021ac29c;
 extern void *NNS_SndArcGetStrmInfo(int idx);
-extern Block *func_0202fa88(unsigned int id);
 extern int func_02031418(int *romBase, unsigned int id, char *dst, unsigned int size, int offset, int fileOffset);
 extern void NNS_SndArcSetFileAddress(unsigned int id, void *address);
 extern void NNS_FndAppendListObject(void *list, void *object);
-extern void func_0203130c(Block *block);
+extern void func_0203130c(SoundBlock *block);
 
 int func_02030ba4(void *player, int soundNo, int flags) {
-    Block *block;
+    SoundBlock *block;
     unsigned int id;
 
     id = ((StrmInfo *)NNS_SndArcGetStrmInfo(data_021ab734[soundNo & 0xffff].unk2))->unk0;
@@ -52,7 +25,7 @@ int func_02030ba4(void *player, int soundNo, int flags) {
     if (block != 0) {
         block->unk18++;
     } else {
-        block = NNS_FndAllocFromExpHeapEx(data_021ab74c, sizeof(Block), 4);
+        block = NNS_FndAllocFromExpHeapEx(data_021ab74c, sizeof(SoundBlock) + 0x40, 4);
         if (block == 0) {
             return 0;
         }
@@ -65,10 +38,10 @@ int func_02030ba4(void *player, int soundNo, int flags) {
         block->unkc = 0x40;
         block->unk19 = 1;
         if (flags & 0x8000) {
-            if (func_02031418(0, id, block->unk20, 0x40, 0, 0) != 0x40) {
+            if (func_02031418(0, id, (char *)(block + 1), 0x40, 0, 0) != 0x40) {
                 return 0;
             }
-            NNS_SndArcSetFileAddress(id, block->unk20);
+            NNS_SndArcSetFileAddress(id, (char *)(block + 1));
             block->unk19 = 1;
         } else {
             block->unk19 = 2;
