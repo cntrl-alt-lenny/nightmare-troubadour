@@ -92,6 +92,10 @@ src/overlay016/func_ov016_022614b0.c:
     complete
     .text start:0x022614b0 end:0x02261638
 
+src/overlay016/func_ov016_02261638.c:
+    complete
+    .text start:0x02261638 end:0x02261afc
+
 src/overlay016/func_ov016_02261afc.c:
     complete
     .text start:0x02261afc end:0x02261c04

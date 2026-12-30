@@ -156,6 +156,10 @@ src/main/func_02003c38.c:
     complete
     .text start:0x02003c38 end:0x02004180
 
+src/main/func_02004180.c:
+    complete
+    .text start:0x02004180 end:0x02004644
+
 src/main/func_02004644.c:
     complete
     .text start:0x02004644 end:0x02004ba8
@@ -344,6 +348,18 @@ src/main/func_02006c24.c:
     complete
     .text start:0x02006c24 end:0x02006c74
 
+src/main/func_02006c74.c:
+    complete
+    .text start:0x02006c74 end:0x02006c98
+
+src/main/func_02006c98.c:
+    complete
+    .text start:0x02006c98 end:0x02006d48
+
+src/main/func_02006d48.c:
+    complete
+    .text start:0x02006d48 end:0x02006d70
+
 src/main/func_02006d70.c:
     complete
     .text start:0x02006d70 end:0x02006d98
@@ -351,6 +367,10 @@ src/main/func_02006d70.c:
 src/main/func_02006d98.c:
     complete
     .text start:0x02006d98 end:0x020070d0
+
+src/main/func_020070d0.c:
+    complete
+    .text start:0x020070d0 end:0x02007110
 
 src/main/func_02007110.c:
     complete
@@ -915,6 +935,10 @@ src/main/func_020120bc.c:
 src/main/func_02012118.c:
     complete
     .text start:0x02012118 end:0x02012158
+
+src/main/func_02012158.c:
+    complete
+    .text start:0x02012158 end:0x020122c8
 
 src/main/func_020122c8.c:
     complete
@@ -2380,6 +2404,10 @@ src/main/func_02022f48.c:
     complete
     .text start:0x02022f48 end:0x020230d4
 
+src/main/func_020230d4.c:
+    complete
+    .text start:0x020230d4 end:0x02023ca8
+
 src/main/func_02023ca8.c:
     complete
     .text start:0x02023ca8 end:0x02023cf8
@@ -2415,6 +2443,10 @@ src/main/func_020240d8.c:
 src/main/func_02024664.c:
     complete
     .text start:0x02024664 end:0x020247ec
+
+src/main/func_020247ec.c:
+    complete
+    .text start:0x020247ec end:0x02024b6c
 
 src/main/func_02024b6c.c:
     complete
@@ -6888,6 +6920,14 @@ src/main/func_02052128.c:
     complete
     .text start:0x02052128 end:0x020521f8
 
+src/main/func_020521f8.c:
+    complete
+    .text start:0x020521f8 end:0x020522b4
+
+src/main/func_020522b4.c:
+    complete
+    .text start:0x020522b4 end:0x02052370
+
 src/main/func_02052370.c:
     complete
     .text start:0x02052370 end:0x020523e0
@@ -7331,6 +7371,10 @@ src/main/strcpy.c:
 src/main/Runtime_GetStringLength.c:
     complete
     .text start:0x020590c8 end:0x020590e4
+
+src/main/func_020590e4.c:
+    complete
+    .text start:0x020590e4 end:0x0205a400
 
 src/main/__strtoull.c:
     complete
