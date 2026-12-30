@@ -27,8 +27,9 @@ What this checks, all statically (no network, no token):
      the default branch
   3. no required context is supplied by two different workflows (ambiguous —
      GitHub matches by name, so whichever reports last wins)
-  4. a required job has only the keys, steps and commands listed below (SETUP,
-     ESSENTIAL), each command exactly as written, and none is missing. What the
+  4. a required job starts with the steps of SETUP and has beside them only the
+     keys and commands listed below, each exactly as written; no step of SETUP
+     and no command of ESSENTIAL is missing. What the
      commands themselves do, and their settings (pyproject.toml), is for review.
 
 The required-context list is committed at `.github/required-checks.txt` so this
@@ -195,11 +196,14 @@ def _job_problems(job: dict) -> list[str]:
     problems = [f"key {key!r} of the job" for key in job if key not in JOB_KEYS]
     if job.get("runs-on") != RUNNER:
         problems.append(f"another machine than {RUNNER}")
-    for step in job.get("steps") or []:
+    steps = job.get("steps") or []
+    for place, known in enumerate(SETUP):
+        step = steps[place] if place < len(steps) else None
+        if not isinstance(step, dict) or not _same({key: value for key, value in step.items() if key != "name"}, known):
+            problems.append(f"not this as step {place + 1}: {known}")
+    for step in steps[len(SETUP):]:
         if not isinstance(step, dict):
             problems.append(f"a step that is no mapping: {step!r}")
-            continue
-        if any(_same({key: value for key, value in step.items() if key != "name"}, known) for known in SETUP):
             continue
         title = repr(step.get("name") or step.get("run") or step.get("uses"))
         problems += [f"key {key!r} of the step {title}" for key in step if key not in STEP_KEYS]

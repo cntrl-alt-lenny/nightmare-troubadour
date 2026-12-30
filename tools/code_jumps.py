@@ -18,8 +18,10 @@ Known are:
 
 Strange is thus every other use of pc as an operand, every other instruction that sets pc, and a
 relocation to a place in this object's code that is no function.
-Limit: a value that went through memory is trusted, so an address that code computes, stores and
-loads again is not seen.
+Limits: a value that comes from memory or back from a call is trusted, and so is an argument. So an
+address that code computes is not seen when it is stored and loaded again, returned by a function, or
+passed to one in another object. A person who reads the C sees such a thing; these are the ways of
+compiled code, not a proof against every trick.
 """
 from __future__ import annotations
 
@@ -475,15 +477,17 @@ def _ways(steps: dict[int, Step], outside: set[int]) -> dict[int, list[int]]:
 def _known(jump: int, register: int, steps: dict[int, Step], before: dict[int, list[int]], relocated: set[int]) -> bool:
     """Does every way to `jump` leave an address in `register` that code may go to?"""
     seen = set()
-    open_ends = [(place, register, steps[jump].condition) for place in before.get(jump, [])]
+    open_ends = [(place, jump, register, steps[jump].condition) for place in before.get(jump, [])]
     while open_ends:
-        place, wanted, condition = open_ends.pop()
-        if (place, wanted, condition) in seen:
+        place, following, wanted, condition = end = open_ends.pop()
+        if end in seen:
             continue
-        seen.add((place, wanted, condition))
+        seen.add(end)
         if place == OUTSIDE:
             continue  # an argument, or lr
         step = steps[place]
+        if following in step.targets and step.loads == CLOBBERED:  # inside the called code nothing has changed yet but lr
+            step = step._replace(loads=frozenset({LR}))
         if step.flags:
             condition = 14  # what holds after this says nothing about what is before it
         # `popeq {lr}` and then `bxeq lr`: with the same flags the first is always done before the second.
@@ -500,5 +504,5 @@ def _known(jump: int, register: int, steps: dict[int, Step], before: dict[int, l
                 follows = set()
             if step.copy and step.copy[0] == wanted:
                 follows.add(step.copy[1])
-        open_ends += [(earlier, to, condition) for earlier in before.get(place, []) for to in follows]
+        open_ends += [(earlier, place, to, condition) for earlier in before.get(place, []) for to in follows]
     return True

@@ -61,6 +61,14 @@ class TestArm(unittest.TestCase):
             with self.subTest([hex(word) for word in words]):
                 self.assertEqual(len(arm(*words, 7).strange), 1)
 
+    def test_a_computed_address_taken_along_into_a_local_call(self):
+        # The called code still has the caller's r0; the reviewer calls the very next instruction.
+        self.assertEqual(arm(0xE2800018, 0xEBFFFFFF, 0xE12FFF10, 7).strange, [8])
+        self.assertEqual(arm(0xE2800018, 0xEB000000, BX_LR, 0xE12FFF10, 7).strange, [12])
+        # An address the caller got from memory is fine, and so is the way back.
+        self.assertEqual(arm(0xE5900000, 0xEB000000, BX_LR, 0xE12FFF10, 7).strange, [])
+        self.assertEqual(arm(0xE92D4000, 0xEB000001, 0xE8BD4000, BX_LR, BX_LR, 7).strange, [])
+
     def test_a_pool_word_is_an_address_only_with_a_relocation(self):
         words = (0xE59F0000, 0xE12FFF10, 0x02000008)
         self.assertEqual(arm(*words).strange, [4])

@@ -75,6 +75,12 @@ class TestTheRequiredJobIsReal(_Base):
         self.assertEqual(self.problems(lambda doc, job: doc[True].update(
             pull_request={"types": ["opened", "synchronize", "reopened", "ready_for_review"]})), [])
 
+    def test_each_step_that_prepares_the_job(self):
+        for place in range(len(cc.SETUP)):
+            with self.subTest(cc.SETUP[place]):
+                self.assertTrue(self.problems(lambda doc, job, p=place: job["steps"].pop(p)))
+        self.assertTrue(self.problems(lambda doc, job: job["steps"].append(job["steps"].pop(0))))
+
     def test_a_job_that_does_nothing(self):
         found = self.problems(lambda doc, job: job.update(steps=[{"run": "true"}]))
         self.assertEqual(len([problem for problem in found if "NOTHING REQUIRED RUNS" in problem]), len(cc.ESSENTIAL))

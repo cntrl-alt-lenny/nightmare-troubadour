@@ -2,12 +2,14 @@
 """report_inputs.py: is build/<region>/report.json about the files that are here now?
 
 `ninja report` ends with this tool. By then ninja has renewed every object and the report itself
-where an input had changed, so the tool writes `report.json.inputs` beside it: one SHA-256 over all
+where an input had a newer time, so the tool writes `report.json.inputs` beside it: one SHA-256 over all
 files that the report depends on, and one of the report. progress.py and generate_heatmap.py use
-the report only when both are still the same. Times play no part.
+the report only when both are still the same.
 
 The inputs are all files under src/, libs/, include/ and config/ (tracked or not), and the tools
-that choose the compilers and change the objects. A file edited while `ninja report` runs is not noticed.
+that choose the compilers and change the objects. 
+Limits: a file edited while `ninja report` runs is not noticed. Nor is one that changed but kept its old
+time, because ninja then does not compile again; `gate3.py --clean` builds everything anew.
 
     python tools/report_inputs.py build/eur/report.json     (exit 0 written, 2 no report)
 """
