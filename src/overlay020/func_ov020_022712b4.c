@@ -11,10 +11,6 @@ typedef struct {
 } Ov020BoardLocationView;
 
 typedef struct {
-    int x, y, z;
-} Ov020EffectPoint;
-
-typedef struct {
     Ov020Entries view;
     char pad174[0x924 - 0x174];
     char paths[2][0x28];

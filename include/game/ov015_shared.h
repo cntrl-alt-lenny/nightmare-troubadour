@@ -6,15 +6,10 @@
 #include "types.h"
 #include "game/graphics_file.h"
 #include "game/library_objects.h"
+#include "game/ov000_core.h"
 #include "game/ov000_shared.h"
 #include "game/ov015_entry.h"
 #include "game/scene2d.h"
-
-typedef struct Ov000Item {
-    u32 unk0_0 : 1;
-    u32 unk0_1 : 31;
-    u8 pad4[0x10];
-} Ov000Item;                        /* 0x14 bytes */
 
 /* data_ov015_0226a4a8 */
 typedef struct Ov015Work {
@@ -36,13 +31,13 @@ typedef struct Ov015Work {
     };
     int unkE9C;
     u8 padEA0[0x10];
-    Ov000Item unkEB0;
-    Ov000Item unkEC4;
-    Ov000Item unkED8;
+    Ov000Button unkEB0;
+    Ov000Button unkEC4;
+    Ov000Button unkED8;
     u8 padEEC[0x14];
-    Ov000Item unkF00;
-    Ov000Item unkF14;
-    Ov000Item unkF28;
+    Ov000Button unkF00;
+    Ov000Button unkF14;
+    Ov000Button unkF28;
     u8 padF3C[0x40];
     union {
         struct {

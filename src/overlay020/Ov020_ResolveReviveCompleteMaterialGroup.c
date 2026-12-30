@@ -1,3 +1,4 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_shared.h"
 
 typedef struct {
@@ -11,16 +12,13 @@ typedef struct {
     u16 targets[3];
 } Ov020EffectView;
 
-typedef struct UnkCard UnkCard;
-
 extern Ov020_02280274 data_ov020_02280274;
 
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
 extern int func_ov020_021bdd4c(int player, int idx);
 extern void Ov020_BeginEventGroup(void);
-extern void *Ov020_GetCardWordByCopy(int copy);
-extern void func_ov020_022410f8(int player, UnkCard *card, int arg2, u32 arg3);
+extern void func_ov020_022410f8(int player, Ov020CardWord *card, int arg2, u32 arg3);
 extern void Ov020_EndEventGroup(void);
 
 int Ov020_ResolveReviveCompleteMaterialGroup(Ov020EffectView *effect) {

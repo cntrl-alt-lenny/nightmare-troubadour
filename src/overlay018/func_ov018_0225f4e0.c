@@ -1,10 +1,20 @@
+#include "game/main_shared.h"
 #include "game/ov018_shared.h"
-#include "game/scene2d.h"
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
 
 typedef struct {
-    int x;
-    int y;
-} Vec2;
+    u8 pad0[8];
+    int unk8;
+    u8 padc[0x20];
+} AnimationControl;
+
+typedef struct {
+    AnimationControl control;
+    void *unk2c;
+} CellAnimation;
 
 typedef struct {
     u32 unk0_0 : 3;
@@ -26,8 +36,9 @@ extern CellAnimation *data_ov018_02260380[];
 extern Ov018_022602c0 data_ov018_022602c0;
 extern void G2d_ApplyCellFrame(CellAnimation *sprite, int frame);
 extern char *func_ov000_021b6458(Ov000Item *self);
+extern void CellAnimation_SetFrame(CellAnimation *sprite, u16 frame);
 extern unsigned int NNS_G2dGetAnimCtrlCurrentFrame(AnimationControl *control);
-extern int func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern int func_0201c010(void *arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 
 int func_ov018_0225f4e0(Ov000Item *item)
 {
@@ -37,7 +48,7 @@ int func_ov018_0225f4e0(Ov000Item *item)
     CellAnimation *sprite = data_ov018_02260380[item->unk6];
     int frame = item->unk7;
     int selected = 0;
-    Vec2 pos;
+    Main_0201c010 pos;
 
     pos.x = item->unk0_7 << 12;
     pos.y = item->unk0_16 << 12;
@@ -47,7 +58,7 @@ int func_ov018_0225f4e0(Ov000Item *item)
     if (item->unk7 != 0xff) {
         G2d_ApplyCellFrame(sprite, frame);
     } else {
-        int *active = &sprite->control.active;
+        int *active = &sprite->control.unk8;
         int mode = item->unkc_1;
         u32 current;
 
@@ -92,6 +103,6 @@ int func_ov018_0225f4e0(Ov000Item *item)
             CellAnimation_SetFrame(sprite, 3);
         }
     }
-    func_0201c010((void *)1, sprite->cell, &pos, 0, 0, 0, 0x10, 1, arg8, arg9, 0, 0);
+    func_0201c010((void *)1, sprite->unk2c, &pos, 0, 0, 0, 0x10, 1, arg8, arg9, 0, 0);
     return 0;
 }

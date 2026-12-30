@@ -4,14 +4,11 @@
 #define GAME_OV018_SHARED_H_
 
 #include "types.h"
+#include "game/main_shared.h"
 
 typedef struct Ov018ImageProxy {
     int unk0[9];
 } Ov018ImageProxy;                  /* 0x24 bytes */
-
-typedef struct Ov018PaletteProxy {
-    int unk0[5];
-} Ov018PaletteProxy;                /* 0x14 bytes */
 
 typedef struct Ov018Item {
     u32 unk0;
@@ -21,7 +18,7 @@ typedef struct Ov018Item {
 /* data_ov018_022602c0 */
 typedef struct Ov018_022602c0 {
     Ov018ImageProxy unk0[3];
-    Ov018PaletteProxy unk6c[2];
+    PaletteProxy unk6c[2];
     u8 pad94[0x98];
     Ov018Item unk12c[4];
     u8 pad17C[0x140];

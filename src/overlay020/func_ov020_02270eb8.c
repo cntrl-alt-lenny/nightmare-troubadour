@@ -1,8 +1,5 @@
 #include "game/ov020_board.h"
-
-typedef struct {
-    int x, y, z;
-} Ov020EffectPoint;
+#include "game/ov020_shared.h"
 
 typedef struct {
     char pad0[0xbbc];

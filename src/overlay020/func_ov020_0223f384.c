@@ -1,3 +1,4 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_shared.h"
 
 extern Ov020Summon data_ov020_0227f840;
@@ -12,8 +13,7 @@ extern void Ov020_FormatText(char *destination, int format, const char *replacem
 extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
 extern int func_ov020_0222c4dc(void);
-extern Ov020_021bd4e8 *Ov020_GetCardWord(int player, int area, int index);
-extern void func_ov020_021d4d9c(int player, Ov020_021bd4e8 *card, int a);
+extern void func_ov020_021d4d9c(int player, Ov020CardWord *card, int a);
 extern int Ov020_TributeOwnSlot(int player, int slot);
 
 int func_ov020_0223f384(void) {

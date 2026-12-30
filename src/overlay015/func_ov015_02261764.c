@@ -1,4 +1,5 @@
 #include "game/ov015_entry.h"
+#include "game/ov000_core.h"
 #include "game/ov000_shared.h"
 #include "game/ov015_shared.h"
 
@@ -10,7 +11,7 @@ extern void func_ov015_0226481c(Ov015Entry *self, u32 value);
 extern int func_0201345c(int id);
 extern int *func_0201312c(int arg0);
 extern void func_ov000_021c3e7c(int value);
-extern void func_ov000_021b643c(Ov000Item *item);
+extern void func_ov000_021b643c(Ov000Button *item);
 
 void func_ov015_02261764(void) {
     Ov015Work *work = &data_ov015_0226a4a8;

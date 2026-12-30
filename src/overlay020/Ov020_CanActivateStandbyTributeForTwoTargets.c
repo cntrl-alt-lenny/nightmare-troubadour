@@ -1,16 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 category : 2;
-    u16 swapPlayer : 1;
-    u16 startOK : 1;
-} Ov020Effect;
+#include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -21,24 +10,16 @@ typedef struct {
     u32 pad10;
 } Unk_021ca8b8;
 
-typedef struct {
-    u8 pad0[0x9b0];
-    int unk9B0;
-    u32 pad9B4;
-    int unk9B8;
-} Unk_0228204c;
-
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov020_CountFittingSlots(Ov020Effect *effect);
 
 int Ov020_CanActivateStandbyTributeForTwoTargets(Ov020Effect *effect) {
-    if (effect->player != data_ov020_0228204c.unk9B0) {
+    if (effect->player != data_ov020_0228204c.turnPlayer) {
         return 0;
     }
-    if (data_ov020_0228204c.unk9B8 != 1) {
+    if (data_ov020_0228204c.phase != 1) {
         return 0;
     }
     if (func_ov020_021ca8b8(effect->player, effect->slot)->unkC == 0) {

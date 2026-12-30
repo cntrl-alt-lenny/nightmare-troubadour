@@ -1,19 +1,15 @@
+#include "game/main_shared.h"
 #include "game/ov016_shared.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-
-typedef struct {
-    int unk0;
-    int unk4;
-} Struct_020192dc;
 
 extern Ov016Work data_ov016_02269080;
 extern int func_ov000_021c3748(void);
 extern int func_ov016_02260300(void);
 extern int func_0201345c(int id);
 extern int func_ov000_021c384c(void);
-extern Struct_020192dc *func_020192dc(void);
+extern Main_020192dc *func_020192dc(void);
 extern void func_ov016_0225f7a0(void);
 extern int func_02013968(void);
 extern int func_02013834(void);

@@ -1,7 +1,13 @@
-#include "game/ov020_shared.h"
+typedef unsigned char u8;
+typedef unsigned int u32;
 
 typedef struct {
-    Ov020_021bd4e8 card;
+    u32 id : 13;
+    u32 unk0_13 : 19;
+} Ov020CardWord;
+
+typedef struct {
+    Ov020CardWord card;
     u32 pad4;
     int unk8;
     int unkC;
@@ -11,11 +17,11 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x158];
-    Ov020_021bd4e8 unk158[80];
-    Ov020_021bd4e8 unk298[80];
-    Ov020_021bd4e8 unk3D8[15];
-    Ov020_021bd4e8 unk414[95];
-    Ov020_021bd4e8 unk590[(0x7cc - 0x590) / 4];
+    Ov020CardWord unk158[80];
+    Ov020CardWord unk298[80];
+    Ov020CardWord unk3D8[15];
+    Ov020CardWord unk414[95];
+    Ov020CardWord unk590[(0x7cc - 0x590) / 4];
 } UnkPlayer;
 
 typedef struct {
@@ -33,7 +39,7 @@ extern Unk_021ca8b8 data_ov020_0227f9c0;
 extern Unk_021ca8b8 data_ov020_0227f9d8;
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 
-Ov020_021bd4e8 *Ov020_GetCardWord(int player, int area, int index) {
+Ov020CardWord *Ov020_GetCardWord(int player, int area, int index) {
     int slot;
 
     switch (area) {

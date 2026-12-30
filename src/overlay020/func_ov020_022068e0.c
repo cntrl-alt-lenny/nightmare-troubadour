@@ -1,19 +1,10 @@
+#include "game/ov020_card_word.h"
+#include "game/ov020_effect.h"
 #include "game/ov020_shared.h"
 
 typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020EffectView;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} UnkCard;
-
-typedef struct {
     u8 pad0[0x158];
-    UnkCard unk158[(0x7cc - 0x158) / 4];
+    Ov020CardWord unk158[(0x7cc - 0x158) / 4];
 } UnkPlayer;
 
 extern int gOv020_PlayerTypes[];
@@ -21,7 +12,7 @@ extern Ov020_02280274 data_ov020_02280274;
 extern Ov020DuelView data_ov020_0228204c;
 extern UnkPlayer data_ov020_0228104c[];
 
-extern int func_ov020_0222b798(Ov020EffectView *effect, Ov020EffectView *previous);
+extern int func_ov020_0222b798(Ov020Effect *effect, Ov020Effect *previous);
 extern int func_ov020_021fbca4(int player, int slot, int index);
 extern void func_ov020_0224dcf4(int player, int id, int (*filter)(int player, int slot, int index));
 extern char *Card_GetAttributeName(int attribute);
@@ -29,9 +20,9 @@ extern void Ov020_FormatText(char *destination, int format, const char *replacem
 extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
 extern int func_ov020_0222c4dc(void);
-extern void func_ov020_022410f8(int player, UnkCard *card, int arg2, u32 arg3);
+extern void func_ov020_022410f8(int player, Ov020CardWord *card, int arg2, u32 arg3);
 
-int func_ov020_022068e0(Ov020EffectView *effect, Ov020EffectView *previous) {
+int func_ov020_022068e0(Ov020Effect *effect, Ov020Effect *previous) {
     char text[0x100];
 
     switch (data_ov020_02280274.resolveResult) {

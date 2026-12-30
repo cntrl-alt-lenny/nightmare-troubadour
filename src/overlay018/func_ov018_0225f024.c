@@ -6,12 +6,6 @@
 #include "game/scene2d.h"
 
 typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-} PaletteData;
-
-typedef struct {
     const char *unk0;
     const char *unk4;
     const char *unk8;
@@ -21,13 +15,13 @@ typedef struct {
 extern Ov018_022602c0 data_ov018_022602c0;
 extern HeapInfo data_02096f64;
 
-extern void func_02036278(Ov018PaletteProxy *proxy);
+extern void func_02036278(PaletteProxy *proxy);
 extern int func_0201bf60(G2dCellBank **arg0, const char *arg1);
 extern int func_0201befc(AnimationBank **arg0, const char *arg1);
 extern CellAnimation *func_0201bfd4(int arg0);
 extern void *func_0201be98(PictureData **out, const char *name);
 extern void *func_0201be34(PaletteData **out, const char *name);
-extern void func_0201bd54(void *colours, int offset, int engine, Ov018PaletteProxy *proxy, int size);
+extern void func_0201bd54(void *colours, int offset, int engine, PaletteProxy *proxy, int size);
 extern void func_02007320(void *p);
 extern void NNS_FndFreeToExpHeap(char *o, void *p);
 
@@ -37,7 +31,7 @@ void func_ov018_0225f024(AnimationBank **bank, G2dCellBank **cellBank, CellAnima
     PictureData *picture;
     PaletteData *palette;
     Ov018ImageProxy *image;
-    Ov018PaletteProxy *proxy;
+    PaletteProxy *proxy;
     void *file;
     int i;
     Ov018_022602c0 *state = &data_ov018_022602c0;

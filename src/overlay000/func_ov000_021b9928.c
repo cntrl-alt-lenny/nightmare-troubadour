@@ -40,7 +40,7 @@ typedef struct {
 typedef struct {
     u16 unk0;
     u16 unk2;
-} PaletteData;
+} PaletteDataView;
 
 typedef struct {
     u16 unk0;
@@ -52,7 +52,7 @@ typedef struct {
 typedef struct {
     u16 unk0;
     u16 unk2;
-    PaletteData unk4;
+    PaletteDataView unk4;
     char unk8[0x10];
 } PaletteEntry;
 
@@ -118,7 +118,7 @@ Texture *func_ov000_021b9928(void *file)
     ImageData *imageData;
     PaletteDict *paletteDict;
     PaletteEntry *paletteEntry;
-    PaletteData *paletteData;
+    PaletteDataView *paletteData;
     char *name;
     ImageDict *imageDict;
     ImageBlock *image;

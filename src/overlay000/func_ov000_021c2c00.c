@@ -4,12 +4,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct {
-    char pad0[0x14];
-    u16 unk14;
-    u16 unk16;
-} Struct_020192dc;
-
 extern HeapInfo data_02096f64;
 extern Main_02096fa8 data_02096fa8;
 extern char data_02097575[];
@@ -21,7 +15,7 @@ extern const char data_ov000_0225828c[];
 extern const char data_ov000_02258298[];
 extern const char data_ov000_022582a0[];
 
-extern Struct_020192dc *func_020192dc(void);
+extern Main_020192dc *func_020192dc(void);
 extern int func_020590c8(const char *text);
 extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
 extern void func_02007564(void *arg0, int arg1);
@@ -32,7 +26,7 @@ extern char *Card_GetName(int id);
 extern void func_02027bd4(void);
 
 char *func_ov000_021c2c00(char *text) {
-    Struct_020192dc *work = func_020192dc();
+    Main_020192dc *work = func_020192dc();
     char *copy = NNS_FndAllocFromExpHeapEx(data_02096f64.unk2c, func_020590c8(text) + 0x80, -4);
     char *name;
     int from, to;

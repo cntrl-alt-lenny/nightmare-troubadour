@@ -1,10 +1,6 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_shared.h"
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} UnkCard;
 
 typedef struct {
     u32 unk0;
@@ -15,7 +11,7 @@ typedef struct {
     u8 pad0[0xc];
     u32 unkC;
     u8 pad10[0x148];
-    UnkCard unk158[0x19d];
+    Ov020CardWord unk158[0x19d];
 } UnkPlayer;
 
 extern Ov020_02280274 data_ov020_02280274;
@@ -34,7 +30,7 @@ extern void Ov020_FormatText(char *destination, int format, const char *replacem
 extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
 extern int func_ov020_0222c4dc(void);
-extern void func_ov020_022410f8(int player, UnkCard *card, int arg2, u32 arg3);
+extern void func_ov020_022410f8(int player, Ov020CardWord *card, int arg2, u32 arg3);
 
 int Ov020_ResolveCallOfTheMummy(Ov020Effect *effect, Ov020Effect *previous) {
     char text[0x100];

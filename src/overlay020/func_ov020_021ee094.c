@@ -1,4 +1,25 @@
-#include "game/ov020_shared.h"
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+typedef struct {
+    u16 id;
+    u16 player : 1;
+    u16 slot : 5;
+    u16 unk2_6 : 6;
+    u16 category : 2;
+    u16 unk2_14 : 2;
+    u16 unk4_0 : 5;
+    u16 copy : 8;
+    u16 unk4_13 : 3;
+} Ov020Effect;
+
+typedef struct {
+    u32 id : 13;
+    u32 unk0_13 : 8;
+    u32 used : 1;
+    u32 unk0_22 : 10;
+} Ov020CardWord;
 
 extern int Card_IsMonster(int id);
 extern int Card_IsEffectMonster(int id);
@@ -9,11 +30,11 @@ extern int Ov020_IsCardVisible(int player, int loc, int idx);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int func_ov020_021ca540(int player, int loc, int idx);
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
-extern Ov020_021bd4e8 *Ov020_GetCardWord(int player, int area, int index);
+extern Ov020CardWord *Ov020_GetCardWord(int player, int area, int index);
 extern int Ov020_IsCardNegatedByField(int player, int id);
-extern int func_ov020_021bec00(Ov020_021bec00 *effect);
+extern int func_ov020_021bec00(Ov020Effect *effect);
 
-int func_ov020_021ee094(Ov020_021bec00 *self) {
+int func_ov020_021ee094(Ov020Effect *self) {
     if (Card_IsMonster(self->id) && Card_IsEffectMonster(self->id)) {
         u32 loc = Ov020_FindCard(self->copy);
         if (Ov020_CountActiveCards(0x148e) && func_0202b314(self->id) == 1) return 1;

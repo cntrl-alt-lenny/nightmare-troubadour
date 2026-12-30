@@ -1,7 +1,4 @@
-typedef struct {
-    int x;
-    int y;
-} Vec2;
+#include "game/main_shared.h"
 
 typedef struct {
     char pad0[0x2c];
@@ -15,11 +12,11 @@ typedef struct {
     Unk_10 *unk10[];
 } Unk_0225fb84;
 
-extern int func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern int func_0201c010(void *arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 
 void func_ov019_0225fb84(Unk_0225fb84 *arg0, void *arg1, int x, int y, int arg4, int arg5)
 {
-    Vec2 pos;
+    Main_0201c010 pos;
 
     pos.x = x << 12;
     pos.y = y << 12;

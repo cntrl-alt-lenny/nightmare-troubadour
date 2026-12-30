@@ -1,6 +1,7 @@
 #include "game/oam_manager.h"
 #include "game/ov020_board.h"
 #include "game/ov020_duel_info.h"
+#include "game/ov020_position.h"
 #include "game/sprite_cell.h"
 
 typedef struct {
@@ -8,10 +9,6 @@ typedef struct {
     Ov020BoardLocation location;
     short count;
 } Ov020PileViewView;
-
-typedef struct {
-    int x, y;
-} Ov020Point;
 
 extern OamManager gOv020_BoardOamManager;
 extern void func_ov020_02258cc0(Ov020BoardCard *card);

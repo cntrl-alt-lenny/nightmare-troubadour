@@ -1,3 +1,4 @@
+#include "game/ov000_core.h"
 #include "game/ov015_entry.h"
 #include "game/ov015_shared.h"
 #include "game/shared_scene.h"
@@ -5,13 +6,13 @@
 
 struct SoundEntry;
 
-extern Ov000Item data_ov015_0226b3a8;
+extern Ov000Button data_ov015_0226b3a8;
 extern Ov015Work data_ov015_0226a4a8;
-extern int func_ov000_021b6458(Ov000Item *self);
+extern int func_ov000_021b6458(Ov000Button *self);
 extern int func_02006498(void);
 extern int VEC_Distance(Vec3 *a, Vec3 *b);
 extern void func_ov015_0226171c(int value);
-extern void func_ov000_021b643c(Ov000Item *item);
+extern void func_ov000_021b643c(Ov000Button *item);
 extern Ov015Entry *func_ov015_022647a0(Ov015Entry *entries, int count);
 
 static inline void Vec3_Set(Vec3 *vec, int x, int y, int z) {
@@ -24,7 +25,7 @@ void func_ov015_0226005c(void) {
     Ov015Work *work = &data_ov015_0226a4a8;
     int pressed = func_ov000_021b6458(&data_ov015_0226b3a8);
 
-    if (!pressed && work->unkF00.unk0_0 && func_02006498()) {
+    if (!pressed && work->unkF00.active && func_02006498()) {
         int x;
         int y;
         Vec3 point;

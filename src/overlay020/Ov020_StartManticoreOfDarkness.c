@@ -1,17 +1,10 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_shared.h"
 
 typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Unk_Card;
-
-typedef struct {
     u8 pad0[0x158];
-    Unk_Card hand[(0x7cc - 0x158) / 4];
+    Ov020CardWord hand[(0x7cc - 0x158) / 4];
 } UnkPlayer;
 
 extern Ov020_02280274 data_ov020_02280274;
@@ -28,7 +21,7 @@ extern int func_ov020_021e9528(int player, int slot, int index);
 extern void func_ov020_0224dcf4(int player, int id, int (*filter)(int player, int slot, int index));
 extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
 extern int func_ov020_0222c4dc(void);
-extern void func_ov020_021d4d9c(int player, Unk_Card *card, int a);
+extern void func_ov020_021d4d9c(int player, Ov020CardWord *card, int a);
 extern int Ov020_SendSlotToGrave(Ov020Effect *effect, int player, int slot);
 
 int Ov020_StartManticoreOfDarkness(Ov020Effect *effect) {

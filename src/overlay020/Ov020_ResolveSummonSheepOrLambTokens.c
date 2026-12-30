@@ -1,3 +1,4 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_shared.h"
 
 typedef struct {
@@ -26,7 +27,7 @@ extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void Ov020_BeginEventGroup(void);
-extern void func_ov020_02241118(int player, Ov020_02241118 *card, int faceUp, int position, u32 sourceAndFlags);
+extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
 extern void Ov020_EndEventGroup(void);
 extern void Ov020_QueueSetPlayerFlag(int player, int bit, int enabled);
 
@@ -63,10 +64,10 @@ int Ov020_ResolveSummonSheepOrLambTokens(Ov020EffectView *effect) {
             if (data_ov020_02280274.targetIndex >= count) {
                 return 0x7e;
             } else {
-                Ov020_02241118 record = {0};
+                Ov020CardWord record = {0};
 
                 record.id = cards[data_ov020_02280274.targetIndex];
-                record.copyLow = effect->player;
+                record.player = effect->player;
                 func_ov020_02241118(effect->player, &record, 1, 1, 1);
             }
             data_ov020_02280274.targetIndex++;

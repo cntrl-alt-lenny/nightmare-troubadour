@@ -1,9 +1,5 @@
+#include "game/main_shared.h"
 #include "game/scene2d.h"
-
-typedef struct {
-    int x;
-    int y;
-} Vec2;
 
 typedef struct {
     int unk0;
@@ -12,10 +8,10 @@ typedef struct {
     CellAnimation *unk30;
 } Unk_0225fbf8;
 
-extern int func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern int func_0201c010(void *arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 
 void func_ov019_0225fbf8(Unk_0225fbf8 *arg0, void *arg1, int x, int y, int arg4, int frame) {
-    Vec2 pos;
+    Main_0201c010 pos;
 
     pos.x = x << 12;
     pos.y = y << 12;

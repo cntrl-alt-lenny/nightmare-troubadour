@@ -1,3 +1,4 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_shared.h"
 
 typedef struct {
@@ -20,8 +21,8 @@ extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndPar
 extern int Ov020_StartMarkOncePerTurn(Ov020EffectView *effect, Ov020EffectView *unusedPrevious);
 extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_021b9ef0(int player, int kind, int card, int filter);
-extern Ov020_021bd4e8 *func_ov020_021b9a04(int index);
-extern void func_ov020_021d4874(int player, Ov020_021bd4e8 *card, int opposing);
+extern Ov020CardWord *func_ov020_021b9a04(int index);
+extern void func_ov020_021d4874(int player, Ov020CardWord *card, int opposing);
 
 int Ov020_StartStrikeNinja(Ov020EffectView *effect, Ov020EffectView *previous) {
     int i;

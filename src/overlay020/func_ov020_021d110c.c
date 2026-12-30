@@ -1,8 +1,15 @@
 #include "game/ov020_command.h"
-#include "game/ov020_shared.h"
 
 typedef struct {
-    Ov020_021bd4e8 unk0;
+    u32 unk0_0 : 13;
+    u32 unk0_13 : 1;
+    u32 unk0_14 : 8;
+    u32 unk0_22 : 7;
+    u32 unk0_29 : 3;
+} Unk_Card;
+
+typedef struct {
+    Unk_Card unk0;
     int unk4;
     int unk8;
     int unkC;
@@ -12,7 +19,7 @@ typedef struct {
 } Unk_021ca8b8;
 
 extern int func_ov020_021be5ec(int player);
-extern void func_ov020_021be508(int player, int slot, Ov020_021bd4e8 *card, int value, int active);
+extern void func_ov020_021be508(int player, int slot, Unk_Card *card, int value, int active);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_IsScreenCommandBusy(int kind);
@@ -36,11 +43,11 @@ void func_ov020_021d110c(void) {
             break;
         }
         {
-            Ov020_021bd4e8 card = {0};
+            Unk_Card card = {0};
 
-            card.id = cardId;
-            card.player = owner;
-            card.index = func_ov020_021be5ec(owner);
+            card.unk0_0 = cardId;
+            card.unk0_13 = owner;
+            card.unk0_22 = func_ov020_021be5ec(owner);
             func_ov020_021be508(player, slot, &card, battlePosition, faceUp);
         }
         func_ov020_021ca8b8(player, slot)->unk14 |= 0x100000;

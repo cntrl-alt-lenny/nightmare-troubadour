@@ -1,4 +1,5 @@
 #include "game/ov009_shared.h"
+#include "game/script_player.h"
 
 extern int func_ov009_021b675c(Ov009_021b6954 *holder);
 extern int func_0201edf0(Script *script);

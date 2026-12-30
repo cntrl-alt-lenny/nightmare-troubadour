@@ -1,14 +1,5 @@
+#include "game/ov020_effect.h"
 #include "game/ov020_shared.h"
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4_0 : 2;
-    u16 effectNegated : 1;
-    u16 unk4_3 : 13;
-} Ov020EffectView;
 
 typedef struct {
     u32 unk0 : 13;
@@ -23,10 +14,10 @@ extern Ov020_02280274 data_ov020_02280274;
 extern Ov020_02282a4c data_ov020_02282a4c;
 extern void Ov020_RequestCardPrompt(int player, int effectId);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int Ov020_TryAddSlotEffect(Ov020EffectView *effect, int player, int slot, u16 keyOrSource,
+extern int Ov020_TryAddSlotEffect(Ov020Effect *effect, int player, int slot, u16 keyOrSource,
         u16 kindAndParameter, u16 value);
 
-int Ov020_ResolveRollForMonsterStatChange(Ov020EffectView *effect) {
+int Ov020_ResolveRollForMonsterStatChange(Ov020Effect *effect) {
     int slot;
     int player;
 

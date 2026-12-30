@@ -1,10 +1,7 @@
 #include "game/library_objects.h"
+#include "nitro/vec.h"
 
 typedef unsigned short u16;
-
-typedef struct {
-    int x, y, z;
-} Vec;
 
 typedef struct {
     int unk0;
@@ -30,14 +27,14 @@ typedef struct {
     Unk_0225f6a0_20 *unk20;
 } Unk_0225f6a0;
 
-extern const Vec data_ov021_022620c0;
+extern const Vec3 data_ov021_022620c0;
 extern G3dGlobal gG3dGlobal;
 extern int gG3dGlobal_ModelRotation[];
 
 extern void func_020421a0(int *, int, int);
 extern void MI_Copy36B(int *, int *);
-extern void func_02037754(Vec *);
-extern void func_0203777c(Vec *);
+extern void func_02037754(Vec3 *);
+extern void func_0203777c(Vec3 *);
 extern void NNS_G3dGlbFlushP(void);
 extern void func_0203a024(Ov000Obj *obj);
 
@@ -48,8 +45,8 @@ void func_ov021_0225f6a0(Unk_0225f6a0 *arg0, int x, int y, int frame, int flippe
     }
     arg0->unk20->unk0 = (frame << 12) % (arg0->unk20->unk8->unk4 << 12);
     {
-        Vec scale = data_ov021_022620c0;
-        Vec pos = {0, 0, 0};
+        Vec3 scale = data_ov021_022620c0;
+        Vec3 pos = {0, 0, 0};
         int rotation[9];
 
         pos.x = x << 12;

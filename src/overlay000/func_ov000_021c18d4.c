@@ -4,10 +4,6 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 
 typedef struct {
-    int unk0[5];
-} PaletteProxy;
-
-typedef struct {
     char pad0[0x70];
     void *unk70;
     void *unk74;

@@ -1,23 +1,16 @@
 #include "game/oam_manager.h"
+#include "game/ov020_shared.h"
 #include "game/sprite_cell.h"
-
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    int x;
-    int y;
-} Ov020Point;
 
 extern OamManager gOv020_BoardOamManager;
 extern int func_ov020_021c3a58(int player, int slot);
-extern void func_ov020_02268c9c(Ov020Point *out, void *board, int player, int area, int index);
+extern void func_ov020_02268c9c(Ov020_02268c9c *out, void *board, int player, int area, int index);
 extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
 
 void func_ov020_02266eb0(void *board) {
     Sprite sprite;
-    Ov020Point pos;
-    Ov020Point out;
+    Ov020_02268c9c pos;
+    Ov020_02268c9c out;
     int player;
     int slot;
 

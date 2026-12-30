@@ -1,13 +1,22 @@
-#include "game/ov020_shared.h"
+typedef unsigned short u16;
+typedef unsigned int u32;
 
-extern Ov020_021bd4e8 *Ov020_GetCardWord(int player, int loc, int idx);
-extern void func_ov020_021d52a4(int player, int handIndex, Ov020_021bd4e8 *card, int opposing);
+typedef struct {
+    u32 id : 13;
+    u32 player : 1;
+    u32 unk0_14 : 8;
+    u32 index : 7;
+    u32 unk0_29 : 3;
+} Unk_Card;
+
+extern Unk_Card *Ov020_GetCardWord(int player, int loc, int idx);
+extern void func_ov020_021d52a4(int player, int handIndex, Unk_Card *card, int opposing);
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
 extern void Ov020_QueueShowCardEffect(int player, int cardId);
 extern void func_ov020_021dd8cc(int player, int amount, int byOpponent, u16 cardId);
 
 void func_ov020_021d520c(int player, int handIndex) {
-    Ov020_021bd4e8 *card;
+    Unk_Card *card;
 
     if (handIndex < 0) {
         return;

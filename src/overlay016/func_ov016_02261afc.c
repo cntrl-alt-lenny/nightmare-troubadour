@@ -1,17 +1,9 @@
+#include "game/main_shared.h"
 #include "game/ov016_shared.h"
 #include "game/shared_scene.h"
 
-typedef struct {
-    char pad0[0x494];
-    u32 unk494_0 : 7;
-    u32 unk494_7 : 1;
-    u32 unk494_8 : 24;
-    char pad498[0x14];
-    int unk4ac;
-} UnkStruct_02019a88;
-
 extern Ov016Work data_ov016_02269080;
-extern UnkStruct_02019a88 *func_02019a88(void);
+extern Main_02019a88 *func_02019a88(void);
 extern int func_020192f8(void);
 extern int func_ov016_02260300(void);
 extern int func_0201345c(int id);

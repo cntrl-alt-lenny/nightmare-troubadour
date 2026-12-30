@@ -12,13 +12,13 @@ typedef struct {
 typedef struct {
     u32 id : 13;
     u32 unk0_13 : 19;
-} Ov020CardWord;
+} Ov020CardWordView;
 
 typedef struct {
     u8 pad0[0xc];
     u32 handCount;
     u8 pad10[0x158 - 0x10];
-    Ov020CardWord hand[(0x7cc - 0x158) / 4];
+    Ov020CardWordView hand[(0x7cc - 0x158) / 4];
 } UnkPlayer;
 
 typedef struct {
@@ -36,7 +36,7 @@ extern int func_ov020_021f0114(int player, int index, Ov020_021f0114 *other);
 int func_ov020_02220474(Ov020_021f0114 *effect, int player, int applyFilter) {
     int restricted = 0;
     int side, slot, id, handId;
-    Ov020CardWord *card;
+    Ov020CardWordView *card;
     u32 i;
 
     if (effect->unk2_12 == 0 || effect->unk2_12 == 3) {

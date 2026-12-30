@@ -1,16 +1,16 @@
-#include "game/ov020_shared.h"
+#include "game/ov020_card_word.h"
 
-extern void func_ov020_021bfb0c(int player, Ov020_021bd4e8 *card);
-extern void func_ov020_021bfb60(int player, Ov020_021bd4e8 *card);
-extern void func_ov020_021bfbb4(int player, Ov020_021bd4e8 *card);
-extern void func_ov020_021c5c10(Ov020_021bd4e8 *card);
-extern void func_ov020_021c5b60(Ov020_021bd4e8 *card, int value);
-extern void func_ov020_021c6320(int player, Ov020_021bd4e8 *card);
-extern void func_ov020_021be508(int player, int slot, Ov020_021bd4e8 *card, int value, int active);
-extern void func_ov020_021be388(int player, int slot, Ov020_021bd4e8 *card, int active);
-extern void func_ov020_021bd4e8(Ov020_021bd4e8 *card);
+extern void func_ov020_021bfb0c(int player, Ov020CardWord *card);
+extern void func_ov020_021bfb60(int player, Ov020CardWord *card);
+extern void func_ov020_021bfbb4(int player, Ov020CardWord *card);
+extern void func_ov020_021c5c10(Ov020CardWord *card);
+extern void func_ov020_021c5b60(Ov020CardWord *card, int value);
+extern void func_ov020_021c6320(int player, Ov020CardWord *card);
+extern void func_ov020_021be508(int player, int slot, Ov020CardWord *card, int value, int active);
+extern void func_ov020_021be388(int player, int slot, Ov020CardWord *card, int active);
+extern void func_ov020_021bd4e8(Ov020CardWord *card);
 
-void func_ov020_021c4d74(int player, int area, int value, Ov020_021bd4e8 *card) {
+void func_ov020_021c4d74(int player, int area, int value, Ov020CardWord *card) {
     switch (area) {
     case 12:
         func_ov020_021bfb0c(player, card);

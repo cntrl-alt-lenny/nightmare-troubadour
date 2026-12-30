@@ -1,4 +1,5 @@
 #include "game/ov008_shared.h"
+#include "game/script_player.h"
 
 extern int func_ov008_021b6b60(Ov008_021b6980 *arg0);
 extern int func_ov008_021b6980(Ov008_021b6980 *arg0, int show);

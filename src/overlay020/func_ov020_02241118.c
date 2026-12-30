@@ -1,12 +1,20 @@
 #include "game/ov020_shared.h"
 
+typedef struct {
+    u32 id : 13;
+    u32 copyLow : 1;
+    u32 unk0_14 : 8;
+    u32 copyHigh : 7;
+    u32 unk0_29 : 3;
+} Ov020CardWordView;
+
 extern Ov020Summon data_ov020_0227f840;
 extern int Ov020_FindFreeMonsterZoneUncapped(int player);
 extern int Ov020_CountActiveCards(int id);
 extern u32 Ov020_FindCard(u32 copy);
 extern void func_ov020_022414d4(void);
 
-void func_ov020_02241118(int player, Ov020_02241118 *card, int faceUp, int position, u32 sourceAndFlags) {
+void func_ov020_02241118(int player, Ov020CardWordView *card, int faceUp, int position, u32 sourceAndFlags) {
     int slot = Ov020_FindFreeMonsterZoneUncapped(player);
 
     if (slot < 0) {

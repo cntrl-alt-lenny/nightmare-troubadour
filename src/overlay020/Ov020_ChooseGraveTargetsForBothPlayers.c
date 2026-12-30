@@ -21,11 +21,11 @@ typedef struct {
     u32 unk0_14 : 8;
     u32 index : 7;
     u32 unk0_29 : 3;
-} Ov020CardWord;
+} Ov020CardWordView;
 
 typedef struct {
     u8 pad0[0x414];
-    Ov020CardWord unk414[(0x7cc - 0x414) / 4];
+    Ov020CardWordView unk414[(0x7cc - 0x414) / 4];
 } UnkPlayer;
 
 extern Ov020_02280274 data_ov020_02280274;
@@ -59,7 +59,7 @@ int Ov020_ChooseGraveTargetsForBothPlayers(Ov020EffectView *effect) {
         return 0;
     case 2: {
         int index = func_ov020_021bdd4c(player, data_ov020_02282a4c.unk6c);
-        Ov020CardWord *cards = data_ov020_0228104c[player & 1].unk414;
+        Ov020CardWordView *cards = data_ov020_0228104c[player & 1].unk414;
 
         func_ov020_021d45b4(cards[index].player, 14, cards[index].index * 2 + cards[index].player);
         data_ov020_02280274.choiceState++;

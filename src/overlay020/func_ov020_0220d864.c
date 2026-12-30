@@ -1,3 +1,4 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_shared.h"
 
 typedef struct {
@@ -6,17 +7,11 @@ typedef struct {
     u16 unk2_1 : 15;
 } Ov020EffectView;
 
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 18;
-} UnkCard;
-
 extern Ov020_02280274 data_ov020_02280274;
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern void Ov020_BeginEventGroup(void);
-extern void func_ov020_022410f8(int player, UnkCard *card, int arg2, u32 arg3);
+extern void func_ov020_022410f8(int player, Ov020CardWord *card, int arg2, u32 arg3);
 extern void Ov020_EndEventGroup(void);
 
 int func_ov020_0220d864(Ov020EffectView *effect) {
@@ -33,7 +28,7 @@ int func_ov020_0220d864(Ov020EffectView *effect) {
         return 0x7f;
     case 0x7f:
         if (data_ov020_02280274.targetIndex < 2) {
-            UnkCard card = {0};
+            Ov020CardWord card = {0};
 
             card.id = 0x1422;
             card.player = effect->player;

@@ -4,8 +4,6 @@
 #define REG_DB_BG2OFS (*(volatile u32 *)0x04001018)
 
 extern Ov015_0226b9c4 data_ov015_0226b9c4;
-extern void Ov000_HidePlanes(int screen, int planes);
-extern void Ov000_UpdateScreens(void);
 extern void func_ov015_02265d2c(void);
 
 void func_ov015_02265858(void) {

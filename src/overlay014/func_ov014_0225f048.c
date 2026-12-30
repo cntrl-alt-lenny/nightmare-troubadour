@@ -1,23 +1,19 @@
+#include "game/main_shared.h"
 #include "game/ov014_shared.h"
 #include "game/scene2d.h"
 
-typedef struct {
-    int x;
-    int y;
-} Vec2;
-
 extern Ov014_022601e0 data_ov014_022601e0;
-extern Vec2 data_ov014_0225fca4[];
+extern Main_0201c010 data_ov014_0225fca4[];
 
 extern int func_ov014_0225f25c(void);
-extern int func_0201c010(int arg0, void *arg1, Vec2 *arg2, u16 arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern int func_0201c010(int arg0, void *arg1, Main_0201c010 *arg2, u16 arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 
 void func_ov014_0225f048(int arg0, int arg1, int arg2, int arg3)
 {
     int i;
     CellAnimation *sprite;
     int hidden;
-    Vec2 pos;
+    Main_0201c010 pos;
     int unk24;
     int unk28;
     int unk2c;

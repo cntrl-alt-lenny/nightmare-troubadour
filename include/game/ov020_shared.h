@@ -4,6 +4,7 @@
 #define GAME_OV020_SHARED_H_
 
 #include "types.h"
+#include "game/ov020_card_word.h"
 #include "game/ov020_effect.h"
 
 /* data_ov020_0228204c */
@@ -222,6 +223,25 @@ typedef struct Ov020_02281ff4 {
     u16 unk0_2 : 14;
 } Ov020_02281ff4;                   /* 0x2 bytes */
 
+/* data_ov020_0227f9c0 */
+typedef struct Ov020_0227f9c0 {
+    union {
+        struct {
+            u32 id : 13;
+            u32 player : 1;
+            u32 : 7;
+            u32 unk0_21 : 1;
+            u32 unk0_22 : 10;
+        };
+        Ov020CardWord card;
+    };
+    u8 pad4[4];
+    int unk8;
+    int unkC;
+    u8 pad10[4];
+    u32 unk14;
+} Ov020_0227f9c0;                   /* 0x18 bytes */
+
 typedef struct Ov020_021d4b3c {
     u16 id;
     u16 player : 1;
@@ -236,6 +256,12 @@ typedef struct Ov020FusionRecipe {
     u16 id;
     u16 materials[3];
 } Ov020FusionRecipe;                /* 0x8 bytes */
+
+typedef struct Ov020EffectPoint {
+    int x;
+    int y;
+    int z;
+} Ov020EffectPoint;                 /* 0xc bytes */
 
 /* data_ov020_0227ff30 */
 typedef struct Ov020_0227ff30 {
@@ -264,46 +290,6 @@ typedef struct Ov020_0227f948 {
     u8 pad20[8];
 } Ov020_0227f948;                   /* 0x28 bytes */
 
-typedef struct Ov020_021bd4e8 {
-    union {
-        struct {
-            u32 id : 13;
-            u32 player : 1;
-            u32 unk0_14 : 1;
-            u32 : 2;
-            u32 unk0_17 : 1;
-            u32 unk0_18 : 1;
-            u32 unk0_19 : 1;
-            u32 unk0_20 : 1;
-            u32 used : 1;
-            u32 index : 7;
-            u32 unk0_29 : 3;
-        };
-        struct {
-            u32 unk0_0 : 17;
-        };
-    };
-} Ov020_021bd4e8;                   /* 0x4 bytes */
-
-/* data_ov020_0227f9c0 */
-typedef struct Ov020_0227f9c0 {
-    union {
-        struct {
-            u32 unk0 : 13;
-            u32 unk0_13 : 1;
-            u32 : 7;
-            u32 unk0_21 : 1;
-            u32 unk0_22 : 10;
-        };
-        Ov020_021bd4e8 card;
-    };
-    u8 pad4[4];
-    int unk8;
-    int unkC;
-    u8 pad10[4];
-    u32 unk14;
-} Ov020_0227f9c0;                   /* 0x18 bytes */
-
 typedef struct Ov020_021f0114 {
     u16 id;
     u16 player : 1;
@@ -328,14 +314,6 @@ typedef struct Ov020_0226a7bc {
     int unk6c;
     int unk70;
 } Ov020_0226a7bc;                   /* 0x74 bytes */
-
-typedef struct Ov020_02241118 {
-    u32 id : 13;
-    u32 copyLow : 1;
-    u32 unk0_14 : 8;
-    u32 copyHigh : 7;
-    u32 unk0_29 : 3;
-} Ov020_02241118;                   /* 0x4 bytes */
 
 /* data_ov020_02280674 */
 typedef struct Ov020EffectChain {
@@ -454,6 +432,37 @@ typedef struct Ov020_02276474 {
     short id;
     u8 pad2[6];
 } Ov020_02276474;                   /* 0x8 bytes */
+
+typedef struct Ov020_021d79ccPart14 {
+    u32 copy : 8;
+    u32 player : 1;
+    u32 slot : 4;
+    u32 unk0_13 : 19;
+} Ov020_021d79ccPart14;             /* 0x4 bytes */
+
+typedef struct Ov020_021d79cc {
+    u16 id;
+    u16 player : 1;
+    u16 slot : 5;
+    u16 event : 6;
+    u16 unk2_12 : 4;
+    u16 choiceOK : 1;
+    u16 activationNegated : 1;
+    u16 effectNegated : 1;
+    u16 sendToGrave : 1;
+    u16 trapsProtected : 1;
+    u16 copy : 8;
+    u16 unk4_13 : 3;
+    u16 unk6;
+    u16 targets[5];
+    u16 targetBase;
+    Ov020_021d79ccPart14 summon;
+} Ov020_021d79cc;                   /* 0x18 bytes */
+
+typedef struct Ov020_02268c9c {
+    int x;
+    int y;
+} Ov020_02268c9c;                   /* 0x8 bytes */
 
 /* data_ov020_022821fa */
 typedef struct Ov020_022821fa {

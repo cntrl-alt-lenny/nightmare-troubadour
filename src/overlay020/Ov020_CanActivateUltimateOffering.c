@@ -7,13 +7,13 @@ typedef struct {
     u32 unk0_14 : 8;
     u32 index : 7;
     u32 unk0_29 : 3;
-} Ov020CardWord;
+} Ov020CardWordView;
 
 typedef struct {
     u8 pad0[0xc];
     u32 handCount;
     u8 pad10[0x158 - 0x10];
-    Ov020CardWord hand[(0x7cc - 0x158) / 4];
+    Ov020CardWordView hand[(0x7cc - 0x158) / 4];
 } UnkPlayer;
 
 typedef struct {

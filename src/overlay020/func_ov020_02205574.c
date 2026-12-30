@@ -1,3 +1,4 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_shared.h"
 
 typedef struct {
@@ -14,13 +15,8 @@ typedef struct {
 } Ov020EffectView;
 
 typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} UnkCard;
-
-typedef struct {
     u8 pad0[0x298];
-    UnkCard unk298[(0x7cc - 0x298) / 4];
+    Ov020CardWord unk298[(0x7cc - 0x298) / 4];
 } UnkPlayer;
 
 extern Ov020_02280274 data_ov020_02280274;
@@ -29,7 +25,7 @@ extern int Ov020_CountInDeck(int player, int cardId);
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int func_ov020_021bfa10(int player, int cardId);
-extern void func_ov020_022410f8(int player, UnkCard *card, int arg2, u32 arg3);
+extern void func_ov020_022410f8(int player, Ov020CardWord *card, int arg2, u32 arg3);
 extern void Ov020_QueueDeckShuffle(int player);
 
 int func_ov020_02205574(Ov020EffectView *effect) {

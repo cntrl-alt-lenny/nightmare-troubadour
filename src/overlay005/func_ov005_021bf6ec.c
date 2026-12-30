@@ -1,4 +1,5 @@
 #include "game/ov005_shared.h"
+#include "game/script_player.h"
 
 extern Ov005_021c0ef4 data_ov005_021c0ef4;
 extern int func_ov005_021bf4cc(Ov005_021bf1e8 *self);

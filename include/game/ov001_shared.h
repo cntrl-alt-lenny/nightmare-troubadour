@@ -4,6 +4,7 @@
 #define GAME_OV001_SHARED_H_
 
 #include "types.h"
+#include "game/main_shared.h"
 #include "game/ov000_shared.h"
 #include "game/scene2d.h"
 
@@ -27,17 +28,6 @@ typedef struct Ov001_022631e8Part19C {
     Ov001_02261968 unk0[0x1e];
 } Ov001_022631e8Part19C;            /* 0x1e78 bytes */
 
-typedef struct Ov001_022625dc {
-    u32 unk0;
-    int unk4;
-    u8 pad8[0xe0];
-} Ov001_022625dc;                   /* 0xe8 bytes */
-
-typedef struct Ov001DeckRecord {
-    char unk0[0x18];
-    Ov001_022625dc unk18;
-} Ov001DeckRecord;                  /* 0x100 bytes */
-
 typedef struct Ov001DeckSlot {
     union {
         int unk0;
@@ -49,7 +39,7 @@ typedef struct Ov001DeckSlot {
         };
     };
     union {
-        Ov001DeckRecord unk4;
+        DeckRecord unk4;
         struct {
             u8 pad4_1[1];
             char unk5[0xff];

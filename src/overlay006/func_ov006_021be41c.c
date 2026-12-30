@@ -1,9 +1,8 @@
 #include "game/ov006_shared.h"
+#include "game/script_player.h"
 
-typedef struct Script Script;
 struct SoundEntry;
 
-extern int Script_GetSharedValue(int index);
 extern int func_020202fc(int index, int value);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_0201edf0(Script *script);

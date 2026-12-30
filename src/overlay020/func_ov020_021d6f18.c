@@ -11,7 +11,7 @@ extern void func_ov020_021d8318(Ov020_0227f9c0 *saved, int player, int slot, int
 int func_ov020_021d6f18(Ov020Effect *effect, int combatant, int flags) {
     int player = combatant == 0 ? gOv020_Battle.player : gOv020_Battle.other;
     int slot = combatant == 0 ? gOv020_Battle.slot : gOv020_Battle.otherSlot;
-    u16 id = data_ov020_0227f9c0[combatant].unk0;
+    u16 id = data_ov020_0227f9c0[combatant].id;
 
     if (Ov020_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
         return 0;

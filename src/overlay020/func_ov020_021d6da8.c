@@ -16,7 +16,7 @@ int func_ov020_021d6da8(Ov020Effect *effect, int combatant) {
     int flags = 0;
     int player = combatant == 0 ? gOv020_Battle.player : gOv020_Battle.other;
     int slot = combatant == 0 ? gOv020_Battle.slot : gOv020_Battle.otherSlot;
-    int id = data_ov020_0227f9c0[combatant].unk0;
+    int id = data_ov020_0227f9c0[combatant].id;
 
     if (Ov020_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
         return 0;
@@ -27,7 +27,7 @@ int func_ov020_021d6da8(Ov020Effect *effect, int combatant) {
                     (u16)((slot & 0xff) | 0xff00), 0, 0);
         } else {
             int effectPlayer = effect->player;
-            int owner = data_ov020_0227f9c0[combatant].unk0_13;
+            int owner = data_ov020_0227f9c0[combatant].player;
 
             if (effectPlayer != player) {
                 flags |= 1;

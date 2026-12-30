@@ -1,9 +1,10 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_shared.h"
 
 typedef struct {
     u8 pad0[0x414];
-    Ov020_02241118 unk414[(0x7cc - 0x414) / 4];
+    Ov020CardWord unk414[(0x7cc - 0x414) / 4];
 } UnkPlayer;
 
 extern Ov020DuelView data_ov020_0228204c;
@@ -15,15 +16,15 @@ extern int Ov020_CountFreeMonsterZones(int player);
 extern int func_ov020_021bdd4c(int player, int idx);
 extern int func_ov020_021c5168(int player, int gravePlayer, int graveIndex);
 extern int func_0202af8c(int card);
-extern void func_ov020_022410f8(int player, Ov020_02241118 *card, int arg2, u32 arg3);
-extern void func_ov020_02241118(int player, Ov020_02241118 *card, int faceUp, int position, u32 sourceAndFlags);
+extern void func_ov020_022410f8(int player, Ov020CardWord *card, int arg2, u32 arg3);
+extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
 extern void Ov020_EndEventGroup(void);
 
 int Ov020_ResolveReviveForBothPlayers(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player = data_ov020_0228204c.turnPlayer ^ data_ov020_02280274.targetIndex;
     int canSummon;
     int graveIndex;
-    Ov020_02241118 *card;
+    Ov020CardWord *card;
 
     if (effect->effectNegated) {
         return 0;

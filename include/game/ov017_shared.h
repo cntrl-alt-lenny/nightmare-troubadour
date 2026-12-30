@@ -4,23 +4,13 @@
 #define GAME_OV017_SHARED_H_
 
 #include "types.h"
+#include "game/main_shared.h"
+#include "game/ov000_core.h"
 #include "game/scene2d.h"
 
 typedef struct Ov017ImageProxy {
     int unk0[9];
 } Ov017ImageProxy;                  /* 0x24 bytes */
-
-typedef struct Ov017PaletteProxy {
-    int unk0[5];
-} Ov017PaletteProxy;                /* 0x14 bytes */
-
-typedef struct Ov017_02260770Part12C {
-    u32 unk0_0 : 1;
-    u32 unk0_1 : 1;
-    u32 unk0_2 : 1;
-    u32 unk0_3 : 29;
-    u8 pad4[0x10];
-} Ov017_02260770Part12C;            /* 0x14 bytes */
 
 typedef struct Ov017_02260770Part25C {
     char *unk0;
@@ -30,10 +20,10 @@ typedef struct Ov017_02260770Part25C {
 /* data_ov017_02260770 */
 typedef struct Ov017_02260770 {
     Ov017ImageProxy unk0[2];
-    Ov017PaletteProxy unk48[2];
+    PaletteProxy unk48[2];
     u8 pad70[0xbc];
     union {
-        Ov017_02260770Part12C unk12c;
+        Ov000Button unk12c;
         u32 unk12C;
     };
     u8 pad140[0x11c];

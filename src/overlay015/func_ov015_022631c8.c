@@ -1,9 +1,5 @@
+#include "game/main_shared.h"
 #include "game/scene2d.h"
-
-typedef struct {
-    int x;
-    int y;
-} Vec2;
 
 typedef struct {
     u32 unk0_0 : 3;
@@ -20,14 +16,14 @@ typedef struct {
 
 extern CellAnimation *data_ov015_0226a4d8[];
 extern void G2d_ApplyCellFrame(CellAnimation *sprite, int frame);
-extern int func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern int func_0201c010(void *arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 
 int func_ov015_022631c8(Ov015Button *button) {
     CellAnimation *sprite = data_ov015_0226a4d8[button->unk6];
     int frame = button->unk7;
     int selected = 0;
     u8 *offset;
-    Vec2 pos;
+    Main_0201c010 pos;
 
     pos.x = button->unk0_7 << 12;
     pos.y = button->unk0_16 << 12;

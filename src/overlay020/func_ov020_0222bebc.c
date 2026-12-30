@@ -6,11 +6,11 @@ typedef struct {
     u32 unk0_14 : 8;
     u32 index : 7;
     u32 unk0_29 : 3;
-} Ov020CardWord;
+} Ov020CardWordView;
 
 typedef struct {
     u8 pad0[0x298];
-    Ov020CardWord unk298[(0x7cc - 0x298) / 4];
+    Ov020CardWordView unk298[(0x7cc - 0x298) / 4];
 } UnkPlayer;
 
 extern UnkPlayer data_ov020_0228104c[];

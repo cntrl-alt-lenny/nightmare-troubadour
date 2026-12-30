@@ -1,16 +1,9 @@
+#include "game/main_shared.h"
 #include "game/ov000_shared.h"
 #include "game/scene2d.h"
+#include "nitro/vec.h"
 
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
-
-typedef struct {
-    int x;
-    int y;
-} Vec2;
-
-typedef struct {
-    int x, y, z;
-} Vec;
 
 typedef struct {
     int unk0;
@@ -35,20 +28,20 @@ struct SoundEntry;
 
 extern Struct_ov002_02261ca4 data_ov002_02261ca4;
 extern int data_ov002_02261ca0;
-extern Vec data_ov002_02261b84;
+extern Vec3 data_ov002_02261b84;
 extern const short gSinCosTable[];
 
 extern int Ov000_IsFadeOver(void);
 extern int func_ov000_021b8c68(Ov000Unk *obj);
 extern unsigned int func_ov000_021b8cb0(Ov000Unk *obj);
 extern void Ov000_FadeOut(int white, int frames);
-extern int func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern int func_0201c010(void *arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 extern void func_ov000_021b81f4(void);
 extern void func_ov000_021b8c98(Ov000Unk *obj, unsigned int value);
 extern void func_ov000_021b8c80(Ov000Unk *obj, u32 value);
 extern void func_ov000_021b8cec(Ov000Unk *obj);
-extern void func_02037754(Vec *);
-extern void func_0203777c(Vec *);
+extern void func_02037754(Vec3 *);
+extern void func_0203777c(Vec3 *);
 extern void NNS_G3dGlbFlushP(void);
 extern void func_0203a024(Ov000ObjView *obj);
 extern void NNS_G3dGeFlushBuffer(void);
@@ -89,7 +82,7 @@ int func_ov002_0225e360(void)
 
     {
         CellAnimation *sprite;
-        Vec2 pos;
+        Main_0201c010 pos;
         int angle = data_ov002_02261ca0 * 0x4000 / 255;
         int offset = 0x80000 - gSinCosTable[(angle >> 4) * 2] * 0x80;
 
@@ -126,8 +119,8 @@ int func_ov002_0225e360(void)
         u32 i;
 
         for (i = 0; i < work->unka0_4; i++) {
-            Vec scale = data_ov002_02261b84;
-            Vec pos = {0, 0, 0};
+            Vec3 scale = data_ov002_02261b84;
+            Vec3 pos = {0, 0, 0};
 
             func_02037754(&scale);
             func_0203777c(&pos);

@@ -1,20 +1,15 @@
+#include "game/ov000_core.h"
 #include "game/ov011_shared.h"
 
-typedef struct {
-    u8 pad0[8];
-    u8 unk8;
-    u8 pad9[0xb];
-} Ov000Item;
-
 extern Ov011_0227b6c8 data_ov011_0227b6c8;
-extern Ov000Item data_ov011_0227d97c[];
-extern char *func_ov000_021b6458(Ov000Item *self);
-extern void func_ov000_021b643c(Ov000Item *item);
+extern Ov000Button data_ov011_0227d97c[];
+extern char *func_ov000_021b6458(Ov000Button *self);
+extern void func_ov000_021b643c(Ov000Button *item);
 
 int func_ov011_0226a674(void)
 {
     Ov011_0227b6c8 *ptr;
-    Ov000Item *item;
+    Ov000Button *item;
     u32 i;
     int result;
 

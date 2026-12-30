@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_card_word.h"
 
 typedef struct {
     u16 id;
@@ -17,13 +15,8 @@ typedef struct {
 } Ov020Effect;
 
 typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} UnkCard;
-
-typedef struct {
     u8 pad0[0x414];
-    UnkCard unk414[(0x7cc - 0x414) / 4];
+    Ov020CardWord unk414[(0x7cc - 0x414) / 4];
 } UnkPlayer;
 
 extern UnkPlayer data_ov020_0228104c[];
@@ -31,7 +24,7 @@ extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
 extern int func_ov020_021bdd4c(int player, int idx);
 extern int func_ov020_021c5168(int player, int owner, int index);
-extern void func_ov020_022410f8(int player, UnkCard *card, int arg2, u32 arg3);
+extern void func_ov020_022410f8(int player, Ov020CardWord *card, int arg2, u32 arg3);
 
 int Ov020_ResolveReviveGraveTarget(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player = effect->player ^ effect->swapPlayer;

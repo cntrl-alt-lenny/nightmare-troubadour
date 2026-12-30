@@ -1,11 +1,5 @@
+#include "game/ov020_effect.h"
 #include "game/ov020_shared.h"
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 5;
-    u16 unk2_6 : 10;
-} Ov020EffectView;
 
 typedef struct {
     int unk0;
@@ -14,10 +8,10 @@ typedef struct {
 
 extern Ov020_02280274 data_ov020_02280274;
 extern UnkCount data_ov020_02281058[];
-extern int func_ov020_021d7510(Ov020EffectView *effect, int mask);
+extern int func_ov020_021d7510(Ov020Effect *effect, int mask);
 extern void func_ov020_021d4cfc(int player, int handIndex);
 
-int Ov020_StartReversalQuiz(Ov020EffectView *effect) {
+int Ov020_StartReversalQuiz(Ov020Effect *effect) {
     switch (data_ov020_02280274.startState) {
     case 0:
         func_ov020_021d7510(effect, 0xffff << (effect->player << 4));

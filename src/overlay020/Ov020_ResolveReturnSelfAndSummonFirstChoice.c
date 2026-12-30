@@ -19,10 +19,10 @@ typedef struct {
     u32 unk0_14 : 8;
     u32 index : 7;
     u32 unk0_29 : 3;
-} Ov020CardWord;
+} Ov020CardWordView;
 
 typedef struct {
-    Ov020CardWord card;
+    Ov020CardWordView card;
     u32 pad4;
     int unk8;
     int unkC;
@@ -36,8 +36,8 @@ extern int func_ov020_0222b798(Ov020EffectView *effect, Ov020EffectView *previou
 extern int Ov020_ReturnSlotToDeck(Ov020EffectView *effect, int player, int slot);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void Ov020_SetChosenListIndex(int index);
-extern Ov020CardWord *Ov020_GetChosenListCard(void);
-extern void func_ov020_022410f8(int player, Ov020CardWord *card, int arg2, u32 arg3);
+extern Ov020CardWordView *Ov020_GetChosenListCard(void);
+extern void func_ov020_022410f8(int player, Ov020CardWordView *card, int arg2, u32 arg3);
 
 int Ov020_ResolveReturnSelfAndSummonFirstChoice(Ov020EffectView *effect, Ov020EffectView *previous) {
     switch (data_ov020_02280274.resolveResult) {

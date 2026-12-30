@@ -1,29 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 copy : 8;
-    u32 player : 1;
-    u32 slot : 4;
-    u32 unk0_13 : 19;
-} UnkSummon;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 6;
-    u16 unk2_12 : 4;
-    u16 unk4_0 : 1;
-    u16 activationNegated : 1;
-    u16 effectNegated : 1;
-    u16 sendToGrave : 1;
-    u16 unk4_4 : 1;
-    u16 copy : 8;
-    u16 unk4_13 : 3;
-    u16 pad6[7];
-    UnkSummon unk14;
-} Ov020Effect;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -38,10 +13,10 @@ typedef struct {
 extern u32 Card_GetType(int id);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void func_ov020_021d43d0(int player, int area, int copy);
-extern int func_ov020_021d79cc(Ov020Effect *effect, int player, int slot);
+extern int func_ov020_021d79cc(Ov020_021d79cc *effect, int player, int slot);
 
-int Ov020_ResolveSolemnJudgment(Ov020Effect *effect, Ov020Effect *previous) {
-    UnkSummon *summon = &effect->unk14;
+int Ov020_ResolveSolemnJudgment(Ov020_021d79cc *effect, Ov020_021d79cc *previous) {
+    Ov020_021d79ccPart14 *summon = &effect->summon;
 
     if (effect->effectNegated) {
         return 0;
@@ -58,7 +33,7 @@ int Ov020_ResolveSolemnJudgment(Ov020Effect *effect, Ov020Effect *previous) {
             return 0;
         }
     }
-    switch (effect->unk2_6) {
+    switch (effect->event) {
     case 0x1f:
     case 0x20:
     case 0x21:

@@ -18,10 +18,10 @@ typedef struct {
     u32 unk0_14 : 8;
     u32 unk0_22 : 7;
     u32 unk0_29 : 3;
-} Ov020CardWord;
+} Ov020CardWordView;
 
 typedef struct {
-    Ov020CardWord card;
+    Ov020CardWordView card;
     u32 pad4;
     int unk8;
     int unkC;
@@ -32,7 +32,7 @@ extern Ov020_02280274 data_ov020_02280274;
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_021b9ef0(int player, int mode, int card, int filter);
-extern Ov020CardWord *Ov020_GetChosenListCard(void);
+extern Ov020CardWordView *Ov020_GetChosenListCard(void);
 extern void func_ov020_021dbb04(int player, int copy, int flags);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);

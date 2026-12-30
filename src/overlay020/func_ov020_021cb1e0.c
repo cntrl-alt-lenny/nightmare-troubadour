@@ -1,4 +1,6 @@
-#include "game/ov020_shared.h"
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
 
 typedef struct {
     u16 command;
@@ -11,7 +13,16 @@ typedef struct {
 } UnkCommandQueue;
 
 typedef struct {
-    Ov020_021bd4e8 card;
+    u32 id : 13;
+    u32 player : 1;
+    u32 unk0_14 : 1;
+    u32 unk0_15 : 7;
+    u32 index : 7;
+    u32 unk0_29 : 3;
+} Ov020CardWord;
+
+typedef struct {
+    Ov020CardWord card;
     int unk4;
     int unk8;
     int unkC;
@@ -30,10 +41,10 @@ typedef struct {
 
 extern UnkCommandQueue gOv020_CommandQueue;
 extern int Ov020_GetRawCardIdAt(int player, int slot, int index);
-extern Ov020_021bd4e8 *Ov020_GetCardWord(int player, int area, int index);
-extern void func_ov020_021be508(int player, int slot, Ov020_021bd4e8 *card, int value, int active);
+extern Ov020CardWord *Ov020_GetCardWord(int player, int area, int index);
+extern void func_ov020_021be508(int player, int slot, Ov020CardWord *card, int value, int active);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern void func_ov020_021be388(int player, int slot, Ov020_021bd4e8 *card, int active);
+extern void func_ov020_021be388(int player, int slot, Ov020CardWord *card, int active);
 extern int func_ov020_021be5ec(int player);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 
@@ -53,7 +64,7 @@ void func_ov020_021cb1e0(void) {
     if (Ov020_GetRawCardIdAt(player, area, offset) != 0) {
         Ov020_GetCardWord(player, area, offset)->id = cardId;
     } else {
-        Ov020_021bd4e8 slot = {0};
+        Ov020CardWord slot = {0};
 
         slot.id = cardId;
         slot.player = player;

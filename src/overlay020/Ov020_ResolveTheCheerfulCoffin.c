@@ -1,24 +1,15 @@
+#include "game/ov020_effect.h"
 #include "game/ov020_shared.h"
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4_0 : 2;
-    u16 effectNegated : 1;
-    u16 unk4_3 : 13;
-} Ov020EffectView;
 
 extern Ov020_02280274 data_ov020_02280274;
 extern int gOv020_PlayerTypes[];
 extern Ov020DuelView data_ov020_0228204c;
 extern void func_ov020_021b8a00(int player, int text);
-extern int Ov020_CanActivateWithAnyMonsterInHand(Ov020EffectView *effect, Ov020EffectView *unusedContext);
+extern int Ov020_CanActivateWithAnyMonsterInHand(Ov020Effect *effect, Ov020Effect *unusedContext);
 extern int Ov020_AskYesNo(int text);
 extern void Ov020_RequestDiscard(s32 player, s32 count, s32 monstersOnly, s32 opposingEffect);
 
-int Ov020_ResolveTheCheerfulCoffin(Ov020EffectView *effect, Ov020EffectView *previous) {
+int Ov020_ResolveTheCheerfulCoffin(Ov020Effect *effect, Ov020Effect *previous) {
     int player = effect->player;
 
     if (effect->effectNegated) {

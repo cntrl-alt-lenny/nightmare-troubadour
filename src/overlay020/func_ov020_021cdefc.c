@@ -1,3 +1,4 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_shared.h"
 
 typedef union {
@@ -31,8 +32,7 @@ extern void func_ov020_021c57fc(int player, u16 idx);
 extern int func_ov020_021bdbe4(int idx);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_IsScreenCommandBusy(int kind);
-extern Ov020_021bd4e8 *Ov020_GetCardWord(int player, int loc, int idx);
-extern void func_ov020_021be670(void *dst, Ov020_021bd4e8 *card);
+extern void func_ov020_021be670(void *dst, Ov020CardWord *card);
 extern int func_ov020_021ca540(int player, int loc, int idx);
 extern int Ov020_IsCardVisible(int player, int loc, int idx);
 extern void func_ov020_021c4e9c(int player, int loc, int idx);
@@ -52,7 +52,7 @@ void func_ov020_021cdefc(void) {
     int toIdx;
     int lo;
     int hi;
-    Ov020_021bd4e8 *card;
+    Ov020CardWord *card;
 
     from = gOv020_CommandQueue.unk2;
     player = from.unk0_0;
@@ -83,10 +83,10 @@ void func_ov020_021cdefc(void) {
             return;
         }
         card = Ov020_GetCardWord(player, loc, slot);
-        card->unk0_18 = 0;
-        card->unk0_19 = 0;
-        card->unk0_17 = 0;
-        card->unk0_20 = 0;
+        card->opposingEffect = 0;
+        card->destroyed = 0;
+        card->battleDestructionMark = 0;
+        card->fromEarlierTurn = 0;
         card->used = 0;
         func_ov020_021be670(data_ov020_02281048, card);
         src.place.unk0_0 = player;

@@ -1,15 +1,7 @@
-typedef struct Ov020Effect Ov020Effect;
+#include "game/ov020_card_tables.h"
+#include "game/ov020_effect.h"
 
-typedef int CardFunction(Ov020Effect *effect, Ov020Effect *previous);
-
-typedef struct {
-    unsigned int card;
-    CardFunction *resolve;
-    void *fitsSlot;                 /* functions that are not called here */
-    void *canActivate;
-    CardFunction *start;
-    void *choose;
-} CardEffect;
+typedef int CardFunctionView(Ov020Effect *effect, Ov020Effect *previous);
 
 extern const CardEffect *Ov020_FindEffectRecord(Ov020Effect *effect);
 

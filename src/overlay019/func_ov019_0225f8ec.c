@@ -1,9 +1,6 @@
 #include "game/library_objects.h"
 #include "game/ov000_shared.h"
-
-typedef struct {
-    int x, y, z;
-} Vec;
+#include "nitro/vec.h"
 
 typedef struct {
     int unk0;
@@ -20,8 +17,8 @@ typedef struct {
     Ov000ObjView unk1C;
 } Unk_0225f8ec;
 
-extern const Vec data_ov019_0225fdfc;
-extern const Vec data_ov019_0225fe14;
+extern const Vec3 data_ov019_0225fdfc;
+extern const Vec3 data_ov019_0225fe14;
 extern G3dGlobal gG3dGlobal;
 extern int gG3dGlobal_ModelRotation[];
 
@@ -29,8 +26,8 @@ extern void func_ov000_021b8c98(Ov000Unk *obj, unsigned int value);
 extern void func_ov000_021b8c80(Ov000Unk *obj, u32 value);
 extern void func_ov000_021b8cec(Ov000Unk *obj);
 extern void MTX_Identity33_(int *);
-extern void func_02037754(Vec *);
-extern void func_0203777c(Vec *);
+extern void func_02037754(Vec3 *);
+extern void func_0203777c(Vec3 *);
 extern void NNS_G3dGlbFlushP(void);
 extern void func_0203a024(Ov000ObjView *obj);
 
@@ -46,8 +43,8 @@ void func_ov019_0225f8ec(Unk_0225f8ec *arg0, int unused2, int unused3, int unuse
     func_ov000_021b8c80(arg0->unk14, 1);
     func_ov000_021b8cec(arg0->unk14);
     {
-        Vec scale = data_ov019_0225fdfc;
-        Vec pos = data_ov019_0225fe14;
+        Vec3 scale = data_ov019_0225fdfc;
+        Vec3 pos = data_ov019_0225fe14;
         int rotation[9];
 
         MTX_Identity33_(rotation);

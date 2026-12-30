@@ -22,10 +22,10 @@ typedef struct {
     u32 unk0_14 : 8;
     u32 index : 7;
     u32 unk0_29 : 3;
-} Ov020CardWord;
+} Ov020CardWordView;
 
 typedef struct {
-    Ov020CardWord card;
+    Ov020CardWordView card;
     u32 pad4[2];
     int unkC;
     u32 pad10;
@@ -47,7 +47,6 @@ extern int Ov020_CountActiveCards(int id);
 extern u32 Card_GetIcon(int id);
 extern int Ov020_FindFreeSpellZone(int player);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern void *Ov020_GetCardWordByCopy(int copy);
 extern int func_ov020_0222b798(Ov020EffectView *effect, Ov020EffectView *previous);
 extern void func_ov020_021bbe28(void *dst, int size);
 
@@ -81,7 +80,7 @@ int func_ov020_021ef2ec(Ov020EffectView *effect, Ov020EffectView *other) {
 
         func_ov020_021ca8b8(effect->player, slot)->unkC = 1;
         func_ov020_021ca8b8(effect->player, slot)->card =
-            *(Ov020CardWord *)Ov020_GetCardWordByCopy(effect->copy);
+            *(Ov020CardWordView *)Ov020_GetCardWordByCopy(effect->copy);
         effect->slot = (u16)slot;
         result = func_ov020_0222b798(effect, other);
         effect->slot = 11;

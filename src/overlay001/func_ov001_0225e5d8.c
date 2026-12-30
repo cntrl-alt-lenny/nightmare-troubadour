@@ -1,3 +1,5 @@
+#include "game/main_shared.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
@@ -42,11 +44,6 @@ typedef struct {
     u8 unkbdb;
 } SharedState;
 
-typedef struct {
-    char unk0[0x18];
-    char unk18[0xe8];
-} UnkRequest;
-
 extern UnkOv001 data_ov001_022631e8;
 extern UnkTexture data_ov001_0226d524;
 extern UnkTexture data_ov001_0226d530;
@@ -59,9 +56,9 @@ extern void func_ov000_021ba5b0(void);
 extern void func_020062a8(int);
 extern void func_020074b8(void);
 extern char *strcpy(char *dst, const char *src);
-extern int func_02007aa4(int group, int index, UnkRequest *request);
+extern int func_02007aa4(int group, int index, DeckRecord *request);
 extern void func_02012158(char *arg0);
-extern void func_020120bc(int arg0, UnkRequest *request);
+extern void func_020120bc(int arg0, DeckRecord *request);
 extern int func_020091c8(void);
 extern void func_02005ffc(void (*callback)(void));
 extern void Overlay_Request(int first, int second, SceneStep start);
@@ -71,7 +68,7 @@ extern int func_ov001_0225e2c0(void);
 int func_ov001_0225e5d8(void) {
     UnkOv001 *work = &data_ov001_022631e8;
     UnkEntry *entry;
-    UnkRequest request;
+    DeckRecord request;
 
     G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
     G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
@@ -96,7 +93,7 @@ int func_ov001_0225e5d8(void) {
     case 2:
         if (work->unkc != 0) {
             func_02007aa4(work->unka370 - 1, work->unkbe84, &request);
-            func_02012158(request.unk18);
+            func_02012158(request.unk18_);
             func_020120bc(0, &request);
             if (func_020091c8() != 0) {
                 func_02005ffc((void (*)(void))func_0201e4f8);
