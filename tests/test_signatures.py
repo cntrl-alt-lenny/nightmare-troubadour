@@ -46,7 +46,10 @@ def solve(**functions):
     for name, words in functions.items():
         for i, w in enumerate(words):
             here = places[name] + 4 * i
-            if isinstance(w, str):
+            if isinstance(w, tuple):  # ("address of", name) in a pool
+                refs["main", here] = match.Ref("load", places[w[1]], ("main",), places[w[1]])
+                w = places[w[1]]
+            elif isinstance(w, str):
                 refs["main", here] = match.Ref("arm_call", places[w], ("main",), places[w])
                 w = 0xEB000000 | (places[w] - here - 8) >> 2 & 0xFFFFFF
             image += struct.pack("<I", w)
@@ -61,8 +64,8 @@ def test_a_wrapper_inherits_arguments_and_result():
     f = solve(leaf=[load(0, 1), 0xE0800002, RET],  # ldr r0, [r1]; add r0, r0, r2
               wrapper=[PUSH, "leaf", POP, RET],
               caller=[PUSH, number(0, 1), number(1, 0), number(2, 3), "wrapper", compare(0), number(0, 1, 0), number(0, 0, 1), POP, RET])
-    assert (f["wrapper"].args, f["wrapper"].sure_args) == (3, "proven")
-    assert (f["wrapper"].returns, f["wrapper"].sure_returns) == ("value", "proven")
+    assert (f["wrapper"].args, f["wrapper"].sure_args) == (3, "strong")
+    assert (f["wrapper"].returns, f["wrapper"].sure_returns) == ("value", "strong")
     assert f["leaf"].pointers == f["wrapper"].pointers == {2}
 
 
@@ -71,7 +74,7 @@ def test_saving_a_register_is_no_read_and_nobody_uses_the_result():
               caller=[PUSH, "callee", number(0, 0), POP, RET])
     assert f["callee"].args == 0
     assert f["callee"].returns != "value"
-    assert (f["caller"].returns, f["caller"].sure_returns) == ("value", "proven")
+    assert (f["caller"].returns, f["caller"].sure_returns) == ("value", "strong")
 
 
 def test_moveq_and_movne_are_one_assignment():
@@ -87,13 +90,13 @@ def test_moveq_and_movne_are_one_assignment():
 def test_an_unused_argument_that_a_caller_sets_counts():
     f = solve(stub=[number(0, 1), RET],
               caller=[PUSH, number(0, 5), number(1, 6), "stub", POP, RET])
-    assert (f["stub"].args, f["stub"].sure_args) == (2, "proven")
+    assert (f["stub"].args, f["stub"].likely_args, f["stub"].sure_args) == (0, 2, "likely")
 
 
 def test_what_a_call_leaves_undefined_is_an_upper_limit():
     f = solve(stub=[RET], other=[RET],
               caller=[PUSH, "other", number(0, 5), "stub", POP, RET])
-    assert (f["stub"].args, f["stub"].most) == (1, 1)
+    assert (f["stub"].likely_args, f["stub"].most) == (1, 1)
 
 
 def test_a_result_left_over_by_accident_is_no_result():
@@ -110,7 +113,7 @@ def test_stack_arguments_are_counted_above_the_frame():
 
 def test_a_register_read_after_the_waiting_reads_of_hardware_is_not_a_result():
     f = solve(wait=[0xE3A00301, load(0, 0, 0xB0), RET])  # mov r0, #0x4000000; ldr r0, [r0, #0xb0]
-    assert f["wait"].sure_returns != "proven"
+    assert f["wait"].sure_returns != "strong"
 
 
 def test_an_address_for_one_caller_and_a_number_for_another_is_not_called_an_address():
@@ -121,7 +124,7 @@ def test_an_address_for_one_caller_and_a_number_for_another_is_not_called_an_add
 
 def test_moving_an_address_on_is_no_result():
     f = solve(copy=[0xE8B0100C, 0xE2800004, RET])  # ldm r0!, {r2, r3, ip}; add r0, r0, #4
-    assert f["copy"].sure_returns != "proven"
+    assert f["copy"].sure_returns != "strong"
 
 
 def test_the_table_reads_back(tmp_path):
@@ -132,7 +135,7 @@ def test_the_table_reads_back(tmp_path):
 
 
 # ---- the check ----
-def fact(args=0, returns="?", pointers=(), most=None, sure="proven", likely=None, rp=False):
+def fact(args=0, returns="?", pointers=(), most=None, sure="strong", likely=None, rp=False):
     return signatures.Fact(args, args if likely is None else likely, most, returns, sure, sure, frozenset(pointers), rp, False)
 
 
@@ -182,3 +185,107 @@ def test_the_committed_table_can_be_read():
     facts = signatures.read_table(root / "config/eur/signatures.tsv")
     assert len(facts) > 6000
     assert facts["memcpy"].args == 3
+
+
+# ---- what can fool a reading of machine code: none of these is a strong fact ----
+def certain(c, facts):
+    sources = calls.prepare({"src/main/a.c": c.encode()})
+    return [f.kind for f in check.findings(sources, facts, {"src/main/a.c"}) if f.sure]
+
+
+def test_a_discarded_volatile_read_is_neither_a_result_nor_an_argument():
+    f = solve(f=[load(0, 1), RET])
+    assert certain("void f(int x, volatile int *p) { (void)*p; }\n", f) == []
+    assert (f["f"].returns, f["f"].sure_returns) == ("value", "likely")
+    f = solve(f=[RET], caller=[PUSH, load(3, 0), "f", POP, RET])
+    assert certain("void f(void) {}\n", f) == []
+    assert (f["f"].args, f["f"].likely_args, f["f"].sure_args) == (0, 4, "likely")
+
+
+def test_a_loaded_result_that_a_caller_uses_is_strong():
+    f = solve(f=[load(0, 0), RET], caller=[PUSH, "f", store(0, 0), POP, RET])
+    assert (f["f"].returns, f["f"].sure_returns) == ("value", "strong")
+    assert certain("void f(int *p) { *p; }\n", f) == ["result"]
+
+
+def test_two_functions_that_set_an_ignored_argument_agree():
+    one = [PUSH, number(0, 5), "stub", POP, RET]
+    assert solve(stub=[RET], a=one)["stub"].sure_args == "likely"
+    f = solve(stub=[RET], a=one, b=one)["stub"]
+    assert (f.args, f.sure_args) == (1, "strong")
+
+
+def test_the_end_of_a_local_array_is_no_stack_argument():
+    f = solve(f=[0xE24DD008, 0xE28D1008, 0xE1510000, number(0, 1, 0), number(0, 0, 1), 0xE28DD008, RET])  # sub sp, #8; add r1, sp, #8; cmp r1, r0
+    assert certain("int f(char *p) { char a[8]; return a + 8 == p; }\n", f) == []
+    assert f["f"].args == 1
+    read = solve(f=[0xE28D1000, load(0, 1), RET])  # add r1, sp, #0; ldr r0, [r1]
+    assert read["f"].args == 5
+
+
+def test_a_padding_register_on_the_stack_is_no_argument():
+    f = solve(leaf=[store(1, 0), RET], f=[0xE92D4008, 0xE28D0000, "leaf", load(0, 13), 0xE8BD4008, RET])  # push {r3, lr}; add r0, sp, #0
+    assert f["f"].likely_args < 4
+
+
+def test_a_number_that_looks_like_a_hardware_address_is_no_address():
+    f = solve(f=[0xE3A00301, RET])  # mov r0, #0x4000000
+    assert certain("unsigned f(void) { return 1u << 26; }\n", f) == []
+    assert (f["f"].returns, f["f"].sure_returns, f["f"].pointer_result) == ("value", "strong", False)
+
+
+def test_a_small_structure_comes_back_in_r0():
+    word = "typedef struct { int x; } Word;\n"
+    assert certain(word + "Word f(int *p) { Word a = {*p}; return a; }\n", solve(f=[load(0, 0), RET])) == []
+    assert certain(word + "Word f(int x, int *p) { Word a = {*p}; return a; }\n", solve(f=[load(0, 1), RET])) == []
+    facts = {"f": fact(3, "value", pointers=[2])}
+    for body, wrong in (("char a; short b;", ["arguments", "number"]), ("char a; short b; char c;", []), ("short a[2];", ["arguments", "number"]), ("Unknown a;", [])):
+        assert certain(f"struct S {{ {body} }};\nstruct S f(int *p, int b);\n", facts) == wrong, body
+
+
+def test_a_variable_list_can_supply_the_missing_arguments():
+    f = solve(f=[0xE0810000, RET])  # add r0, r1, r0
+    assert certain("extern int f(int x, ...);\n", f) == []
+    assert certain("extern int f(int x);\n", f) == ["arguments"]
+
+
+def test_the_shift_count_is_read():
+    f = solve(f=[load(1, 0, 0), 0xE1130012, 0x15812000, RET])["f"]  # tst r3, r2, lsl r0
+    assert f.args == 4
+    assert solve(f=[0xE1A00211, RET])["f"].args == 3  # mov r0, r1, lsl r2
+    f = solve(f=[number(1, 0), 0xE1130011, number(0, 1, 0), number(0, 2, 1), RET])["f"]  # tst r3, r1, lsl r0
+    assert (f.args, f.sure_args) == (4, "strong")
+    only = signatures.Decoder().op(struct.pack("<I", 0xE1130011), 0, False)
+    assert set(only.reads) == {0, 1, 3}
+
+
+def test_only_an_unshifted_eor_with_itself_reads_nothing():
+    assert solve(f=[0xE0200080, RET])["f"].args == 1  # eor r0, r0, r0, lsl #1
+    assert solve(f=[0xE0200000, RET])["f"].args == 0
+
+
+def test_a_continuation_in_lr_takes_no_arguments():
+    funcs = dict(go=[load(14, 15, 0), 0xE12FFF10, ("address of", "after")], after=[load(1, 13, 4), store(1, 2), 0xE99D000F, RET])  # ldr lr, =after; bx r0
+    f = solve(**funcs)
+    assert f["after"].sure_args == f["after"].sure_returns == "unknown"
+    assert (f["after"].args, f["after"].note) == (0, "continuation")
+    assert f["go"].args == 1
+
+
+def test_ldmib_and_ldm_read_the_words_that_they_name():
+    assert solve(f=[0xE99D0003, RET])["f"].args == 7  # ldmib sp, {r0, r1}: the second and third word
+    assert solve(f=[0xE89D0003, RET])["f"].args == 6  # ldm sp, {r0, r1}
+
+
+def test_both_result_registers_that_a_caller_reads_are_reported():
+    user = [PUSH, "wrapper", store(0, 4), store(1, 4, 4), POP, RET]
+    f = solve(wrapper=["inner", RET], inner=[0xE12FFF13], user=user)  # bx r3: nothing shows what sets r1
+    assert f["wrapper"].returns == "value64"
+    assert kinds("extern int wrapper(int a, int b, int c, int d);\n", f) == [("wrapper", "half", "declaration")]
+
+
+def test_a_likely_fact_gives_no_certain_finding():
+    _, f = signatures.parse_row("f\t2\t?\tlikely unknown\tmax=1 fewer-given")
+    assert [x for x in check.compare(check.Shape("number", (), True), f) if x[2]] == []
+    f = fact(1, pointers=[2], likely=2)
+    assert [x[2] for x in check.compare(check.Shape("void", ("number", "number")), f)] == [False]
