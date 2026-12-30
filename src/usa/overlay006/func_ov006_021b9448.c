@@ -1,4 +1,4 @@
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include <nitro/mi.h>
 #include "../game/ov006_shared.h"
 #include "../game/save.h"
@@ -27,14 +27,11 @@ extern void GXS_SetGraphicsMode(unsigned int v);
 extern void GX_DispOn(void);
 extern void func_02005b44(int mask);
 extern void Text_SetWidthModeForLanguage(int language);
-extern void func_02027d10(CardFiles *files);
 extern void func_02027be8(int language);
 extern void func_02026e2c(int unusedLanguage);
 extern void func_02026cd8(const char *name);
 extern int func_0201f160(void);
 extern int ScriptPlayer_SetOption(int option, int value);
-extern int func_ov006_021bc5cc(Ov006_021bb7dc *self);
-extern int func_ov006_021bcf18(Ov006_021c03f4 *self);
 
 int func_ov006_021b9448(void) {
     MI_CpuFillFast(MAIN_OAM, 0xc0, 0x400);

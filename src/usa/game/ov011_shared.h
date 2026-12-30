@@ -1,14 +1,17 @@
+/* region_sync: this region's own header
+ * Ov011_0227d6c8 ends in a byte at 0x334. Its size includes three
+ * trailing bytes of alignment padding. */
 /* Records of overlay 11 that several functions share. They hold the members that a function is known to
  * use; members whose use is not known are named by their offset. */
 #ifndef GAME_OV011_SHARED_H_
 #define GAME_OV011_SHARED_H_
 
 #include "game/types.h"
-#include "../game/ov000_core.h"
-#include "../game/ov000_object.h"
-#include "../game/ov000_shared.h"
-#include "../game/ov000_curve.h"
-#include "../game/named_deck.h"
+#include "ov000_core.h"
+#include "ov000_object.h"
+#include "ov000_shared.h"
+#include "ov000_curve.h"
+#include "named_deck.h"
 
 /* data_ov011_0228feac */
 typedef struct Ov011_0227906c {
@@ -291,7 +294,7 @@ typedef struct Ov011_0227d6c8 {
         };
     };
     unsigned char unk334;
-} Ov011_0227d6c8;                   /* 0x335 bytes */
+} Ov011_0227d6c8;                   /* 0x338 bytes */
 
 /* data_ov011_022908b8 */
 typedef struct Ov011_02279a78 {
@@ -363,5 +366,13 @@ extern void func_ov011_0227c4f0(NamedDeck *dst);
 
 extern Ov011_0227b6c8Part1840 data_ov011_02293d48[1];
 extern void func_ov011_02280cf4(Ov011_0226a278 *self);
+
+typedef struct {
+    Ov000Object unk0;
+    Ov000Texture *unkdc;
+    u32 unke0_0 : 1;
+    u32 unke0_1 : 31;
+} Ov011_0227e0ac;
+extern Ov011_0227e0ac data_ov011_02294eec[5];
 
 #endif /* GAME_OV011_SHARED_H_ */

@@ -1,14 +1,7 @@
+#include "../game/library_objects.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct Model {
-    int unk0;
-    int unk4;
-    u32 unk8;
-    char padC[0xc];
-    u8 unk18;
-} Model;
 
 typedef struct Dict {
     char pad0[6];
@@ -43,11 +36,11 @@ static inline Material *GetMaterial(const MaterialSet *set, u32 index) {
     return (Material *)((u8 *)set + *(u32 *)GetData(&set->unk4, index));
 }
 
-static inline MaterialSet *GetMaterialSet(const Model *model) {
-    return (MaterialSet *)((u8 *)model + model->unk8);
+static inline MaterialSet *GetMaterialSet(const G3dModel *model) {
+    return (MaterialSet *)((u8 *)model + model->materialOffset);
 }
 
-void func_02038c10(Model *model, u32 index, u32 value) {
+void func_02038c10(G3dModel *model, u32 index, u32 value) {
     Material *material = GetMaterial(GetMaterialSet(model), index);
 
     material->unk4 = (material->unk4 & ~0x7fff) | value;

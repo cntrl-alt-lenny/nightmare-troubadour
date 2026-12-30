@@ -1,11 +1,4 @@
-typedef struct BaseTen {
-    signed char negative;
-    unsigned char unk01;
-    short power10;
-    unsigned char used;
-    unsigned char digitBytes[32];
-} BaseTen;
-
+#include "../game/base_ten.h"
 extern unsigned long long func_0205f048(unsigned long long value, unsigned long long divisor);
 
 void func_0205cac4(BaseTen *out, unsigned long long value) {

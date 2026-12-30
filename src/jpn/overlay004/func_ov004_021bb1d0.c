@@ -1,10 +1,10 @@
 #include "../game/ov004_shared.h"
 #include "../game/script_player.h"
 
+extern int func_ov004_021baf10(Ov004_021bd310 *self, char *string, int arg);
+
 extern char *GameText_Get(int id);
 extern int func_ov004_021bb07c(void *self);
-extern int func_ov004_021baf10(Ov004_021bd310 *self, char *text, int arg);
-extern int func_ov004_021bb000(Ov004_021bd310 *self);
 extern int func_ov004_021bafb4(void *self);
 extern void func_02005adc(void);
 extern void func_02005b14(int arg);

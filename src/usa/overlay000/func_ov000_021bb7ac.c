@@ -1,7 +1,7 @@
+#include "../game/card_data.h"
 #include "../game/ov000_shared.h"
 
 extern u32 Card_GetId(int index);
-extern int func_02027430(int id);
 
 void func_ov000_021bb7ac(void) {
     int i;

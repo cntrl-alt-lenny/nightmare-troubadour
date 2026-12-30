@@ -173,7 +173,7 @@ struct TextState {
     int advance, lineHeight;        /* 0: the size of the letters */
     int space;
     u32 delay : 8;                  /* frames between two letters; 255: all in one call */
-    u32 : 8;
+    u32 delayLeft : 8;
     u32 startX : 9, : 7;
     union {
         u32 flags;                  /* 0x20: TEXT_... */

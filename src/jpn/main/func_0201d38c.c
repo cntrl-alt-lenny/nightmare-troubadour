@@ -15,7 +15,7 @@ extern const char data_02068b3c[];
 extern void Wh_SetError(int code);
 extern void Wh_SetState(int state);
 extern BOOL func_0201d2f4(void);
-extern char *func_0201e2c4(unsigned int code);
+extern const char *func_0201e2c4(unsigned int code);
 
 void func_0201d38c(WmEvent *event) {
     if (event->connect.error != 0) {

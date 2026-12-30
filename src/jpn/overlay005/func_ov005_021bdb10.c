@@ -2,12 +2,10 @@
 #include "../game/ov005_shared.h"
 #include "../game/script_player.h"
 
+extern int func_ov003_021b5a34(Ov003_021bb224 *self);
+
 extern const u32 data_0208c550[];
 
-extern int func_ov005_021bd9ac(Ov005_021c0ef4 *self, int show);
-extern int func_ov003_021b5bcc(Ov003_021bb224 *self);
-extern int func_ov003_021b58dc(Ov003_021bb224 *self, int value);
-extern int func_ov003_021b5a34(Ov003_021bb224 *self);
 extern int func_0201ebb0(void);
 
 int func_ov005_021bdb10(Ov005_021c0ef4 *self) {

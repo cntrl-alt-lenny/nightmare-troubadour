@@ -5,14 +5,7 @@
 extern const u32 data_0208e1d0[];
 
 extern int func_0201ebf8(void);
-extern int func_ov010_021bcfe8(Ov010_021bf204 *self, int show);
-extern int func_ov010_021bd118(Ov010_021bf204 *self, int value);
-extern int func_ov010_021bd14c(Ov010_021bf204 *self);
-extern int func_ov010_021bd154(Ov010_021bf204 *self, int value);
 extern int func_ov003_021b5964(void *self, int value);
-extern int func_ov003_021b5a50(Ov003_021bb224 *self, int value);
-extern int func_ov003_021b5bbc(Ov003_021bb224 *self);
-extern int func_ov003_021b5d78(Ov003_021bb224 *self);
 
 int func_ov010_021bd2f8(Ov010_021bf204 *self) {
     void *window = &data_ov003_021b9184;

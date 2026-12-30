@@ -2,7 +2,6 @@
 #include "../game/ov020_player.h"
 
 extern int func_ov020_021be1c0(int player, int slot);
-/* Empty parameter list: the definition names two parameters, but this caller passes a third (the effect id). */
 extern int Ov020_CanChangeControl(int player, int slot, int unused);
 extern int func_ov020_021c4b94(int player, int slot);
 

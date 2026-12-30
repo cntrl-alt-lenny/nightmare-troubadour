@@ -12,9 +12,7 @@ typedef struct {
 extern RectTable data_ov006_021bce5c;
 
 extern void func_02007214(void *p);
-extern int func_ov006_021ba754(Ov006_021bb7dc *self, int arg);
 extern void func_02007458(void *arg0, int arg1);
-extern int func_ov003_021b6868(Ov003ScrollBar *bar);
 
 int func_ov006_021ba790(Ov006_021bb7dc *self) {
     Ov006NodeEntry *entries;

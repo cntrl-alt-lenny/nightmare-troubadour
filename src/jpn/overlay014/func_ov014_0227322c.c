@@ -1,7 +1,6 @@
+#include "../game/sprite_load.h"
 #include "../game/shared_scene.h"
-#include "../game/scene2d.h"
 #include <nitro/vec.h>
-#include "game/animation_bank.h"
 #include "../game/ov014_shared.h"
 #include "../game/ov000_shared.h"
 #include "../game/main_shared.h"
@@ -43,9 +42,6 @@ extern void func_ov000_021b5af0(int screen, int first, int second);
 extern void func_ov000_021b5b3c(int screen, int first, int second);
 extern void Ov000_SetBlendWeights(int screen, int first, int second);
 extern void func_0201baa0(AnimationBank *animations, CellAnimation **sprites, void **loaded);
-extern void func_0201b930(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
-    int paletteSize, void **loaded);
 extern void func_ov014_02273ab8(int arg0);
 extern void Ov000_FadeOut(int white, int frames);
 extern void Runtime_SetRandomSeed(u32 seed);
@@ -74,7 +70,7 @@ int func_ov014_0227322c(void)
     int done = 0;
     int frame = 0;
     int state;
-    int x; /* The original leaves this coordinate unset when the sprite is hidden. */
+    int x; /* When unk18 is zero the call still passes x unset. Initialising it adds a write. */
     int unk17;
     int unk18;
     int planes;
@@ -168,7 +164,7 @@ int func_ov014_0227322c(void)
         } else if (count + 1 == 48) {
             func_0201baa0(work->unk140[3], &work->unk160[3], work->unk184[3]);
             i = 3;
-            func_0201b930(&work->unk140[i], &work->unk150[i], &work->unk160[i], data_ov014_02274aa4[i].x, data_ov014_02274aa4[i].y, 2, data_ov014_02274b40.paths, 1, 0x200, work->unk184[i]);
+            func_0201b930(&work->unk140[i], &work->unk150[i], &work->unk160[i], data_ov014_02274aa4[i].x, data_ov014_02274aa4[i].y, 2, &data_ov014_02274b40, 1, 0x200, work->unk184[i]);
             state++;
         }
         work->unk1ac = count + 1;

@@ -1,15 +1,4 @@
-typedef struct {
-    unsigned short state;
-    unsigned char pad002[0xb6];
-    unsigned short linkLevel;
-    unsigned char pad0ba[0xc4];
-    unsigned short childAids;
-} WmStatus;
-
-typedef struct {
-    void *unk0;
-    WmStatus *status;
-} WmWork;
+#include "../game/wireless_library.h"
 
 extern void *WMi_GetSystemWork(void);
 extern int WMi_CheckInitialized(void);

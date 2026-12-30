@@ -2,11 +2,8 @@
 #include "../game/script_player.h"
 
 extern int func_ov008_021b4a70(Ov008_021b6980 *holder);
-
-extern int func_ov008_021b4890(Ov008_021b6980 *arg0, int show);
 extern int func_ov008_021b47f8(Ov008_021b6980 *arg0);
-extern int func_ov008_021b463c(Ov008_021b6980 *arg0);
-extern int func_ov008_021b49e0(Ov008_021b6980 *arg0);
+extern int func_ov008_021b463c(Ov008_021b6980 *unusedState);
 
 int func_ov008_021b4adc(Ov008_021b6980 *arg0) {
     switch (arg0->state) {

@@ -5,7 +5,7 @@ extern void DC_InvalidateRange(void *p, unsigned int size);
 extern int func_02052b64(void);
 extern int func_02052c50(void);
 
-int func_020535b0(WmCallback callback, void *recvBuffer, int recvSize, void *sendBuffer,
+int func_020535b0(WmCallback callback, void *recvBuffer, unsigned short recvSize, void *sendBuffer,
     unsigned short sendSize, unsigned short arg5, unsigned short arg6, int arg7, int arg8,
     int arg9, int arg10) {
     WmWork *work = WMi_GetSystemWork();

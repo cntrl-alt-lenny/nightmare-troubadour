@@ -9,6 +9,7 @@ extern Sprite *func_0201be68(int engine, const SpriteCell *cell, const int *posi
 extern Sprite *func_0201a8a0(GraphicsLoadRequest *load, int index, int x, int y, int order);
 
 void func_ov015_0227b3c8(int arg0, int x, int y) {
+    /* A record symbol changes the loads of the table address here. */
     Ov015_0226b854 *text = Ov015_GetTextTable();
     CellAnimation *sprite = data_ov015_02281348.unk30;
     int position[2];

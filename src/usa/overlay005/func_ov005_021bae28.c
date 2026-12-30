@@ -27,7 +27,6 @@ extern char data_ov005_021be498[];
 extern unsigned int Touch_IsHeld(void);
 extern u32 func_020064b8(void);
 extern void Touch_GetPoint(int *x, int *y);
-extern int func_ov003_021b5fbc(Ov003ScrollBar *bar);
 extern int func_020063c0(void);
 extern unsigned int Touch_IsPressed(void);
 extern void *Script_FindObject(Script *script, int type, int index);

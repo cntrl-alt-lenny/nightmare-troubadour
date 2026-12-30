@@ -5,7 +5,7 @@
 #include "../game/ov000_shared.h"
 
 extern void *func_020390b0(G3dResFile *file, int index);
-extern int func_0203537c(const u8 *anm, const Model *model);
+extern int func_0203537c(const u8 *anm, const G3dModel *model);
 extern void func_02007458(void *arg0, int arg1);
 extern void func_020352d0(G3dAnmObj *obj, struct G3dAnmData *header, void *model, void *texture);
 

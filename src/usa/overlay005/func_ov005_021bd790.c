@@ -1,3 +1,4 @@
+#include <runtime/string.h>
 #include <nitro/g2.h>
 #include <nitro/mi.h>
 #include "../game/save.h"
@@ -10,7 +11,6 @@ extern char data_ov005_021be660[];
 extern char data_ov005_021be664[];
 extern char *GameText_Get(int id);
 extern int OS_SPrintf(char *dst, const char *format, ...);
-extern char *strcat(char *dst, const char *src);
 extern int func_02000cf4(const char *string, int size);
 extern void Text_InitArea(TextState *text, int width, int height);
 extern void Text_Draw(TextState *text, const char *string, char *tiles, int x, int y, int size);

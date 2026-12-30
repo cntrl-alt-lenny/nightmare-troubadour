@@ -25,7 +25,6 @@ extern int func_020272d8(int cardId);
 extern u32 Card_GetId(int index);
 extern int Card_IsToken(int id);
 extern int func_ov003_021b6d6c(void *arg0);
-extern int func_ov003_021b6ba8(Ov003_021b8e4c *arg0, int arg1, int arg2, int arg3);
 
 int func_ov010_021bc274(Struct_ov010_021bfc3c *self) {
     int cards[60];

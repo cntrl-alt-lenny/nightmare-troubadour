@@ -1,7 +1,4 @@
-typedef struct {
-    const char *cursor;
-    int atEnd;
-} StringSource;
+#include "../game/string_source.h"
 
 extern int func_02056fec(void *context, int ch, int action);
 extern int func_02057064(int (*read)(void *, int, int), void *context, const char *format, char *args);

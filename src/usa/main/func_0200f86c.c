@@ -1,10 +1,6 @@
 #include <nitro/mi.h>
 #include "../game/object3d.h"
-
-typedef struct ListNode {
-    struct ListNode *next;
-    struct ListNode *prev;
-} ListNode;
+#include "game/list_node.h"
 
 extern int List_Unlink(ListNode *node);
 extern void func_0200eb7c(void);

@@ -1,38 +1,7 @@
+#include "../game/library_objects.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    u8 unk0;
-    u8 entryCount;
-    u16 unk2;
-    u16 unk4;
-    u16 entriesOffset; /* from the dictionary */
-} G3dDictionary;
-
-typedef struct {
-    u16 entrySize;
-    u16 namesOffset;
-    u8 data[4]; /* entrySize bytes for each entry */
-} G3dDictEntries;
-
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 materialOffset; /* to the G3dMaterialSet, from the model */
-} G3dModel;
-
-typedef struct {
-    u16 texDictOffset;
-    u16 plttDictOffset;
-    G3dDictionary materials;
-} G3dMaterialSet;
-
-typedef struct {
-    u16 listOffset;
-    u8 count;
-    u8 flags; /* bit 0: bound */
-} G3dBindList;
 
 void func_02034884(G3dModel *model) {
     G3dMaterialSet *materials = (G3dMaterialSet *)((u8 *)model + model->materialOffset);

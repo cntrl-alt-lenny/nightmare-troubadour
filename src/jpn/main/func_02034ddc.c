@@ -1,12 +1,6 @@
+#include "../game/library_objects.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0x2c];
-    u32 plttKey;
-    u16 plttSize;
-    u16 plttFlags;
-} G3dTex;
 
 u32 func_02034ddc(G3dTex *tex) {
     u32 key;

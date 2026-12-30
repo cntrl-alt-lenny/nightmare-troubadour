@@ -1,16 +1,5 @@
+#include "../game/save.h"
 #include "../game/shared_scene.h"
-
-typedef struct SavedScene {
-    int mode;
-    int unk4;
-    int unk8;
-    int unkc;
-} SavedScene;
-
-typedef struct SceneStack {
-    SavedScene scenes[8];
-    int depth;
-} SceneStack;
 
 extern SceneStack data_02095c30;
 
@@ -24,9 +13,9 @@ int func_02009ebc(void) {
     }
     scene = &stack->scenes[depth - 1];
     if (depth >= 2) {
-        gSharedState.result = scene->unk4;
-        gSharedState.choice = scene->unk8;
-        gSharedState.unk038 = scene->unkc;
+        gSharedState.result = scene->result;
+        gSharedState.choice = scene->choice;
+        gSharedState.unk038 = scene->unk0c;
     }
     stack->depth--;
     return scene->mode;

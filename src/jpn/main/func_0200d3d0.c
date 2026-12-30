@@ -1,10 +1,5 @@
 #include "../game/shared_scene.h"
-
-typedef struct ModelPalette {
-    void *colours;
-    u32 size;
-    u32 address;
-} ModelPalette;
+#include "game/model_palette.h"
 
 typedef struct Object3d {
     char pad0[0x18];

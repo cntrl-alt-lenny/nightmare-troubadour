@@ -28,7 +28,6 @@ extern Ov000Texture *func_ov000_021b81e4(Ov000Object *model);
 extern void func_ov000_021b93dc(Ov000Object *model, Ov000Texture *texture);
 extern void func_ov000_021b9414(Ov000Object *model, int width, int height);
 extern void func_ov000_021b947c(Ov000Object *model, int x, int y, int width, int height);
-/* Its definition names only the first parameter; r1 and r2 are set for it here. */
 extern void func_ov000_021b94a8(Ov000Object *model, int x, int y);
 extern void func_ov000_021b9520(Ov000Object *model, u32 value);
 extern void func_ov000_021b7e30(Ov000Object *model);

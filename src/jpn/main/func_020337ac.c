@@ -1,23 +1,9 @@
 #include "../game/gx_dma.h"
 #include "../game/oam_buffers.h"
+#include "game/oam_manager.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct OamArea {
-    u16 from;
-    u16 to;
-    u16 current;
-} OamArea;
-
-typedef struct OamManager {
-    int index;
-    OamArea sprites;
-    OamArea matrices;
-    u16 id;
-    u16 pad12;
-    int copyWholeRange;
-} OamManager;
 
 extern void DC_InvalidateRange(void *p, unsigned int size);
 extern void MI_DmaFill32(u32 dmaNo, void *src, u32 value, u32 size);

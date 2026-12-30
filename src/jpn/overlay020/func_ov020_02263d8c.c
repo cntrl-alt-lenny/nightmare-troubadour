@@ -48,7 +48,7 @@ void func_ov020_02263d8c(Ov020Board *board) {
             fading.index = (u16)Ov020_FindInHand(fading.player, fading.index);
             Ov020_ScrollHandToCard(&board->entries.hands[fading.player], fading.index);
         }
-        func_ov020_0226669c(&hp, &board->entries, fading.player, fading.area, fading.index);
+        hp = func_ov020_0226669c(&board->entries, fading.player, fading.area, fading.index);
         hpos = hp;
         n = board->unk5A4;
         scale = n < 16 ? n : 16;
@@ -79,7 +79,7 @@ void func_ov020_02263d8c(Ov020Board *board) {
                 continue;
             }
         }
-        func_ov020_0226669c(&p, &board->entries, location.player, location.area, location.index);
+        p = func_ov020_0226669c(&board->entries, location.player, location.area, location.index);
         pos = p;
         sprite.attr01 = (sprite.attr01 & 0xfe00ff00) | ((pos.y - 16) & 0xff) |
                 (((pos.x - 16) & 0x1ff) << 16);

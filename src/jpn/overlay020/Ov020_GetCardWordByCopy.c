@@ -9,7 +9,7 @@ void *Ov020_GetCardWordByCopy(int copy) {
     {
         u16 lo = (u16)v;
         int b1 = ((int)lo >> 8) & 0xff;
-        /* unsigned shift required here (mwcc emits lsr, not asr) */
+        /* The slot is the unsigned high half of the result. */
         u16 hi = (u16)((unsigned int)v >> 16);
         int b0 = v & 0xff;
         return Ov020_GetCardWord(b0, b1, (int)hi);

@@ -1,3 +1,4 @@
+#include <runtime/string.h>
 #include <nitro/mi.h>
 #include "../game/scene2d.h"
 #include "../game/ov003_shared.h"
@@ -9,8 +10,6 @@ extern char data_ov003_021b7a14[9];
 extern const char data_ov003_021b7a20[];
 
 extern u32 Card_GetAttribute(int id);
-extern int func_ov003_021b4f18(Ov003_021bb224 *self, int index);
-extern int func_ov003_021b4fe4(Ov003_021bb224 *self, int index);
 extern unsigned short *G2_GetBG3ScrPtr(void);
 extern void *G2_GetBG3CharPtr(void);
 extern char *Card_GetAttributeName(int attribute);
@@ -18,8 +17,6 @@ extern int Card_IsMonster(int id);
 extern int Card_GetAttackOrUnknown(int id);
 extern int Card_GetDefenceOrUnknown(int id);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern void *__memcpy(void *dst, void *src, unsigned long n);
-extern char *strcat(char *dst, const char *src);
 extern void func_02001630(TextState *text, const char *string, char *tiles, int x, int y, int size);
 extern u32 Card_GetIcon(int id);
 extern char *Card_GetIconName(int icon);

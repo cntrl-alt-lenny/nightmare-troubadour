@@ -1,12 +1,13 @@
 /* region_sync: this region's own header
  * Load requests hold eight halfword IDs at 0x18 and eight pointers at 0x28.
  * The playing sound has shorter parameters and no EUR ramp at 0x40.
- * Member names retain the EUR suffixes used by the callers. */
+ * Type and member names keep EUR suffixes except for SoundEntry.unk32 and
+ * unk34, named for their regional offsets. */
 #ifndef GAME_SOUND_ENTRY_H_
 #define GAME_SOUND_ENTRY_H_
 
 #include "sound_handle.h"
-#include "game/sound_ramp.h"
+#include "sound_ramp.h"
 
 struct SoundStreamPlayer;
 

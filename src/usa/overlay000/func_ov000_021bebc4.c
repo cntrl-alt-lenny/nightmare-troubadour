@@ -19,6 +19,7 @@ void func_ov000_021bebc4(char *string, int waits) {
         if (tiles == 0) {
             tiles = 0x4a0;
         }
+        /* The byte offset precedes the tile base in the address sum. */
         memory = (char *)(tiles + (u32)Layer_GetTiles(8));
         Text_InitArea(text, 28, 6);
         Text_SetWidthModeForLanguage(gSave.language);

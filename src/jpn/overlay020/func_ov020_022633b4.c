@@ -15,7 +15,6 @@
 #endif
 
 extern int func_ov020_02268650(unsigned short *active);
-extern void func_ov020_0226669c(Ov020Point *out, Ov020BoardEntries *board, int player, int area, int index);
 extern u32 Touch_IsHeld(void);
 
 static inline int is_cursor_visible(const Ov020BoardMarkers *self) {
@@ -35,7 +34,7 @@ void func_ov020_022633b4(Ov020BoardMarkers *self) {
         sprite.attr01 = 0x80000000;
         sprite.attr2 = 0x351e;
         if (func_ov020_02268650(&data_ov020_02280e28.active) != 0) {
-            func_ov020_0226669c(&deckResult, &self->entries, gOv020_DuelInfo.localPlayer, 13, 0);
+            deckResult = func_ov020_0226669c(&self->entries, gOv020_DuelInfo.localPlayer, 13, 0);
             deck = deckResult;
             n = gSharedState.frame;
             sprite.attr01 = (sprite.attr01 & 0xfe00ff00) |
@@ -59,7 +58,7 @@ void func_ov020_022633b4(Ov020BoardMarkers *self) {
                 for (i = 0; i <= 10; i++) {
                     if (self->selectable[player] & (1 << i)) {
                         picture = touched == i ? touchedPicture : normalPicture;
-                        func_ov020_0226669c(&zoneResult, &self->entries, player, i, 0);
+                        zoneResult = func_ov020_0226669c(&self->entries, player, i, 0);
                         zone = zoneResult;
                         sprite.attr01 = (sprite.attr01 & 0xfe00ff00) |
                                 ((zone.y - 16) & 0xff) | (((zone.x - 16) & 0x1ff) << 16);
@@ -83,7 +82,7 @@ void func_ov020_022633b4(Ov020BoardMarkers *self) {
 
                     if (self->selectable[player] & (1 << (i + 16))) {
                         picture = touched == handIndex ? touchedPicture : normalPicture;
-                        func_ov020_0226669c(&cardResult, &self->entries, player, 11, handIndex);
+                        cardResult = func_ov020_0226669c(&self->entries, player, 11, handIndex);
                         card = cardResult;
                         sprite.attr01 = (sprite.attr01 & 0xfe00ff00) |
                                 ((card.y - 16) & 0xff) | (((card.x - 16) & 0x1ff) << 16);
@@ -97,7 +96,7 @@ void func_ov020_022633b4(Ov020BoardMarkers *self) {
     if (!is_cursor_visible(self) || (self->previewTicks & 4) || self->missedTouch != 0) {
         return;
     }
-    func_ov020_0226669c(&cursorResult, &self->entries, self->cursor.location.player,
+    cursorResult = func_ov020_0226669c(&self->entries, self->cursor.location.player,
             self->cursor.location.area, self->cursor.location.index);
     cursorPosition = cursorResult;
     cursor.attr01 = (((cursorPosition.x - 16) & 0x1ff) << 16) |

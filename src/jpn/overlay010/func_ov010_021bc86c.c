@@ -1,3 +1,4 @@
+#include <runtime/string.h>
 #include "../game/ov010_shared.h"
 #include <nitro/mi.h>
 #include "../game/save.h"
@@ -9,7 +10,6 @@ extern char data_ov010_021bd780[];
 extern char data_ov010_021bd784[];
 
 extern int OS_SPrintf(char *dst, const char *format, ...);
-extern char *strcat(char *dst, const char *src);
 extern int func_02000cf4(const char *string, int size);
 
 int func_ov010_021bc86c(Ov010_021bf204 *info) {

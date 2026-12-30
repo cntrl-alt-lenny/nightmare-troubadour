@@ -1,13 +1,10 @@
 #include "../game/ov006_shared.h"
 #include "../game/script_player.h"
 
-extern int func_ov006_021bcbd0(Ov006_021c03f4 *self);
-extern int func_ov006_021bca78(Ov006_021c03f4 *self, int show);
-extern int func_ov006_021bc9dc(Ov006_021c03f4 *self);
-extern int func_ov006_021bcbc8(void *self);
+extern int func_ov006_021bc79c(Ov006_021c03f4 *self, int flag);
 extern int func_ov006_021bcc78(Ov006_021c03f4 *self, int arg1);
-extern int func_ov006_021bc79c(Ov006_021c03f4 *self, int arg1);
-extern int func_ov006_021bcadc(Ov006_021c03f4 *self);
+
+extern int func_ov006_021bcbc8(void *self);
 
 int func_ov006_021bcce8(Ov006_021c03f4 *self) {
     int shared = Script_GetSharedValue(0);

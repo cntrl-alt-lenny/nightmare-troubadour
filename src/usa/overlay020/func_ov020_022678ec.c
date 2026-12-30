@@ -39,10 +39,10 @@ void func_ov020_022678ec(Ov020BoardMarkers *board) {
 
     board->previewTicks = 0;
     board->tick = 0;
-    board->unk5A0 = 0;
-    board->unk5A4 = 0;
-    board->unk5C8 = 0;
-    board->unk5CC = 0;
+    board->markCount = 0;
+    board->markFade = 0;
+    board->linkCount = 0;
+    board->linkTimer = 0;
     board->cursor.player = (u16)gOv020_DuelInfo.localPlayer;
     board->cursor.area = 11;
     board->cursor.index = 0;

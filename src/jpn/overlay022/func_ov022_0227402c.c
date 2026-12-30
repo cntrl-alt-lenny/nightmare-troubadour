@@ -38,7 +38,7 @@ extern void *func_02006c8c(const char *path, int mode);
 extern void *func_02038f58(void *file);
 typedef struct AnmSet AnmSet;
 extern void *func_02038f74(AnmSet *set, u32 index);
-extern int func_0203537c(const u8 *anm, const Model *model);
+extern int func_0203537c(const u8 *anm, const G3dModel *model);
 extern void func_02007458(void *arg0, int arg1);
 extern void func_020352d0(G3dAnmObj *obj, struct G3dAnmData *header, void *model, void *texture);
 extern void func_02035098(G3dRenderObj *render, G3dAnmObj *obj);
@@ -76,7 +76,7 @@ void func_ov022_0227402c(Ov022_0225f320 *arg0, const char *name) {
     OS_SPrintf(text, data_ov022_0227c894, name);
     arg0->unk4 = func_02006c8c(text, 4);
     animation = func_02038f74(func_02038f58(arg0->unk4), 0);
-    arg0->unk8 = AllocCleared(func_0203537c(animation, (const Model *)arg0->unkC), 0x10);
+    arg0->unk8 = AllocCleared(func_0203537c(animation, arg0->unkC), 0x10);
     func_020352d0(arg0->unk8, animation, arg0->unkC, 0);
     func_02035098(&arg0->unk10, arg0->unk8);
     G3d_SetAllLightMasks(arg0->unkC, 3);

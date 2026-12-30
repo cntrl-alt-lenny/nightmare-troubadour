@@ -1,22 +1,14 @@
+#include "game/deck_cards.h"
+#include "../game/card_data.h"
 #include <nnsys/fnd_heap.h>
 #include "../game/main_shared.h"
 #include "../game/ov000_object.h"
-
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u16 unkc[80];
-    u16 unkac[15];
-    u16 unkca[15];
-} DeckCards;
 
 extern void func_02007488(void *block, int group);
 extern int func_02007534(void);
 extern void Runtime_SetRandomSeed(u32 seed);
 extern u32 Card_GetId(int index);
 extern int Card_IsToken(int id);
-extern int func_02027430(int id);
 extern int Card_IsFusion(int id);
 extern int rand(void);
 extern int Card_IsMonster(int id);
@@ -51,9 +43,9 @@ void func_02012400(DeckCards *deck, u32 seed) {
     int i, card, index, limit;
 
     Runtime_SetRandomSeed(seed);
-    deck->unk0 = 0;
-    deck->unk8 = 0;
-    deck->unk4 = 0;
+    deck->count = 0;
+    deck->fusionCount = 0;
+    deck->sideCount = 0;
     for (i = 1; i < total; i++) {
         card = Card_GetId(i);
         if (Card_IsToken(card)) {
@@ -63,12 +55,12 @@ void func_02012400(DeckCards *deck, u32 seed) {
             continue;
         }
         if (Card_IsFusion(card)) {
-            if (deck->unk8 < 15) {
-                deck->unkca[deck->unk8++] = card;
+            if (deck->fusionCount < 15) {
+                deck->fusion[deck->fusionCount++] = card;
             } else {
                 index = (rand() * 16) / 32768;
                 if (index < 15) {
-                    deck->unkca[index] = card;
+                    deck->fusion[index] = card;
                 }
             }
         } else {
@@ -80,7 +72,7 @@ void func_02012400(DeckCards *deck, u32 seed) {
             pool[poolSize++] = card;
         }
     }
-    while (deck->unk0 < 40) {
+    while (deck->count < 40) {
         int card, copies;
         u32 q;
         int equivalent;
@@ -90,9 +82,9 @@ void func_02012400(DeckCards *deck, u32 seed) {
             card = pool[index];
             index = (index + 1) % poolSize;
             copies = 0;
-            length = deck->unk0;
+            length = deck->count;
             for (j = 0; j < length; j++) {
-                copies += (card == deck->unkc[j]);
+                copies += (card == deck->cards[j]);
             }
             if (copies >= func_02027430(card)) {
                 continue;
@@ -100,15 +92,15 @@ void func_02012400(DeckCards *deck, u32 seed) {
             limit = func_0202745c(card);
             if (limit == 0 && gameCleared && !usedForbidden) {
                 usedForbidden = 1;
-                deck->unkc[deck->unk0++] = card;
+                deck->cards[deck->count++] = card;
                 break;
             }
             if (copies >= limit) {
                 continue;
             }
             equivalent = 0;
-            for (q = 0; q < deck->unk0; q++) {
-                equivalent += Card_HasSameName(card, deck->unkc[q]);
+            for (q = 0; q < deck->count; q++) {
+                equivalent += Card_HasSameName(card, deck->cards[q]);
             }
             if (equivalent >= 3) {
                 continue;
@@ -120,22 +112,22 @@ void func_02012400(DeckCards *deck, u32 seed) {
                     }
                     highPicked++;
                     monsterPicked++;
-                    deck->unkc[deck->unk0++] = card;
+                    deck->cards[deck->count++] = card;
                 } else if (Card_IsMonster(card)) {
                     if (monsterPicked >= 30) {
                         continue;
                     }
                     monsterPicked++;
-                    deck->unkc[deck->unk0++] = card;
+                    deck->cards[deck->count++] = card;
                 } else {
                     if (nonMonstersPicked >= 20) {
                         continue;
                     }
                     nonMonstersPicked++;
-                    deck->unkc[deck->unk0++] = card;
+                    deck->cards[deck->count++] = card;
                 }
             } else {
-                deck->unkc[deck->unk0++] = card;
+                deck->cards[deck->count++] = card;
             }
             break;
         }
@@ -148,11 +140,11 @@ void func_02012400(DeckCards *deck, u32 seed) {
             card = pool[index];
             index = (index + 1) % poolSize;
             copies = 0;
-            for (j = 0; j < deck->unk0; j++) {
-                copies += (card == deck->unkc[j]);
+            for (j = 0; j < deck->count; j++) {
+                copies += (card == deck->cards[j]);
             }
-            for (j = 0; j < deck->unk4; j++) {
-                copies += (card == deck->unkac[j]);
+            for (j = 0; j < deck->sideCount; j++) {
+                copies += (card == deck->side[j]);
             }
             if (copies >= func_02027430(card)) {
                 continue;
@@ -160,23 +152,23 @@ void func_02012400(DeckCards *deck, u32 seed) {
             limit = func_0202745c(card);
             if (limit == 0 && gameCleared && !usedForbidden) {
                 usedForbidden = 1;
-                deck->unkac[deck->unk4++] = card;
+                deck->side[deck->sideCount++] = card;
                 break;
             }
             if (copies >= limit) {
                 continue;
             }
             copies = 0;
-            for (j = 0; j < deck->unk0; j++) {
-                copies += Card_HasSameName(card, deck->unkc[j]);
+            for (j = 0; j < deck->count; j++) {
+                copies += Card_HasSameName(card, deck->cards[j]);
             }
-            for (j = 0; j < deck->unk4; j++) {
-                copies += Card_HasSameName(card, deck->unkac[j]);
+            for (j = 0; j < deck->sideCount; j++) {
+                copies += Card_HasSameName(card, deck->side[j]);
             }
             if (copies >= 3) {
                 continue;
             }
-            deck->unkac[deck->unk4++] = card;
+            deck->side[deck->sideCount++] = card;
             break;
         }
     }

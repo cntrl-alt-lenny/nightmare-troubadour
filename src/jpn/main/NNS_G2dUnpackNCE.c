@@ -1,26 +1,5 @@
-typedef struct {
-    unsigned int src;
-    unsigned int size;
-} G2dCellTransfer;
-
-typedef struct {
-    unsigned int maxSize;
-    G2dCellTransfer *cells; /* one per cell */
-} G2dCellTransferData;
-
-typedef struct G2dCellBank {
-    unsigned short cellCount;
-    unsigned short flags;
-    unsigned char *cells;
-    int unk08;
-    G2dCellTransferData *transfer;
-} G2dCellBank;
-
-typedef struct SpriteCell {
-    unsigned short partCount;
-    unsigned short unk2;
-    void *parts;
-} SpriteCell;
+#include "../game/library_objects.h"
+#include "../game/sprite_cell.h"
 
 extern int GetPtrOamArrayHead_(G2dCellBank *bank);
 extern void *NNS_G2dGetCellDataByIdx(G2dCellBank *table, unsigned int index);

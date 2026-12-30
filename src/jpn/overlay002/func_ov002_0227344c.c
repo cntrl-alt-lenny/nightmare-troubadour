@@ -1,6 +1,5 @@
+#include "../game/sprite_load.h"
 #include "../game/shared_scene.h"
-#include "../game/scene2d.h"
-#include "game/animation_bank.h"
 #include "../game/ov000_shared.h"
 #include "../game/ov002_shared.h"
 
@@ -27,16 +26,6 @@ typedef struct {
 } G3dMdlSet;
 
 typedef struct {
-    const char *unk0[1];
-    const char *unk4[1];
-    const char *unk8[1];
-    char padc[4];
-    int unk10[3];
-    int unk1c[6];
-    int unk34;
-} Struct_ov002_0225edb4;
-
-typedef struct {
     s16 x, y, z;
 } VecFx16;
 
@@ -48,7 +37,6 @@ typedef struct {
     SpriteFiles unk0[1];
 } FileNames;
 
-extern Struct_ov002_0225edb4 data_ov002_02273bf4[];
 extern LightVectors data_ov002_022769e0;
 extern FileNames data_ov002_022769d0;
 extern const int data_ov002_02273bd4[1][2];
@@ -61,9 +49,6 @@ extern void NNS_G3dGlbLightVector(unsigned int a, int x, int y, int z);
 extern void NNS_G3dGlbLightColor(unsigned int a, unsigned int b);
 extern void Layer_SetSpriteMapping(int layer, int mapping);
 extern void func_0201c108(void);
-extern void func_0201b930(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
-    int paletteSize, void **loaded);
 extern void func_ov002_022739d4(void);
 extern void GX_DispOn(void);
 extern void *func_0202d1bc(int a, int b, int c, int d);
@@ -155,7 +140,7 @@ int func_ov002_0227344c(void) {
 
         for (i = 0; i < 1; i++) {
             func_0201c108();
-            func_0201b930(&work->unk80[i], &work->unk84[i], &work->unk88[i], data_ov002_02273bd4[i][0], data_ov002_02273bd4[i][1], 2, files.unk0[i].paths, 1, 0x200, &work->unk8c[i]);
+            func_0201b930(&work->unk80[i], &work->unk84[i], &work->unk88[i], data_ov002_02273bd4[i][0], data_ov002_02273bd4[i][1], 2, &files.unk0[i], 1, 0x200, &work->unk8c[i]);
         }
     }
     func_ov002_022739d4();

@@ -1,26 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct Object3d Object3d;
-
-typedef struct {
-    void *file;
-    void *animationFiles[2];
-    char pad0c[4];
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    Object3d *object;
-    u16 unk24;
-    u16 borrowed : 1;
-    u16 unk26_1 : 15;
-} ScriptModelResources;
-
-typedef struct {
-    char pad0[0x90];
-    ScriptModelResources resources;
-} ScriptModel;
+#include "../game/script_objects.h"
 
 extern int func_0200a7a0(Object3d *object, int mode, unsigned int val, int flag);
 extern int func_0200a368(Object3d *object, unsigned int mode, int val, int flag);
@@ -34,35 +12,35 @@ int func_02021d14(ScriptModel *model, int mode, u32 flag, u32 val) {
 
     switch (mode) {
     case 0:
-        if (resources->unk10 != 0) {
+        if (resources->animationFiles[3] != 0) {
             func_0200a7a0(object, 6, val, masked);
             func_0200a7a0(object, 1, val, masked);
         }
-        if (resources->unk14 != 0) {
+        if (resources->animationFiles[4] != 0) {
             func_0200a368(object, 6, val, masked);
             func_0200a368(object, 1, val, masked);
         }
-        if (resources->unk18 != 0) {
+        if (resources->animationFiles[5] != 0) {
             func_0200a5c8(object, 6, val, masked);
             func_0200a5c8(object, 1, val, masked);
         }
-        if (resources->unk1c != 0) {
+        if (resources->animationFiles[6] != 0) {
             func_0200a120(object, 6, val, masked);
             func_0200a120(object, 1, val, masked);
         }
         break;
     case 1:
     case 2:
-        if (resources->unk10 != 0) {
+        if (resources->animationFiles[3] != 0) {
             func_0200a7a0(object, 5, val, masked);
         }
-        if (resources->unk14 != 0) {
+        if (resources->animationFiles[4] != 0) {
             func_0200a368(object, 5, val, masked);
         }
-        if (resources->unk18 != 0) {
+        if (resources->animationFiles[5] != 0) {
             func_0200a5c8(object, 5, val, masked);
         }
-        if (resources->unk1c != 0) {
+        if (resources->animationFiles[6] != 0) {
             func_0200a120(object, 5, val, masked);
         }
         break;

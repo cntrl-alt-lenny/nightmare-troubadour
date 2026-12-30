@@ -1,6 +1,7 @@
 /* region_sync: this region's own header
- * Overlay 15's view at +0x1000. The file pointer is at 0x37c and the
- * following fields are 0x30 earlier than in EUR. Member names retain EUR suffixes. */
+ * Ov000State has its first flags at 0x10. From there its fields are
+ * eight bytes earlier. In overlay 15's view at +0x1000 the file pointer is
+ * at 0x37c and the following fields are 0x30 earlier. Names keep EUR suffixes. */
 /* Records of overlay 0 that several functions share. They hold the members that a function is known to
  * use; members whose use is not known are named by their offset. */
 #ifndef GAME_OV000_SHARED_H_
@@ -90,17 +91,12 @@ typedef struct Ov000State {
     int unk4;
     int unk8;
     char *unkC;
-    u8 pad10[8];
-    union {
-        struct { u32 firstBit : 1, : 31; };
-        struct {
-            u32 unk18_0 : 9;
-            u32 unk18_9 : 2;
-            int brightFrom : 8;
-            int brightTo : 8;
-            u32 unk18_27 : 5;
-        };
-    };
+    u32 unk18_0 : 1;
+    u32 unk18_1 : 8;
+    u32 unk18_9 : 2;
+    int brightFrom : 8;
+    int brightTo : 8;
+    u32 unk18_27 : 5;
     s8 blendFrom, blendTo;
     u8 fadeStep, fadeLeft;
     u32 fadeKind : 1;
@@ -119,7 +115,7 @@ typedef struct Ov000State {
     unsigned int unk3c_0 : 16;
     unsigned int unk3c_16 : 1;
     unsigned int unk3c_17 : 15;
-} Ov000State;                       /* 0x40 bytes */
+} Ov000State;                       /* 0x38 bytes */
 
 struct Ov000_021c36e8 {
     int unk0;
@@ -553,5 +549,7 @@ extern void func_ov000_021b7bbc(Ov000_021b8e24 *dest);
 extern void func_ov000_021bb180(NamedDeck *arg0);
 
 extern Ov000CameraView data_ov000_02271780;
+
+extern void func_ov000_021b90c8(Ov000_021bb0d0 *owner, Ov000Texture *texture, Ov000_021bafcc *sprite, int index);
 
 #endif /* GAME_OV000_SHARED_H_ */

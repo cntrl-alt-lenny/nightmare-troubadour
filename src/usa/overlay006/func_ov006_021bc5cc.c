@@ -1,7 +1,6 @@
 #include <nitro/mi.h>
 #include "../game/ov006_shared.h"
 
-extern int func_ov006_021bab68(Ov006_021bb7dc *self);
 extern void *func_0202d1fc(int a, int b, int c, int d);
 
 int func_ov006_021bc5cc(Ov006_021bb7dc *self) {

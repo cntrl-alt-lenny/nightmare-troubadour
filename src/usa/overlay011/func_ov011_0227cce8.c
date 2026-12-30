@@ -16,6 +16,7 @@ typedef struct {
     Position unk0[2];
 } Positions;
 
+/* Each pair occupies four bytes here. The shared Point uses two 32-bit words. */
 typedef struct {
     u16 x;
     u16 y;
@@ -49,7 +50,6 @@ extern void func_ov000_021b8ee8(Ov000_021bafcc *obj);
 extern void func_ov000_021b8f60(Ov000_021bafcc *obj, const char *arg1, const char *arg2);
 extern void *func_02006cbc(const char *path, int mode);
 extern int func_ov000_021b7108(Ov000Texture *texture);
-extern void func_ov000_021b90c8(Ov000_021bb0d0 *entry, Ov000Texture *texture, Ov000_021bafcc *obj, int index);
 extern int func_ov011_0227d140(Ov000Button *work);
 
 void func_ov011_0227cce8(void) {

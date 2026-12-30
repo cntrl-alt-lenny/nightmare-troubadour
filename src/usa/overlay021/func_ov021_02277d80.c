@@ -1,13 +1,9 @@
 #include "../game/main_shared.h"
 #include "../game/ov021_shared.h"
 #include "../game/shared_scene.h"
+#include "../game/ov000_story.h"
 
 extern struct SoundEntry *func_0202d568(int sound, int slot, int value, int flags);
-
-typedef struct {
-    int x;
-    int y;
-} Point;
 
 struct SoundEntry;
 extern int data_020934b4[];

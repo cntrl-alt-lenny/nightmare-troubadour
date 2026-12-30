@@ -1,6 +1,5 @@
+#include "../game/sprite_load.h"
 #include "../game/background_load.h"
-#include "../game/scene2d.h"
-#include "game/animation_bank.h"
 #include "../game/ov014_shared.h"
 #include "../game/ov000_shared.h"
 #include "../game/main_shared.h"
@@ -63,9 +62,6 @@ extern void func_02006c94(void *arg0);
 extern void Ov000_ShowPlanes(int screen, int planes);
 extern void Layer_SetSpriteMapping(int layer, int mapping);
 extern void func_0201c150(void);
-extern void func_0201b978(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
-    int paletteSize, void **loaded);
 extern void func_ov014_02276c3c(void);
 extern void GX_DispOn(void);
 
@@ -266,7 +262,7 @@ int func_ov014_02276258(void) {
 
         for (i = 0; i < 4; i++) {
             func_0201c150();
-            func_0201b978(&work->unk140[i], &work->unk150[i], &work->unk160[i], data_ov014_02276c84[i].x, data_ov014_02276c84[i].y, 2, data_ov014_02276ce0[i].paths, 1, 0x200, work->unk184[i]);
+            func_0201b978(&work->unk140[i], &work->unk150[i], &work->unk160[i], data_ov014_02276c84[i].x, data_ov014_02276c84[i].y, 2, &data_ov014_02276ce0[i], 1, 0x200, work->unk184[i]);
         }
     }
     func_ov014_02276c3c();

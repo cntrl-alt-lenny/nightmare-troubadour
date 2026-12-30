@@ -1,22 +1,12 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/fs_file.h"
+#include <nitro/fs_archive.h>
 
+/* This archive has an extra pointer at 0x58, beyond the common 0x50-byte header. */
 typedef struct {
-    u8 pad0[0x58];
-    u8 *unk58;
+    FSArchive archive;
+    unsigned char pad50[8];
+    unsigned char *unk58;
 } FsArchive;
-
-typedef struct {
-    u8 pad0[8];
-    FsArchive *archive;
-    u8 padC[0x14];
-    u32 top;
-    u8 pad24[0x1c];
-} FsFile;
-
-extern void FS_InitFile(void *file);
-extern int FS_OpenFile(void *file, const char *name);
-extern int FS_CloseFile(void *file);
 
 void *func_02031fec(const char *path) {
     FsFile file;
@@ -24,7 +14,7 @@ void *func_02031fec(const char *path) {
 
     FS_InitFile(&file);
     if (FS_OpenFile(&file, path) != 0) {
-        result = file.archive->unk58 + file.top;
+        result = ((FsArchive *)file.archive)->unk58 + file.open.file.top;
         FS_CloseFile(&file);
     }
     return result;

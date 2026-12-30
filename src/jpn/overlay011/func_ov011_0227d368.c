@@ -1,3 +1,4 @@
+#include "../game/library_objects.h"
 #include "../game/ov000_object.h"
 #include "../game/ov011_shared.h"
 #include "../game/object3d.h"
@@ -15,7 +16,6 @@ extern void func_ov000_021b93dc(Ov000Object *model, Ov000Texture *res);
 extern void func_ov000_021b9414(Ov000Object *model, int width, int height);
 extern void func_ov000_021b947c(Ov000Object *model, int x, int y, int width, int height);
 extern void func_ov000_021b94a8(Ov000Object *model, int x, int y);
-extern void func_02038a68(Model *model, int value);
 extern void func_ov000_021b7e30(Ov000Object *model);
 extern void *func_ov000_021b6f08(void *arg);
 

@@ -1,9 +1,6 @@
 #include "../game/main_shared.h"
 #include <nnsys/fnd_heap.h>
-
-typedef struct {
-    char pad0[0x54];
-} CellAnimation;
+#include "../game/scene2d.h"
 
 extern void func_02007488(void *arg0, int arg1);
 

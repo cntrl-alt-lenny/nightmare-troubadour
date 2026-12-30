@@ -1,28 +1,7 @@
 #include <nitro/mi.h>
+#include "game/wm_sharing.h"
+
 typedef unsigned short u16;
-
-typedef struct {
-    u16 aids;
-    u16 receivedAids;
-    unsigned char data[0x1fc];
-} WmSharedSet;
-
-typedef struct {
-    WmSharedSet sets[4];
-    u16 sequences[4];
-    u16 fillIndex;
-    u16 sentIndex;
-    u16 readIndex;
-    u16 aids;
-    u16 stride;
-    u16 count;
-    u16 setSize;
-    u16 port;
-    u16 isDouble;
-    u16 readSequence;
-    u16 status;
-    u16 unk81e;
-} WmDataSharing;
 
 extern void *WmGetSharedDataAddress(WmDataSharing *grid, int mask, unsigned char *data, int bits);
 extern int OS_DisableIrq(void);

@@ -1,8 +1,5 @@
 #include "../game/ov003_shared.h"
 
-extern int func_ov003_021b7428(Ov003_021bb3a8 *holder);
-extern int func_ov003_021b705c(Ov003_021bb3a8 *holder);
-
 int func_ov003_021b74b0(Ov003_021bb3a8 *holder) {
     switch (holder->state) {
     case 0:

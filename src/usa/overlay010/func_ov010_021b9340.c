@@ -6,12 +6,9 @@ extern u32 data_02067044;
 extern u32 data_02092594;
 
 extern int func_ov010_021bc1e4(void *self);
-extern int func_ov010_021bc948(Ov010_021bea8c *self);
-extern int func_ov010_021bd2f8(Ov010_021bf204 *self);
 extern void func_0200b150(void);
 extern int func_ov010_021bc1dc(void *self);
 extern int func_ov010_021bc940(void *self);
-extern int func_ov010_021bd2c8(Ov010_021bf204 *self);
 extern void func_0200ad3c(void);
 
 int func_ov010_021b9340(void) {

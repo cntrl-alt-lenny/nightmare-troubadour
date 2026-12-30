@@ -5,7 +5,6 @@ extern const u32 data_0206a160[];
 extern int Script_Start(Script *script);
 extern void *Script_FindObject(Script *script, int type, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);
-extern int func_ov007_021b47b0(Ov007_021b8e90 *holder);
 
 int func_ov007_021b4af0(Ov007_021b8e90 *holder) {
     holder->unk10 = 0xb6;

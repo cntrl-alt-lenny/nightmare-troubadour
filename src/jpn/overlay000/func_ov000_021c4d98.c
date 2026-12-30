@@ -14,7 +14,7 @@ typedef struct {
 
 extern TextState data_020924d0;
 
-extern char *func_ov000_021c4fe0(int page);
+extern const char *func_ov000_021c4fe0(int page);
 extern int Runtime_GetStringLength(const char *s);
 extern void Text_DrawGlyph(TextState *text, int code, char *tiles, int x, int y, int size);
 extern int func_02000cf4(const char *string, int size);

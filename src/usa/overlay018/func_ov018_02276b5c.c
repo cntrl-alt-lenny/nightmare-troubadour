@@ -1,3 +1,4 @@
+#include <runtime/string.h>
 #include "../game/ov000_shared.h"
 #include "../game/background_load.h"
 #include <nitro/mi.h>
@@ -20,7 +21,6 @@ extern void *Layer_GetTiles(int layer);
 extern void *func_02006cbc(const char *name, int align);
 extern void func_02007244(void *block);
 extern char *strcpy(char *dst, const char *src);
-extern char *strcat(char *dst, const char *src);
 
 void func_ov018_02276b5c(char *heading)
 {

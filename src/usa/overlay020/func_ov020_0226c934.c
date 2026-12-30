@@ -3,7 +3,6 @@
 #include "../game/object3d.h"
 #include "../game/ov020_view.h"
 
-#define REG_3D_CONTROL (*(volatile unsigned short *)0x04000060)
 #ifndef REG_VIEWPORT
 #define REG_VIEWPORT (*(volatile u32 *)0x04000580)
 #endif
@@ -24,8 +23,8 @@ void func_ov020_0226c934(Ov020CardText *view, int visible) {
         GX_SetBankForBG(0x60);
         G3X_InitMtxStack();
 
-        REG_3D_CONTROL &= 0xffffcffd;
-        REG_3D_CONTROL = (REG_3D_CONTROL & ~0x3000) | 0x10;
+        REG_DISP3DCNT &= 0xffffcffd;
+        REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 0x10;
         G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
 
         REG_VIEWPORT = 0xbfff0000;

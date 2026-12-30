@@ -688,6 +688,18 @@ class TestText(unittest.TestCase):
         plain = "/* Reads the console language. */\n"
         self.assertEqual(self.text(plain + note + branch)[0], plain + branch)
 
+    def test_comment_identifiers_follow_code_including_types_from_other_headers(self):
+        self.names.types["Script_02100000"] = "Script_Menu"
+        with tempfile.TemporaryDirectory() as d:
+            header = Path(d) / "include/game/menu.h"
+            header.parent.mkdir(parents=True)
+            header.write_text("typedef struct { int x; } Menu_02100000;\n", encoding="utf-8")
+            rs.region_headers(Path(d), self.names, {"game/menu.h"})
+        source = ("/* Menu_02100000, Local02100000 and Script_02100000 at 02100000. */\n"
+                  "struct Local02100000 *p;\n")
+        self.assertEqual(self.text(source)[0], source.replace("Script_02100000", "Script_Menu")
+                         .replace("at 02100000", "at 02100010"))
+
     def test_short_addresses_are_translated_or_left_out(self):
         for eur, usa in (("0x2100000", "0x2100010"), ("2100000", "2100010"), ("0x4000000", "0x4000000")):
             self.assertEqual(self.text(f"/* Reads {eur}. */\n")[0], f"/* Reads {usa}. */\n")
@@ -1321,6 +1333,22 @@ class TestHeaders(unittest.TestCase):
                              {"game/inner.h", "game/outer.h"})
             self.assertEqual(rs.own_game_headers(root, region("eur", [])), set())
 
+    def test_a_pointer_only_record_can_have_its_own_regional_header(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            game = root / "include/game"
+            game.mkdir(parents=True)
+            (game / "inner.h").write_text("struct Rows { int pad, count; };\n", encoding="utf-8")
+            (game / "outer.h").write_text('#include "inner.h"\n', encoding="utf-8")
+            own = root / "src/usa/game/inner.h"
+            own.parent.mkdir(parents=True)
+            own.write_text(f"/* {rs.OWN_HEADER} */\nstruct Rows {{ int count; }};\n", encoding="utf-8")
+            eur = region("eur", [])
+            self.assertEqual(rs.own_game_headers(root, eur, "usa"), {"game/inner.h", "game/outer.h"})
+            self.assertEqual(rs.own_game_headers(root, eur, "jpn"), set())
+            own.write_text("struct Rows { int count; };\n", encoding="utf-8")
+            self.assertEqual(rs.own_game_headers(root, eur, "usa"), set())
+
     def test_a_shared_declaration_may_be_needed_in_another_module(self):
         path = "src/jpn/game/scene.h"
         one, two = "src/jpn/overlay001/a.c", "src/jpn/overlay002/b.c"
@@ -1738,6 +1766,32 @@ class TestHeldPrototypes(unittest.TestCase):
 
 
 class TestLibraryPrototypes(unittest.TestCase):
+    def library(self, *headers):
+        eur = region("eur", [], extra=[("data_old", BASE)])
+        usa = region("usa", [], extra=[("data_new", BASE + 8)])
+        names = rs.Names(eur, usa, {("main", BASE): ("main", BASE + 8)})
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d) / "libs/lib/include"
+            folder.mkdir(parents=True)
+            for i, text in enumerate(headers):
+                (folder / f"manager{i}.h").write_text(text, encoding="utf-8")
+            return rs.library_prototypes(Path(d), names, [])
+
+    def test_library_skips_inactive_declarations_inside_a_header_guard(self):
+        text = ("#ifndef MANAGER_H\n#define MANAGER_H\n#if 0 /* obsolete */\n"
+                "#if 1\nextern Old data_old;\n#endif\n#else\nextern Manager data_old;\n#endif\n#endif\n")
+        self.assertEqual(self.library(text), {"data_new": "extern Manager data_new;\n"})
+        self.assertEqual(self.library("#if 0\nvoid data_old(int x);\n#endif\n"), {})
+
+    def test_library_rejects_conflicting_declarations(self):
+        line = "extern Manager data_old;\n"
+        self.assertEqual(self.library(line, line), {"data_new": "extern Manager data_new;\n"})
+        with self.assertRaisesRegex(ValueError, "data_new"):
+            self.library(line, "extern Other data_old;\n")
+        self.assertEqual(len(self.library("void data_old(int a);\n", "void data_old(int b);\n")), 1)
+        with self.assertRaisesRegex(ValueError, "data_new"):
+            self.library("void data_old(int a);\n", "void data_old(short b);\n")
+
     def test_shared_manager_needs_a_private_declaration_under_its_regional_name(self):
         eur = region("eur", [], extra=[("data_old", BASE), ("data_unused", BASE + 4)])
         usa = region("usa", [], extra=[("data_new", BASE + 8)])

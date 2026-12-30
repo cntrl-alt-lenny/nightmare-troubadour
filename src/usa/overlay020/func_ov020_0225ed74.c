@@ -52,7 +52,7 @@ void func_ov020_0225ed74(Ov020Dialog *dialog, int rows) {
     load.layer = 8;
     load.mapBuffer = direct ? G2S_GetBG3ScrPtr() : dialog->frameRows[0];
     load.tileOffset = 0xdc40;
-    load.extendedSlot = 7;
+    load.extendedSlot = -1;
     load.paletteOffset = paletteSlot << 9;
     load.useExtendedPalette = 1;
     GraphicsLoad_Run(&load);

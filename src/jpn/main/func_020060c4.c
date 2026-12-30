@@ -1,8 +1,6 @@
 #include <nitro/mi.h>
 
-typedef struct SpriteQueue SpriteQueue;
-extern SpriteQueue *data_02092504;
-extern SpriteQueue *data_02092508;
+#include "../game/sprite_list.h"
 
 void func_020060c4(int engine) {
     SpriteQueue *queue;

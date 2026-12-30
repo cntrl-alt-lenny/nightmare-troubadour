@@ -1,10 +1,7 @@
-#include "../game/scene2d.h"
+#include "../game/sprite_load.h"
 #include <nitro/mi.h>
 #include "../game/script_objects.h"
 
-extern void func_0201b930(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
-    int paletteSize, void **loaded);
 extern int func_02024a7c(ScriptSprite *sprite, int index, int on);
 
 int func_02024e3c(ScriptSprite *sprite, ScriptAnimationData *data) {
@@ -44,7 +41,7 @@ int func_02024e3c(ScriptSprite *sprite, ScriptAnimationData *data) {
     }
     set = &sprite->animated.set;
     func_0201b930(&set->animations, &set->cells, set->cellAnimations, data->pictureOffset,
-        data->paletteOffset, sprite->screen == 0 ? 1 : 2, files.paths, data->flags & 1,
+        data->paletteOffset, sprite->screen == 0 ? 1 : 2, &files, data->flags & 1,
         data->colourMode == 1 ? 0x200 : 0x20, set->loaded);
     func_02024a7c(sprite, -1, 1);
     return 1;

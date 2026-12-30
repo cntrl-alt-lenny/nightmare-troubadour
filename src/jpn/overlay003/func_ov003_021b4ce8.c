@@ -1,7 +1,5 @@
 #include "../game/ov003_shared.h"
 
-extern int func_ov003_021b4a48(Ov003_021b6be8 *self);
-
 int func_ov003_021b4ce8(Ov003_021b6be8 *self) {
     switch (self->unk4) {
     case 0:

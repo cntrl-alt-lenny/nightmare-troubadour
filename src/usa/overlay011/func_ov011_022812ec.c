@@ -2,7 +2,6 @@
 #include "../game/ov011_shared.h"
 
 extern int func_ov011_022762e4(Ov000Object *obj, int, int, int);
-/* Its definition names only the first parameter; r1 and r2 are set for it here. */
 extern void func_ov000_021b95a8(Ov000Object *obj, int x, int y);
 extern void func_ov000_021b92c0(Ov000Object *obj, int x, int y);
 extern void func_ov000_021b95e0(Ov000Object *obj, u32 value);

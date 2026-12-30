@@ -1,3 +1,4 @@
+#include "../game/library_objects.h"
 #include "../game/ov000_object.h"
 #include "../game/ov001_shared.h"
 #include "../game/object3d.h"
@@ -6,11 +7,9 @@
 extern int func_ov000_021bb930(int id, Ov000Texture **out);
 extern void func_ov000_021bb8b4(int id);
 extern void func_ov000_021b7ec8(Ov000Object *model, Ov000Texture *res);
-/* The next four pass their arguments on to their callees. */
 extern void func_ov000_021b9414(Ov000Object *model, int x, int y);
 extern void func_ov000_021b94c4(Ov000Object *model, int x, int y);
 extern void func_ov000_021b947c(Ov000Object *model, int x, int y, int z, int w);
-extern void func_02038a68(Model *model, int value);
 
 int func_ov001_022752a8(void *record, int step) {
     Ov001CardPicture *entry = record;

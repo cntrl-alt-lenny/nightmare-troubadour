@@ -2,7 +2,6 @@
 #include "../game/ov006_shared.h"
 
 extern int func_ov006_021bacd4(void *self);
-extern int func_ov006_021ba640(Ov006_021bb7dc *self, int arg1);
 
 int func_ov006_021bc360(Ov006_021bb7dc *self) {
     if (self->script != 0) {

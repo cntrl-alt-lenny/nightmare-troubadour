@@ -12,6 +12,7 @@
 int Ov020_ResolveSixthSense(Ov020Effect *self, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
+        /* The prompt takes two die faces. The computer chooses 5 and 6. */
         if (gOv020_PlayerTypes[self->player] == 1) {
             data_ov020_0227f9cc.dialogResult = 0x60;
         } else {

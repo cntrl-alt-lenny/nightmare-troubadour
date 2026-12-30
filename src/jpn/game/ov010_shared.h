@@ -111,4 +111,36 @@ extern int func_ov010_021ba0c0(void *arg0);
 
 extern Main_0206c0e0 *func_ov010_021bc4d8(void *unused, int cardId);
 
+extern int func_ov010_021ba0f4(Ov010_021bbeb0 *arg0);
+extern int func_ov010_021bc814(Ov010_021bea8c *self);
+extern int func_ov010_021bc86c(Ov010_021bf204 *info);
+extern int func_ov010_021bcbc8(Ov010_021bf204 *self);
+extern int func_ov010_021bccec(Ov010_021bf204 *unused);
+
+extern int func_ov010_021bc738(Ov010_021bea8c *holder);
+
+extern int func_ov010_021bd0e8(Ov010_021bf204 *self);
+
+extern int func_ov010_021bd0b8(Ov010_021bf204 *self);
+
+extern int func_ov010_021bc218(Ov010_021bbeb0 *arg0);
+
+extern int func_ov010_021bd394(Ov010_021bf204 *arg0);
+
+extern void func_ov010_021bd3f0(Ov010_021bf204 *self);
+
+extern int func_ov010_021ba190(Ov010_021bbeb0 *arg0, int show);
+
+
+extern int func_ov010_021bcf44(Ov010_021bf204 *record, int value);
+
+extern int func_ov010_021b9e70(Ov010_021bbeb0 *self);
+
+
+extern int func_ov010_021bcdd8(Ov010_021bf204 *self, int show);
+
+extern int func_ov010_021bcf08(Ov010_021bf204 *self, int value);
+
+extern int func_ov010_021bcf3c(Ov010_021bf204 *self);
+
 #endif /* GAME_OV010_SHARED_H_ */

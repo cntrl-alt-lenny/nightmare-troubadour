@@ -1,9 +1,9 @@
+#include "../game/card_data.h"
 #include "../game/main_shared.h"
 #include "../game/save.h"
 
 extern Main_02019a88 *func_02019880(void);
 extern void func_02027ba0(int language);
-extern int func_020273e8(int id);
 extern int func_02013a3c(int id);
 extern int func_02018ad8(void);
 extern unsigned char func_020075f8(int id);

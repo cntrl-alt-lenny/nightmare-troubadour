@@ -1,19 +1,7 @@
+#include "../game/script_objects.h"
 #include "../game/scene2d.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0xac];
-    int unkAC;
-    int unkB0;
-    char padB4[0x14];
-    short unkC8;
-    short unkCA;
-    char padCC[2];
-    u16 active : 1;
-    u16 unkCE_1 : 1;
-    u16 unkCE_2 : 14;
-} ScriptBackground;
 
 int func_020244bc(ScriptBackground *background) {
     int x, y;
@@ -21,9 +9,9 @@ int func_020244bc(ScriptBackground *background) {
     if (!background->active) {
         return 1;
     }
-    x = -(background->unkAC >> 4);
-    y = -(background->unkB0 >> 4);
-    switch (background->unkC8) {
+    x = -(background->pos.x >> 4);
+    y = -(background->pos.y >> 4);
+    switch (background->layer) {
     case 0:
         REG_BG0OFS = (x & 0x1ff) | (((u32)y << 16) & 0x1ff0000);
         break;

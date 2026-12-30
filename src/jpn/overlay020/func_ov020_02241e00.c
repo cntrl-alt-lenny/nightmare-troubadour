@@ -5,16 +5,6 @@
 #include "../game/ov020_shared.h"
 #include "../game/ov020_turn_view.h"
 
-typedef struct {
-    u32 copy : 8;
-    u32 player : 1;
-    u32 slot : 4;
-    u32 position : 1;
-    u32 faceUp : 1;
-    u32 unk15 : 1;
-    u32 unk16 : 16;
-} SummonMessage;
-
 extern u16 data_ov020_0227a164[];
 extern int Ov020_CanPlayHandOrSetCard(Ov020Effect *effect, Ov020Effect *other);
 extern void Ov020_RequestCardPrompt(int player, int id);
@@ -22,7 +12,9 @@ extern void func_ov020_021d3b8c(int player, int slot);
 extern int func_ov020_021db9b4(void);
 
 int func_ov020_02241e00(int event) {
-    SummonMessage message;
+    /* Only the low 16 bits are set here. The upper half is unspecified.
+     * Reading through Ov020SummonWord instead shortens this function by four bytes. */
+    Ov020SummonEvent message;
 
     message.player = data_ov020_0227d1c0.player;
     message.slot = data_ov020_0227d1c0.slot;
@@ -30,7 +22,7 @@ int func_ov020_02241e00(int event) {
             Ov020_GetSlot(message.player, message.slot)->card.index * 2;
     message.faceUp = Ov020_GetSlot(message.player, message.slot)->faceUp;
     message.position = Ov020_GetSlot(message.player, message.slot)->battlePosition;
-    message.unk15 = 0;
+    message.bit15 = 0;
 
     switch (data_ov020_0227d1c0.phase) {
     case 3:

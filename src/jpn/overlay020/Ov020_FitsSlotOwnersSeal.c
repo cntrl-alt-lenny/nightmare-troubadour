@@ -1,7 +1,6 @@
 #include "../game/ov020_effect.h"
 #include "../game/ov020_player.h"
 
-/* Empty parameter list: the function takes (player, slot), but this caller also passes the effect's id. */
 extern int Ov020_CanChangeControl(int player, int slot, int unused);
 
 int Ov020_FitsSlotOwnersSeal(Ov020Effect *effect, int player, int slot) {

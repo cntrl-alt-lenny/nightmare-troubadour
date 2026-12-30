@@ -1,10 +1,14 @@
+/* region_sync: this region's own header
+ * The file is opened directly in the slot. The block pointer
+ * follows it at 0x44. Fields from unk4 keep the EUR suffixes. */
 #ifndef GAME_SOUND_LOAD_H_
 #define GAME_SOUND_LOAD_H_
 
-#include "../game/sound_entry.h"
+#include "sound_entry.h"
+#include "game/fs_file.h"
 
 typedef struct SoundReadSlot {
-    int unk0;
+    FsFile file;
     SoundBlock *unk4;
     void *unk8;
     int unkc;
@@ -15,7 +19,7 @@ typedef struct SoundReadSlot {
     short unk1e;
     unsigned short unk20;
     unsigned short unk22;
-} SoundReadSlot; /* 0x24 */
+} SoundReadSlot; /* 0x64 */
 
 /* The archive data immediately follows its 0x20-byte list entry. */
 struct SoundBlock {

@@ -2,7 +2,7 @@
 #define GAME_CARD_DATA_H_
 
 #include "game/types.h"
-#include "game/card_files.h"
+#include "card_files.h"
 
 /* CARD_IntID maps a card number to a row. Row zero is the fallback. The two
  * combat values in each row count tens, with all nine bits set for "?". */
@@ -18,5 +18,7 @@ extern char *Card_GetName(int id);
 extern u32 Card_GetKind(int id);
 extern u32 Card_GetAttribute(int id);
 extern int Card_GetFrame(int id);
+
+extern u8 func_020273e8(int id);
 
 #endif /* GAME_CARD_DATA_H_ */

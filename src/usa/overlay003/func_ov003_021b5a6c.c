@@ -7,9 +7,6 @@ extern struct SoundEntry *func_0202d568(int sound, int slot, int value, int flag
 
 extern const char data_ov003_021b7a4c[];
 extern int sprintf(char *dst, const char *fmt, ...);
-extern int func_ov003_021b50b4(Ov003_021bb224 *self);
-extern int func_ov003_021b56f4(Ov003_021bb224 *self);
-extern int func_ov003_021b57f0(Ov003_021bb224 *self);
 
 int func_ov003_021b5a6c(Ov003_021bb224 *self, int card) {
     char *name;

@@ -2,8 +2,6 @@
 #include "../game/ov020_chain_state.h"
 #include "../game/ov020_list_actions.h"
 
-/* Empty parameter list: the definition takes only the effect, but this caller keeps r1 intact up to
- * the call, so it passes its second parameter on as well. */
 extern int Ov020_CanActivateMiracleDig(Ov020Effect *effect, Ov020Effect *unusedContext);
 extern void func_ov020_021d2780(u32 player, u32 copy);
 

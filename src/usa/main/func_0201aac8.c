@@ -1,3 +1,5 @@
+#include "../game/background_load.h"
+#include "../game/graphics_file.h"
 #include <nitro/gx_load.h>
 #include <nitro/os_cache.h>
 
@@ -6,50 +8,16 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct {
-    u32 tag;
-    int length;
-    u8 format;
-    u8 unk9;
-    u8 entrySize;
-    u8 padB;
-    u32 tableSize;
-    char pad10[8];
-    u16 unk18;
-    u16 pad1A;
-    u32 tileSize;
-    char data[1];
-} SpriteBlock;
-
-typedef struct {
-    void *file;
-    void *spriteData;
-    char pad8[4];
-    int tileOffset;
-    short paletteOffset;
-    u16 spriteCount;
-    u16 layer : 4;
-    u16 unk14_4 : 1;
-    u16 format : 2;
-    u16 unk14_7 : 5;
-    u16 unk14_12 : 4;
-    u16 pad16;
-    u32 unk18_0 : 17;
-    u32 unk18_17 : 7;
-    u32 unk18_24 : 8;
-} GraphicsLoadRequest;
-
-
 int func_0201aac8(GraphicsLoadRequest *load, SpriteBlock *sprites) {
     char *data = sprites->data;
     char *tiles = data + ((sprites->tableSize + 3) & ~3);
 
     if (sprites->tableSize != 0) {
         load->spriteData = data;
-        load->spriteCount = sprites->tableSize / sprites->entrySize;
-        load->unk14_12 = sprites->unk9;
+        load->spriteCount = (u32)sprites->tableSize / sprites->entrySize;
+        load->unk14 = sprites->unk09;
         load->format = sprites->format;
-        load->unk18_17 = sprites->unk18;
+        load->unk18 = sprites->unk18;
     }
     if (load->tileOffset != -1 && sprites->tileSize != 0) {
         func_02048508(tiles, sprites->tileSize);

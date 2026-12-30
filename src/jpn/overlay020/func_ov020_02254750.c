@@ -1,4 +1,4 @@
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include "../game/object3d.h"
 #include "../game/scene2d.h"
 #include <nitro/mi.h>
@@ -29,7 +29,6 @@ extern void func_02033e30(void);
 extern int func_02033c88(OamManager *manager, u16 first, u16 count, u16 firstMatrix, u16 matrixCount, int engine);
 extern void func_02005b14(int mask);
 extern void Text_SetWidthModeForLanguage(int language);
-extern void func_02027cc8(CardFiles *files);
 extern void func_02027ba0(int language);
 extern int func_0201f118(void);
 extern void func_0200eb04(void);
@@ -39,13 +38,13 @@ int func_ov020_02254750(void) {
     REG_POWCNT1 |= 0x8000;
     G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
     G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
-    MI_CpuFillFast((void *)0x07000000, 0xc0, 0x400);
-    MI_CpuFillFast((void *)0x07000400, 0xc0, 0x400);
+    MI_CpuFillFast(MAIN_OAM, 0xc0, 0x400);
+    MI_CpuFillFast(SUB_OAM, 0xc0, 0x400);
     MI_CpuClearFast(BG_PALETTE(0), 0x400);
     MI_CpuClearFast(DB_BG_PALETTE(0), 0x400);
     Screen_Reset();
     GX_SetBankForLCDC(0x1ff);
-    MI_CpuClearFast((void *)0x06800000, 0xa4000);
+    MI_CpuClearFast(VRAM_LCDC, 0xa4000);
     func_02042b78();
     GX_SetBankForTex(3);
     GX_SetBankForTexPltt(0x10);

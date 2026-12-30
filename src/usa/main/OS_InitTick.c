@@ -20,7 +20,7 @@ void OS_InitTick(void) {
         gOsTickOverflows = 0;
         setup_timer(&REG_TM0CNT_H,
                     &REG_TM0CNT_L);
-        OS_SetIrqFunction(8, OSi_CountUpTick);
+        OS_SetIrqFunction(8, (void (*)(void))OSi_CountUpTick);
         OS_EnableIrqMask(8);
         gOsTickResetPending = 0;
     }

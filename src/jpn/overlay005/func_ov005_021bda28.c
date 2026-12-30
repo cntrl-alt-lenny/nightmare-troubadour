@@ -1,8 +1,6 @@
 #include "../game/ov005_shared.h"
 #include "../game/script_player.h"
 
-extern int func_ov005_021bd8c0(Ov005_021c0ef4 *self);
-extern int func_ov005_021bd7b8(Ov005_021c0ef4 *self);
 extern int func_ov005_021bd6b0(Ov005_021c0ef4 *self, int arg1);
 
 int func_ov005_021bda28(Ov005_021c0ef4 *self, int arg1, int arg2) {

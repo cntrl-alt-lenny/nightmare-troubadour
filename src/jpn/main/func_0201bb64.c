@@ -1,17 +1,5 @@
+#include "game/sprite_palette.h"
 #include <nitro/gx_load.h>
-typedef struct {
-    int format;
-    int extended;
-    int unk8;
-    void *data;
-} SpritePalette;
-
-typedef struct {
-    int format;
-    int extended;
-    int location[3];
-} SpritePaletteLocation;
-
 extern void GX_BeginLoadOBJExtPltt(void);
 extern void Vram_EndSpritePaletteLoad(void);
 extern void GX_LoadOBJPltt(const void *src, unsigned int offset, unsigned int size);

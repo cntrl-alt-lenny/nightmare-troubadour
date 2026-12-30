@@ -1,3 +1,4 @@
+#include <nitro/matrix_types.h>
 #include <nitro/mi.h>
 #include "../game/ov000_shared.h"
 #include "../game/background_load.h"
@@ -5,17 +6,11 @@
 #include "../game/ov015_shared.h"
 #include "../game/ov000_core.h"
 
-struct Mtx22 {
-    int m[4];
-};
-
 extern const char data_ov015_02280fbc[];
 extern const char data_ov015_02280fd8[];
 
 extern void GXS_SetGraphicsMode(unsigned int mode);
 extern void SpriteList_MakeMatrix(int scaleX, int scaleY, int angle, int *matrix);
-extern void G2x_SetBGyAffine_(volatile unsigned int *reg, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
-                              s32 scrollX, s32 scrollY);
 extern void *Layer_GetTiles(int layer);
 extern u16 *Layer_GetMap(int layer);
 extern void *func_02006cbc(const char *path, int mode);

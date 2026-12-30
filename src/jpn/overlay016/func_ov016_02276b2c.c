@@ -1,9 +1,8 @@
-#include "game/animation_bank.h"
+#include "../game/sprite_load.h"
 #include "../game/background_load.h"
 #include <nitro/mi.h>
 #include "../game/ov000_shared.h"
 #include <nitro/g2.h>
-#include "../game/scene2d.h"
 
 extern const SpriteFiles data_ov016_0227d44c;
 extern const char data_ov016_0227de64[];
@@ -21,9 +20,6 @@ extern void func_02006c64(void *arg0);
 extern void *G2_GetBG3CharPtr(void);
 extern void func_0201baa0(AnimationBank *animations, CellAnimation **sprites, void **loaded);
 extern void func_0201c108(void);
-extern void func_0201b930(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
-    int paletteSize, void **loaded);
 extern int func_ov016_02275140(void);
 extern void func_02013254(int arg0);
 extern int func_02013760(void);
@@ -95,7 +91,7 @@ int func_ov016_02276b2c(void) {
     }
     files = data_ov016_0227d44c;
     func_0201c108();
-    func_0201b930(&story->iconAnimations, &story->iconCells, story->icons, 0x1f800, 0x40, 2, files.paths, 0, 0x20, story->iconsLoaded);
+    func_0201b930(&story->iconAnimations, &story->iconCells, story->icons, 0x1f800, 0x40, 2, &files, 0, 0x20, story->iconsLoaded);
     MI_CpuClearFast(Layer_GetMap(8), 0x800);
     MI_CpuClearFast(Layer_GetTiles(8), 0x20);
     func_02013254(func_ov016_02275140());

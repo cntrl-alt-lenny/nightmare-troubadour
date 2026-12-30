@@ -1,5 +1,5 @@
 #include "../game/glyph_tiles.h"
-/* ARM gives zero for a shift of 32. Guards and 64-bit shifts both enlarge this loop. */
+/* ARM gives zero for a register shift by 32. A guard changes the loop. */
 static inline u32 readword(const u8 *src) {
     u32 shift = ((u32)src & 3) * 8;
     const u32 *p = (const u32 *)((u32)src & ~3);

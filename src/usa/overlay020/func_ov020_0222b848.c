@@ -123,7 +123,7 @@ int func_ov020_0222b848(int turnPlayer) {
                 id = Ov020_GetSlot(player, slot)->card.id;
                 if (id != 0 && Card_IsMonster(id) == 0 && Ov020_IsTrapMonster(player, slot) == 0 &&
                     Ov020_SlotHasEffect(player, slot, 0x1362) != 0) {
-                    mask |= 1 << (player * 16 + slot);
+                    mask |= 1u << (player * 16 + slot);
                 }
             }
         }
@@ -139,7 +139,7 @@ int func_ov020_0222b848(int turnPlayer) {
                 for (slot = 0; slot < 5; slot++) {
                     if (Ov020_GetSlot(player, slot)->card.id != 0 &&
                         Ov020_SlotHasEffect(player, slot, 0x1512) != 0) {
-                        mask |= 1 << (player * 16 + slot);
+                        mask |= 1u << (player * 16 + slot);
                     }
                 }
             }

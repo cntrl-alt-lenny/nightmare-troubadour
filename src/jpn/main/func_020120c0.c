@@ -1,10 +1,10 @@
+#include "../game/card_data.h"
 #include "game/deck_cards.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
 extern int func_02007504(void);
-extern int func_020273e8(int id);
 extern int func_02027414(int id);
 
 int func_020120c0(DeckCards *deck) {

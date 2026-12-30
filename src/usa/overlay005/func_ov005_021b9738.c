@@ -6,7 +6,6 @@ extern int data_ov005_021be270[];
 extern int func_020277dc(u32 pack, int *out, int capacity);
 extern u32 Card_GetRarity(int id);
 extern int func_02027320(int cardId);
-extern u32 func_ov005_021b9708(Ov005_021c087c *self);
 
 int func_ov005_021b9738(Ov005_021c087c *self) {
     int cards[60];

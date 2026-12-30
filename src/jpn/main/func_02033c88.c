@@ -1,23 +1,9 @@
 #include <nitro/mi.h>
 #include "../game/oam_buffers.h"
+#include "game/oam_manager.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct OamArea {
-    u16 from;
-    u16 to;
-    u16 current;
-} OamArea;
-
-typedef struct OamManager {
-    int index;
-    OamArea sprites;
-    OamArea matrices;
-    u16 id;
-    u16 pad12;
-    int copyWholeRange;
-} OamManager;
 
 extern u16 data_021ab3ac;
 

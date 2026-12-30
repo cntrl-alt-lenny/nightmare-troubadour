@@ -5,7 +5,6 @@
 extern u8 data_ov011_022829d8[];
 
 extern int func_ov011_022762e4(Ov000Object *obj, int, int, int);
-/* Its definition names only the first parameter; r1 and r2 are set for it here. */
 extern void func_ov000_021b95c4(Ov000Object *obj, int x, int y);
 extern int func_0202745c(int id);
 extern void func_ov000_021b7f30(Ov000Object *obj);

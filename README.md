@@ -45,12 +45,12 @@ so what was learned there is checked here and put to use again.
 | | Europe | USA | Japan |
 |---|:---:|:---:|:---:|
 | **ROM rebuilds byte for byte** | ✅ | ✅ | ✅ |
-| **Code in C** | 91% | 0% | 0% |
-| **Functions named** | 47% | 0.3% | 0.3% |
+| **Code in C** | 91% | 78% | 78% |
+| **Functions named** | 47% | 46% | 46% |
 
 </div>
 
-<sub>30 December 2026. The European version comes first; the USA and Japanese C is made from it and follows.
+<sub>30 December 2026. The European version comes first; the USA and Japanese C is made from it, wherever it gives exactly their bytes.
 Until a function is in C, the build takes it from your own copy of the game, which is why all three ROMs already match in full.
 The chart above updates itself.</sub>
 

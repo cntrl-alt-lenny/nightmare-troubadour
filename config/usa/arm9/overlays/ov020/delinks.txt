@@ -9916,3 +9916,7 @@ src/usa/overlay020/func_ov020_0225c318.c:
 src/usa/overlay020/func_ov020_0225e06c.c:
     complete
     .text start:0x0225e06c end:0x0225e360
+
+src/usa/overlay020/func_ov020_0225dd24.c:
+    complete
+    .text start:0x0225dd24 end:0x0225df28

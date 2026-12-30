@@ -1,16 +1,7 @@
+#include "../game/base_ten.h"
+
 typedef unsigned char u8;
 typedef unsigned long long u64;
-
-typedef struct {
-    u8 justify;
-    u8 sign;
-    u8 unk2;
-    u8 alternate;
-    u8 unk4;
-    u8 conversion;
-    int width;
-    int precision;
-} PrintfFormat;
 
 extern u64 func_0205f048(u64 value, u64 divisor);
 

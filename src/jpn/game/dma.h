@@ -1,7 +1,4 @@
-/* game/dma.h: the DMA registers, and the sending of commands to the 3D engine by DMA.
- *
- * The registers and their bits are public knowledge, the member names are ours. Plain C types only,
- * because our files define u32 in two ways. */
+/* DMA registers and transfers to the 3D engine. */
 #ifndef GAME_DMA_H_
 #define GAME_DMA_H_
 
@@ -41,7 +38,7 @@ typedef struct {
     IrqCallback callback;      /* 0x10: called at the end, NULL for none */
     void *arg;                 /* 0x14 */
     unsigned int savedIrqMode; /* 0x18: the two bits of GXSTAT_IRQ_MASK, put back at the end */
-    IrqCallback savedHandler;  /* 0x1c: of IRQ_GX_FIFO, put back at the end */
+    DtcmIrqHandler savedHandler;  /* 0x1c: of IRQ_GX_FIFO, put back at the end */
 } GxCommandState;              /* 0x20 bytes */
 
 extern GxCommandState gMiGxCommandState;

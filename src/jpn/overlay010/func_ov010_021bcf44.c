@@ -3,10 +3,6 @@
 
 extern int func_ov010_021bcab0(Ov010_021bf204 *arg0, int arg1);
 
-extern int func_ov010_021bccec(Ov010_021bf204 *self);
-extern int func_ov010_021bcbc8(Ov010_021bf204 *self);
-extern int func_ov010_021bc86c(Ov010_021bf204 *self);
-
 int func_ov010_021bcf44(Ov010_021bf204 *record, int value) {
     Ov010_021bf204 *self = (Ov010_021bf204 *)record;
     void *object;

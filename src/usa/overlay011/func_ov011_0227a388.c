@@ -23,7 +23,6 @@ extern Ov000Object data_ov011_0228fec8[];
 extern const PositionTable data_ov011_02282c20;
 
 extern int func_ov011_022762e4(Ov000Object *obj, int, int, int);
-/* Its definition names only the first parameter; r1 and r2 are set for it here. */
 extern void func_ov000_021b95a8(Ov000Object *obj, int x, int y);
 
 void func_ov011_0227a388(int index) {

@@ -4,10 +4,13 @@
 
 typedef struct { int x, y; } Ov020Point;
 
-void Ov020_GetPileBasePosition(Ov020Point *out, int player, int area);
-
 struct Ov020BoardEntries;
-void func_ov020_02266930(Ov020Point *out, struct Ov020BoardEntries *board,
-        int player, int area, int index);
+struct Ov020HandView;
+struct Ov020PileView;
+
+Ov020Point Ov020_GetPileBasePosition(int player, int area);
+Ov020Point Ov020_GetPileTopPosition(struct Ov020PileView *pile);
+Ov020Point func_ov020_02257b74(struct Ov020HandView *hand, int index);
+Ov020Point func_ov020_02266930(struct Ov020BoardEntries *board, int player, int area, int index);
 
 #endif

@@ -1,13 +1,5 @@
+#include "../game/library_objects.h"
 typedef unsigned char u8;
-
-typedef struct {
-    u8 pad0[0x3c];
-    int volume;
-    u8 pad40[4];
-    int channelMask;
-    int channelCount;
-    u8 channelNo[16];
-} SndStrm;
 
 extern int NNS_SndLockChannel(int mask);
 

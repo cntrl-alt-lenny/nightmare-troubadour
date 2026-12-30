@@ -1,11 +1,11 @@
 #include "../game/main_shared.h"
 #include "../game/ov006_shared.h"
 
+extern int func_ov006_021ba01c(Ov006_021bb7dc *self);
+
 extern u32 data_0209634c[];
 
 extern u32 func_020064b8(void);
-extern int func_ov006_021bab68(Ov006_021bb7dc *self);
-extern int func_ov006_021ba01c(Ov006_021bb7dc *self);
 
 static inline int IsBusy(Ov006_021c03f4 *state) {
     if (state->text.rest != 0 && *state->text.rest != 0) {

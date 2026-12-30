@@ -20,16 +20,23 @@ extern int __equals_dec(const BaseTen *left, const BaseTen *right);
 extern void func_0205bfa4(BaseTen *difference, const BaseTen *larger, const BaseTen *smaller);
 extern double func_0205d760(double a, double b);
 
-/* A union for the double and its words changes the generated rounding loop. */
+typedef union {
+    double value;
+    int words[2];
+} DoubleWords;
+
 static inline int classify(double x) {
-    switch (((int *)&x)[1] & 0x7ff00000) {
+    DoubleWords bits;
+
+    bits.value = x;
+    switch (bits.words[1] & 0x7ff00000) {
     case 0x7ff00000:
-        if ((((int *)&x)[1] & 0xfffff) || ((int *)&x)[0]) {
+        if ((bits.words[1] & 0xfffff) || bits.words[0]) {
             return 1;
         }
         return 2;
     case 0:
-        if ((((int *)&x)[1] & 0xfffff) || ((int *)&x)[0]) {
+        if ((bits.words[1] & 0xfffff) || bits.words[0]) {
             return 5;
         }
         return 3;

@@ -4,14 +4,6 @@
 #include "../game/ov011_shared.h"
 #include "../game/ov000_shared.h"
 
-
-typedef struct {
-    Ov000Object unk0;
-    Ov000Texture *unkdc;
-    u32 unke0_0 : 1;
-    u32 unke0_1 : 31;
-} Ov011_0227e0ac;
-
 typedef struct {
     int x, y;
 } Position;
@@ -25,7 +17,6 @@ typedef struct {
 } Frames;
 
 extern Ov000Object data_ov011_02294920;
-extern Ov011_0227e0ac data_ov011_02294eec[5];
 extern const Frames data_ov011_02282a30[5];
 extern const char data_ov011_022830e8[];
 extern const char data_ov011_02283104[];
@@ -37,7 +28,6 @@ extern int func_ov011_022828bc(Ov000Button *item);
 extern void func_ov000_021b8ee8(Ov000_021bafcc *arg0);
 extern void func_ov000_021b8f60(Ov000_021bafcc *arg0, const char *arg1, const char *arg2);
 extern void *func_ov011_0227d2d4(void);
-extern void func_ov000_021b90c8(Ov000_021bb0d0 *entry, Ov000Texture *texture, Ov000_021bafcc *obj, int index);
 extern void func_ov000_021b95a8(Ov000Object *self, int x, int y);
 
 int func_ov011_02282684(void) {

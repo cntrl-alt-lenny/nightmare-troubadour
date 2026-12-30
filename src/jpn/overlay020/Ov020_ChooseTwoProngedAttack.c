@@ -5,7 +5,6 @@
 #include "../game/ov020_turn_view.h"
 
 extern int func_ov020_0224e3b8(Ov020Effect *effect, int player, int unk2, int unk3, int skipSlot);
-/* text is a text number or the address of a string */
 extern int func_ov020_0221a904(Ov020Effect *effect, int player, int slot);
 
 int Ov020_ChooseTwoProngedAttack(Ov020Effect *effect, Ov020Effect *unusedPrevious) {

@@ -18,7 +18,6 @@ extern void GX_SetGraphicsMode(u32 displayMode, u32 bgMode, u32 bg0Is3d);
 extern void GXS_SetGraphicsMode(unsigned int v);
 extern void GX_DispOn(void);
 extern int func_0201f160(void);
-extern int func_ov009_021b47e0(Ov009_021b6954 *arg0);
 extern u32 data_02092594;
 extern u32 data_02067044;
 

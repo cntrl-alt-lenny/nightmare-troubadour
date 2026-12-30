@@ -1,3 +1,4 @@
+#include "../game/library_objects.h"
 #include "../game/ov000_object.h"
 #include "../game/save.h"
 #include "../game/text.h"
@@ -14,7 +15,6 @@ extern Ov000Texture *func_ov000_021b8368(int, int, const char *, int, int, int, 
 extern int func_ov000_021b7200(Ov000Texture *arg0);
 extern void func_ov000_021b8014(Ov000Object *model, Ov000Texture *res);
 extern void func_ov000_021b95a8(Ov000Object *self, int x, int y);
-extern void func_02038aa8(Model *model, int value);
 extern void func_020011f4(TextState *text, const char *string, char *tiles, int x, int y, int size);
 
 int func_ov011_0227cb80(int value) {

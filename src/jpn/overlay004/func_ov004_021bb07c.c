@@ -3,11 +3,12 @@
 #include <nitro/gx_load.h>
 #include "../game/scene2d.h"
 
+extern int func_ov004_021baf10(Ov004_021bd310 *self, char *string, int arg);
+
 extern u16 data_0205fc08[];
 extern TextState data_020924d0;
 
 extern void func_020484c8(const void *start, u32 size);
-extern int func_ov004_021baf10(Ov004_021bd310 *self, char *text, int arg);
 
 static inline void SetWindow0Inside(int planes, int effect) {
     u32 value = (REG_WININ & ~0x3f) | planes;

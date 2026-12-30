@@ -20,10 +20,10 @@ int func_ov000_021c48d4(int code) {
         state->unkc8[state->unk60 * 2] = (u16)code >> 8;
         state->unkc8[state->unk60 * 2 + 1] = code;
         index = state->unk60;
-        MI_CpuClearFast((char *)0x6600000 + index * 0x80, 0x80);
+        MI_CpuClearFast((char *)SUB_OBJ_TILES + index * 0x80, 0x80);
         p = (const u8 *)state->unkc8 + index * 2;
         Text_DrawGlyph(&data_02092530, (p[0] << 8) + p[1],
-            (char *)0x6600000 + index * 0x80, 2, 2, 12);
+            (char *)SUB_OBJ_TILES + index * 0x80, 2, 2, 12);
         if (state->unk60 < state->unk68 - 1) {
             state->unk60++;
         } else {
@@ -44,9 +44,9 @@ int func_ov000_021c48d4(int code) {
         }
         state->unk70[state->unk60] = func_02000cf4((char *)&code, 12);
         index = state->unk60;
-        MI_CpuClearFast((char *)0x6600000 + index * 0x80, 0x80);
+        MI_CpuClearFast((char *)SUB_OBJ_TILES + index * 0x80, 0x80);
         Text_DrawGlyph(&data_02092530, (u8)state->unkc8[index],
-            (char *)0x6600000 + index * 0x80, 2, 2, 12);
+            (char *)SUB_OBJ_TILES + index * 0x80, 2, 2, 12);
         if (state->unk60 < state->unk68 - 1) {
             state->unk60++;
         } else {

@@ -1,4 +1,3 @@
-/* Defined as void so far, but its result (that of func_02012efc) is used here. */
 extern int func_02012e08(void);
 extern void func_ov000_021bdc94(int, int);
 

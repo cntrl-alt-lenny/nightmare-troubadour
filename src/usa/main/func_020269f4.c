@@ -18,7 +18,7 @@ void func_020269f4(int index) {
     if (index >= 0) {
         name = data_020624d4[index];
         OS_SPrintf(path0, data_02068e3c, name);
-        data_021a99d4->unk0 = func_02006cbc(path0, 4);
+        data_021a99d4->offsets = func_02006cbc(path0, 4);
         OS_SPrintf(path1, data_02068e50, name);
         data_021a99d4->unk4 = func_02006cbc(path1, 4);
         OS_SPrintf(path2, data_02068e64, name);

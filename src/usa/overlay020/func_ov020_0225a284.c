@@ -1,71 +1,47 @@
+#include "../game/ov020_dialog.h"
 #include "../game/sprite_cell.h"
 #include "nnsys/g2d.h"
 #include "../game/ov020_oam.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    char pad20[4];
-    u8 unk24;
-    char pad25[7];
-    int unk2c;
-    int unk30;
-    int unk34;
-    char pad38[4];
-    int unk3c;
-    int unk40;
-    int unk44;
-} Ov020Slider;
-
 void func_ov020_0225a284(Ov020Slider *slider) {
     Sprite sprite;
 
-    if (!slider->unk24) {
+    if (!slider->shown) {
         return;
     }
     sprite.attr01 = 0x80006400;
     sprite.attr2 = 0x5000;
     {
-        int y = slider->unk8 + 4;
+        int y = slider->y + 4;
         int offset;
         int x;
 
-        if (slider->unk14 == 3) {
-            offset = slider->unk18;
+        if (slider->dragPart == 3) {
+            offset = slider->thumbOffset;
         } else {
-            offset = ((slider->unk34 - slider->unk30) * (slider->unk3c - slider->unk40) +
-                      (slider->unk44 - slider->unk40) / 2) / (slider->unk44 - slider->unk40);
+            offset = ((slider->trackLength - slider->thumbSize) * (slider->top - slider->min) +
+                      (slider->max - slider->min) / 2) / (slider->max - slider->min);
         }
-        x = slider->unk4 + slider->unk2c;
+        x = slider->x + slider->border;
         x = x + offset - 1;
         sprite.attr01 = (sprite.attr01 & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
     }
-    sprite.attr2 = (sprite.attr2 & ~0x3ff) | ((0xe180 + (slider->unk1c != -1) * 0x200) / 128);
+    sprite.attr2 = (sprite.attr2 & ~0x3ff) | ((0xe180 + (slider->grabOffset != -1) * 0x200) / 128);
     NNS_G2dEntryOamManagerOam(&gOv020_BoardOamManager, &sprite, 1);
     {
-        int y = slider->unk8 + 4;
-        int x = slider->unk4;
+        int y = slider->y + 4;
+        int x = slider->x;
 
         sprite.attr01 = (sprite.attr01 & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
     }
-    sprite.attr2 = (sprite.attr2 & ~0x3ff) | ((0xe580 + (slider->unk10 == -1) * 0x200) / 128);
+    sprite.attr2 = (sprite.attr2 & ~0x3ff) | ((0xe580 + (slider->pressed == -1) * 0x200) / 128);
     NNS_G2dEntryOamManagerOam(&gOv020_BoardOamManager, &sprite, 1);
     {
-        int y = slider->unk8 + 4;
-        int x = slider->unk34 + (slider->unk4 + slider->unk2c) - 2;
+        int y = slider->y + 4;
+        int x = slider->trackLength + (slider->x + slider->border) - 2;
 
         sprite.attr01 = (sprite.attr01 & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
     }
-    sprite.attr2 = (sprite.attr2 & ~0x3ff) | ((0xe980 + (slider->unk10 == 1) * 0x200) / 128);
+    sprite.attr2 = (sprite.attr2 & ~0x3ff) | ((0xe980 + (slider->pressed == 1) * 0x200) / 128);
     NNS_G2dEntryOamManagerOam(&gOv020_BoardOamManager, &sprite, 1);
 }

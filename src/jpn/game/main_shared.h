@@ -65,10 +65,8 @@ typedef struct Main_020192dc {
         struct { u32 unk10_0 : 8, unk10_8 : 16, unk10_24 : 6, : 2; };
     };
     u16 unk14, unk16;
-    union {
-        struct { u32 unk18_0 : 1, unk18_1 : 1, unk18_2 : 5, unk18_7 : 5, : 20; };
-        struct { s32 : 2, signed2 : 5, signed7 : 5, : 20; };
-    };
+    u32 unk18_0 : 1, unk18_1 : 1;
+    s32 unk18_2 : 5, unk18_7 : 5, : 20;
 } Main_020192dc;                    /* 0x1c bytes */
 
 typedef struct PaletteProxy {
@@ -180,11 +178,11 @@ extern UnkStruct_0206130c data_020605e0[];
 extern UnkStruct_02060d1c data_0205fff0[];
 
 typedef struct {
-    int unk0, unk4;
-} UnkOffsets_021ab294;
-
-typedef struct {
-    UnkOffsets_021ab294 *unk0;
+    /* The first string table is indexed in words and the second in pairs. */
+    union {
+        int *offsets;
+        struct { int first, second; } *pairs;
+    };
     char *unk4, *unk8;
 } UnkStruct_021ab294;
 

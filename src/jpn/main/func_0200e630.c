@@ -1,9 +1,5 @@
+#include "../game/object3d.h"
 #include "../game/main_shared.h"
-
-typedef struct TextureTracks {
-    int count;
-    void **tracks;
-} TextureTracks;
 
 extern void func_02007214(void *p);
 extern void NNS_FndFreeToExpHeap(void *heap, void *block);

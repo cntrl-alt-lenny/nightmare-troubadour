@@ -1,4 +1,4 @@
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include <nitro/mi.h>
 #include "../game/save.h"
 #include "../game/display_load.h"
@@ -41,7 +41,6 @@ extern void GX_SetBankForSubOBJ(int banks);
 extern void GX_SetBankForSubOBJExtPltt(int banks);
 extern void GXS_SetGraphicsMode(unsigned int v);
 extern void Text_SetWidthModeForLanguage(int language);
-extern void func_02027d10(CardFiles *files);
 extern void func_02026e2c(int unusedLanguage);
 extern void Layer_SetSpriteMapping(int layer, int mapping);
 extern void func_0201c150(void);

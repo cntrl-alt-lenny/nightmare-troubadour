@@ -21,7 +21,7 @@ void func_ov020_0225e324(Ov020Dialog *self, int lines) {
     offset = 0xc440;
     load.tileOffset = offset;
     load.layer = 8;
-    load.extendedSlot = 7;
+    load.extendedSlot = -1;
     load.paletteOffset = 0x600;
     load.useExtendedPalette = 1;
     GraphicsLoad_Run(&load);

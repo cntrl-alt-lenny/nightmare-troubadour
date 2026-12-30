@@ -15,13 +15,13 @@ int WM_SetMPDataToPortEx(WmCallback callback, void *arg, void *data, int size,
     if (result != 0) {
         return result;
     }
-    DC_InvalidateRange(&status->unk18e, sizeof(status->unk18e));
-    maxSize = status->unk18e;
+    DC_InvalidateRange(&status->mpSendSize, sizeof(status->mpSendSize));
+    maxSize = status->mpSendSize;
     DC_InvalidateRange(&status->ownAid, sizeof(status->ownAid));
     isParent = status->ownAid == 0 ? 1 : 0;
     if (isParent == 1) {
-        DC_InvalidateRange(&status->unk17e, sizeof(status->unk17e));
-        peers = status->unk17e;
+        DC_InvalidateRange(&status->childAids, sizeof(status->childAids));
+        peers = status->childAids;
         DC_InvalidateRange(&status->unk86, sizeof(status->unk86));
     }
     if (data == 0) {

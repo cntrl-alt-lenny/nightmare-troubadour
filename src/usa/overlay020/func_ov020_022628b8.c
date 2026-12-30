@@ -1,3 +1,4 @@
+#include <nitro/matrix_types.h>
 #include "../game/scene2d.h"
 #include "../game/ov020_banner.h"
 #include "nitro/g2.h"
@@ -17,15 +18,9 @@ extern void func_02006c94(void *arg0);
 extern void GXS_SetGraphicsMode(unsigned int v);
 extern int OS_SPrintf(char *dst, const char *format, ...);
 
-struct Mtx22 {
-    int m[4];
-};
-
 extern const char *const data_ov020_0227c990[];
 extern const char data_ov020_0227ca40[];
 extern void func_02041460(int *matrix, int x, int y);
-extern void G2x_SetBGyAffine_(volatile unsigned int *reg, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
-                              s32 scrollX, s32 scrollY);
 extern void G2x_SetBlendAlpha_(volatile unsigned short *reg, int planes1, int planes2, int weight1, int weight2);
 
 void func_ov020_022628b8(Ov020Banner *banner) {
@@ -46,7 +41,7 @@ void func_ov020_022628b8(Ov020Banner *banner) {
     load.map = 0;
     load.tileOffset = 0;
     load.useExtendedPalette = 1;
-    load.extendedSlot = 7;
+    load.extendedSlot = -1;
     load.paletteOffset = 0x200;
     GraphicsLoad_Run(&load);
     func_02006c94(load.file);

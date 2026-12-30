@@ -1,7 +1,9 @@
 /* region_sync: this region's own header
  * The scroll halfword is at 0x1474 in the work area, 0x74 from the
  * inner label. The list length follows Ov015State. Its fields move by 0x30.
- * Member names retain the EUR suffixes. */
+ * Ov015_0226ba90 has two bank slots, sprites at 0x32c, the scroll
+ * curve at 0x450 and a portrait at 0x4a0. Text starts at 0xa60.
+ * Type and member names keep EUR suffixes. */
 /* Records of overlay 15 that several functions share. They hold the members that a function is known to
  * use; members whose use is not known are named by their offset. */
 #ifndef GAME_OV015_SHARED_H_
@@ -163,17 +165,15 @@ typedef struct Ov015_0226ba90 {
     G3dResFile *unk308[2];
     G3dResFile *unk310[2];
     int unk318;
-    struct AnimationBank *unk31c[3];
-    CellBank *unk328[3];
-    CellAnimation *unk334[5];
-    CellAnimation *unk348[11];
+    struct AnimationBank *unk31c[2];
+    CellBank *unk328[2];
+    CellAnimation *unk334[8];
     void *unk374[4];
-    void *unk384[4];
-    u8 pad394[0x480 - 0x394];
+    u8 pad35C[0x450 - 0x35c];
     Ov000Curve scroll;
-    u8 pad494[0x4d0 - 0x494];
+    u8 pad494[0x4a0 - 0x464];
     Portrait unk4d0;
-    u8 pad570[0xa0];
+    u8 pad570[0x88];
     u8 unk610[0x30];
     u32 unk640_0 : 1;
     u32 unk640_1 : 8;
@@ -181,7 +181,7 @@ typedef struct Ov015_0226ba90 {
     u32 unk640_17 : 1;
     u32 unk640_18 : 4;
     u32 unk640_22 : 10;
-    u8 unk644[0xac0 - 0x644];
+    u8 unk644[0xa60 - 0x5e4];
     TextState unkac0[3];
     TextState unkb5c;
     TextState unkb90;
@@ -198,7 +198,7 @@ typedef struct Ov015_0226ba90 {
     u32 unkBCC_17 : 8;
     u32 unkBCC_25 : 7;
     int unkbd0;
-} Ov015_0226ba90;                   /* 0xbd4 bytes */
+} Ov015_0226ba90;                   /* 0xb74 bytes */
 
 typedef struct Ov015VecF {
     float x;
@@ -258,7 +258,8 @@ typedef struct Ov015_0226b854 {
     u32 unk44_5 : 27;
 } Ov015_0226b854;                   /* 0x48 bytes */
 
-/* The counts at +0x34 also have a separate symbol. */
+/* The counts at +0x34 also have a separate symbol. Declaring the base as a
+ * record changes how the text routines form addresses. */
 extern u8 data_ov015_022826c4[sizeof(Ov015_0226b854)];
 static inline Ov015_0226b854 *Ov015_GetTextTable(void) {
     return (Ov015_0226b854 *)data_ov015_022826c4;

@@ -1,3 +1,4 @@
+#include "../game/card_data.h"
 #include "../game/ov020_dialog.h"
 #include "../game/main_shared.h"
 #include "../game/ov020_list.h"
@@ -8,7 +9,6 @@ extern void func_02007458(void *arg0, int arg1);
 extern int func_ov020_021b7c8c(void);
 extern u32 Card_GetId(int index);
 extern int Card_IsToken(int id);
-extern int func_020273e8(int id);
 extern int Card_IsFusion(int id);
 extern int Card_IsMonster(int id);
 

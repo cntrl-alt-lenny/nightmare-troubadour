@@ -1,9 +1,6 @@
 #include "../game/ov004_shared.h"
 #include "../game/script_player.h"
 
-extern int func_ov004_021bb4b8(Ov004_021bd310 *self);
-extern int func_ov004_021bb1d0(Ov004_021bd310 *self);
-
 int func_ov004_021bb6fc(Ov004_021bd310 *self) {
     switch (self->state) {
     case 0:

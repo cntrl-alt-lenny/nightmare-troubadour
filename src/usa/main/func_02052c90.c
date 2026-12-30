@@ -1,14 +1,4 @@
-typedef struct {
-    unsigned char pad000[0xc];
-    int mpStarted;
-    unsigned char pad010[0x17e];
-    unsigned short mpSendSize;
-} WmStatus;
-
-typedef struct {
-    void *unk0;
-    WmStatus *status;
-} WmWork;
+#include "../game/wireless_library.h"
 
 extern void *WMi_GetSystemWork(void);
 extern int WMi_CheckStateEx(int count, ...);

@@ -5,7 +5,7 @@
 #define GAME_OV020_DIALOG_H_
 
 #include "game/types.h"
-#include "game/ov020_rewards.h"
+#include "ov020_rewards.h"
 
 typedef struct {
     int active, highlight, label;

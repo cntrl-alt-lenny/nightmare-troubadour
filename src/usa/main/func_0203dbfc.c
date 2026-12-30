@@ -1,8 +1,6 @@
-typedef struct SndSeqPlayer SndSeqPlayer;
+#include "../game/sound_handle.h"
 
-typedef struct {
-    SndSeqPlayer *player;
-} SndHandle;
+typedef struct SndSeqPlayer SndSeqPlayer;
 
 extern void NNSi_SndPlayerStopSeq(SndSeqPlayer *player, int frames);
 

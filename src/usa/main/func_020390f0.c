@@ -1,10 +1,4 @@
-typedef struct {
-    unsigned int signature;
-    unsigned char pad4[8];
-    unsigned short headerSize;
-    unsigned short blockCount;
-} G3dResFile;
-
+#include "../game/library_objects.h"
 typedef struct {
     unsigned char pad0[6];
     unsigned short unk6;

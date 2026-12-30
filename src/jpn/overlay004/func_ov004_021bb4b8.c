@@ -3,8 +3,6 @@
 
 extern const u32 data_02090450[];
 
-extern int func_ov004_021bb680(Ov004_021bd310 *self, int index);
-
 int func_ov004_021bb4b8(Ov004_021bd310 *self) {
     int i;
     void *object;

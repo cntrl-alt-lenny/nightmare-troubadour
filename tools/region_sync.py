@@ -770,6 +770,7 @@ class Names:
     types: dict[str, str] = field(default_factory=dict)
     weak: set[Key] = field(default_factory=set)         # EUR keys whose only pair is a weak row of the table
     omitted: dict[str, list[str]] = field(default_factory=lambda: defaultdict(list))
+    header_words: set[str] = field(default_factory=set)
 
     def __post_init__(self) -> None:
         for (_module, address), (_there, place) in self.map.items():
@@ -821,7 +822,7 @@ EXTERN_ANYWHERE = re.compile(r"\bextern\b[^;{}]*;")
 SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z`(])")
 
 
-def translate_comment(comment: str, names: Names, module: str) -> str:
+def translate_comment(comment: str, names: Names, module: str, local: Counter | None = None) -> str:
     """Translate the names and addresses in one comment; leave out what would be wrong or stale."""
     def usable(text: str) -> str | None:
         if PROCESS_NOTE.search(text) or REGION_NOTE.search(text):
@@ -833,6 +834,10 @@ def translate_comment(comment: str, names: Names, module: str) -> str:
             w = m[0]
             if w in names.eur.address_of:
                 new = names.name(w)
+            elif w in names.types or w in names.header_words or (local and w in local):
+                # A type or other C identifier follows the spelling in the
+                # translated code, even if it contains an address.
+                return names.types.get(w, w)
             elif HAS_ADDRESS.search(w):
                 where = re.search(r"ov(\d{3})_", w)
                 at = HAS_ADDRESS.search(w)
@@ -978,7 +983,7 @@ def translate(text: str, names: Names, module: str, own_headers: set[str],
                 elif out[-2] and not out[-2][-1].isspace() and not piece[0].isspace():
                     piece = " " + piece
         elif piece[0] == "/":
-            piece = translate_comment(piece, names, module)
+            piece = translate_comment(piece, names, module, count)
         out.append(piece)
     return "".join(out).lstrip("\n"), sorted(unknown)
 
@@ -1639,12 +1644,19 @@ def eur_headers(root: Path) -> list[str]:
     return sorted(p.relative_to(root).as_posix() for f in folders for p in f.rglob("*.h"))
 
 
-def own_game_headers(root: Path, eur: Region) -> set[str]:
-    """The headers of include/game that name EUR addresses, and those that include one of them."""
+def own_game_headers(root: Path, eur: Region, region: str | None = None) -> set[str]:
+    """Headers with EUR symbols or a regional layout, and their transitive consumers."""
     text = {f"game/{p.name}": "".join(PIECES.split(p.read_text(encoding="utf-8"))[::2])
             for p in (root / "include/game").glob("*.h")}
     includes = {n: set(INCLUDE.findall(uncommented((root / "include" / n).read_text(encoding="utf-8")))) for n in text}
     own = {n for n, t in text.items() if any(w in eur.address_of for w in WORD.findall(t))}
+    if region:
+        # Records reached through pointers need not have any named global.
+        # Only an explicit regional header opts in, never an old generated copy.
+        for name in text.keys() - own:
+            path = root / "src" / region / name
+            if path.is_file() and is_own_header(path.read_text(encoding="utf-8")):
+                own.add(name)
     while more := {n for n, inc in includes.items()
                    if n not in own and any(i in own or f"game/{i}" in own for i in inc)}:
         own |= more
@@ -1678,7 +1690,11 @@ def region_headers(root: Path, names: Names, own: set[str]) -> tuple[dict[str, s
     out, bad = {}, []
     region = names.other.name
     objects = proven_objects.load(root, "eur")
-    for path in [*eur_headers(root), *sorted(f"include/{n}" for n in own)]:
+    local = eur_headers(root)
+    for header in [*(root / "include/game").glob("*.h"), *(root / p for p in local)]:
+        code = "".join(PIECES.split(header.read_text(encoding="utf-8"))[::2])
+        names.header_words.update(WORD.findall(code))
+    for path in [*local, *sorted(f"include/{n}" for n in own)]:
         module = re.search(r"ov(\d{3})_[^/]*$", path)
         target = f"src/{region}/" + path.split("/", 1)[1]
         source = byte_pointer_macros((root / path).read_text(encoding="utf-8"), names, objects)
@@ -2096,6 +2112,39 @@ def hold_prototypes(region: Region, headers: dict[str, str], verified: set[str],
     return held, filter_macros(headers, blocked, consumers or {}, private)
 
 
+def library_declarations(text: str) -> str:
+    """Only borrow unconditional declarations or those in a known active branch."""
+    plain = uncommented(text.replace("\\\n", ""))
+    guard = re.match(r"\s*#\s*ifndef\s+(\w+)\s*#\s*define\s+\1\b", plain)
+    active = [True]
+    taken = []
+    lines = []
+    for line in plain.splitlines(keepends=True):
+        directive = re.match(r"\s*#\s*(ifn?def|if|elif|else|endif)\b(.*)", line)
+        if not directive:
+            if active[-1]:
+                lines.append(line)
+            continue
+        kind, expr = directive[1], directive[2].strip()
+        if kind == "endif":
+            active.pop()
+            taken.pop()
+        elif kind == "else":
+            active[-1] = active[-2] and not taken[-1]
+        else:
+            if kind == "elif":
+                active.pop()
+                available = not taken.pop()
+            else:
+                available = True
+            # An unknown condition rules out both arms. Do not guess the
+            # caller's preprocessor environment from a library header.
+            known_guard = kind == "ifndef" and len(active) == 1 and guard and expr == guard[1]
+            active.append(bool(active[-1] and available and (known_guard or expr == "1")))
+            taken.append(not available or expr != "0")
+    return "".join(lines)
+
+
 def library_prototypes(root: Path, names: Names, shared: list[str]) -> dict[str, str]:
     """Regional name -> declaration, for symbols that libs/ declares under a different name.
 
@@ -2103,13 +2152,22 @@ def library_prototypes(root: Path, names: Names, shared: list[str]) -> dict[str,
     prototype and may then make other code.
     """
     out = {}
+    declarations = {}
+
+    def remember(name: str, line: str) -> None:
+        fn = FUNCTION.fullmatch(line.strip())
+        key = signature(fn) if fn else tuple(line.split())
+        if declarations.setdefault(name, key) != key:
+            raise ValueError(f"Conflicting library declarations for {name}: {out[name].strip()} and {line.strip()}")
+        out.setdefault(name, line)
+
     for path in sorted((root / "libs").glob("*/include/**/*.h")):
-        text = path.read_text(encoding="utf-8")
+        text = library_declarations(path.read_text(encoding="utf-8"))
         # A shared header can also own a global record. Only copy a single
         # object of a named type. The caller supplies the type via its includes.
         for m in re.finditer(r"(?m)^[ \t]*extern\s+(\w+)\s+(\w+)\s*;", top_level(text)):
             if m[2] in names.eur.address_of and (new := names.name(m[2])) and new != m[2]:
-                out.setdefault(new, f"extern {m[1]} {new};\n")
+                remember(new, f"extern {m[1]} {new};\n")
         for _start, _end, m in prototype_groups(text):
             body = m[0][len(m["base"]):]
             for a, b in declarator_ranges(body):
@@ -2120,7 +2178,7 @@ def library_prototypes(root: Path, names: Names, shared: list[str]) -> dict[str,
                                   "shared header unchanged")
                 if new and new != f["name"]:
                     line = f[0][:f.start("name")] + new + f[0][f.end("name"):]
-                    out.setdefault(new, (line if line.startswith("extern") else f"extern {line}") + "\n")
+                    remember(new, (line if line.startswith("extern") else f"extern {line}") + "\n")
     return out
 
 
@@ -2297,7 +2355,7 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
     held_files = baselined(root, region)[1]
     file_names = file_renames(renames, held_files)
     names = Names(eur, other, mapping, weak=weak)
-    own = own_game_headers(root, eur)
+    own = own_game_headers(root, eur, region)
     scripts = f"src/{region}/game/sprite_scripts.h"
     if ("game/sprite_scripts.h" in own and (not (root / scripts).exists()
             or not is_own_header((root / scripts).read_text(encoding="utf-8")))):

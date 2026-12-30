@@ -56,17 +56,17 @@ int func_ov020_02260874(int bonus) {
     case 8:
         return Ov020_GetDuelRecord(0x21);
     case 9:
-        return data_ov020_0227ec90[gOv020_DuelInfo.localPlayer & 1].signedValue;
+        return data_ov020_0227ec90[gOv020_DuelInfo.localPlayer & 1].value;
     case 0xa:
-        return data_ov020_0227ec94[gOv020_DuelInfo.localPlayer & 1].signedValue;
+        return data_ov020_0227ec94[gOv020_DuelInfo.localPlayer & 1].value;
     case 0xb:
-        return data_ov020_0227ec8c[(gOv020_DuelInfo.localPlayer ^ 1) & 1].signedValue;
+        return data_ov020_0227ec8c[(gOv020_DuelInfo.localPlayer ^ 1) & 1].value;
     case 0xc:
-        return data_ov020_0227eca0[gOv020_DuelInfo.localPlayer & 1].signedValue;
+        return data_ov020_0227eca0[gOv020_DuelInfo.localPlayer & 1].value;
     case 0xd:
-        return data_ov020_0227ec9c[gOv020_DuelInfo.localPlayer & 1].signedValue;
+        return data_ov020_0227ec9c[gOv020_DuelInfo.localPlayer & 1].value;
     case 0xe:
-        return data_ov020_0227ec98[gOv020_DuelInfo.localPlayer & 1].signedValue;
+        return data_ov020_0227ec98[gOv020_DuelInfo.localPlayer & 1].value;
     case 0xf:
         return Ov020_GetDuelRecord(0x22);
     case 0x10:

@@ -1,14 +1,11 @@
 #include "../game/ov006_shared.h"
 #include "../game/scene2d.h"
 
-typedef unsigned int u32;
-
-extern int func_ov006_021ba854(Ov006_021bb7dc *self, int show);
-extern int func_ov006_021ba7a4(Ov006_021bb7dc *self);
-extern int func_ov006_021ba6b4(Ov006_021bb7dc *self);
-extern int func_ov006_021ba01c(Ov006_021bb7dc *self);
 extern int func_ov006_021b9998(Ov006_021bb7dc *self);
 extern int func_ov006_021b9918(Ov006_021bb7dc *self);
+extern int func_ov006_021ba01c(Ov006_021bb7dc *self);
+
+typedef unsigned int u32;
 
 int func_ov006_021bc094(Ov006_021bb7dc *self) {
     if (self->unkC == 0x3c) {

@@ -16,16 +16,11 @@ typedef struct Ov020BoardMarkers {
     int previewTicks, missedTouch, tick, opponentWait;
     u32 selectable[2];          /* low half for areas, high half for visible hand cards */
     Ov020Cursor cursor, requested, previous;
-    char unk596[0xa];
-    int unk5A0, unk5A4;
-    char pad5A8[0xc];
-    int markCount, unk5b8, unk5bc, markFade;
-    union {
-        Ov020BoardLocation links[16];
-        struct { int unk5C4, unk5C8, unk5CC; };
-    };
+    Ov020BoardWord marks[5];   /* 0x596 */
+    int markCount, markFade;
+    Ov020BoardLocation links[16]; /* 0x5a8 */
     int linkCount, linkTimer;   /* positive on addition, negative on resolution */
-    char unk5ec[0x30];
+    char unk5d0[0x68];
 } Ov020BoardMarkers;
 
 int Ov020_GetBoardCursorAlpha(Ov020BoardMarkers *self);
@@ -34,5 +29,7 @@ void Ov020_SetBoardCursor(struct Ov020BoardMarkers *board, int player, int area,
 void Ov020_ShowBoardCardBriefly(Ov020BoardMarkers *board, int player, int area, int index);
 
 int func_ov020_0226525c(Ov020BoardMarkers *unused);
+
+void func_ov020_02265984(Ov020BoardMarkers *self, int player, int area, int index, int fusion);
 
 #endif /* GAME_OV020_MARKERS_H_ */

@@ -1,9 +1,8 @@
 #include "../game/main_shared.h"
 #include "../game/ov016_shared.h"
 #include "../game/save.h"
-#include "game/card_files.h"
+#include "../game/card_files.h"
 
-extern void func_02027cc8(CardFiles *arg0);
 extern void func_02027ba0(int arg0);
 extern void func_02026a6c(UnkStruct_021ab294 *arg0);
 extern void func_020269ac(int arg0);

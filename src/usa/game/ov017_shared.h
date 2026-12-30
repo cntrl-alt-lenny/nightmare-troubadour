@@ -1,13 +1,16 @@
+/* region_sync: this region's own header
+ * The extra language sprites are absent. Buttons start at 0xa8
+ * and the following fields are 0x70 earlier. Type and member names keep EUR suffixes. */
 /* Records of overlay 17 that several functions share. They hold the members that a function is known to
  * use; members whose use is not known are named by their offset. */
 #ifndef GAME_OV017_SHARED_H_
 #define GAME_OV017_SHARED_H_
 
 #include "game/types.h"
-#include "../game/main_shared.h"
-#include "../game/ov000_core.h"
-#include "../game/scene2d.h"
-#include "../game/ov000_curve.h"
+#include "main_shared.h"
+#include "ov000_core.h"
+#include "scene2d.h"
+#include "ov000_curve.h"
 #include "game/sprite_palette.h"
 
 typedef struct Ov017ImageProxy {
@@ -28,19 +31,6 @@ typedef struct Ov017_02260770 {
     struct AnimationBank *unk70[2];
     CellBank *unk78[2];
     CellAnimation *unk80[5], *unk94[5];
-    struct AnimationBank *unka8[2];
-    CellBank *unkb0[2];
-    union {
-        struct {
-            CellAnimation *unkb8[10], *unke0[10];
-            void *unk108[2];
-        };
-        struct {
-            u8 padB8[4];
-            CellAnimation *unkbc[2][10];
-        };
-    };
-    void *unk110[2];
     Ov000Button unk118[5];
     CellAnimation *unk17c[6];
     u8 pad194[0x78];
@@ -65,7 +55,7 @@ typedef struct Ov017_02260770 {
     u32 unk47c_17 : 8;
     u32 unk47c_25 : 7;
     u8 unk480;
-} Ov017_02260770;                   /* 0x484 bytes */
+} Ov017_02260770;                   /* 0x414 bytes */
 
 extern Ov017_02260770 data_ov017_022774b0;
 

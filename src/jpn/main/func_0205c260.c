@@ -1,12 +1,5 @@
+#include "../game/base_ten.h"
 typedef unsigned char u8;
-
-typedef struct {
-    char sign;
-    char pad1;
-    short power10;
-    u8 used;
-    u8 digits[32];
-} BaseTen;
 
 /* Whether `left` is smaller than `right` in magnitude; the signs are not compared. */
 int func_0205c260(const BaseTen *left, const BaseTen *right) {
@@ -15,10 +8,10 @@ int func_0205c260(const BaseTen *left, const BaseTen *right) {
     int leftUsed;
     int rightUsed;
 
-    if (left->digits[0] == 0) {
-        return right->digits[0] != 0;
+    if (left->digitBytes[0] == 0) {
+        return right->digitBytes[0] != 0;
     }
-    if (right->digits[0] == 0) {
+    if (right->digitBytes[0] == 0) {
         return 0;
     }
     if (left->power10 == right->power10) {
@@ -30,8 +23,8 @@ int func_0205c260(const BaseTen *left, const BaseTen *right) {
             shared = rightUsed;
         }
         for (; i < shared; i++) {
-            u8 rightDigit = right->digits[i];
-            u8 leftDigit = left->digits[i];
+            u8 rightDigit = right->digitBytes[i];
+            u8 leftDigit = left->digitBytes[i];
 
             if (leftDigit < rightDigit) {
                 return 1;
@@ -42,7 +35,7 @@ int func_0205c260(const BaseTen *left, const BaseTen *right) {
         }
         if (shared == leftUsed && i < rightUsed) {
             do {
-                if (right->digits[i] != 0) {
+                if (right->digitBytes[i] != 0) {
                     return 1;
                 }
                 i++;

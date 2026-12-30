@@ -9,7 +9,7 @@
 typedef void (*IrqCallback)(void *arg);
 
 /* The initial handlers take no argument. OS_SetIrqFunction also accepts callbacks. */
-typedef void (*DtcmIrqHandler)();
+typedef void (*DtcmIrqHandler)(void);
 enum { IRQ_HANDLER_COUNT = 22 };
 extern DtcmIrqHandler OSi_IrqCallbackTable[IRQ_HANDLER_COUNT];
 

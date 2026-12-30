@@ -14,6 +14,7 @@ static inline int FindSlot(Ov015_0226b854 *table, int id) {
 }
 
 int func_ov015_02279a84(int id) {
+    /* A record symbol changes the loads of the table address here. */
     Ov015_0226b854 *table = Ov015_GetTextTable();
     char *ids = table->unk24;
     int slot = FindSlot(table, -1);

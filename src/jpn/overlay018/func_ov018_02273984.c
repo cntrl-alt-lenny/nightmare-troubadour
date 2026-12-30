@@ -5,20 +5,13 @@
 #include <nitro/gx_load.h>
 #include "../game/graphics_file.h"
 #include "../game/scene2d.h"
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include "game/animation_bank.h"
 
 typedef struct CellAnimation CellAnimation;
 
 typedef struct {
-    const char *unk0;
-    const char *unk4;
-    const char *unk8;
-    const char *unkc;
-} FileNames;
-
-typedef struct {
-    FileNames unk0[3];
+    SpriteFiles unk0[3];
 } FileNameTable;
 
 extern const FileNameTable data_ov018_02275010;
@@ -39,11 +32,10 @@ extern CardFiles data_ov018_022751b0;
 extern void Layer_SetSpriteMapping(int layer, int mapping);
 extern void func_0201c108(void);
 extern void func_ov018_02273e64(AnimationBank **bank, CellBank **cellBank, CellAnimation **animations, int imageOffset,
-    int paletteOffset, int engine, FileNames *names, int format);
+    int paletteOffset, int engine, SpriteFiles *names, int format);
 extern void *func_02006c8c(const char *path, int mode);
 extern int func_0201b59c(GraphicsFile *file);
 extern void func_02006c64(void *arg0);
-extern void func_02027cc8(CardFiles *arg0);
 extern void func_02026de4(int arg0);
 extern void func_02005b14(int arg);
 extern void func_02007458(void *arg0, int arg1);

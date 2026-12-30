@@ -1,13 +1,8 @@
+#include "../game/ov020_markers.h"
 #include "../game/scene2d.h"
 #include "../game/background_load.h"
 
 extern struct SoundEntry *func_0202d528(int sound, int slot, int value, int flags);
-
-typedef struct {
-    char pad0[0x5c8];
-    int linkCount;
-    int linkTimer;
-} Ov020BoardMarkers;
 
 extern const char data_ov020_0227c8bc[];
 extern void *func_02006c8c(const char *path, int mode);

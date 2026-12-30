@@ -1,18 +1,4 @@
-typedef struct {
-    unsigned char pad000[0xc];
-    int mpStarted;
-    unsigned char pad010[0xe4];
-    unsigned short maxChildren;
-    unsigned char pad0f6[0x8e];
-    unsigned short isChild;
-    unsigned char pad186[0xa];
-    unsigned short mpReceiveSize;
-} WmStatus;
-
-typedef struct {
-    void *unk0;
-    WmStatus *status;
-} WmWork;
+#include "../game/wireless_library.h"
 
 extern void *WMi_GetSystemWork(void);
 extern int WMi_CheckStateEx(int count, ...);
@@ -30,8 +16,8 @@ int func_02052b64(void) {
     if (work->status->mpStarted == 1) {
         return 0;
     }
-    DC_InvalidateRange(&work->status->isChild, sizeof(work->status->isChild));
-    isParent = (work->status->isChild == 0);
+    DC_InvalidateRange(&work->status->ownAid, sizeof(work->status->ownAid));
+    isParent = (work->status->ownAid == 0);
     DC_InvalidateRange(&work->status->mpReceiveSize, sizeof(work->status->mpReceiveSize));
     packetSize = work->status->mpReceiveSize;
     if (isParent != 1) {

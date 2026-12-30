@@ -1,11 +1,10 @@
+#include "../game/sprite_load.h"
 #include <nnsys/g2d_load.h>
 #include <nnsys/fnd_heap.h>
-#include "game/animation_bank.h"
 #include "../game/library_objects.h"
 #include "../game/main_shared.h"
 #include "../game/ov017_shared.h"
 #include "game/picture_data.h"
-#include "../game/scene2d.h"
 #include "game/sprite_palette.h"
 
 extern const char data_ov017_022773e0[];
@@ -14,11 +13,7 @@ extern const char data_ov017_02277410[];
 extern const char data_ov017_02277428[];
 
 extern void func_020341fc(SpritePaletteLocation *proxy);
-extern void *func_0201bdb8(G2dCellBank **out, const char *path);
-extern void *func_0201bd54(AnimationBank **out, const char *path);
 extern CellAnimation *func_0201be2c(int arg0);
-extern void *func_0201bcf0(void **out, const char *path);
-extern void *func_0201bc8c(void **out, const char *path);
 extern void func_0201bbac(SpritePalette *palette, int offset, int engine,
     SpritePaletteLocation *location, int size);
 extern void func_02007244(void *p);

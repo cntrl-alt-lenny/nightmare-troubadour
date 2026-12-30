@@ -1,26 +1,6 @@
+#include "game/animation_bank.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct G2dAnimFrame {
-    void *content;
-    u32 unk4;
-} G2dAnimFrame;
-
-typedef struct G2dAnimSequence {
-    u16 frameCount;
-    u16 unk2;
-    u32 unk4;
-    u32 unk8;
-    G2dAnimFrame *frames;
-} G2dAnimSequence;
-
-typedef struct AnimationBank {
-    u16 count;
-    u16 unk2;
-    G2dAnimSequence *sequences;
-    G2dAnimFrame *frames;
-    void *contents;
-} AnimationBank;
 
 /* Turns the offsets of a loaded animation bank into pointers. */
 void NNS_G2dUnpackNAN(AnimationBank *file) {

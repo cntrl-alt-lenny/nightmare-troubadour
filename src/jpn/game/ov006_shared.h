@@ -96,4 +96,49 @@ extern int func_ov006_021bacdc(Ov006_021bb7dc *self);
 extern int func_ov006_021babf0(void *self, Ov006_021bd748 *node, Ov006_021bd748 *added, int depth);
 extern Ov006_021bd748 *func_ov006_021bac7c(Ov006_021bb7dc *unusedMenu);
 
+extern int func_ov006_021ba4a0(Ov006_021bb7dc *self);
+extern int func_ov006_021ba590(Ov006_021bb7dc *unused);
+extern int func_ov006_021bc7c8(Ov006_021c03f4 *self);
+extern int func_ov006_021bcd04(Ov006_021c03f4 *self);
+
+
+extern int func_ov006_021bcad4(Ov006_021c03f4 *self);
+
+extern int func_ov006_021bc360(Ov006_021bb7dc *self);
+
+extern int func_ov006_021bcccc(Ov006_021c03f4 *self);
+
+extern int func_ov006_021bc3b8(Ov006_021bb7dc *self);
+
+extern int func_ov006_021ba6a8(Ov006_021bb7dc *self, Ov006_021bd748 *node, int store, int depth);
+
+extern int func_ov006_021ba754(Ov006_021bb7dc *self, int arg);
+
+
+extern int func_ov006_021ba790(Ov006_021bb7dc *self);
+
+
+
+
+extern int func_ov006_021ba954(Ov006_021bb7dc *self);
+
+
+extern int func_ov006_021bb10c(Ov006_021bb7dc *self, int arg1);
+
+extern int func_ov006_021ba640(Ov006_021bb7dc *arg0, int show);
+
+
+extern int func_ov006_021bbe80(Ov006_021bb7dc *self);
+
+
+
+
+extern int func_ov006_021bb418(Ov006_021bb7dc *self);
+
+extern int func_ov006_021bc9bc(Ov006_021c03f4 *self);
+
+extern int func_ov006_021bc864(Ov006_021c03f4 *self, int show);
+
+extern int func_ov006_021bc8c8(Ov006_021c03f4 *self);
+
 #endif /* GAME_OV006_SHARED_H_ */

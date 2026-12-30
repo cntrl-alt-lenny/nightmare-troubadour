@@ -7,8 +7,7 @@ extern int data_ov020_0227b414[2];
 extern int data_ov020_0227b40c[2];
 extern Ov020Point data_ov020_0227b424[2];
 
-/* The base position uses an output pointer. Returning a point adds a copy in the area 10 call. */
-void Ov020_GetPileBasePosition(Ov020Point *out, int player, int area) {
+Ov020Point Ov020_GetPileBasePosition(int player, int area) {
     Ov020Point p;
 
     switch (area) {
@@ -41,5 +40,5 @@ void Ov020_GetPileBasePosition(Ov020Point *out, int player, int area) {
     if (gSave.unk4_3) {
         p.x -= 48;
     }
-    *out = p;
+    return p;
 }

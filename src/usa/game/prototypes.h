@@ -72,8 +72,6 @@ struct VramBlock;
 
 extern void FS_Init(u32);
 struct FsOverlayInfo;
-struct Mtx22;
-extern void G2x_SetBGyAffine_(volatile u32 *reg, const struct Mtx22 *, fx32, fx32, fx32, fx32);
 struct ListNode;
 extern int List_Unlink(struct ListNode *node);
 extern void MTX_ScaleApply43(const struct MtxFx43 *src, struct MtxFx43 *dst, fx32 x, fx32 y,

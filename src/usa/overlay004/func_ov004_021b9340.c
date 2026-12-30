@@ -1,16 +1,14 @@
 #include "../game/ov004_shared.h"
 #include "../game/ov000_core.h"
 
+extern int func_ov004_021badb8(Ov004_021bb7d0 *self);
+
 extern u32 data_02067044;
 extern u32 data_02092594;
 
-extern int func_ov004_021badb8(Ov004_021bb7d0 *self);
-extern int func_ov004_021bb8dc(Ov004_021bd310 *self);
-extern int func_ov004_021bba44(Ov004_021bedd4 *self);
 extern void func_0200b150(void);
 extern int func_ov004_021badb0(void *self);
 extern int func_ov004_021bb8d4(void *self);
-extern int func_ov004_021bba14(Ov004_021bedd4 *self);
 extern void func_0200ad3c(void);
 
 int func_ov004_021b9340(void) {

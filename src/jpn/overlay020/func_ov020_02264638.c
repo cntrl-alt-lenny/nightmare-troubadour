@@ -24,7 +24,7 @@ extern OamManager gOv020_BoardOamManager;
 static inline void getPoint(Ov020Point *result, Ov020Board *board, int player, int area, int index) {
     Ov020Point point;
 
-    func_ov020_0226669c(&point, &board->entries, player, area, index);
+    point = func_ov020_0226669c(&board->entries, player, area, index);
     *result = point;
 }
 

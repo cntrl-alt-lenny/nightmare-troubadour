@@ -1,4 +1,4 @@
-#include "game/card_files.h"
+#include "../game/card_files.h"
 
 extern CardFiles data_02184b5c;
 

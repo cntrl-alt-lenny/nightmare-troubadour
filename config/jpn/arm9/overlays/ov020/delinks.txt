@@ -6513,7 +6513,7 @@ src/jpn/overlay020/Ov020_ListCardsForSkullLair.c:
     complete
     .text start:0x02223e3c end:0x02223ed0
 
-src/jpn/overlay020/Ov020_ListGraveFusionMaterials.c:
+src/jpn/overlay020/Ov020_ListGraveCardsWithMoveMark2.c:
     complete
     .text start:0x02223ed0 end:0x02223f60
 
@@ -8261,7 +8261,7 @@ src/jpn/overlay020/Ov020_AiRepliesWithGraverobber.c:
     complete
     .text start:0x02248ebc end:0x02248f1c
 
-src/jpn/overlay020/Ov020_AiShouldRemoveOpposingBackRow.c:
+src/jpn/overlay020/Ov020_AiIsOpposingEffectIcon2To4.c:
     complete
     .text start:0x02248f1c end:0x02248fa0
 

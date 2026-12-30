@@ -1,10 +1,4 @@
-typedef struct {
-    char pad0[0x34];
-    void (*unk34)(unsigned short *);
-} Struct_ov002_0225edb4;
-
-extern Struct_ov002_0225edb4 data_ov002_02275dd4[];
-
+#include "../game/ov002_shared.h"
 extern void func_ov000_021b6a74(int, int, int);
 extern void func_ov000_021b6524(int, int, int);
 extern void func_ov000_021b6570(int, int, int);

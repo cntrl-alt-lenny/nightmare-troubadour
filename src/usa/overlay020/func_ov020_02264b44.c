@@ -20,7 +20,7 @@ void func_ov020_02264b44(void *board) {
     for (player = 0; player < 2; player++) {
         for (slot = 0; slot < 10; slot++) {
             if (Ov020_IsZoneUsable(player, slot) == 0) {
-                func_ov020_02266930(&out, board, player, slot, 0);
+                out = func_ov020_02266930(board, player, slot, 0);
                 pos = out;
                 sprite.attr01 = (sprite.attr01 & 0xfe00ff00) | ((pos.y - 0x10) & 0xff) |
                         (((pos.x - 0x10) & 0x1ff) << 16);

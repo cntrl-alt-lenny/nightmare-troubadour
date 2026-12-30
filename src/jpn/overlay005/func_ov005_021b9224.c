@@ -1,8 +1,6 @@
 #include "../game/ov005_shared.h"
 
 extern int func_ov005_021bbc54(void **handle);
-extern int func_ov005_021bce64(Ov005_021c0a94 *self);
-extern int func_ov005_021bdd78(Ov005_021c0ef4 *handle);
 extern int func_0201f0dc(void);
 extern void func_020268e0(void);
 extern void func_02026d34(void);

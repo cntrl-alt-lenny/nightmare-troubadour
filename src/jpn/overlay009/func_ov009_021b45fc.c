@@ -1,8 +1,7 @@
 #include "../game/ov009_shared.h"
 #include "../game/script_player.h"
 
-extern int func_ov009_021b45bc(Ov009_021b6954 *holder);
-extern int func_ov009_021b450c(Ov009_021b6954 *holder);
+extern int func_ov009_021b450c(Ov009_021b6954 *self);
 
 int func_ov009_021b45fc(Ov009_021b6954 *holder) {
     Script_GetSharedValue(0);

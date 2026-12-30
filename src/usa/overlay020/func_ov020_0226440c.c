@@ -34,21 +34,21 @@ void func_ov020_0226440c(Ov020BoardView *board) {
     arrow.attr01 = 0x80002000;
     arrow.attr2 = 0x14d0;
     if (board->unk5D0 >= 3) {
-        func_ov020_02266930(&p1, &board->entries, board->unk5D8, board->unk5DC, 0);
+        p1 = func_ov020_02266930(&board->entries, board->unk5D8, board->unk5DC, 0);
         start = p1;
         if (board->unk5D0 == 3) {
             if (func_ov020_0226525c(&board->markers) != 0 && Touch_IsHeld() != 0) {
                 Touch_GetPoint(&end.x, &end.y);
             } else {
-                func_ov020_02266930(&p2, &board->entries, board->unk590.location.player, board->unk590.location.area,
+                p2 = func_ov020_02266930(&board->entries, board->unk590.location.player, board->unk590.location.area,
                         board->unk590.location.index);
                 end = p2;
             }
         } else if (board->unk5E4 > 4) {
-            func_ov020_02266930(&p3, &board->entries, board->unk5E0, 7, 0);
+            p3 = func_ov020_02266930(&board->entries, board->unk5E0, 7, 0);
             end = p3;
         } else {
-            func_ov020_02266930(&p4, &board->entries, board->unk5E0, board->unk5E4, 0);
+            p4 = func_ov020_02266930(&board->entries, board->unk5E0, board->unk5E4, 0);
             end = p4;
         }
         angle = -FX_Atan2Idx(start.x - end.x, start.y - end.y) & 0xffff;
@@ -94,7 +94,7 @@ void func_ov020_0226440c(Ov020BoardView *board) {
         if (func_ov020_021c018c(board->unk5D8, slot, 1) == 0) {
             continue;
         }
-        func_ov020_02266930(&p5, &board->entries, board->unk5D8, slot, 0);
+        p5 = func_ov020_02266930(&board->entries, board->unk5D8, slot, 0);
         pos = p5;
         arrow.attr01 = (arrow.attr01 & 0xfe00ff00) | ((pos.y - 16) & 0xff) |
                 (((pos.x - 16) & 0x1ff) << 16);

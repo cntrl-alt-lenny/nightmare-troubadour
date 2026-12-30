@@ -15,8 +15,8 @@ void func_02013ae4(Main_020192dc *a) {
     a->unkc = 0;
     a->unk10_8 = 0;
     a->unk0 = 0;
-    a->unk18_2 = 31;
-    a->unk18_7 = 31;
+    a->unk18_2 = -1;
+    a->unk18_7 = -1;
     func_02014000(a);
     if (a->unk10_8 != 0) {
         return;

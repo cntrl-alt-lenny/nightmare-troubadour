@@ -1,5 +1,6 @@
 #include "../game/ov000_shared.h"
 
+/* Each four-byte entry starts with an ID. The shared Ov015Entry starts with a draw callback. */
 typedef struct {
     u8 unk0;
     u8 pad1[3];

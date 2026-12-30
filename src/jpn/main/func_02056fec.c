@@ -1,7 +1,4 @@
-typedef struct {
-    const unsigned char *cursor;
-    int atEnd;
-} StringSource;
+#include "../game/string_source.h"
 
 int func_02056fec(void *context, int ch, int action) {
     StringSource *source = (StringSource *)context;

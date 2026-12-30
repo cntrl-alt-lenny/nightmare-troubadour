@@ -1,10 +1,8 @@
-#include "game/card_files.h"
+#include "../game/card_files.h"
 #include <nitro/mi.h>
 #include "../game/ov000_shared.h"
 #include "../game/save.h"
 
-extern CardFiles *func_0201992c(void);
-extern void func_02027d10(CardFiles *files);
 extern void func_02026e2c(int unusedLanguage);
 extern void func_ov000_021bef0c(int size);
 extern int func_ov000_021bf0e4(void);

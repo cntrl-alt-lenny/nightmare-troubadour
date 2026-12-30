@@ -1,16 +1,11 @@
+#include "../game/script_objects.h"
+
 typedef unsigned short u16;
 
 #define REG_WININ (*(volatile u16 *)0x04000048)
 #define REG_WINOUT (*(volatile u16 *)0x0400004a)
 #define REG_DB_WININ (*(volatile u16 *)0x04001048)
 #define REG_DB_WINOUT (*(volatile u16 *)0x0400104a)
-
-typedef struct {
-    char pad0[0xdc];
-    short window;
-    u16 windowInside;
-    u16 windowOutside;
-} ScriptEffect;
 
 int Script_SetWindowMasks(ScriptEffect *effect) {
     switch (effect->window) {

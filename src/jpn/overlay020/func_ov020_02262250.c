@@ -1,3 +1,4 @@
+#include <nitro/matrix_types.h>
 #include "../game/scene2d.h"
 #include "../game/sprite_cell.h"
 #include "../game/ov020_view.h"
@@ -7,17 +8,11 @@
 #include "../game/ov020_oam.h"
 #include "../game/save.h"
 
-struct Mtx22 {
-    int m[4];
-};
-
 extern u32 data_ov020_022804dc[];
 extern const char data_ov020_0227c784[];
 
 extern void G2x_SetBlendAlpha_(volatile unsigned short *reg, int planes1, int planes2, int weight1, int weight2);
 extern void func_02041420(int *matrix, int x, int y);
-extern void G2x_SetBGyAffine_(volatile unsigned int *reg, const struct Mtx22 *mtx, int centerX, int centerY,
-                       s32 scrollX, s32 scrollY);
 extern int OS_SPrintf(char *dst, const char *format, ...);
 extern void *func_02006c8c(const char *path, int mode);
 extern void func_02006c64(void *arg0);

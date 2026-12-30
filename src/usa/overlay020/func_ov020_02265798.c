@@ -1,15 +1,9 @@
+#include "../game/ov020_markers.h"
 #include "../game/scene2d.h"
 #include "../game/ov020_board.h"
 #include "../game/background_load.h"
 
 extern struct SoundEntry *func_0202d568(int sound, int slot, int value, int flags);
-
-typedef struct {
-    char pad0[0x5a8];
-    Ov020BoardLocation links[16];
-    int linkCount;
-    int unk5cc;
-} Ov020BoardMarkers;
 
 extern const char data_ov020_0227cb5c[];
 extern void *func_02006cbc(const char *path, int mode);
@@ -30,7 +24,7 @@ void func_ov020_02265798(Ov020BoardMarkers *self, int player, int area, int link
     location.faceUp = 0;
     location.battlePosition = 0;
     self->links[self->linkCount++] = location;
-    self->unk5cc = 16;
+    self->linkTimer = 16;
     file = func_02006cbc(data_ov020_0227cb5c, 4);
     func_0201b948(&load);
     load.file = file;

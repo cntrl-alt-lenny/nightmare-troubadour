@@ -2,9 +2,6 @@
 
 extern int func_ov005_021bcaa8(Ov005_021c0a94 *arg0);
 
-extern int func_ov005_021bc98c(Ov005_021c0a94 *self);
-extern int func_ov005_021bc8e0(Ov005_021c0a94 *self);
-
 int func_ov005_021bcd8c(Ov005_021c0a94 *self) {
     switch (self->unk4) {
     case 0:

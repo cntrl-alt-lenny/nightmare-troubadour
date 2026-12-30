@@ -29,7 +29,7 @@ int func_ov010_021bc738(Ov010_021bea8c *view) {
     int id;
 
     object = Script_FindObject(view->script, 3, 2);
-    /* The two views use the six signed coordinates at 0x06..0x11 in Main_0206b4a0. */
+    /* The two views use the six signed coordinates at 0x06..0x11 in Main_0206c0e0. */
     monster = (Unk_0206c0e0 *)func_ov010_021bc6e8(view, view->card);
     if (monster && view->timer >= 15) {
         ScriptObject_SetValue(object, 15, monster->unk2);

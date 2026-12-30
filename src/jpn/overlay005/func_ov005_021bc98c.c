@@ -1,11 +1,12 @@
 #include "../game/ov005_shared.h"
 #include "../game/script_player.h"
 
+extern int func_ov005_021bc6cc(Ov005_021c0a94 *arg0);
+
 extern int data_ov005_021be6b0[];
 extern const char data_ov005_021be458[];
 extern int func_020272d8(int cardId);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern int func_ov005_021bc6cc(Ov005_021c0a94 *arg0);
 
 int func_ov005_021bc98c(Ov005_021c0a94 *self) {
     void *object;

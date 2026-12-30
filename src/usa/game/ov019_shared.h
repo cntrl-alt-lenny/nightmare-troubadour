@@ -1,12 +1,15 @@
+/* region_sync: this region's own header
+ * Only the sprite group at 0x50 remains. The model starts at
+ * 0xf8 and keeps its EUR member name unk190. */
 /* Records of overlay 19 that several functions share. They hold the members that a function is known to
  * use; members whose use is not known are named by their offset. */
 #ifndef GAME_OV019_SHARED_H_
 #define GAME_OV019_SHARED_H_
 
 #include "game/types.h"
-#include "../game/library_objects.h"
-#include "../game/ov000_shared.h"
-#include "../game/scene2d.h"
+#include "library_objects.h"
+#include "ov000_shared.h"
+#include "scene2d.h"
 
 typedef struct Ov019_0225fb00 {
     void *unk0;
@@ -35,8 +38,7 @@ typedef struct {
     char pad0[0x3c];
     int unk3C, unk40, unk44, unk48, unk4C;
     Ov019_0225fd68 unk50;
-    Ov019_0225fd68 unkE8;
-    char pad180[0x10];
+    char padE8[0x10];
     Ov019_0225fb00 unk190;
 } Ov019_0225ff24;
 
