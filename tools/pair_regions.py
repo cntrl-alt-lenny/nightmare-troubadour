@@ -1,21 +1,31 @@
 #!/usr/bin/env python3
 """pair_regions.py: which function and data object in USA and JPN is which European one.
 
-    python tools/pair_regions.py            # writes config/pairs.tsv
+    python tools/pair_regions.py            # writes config/pairs.tsv, then checks it
     python tools/pair_regions.py --check    # exit 1 when config/pairs.tsv is out of date
+    python tools/pair_regions.py --audit    # only recount the votes and list every contradiction
 
-Reads extract/<region> (bytes) and config/<region> (names, sizes, references). Every function is turned
-into words with calls and addresses masked. Functions pair by order inside their module (equal code
-first, then the most alike between two equal neighbours). What sits at the same place in two paired
-functions pairs too: that finds the data objects and corrects functions whose code is not unique.
+Writing and --audit exit 1 when a contradiction touches a `proven` row.
 
-Columns: name module kind addr size, then per region (usa, jpn) name addr size state. States:
-  same    the same words once calls and addresses are masked, and every reference reaches the pair
-          of what the European one reaches
-  refs    the same words, but at least one reference reaches something else (or something unpaired)
-  differs paired, but the code or data differs
-  -       no counterpart
+Reads extract/<region> (bytes) and config/<region> (names, sizes, references). Functions pair first by
+order inside their module and by likeness. Then what two paired objects reach at the same place votes:
+in identical code the place is the exact offset, elsewhere the instruction that loads or calls. Every
+round counts all votes before it decides, and data pairs are decided anew each time.
+
+Columns: name module kind addr size, then per region (usa, jpn) name addr size state conf. States:
+  same    identical once calls and addresses are masked, and every reference reaches the pair of what
+          the European one reaches; data and bss also need an agreeing reference to them
+          (bss has no bytes: the same size)
+  bytes   data that occurs once on both sides, but nothing paired refers to it
+  refs    identical words, but a reference reaches something else, or something without a pair
+  differs paired, but the code, data or size differs
   only    (first name `-`) no European counterpart; USA and JPN on one row are each other's pair
+  -       no counterpart
+Confidence (take only `proven` rows for automatic work):
+  proven  `same`, and the identity follows from code or data that occurs once on both sides, or from
+          exact offsets in pairs proven that way; nothing votes against it
+  callers what reaches it, or what it reaches, supports the pair, with at most one vote in four against
+  weak    order or likeness only, or the votes disagree
 For data and bss `-` and `only` mean that no paired code or data leads there: a counterpart may still exist.
 """
 from __future__ import annotations
@@ -33,8 +43,9 @@ from typing import NamedTuple
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "config" / "pairs.tsv"
 OTHERS = ("usa", "jpn")
-HEAD = ["eur", "module", "kind", "addr", "size", *(f"{r}_{c}" for r in OTHERS for c in ("name", "addr", "size", "state"))]
+HEAD = ["eur", "module", "kind", "addr", "size", *(f"{r}_{c}" for r in OTHERS for c in ("name", "addr", "size", "state", "conf"))]
 Key = tuple[str, int]  # module, address
+BIOS_END = 0x02000800
 
 
 class Sym(NamedTuple):
@@ -79,6 +90,8 @@ class Region:
                     mods = tuple(f"ov{int(x):03d}" for x in o[1].split(",")) if o else (m[5],)
                     self.refs[mod, int(m[1], 16)] = Ref(m[2], int(m[3], 16) + int(m[4] or "0", 16), mods)
         self.starts = {mod: [s.addr for s in ss] for mod, ss in self.syms.items()}
+        self._masked: dict[Key, tuple] = {}
+        self._items: dict[Key, list] = {}
         self.froms = {mod: sorted(a for m, a in self.refs if m == mod) for mod in self.image}
 
     def _symbols(self, mod: str, d: Path) -> None:
@@ -117,12 +130,18 @@ class Region:
         for mod in ref.modules:
             st = self.starts.get(mod)
             i = bisect.bisect_right(st, ref.to) - 1 if st else -1
-            if i >= 0 and ref.to - st[i] <= max(self.syms[mod][i].size, 0):
+            if i >= 0 and ref.to - st[i] < max(self.syms[mod][i].size, 1):
                 out.append((self.syms[mod][i], ref.to - st[i]))
         return out
 
     def masked(self, s: Sym) -> tuple:
         """The words of a symbol, with every reference replaced by its kind."""
+        key = (s.module, s.addr)
+        if key not in self._masked:
+            self._masked[key] = self._mask(s)
+        return self._masked[key]
+
+    def _mask(self, s: Sym) -> tuple:
         code, refs = self.bytes(s), dict(self.refs_in(s))
         if s.thumb or s.kind != "function":
             b = bytearray(code)
@@ -132,13 +151,60 @@ class Region:
         return tuple(("ref", w >> 24 if w >> 25 & 7 == 5 else 0) if 4 * i in refs else w
                      for i, w in enumerate(struct.unpack(f"<{len(code) // 4}I", code[:len(code) // 4 * 4])))
 
-    def loose(self, s: Sym) -> list:
-        """Like masked, with branch distances and literal offsets masked as well: for likeness."""
-        if s.thumb:
-            c = self.bytes(s)
-            return [c[i:i + 2] for i in range(0, len(c), 2)]
-        return [w if isinstance(w, tuple) else w & 0xFF000000 if w >> 25 & 7 == 5
-                else w & 0xFFFFF000 if w & 0x0F7F0000 == 0x051F0000 else w for w in self.masked(s)]
+    def items(self, s: Sym) -> list[tuple]:
+        """(token, the same without the choice of saved registers, reference or None) per instruction. A literal belongs to the instruction that loads it:
+        the constant pool itself is left out, for its order and place say nothing about which is which."""
+        key = (s.module, s.addr)
+        if key not in self._items:
+            self._items[key] = instructions(self.bytes(s), dict(self.refs_in(s)), s.thumb)
+        return self._items[key]
+
+
+def shape(w: int) -> int:
+    """An instruction without the choice among r4 to r11 (all read as r4 here), which a small change in a
+    function reshuffles. Argument registers stay: they tell the arguments of a call apart."""
+    kind = w >> 25 & 7
+    if kind == 5:
+        return w & 0xFF000000  # a branch, without its distance
+    if kind == 4:
+        return w & 0xFFFFF00F if w >> 16 & 15 == 13 else w & 0xFFF0F00F  # register lists
+    if kind > 5:
+        return w
+    fields = [16, 12]
+    if kind in (0, 3):  # the second operand is a register, perhaps shifted by another
+        fields += [0] if kind == 3 or w >> 4 & 0xF not in (0xB, 0xD, 0xF) or not w >> 22 & 1 else []
+        if kind == 0 and w >> 4 & 1:
+            fields += [8] if w >> 7 & 1 == 0 or w >> 4 & 0xF == 9 else []
+    for f in fields:
+        if 4 <= w >> f & 15 <= 11:
+            w = w & ~(15 << f) | 4 << f
+    return w
+
+
+def instructions(code: bytes, refs: dict[int, Ref], thumb: bool = False) -> list[tuple]:
+    if thumb:
+        return [(code[i:i + 2], code[i:i + 2], refs.get(i)) for i in range(0, len(code), 2)]
+    words = struct.unpack(f"<{len(code) // 4}I", code[:len(code) // 4 * 4])
+    pool = {}
+    for i, w in enumerate(words):
+        if w & 0x0F7F0000 == 0x051F0000 and i not in pool.values():  # ldr rX, [pc, #n]
+            to = i + 2 + ((w & 0xFFF) // 4 if w >> 23 & 1 else -((w & 0xFFF) // 4))
+            if 0 <= to < len(words):
+                pool[i] = to
+    skip, out = set(pool.values()), []
+    for i, w in enumerate(words):
+        if i in skip:
+            continue
+        ref = refs.get(4 * i)
+        if i in pool:
+            ref = refs.get(4 * pool[i])
+            value = "ref" if ref else words[pool[i]]
+            out.append(((w & 0xF000, value), (shape(w) & 0xF000, value), ref))
+        elif ref:
+            out.append((("ref", w >> 24), ("ref", w >> 24), ref))
+        else:
+            out.append((w & 0xFF000000 if w >> 25 & 7 == 5 else w, shape(w), None))
+    return out
 
 
 def alike(a: list, b: list) -> float:
@@ -146,6 +212,10 @@ def alike(a: list, b: list) -> float:
         return 0.0
     m = difflib.SequenceMatcher(None, a, b, autojunk=False)
     return m.ratio() if m.quick_ratio() > 0.45 else 0.0
+
+
+def tokens(g: Region, s: Sym) -> list:
+    return [t for _, t, _ in g.items(s)]
 
 
 def align(xs: list, ys: list, score) -> list[tuple[int, int]]:
@@ -181,10 +251,10 @@ def pair_functions(e: Region, o: Region) -> dict[Key, Key]:
             if op == "equal":
                 hit = [(i1 + k, j1 + k) for k in range(i2 - i1)]
             else:
-                la, lb = [e.loose(s) for s in a[i1:i2]], [o.loose(s) for s in b[j1:j2]]
+                la, lb = [tokens(e, s) for s in a[i1:i2]], [tokens(o, s) for s in b[j1:j2]]
                 hit = [(i1 + i, j1 + j) for i, j in align(la, lb, lambda x, y: max(0.0, alike(x, y) - 0.5))]
-                # one function between two paired neighbours on both sides is the same one, however changed
-                if not hit and i2 - i1 == j2 - j1 == 1:
+                # a single one between two paired neighbours on both sides: likely the same, never more than weak by itself
+                if not hit and i2 - i1 == j2 - j1 == 1 and min(len(la[0]), len(lb[0])) * 3 >= max(len(la[0]), len(lb[0])):
                     hit = [(i1, j1)]
             pairs.update({(mod, a[i].addr): (mod, b[j].addr) for i, j in hit})
         leftovers(e, o, a, b, pairs)
@@ -192,12 +262,12 @@ def pair_functions(e: Region, o: Region) -> dict[Key, Key]:
 
 
 def leftovers(e: Region, o: Region, a: list[Sym], b: list[Sym], pairs: dict[Key, Key]) -> None:
-    """Second look at what order and likeness left over in one module: a real name both sides have
-    (the BIOS calls stand in another order in every region), then the nearest neighbour or a function
+    """Second look at what order and likeness left over in one module: the BIOS calls by
+    name (they stand in another order in every region, among random filler), then the nearest neighbour or a function
     that moved, when it is clearly alike and nothing else is."""
-    names = {s.name: s for s in b if not s.name.startswith("func_")}
+    names = {s.name: s for s in b if s.module == "main" and s.addr < BIOS_END}
     for s in a:
-        t = names.get(s.name)
+        t = names.get(s.name) if s.module == "main" and s.addr < BIOS_END else None
         if t and pairs.get((s.module, s.addr)) != (t.module, t.addr):
             old = next((k for k, v in pairs.items() if v == (t.module, t.addr)), None)
             if old:
@@ -206,12 +276,12 @@ def leftovers(e: Region, o: Region, a: list[Sym], b: list[Sym], pairs: dict[Key,
     taken = set(pairs.values())
     la = [s for s in a if (s.module, s.addr) not in pairs]
     lb = [s for s in b if (s.module, s.addr) not in taken]
-    lob = [o.loose(s) for s in lb]
+    lob = [tokens(o, s) for s in lb]
     order = {(s.module, s.addr): i for i, s in enumerate(b)}
     ia = {(s.module, s.addr): i for i, s in enumerate(a)}
     cand = []
     for s in la:
-        i, ls = ia[s.module, s.addr], e.loose(s)
+        i, ls = ia[s.module, s.addr], tokens(e, s)
         prev = next((order[pairs[k]] for j in range(i - 1, -1, -1) if (k := (s.module, a[j].addr)) in pairs), -1)
         for t, lt in zip(lb, lob, strict=True):
             near = abs(order[t.module, t.addr] - prev - 1) <= 2
@@ -225,156 +295,383 @@ def leftovers(e: Region, o: Region, a: list[Sym], b: list[Sym], pairs: dict[Key,
             used.add((t.module, t.addr))
 
 
+def identical(e: Region, o: Region, x: Sym, y: Sym) -> bool:
+    return x.kind == y.kind != "bss" and x.size == y.size and e.masked(x) == o.masked(y)
+
+
 def lined_up(e: Region, o: Region, x: Sym, y: Sym) -> list[tuple[Ref, Ref]]:
-    """References at the same place in two paired symbols."""
-    rx, ry = e.refs_in(x), o.refs_in(y)
-    if x.kind != "function" or x.thumb:
-        dy = dict(ry)
-        return [(r, dy[k]) for k, r in rx if k in dy] if x.size == y.size else []
-    if x.size == y.size and [k for k, _ in rx] == [k for k, _ in ry]:
-        return [(p, q) for (_, p), (_, q) in zip(rx, ry, strict=True)]
-    dx, dy, out = dict(rx), dict(ry), []
-    for i, j, n in difflib.SequenceMatcher(None, e.loose(x), o.loose(y), autojunk=False).get_matching_blocks():
-        if n >= 3:
-            out += [(dx[4 * (i + k)], dy[4 * (j + k)]) for k in range(n) if 4 * (i + k) in dx and 4 * (j + k) in dy]
-    return out
+    """References at the same place in two paired symbols: the exact offset in identical ones and in data
+    of the same size, else the instruction with at least two like neighbours."""
+    if "bss" in (x.kind, y.kind) or x.kind != y.kind:
+        return []
+    if identical(e, o, x, y) or (x.kind == "data" and x.size == y.size):
+        dy = dict(o.refs_in(y))
+        return [(r, dy[k]) for k, r in e.refs_in(x) if k in dy]
+    if x.kind == "data":
+        return []
+    ix, iy = e.items(x), o.items(y)
+    hits = runs([t[0] for t in ix], [t[0] for t in iy])
+    # between runs of equal instructions, once more without the choice of saved registers
+    i0 = j0 = 0
+    for i, j in [*hits, (len(ix), len(iy))]:
+        if i > i0 and j > j0:
+            hits = hits + [(i0 + a, j0 + b) for a, b in runs([t[1] for t in ix[i0:i]], [t[1] for t in iy[j0:j]])]
+        i0, j0 = i + 1, j + 1
+    return [(ix[i][2], iy[j][2]) for i, j in hits if ix[i][2] and iy[j][2]]
 
 
-def same_content(e: Region, o: Region, pairs: dict[Key, Key]) -> bool:
-    """Pair data objects whose bytes occur once among the unpaired ones of the module on both sides."""
-    taken, new = set(pairs.values()), {}
-    for mod in e.image:
-        sides = []
-        for g, gone in ((e, pairs), (o, taken)):
-            by = collections.defaultdict(list)
-            for s in g.syms[mod]:
-                if s.kind == "data" and s.size >= 8 and (mod, s.addr) not in gone:
-                    body = g.masked(s)
-                    if len(set(body[0].replace(b"\xff", b"\0"))) > 2:
-                        by[body].append((mod, s.addr))
-            sides.append(by)
-        for body, ks in sides[0].items():
-            vs = sides[1].get(body, [])
-            if len(ks) == len(vs) == 1:
-                new[ks[0]] = vs[0]
-    pairs.update(new)
-    return bool(new)
+def runs(a: list, b: list) -> list[tuple[int, int]]:
+    """The places of runs of three or more equal tokens, in order."""
+    blocks = difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks()
+    return [(i + k, j + k) for i, j, n in blocks if n >= 3 for k in range(n)]
 
 
-def pair_all(e: Region, o: Region) -> dict[Key, Key]:
-    """Functions by order, then everything else by the references of what is already paired."""
-    funcs = pair_functions(e, o)
-    pairs = dict(funcs)
-    done: set[tuple[Key, Key]] = set()
-    votes: dict[Key, collections.Counter] = collections.defaultdict(collections.Counter)
-    while True:
-        todo = [(k, v) for k, v in pairs.items() if (k, v) not in done]
-        if not todo:
-            if not same_content(e, o, pairs):
-                break
-            continue
-        for k, v in todo:
-            done.add((k, v))
-            for p, q in lined_up(e, o, e.by[k], o.by[v]):
-                hits = {s.module: (s, d) for s, d in o.find(q)}
-                for s, d in e.find(p):
+class Votes(NamedTuple):
+    exact: collections.Counter  # from identical pairs, at the exact offset
+    near: collections.Counter  # from pairs that differ, by instruction
+
+    def total(self, v: Key) -> int:
+        return self.exact[v] + self.near[v]
+
+    def weight(self, v: Key) -> int:
+        return 4 * self.exact[v] + self.near[v]
+
+    def places(self) -> set[Key]:
+        return set(self.exact) | set(self.near)
+
+
+class Matcher:
+    """Pairs of two regions, the votes for them, and how sure each one is."""
+
+    def __init__(self, e: Region, o: Region):
+        self.e, self.o = e, o
+        self._lines: dict[tuple[Key, Key], tuple[bool, list[tuple[Key, Key]]]] = {}
+        self.order = pair_functions(e, o)
+        self.pairs = dict(self.order)
+        self._settle()
+        self.proven = self._prove()
+
+    def targets(self, k: Key, v: Key) -> tuple[bool, list[tuple[Key, Key]]]:
+        """Whether two symbols are identical, and which (European, other) symbols they reach at like places."""
+        if (k, v) not in self._lines:
+            x, y, out = self.e.by[k], self.o.by[v], []
+            for p, q in lined_up(self.e, self.o, x, y):
+                hits = {s.module: (s, d) for s, d in self.o.find(q)}
+                for s, d in self.e.find(p):
                     t = hits.get(s.module)
                     if t and t[1] == d and t[0].kind == s.kind:
-                        votes[s.module, s.addr][t[0].module, t[0].addr] += 1
-        taken = {v: k for k, v in pairs.items()}
-        for k, c in sorted(votes.items(), key=lambda kv: -max(kv[1].values())):
-            v = c.most_common(1)[0][0]
-            if k not in pairs and v not in taken:
-                pairs[k] = v
-                taken[v] = k
-    # twins with the same code: let the callers decide, when they agree and nobody loses a better partner
-    back = {v: k for k, v in pairs.items()}
-    for k, c in votes.items():
-        v, n = c.most_common(1)[0]
-        if k in funcs and pairs[k] != v and c[pairs[k]] == 0 and n >= 2:
-            k2 = back.get(v)
-            if k2 is None or votes[k2][v] == 0:
-                old = pairs[k]
-                pairs[k] = v
-                back[v] = k
-                back.pop(old, None)
-                if k2 is not None:
-                    pairs.pop(k2)
-                    if votes[k2][old] or e.masked(e.by[k2]) == o.masked(o.by[old]):
-                        pairs[k2] = old
-                        back[old] = k2
-    return pairs
+                        out.append(((s.module, s.addr), (t[0].module, t[0].addr)))
+            self._lines[k, v] = identical(self.e, self.o, x, y), out
+        return self._lines[k, v]
+
+    def count(self, among: set[Key] | None = None) -> dict[Key, Votes]:
+        votes: dict[Key, Votes] = collections.defaultdict(lambda: Votes(collections.Counter(), collections.Counter()))
+        for k, v in self.pairs.items():
+            if among is None or k in among:
+                same, hits = self.targets(k, v)
+                for a, b in hits:
+                    votes[a].exact[b] += same
+                    votes[a].near[b] += not same
+        return votes
+
+    def _settle(self) -> None:
+        seen = []
+        while True:
+            votes = self.count()
+            new = self._functions(votes)
+            new.update(self._data(votes))
+            if new == self.pairs or new in seen:  # settled, or going round in a circle
+                self.pairs = new
+                break
+            seen = [*seen[-3:], self.pairs]
+            self.pairs = new
+
+    def _functions(self, votes: dict[Key, Votes]) -> dict[Key, Key]:
+        """Keep order's choice unless the votes prefer a function that is no less alike."""
+        out = {k: v for k, v in self.pairs.items() if self.e.by[k].kind == "function"}
+        back = {v: k for k, v in out.items()}
+        wishes = []
+        for k, c in votes.items():
+            if self.e.by[k].kind == "function":
+                for v in c.places():
+                    now = out.get(k)
+                    if v != now and c.weight(v) > (c.weight(now) if now else 0):
+                        wishes.append((c.weight(v), k, v))
+        for n, k, v in sorted(wishes, key=lambda w: (-w[0], w[1], w[2])):
+            now, holder = out.get(k), back.get(v)
+            if holder and votes[holder].weight(v) >= n:
+                continue
+            fit = self.fit(k, v)
+            free = not now and not holder and (votes[k].exact[v] or n >= 2)  # nothing else wants either of them
+            if (not free and fit < (self.fit(k, now) if now else 0.5)) or (holder and fit < self.fit(holder, v)):
+                continue
+            if holder:
+                del out[holder]
+            if now:
+                del back[now]
+            out[k], back[v] = v, k
+            if holder and now and self.fit(holder, now) >= 0.8:
+                out[holder], back[now] = now, holder
+        return out
+
+    def fit(self, k: Key, v: Key) -> float:
+        x, y = self.e.by[k], self.o.by[v]
+        return 1.0 if self.targets(k, v)[0] else 0.99 * alike(tokens(self.e, x), tokens(self.o, y))
+
+    def _data(self, votes: dict[Key, Votes]) -> dict[Key, Key]:
+        """The strongest votes first; two places with equally many votes leave an object open."""
+        wishes = []
+        for k, c in votes.items():
+            if self.e.by[k].kind != "function":
+                rank = {v: c.weight(v) * (4 if self._telling(k, v) else 1) for v in c.places()}
+                best = max(rank.values())
+                if sum(n == best for n in rank.values()) == 1:
+                    wishes.append((best, k, max(rank, key=lambda v: rank[v])))
+        out: dict[Key, Key] = {}
+        taken = set()
+        for _, k, v in sorted(wishes, key=lambda w: (-w[0], w[1], w[2])):
+            if v not in taken:
+                out[k] = v
+                taken.add(v)
+        for k, v in unique_twins(self.e, self.o, "data"):
+            if k not in out and v not in taken:
+                out[k] = v
+                taken.add(v)
+        return out
+
+    def _telling(self, k: Key, v: Key) -> bool:
+        """Identical data that is more than a few zeros or pointers."""
+        return self.targets(k, v)[0] and telling(self.e.masked(self.e.by[k])[0])
+
+    def _reach(self, g: Region, k: Key, known: dict[Key, Key]) -> tuple | None:
+        """What a symbol reaches, in European terms, or None while a target is not proven."""
+        out = []
+        for _, r in g.refs_in(g.by[k]):
+            hit = g.find(r)
+            if not hit or any((s.module, s.addr) not in known for s, _ in hit):
+                return None
+            out.append(tuple((known[s.module, s.addr], d) for s, d in hit))
+        return tuple(out)
+
+    def _prove(self) -> set[Key]:
+        """Start from code and data that occur once on both sides, go on along exact offsets; a twin is also
+        proven when it alone reaches what it reaches."""
+        proven: set[Key] = set()
+        votes = self.count()
+        todo = [k for kind in ("function", "data") for k, v in unique_twins(self.e, self.o, kind, 16 if kind == "function" else 8)
+                if self.pairs.get(k) == v and (kind == "function" or votes[k].total(v))]
+        todo += [k for k in self.pairs if k[0] == "main" and k[1] < BIOS_END]
+        groups = []
+        for g in (self.e, self.o):
+            by = collections.defaultdict(list)
+            for mod, syms in g.syms.items():
+                for s in syms:
+                    if s.kind != "bss" and s.size >= 8 and g.refs_in(s):
+                        by[mod, s.kind, g.masked(s)].append((mod, s.addr))
+            groups.append(by)
+        while todo:
+            while todo:
+                k = todo.pop()
+                if k in proven:
+                    continue
+                v = self.pairs[k]
+                same, hits = self.targets(k, v)
+                bss = self.e.by[k].kind == "bss"
+                if not same and not (bss and self.e.by[k].size == self.o.by[v].size):
+                    continue
+                proven.add(k)
+                if same:
+                    todo += [a for a, b in hits if self.pairs.get(a) == b and a not in proven]
+            mine = {k: k for k in proven}
+            theirs = {self.pairs[k]: k for k in proven}
+            for k, v in self.pairs.items():
+                x = self.e.by[k]
+                if k in proven or x.kind == "bss" or not self.targets(k, v)[0]:
+                    continue
+                here = self._reach(self.e, k, mine)
+                if not here or here != self._reach(self.o, v, theirs):
+                    continue
+                like = (k[0], x.kind, self.e.masked(x))
+                if (all(t == k or self._reach(self.e, t, mine) not in (None, here) for t in groups[0].get(like, []))
+                        and all(t == v or self._reach(self.o, t, theirs) not in (None, here) for t in groups[1].get(like, []))):
+                    todo.append(k)
+        return proven
+
+    def state(self, k: Key, votes: dict[Key, Votes]) -> str:
+        x, y = self.e.by[k], self.o.by[self.pairs[k]]
+        if x.kind == "bss":
+            return "same" if x.size == y.size and votes[k].total(self.pairs[k]) else "differs"
+        if not self.targets(k, self.pairs[k])[0]:
+            return "differs"
+        if x.kind == "data" and not votes[k].total(self.pairs[k]):
+            return "bytes"
+        for (_, p), (_, q) in zip(self.e.refs_in(x), self.o.refs_in(y), strict=True):
+            there = {(s.module, s.addr, d) for s, d in self.o.find(q)}
+            if not any((*self.pairs.get((s.module, s.addr), ("", 0)), d) in there for s, d in self.e.find(p)):
+                return "refs"
+        return "same"
+
+    def confidence(self, k: Key, votes: dict[Key, Votes]) -> str:
+        v, c = self.pairs[k], votes[k]
+        yes = c.total(v)
+        no = sum(c.total(t) for t in c.places()) - yes
+        if not no and k in self.proven and self.state(k, votes) == "same":
+            return "proven"
+        # what a function reaches speaks for it as well as what reaches it
+        same, hits = self.targets(k, v)
+        good = sum(self.pairs.get(a) == b for a, b in hits)
+        clear = c.exact[v] or yes >= 2 or (good >= 3 and good * 5 >= len(hits) * 4)
+        return "callers" if clear and no * 3 <= yes else "weak"
 
 
-def state(e: Region, o: Region, x: Sym, y: Sym, pairs: dict[Key, Key]) -> str:
-    if x.kind == "bss":
-        return "same" if x.size == y.size else "differs"
-    if x.size != y.size or e.masked(x) != o.masked(y):
-        return "differs"
-    for (_, p), (_, q) in zip(e.refs_in(x), o.refs_in(y), strict=True):
-        here, there = e.find(p), {(s.module, s.addr, d) for s, d in o.find(q)}
-        if not any((*pairs.get((s.module, s.addr), ("", 0)), d) in there for s, d in here) and (here or there):
-            return "refs"
-    return "same"
+def telling(body: bytes) -> bool:
+    return len(body) >= 8 and len(set(body.replace(b"\xff", b"\0"))) > 2
+
+
+def unique_twins(e: Region, o: Region, kind: str, least: int = 8) -> list[tuple[Key, Key]]:
+    """Objects whose masked bytes occur exactly once in the module on both sides."""
+    out = []
+    for mod in e.image:
+        sides = []
+        for g in (e, o):
+            by = collections.defaultdict(list)
+            for s in g.syms[mod]:
+                if s.kind == kind and s.size >= least:
+                    body = g.masked(s)
+                    if kind == "function" or telling(body[0]):
+                        by[body].append((mod, s.addr))
+            sides.append(by)
+        out += [(ks[0], sides[1][body][0]) for body, ks in sides[0].items() if len(ks) == 1 and len(sides[1].get(body, [])) == 1]
+    return out
 
 
 def table(regions: dict[str, Region]) -> list[list[str]]:
     e = regions["eur"]
-    maps = {r: pair_all(e, regions[r]) for r in OTHERS}
+    m = {r: Matcher(e, regions[r]) for r in OTHERS}
+    uj = Matcher(regions["usa"], regions["jpn"])
     # what is clear in one other region only: go on from there to the third
-    uj = pair_all(regions["usa"], regions["jpn"])
-    for a, b, step in (("usa", "jpn", uj), ("jpn", "usa", {v: k for k, v in uj.items()})):
-        free = set(maps[b].values())
-        for k, v in list(maps[a].items()):
+    ways = {"jpn": ("usa", uj.pairs), "usa": ("jpn", {v: k for k, v in uj.pairs.items()})}
+    for b, (a, step) in ways.items():
+        free = set(m[b].pairs.values())
+        for k, v in list(m[a].pairs.items()):
             to = step.get(v)
-            if k not in maps[b] and to and to not in free and regions[b].by[to].kind == e.by[k].kind:
-                maps[b][k] = to
+            if k not in m[b].pairs and to and to not in free and regions[b].by[to].kind == e.by[k].kind:
+                m[b].pairs[k] = to
                 free.add(to)
+    votes = {r: m[r].count() for r in OTHERS}
+    against = {r: contrary(votes[r], m[r].pairs) for r in OTHERS}
     rows = []
 
-    def cells(r: str, x: Sym | None, y: Sym | None) -> list[str]:
-        if y is None:
-            return ["-"] * 4
-        return [y.name, f"{y.addr:#010x}", f"{y.size:#x}", state(e, regions[r], x, y, maps[r]) if x else "only"]
+    def sure(r: str, k: Key) -> str:
+        conf = m[r].confidence(k, votes[r])
+        other, step = ways[r]
+        back = m[other].pairs.get(k)
+        if back and step.get(back) not in (None, m[r].pairs[k]):  # EUR -> USA -> JPN ends elsewhere
+            conf = "weak"
+        if conf == "proven" and against[r].get(k):
+            conf = "callers" if against[r][k] * 3 <= votes[r][k].total(m[r].pairs[k]) else "weak"
+        return conf
 
-    got = {r: set(maps[r].values()) for r in OTHERS}
+    def cells(r: str, y: Sym | None, k: Key | None = None) -> list[str]:
+        if y is None:
+            return ["-"] * 5
+        return [y.name, f"{y.addr:#010x}", f"{y.size:#x}", *((m[r].state(k, votes[r]), sure(r, k)) if k else ("only", "-"))]
+
+    got = {r: set(m[r].pairs.values()) for r in OTHERS}
     for mod in e.image:
         for s in e.syms[mod]:
-            row = [s.name, mod, s.kind, f"{s.addr:#010x}", f"{s.size:#x}"]
+            row, k = [s.name, mod, s.kind, f"{s.addr:#010x}", f"{s.size:#x}"], (mod, s.addr)
             for r in OTHERS:
-                to = maps[r].get((mod, s.addr))
-                row += cells(r, s, regions[r].by[to] if to else None)
+                to = m[r].pairs.get(k)
+                row += cells(r, regions[r].by[to] if to else None, k)
             rows.append(row)
         # what Europe has not: pair USA and JPN with each other
         left = {r: [s for s in regions[r].syms[mod] if (mod, s.addr) not in got[r]] for r in OTHERS}
-        if any(left.values()):
-            seen = set()
-            in_jpn = set(left["jpn"])
-            for s in left["usa"]:
-                j = uj.get((mod, s.addr))
-                j = regions["jpn"].by[j] if j and regions["jpn"].by[j] in in_jpn else None
-                seen.add(j)
-                rows.append(["-", mod, s.kind, "-", "-", *cells("usa", None, s), *cells("jpn", None, j)])
-            rows += [["-", mod, s.kind, "-", "-", *["-"] * 4, *cells("jpn", None, s)] for s in left["jpn"] if s not in seen]
+        seen, in_jpn = set(), set(left["jpn"])
+        for s in left["usa"]:
+            j = uj.pairs.get((mod, s.addr))
+            j = regions["jpn"].by[j] if j and regions["jpn"].by[j] in in_jpn else None
+            seen.add(j)
+            rows.append(["-", mod, s.kind, "-", "-", *cells("usa", s), *cells("jpn", j)])
+        rows += [["-", mod, s.kind, "-", "-", *cells("usa", None), *cells("jpn", s)] for s in left["jpn"] if s not in seen]
     return rows
+
+
+def contrary(votes: dict[Key, Votes], pairs: dict[Key, Key]) -> dict[Key, int]:
+    """Per European symbol: votes that lead another symbol to its partner."""
+    owner = {v: k for k, v in pairs.items()}
+    out: dict[Key, int] = collections.Counter()
+    for k, c in votes.items():
+        for v in c.places():
+            if pairs.get(k) != v and v in owner:
+                out[owner[v]] += c.total(v)
+    return out
+
+
+def audit(regions: dict[str, Region], rows: list[list[str]]) -> list[str]:
+    """Read the pairs from the finished table, count the votes of all places anew, list every one that
+    disagrees, and compare the three regions with each other. Trusts nothing the pairing worked out."""
+    e, out = regions["eur"], []
+    maps = {}
+    for i, r in enumerate(OTHERS):
+        at = 5 + 5 * i
+        rs = [x for x in rows if x[0] != "-" and x[at] != "-"]
+        maps[r] = {(x[1], int(x[3], 16)): (x[1], int(x[at + 1], 16)) for x in rs}
+        conf = {(x[1], int(x[3], 16)): x[at + 4] for x in rs}
+        if len(set(maps[r].values())) != len(maps[r]):
+            out.append(f"{r}\ttwo European objects share a partner")
+        o, votes = regions[r], collections.defaultdict(collections.Counter)
+        for k, v in maps[r].items():
+            for p, q in lined_up(e, o, e.by[k], o.by[v]):
+                there = {s.module: (s, d) for s, d in o.find(q)}
+                here = e.find(p)
+                if (here or there) and not any(s.module in there and there[s.module][0].kind == s.kind and there[s.module][1] == d
+                                               for s, d in here):
+                    a, b = (f"{x[0].name}+{x[1]:#x}" if x else "nothing known" for x in (next(iter(here), None), next(iter(there.values()), None)))
+                    out.append(f"{r}\t{e.by[k].name}\treaches {a}\t{o.by[v].name} ({conf[k]}) reaches {b}")
+                for s, d in here:
+                    t, off = there.get(s.module, (None, 0))
+                    if t and t.kind == s.kind and off == d:
+                        votes[s.module, s.addr][t.module, t.addr] += 1
+        for k, c in sorted(votes.items()):
+            v = maps[r].get(k)
+            for t, n in c.most_common():
+                if t != v:
+                    has = f"{o.by[v].name} ({c[v]} votes, {conf[k]})" if v else "no partner"
+                    out.append(f"{r}\t{e.by[k].name}\thas {has}\t{n} for {o.by[t].name}")
+    for x in rows:
+        if x[9] == "proven" and x[14] == "proven" and x[2] != "bss":
+            u, j = (regions[r].by[x[1], int(x[at], 16)] for r, at in (("usa", 6), ("jpn", 11)))
+            if not identical(regions["usa"], regions["jpn"], u, j):
+                out.append(f"both\t{x[0]}\tproven twice, but USA and JPN differ")
+    return out
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="write nothing; fail when the table is out of date")
+    ap.add_argument("--audit", action="store_true", help="write nothing; list the contradictions in the table on disk")
     a = ap.parse_args()
-    rows = table({r: Region(r) for r in ("eur", *OTHERS)})
-    text = "\n".join("\t".join(r) for r in [HEAD, *rows]) + "\n"
-    if a.check:
-        ok = OUT.exists() and OUT.read_text(encoding="utf-8") == text
-        print("config/pairs.tsv is up to date" if ok else "config/pairs.tsv is out of date: run tools/pair_regions.py")
-        return not ok
-    OUT.write_text(text, encoding="utf-8", newline="\n")
+    regions = {r: Region(r) for r in ("eur", *OTHERS)}
+    if a.audit:
+        rows = [x.split("\t") for x in OUT.read_text(encoding="utf-8").splitlines()[1:]]
+    else:
+        rows = table(regions)
+        text = "\n".join("\t".join(r) for r in [HEAD, *rows]) + "\n"
+        if a.check:
+            ok = OUT.exists() and OUT.read_text(encoding="utf-8") == text
+            print("config/pairs.tsv is up to date" if ok else "config/pairs.tsv is out of date: run tools/pair_regions.py")
+            return not ok
+        OUT.write_text(text, encoding="utf-8", newline="\n")
     for i, r in enumerate(OTHERS):
         for kind in ("function", "data", "bss"):
-            c = collections.Counter(x[8 + 4 * i] for x in rows if x[2] == kind)
+            c = collections.Counter(x[8 + 5 * i] + ("/" + x[9 + 5 * i] if x[9 + 5 * i] != "-" else "") for x in rows if x[2] == kind)
             print(f"{r} {kind}: " + ", ".join(f"{k} {n}" for k, n in sorted(c.items())))
-    return 0
+    found = audit(regions, rows)
+    proven = [x for x in found if ", proven)" in x or "(proven) reaches" in x or x.startswith("both") or "share a partner" in x]
+    print(f"votes against the table: {len(found)} lines, {len(proven)} of them against a proven row")
+    print("\n".join(found if a.audit else proven))
+    return bool(proven)
 
 
 if __name__ == "__main__":
