@@ -5,6 +5,7 @@ from __future__ import annotations
 import struct
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 
@@ -116,6 +117,27 @@ class MatchTest(unittest.TestCase):
                         self.assertEqual(found, {"@5": (ref.modules[0], ref.to, len(text) + 1)} if exact else {})
                     return
         self.fail("no function with a string found")
+
+    def test_data_defined_in_the_draft_must_hold_the_original_bytes(self):
+        f, n = self.near("main", 0x02019A88), self.near("main", 0x02096FB0)  # n is in .bss: nothing to compare with
+        for kind in ("static int", "int"):
+            for value in ("", " = 123"):
+                r = self.result(f, f"{kind} {n}{value}; void *{f}(void) {{ return &{n}; }}")
+                self.assertFalse(r.exact, (kind, value))
+
+    def test_one_object_cannot_lie_at_two_places(self):
+        g = types.SimpleNamespace(image={"m": (0, b"abc\0abc\0")}, at={})
+        o = match.ObjFunc("f", b"", {}, False, {}, {"@5": b"abc\0", "@7": b"abc\0"})
+        owned: dict = {}  # shared by the functions of one file
+        self.assertEqual(match._own(g, o, "@5", "m", 0, owned), "")
+        self.assertEqual(match._own(g, o, "@5", "m", 0, owned), "")
+        self.assertIn("one object", match._own(g, o, "@5", "m", 4, owned))
+        self.assertIn("two objects", match._own(g, o, "@7", "m", 0, owned))
+        self.assertEqual(match._own(g, o, "@7", "m", 4, owned), "")
+        self.assertEqual(owned, {"@5": ("m", 0, 4), "@7": ("m", 4, 4)})
+
+    def test_the_flags_are_those_of_the_build(self):
+        self.assertEqual(sorted([*match.FLAGS, "-sym", "on"]), sorted(f for x in match.CC_FLAGS for f in x.split()))
 
     def test_raw_address_for_a_name(self):
         self.check(False, self.near("main", 0x020553A0), {0x38: "dcd 0x021b6320"})

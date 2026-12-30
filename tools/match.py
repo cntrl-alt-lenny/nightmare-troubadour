@@ -26,13 +26,12 @@ from pathlib import Path
 from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from compilers import compiler_of  # noqa: E402
+from compilers import CC_FLAGS, compiler_of  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CC = compiler_of("draft.c")
 COMPILERS = ["1.2/base", "1.2/b56", "1.2/sp2", "1.2/sp2p3", "1.2/sp3", "1.2/sp4", "2.0/base", "2.0/sp1", "2.0/sp1p2", "2.0/sp1p5"]
-FLAGS = ("-O4,p -enum int -char signed -str noreuse -proc arm946e -gccext,on -fp soft -inline noauto -Cpp_exceptions off "
-         "-RTTI off -interworking -w off -gccinc -nolink -msgstyle gcc").split()
+FLAGS = [f for flag in CC_FLAGS if flag != "-sym on" for f in flag.split()]  # the build's own; debug information is no help here
 
 
 class Ref(NamedTuple):
@@ -182,7 +181,7 @@ class Result(NamedTuple):
     score: float  # share of words alike once both sides are lined up
     problems: list[str]
     unknown: dict[str, tuple[str, int]]  # name the config lacks -> module, address the original has there
-    owned: dict[str, tuple[str, int, int]] = {}  # string or static local -> module, address, size: the file must own that range
+    owned: dict[str, tuple[str, int, int]] = {}  # data the draft defines itself -> module, address, size: the file must own that range
 
 
 def _target(word: int, at: int) -> int:
@@ -206,6 +205,22 @@ def linked(kind: int, word: int, at: int, to: int, add: int, to_thumb: bool) -> 
     return None
 
 
+def _own(g: Game, o: ObjFunc, name: str, mod: str, to: int, owned: dict) -> str:
+    """Data the draft defines itself: it must hold what the original holds at `to`, and lie at one place only."""
+    held, (base, image) = o.data.get(name), g.image.get(mod, (0, b""))
+    if not held:
+        return f"the draft defines `{name}` itself, and what it holds cannot be compared: declare it extern"
+    if to < base or image[to - base:to - base + len(held)] != held:
+        return f"`{name}` (data of the draft) holds something else than {_name(g, (mod,), to)}"
+    if owned.get(name, (mod, to, len(held))) != (mod, to, len(held)):
+        return f"`{name}` is one object, but would have to lie at {owned[name][1]:#010x} and at {to:#010x}"
+    for other, (m, a, n) in owned.items():
+        if other != name and m == mod and a < to + len(held) and to < a + n:
+            return f"`{name}` and `{other}` are two objects, but would lie at the same place, {to:#010x}"
+    owned[name] = (mod, to, len(held))
+    return ""
+
+
 def _reference(g: Game, f: Func, o: ObjFunc, i: int, unknown: dict, owned: dict) -> str:
     """What is wrong with the draft's relocation at offset i; empty if nothing is."""
     kind, name, add = o.relocs[i]
@@ -226,13 +241,8 @@ def _reference(g: Game, f: Func, o: ObjFunc, i: int, unknown: dict, owned: dict)
         if name not in o.defined:
             unknown[name] = (ref.modules[0], (ref.to - add) & 0xFFFFFFFF)
             return ""
-        if kind == 2 and ref.modules[0] in g.image and o.data.get(name) and re.match(r"@\d+$|\w+\$\d+$", name):
-            base, image = g.image[ref.modules[0]]  # a string or static local: compare what it holds
-            place, held = ref.to - add - base, o.data[name]
-            if len(ref.modules) == 1 and place >= 0 and image[place:place + len(held)] == held:
-                owned[name] = (ref.modules[0], ref.to - add, len(held))
-                return ""
-            return f"`{name}` (data of the draft) holds something else than {_name(g, ref.modules, ref.to - add)}"
+        if kind == 2 and len(ref.modules) == 1 and re.match(r"@\d+$|\w+\$\d+$", name):  # a string or static local
+            return _own(g, o, name, ref.modules[0], ref.to - add, owned)
         return f"`{name}` is defined in the draft but is no known name; the original has {_name(g, ref.modules, ref.to)}"
     if len(places) > 1:
         return f"`{name}` stands for {len(places)} places"
@@ -246,14 +256,17 @@ def _reference(g: Game, f: Func, o: ObjFunc, i: int, unknown: dict, owned: dict)
         return f"`{name}`{f'+{add:#x}' if add else ''}, the original has {_name(g, ref.modules, ref.to)}"
     if kind == 2 and (to, add) != (ref.base, ref.add):
         return f"`{name}`+{add:#x} is the right address, but the original names {_name(g, ref.modules, ref.base)}"
+    if o.defined.get(name) == "data" and (p := _own(g, o, name, mod, to, owned)):
+        return p
     got = linked(kind, word, at, to, add, thumb)
     if got is None:
         return f"relocation type {kind} on {word:#010x} for `{name}` cannot be linked here"
     return "" if got == want else f"`{name}` links to {got:#010x}, the original has {want:#010x}"
 
 
-def compare(g: Game, f: Func, o: ObjFunc) -> Result:
-    code, problems, unknown, owned = g.code(f), [], {}, {}
+def compare(g: Game, f: Func, o: ObjFunc, owned: dict[str, tuple[str, int, int]] | None = None) -> Result:
+    """`owned`: pass one dictionary for all functions of one file, so that they agree on where its data lies."""
+    code, problems, unknown, owned = g.code(f), [], {}, {} if owned is None else owned
 
     def norm(b: bytes, is_ref) -> list:
         ws = struct.unpack(f"<{len(b) // 4}I", b[:len(b) // 4 * 4])
