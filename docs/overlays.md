@@ -50,4 +50,4 @@ Four scenes run from main itself: "Story" (ストーリー), "3D script", "Duel 
 
 *GX Spirit Caller* grew out of this game. Its duel is our overlay 20 taken further, and its main part keeps much of ours.
 Most of the other screens were written anew. The parts line up like this: 20 is its overlay 2, 0 is its 0, 13 is its 1, 22 is its 4 and 7 is its 21.
-`python tools/twins.py` lists the likely counterpart of each function; it needs that project beside this one.
+Set `GX_ROOT` to the Spirit Caller checkout. Then `python tools/twins.py` lists the likely counterpart of each function.

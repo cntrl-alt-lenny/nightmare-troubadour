@@ -63,6 +63,10 @@ jobs:
           done
           exit $status
 
+      - name: No absolute paths into home folders
+        if: ${{ !cancelled() }}
+        run: python tools/check_home_paths.py
+
       - name: No fake matches
         if: ${{ !cancelled() }}
         run: python tools/check_fake_matches.py

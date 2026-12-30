@@ -1,4 +1,4 @@
-/* func_0200fef0, TextureVram_FindReusablePalette. The bit field must stand on the left. With OTHER its shift moves
+/* main 0x0200fef0, TextureVram_FindReusablePalette. The bit field must stand on the left. With OTHER its shift moves
  * into the compare, `cmp r1, r3, lsr #12`, which 2.0 does for both orders. */
 typedef unsigned int u32;
 typedef struct Block {

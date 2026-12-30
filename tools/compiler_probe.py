@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """compiler_probe.py: which mwccarm built which part of the game?
 
-    python tools/compiler_probe.py corpus --sister C:/Users/leona/Dev/gx-spirit-caller/brain
+    python tools/compiler_probe.py corpus --sister ../gx-spirit-caller/brain
     python tools/compiler_probe.py probes
-    python tools/compiler_probe.py map > docs/compiler-map.tsv
+    python tools/compiler_probe.py map > build/compiler-map.tsv
 
 corpus  compiles the C of the sister project with every candidate and looks for each function in the
         original (call targets and addresses masked). A function that occurs with one compiler's code and not
         with another's tells the two apart. Only files that every compiler accepts are counted.
 probes  compiles the small sources of docs/compiler-probes/ and prints which compilers agree.
-        (one that names an original function must give its code, and not with -d OTHER).
+        A function probe uses the module and address in its first comment.
 flags   compiles the files that fit once more with one flag changed and counts what still fits.
-map     prints the table of docs/compiler-map.tsv from the returns and the corpus.
+map     prints a fresh compiler map from the returns and the corpus.
 
 Objects are not kept; the results of `corpus` go to build/compiler_probe.json.
 """
@@ -23,6 +23,7 @@ import concurrent.futures as cf
 import functools
 import hashlib
 import json
+import os
 import re
 import shutil
 import struct
@@ -87,18 +88,22 @@ def mask_words(code: bytes, thumb: bool, refs) -> tuple:
         hs = list(struct.unpack(f"<{len(code) // 2}H", code[:len(code) // 2 * 2]))
         for i in range(len(hs) - 1):
             if hs[i] >> 11 == 0x1E and hs[i + 1] >> 11 in (0x1F, 0x1D):
-                hs[i] = hs[i + 1] = -1
-        for i in refs:
-            if 0 <= i < len(code) - 3 and hs[i // 2] != -1:
-                hs[i // 2] = hs[i // 2 + 1] = -2
+                hs[i] &= 0xF800
+                hs[i + 1] &= 0xF800  # BL and BLX have different second halves
+        for offset in refs:
+            i = offset // 2
+            if 0 <= i < len(hs) - 1 and not (hs[i] == 0xF000 and hs[i + 1] in (0xF800, 0xE800)):
+                hs[i] = hs[i + 1] = -2  # absolute address
         return ("t", *hs)
     ws = list(struct.unpack(f"<{len(code) // 4}I", code[:len(code) // 4 * 4]))
     refs = set(refs)
     for i, w in enumerate(ws):
-        if w >> 28 == 0xF and w >> 25 & 7 == 5 or w >> 24 & 0xF == 0xB:
-            ws[i] = -1  # bl or blx to a label
+        if w & 0xFE000000 == 0xFA000000:
+            ws[i] &= 0xFE000000  # BLX includes bit 24 in the displacement
+        elif w & 0x0F000000 == 0x0B000000 or (4 * i in refs and w & 0x0F000000 == 0x0A000000):
+            ws[i] &= 0xFF000000  # preserve the condition and the link bit
         elif 4 * i in refs:
-            ws[i] = -1 - (w >> 24) if w >> 24 & 0xF == 0xA else -2
+            ws[i] = -2  # absolute address
     return tuple(ws)
 
 
@@ -248,34 +253,53 @@ OLD = ["1.2/b56", "1.2/base", "1.2/sp2", "1.2/sp2p3", "1.2/sp3", "1.2/sp4", "2.0
 
 
 def probes() -> int:
-    """docs/compiler-probes: a file whose comment names an original function must give that code, and must not with
-    -d OTHER. Any other file shows which compilers agree. Exit 1 when a function probe fails with 1.2/base."""
-    g = game("eur")
-    idx = original_index(g)
-    bad = 0
+    """Compare both variants. Only a successful compile can show a different shape."""
+    idx = original_index(game("eur"))
+    bad = False
     for f in sorted((ROOT / "docs/compiler-probes").glob("*.c*")):
         text = f.read_text(encoding="utf-8")
-        want = re.search(r"(func_\w+|__sinit_\w+)", text.split("*/")[0])
         if f.name.startswith("version_"):
             by: dict[tuple, list[str]] = collections.defaultdict(list)
             for cc in OLD:
-                obj, _ = compile_c(f, cc)
-                by[tuple(key_of(o, is_thumb(f)) for o in object_functions(obj).values()) if obj else ("refused",)].append(cc)
+                obj, message = compile_c(f, cc)
+                keys = tuple(key_of(o, o.thumb) for o in object_functions(obj).values()) if obj else ()
+                if not keys:
+                    print(f"{f.name} {cc}: failed: {message or 'no function'}")
+                    bad = True
+                    continue
+                by[keys].append(cc)
             print(f"{f.name:28} " + " | ".join(" ".join(v) for v in by.values()))
             continue
-        assert want, f.name
-        row = {}
-        for variant in ([], ["-d", "OTHER"]) if "OTHER" in text else ([],):
-            fits = []
-            for cc in OLD:
-                obj, _ = compile_c(f, cc, extra=tuple(variant))
-                keys = [idx.get(key_of(o, False), []) for o in object_functions(obj).values()] if obj else []
-                if any(x.name == want[1] for k in keys for x in k):
-                    fits.append(cc)
-            row["other shape" if variant else "fits"] = " ".join(fits) or "none"
-        bad += "1.2/base" not in row["fits"] or "1.2/base" in row.get("other shape", "")
-        print(f"{f.name:28} {want[1]}: " + "; ".join(f"{k}: {v}" for k, v in row.items()))
-    return bool(bad)
+        anchor = re.search(r"\b(main|ov\d{3}) 0x([0-9a-f]{8})\b", text.split("*/")[0])
+        if not anchor:
+            raise ValueError(f"{f.name}: missing module and address")
+        module, address = anchor[1], int(anchor[2], 16)
+        for cc in OLD:
+            matches = []
+            for extra in ((), ("-d", "OTHER")) if "OTHER" in text else ((),):
+                obj, message = compile_c(f, cc, extra=extra)
+                if not obj and extra and f.name == "asm_function.c" and cc.startswith("1.2/"):
+                    line = next((i for i, s in enumerate(text.splitlines(), 1) if s.strip() == "nofralloc"), None)
+                    if line and f"asm_function.c:{line}: unknown assembler instruction mnemonic" in message:
+                        print(f"{f.name} {cc}: OTHER rejects nofralloc as expected")
+                        break
+                bodies = object_functions(obj) if obj else {}
+                if not bodies:
+                    print(f"{f.name} {cc} {'OTHER' if extra else 'default'}: failed: {message or 'no function'}")
+                    bad = True
+                    matches.clear()
+                    break
+                matches.append(any((x.module, x.addr) == (module, address)
+                                   for o in bodies.values() for x in idx.get(key_of(o, o.thumb), [])))
+            if not matches:
+                continue
+            if cc == "1.2/base" and (not matches[0] or any(matches[1:])):
+                bad = True
+            result = "fits" if matches[0] else "differs"
+            if len(matches) == 2:
+                result += ", OTHER " + ("fits" if matches[1] else "differs")
+            print(f"{f.name} {module} {address:#010x} {cc}: {result}")
+    return int(bad)
 
 
 # Bounds inside itcm and main: the first and last functions whose names are known on both sides. Those of the
@@ -310,33 +334,49 @@ def table(r: dict) -> list[tuple]:
     return out
 
 
+def assessment(counts: dict[str, int], two: int, one: int) -> tuple[str, str, list[str]]:
+    """Keep the historical choice only where the measurements support it."""
+    best = max(counts.values(), default=0)
+    winners = [cc for cc, count in counts.items() if count == best] if best else []
+    if not best and not two and not one:
+        return "unknown", "no evidence", []
+    if not set(ALL) <= counts.keys():
+        return "unknown", "incomplete comparison", winners
+    if one > two or (best and not set(SAME) <= set(winners)):
+        return "unknown", "contradiction", winners
+    if not best:
+        return "unknown", "return shape only", []
+    if any(cc not in [*SAME, "1.2/b56"] for cc in winners):
+        return "unknown", "inconclusive", winners
+    return "1.2/base", "good" if "1.2/b56" in winners else "high", winners
+
+
 def print_map(r: dict) -> None:
-    """`compiler` is the one to use. `fits` lists every compiler the evidence of that part leaves over."""
+    """Report evidence for the original compiler separately from the build default."""
     print("module\tstart\tend\tcompiler\tconfidence\tfits\tevidence")
-    print("*\t-\t-\t1.2/base\tmedium\t" + " ".join(SAME) + "\tdefault; the three are the same on every sample, base is chosen by date")
     for mod, lo, hi, what, n, two, one, c in table(r):
         where = f"{mod}\t{lo:#010x}\t{hi:#010x}"
         if "assembly" in what:
             print(f"{where}\tassembler\thigh\t-\t{what}")
             continue
-        three = [c[cc] for cc in SAME]
-        fits, level = list(SAME), "high"
-        if c["1.2/b56"] == max(three):  # nothing in this part speaks against build 56
-            fits.insert(0, "1.2/b56")
-            level = "good" if max(three) > max(c["1.2/sp3"], c["1.2/sp4"], c["2.0/base"], c["2.0/sp1p5"]) else "return shape only"
+        compiler, level, fits = assessment(c, two, one)
         counts = ", ".join(f"{cc[4:] if cc[0] == '1' else cc} {k}" for cc, k in c.items())
-        print(f"{where}\t1.2/base\t{level}\t{' '.join(fits)}\t{what}; {n} functions, returns: {two} two-step, {one} one-step; known C that fits: {counts}")
+        print(f"{where}\t{compiler}\t{level}\t{' '.join(fits) or '-'}\t{what}; {n} functions, returns: {two} two-step, {one} one-step; known C that fits: {counts}")
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("what", choices=("corpus", "flags", "probes", "map"))
-    ap.add_argument("--sister", type=Path, default=Path("C:/Users/leona/Dev/gx-spirit-caller/brain"))
+    ap.add_argument("--sister", type=Path, default=os.environ.get("GX_ROOT") or None, help="Spirit Caller checkout (default GX_ROOT)")
     ap.add_argument("--cc", default=",".join(ALL), help="compilers, with commas")
     ap.add_argument("--jobs", type=int, default=8)
     ap.add_argument("--sample", type=int, default=1, help="take every n-th file")
     ap.add_argument("--least", type=int, default=32, help="shortest function that counts, in bytes")
     a = ap.parse_args()
+    if a.what in ("corpus", "flags"):
+        if a.sister is None or not (a.sister / "src/main").is_dir():
+            ap.error("give the Spirit Caller checkout with --sister or GX_ROOT")
+        a.sister = a.sister.resolve()
     if a.what == "corpus":
         r = corpus(a.sister, a.cc.split(','), a.jobs, a.sample)
         RESULT.parent.mkdir(exist_ok=True)

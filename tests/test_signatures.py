@@ -3,6 +3,7 @@ import struct
 import sys
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import pytest
 
@@ -182,7 +183,7 @@ def test_likely_facts_are_marked():
 
 def test_the_committed_table_can_be_read():
     root = Path(__file__).resolve().parents[1]
-    facts = signatures.read_table(root / "config/eur/signatures.tsv")
+    facts = check.region_table(root / "config/eur/signatures.tsv")
     assert len(facts) > 6000
     assert facts["memcpy"].args == 3
 
@@ -191,6 +192,50 @@ def test_the_committed_table_can_be_read():
 def certain(c, facts):
     sources = calls.prepare({"src/main/a.c": c.encode()})
     return [f.kind for f in check.findings(sources, facts, {"src/main/a.c"}) if f.sure]
+
+
+def test_a_word_cannot_hold_a_wide_result():
+    facts = {"f": fact(returns="value64")}
+    for result in ("int", "Word", "union Byte"):
+        types = "typedef struct { int x; } Word;\nunion Byte { char x; };\n"
+        assert certain(types + f"extern {result} f(void);\n", facts) == ["half"], result
+    for body in ("Unknown x;", "int x, y;"):
+        assert kinds(f"struct S {{ {body} }};\nextern struct S f(void);\n", facts) == []
+
+
+ROW = "f\t1\tvalue64\tstrong strong\tp1"
+BAD_TABLES = {
+    "duplicate": [ROW, "f\t?\t?\tunknown unknown\t"],
+    "missing": [],
+    "unexpected": [ROW, ROW.replace("f\t", "data\t")],
+    "wrong name": [ROW.replace("f\t", "g\t")],
+    "arguments": [ROW.replace("1\t", "-1\t")],
+    "range": [ROW.replace("1\t", "2..1\t")],
+    "result": [ROW.replace("value64", "value32")],
+    "argument confidence": [ROW.replace("strong strong", "sure strong")],
+    "result confidence": [ROW.replace("strong strong", "strong sure")],
+    "unknown count": [ROW.replace("1\t", "?\t").replace("p1", "")],
+    "unknown result": [ROW.replace("value64", "?")],
+    "note": [ROW.replace("p1", "typo")],
+    "pointer": [ROW.replace("p1", "p2")],
+    "maximum": [ROW.replace("p1", "max=-1")],
+}
+
+
+@pytest.mark.parametrize("case", BAD_TABLES)
+def test_offline_check_rejects_bad_tables(tmp_path, case):
+    region = tmp_path / "config/eur"
+    overlay = region / "arm9/overlays/ov001"
+    overlay.mkdir(parents=True)
+    (region / "arm9/symbols.txt").write_text("data kind:bss addr:0x02000000\n")
+    (overlay / "symbols.txt").write_text("f kind:function(arm,size=0x4) addr:0x02100000\n")
+    path = region / "signatures.tsv"
+    with patch.object(check, "ROOT", tmp_path), patch.object(calls, "read_sources", return_value={}), \
+            patch.object(sys, "argv", ["check_signatures.py", "--version", "eur"]):
+        path.write_text(signatures.HEADER + "\n" + ROW + "\n")
+        assert check.main() == 0
+        path.write_text("\n".join([signatures.HEADER, *BAD_TABLES[case]]) + "\n")
+        assert check.main() == 2, case
 
 
 def test_a_discarded_volatile_read_is_neither_a_result_nor_an_argument():

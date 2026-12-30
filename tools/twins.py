@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """twins.py: for each function of this game (EUR), the GX Spirit Caller functions it most likely comes from.
 
+    $env:GX_ROOT = "../gx-spirit-caller/brain"  # PowerShell
     python tools/twins.py                    # writes build/twins.json: under a minute, 10 minutes the first time
     python tools/twins.py func_02001234 ...  # print what the last run found for these
 
@@ -32,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import match  # noqa: E402
 
 ROOT = match.ROOT
-GX = Path(os.environ.get("GX_ROOT", "C:/Users/leona/Dev/gx-spirit-caller/brain"))
+GX = Path(os.environ["GX_ROOT"]).resolve() if os.environ.get("GX_ROOT") else None
 CACHE = ROOT / "build" / "twins_cache"
 
 
@@ -638,6 +639,8 @@ def main() -> int:
         for f in a.func:
             print(f, json.dumps({"twins": d["twins"].get(f), "here": d["here"].get(f)}, indent=1, ensure_ascii=False))
         return 0
+    if GX is None or not (GX / "src/main").is_dir():
+        ap.error("set GX_ROOT to the Spirit Caller checkout")
     t = time.time()
 
     def log(s):

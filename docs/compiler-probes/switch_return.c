@@ -1,4 +1,4 @@
-/* func_ov000_021b7f04, Ov000_WriteWindowMode: `return` in each case. With `break` 1.2 runs the last case under
+/* ov000 0x021b7f04, Ov000_WriteWindowMode: `return` in each case. With `break` 1.2 runs the last case under
  * conditions, `ldreq`, `biceq`, instead of branching to it. */
 typedef volatile unsigned int vu32;
 #define DISPCNT (*(vu32 *)0x04000000)

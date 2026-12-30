@@ -1,4 +1,4 @@
-/* func_02036278, NNS_G2dInitImagePaletteProxy: an array inside a struct, not `p[i + 2]`. */
+/* main 0x02036278, NNS_G2dInitImagePaletteProxy: an array inside a struct, not `p[i + 2]`. */
 typedef struct { int f0, f4, location[3]; } Proxy;
 
 void func_02036278(Proxy *proxy) {

@@ -1,4 +1,4 @@
-/* func_0205df44, _dflt. 1.2 does not know `nofralloc`; its asm functions have no frame anyway, so leave it out. */
+/* main 0x0205df44, _dflt. 1.2 does not know `nofralloc`; its asm functions have no frame anyway, so leave it out. */
 asm double func_0205df44(int x) {
 #ifdef OTHER
     nofralloc

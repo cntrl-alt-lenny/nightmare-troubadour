@@ -3,15 +3,13 @@
 What the compilers do that a first attempt at matching a function will not expect. Each entry says
 what you see, why, what to do and which compilers it concerns.
 
-**All of it was learned on another game**, GX Spirit Caller, with the same family of compilers. The
-functions named as examples are in that game, not in this one. There the default was 2.0; this game
-was built with 1.2, so entries marked 2.0 matter only if a part of this game turns out to use it.
-Add what this game teaches, with a function that shows it, and correct what proves wrong here.
+The examples below come from GX Spirit Caller, which used 2.0 by default. Nightmare Troubadour
+most likely used 1.2. Our build defaults to `1.2/base`. Two files in `src/main/`,
+`func_02037754.sp1p2.c` and `func_0203777c.sp1p2.c`, use `2.0/sp1p2`.
 
-Which file name picks which compiler is in [`tools/compilers.py`](../tools/compilers.py).
-
-What this game's own compiler wants, each with a tested example, is in [`compiler-map.md`](compiler-map.md#quirks).
-This file is wider: it covers later compilers too, which this game has not needed so far.
+See [the compiler table](../tools/compilers.py) for file suffixes and
+[the compiler map](compiler-map.md#quirks) for this game's examples.
+A tier is a compiler version. An epilogue is the sequence of instructions that returns to the caller.
 
 ## Picking the tier
 
@@ -19,8 +17,8 @@ This file is wider: it covers later compilers too, which this game has not neede
 
 - **See:** the body matches but the return is `pop {..., pc}` where the target
   has `pop {..., lr}` then `bx lr`.
-- **Cause:** only mwcc 1.2 up to sp2p3 emits the two-step return. No flag
-  or pragma makes 2.0 do it (`-O0` does, but also spills arguments).
+- **Cause:** With the project's optimisation settings, only mwcc 1.2 up to sp2p3
+  emits the two-step return. At `-O0`, 2.0 does too, but also spills arguments.
 - **Do:** use such a compiler. In this game it is the default.
 - **Tier:** 1.2/base, the default.
 

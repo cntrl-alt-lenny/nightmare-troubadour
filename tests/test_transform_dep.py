@@ -45,12 +45,12 @@ class TestImportDFile(unittest.TestCase):
     def test_z_drive_path_stripped_to_unix(self):
         path = _write_d(
             "build/file.o:\\\n"
-            " Z:\\home\\user\\src\\file.c \\\n"
-            " Z:\\home\\user\\src\\file.h\n"
+            " Z:\\work\\project\\src\\file.c \\\n"
+            " Z:\\work\\project\\src\\file.h\n"
         )
         out = import_d_file(path)
-        self.assertIn("/home/user/src/file.c", out)
-        self.assertIn("/home/user/src/file.h", out)
+        self.assertIn("/work/project/src/file.c", out)
+        self.assertIn("/work/project/src/file.h", out)
         # The Z: prefix must NOT survive.
         self.assertNotIn("Z:", out)
         self.assertNotIn("z:", out)
@@ -62,7 +62,7 @@ class TestImportDFile(unittest.TestCase):
         # them intact and not mangle the target name.
         path = _write_d(
             "build/eur/file.o: \\\n"
-            " Z:\\home\\user\\src\\file.c\n"
+            " Z:\\work\\project\\src\\file.c\n"
         )
         out = import_d_file(path)
         first_line = out.splitlines()[0]

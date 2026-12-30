@@ -1,4 +1,4 @@
-/* func_ov001_0225e2c0, a step of a table: the counter goes up before the state is cleared. The scheduler turns the
+/* ov001 0x0225e2c0, a step of a table: the counter goes up before the state is cleared. The scheduler turns the
  * two stores round, so the order of the stores in the original is not the order of the source. */
 typedef int (*Step)(void);
 extern struct { char pad[0xb54]; int step, state; } data_02094160;

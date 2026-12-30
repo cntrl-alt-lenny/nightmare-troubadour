@@ -1,4 +1,4 @@
-/* func_02041cac, RemoveCommandByPlayer: the same with three locals. */
+/* main 0x02041cac, RemoveCommandByPlayer: the same with three locals. */
 typedef struct { int link[2]; void *player; } Command;
 extern int func_02049ef4(void);
 extern void func_02049f08(int irq);
