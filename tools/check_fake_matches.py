@@ -562,13 +562,65 @@ def _ror(value: int, amount: int) -> int:
     return ((value >> amount) | (value << (32 - amount))) & 0xFFFFFFFF
 
 
+def _leaves(data: bytes, start: int, end: int, kind: str) -> bool:
+    """Does the code in [start, end) end in an instruction that never goes on to the next one?"""
+    if kind == "$a":
+        if end - start < 4:
+            return False
+        word, = struct.unpack_from("<I", data, end - 4)
+        return word >> 28 == 0xE and (
+            word & 0x0F000000 == 0x0A000000                       # b
+            or word & 0x0FFFFFF0 == 0x012FFF10                    # bx
+            or word & 0x0E108000 == 0x08108000                    # ldm with pc
+            or word & 0x0C10F000 == 0x0410F000                    # ldr pc
+            or (word & 0x0C00F000 == 0x0000F000 and word & 0x01800000 != 0x01000000))  # mov, add ... to pc
+    while end - start >= 2:
+        half, = struct.unpack_from("<H", data, end - 2)
+        if half not in (0, 0x46C0):                               # padding before a pool
+            return (half >> 11 == 0x1C or half & 0xFF87 == 0x4700  # b, bx
+                    or half & 0xFF00 == 0xBD00                    # pop with pc
+                    or half & 0xFF87 in (0x4487, 0x4687))         # add pc, mov pc
+        end -= 2
+    return False
+
+
+def _reached(data: bytes, spans: list[tuple[int, int, str]], relocated: set[int]) -> set[int]:
+    """The offsets of data words that the code around them runs."""
+    reached = set()
+    code = None
+    for start, end, kind in spans:
+        if kind == "$d":
+            if code and end > start and not _leaves(data, *code):
+                reached.add(start & ~3)
+        elif end > start:
+            code = (start, end, kind)
+    for start, end, kind in spans:
+        if kind == "$a":
+            for off in range(start, end - 3, 4):
+                word, = struct.unpack_from("<I", data, off)
+                if word & 0x0E000000 == 0x0A000000 and word >> 28 != 0xF and off not in relocated:  # b, bl
+                    reached.add(off + 8 + ((word & 0xFFFFFF ^ 0x800000) - 0x800000) * 4)
+        elif kind == "$t":
+            for off in range(start, end - 1, 2):
+                half, = struct.unpack_from("<H", data, off)
+                if off in relocated:
+                    continue
+                if half >> 11 == 0x1C:                            # b
+                    reached.add((off + 4 + ((half & 0x7FF ^ 0x400) - 0x400) * 2) & ~3)
+                elif half >> 12 == 0xD and half >> 8 & 0xF < 0xE:  # b<condition>
+                    reached.add((off + 4 + ((half & 0xFF ^ 0x80) - 0x80) * 2) & ~3)
+    return reached
+
+
 def data_words_in_code(path: Path) -> list[tuple[str, int]]:
     """Return (section, offset) of every raw data word in a code section.
 
     A `$d` mapping symbol marks data in a code section. A word there is
     honest when a pc-relative `ldr` or `add` in the same section loads it (a
     literal pool) or a relocation covers it (a pointer the linker fills in).
-    Anything else is a word somebody wrote into `.text`.
+    Anything else is a word somebody wrote into `.text`. So is a word that runs as an
+    instruction, whether or not something also loads it: the code before it does not
+    end in a jump, a branch of the same section goes to it, or a function begins there.
     """
     buf = path.read_bytes()
     if buf[:4] != b"\x7fELF" or buf[4] != 1 or buf[5] != 1:
@@ -591,6 +643,7 @@ def data_words_in_code(path: Path) -> list[tuple[str, int]]:
 
     shstr = strtab(shstrndx)
     marks: dict[int, list[tuple[int, str]]] = {}
+    entries: dict[int, set[int]] = {}  # where functions begin
     for s in sections:
         if s[1] != 2:  # SHT_SYMTAB
             continue
@@ -598,6 +651,8 @@ def data_words_in_code(path: Path) -> list[tuple[str, int]]:
         for off in range(s[4], s[4] + s[5], 16):
             st_name, st_value, _size, _info, _other, st_shndx = struct.unpack_from("<IIIBBH", buf, off)
             name = cstr(table, st_name)
+            if _info & 0xF == 2:  # STT_FUNC
+                entries.setdefault(st_shndx, set()).add(st_value & ~3)
             if name in ("$a", "$t", "$d") and 0 < st_shndx < shnum \
                     and sections[st_shndx][8] & SHF_EXECINSTR:
                 marks.setdefault(st_shndx, []).append((st_value, name))
@@ -616,6 +671,7 @@ def data_words_in_code(path: Path) -> list[tuple[str, int]]:
         spans = [(start, points[i + 1][0] if i + 1 < len(points) else len(data), kind)
                  for i, (start, kind) in enumerate(points)]
         loaded: set[int] = set()
+        executed = _reached(data, spans, relocated.get(index, set())) | entries.get(index, set())
         for start, end, kind in spans:
             if kind == "$a":
                 for off in range(start, end - 3, 4):
@@ -636,7 +692,7 @@ def data_words_in_code(path: Path) -> list[tuple[str, int]]:
             if kind != "$d":
                 continue
             for off in range(start, end, 4):
-                if off not in loaded and off not in relocated.get(index, ()):
+                if off in executed or (off not in loaded and off not in relocated.get(index, ())):
                     bad.append((section_name, off))
     return bad
 
@@ -651,6 +707,9 @@ def scan_objects(root: Path, regions: tuple[str, ...]) -> tuple[list[Finding], l
             continue
         for unit in built_units(root, region):
             if not unit.endswith(SUFFIXES):
+                continue
+            if not (root / unit).is_file():
+                problems.append(f"[{region}] {unit}: delinks.txt names it, but the source is missing")
                 continue
             obj = root / "build" / region / Path(unit).with_suffix(".o")
             if not obj.is_file():
