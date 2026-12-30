@@ -56,8 +56,10 @@ too many	func_0203176c	src/main/func_0203176c.c	src/main/func_0202d1d0.c	not rea
 too many	func_0203176c	src/main/func_0203176c.c	src/main/func_02031cb4.c	not read yet
 too many	func_02034f90	src/main/func_02034f90.c	src/overlay001/func_ov001_02261708.c	not read yet
 too many	func_0205259c	src/main/func_0205259c.c	src/main/CARDi_ReadRom.c	not read yet
+too many	func_ov005_021bea54	src/overlay005/func_ov005_021bea54.c	src/overlay005/func_ov005_021bed7c.c	not read yet
 too many	func_ov005_021bfbec	src/overlay005/func_ov005_021bfbec.c	src/overlay005/func_ov005_021bfd54.c	not read yet
 too many	func_ov006_021bc8c0	src/overlay006/func_ov006_021bc8c0.c	src/overlay006/func_ov006_021be1b0.c	not read yet
+too many	func_ov006_021bcfac	src/overlay006/func_ov006_021bcfac.c	src/overlay006/func_ov006_021bd00c.c	not read yet
 too many	func_ov007_021b6c50	src/overlay007/func_ov007_021b6c50.c	src/overlay007/func_ov007_021b6420.c	not read yet
 too many	func_ov007_021b7b70	src/overlay007/func_ov007_021b7b70.c	src/overlay007/func_ov007_021b6420.c	not read yet
 too many	func_ov008_021b670c	src/overlay008/func_ov008_021b670c.c	src/overlay008/func_ov008_021b6be8.c	not read yet

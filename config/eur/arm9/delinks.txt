@@ -272,6 +272,10 @@ src/main/func_02006170.c:
     complete
     .text start:0x02006170 end:0x020061cc
 
+src/main/func_020061cc.c:
+    complete
+    .text start:0x020061cc end:0x0200622c
+
 src/main/SpriteList_Clear.c:
     complete
     .text start:0x0200622c end:0x020062a8
@@ -371,6 +375,10 @@ src/main/func_02007110.c:
 src/main/func_020071f8.c:
     complete
     .text start:0x020071f8 end:0x02007244
+
+src/main/func_02007244.c:
+    complete
+    .text start:0x02007244 end:0x02007320
 
 src/main/func_02007418.c:
     complete
@@ -600,9 +608,25 @@ src/main/func_0200aab4.c:
     complete
     .text start:0x0200aab4 end:0x0200ab2c
 
+src/main/func_0200ab2c.c:
+    complete
+    .text start:0x0200ab2c end:0x0200ac08
+
+src/main/func_0200ac08.c:
+    complete
+    .text start:0x0200ac08 end:0x0200ace0
+
 src/main/func_0200ace0.c:
     complete
     .text start:0x0200ace0 end:0x0200ad58
+
+src/main/func_0200ad58.c:
+    complete
+    .text start:0x0200ad58 end:0x0200ae48
+
+src/main/func_0200ae48.c:
+    complete
+    .text start:0x0200ae48 end:0x0200aec4
 
 src/main/func_0200aec4.c:
     complete
@@ -611,6 +635,10 @@ src/main/func_0200aec4.c:
 src/main/func_0200b2dc.c:
     complete
     .text start:0x0200b2dc end:0x0200bd58
+
+src/main/func_0200bd58.c:
+    complete
+    .text start:0x0200bd58 end:0x0200bde8
 
 src/main/func_0200bde8.c:
     complete
@@ -691,6 +719,10 @@ src/main/func_0200d9b0.c:
 src/main/func_0200da08.c:
     complete
     .text start:0x0200da08 end:0x0200db78
+
+src/main/func_0200e2e8.c:
+    complete
+    .text start:0x0200e2e8 end:0x0200e38c
 
 src/main/Object3d_CopyDrawIndices.c:
     complete
@@ -1363,6 +1395,10 @@ src/main/func_020191d8.c:
 src/main/func_02019208.c:
     complete
     .text start:0x02019208 end:0x02019240
+
+src/main/func_02019240.c:
+    complete
+    .text start:0x02019240 end:0x020192dc
 
 src/main/func_020192dc.c:
     complete
@@ -2076,6 +2112,10 @@ src/main/func_0201efbc.c:
     complete
     .text start:0x0201efbc end:0x0201f130
 
+src/main/func_0201f130.c:
+    complete
+    .text start:0x0201f130 end:0x0201f228
+
 src/main/ScriptPlayer_GetOption.c:
     complete
     .text start:0x0201f228 end:0x0201f238
@@ -2091,6 +2131,14 @@ src/main/ScriptPlayer_Draw.c:
 src/main/ScriptPlayer_Update.c:
     complete
     .text start:0x0201f28c end:0x0201f2cc
+
+src/main/func_0201f2cc.c:
+    complete
+    .text start:0x0201f2cc end:0x0201f308
+
+src/main/func_0201f308.c:
+    complete
+    .text start:0x0201f308 end:0x0201f340
 
 src/main/func_0201f340.c:
     complete
@@ -2212,6 +2260,10 @@ src/main/func_02020990.c:
     complete
     .text start:0x02020990 end:0x02020998
 
+src/main/func_02020998.c:
+    complete
+    .text start:0x02020998 end:0x020209f0
+
 src/main/Script_SetClearColour.c:
     complete
     .text start:0x020209f0 end:0x02020a2c
@@ -2247,6 +2299,10 @@ src/main/func_02020f20.c:
 src/main/Script_ReleaseCamera.c:
     complete
     .text start:0x02021430 end:0x0202146c
+
+src/main/func_0202146c.c:
+    complete
+    .text start:0x0202146c end:0x020214e0
 
 src/main/func_020214e0.c:
     complete
@@ -2316,6 +2372,10 @@ src/main/func_020227cc.c:
     complete
     .text start:0x020227cc end:0x020227e0
 
+src/main/func_020227e0.c:
+    complete
+    .text start:0x020227e0 end:0x020228b0
+
 src/main/func_02022d0c.c:
     complete
     .text start:0x02022d0c end:0x02022d8c
@@ -2347,6 +2407,10 @@ src/main/func_02023cf8.c:
 src/main/func_02023d78.c:
     complete
     .text start:0x02023d78 end:0x02023d80
+
+src/main/func_02023d80.c:
+    complete
+    .text start:0x02023d80 end:0x02023ddc
 
 src/main/func_02023ddc.c:
     complete
@@ -2412,6 +2476,10 @@ src/main/func_0202522c.c:
     complete
     .text start:0x0202522c end:0x02025240
 
+src/main/func_02025240.c:
+    complete
+    .text start:0x02025240 end:0x020252d8
+
 src/main/func_020252d8.c:
     complete
     .text start:0x020252d8 end:0x020253c8
@@ -2448,6 +2516,10 @@ src/main/func_02025d18.c:
     complete
     .text start:0x02025d18 end:0x02025d70
 
+src/main/func_02025d70.c:
+    complete
+    .text start:0x02025d70 end:0x02025e1c
+
 src/main/Script_SetWindowMasks.c:
     complete
     .text start:0x02025e1c end:0x02025f40
@@ -2468,6 +2540,10 @@ src/main/Script_FreeEffectMotions.c:
     complete
     .text start:0x020260d0 end:0x0202613c
 
+src/main/func_0202613c.c:
+    complete
+    .text start:0x0202613c end:0x020261f4
+
 src/main/func_020261f4.c:
     complete
     .text start:0x020261f4 end:0x020262e4
@@ -2483,6 +2559,10 @@ src/main/func_0202658c.c:
 src/main/Script_ReleaseEffect.c:
     complete
     .text start:0x02026970 end:0x020269ac
+
+src/main/func_020269ac.c:
+    complete
+    .text start:0x020269ac end:0x02026a34
 
 src/main/func_02026a34.c:
     complete
@@ -2507,6 +2587,10 @@ src/main/func_02026ad0.c:
 src/main/func_02026b9c.c:
     complete
     .text start:0x02026b9c end:0x02026c5c
+
+src/main/func_02026c5c.c:
+    complete
+    .text start:0x02026c5c end:0x02026c94
 
 src/main/func_02026c94.c:
     complete
@@ -2747,6 +2831,14 @@ src/main/CardText_Update.c:
 src/main/func_020281dc.c:
     complete
     .text start:0x020281dc end:0x02028594
+
+src/main/func_02028594.c:
+    complete
+    .text start:0x02028594 end:0x02028688
+
+src/main/func_02028688.c:
+    complete
+    .text start:0x02028688 end:0x02028780
 
 src/main/func_02028780.c:
     complete
@@ -3468,6 +3560,10 @@ src/main/AllocFromTail_frmheap.c:
     complete
     .text start:0x02033efc end:0x02033f78
 
+src/main/func_02033f78.c:
+    complete
+    .text start:0x02033f78 end:0x02033ff8
+
 src/main/InitFrameHeap.c:
     complete
     .text start:0x02033ff8 end:0x02034048
@@ -3904,6 +4000,10 @@ src/main/func_02037338.c:
     complete
     .text start:0x02037338 end:0x020373f4
 
+src/main/func_020373f4.c:
+    complete
+    .text start:0x020373f4 end:0x0203745c
+
 src/main/func_0203745c.c:
     complete
     .text start:0x0203745c end:0x02037508
@@ -4031,6 +4131,10 @@ src/main/NNSi_G3dFuncSbc_RET.c:
 src/main/NNSi_G3dFuncSbc_NOP.c:
     complete
     .text start:0x02039ff8 end:0x0203a024
+
+src/main/func_0203a024.c:
+    complete
+    .text start:0x0203a024 end:0x0203a120
 
 src/main/func_0203a120.c:
     complete
@@ -4624,6 +4728,10 @@ src/main/NNS_SndStrmInit.c:
     complete
     .text start:0x020403a0 end:0x02040424
 
+src/main/NNSi_SndCaptureEndSleep.c:
+    complete
+    .text start:0x02040424 end:0x020404c4
+
 src/main/NNSi_SndCaptureBeginSleep.c:
     complete
     .text start:0x020404c4 end:0x02040524
@@ -5199,6 +5307,10 @@ src/main/G3X_GetMtxStackLevelPJ.c:
 src/main/G3X_GetMtxStackLevelPV.c:
     complete
     .text start:0x02044f3c end:0x02044f68
+
+src/main/G3X_InitTable.c:
+    complete
+    .text start:0x02044f68 end:0x02045020
 
 src/main/G3X_SetClearColor.c:
     complete

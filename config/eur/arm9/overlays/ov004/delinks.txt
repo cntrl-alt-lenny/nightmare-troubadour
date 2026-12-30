@@ -85,6 +85,10 @@ src/overlay004/func_ov004_021bd1d8.c:
     complete
     .text start:0x021bd1d8 end:0x021bd1dc
 
+src/overlay004/func_ov004_021bd1dc.c:
+    complete
+    .text start:0x021bd1dc end:0x021bd2c4
+
 src/overlay004/func_ov004_021bd2c4.c:
     complete
     .text start:0x021bd2c4 end:0x021bd310
