@@ -1,2 +1,1 @@
 kind	function	defined_in	caller	reason
-too many	func_0201805c	src/main/func_0201805c.c	src/main/func_020170f4.c	original: 0x020172f8 sets r0 to zero. Five other calls follow setters with no argument setup. The callee ignores r0.

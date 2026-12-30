@@ -1132,10 +1132,6 @@ src/main/func_02016cd4.c:
     complete
     .text start:0x02016cd4 end:0x020170f4
 
-src/main/func_020170f4.c:
-    complete
-    .text start:0x020170f4 end:0x020175d0
-
 src/main/func_020175d0.c:
     complete
     .text start:0x020175d0 end:0x02017b08
