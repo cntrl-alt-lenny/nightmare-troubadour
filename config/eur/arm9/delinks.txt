@@ -148,6 +148,22 @@ src/main/func_02003570.c:
     complete
     .text start:0x02003570 end:0x0200366c
 
+src/main/func_0200366c.c:
+    complete
+    .text start:0x0200366c end:0x02003c38
+
+src/main/func_02003c38.c:
+    complete
+    .text start:0x02003c38 end:0x02004180
+
+src/main/func_02004644.c:
+    complete
+    .text start:0x02004644 end:0x02004ba8
+
+src/main/func_02004ba8.c:
+    complete
+    .text start:0x02004ba8 end:0x02004f54
+
 src/main/Text_BlitOutlineMask.c:
     complete
     .text start:0x02004f54 end:0x020052d8
@@ -492,6 +508,10 @@ src/main/func_02009238.c:
     complete
     .text start:0x02009238 end:0x02009240
 
+src/main/func_02009240.c:
+    complete
+    .text start:0x02009240 end:0x02009e54
+
 src/main/func_02009e54.c:
     complete
     .text start:0x02009e54 end:0x02009e84
@@ -560,6 +580,14 @@ src/main/func_0200aab4.c:
     complete
     .text start:0x0200aab4 end:0x0200ab2c
 
+src/main/func_0200aec4.c:
+    complete
+    .text start:0x0200aec4 end:0x0200b2dc
+
+src/main/func_0200b2dc.c:
+    complete
+    .text start:0x0200b2dc end:0x0200bd58
+
 src/main/func_0200bde8.c:
     complete
     .text start:0x0200bde8 end:0x0200bf00
@@ -567,6 +595,10 @@ src/main/func_0200bde8.c:
 src/main/Object3d_SetPaletteBase.c:
     complete
     .text start:0x0200c980 end:0x0200c9a4
+
+src/main/func_0200ca78.c:
+    complete
+    .text start:0x0200ca78 end:0x0200ce18
 
 src/main/func_0200ce18.c:
     complete
@@ -820,6 +852,10 @@ src/main/func_020122c8.c:
     complete
     .text start:0x020122c8 end:0x020125c0
 
+src/main/func_020125c0.c:
+    complete
+    .text start:0x020125c0 end:0x02012b20
+
 src/main/func_02012b20.c:
     complete
     .text start:0x02012b20 end:0x02012c0c
@@ -996,9 +1032,49 @@ src/main/func_02014208.c:
     complete
     .text start:0x02014208 end:0x02014364
 
+src/main/func_02014364.c:
+    complete
+    .text start:0x02014364 end:0x02014774
+
+src/main/func_02014774.c:
+    complete
+    .text start:0x02014774 end:0x02014bbc
+
+src/main/func_02014bbc.c:
+    complete
+    .text start:0x02014bbc end:0x02015290
+
+src/main/func_02015290.c:
+    complete
+    .text start:0x02015290 end:0x02015aa4
+
+src/main/func_02015aa4.c:
+    complete
+    .text start:0x02015aa4 end:0x0201652c
+
+src/main/func_0201652c.c:
+    complete
+    .text start:0x0201652c end:0x02016b20
+
 src/main/func_02016b20.c:
     complete
     .text start:0x02016b20 end:0x02016cd4
+
+src/main/func_02016cd4.c:
+    complete
+    .text start:0x02016cd4 end:0x020170f4
+
+src/main/func_020170f4.c:
+    complete
+    .text start:0x020170f4 end:0x020175d0
+
+src/main/func_020175d0.c:
+    complete
+    .text start:0x020175d0 end:0x02017b08
+
+src/main/func_02017b08.c:
+    complete
+    .text start:0x02017b08 end:0x0201805c
 
 src/main/func_0201805c.c:
     complete
@@ -1244,6 +1320,10 @@ src/main/func_020192f8.c:
     complete
     .text start:0x020192f8 end:0x02019394
 
+src/main/func_02019394.c:
+    complete
+    .text start:0x02019394 end:0x02019818
+
 src/main/func_02019818.c:
     complete
     .text start:0x02019818 end:0x02019840
@@ -1459,6 +1539,10 @@ src/main/func_0201aa54.c:
 src/main/func_0201ac7c.c:
     complete
     .text start:0x0201ac7c end:0x0201ad74
+
+src/main/func_0201ad74.c:
+    complete
+    .text start:0x0201ad74 end:0x0201b154
 
 src/main/func_0201b154.c:
     complete
@@ -2036,6 +2120,10 @@ src/main/func_02020314.c:
     complete
     .text start:0x02020314 end:0x02020324
 
+src/main/func_02020324.c:
+    complete
+    .text start:0x02020324 end:0x020208b8
+
 src/main/func_020208b8.c:
     complete
     .text start:0x020208b8 end:0x020208d4
@@ -2212,6 +2300,10 @@ src/main/func_0202561c.c:
     complete
     .text start:0x0202561c end:0x0202566c
 
+src/main/func_0202566c.c:
+    complete
+    .text start:0x0202566c end:0x02025c00
+
 src/main/func_02025c00.c:
     complete
     .text start:0x02025c00 end:0x02025c50
@@ -2251,6 +2343,10 @@ src/main/func_020261f4.c:
 src/main/Script_ApplyEffect.c:
     complete
     .text start:0x020262e4 end:0x0202658c
+
+src/main/func_0202658c.c:
+    complete
+    .text start:0x0202658c end:0x02026970
 
 src/main/Script_ReleaseEffect.c:
     complete
@@ -2536,6 +2632,14 @@ src/main/Layer_IsSubBackground.c:
     complete
     .text start:0x02029290 end:0x020292d0
 
+src/main/func_020292d0.c:
+    complete
+    .text start:0x020292d0 end:0x02029a50
+
+src/main/func_02029a50.c:
+    complete
+    .text start:0x02029a50 end:0x02029f14
+
 src/main/func_02029f14.c:
     complete
     .text start:0x02029f14 end:0x0202a074
@@ -2595,6 +2699,14 @@ src/main/func_0202ab44.c:
 src/main/func_0202ac9c.c:
     complete
     .text start:0x0202ac9c end:0x0202af8c
+
+src/main/func_0202af8c.c:
+    complete
+    .text start:0x0202af8c end:0x0202b314
+
+src/main/func_0202b314.c:
+    complete
+    .text start:0x0202b314 end:0x0202bb08
 
 src/main/func_0202bb08.c:
     complete
@@ -2763,6 +2875,10 @@ src/main/func_0202d85c.c:
 src/main/Sound_PlayEffect.c:
     complete
     .text start:0x0202d8e0 end:0x0202d92c
+
+src/main/func_0202d92c.c:
+    complete
+    .text start:0x0202d92c end:0x0202dcc4
 
 src/main/func_0202dcc4.c:
     complete
@@ -3839,6 +3955,10 @@ src/main/func_0203b23c.c:
 src/main/func_0203b274.c:
     complete
     .text start:0x0203b274 end:0x0203b414
+
+src/main/func_0203c258.c:
+    complete
+    .text start:0x0203c258 end:0x0203c640
 
 src/main/func_0203c640.c:
     complete
@@ -5804,6 +5924,10 @@ src/main/func_0204cb84.c:
     complete
     .text start:0x0204cb84 end:0x0204cc00
 
+src/main/func_0204cc00.c:
+    complete
+    .text start:0x0204cc00 end:0x0204cfc0
+
 src/main/func_0204cfc0.c:
     complete
     .text start:0x0204cfc0 end:0x0204d1dc
@@ -6340,6 +6464,10 @@ src/main/WmClearFifoRecvFlag.c:
     complete
     .text start:0x02052d2c end:0x02052d48
 
+src/main/func_02052d48.c:
+    complete
+    .text start:0x02052d48 end:0x020530e8
+
 src/main/WMi_CheckStateEx.c:
     complete
     .text start:0x020530e8 end:0x02053190
@@ -6640,6 +6768,10 @@ src/main/__StringWrite.c:
     complete
     .text start:0x02055b70 end:0x02055bc0
 
+src/main/func_02056bc8.c:
+    complete
+    .text start:0x02056bc8 end:0x02056f88
+
 src/main/func_02056f88.c:
     complete
     .text start:0x02056f88 end:0x02057270
@@ -6647,6 +6779,10 @@ src/main/func_02056f88.c:
 src/main/func_02057270.c:
     complete
     .text start:0x02057270 end:0x020574d4
+
+src/main/func_020574d4.c:
+    complete
+    .text start:0x020574d4 end:0x02057ab0
 
 src/main/Runtime_SetRandomSeed.c:
     complete
@@ -6667,6 +6803,10 @@ src/main/vsscanf.c:
 src/main/func_02057d18.c:
     complete
     .text start:0x02057d18 end:0x02057d90
+
+src/main/func_0205889c.c:
+    complete
+    .text start:0x0205889c end:0x02058db0
 
 src/main/func_02058db0.c:
     complete
@@ -6719,6 +6859,10 @@ src/main/func_0205bf6c.c:
 src/main/func_0205c250.c:
     complete
     .text start:0x0205c250 end:0x0205c25c
+
+src/main/func_0205c25c.c:
+    complete
+    .text start:0x0205c25c end:0x0205c9b0
 
 src/main/__num2dec.c:
     complete

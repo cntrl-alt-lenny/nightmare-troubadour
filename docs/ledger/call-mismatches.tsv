@@ -35,6 +35,7 @@ too few	Ov020_GetPileBasePosition	src/overlay020/Ov020_GetPileBasePosition.c	src
 too few	Ov020_GetPileBasePosition	src/overlay020/Ov020_GetPileBasePosition.c	src/overlay020/func_ov020_0225a8d8.c	not read yet
 too few	func_0203177c	src/main/func_0203177c.c	src/main/func_0203175c.c	not read yet
 too few	func_0203177c	src/main/func_0203177c.c	src/main/func_0203176c.c	not read yet
+too few	func_0205c250	src/main/func_0205c250.c	src/main/func_0205c25c.c	not read yet
 too many	Ov020_CanActivateSetTwoCardsDuringEnemyBattle	src/overlay020/Ov020_CanActivateSetTwoCardsDuringEnemyBattle.c	src/overlay020/Ov020_ResolveMagicalHats.c	not read yet
 too many	Ov020_ResolveApplyKindTwoToFittingSlots	src/overlay020/Ov020_ResolveApplyKindTwoToFittingSlots.c	src/overlay020/Ov020_ResolveCurseOfAnubis.c	not read yet
 too many	Ov020_ResolveReviveSelf	src/overlay020/Ov020_ResolveReviveSelf.c	src/overlay020/Ov020_ResolveReviveOrSendChosenDeckKind.c	not read yet
@@ -43,6 +44,7 @@ too many	Ov020_StartDiscardCost	src/overlay020/Ov020_StartDiscardCost.c	src/over
 too many	Snd_ResetInstrumentCursor	src/main/Snd_ResetInstrumentCursor.c	src/main/LoadSingleWaves.c	not read yet
 too many	func_0201312c	src/main/func_0201312c.c	src/overlay015/func_ov015_02261764.c	not read yet
 too many	func_02013834	src/main/func_02013834.c	src/overlay015/func_ov015_0226517c.c	not read yet
+too many	func_0201805c	src/main/func_0201805c.c	src/main/func_020170f4.c	not read yet
 too many	func_0201f454	src/main/func_0201f454.c	src/overlay005/func_ov005_021bf6ec.c	not read yet
 too many	func_0203175c	src/main/func_0203175c.c	src/main/func_02031830.c	not read yet
 too many	func_0203176c	src/main/func_0203176c.c	src/main/func_0202d1d0.c	not read yet
@@ -50,6 +52,7 @@ too many	func_02034f90	src/main/func_02034f90.c	src/overlay001/func_ov001_022617
 too many	func_0205259c	src/main/func_0205259c.c	src/main/CARDi_ReadRom.c	not read yet
 too many	func_ov007_021b6c50	src/overlay007/func_ov007_021b6c50.c	src/overlay007/func_ov007_021b6420.c	not read yet
 too many	func_ov007_021b7b70	src/overlay007/func_ov007_021b7b70.c	src/overlay007/func_ov007_021b6420.c	not read yet
+too many	func_ov020_02232c54	src/overlay020/func_ov020_02232c54.c	src/overlay020/func_ov020_02231238.c	not read yet
 too many	func_ov020_0223b158	src/overlay020/func_ov020_0223b158.c	src/overlay020/func_ov020_02239144.c	not read yet
 too many	func_ov020_0223bc9c	src/overlay020/func_ov020_0223bc9c.c	src/overlay020/func_ov020_02239144.c	not read yet
 too many	func_ov020_022540c8	src/overlay020/func_ov020_022540c8.c	src/overlay020/func_ov020_02254048.c	not read yet
