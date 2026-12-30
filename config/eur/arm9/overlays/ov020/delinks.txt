@@ -473,6 +473,10 @@ src/overlay020/func_ov020_021bdde0.c:
     complete
     .text start:0x021bdde0 end:0x021bde6c
 
+src/overlay020/func_ov020_021bde6c.c:
+    complete
+    .text start:0x021bde6c end:0x021bdef8
+
 src/overlay020/func_ov020_021bdef8.c:
     complete
     .text start:0x021bdef8 end:0x021bdfa8
@@ -5765,6 +5769,10 @@ src/overlay020/Ov020_ListCardsForSameNameDeckSummon.c:
     complete
     .text start:0x022250ac end:0x022251b0
 
+src/overlay020/Ov020_ListCardsForLevelFourHandSummon.c:
+    complete
+    .text start:0x022251b0 end:0x02225248
+
 src/overlay020/Ov020_ListCardsForHiddenSoldiers.c:
     complete
     .text start:0x02225248 end:0x0222531c
@@ -7152,6 +7160,10 @@ src/overlay020/func_ov020_02244768.c:
 src/overlay020/Ov020_AiHasCardInHandOrField.c:
     complete
     .text start:0x022447c4 end:0x02244818
+
+src/overlay020/func_ov020_02244818.c:
+    complete
+    .text start:0x02244818 end:0x022448b4
 
 src/overlay020/func_ov020_022448b4.c:
     complete

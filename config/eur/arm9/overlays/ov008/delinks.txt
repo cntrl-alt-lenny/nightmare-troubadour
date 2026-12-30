@@ -17,6 +17,10 @@ src/overlay008/func_ov008_021b66a0.c:
     complete
     .text start:0x021b66a0 end:0x021b670c
 
+src/overlay008/func_ov008_021b68e8.c:
+    complete
+    .text start:0x021b68e8 end:0x021b6980
+
 src/overlay008/func_ov008_021b6980.c:
     complete
     .text start:0x021b6980 end:0x021b69e8

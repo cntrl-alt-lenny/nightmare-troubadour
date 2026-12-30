@@ -332,6 +332,10 @@ src/main/func_02006a34.c:
     complete
     .text start:0x02006a34 end:0x02006ac8
 
+src/main/func_02006ac8.c:
+    complete
+    .text start:0x02006ac8 end:0x02006c24
+
 src/main/func_02006c24.c:
     complete
     .text start:0x02006c24 end:0x02006c74
@@ -723,6 +727,10 @@ src/main/func_0200e824.c:
 src/main/func_0200e8c4.c:
     complete
     .text start:0x0200e8c4 end:0x0200e9dc
+
+src/main/func_0200e9dc.c:
+    complete
+    .text start:0x0200e9dc end:0x0200eaf4
 
 src/main/func_0200eaf4.c:
     complete
@@ -2040,6 +2048,10 @@ src/main/func_0201edf0.c:
     complete
     .text start:0x0201edf0 end:0x0201ee04
 
+src/main/func_0201ee04.c:
+    complete
+    .text start:0x0201ee04 end:0x0201ef48
+
 src/main/Script_Start.c:
     complete
     .text start:0x0201ef48 end:0x0201ef74
@@ -2047,6 +2059,10 @@ src/main/Script_Start.c:
 src/main/ScriptPlayer_PauseUpdates.c:
     complete
     .text start:0x0201ef74 end:0x0201efbc
+
+src/main/func_0201efbc.c:
+    complete
+    .text start:0x0201efbc end:0x0201f130
 
 src/main/ScriptPlayer_GetOption.c:
     complete
@@ -2220,6 +2236,10 @@ src/main/func_020214e0.c:
     complete
     .text start:0x020214e0 end:0x0202150c
 
+src/main/func_0202150c.c:
+    complete
+    .text start:0x0202150c end:0x020216f4
+
 src/main/Script_ResetLights.c:
     complete
     .text start:0x020216f4 end:0x020217b8
@@ -2279,6 +2299,10 @@ src/main/func_020227cc.c:
 src/main/func_02022d0c.c:
     complete
     .text start:0x02022d0c end:0x02022d8c
+
+src/main/func_02022d8c.c:
+    complete
+    .text start:0x02022d8c end:0x02022ef0
 
 src/main/func_02022ef0.c:
     complete
@@ -2360,6 +2384,10 @@ src/main/func_02024f4c.c:
     complete
     .text start:0x02024f4c end:0x0202502c
 
+src/main/func_0202502c.c:
+    complete
+    .text start:0x0202502c end:0x0202522c
+
 src/main/func_0202522c.c:
     complete
     .text start:0x0202522c end:0x02025240
@@ -2371,6 +2399,10 @@ src/main/func_020252d8.c:
 src/main/func_020253c8.c:
     complete
     .text start:0x020253c8 end:0x0202542c
+
+src/main/func_0202542c.c:
+    complete
+    .text start:0x0202542c end:0x0202561c
 
 src/main/func_0202561c.c:
     complete
@@ -2688,9 +2720,21 @@ src/main/func_02028780.c:
     complete
     .text start:0x02028780 end:0x02028898
 
+src/main/func_02028898.c:
+    complete
+    .text start:0x02028898 end:0x02028a78
+
+src/main/func_02028a78.c:
+    complete
+    .text start:0x02028a78 end:0x02028be4
+
 src/main/func_02028be4.c:
     complete
     .text start:0x02028be4 end:0x02028c58
+
+src/main/func_02028c58.c:
+    complete
+    .text start:0x02028c58 end:0x02028d60
 
 src/main/func_0202903c.c:
     complete
@@ -3196,6 +3240,10 @@ src/main/func_020322ac.c:
     complete
     .text start:0x020322ac end:0x02032408
 
+src/main/func_02032408.c:
+    complete
+    .text start:0x02032408 end:0x020325e0
+
 src/main/Sound_FillStreamBuffer.c:
     complete
     .text start:0x020325e0 end:0x020326c8
@@ -3288,6 +3336,10 @@ src/main/NNS_FndFreeToExpHeap.c:
     complete
     .text start:0x020335f8 end:0x02033638
 
+src/main/func_02033638.c:
+    complete
+    .text start:0x02033638 end:0x020337c0
+
 src/main/NNS_FndAllocFromExpHeapEx.c:
     complete
     .text start:0x020337c0 end:0x02033804
@@ -3307,6 +3359,10 @@ src/main/AllocFromTail_expheap.c:
 src/main/AllocFromHead_expheap.c:
     complete
     .text start:0x02033a0c end:0x02033ad4
+
+src/main/Heap_AllocateFromBlock.c:
+    complete
+    .text start:0x02033ad4 end:0x02033c68
 
 src/main/InitExpHeap.c:
     complete
@@ -3920,6 +3976,10 @@ src/main/func_0203a120.c:
     complete
     .text start:0x0203a120 end:0x0203a198
 
+src/main/func_0203a198.c:
+    complete
+    .text start:0x0203a198 end:0x0203a32c
+
 src/main/G3dDrawInternal_Loop_.c:
     complete
     .text start:0x0203a32c end:0x0203a37c
@@ -4015,6 +4075,10 @@ src/main/NNS_G3dGetMdlSet.c:
 src/main/func_0203adf4.c:
     complete
     .text start:0x0203adf4 end:0x0203ae08
+
+src/main/func_0203ae08.c:
+    complete
+    .text start:0x0203ae08 end:0x0203af68
 
 src/main/NNS_G3dGetResDataByName.c:
     complete

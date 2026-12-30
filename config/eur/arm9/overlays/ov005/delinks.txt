@@ -185,6 +185,10 @@ src/overlay005/func_ov005_021bf8ac.c:
     complete
     .text start:0x021bf8ac end:0x021bf9ac
 
+src/overlay005/func_ov005_021bfbec.c:
+    complete
+    .text start:0x021bfbec end:0x021bfcd8
+
 src/overlay005/func_ov005_021bfcd8.c:
     complete
     .text start:0x021bfcd8 end:0x021bfd3c
