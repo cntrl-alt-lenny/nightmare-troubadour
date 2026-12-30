@@ -16,6 +16,8 @@ The small probes use a different structure layout from those files.
 The table below summarises the original comparison. Its counts predate the correction that
 keeps branch conditions and instruction kinds when masking addresses. They have not been
 remeasured. A return sequence alone narrows the choice without identifying a compiler.
+Where the published TSV lists `1.2/base` with `return shape only`, the tool now reports
+`unknown`.
 
 | Part | Fits | Ruled out | How sure |
 | --- | --- | --- | --- |

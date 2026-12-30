@@ -8,8 +8,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-# Match literal and escaped separators, including Windows drives mounted under WSL.
-HOME = re.compile(rb"(?:[a-z]:|/mnt/[a-z]|(?<![\w./]))[/\\]+(?:users|home|root)[/\\]+[^/\\\s]+", re.I)
+# Windows drives, shell mounts, WSL shares and local paths (including -I flags).
+HOME = re.compile(
+    rb"(?:[a-z]:|/(?:mnt/|cygdrive/)?[a-z]|[/\\]{2,}wsl(?:\$|\.localhost)[/\\]+[^/\\\s]+"
+    rb"|(?<![\w./])(?:-I)?)"
+    rb"[/\\]+(?:users|home|root)[/\\]+(?!<[^/\\\s>]+>)[^/\\\s]+",
+    re.I,
+)
 
 
 def main() -> int:
@@ -19,7 +24,10 @@ def main() -> int:
         if not raw:
             continue
         name = os.fsdecode(raw)
-        data = (ROOT / name).read_bytes()
+        try:
+            data = (ROOT / name).read_bytes()
+        except FileNotFoundError:
+            continue  # deleted locally but still in the index
         # Also catch paths in wide strings.
         if b"\0" in data:
             data = data.replace(b"\0", b"")

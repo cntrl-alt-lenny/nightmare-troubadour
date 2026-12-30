@@ -203,6 +203,14 @@ def test_a_word_cannot_hold_a_wide_result():
         assert kinds(f"struct S {{ {body} }};\nextern struct S f(void);\n", facts) == []
 
 
+def test_half_result_through_typedefs():
+    facts = {"f": fact(returns="value64")}
+    for body, expected in (("int x;", ["half"]), ("int x, y;", []), ("Unknown x;", [])):
+        types = f"typedef struct {{ {body} }} W;\ntypedef W W2;\ntypedef W2 W3;\n"
+        for alias in ("W2", "W3"):
+            assert certain(types + f"extern {alias} f(void);\n", facts) == expected
+
+
 ROW = "f\t1\tvalue64\tstrong strong\tp1"
 BAD_TABLES = {
     "duplicate": [ROW, "f\t?\t?\tunknown unknown\t"],

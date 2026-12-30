@@ -89,17 +89,17 @@ def mask_words(code: bytes, thumb: bool, refs) -> tuple:
         for i in range(len(hs) - 1):
             if hs[i] >> 11 == 0x1E and hs[i + 1] >> 11 in (0x1F, 0x1D):
                 hs[i] &= 0xF800
-                hs[i + 1] &= 0xF800  # BL and BLX have different second halves
+                hs[i + 1] = 0xF800  # the linker can switch BL to BLX
         for offset in refs:
             i = offset // 2
-            if 0 <= i < len(hs) - 1 and not (hs[i] == 0xF000 and hs[i + 1] in (0xF800, 0xE800)):
+            if 0 <= i < len(hs) - 1 and not (hs[i] == 0xF000 and hs[i + 1] == 0xF800):
                 hs[i] = hs[i + 1] = -2  # absolute address
         return ("t", *hs)
     ws = list(struct.unpack(f"<{len(code) // 4}I", code[:len(code) // 4 * 4]))
     refs = set(refs)
     for i, w in enumerate(ws):
         if w & 0xFE000000 == 0xFA000000:
-            ws[i] &= 0xFE000000  # BLX includes bit 24 in the displacement
+            ws[i] = 0xEB000000  # immediate BLX is an unconditional BL to Thumb
         elif w & 0x0F000000 == 0x0B000000 or (4 * i in refs and w & 0x0F000000 == 0x0A000000):
             ws[i] &= 0xFF000000  # preserve the condition and the link bit
         elif 4 * i in refs:

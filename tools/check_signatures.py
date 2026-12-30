@@ -111,8 +111,15 @@ def size_of(text: str, names: dict[str, str], sizes: dict[str, int | None]) -> i
         while words and words[-1] in names and "*" not in text:
             words = names[words[-1]].split()
         return 1 if "char" in words else 2 if "short" in words else 4 * WORDS[kind]
-    word = next((w for w in reversed(text.split()) if w in sizes), None)
-    return sizes[word] if word else None
+    seen = set()
+    while True:
+        word = next((w for w in reversed(text.split()) if w in sizes or w in names), None)
+        if word is None or word in seen:
+            return None
+        if word in sizes:
+            return sizes[word]
+        seen.add(word)
+        text = names[word]
 
 
 def members(body: str) -> Iterator[str]:
