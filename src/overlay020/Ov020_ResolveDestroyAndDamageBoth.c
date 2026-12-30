@@ -24,7 +24,7 @@ extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_GetSlotAttack(int player, int slot);
 extern void Ov020_BeginEventGroup(void);
 extern int Ov020_TryDestroyFirstTarget(Ov020Effect *effect);
-extern int Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
+extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
 extern void Ov020_EndEventGroup(void);
 
 int Ov020_ResolveDestroyAndDamageBoth(Ov020Effect *effect) {

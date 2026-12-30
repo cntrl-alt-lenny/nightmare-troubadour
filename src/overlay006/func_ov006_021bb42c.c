@@ -27,7 +27,7 @@ extern SharedState gSharedState;
 extern void func_02011fa4(int id, int value);
 extern int func_ov006_021be6b8(UnkStruct *self);
 extern int func_ov006_021beffc(UnkStruct2 *self);
-extern void func_0201f2cc(void);
+extern int func_0201f2cc(void);
 extern void func_02026db4(void);
 extern void func_02026f24(void);
 extern void func_02027bd4(void);

@@ -4,8 +4,8 @@ extern char data_ov006_021c03f4[];
 extern int func_ov006_021be41c(void *state);
 extern int func_ov006_021bee04(void *state);
 extern int ScriptPlayer_Update(void);
-extern int func_ov006_021be414(); /* defined without parameters, but the caller passes the state */
-extern int func_ov006_021bedfc(); /* the same */
+extern int func_ov006_021be414(void *self);
+extern int func_ov006_021bedfc(void *self);
 extern int ScriptPlayer_Draw(void);
 
 int func_ov006_021bb3e0(void) {

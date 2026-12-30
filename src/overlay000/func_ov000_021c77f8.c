@@ -73,7 +73,7 @@ extern void *NNS_G3dGetMdlSet(G3dResFile *file);
 extern void func_020373f4(RenderObj *obj, void *model);
 extern void G3d_SetAllCullModes(G3dModel *model, int cull);
 extern void func_ov000_021b9c68(Unk_021b8e24 *arg0);
-extern void func_ov000_021b8e24(Unk_021b8e24 *arg0);
+extern int func_ov000_021b8e24(Unk_021b8e24 *arg0);
 extern void G3d_SetAllLightMasks(G3dModel *model, int lights);
 
 static inline void *GetDictData(const G3dDict *dict, u32 index) {
@@ -86,11 +86,11 @@ static inline void *GetModel(G3dMdlSet *set, u32 index) {
     return (u8 *)set + *(u32 *)GetDictData(&set->dict, index);
 }
 
-void func_ov000_021c77f8(Unk_021c798c *arg0, int arg1) {
+void func_ov000_021c77f8(Unk_021c798c *arg0, const char *name) {
     char text[0x20];
 
     func_ov000_021c798c(arg0);
-    OS_SPrintf(text, data_ov000_0225a638, arg1);
+    OS_SPrintf(text, data_ov000_0225a638, name);
     arg0->unk0 = func_ov000_021b8ff8(text);
     arg0->unk18 = GetModel(NNS_G3dGetMdlSet(arg0->unk0), 0);
     func_020373f4(&arg0->unk1c, arg0->unk18);
@@ -100,7 +100,7 @@ void func_ov000_021c77f8(Unk_021c798c *arg0, int arg1) {
     Unk_021b8e24 first;
     Unk_021b8e24 second;
 
-    OS_SPrintf(text, data_ov000_0225a648, arg1);
+    OS_SPrintf(text, data_ov000_0225a648, name);
     func_ov000_021b9c68(&first);
     first.unk0 = text;
     first.unk4 = &arg0->unk4[0];
@@ -112,15 +112,15 @@ void func_ov000_021c77f8(Unk_021c798c *arg0, int arg1) {
 
     switch (data_ov000_0225dcc4.unk40) {
     case 0:
-        OS_SPrintf(text, data_ov000_0225a658, arg1);
+        OS_SPrintf(text, data_ov000_0225a658, name);
         break;
     case 1:
     case 2:
-        OS_SPrintf(text, data_ov000_0225a668, arg1);
+        OS_SPrintf(text, data_ov000_0225a668, name);
         break;
     case 3:
     case 4:
-        OS_SPrintf(text, data_ov000_0225a67c, arg1);
+        OS_SPrintf(text, data_ov000_0225a67c, name);
         break;
     }
 

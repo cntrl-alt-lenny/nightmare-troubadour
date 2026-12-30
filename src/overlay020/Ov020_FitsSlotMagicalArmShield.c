@@ -29,7 +29,7 @@ extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_ov020_021c0274(int player, int slot);
 /* Defined with (int player, int slot), but this caller also passes the card id in r2:
  * the parameter list is left empty because the two do not agree. */
-extern int func_ov020_021c05c8();
+extern int func_ov020_021c05c8(int player, int slot, int unused);
 
 int Ov020_FitsSlotMagicalArmShield(Ov020Effect *effect, int player, int slot) {
     if (slot >= 5) {

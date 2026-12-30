@@ -22,7 +22,7 @@ typedef struct {
 
 extern UnkCommandQueue gOv020_CommandQueue;
 extern Ov020Battle gOv020_Battle;
-extern void Ov020_StartScreenCommand(int kind, int a, int b, int c);
+extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_IsScreenCommandBusy(int kind);
 
 void func_ov020_021caff8(void) {

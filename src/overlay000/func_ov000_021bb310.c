@@ -1,16 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov000_object.h"
 
-typedef struct {
-    u8 pad0[0xd0];
-    u32 unkD0 : 8;
-    u32 unkD1 : 8;
-    u32 unkD2_0 : 1;
-    u32 unkD2_1 : 1;
-    u32 unkD2_2 : 1;
-    u32 unkD2_3 : 1;
-} UnkStruct;
-
-void func_ov000_021bb310(UnkStruct *self, u32 value) {
+void func_ov000_021bb310(Ov000Object *self, u32 value) {
     self->unkD0 = value;
 }

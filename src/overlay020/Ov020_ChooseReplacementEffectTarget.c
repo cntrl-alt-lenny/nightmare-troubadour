@@ -31,7 +31,7 @@ extern Unk_0228204c data_ov020_0228204c;
 extern int gOv020_PlayerTypes[];
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern void func_ov020_021b8a00(int player, char *text);
+extern void func_ov020_021b8a00(int player, int text);
 extern void Ov020_AddTarget(Ov020Effect *effect, int player, int slot);
 extern void func_ov020_0222c53c(TargetFilter filter);
 extern int func_ov020_0222c4dc(void);
@@ -60,7 +60,7 @@ int Ov020_ChooseReplacementEffectTarget(Ov020Effect *effect, Ov020Effect *previo
     switch (data_ov020_02280274.unk4b0) {
     case 0:
         Ov020_FormatText(buffer, 0x8a, Card_GetName(previous->id));
-        func_ov020_021b8a00(effect->player, buffer);
+        func_ov020_021b8a00(effect->player, (int)buffer);
         data_ov020_02280274.unk484 = previous;
         if (gOv020_PlayerTypes[effect->player] == 1) {
             for (i = 0; i < 2; i++) {

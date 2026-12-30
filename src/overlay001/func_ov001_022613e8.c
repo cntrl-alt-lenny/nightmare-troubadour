@@ -7,12 +7,12 @@ typedef struct {
     s16 unk6;
 } UnkRange;
 
-extern int func_ov001_02261428(int *a, int b, int c, UnkRange *d, int e);
+extern void func_ov001_02261428(int *a, int b, int c, UnkRange *d, void *size);
 
-int func_ov001_022613e8(int *a, int b, int c) {
+void func_ov001_022613e8(int *a, int b, int c) {
     UnkRange range;
 
     range.unk0 = range.unk2 = 0;
     range.unk4 = range.unk6 = *a;
-    return func_ov001_02261428(a, b, c, &range, 0);
+    func_ov001_02261428(a, b, c, &range, 0);
 }

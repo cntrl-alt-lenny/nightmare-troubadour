@@ -1,23 +1,12 @@
-typedef unsigned char u8;
+#include "game/ov000_object.h"
 
-typedef struct Block {
-    u8 pad0[0xc];
-    struct Block *next;
-} Block;
-
-typedef struct {
-    int unk0;
-    Block *unk4;
-} BlockList;
-
-extern BlockList data_ov000_0225a850;
-extern void func_ov000_021bdc1c(Block *block);
+extern int func_ov000_021bdc1c(Ov000TextureNode *block);
 
 void func_ov000_021bda24(void) {
-    Block *block = data_ov000_0225a850.unk4;
+    Ov000TextureNode *block = data_ov000_0225a850.unk4;
 
     while (block != 0) {
-        Block *next = block->next;
+        Ov000TextureNode *next = block->next;
 
         func_ov000_021bdc1c(block);
         block = next;

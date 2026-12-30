@@ -64,7 +64,7 @@ extern char data_02097591[];
 
 /* Empty parameter list: this caller passes a fourth argument (0 in r3), but
    the definition of func_ov000_021c7654 takes only (arg0, x, y). */
-extern void func_ov000_021c7654();
+extern void func_ov000_021c7654(Unk_021c7654 *arg0, int x, int y, int unused);
 extern void NNS_G3dGlbFlushP(void);
 extern void NNS_G3dGeFlushBuffer(void);
 extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness);

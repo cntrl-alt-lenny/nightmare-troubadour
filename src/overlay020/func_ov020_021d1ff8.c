@@ -19,7 +19,7 @@ typedef struct {
 extern UnkCommandQueue gOv020_CommandQueue;
 extern Unk_02282a4c data_ov020_02282a4c;
 extern u16 data_ov020_02282ab8[];
-extern void Ov020_StartScreenCommand(int kind, int a, int b, int c);
+extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_IsScreenCommandBusy(int kind);
 extern int Ov020_GetRawCardIdAt(int player, int slot, int index);
 

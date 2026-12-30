@@ -22,7 +22,7 @@ extern Unk_Player data_ov020_02281068[];
 extern int func_ov020_021bdd4c(int player, int idx);
 extern void func_ov020_021c5918(int player, u16 idx);
 extern int func_ov020_021bdbe4(int copy);
-extern void Ov020_StartScreenCommand(int kind, int a, int b, int c);
+extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int func_ov020_021bdcc0(int player, int idx);
 extern void func_ov020_021c57fc(int player, u16 idx);
 extern int Ov020_IsScreenCommandBusy(int kind);

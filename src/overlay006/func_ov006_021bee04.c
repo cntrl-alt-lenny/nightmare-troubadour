@@ -17,8 +17,7 @@ extern void ScriptObject_SetValue(void *object, int index, int value);
 extern int func_ov006_021becec(UnkStruct *self);
 extern int func_ov006_021beb94(UnkStruct *self, int show);
 extern int func_ov006_021beaf8(UnkStruct *self);
-/* Empty list: defined without parameters, but this caller passes self in r0. */
-extern int func_ov006_021bece4();
+extern int func_ov006_021bece4(void *self);
 extern int func_ov006_021bed94(UnkStruct *self, int arg1);
 extern int func_ov006_021be8b4(UnkStruct *self, int arg1);
 extern int func_ov006_021bebf8(UnkStruct *self);

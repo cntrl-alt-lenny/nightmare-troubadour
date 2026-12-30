@@ -29,7 +29,7 @@ extern Unk_0228204c data_ov020_0228204c;
 extern int gOv020_PlayerTypes[];
 extern void func_ov020_021b8a00(int player, int text);
 extern int Ov020_EffectFitsSlot(Ov020Effect *effect, int player, int slot);
-extern void func_ov020_0222c53c(int value);
+extern void func_ov020_0222c53c(int (*filter)(Ov020Effect *effect, int player, int slot));
 extern int func_ov020_0222c4dc(void);
 extern int func_ov020_021c6c60(int player, int slot);
 extern void Ov020_AppendEffectChoice(Ov020Effect *effect, u16 value);
@@ -57,7 +57,7 @@ int func_ov020_0221ad80(Ov020Effect *effect) {
             return 1;
         }
         func_ov020_021b8a00(effect->player, 0x12);
-        func_ov020_0222c53c((int)Ov020_EffectFitsSlot);
+        func_ov020_0222c53c(Ov020_EffectFitsSlot);
         data_ov020_02280274.unk4b0++;
         return 0;
     case 1:

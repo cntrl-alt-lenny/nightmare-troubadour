@@ -65,7 +65,7 @@ extern int func_02037508(void *arg0, void *arg1);
 extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
 extern void func_02007564(void *arg0, int arg1);
 extern void func_0203745c(void *arg0, void *arg1, void *arg2, int arg3);
-extern void func_02037224(void *obj, int value);
+extern void func_02037224(void *obj, void *value);
 extern void G3d_SetAllLightMasks(G3dModel *model, int lights);
 
 static inline void *GetDictData(const G3dDict *dict, u32 index) {
@@ -102,6 +102,6 @@ void func_ov021_0225f788(Unk_ov021_0225f894 *arg0, int arg1) {
     animation = func_0203b100(func_0203b0e4(arg0->unk4), 0);
     arg0->unk8 = AllocCleared(func_02037508(animation, arg0->unkC), 0x10);
     func_0203745c(arg0->unk8, animation, arg0->unkC, 0);
-    func_02037224(&arg0->unk10, (int)arg0->unk8);
+    func_02037224(&arg0->unk10, arg0->unk8);
     G3d_SetAllLightMasks(arg0->unkC, 3);
 }

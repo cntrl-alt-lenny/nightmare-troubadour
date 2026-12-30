@@ -1,17 +1,7 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov000_object.h"
 
 typedef struct {
-    char pad0[0x54];
-    void *unk54;
-    int *unk58;
-    char pad5c[0x58];
-    int unkb4;
-    char padb8[0x24];
-} Model;
-
-typedef struct {
-    Model unk0;
+    Ov000Object unk0;
     int unkdc;
     u16 unke0;
     u16 unke2;
@@ -24,13 +14,13 @@ typedef struct {
 
 extern int func_ov000_021bdad8(int id, int *out);
 extern void func_ov000_021bda5c(int id);
-extern void func_ov000_021ba074(Model *model, int *res);
+extern void func_ov000_021ba074(Ov000Object *model, int *res);
 /* The next four pass their arguments on to their callees. */
-extern void func_ov000_021bb5c0(Model *model, int x, int y);
-extern void func_ov000_021bb670(Model *model, int x, int y);
-extern void func_ov000_021bb5d8(Model *model, int value);
-extern void func_ov000_021bb6b4(Model *model, unsigned int value);
-extern void func_ov000_021bb628(Model *model, int x, int y, int z, int w);
+extern void func_ov000_021bb5c0(Ov000Object *model, int x, int y);
+extern void func_ov000_021bb670(Ov000Object *model, int x, int y);
+extern void func_ov000_021bb5d8(Ov000Object *model, int value);
+extern void func_ov000_021bb6b4(Ov000Object *model, unsigned int value);
+extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int z, int w);
 extern void func_0203abf4(void *obj, int value);
 
 int func_ov001_022604f0(UnkEntry *entry, int step) {

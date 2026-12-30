@@ -34,7 +34,7 @@ struct SoundEntry;
 extern Unk_02283560 data_ov020_02283560;
 extern Unk_02284280 data_ov020_02284280[16];
 
-extern void func_ov020_022761e8(Unk_02284280 *slots, int id, int value, Unk_be4 *position, int arg4);
+extern void *func_ov020_022761e8(Unk_02284280 *slots, int id, int value, Unk_be4 *position, int arg4);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int clamp(int value, int low, int high) {

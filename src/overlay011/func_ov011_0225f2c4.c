@@ -1,12 +1,4 @@
-typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0x54];
-    void *unk54;
-    int *unk58;
-    char pad5c[0x58];
-    int unkb4;
-} Model;
+#include "game/ov000_object.h"
 
 typedef struct {
     u32 x : 9;
@@ -32,12 +24,11 @@ extern const UnkStruct_0226bc3c data_ov011_0226bc3c;
 extern const UnkStruct_0226bc04 data_ov011_0226bc04;
 
 extern int *func_ov011_0225f5bc(int index);
-extern void func_ov000_021ba008(Model *model, int *res);
-extern void func_ov000_021bb628(Model *model, int x, int y, int width, int height);
-/* Defined with (void); it passes r0-r2 on to its callee. */
-extern void func_ov000_021bb5c0(Model *model, int width, int height);
+extern void func_ov000_021ba008(Ov000Object *model, int *res);
+extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int height);
+extern void func_ov000_021bb5c0(Ov000Object *model, int width, int height);
 
-int func_ov011_0225f2c4(Model *model, int arg1, int index, int arg3) {
+int func_ov011_0225f2c4(Ov000Object *model, int arg1, int index, int arg3) {
     UnkStruct_0226bc78 rects0 = data_ov011_0226bc78;
     UnkStruct_0226bc3c rects1 = data_ov011_0226bc3c;
     UnkStruct_0226bc04 rects2 = data_ov011_0226bc04;

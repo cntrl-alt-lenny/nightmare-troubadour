@@ -43,7 +43,7 @@ extern int Card_GetFrame(int id);
 extern int func_ov020_021bdc34(int player, int copy);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern int Ov020_AskYesNo(char *text);
+extern int Ov020_AskYesNo(int text);
 extern void func_ov020_021daea0(int player, int copy);
 
 int Ov020_StartHeartOfTheUnderdog(Ov020Effect *effect, Ov020Effect *previous) {
@@ -74,7 +74,7 @@ int Ov020_StartHeartOfTheUnderdog(Ov020Effect *effect, Ov020Effect *previous) {
             data_ov020_0228204c.unkA04 = 1;
         } else {
             Ov020_FormatText(text, 0xfa, Card_GetName(effect->id));
-            Ov020_AskYesNo(text);
+            Ov020_AskYesNo((int)text);
         }
         data_ov020_02280274.unk4AC++;
         return 0;

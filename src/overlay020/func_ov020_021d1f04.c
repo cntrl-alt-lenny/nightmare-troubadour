@@ -18,7 +18,7 @@ typedef struct {
 
 extern UnkCommandQueue gOv020_CommandQueue;
 extern Ov020DuelInfo gOv020_DuelInfo;
-extern void Ov020_StartScreenCommand(int kind, int a, int b, int c);
+extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_IsScreenCommandBusy(int kind);
 extern void Ov020_AddToDuelRecord(int id, int amount);
 

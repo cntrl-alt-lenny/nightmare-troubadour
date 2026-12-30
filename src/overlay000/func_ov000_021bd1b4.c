@@ -6,12 +6,11 @@ typedef struct {
     int unk0;
     u32 unk4;
     u8 pad8[0xa4];
-    u16 unkAC[1];
+    u16 unkAC[];
 } Unk_021bd1b4;
 
-/* Empty list: its definition names one parameter, but a second argument is passed here. */
-extern int func_ov000_021bc7e0();
-extern void func_ov000_021bbe7c(int arg0, int arg1, int arg2);
+extern int func_ov000_021bc7e0(int id, int card);
+extern int func_ov000_021bbe7c(int arg0, int arg1, int arg2);
 
 void func_ov000_021bd1b4(Unk_021bd1b4 *arg0) {
     u32 i;

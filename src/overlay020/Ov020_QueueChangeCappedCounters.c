@@ -46,7 +46,7 @@ void Ov020_QueueChangeCappedCounters(int player, int slot, int change) {
                     (u16)(((u8)((data_ov020_0228204c.turnPlayer == player) + 1) << 4) | 2), 0);
         }
         if (func_ov020_021c4a40(player, slot, 0x16de) != 0 && count < 4 && count + change >= 4) {
-            func_ov020_021e04ec(((player << 31) & 0x80000000) | 0x200000 |
+            func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | 0x200000 |
                                         (((u32)slot << 16) & 0x1f0000) |
                                         (func_ov020_021ca8b8(player, slot)->id & 0xffff),
                     (u16)(func_ov020_021ca8b8(player, slot)->player +

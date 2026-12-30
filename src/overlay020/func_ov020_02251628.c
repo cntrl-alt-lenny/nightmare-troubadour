@@ -1,15 +1,16 @@
-typedef unsigned char u8;
+typedef struct Ov020Effect Ov020Effect;
 
 typedef struct {
-    u8 unk0[8];
-} Ov020AiRule;
+    unsigned int card;
+    int (*function)(Ov020Effect *effect, Ov020Effect *previous);
+} CardFunctionEntry;
 
-extern Ov020AiRule gOv020_AiBattleCards[];
-extern int func_ov020_02251a84(int player, Ov020AiRule *rule);
+extern const CardFunctionEntry gOv020_AiBattleCards[4];
+extern int func_ov020_02251a84(int player, const CardFunctionEntry *rule);
 
 int func_ov020_02251628(int player) {
     unsigned int i;
-    Ov020AiRule *rule;
+    const CardFunctionEntry *rule;
 
     for (i = 0, rule = gOv020_AiBattleCards; i < 4; i++, rule++) {
         if (func_ov020_02251a84(player, rule) != 0) {

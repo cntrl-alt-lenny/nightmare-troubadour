@@ -9,7 +9,7 @@ typedef struct {
 extern Struct_02096fa8 data_02096fa8;
 extern void Touch_GetStartPoint(int *x, int *y);
 
-int func_ov020_022675c8(void) {
+int func_ov020_022675c8(int unused) {
     int x;
     int y;
 

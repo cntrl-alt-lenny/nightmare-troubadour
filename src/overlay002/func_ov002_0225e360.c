@@ -1,6 +1,8 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
+#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
+
 typedef struct {
     int x;
     int y;
@@ -51,7 +53,7 @@ struct SoundEntry;
 extern Struct_ov002_02261ca4 data_ov002_02261ca4;
 extern int data_ov002_02261ca0;
 extern Vec data_ov002_02261b84;
-extern short gSinCosTable[];
+extern const short gSinCosTable[];
 
 extern int Ov000_IsFadeOver(void);
 extern int func_ov000_021b8c68(Unk021b8cec *obj);
@@ -157,7 +159,7 @@ int func_ov002_0225e360(void)
     }
     NNS_G3dGlbFlushP();
     NNS_G3dGeFlushBuffer();
-    *(volatile u32 *)0x4000540 = 2;
+    REG_SWAP_BUFFERS = 2;
     SpriteList_Send(1);
     SpriteList_Send(2);
     SpriteList_Clear(1);

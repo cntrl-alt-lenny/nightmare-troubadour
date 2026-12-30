@@ -40,7 +40,7 @@ extern int func_ov020_021b9e3c(void);
 extern void func_ov020_021d45b4(int player, int area, int value);
 extern void Ov020_AppendEffectChoice(Ov020Effect *effect, u16 value);
 
-int Ov020_ChooseListTarget(Ov020Effect *effect) {
+int Ov020_ChooseListTarget(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player = effect->player ^ effect->swapPlayer;
     int filter = func_ov020_0221e0b8(effect);
 

@@ -13,7 +13,7 @@ typedef struct {
 
 extern char *func_ov000_021c408c(int arg0);
 extern char *func_ov000_021c2c00(char *text);
-extern void func_ov000_021c09bc(int arg0, char *arg1, char *arg2);
+extern void func_ov000_021c09bc(u32 arg0, char *arg1, char *arg2);
 
 int func_ov000_021c2ae0(ScriptCommand *command) {
     char *texts[2];

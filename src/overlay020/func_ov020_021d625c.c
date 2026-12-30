@@ -28,7 +28,7 @@ extern void Ov020_QueueRemoveSlotLinkBySource(int player, int slot, int source, 
 extern int Ov020_DestroySlotBySourceId(int player, int slot, int opposing, int sourceCardId);
 extern void Ov020_QueueRemoveLinksFromSlotToMonsters(int sourcePlayer, int sourceSlot);
 
-void func_ov020_021d625c(int player, int slot) {
+void func_ov020_021d625c(int player, int slot, int unused) {
     u16 index = func_ov020_021ca8b8(player, slot)->unk12;
 
     if (index != 0) {

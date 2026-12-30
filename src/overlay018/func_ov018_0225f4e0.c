@@ -52,7 +52,7 @@ extern void G2d_ApplyCellFrame(CellAnimation *sprite, int frame);
 extern char *func_ov000_021b6458(Ov000Item *self);
 extern void CellAnimation_SetFrame(CellAnimation *sprite, u16 frame);
 extern unsigned int NNS_G2dGetAnimCtrlCurrentFrame(AnimationControl *control);
-extern void func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern int func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 
 int func_ov018_0225f4e0(Ov000Item *item)
 {

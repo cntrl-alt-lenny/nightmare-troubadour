@@ -29,7 +29,7 @@ extern void func_ov011_02263180(void);
 extern void func_ov011_02263368(int value);
 extern u32 func_ov011_02263058(void);
 extern void func_ov011_022630c8(void);
-extern void func_ov011_022658f0(void);
+extern int func_ov011_022658f0(void);
 extern void func_ov011_0226472c(int index, int value);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_ov011_0226303c(void);

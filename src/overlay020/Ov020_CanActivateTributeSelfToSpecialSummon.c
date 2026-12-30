@@ -15,7 +15,7 @@ extern int Ov020_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov020_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 extern int func_ov020_021c3a58(int player, int slot);
 
-int Ov020_CanActivateTributeSelfToSpecialSummon(Ov020Effect *effect) {
+int Ov020_CanActivateTributeSelfToSpecialSummon(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int actingPlayer = effect->player ^ effect->swapPlayer;
 
     if (Ov020_CanSpecialSummon(actingPlayer) == 0) {

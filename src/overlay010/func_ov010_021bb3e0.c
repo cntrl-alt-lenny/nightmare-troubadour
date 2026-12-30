@@ -1,5 +1,7 @@
 typedef unsigned int u32;
 
+#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
+
 typedef struct {
     int unk0;
     int unk4;
@@ -16,9 +18,8 @@ extern int func_ov010_021beb34(void *self);
 extern int func_ov010_021bf514(UnkStruct *self);
 extern int ScriptPlayer_Update(void);
 extern void func_0200b2dc(void);
-/* Empty lists: these two ignore the object that is passed to them here. */
-extern int func_ov010_021be3ac();
-extern int func_ov010_021beb2c();
+extern int func_ov010_021be3ac(void *self);
+extern int func_ov010_021beb2c(void *self);
 extern int func_ov010_021bf4e4(UnkStruct *self);
 extern int ScriptPlayer_Draw(void);
 extern void func_0200aec4(void);
@@ -37,7 +38,7 @@ int func_ov010_021bb3e0(void) {
     func_ov010_021bf4e4(&data_ov010_021c0870);
     ScriptPlayer_Draw();
     func_0200aec4();
-    *(volatile u32 *)0x04000540 = (data_02067c84 << 1) | data_02093e54;
+    REG_SWAP_BUFFERS = (data_02067c84 << 1) | data_02093e54;
     if (first == 0 && second == 0) {
         return 1;
     }

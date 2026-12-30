@@ -11,7 +11,7 @@ typedef struct {
 } UnkCommandQueue;
 
 extern UnkCommandQueue gOv020_CommandQueue;
-extern void Ov020_StartScreenCommand(int kind, int a, int b, int c);
+extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 
 void func_ov020_021d210c(void) {
     int player = (gOv020_CommandQueue.unk0 & 0x8000) ? 1 : 0;

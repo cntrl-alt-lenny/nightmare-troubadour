@@ -1,14 +1,8 @@
+#include "game/ov000_object.h"
+
 typedef struct {
     int x, y, z;
 } Vec;
-
-typedef struct {
-    char pad0[0x5c];
-    int unk5c, unk60, unk64, unk68, unk6c;
-    int unk70[17];
-    unsigned unkB4_0 : 1;
-    unsigned unkB4_1 : 1;
-} Object;
 
 typedef struct {
     char pad0[0xfc];
@@ -22,9 +16,9 @@ extern void func_0203777c(Vec *);
 extern void MI_Copy36B(int *, int *);
 extern void NNS_G3dGlbFlushP(void);
 extern void NNS_G3dGeFlushBuffer(void);
-extern void func_ov000_021b8cc0(Object *);
+extern void func_ov000_021b8cc0(Ov000Object *);
 
-void func_ov000_021ba118(Object *obj)
+void func_ov000_021ba118(Ov000Object *obj)
 {
     Vec scale, pos;
     if (!obj->unkB4_1)

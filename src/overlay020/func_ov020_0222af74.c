@@ -35,7 +35,7 @@ void func_ov020_0222af74(int summonPlayer, int summonSlot) {
         for (slot = 0; slot < 5; slot++) {
             if ((player != summonPlayer || slot != summonSlot)
                     && func_ov020_021c4a40(player, slot, 0x104c) != 0) {
-                func_ov020_021e04ec(((player << 31) & 0x80000000) | 0x200000
+                func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | 0x200000
                                             | (((u32)slot << 16) & 0x1f0000) | 0x104c,
                         (u16)(func_ov020_021ca8b8(player, slot)->player
                                 + (func_ov020_021ca8b8(player, slot)->index << 1)),

@@ -1,8 +1,10 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
+#include "game/ov011_work.h"
+
 typedef int BOOL;
+
+#define REG_BLDCNT (*(volatile u16 *)0x04000050)
+#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
+
 typedef int (*SceneStep)(void);
 
 typedef struct {
@@ -38,7 +40,6 @@ typedef struct {
 
 extern Ov011_0227906c data_ov011_0227906c;
 extern Struct_02096fa8 data_02096fa8;
-extern int data_ov011_0226c2e4[];
 extern Struct_02094160 gSharedState;
 extern char data_020975a8[];
 extern Object data_02094d80;
@@ -55,7 +56,7 @@ extern void func_ov011_022654d0(char *dst);
 extern void func_020120bc(int arg0, UnkRequest *request);
 extern BOOL Wireless_HasActivity(void);
 extern BOOL Wireless_IsParent(void);
-extern void func_020119d4(void);
+extern int func_020119d4(void);
 extern void func_02005ffc(void (*callback)(void));
 extern void func_ov000_021bd108(Object *obj);
 extern void func_ov011_0225e2c0(void);
@@ -65,8 +66,8 @@ extern void func_020074b8(void);
 int func_ov011_0225e374(void) {
     u32 result;
 
-    G2x_SetPlaneBrightness((volatile u16 *)0x4000050, 0x3f, -16);
-    G2x_SetPlaneBrightness((volatile u16 *)0x4001050, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
     Main_SetTransferPoll(0);
     func_ov000_021ba5b0();
     func_ov000_021bda24();
@@ -76,7 +77,7 @@ int func_ov011_0225e374(void) {
     data_02096fa8.unk4_4 = data_ov011_0227906c.unk9ec_16 == 2 ? 1 : 0;
     result = func_ov011_0226bb24();
     gSharedState.unk30 = result;
-    switch (data_ov011_0226c2e4[0xd40 / 4]) {
+    switch (data_ov011_0226c2e4.unkd40) {
     case 0:
         if (result != 0) {
             UnkRequest request;
@@ -101,7 +102,7 @@ int func_ov011_0225e374(void) {
         func_ov000_021bd22c(request.unk0);
         func_ov011_022654d0(request.unk0);
         func_020120bc(isChild, &request);
-        func_02005ffc(func_020119d4);
+        func_02005ffc((void (*)(void))func_020119d4);
         break;
     }
     case 2:

@@ -11,7 +11,7 @@ typedef struct {
 } UnkStruct;
 
 extern const FrameTable data_ov003_021b9a1c;
-extern int G2_GetBG2ScrPtr(void);
+extern void *G2_GetBG2ScrPtr(void);
 
 int func_ov003_021b7460(UnkStruct *self, int visible) {
     FrameTable table = data_ov003_021b9a1c;

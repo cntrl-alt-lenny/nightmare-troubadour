@@ -21,8 +21,8 @@ typedef struct {
 
 extern const Ov020ButtonStyle data_ov020_0227d7c8[];
 
-extern int G2S_GetBG2ScrPtr(void);
-extern int G2S_GetBG3ScrPtr(void);
+extern void *G2S_GetBG2ScrPtr(void);
+extern void *G2S_GetBG3ScrPtr(void);
 
 static inline int IsPressed(Ov020Button *button) {
     if (button->unk0 != 0 && button->unk18 != 0) {

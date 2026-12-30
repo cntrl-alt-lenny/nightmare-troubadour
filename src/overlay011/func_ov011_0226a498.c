@@ -1,12 +1,7 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov000_object.h"
 
 typedef struct {
-    u8 pad0[0xdc];
-} Ov000Unk;
-
-typedef struct {
-    Ov000Unk unk0[4];
+    Ov000Object unk0[4];
     u32 unk370_0 : 1;
     u32 unk370_1 : 4;
     u32 unk370_5 : 4;
@@ -20,15 +15,15 @@ typedef struct {
     int unk380;
 } UnkStruct_0227d0cc;
 
-extern void func_ov011_0225f2c4(Ov000Unk *obj, int, int, int);
+extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
 /* Its definition names only the first parameter; r1 and r2 are set for it here. */
-extern void func_ov000_021bb654(Ov000Unk *obj, int x, int y);
-extern void func_ov000_021bb36c(Ov000Unk *obj, int x, int y);
-extern void func_ov000_021bb68c(Ov000Unk *obj, u32 value);
+extern void func_ov000_021bb654(Ov000Object *obj, int x, int y);
+extern void func_ov000_021bb36c(Ov000Object *obj, int x, int y);
+extern void func_ov000_021bb68c(Ov000Object *obj, u32 value);
 
 void func_ov011_0226a498(UnkStruct_0227d0cc *self, int x, int y, int width, int height, int arg5)
 {
-    Ov000Unk *obj = self->unk0;
+    Ov000Object *obj = self->unk0;
     int i;
     int base = 0x1a - (self->unk370_17 & 1) * 4;
 

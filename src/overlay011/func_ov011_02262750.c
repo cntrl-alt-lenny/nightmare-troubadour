@@ -1,20 +1,9 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct Ov000Texture Ov000Texture;
+#include "game/ov000_object.h"
 
 typedef struct {
-    u8 pad0[0x54];
-    void *unk54;
-    Ov000Texture *unk58;
-    u8 pad5c[0x80];
-} Model;
-
-typedef struct {
-    Model unk0;
-    Model unkdc;
-    Model unk1b8;
+    Ov000Object unk0;
+    Ov000Object unkdc;
+    Ov000Object unk1b8;
     Ov000Texture *unk294;
     u16 unk298;
     u16 unk29a;
@@ -26,7 +15,7 @@ typedef struct {
 
 typedef struct {
     Entry unk0[40];
-    Model unk6900;
+    Ov000Object unk6900;
     Ov000Texture *unk69dc;
     u8 pad69e0[4];
     int unk69e4_0 : 16;
@@ -41,24 +30,23 @@ extern Ov011_0227269c data_ov011_0227269c;
 
 extern int func_ov000_021bdad8(int id, Ov000Texture **out);
 extern void func_ov000_021bda5c(int id);
-/* 021bb6b4, 021bb5c0 and 021bb5d8 are defined with (void); they pass their arguments on. */
-extern void func_ov000_021bb6b4(Model *model, u32 value);
-extern void func_ov000_021bb5c0(Model *model, int width, int height);
-extern void func_ov000_021bb5d8(Model *model, int value);
-extern void func_ov000_021ba074(Model *model, Ov000Texture *texture);
+extern void func_ov000_021bb6b4(Ov000Object *model, u32 value);
+extern void func_ov000_021bb5c0(Ov000Object *model, int width, int height);
+extern void func_ov000_021bb5d8(Ov000Object *model, int value);
+extern void func_ov000_021ba074(Ov000Object *model, Ov000Texture *texture);
 /* Its definition names only the first parameter; r1 and r2 are set for it here. */
-extern void func_ov000_021bb670(Model *model, int x, int y);
-extern void func_ov000_021bb628(Model *model, int x, int y, int width, int height);
+extern void func_ov000_021bb670(Ov000Object *model, int x, int y);
+extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int height);
 extern void func_0203abf4(void *obj, int value);
-extern void func_ov000_021bb68c(Model *model, u32 value);
+extern void func_ov000_021bb68c(Ov000Object *model, u32 value);
 /* Its definition names only the first parameter; r1 is set for it here. */
-extern int func_ov000_021bb710(Model *model, int value);
-extern void func_ov000_021b9fdc(Model *model);
+extern int func_ov000_021bb710(Ov000Object *model, int value);
+extern void func_ov000_021b9fdc(Ov000Object *model);
 
 int func_ov011_02262750(Entry *entry, int message)
 {
     Ov011_0227269c *list = &data_ov011_0227269c;
-    Model *model = &entry->unk0;
+    Ov000Object *model = &entry->unk0;
     int x;
     int y;
 

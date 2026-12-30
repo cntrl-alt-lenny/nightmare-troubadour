@@ -18,7 +18,7 @@ typedef struct {
 } Unk_ov021_022622e0;
 
 extern Unk_ov021_022622e0 data_ov021_022622e0;
-extern short gSinCosTable[];
+extern const short gSinCosTable[];
 
 extern Sprite *SpriteList_SetAffine(int engine, int index, int scaleX, int scaleY, int angle, int *matrix);
 extern void *func_020060f0(int arg0, int arg1);

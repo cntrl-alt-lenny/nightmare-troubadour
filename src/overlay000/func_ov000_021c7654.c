@@ -51,7 +51,7 @@ extern void func_0203777c(Vec *);
 extern void NNS_G3dGlbFlushP(void);
 extern void func_0203a024(Ov000Obj *obj);
 
-void func_ov000_021c7654(Unk_021c7654 *arg0, int x, int y) {
+void func_ov000_021c7654(Unk_021c7654 *arg0, int x, int y, int unused) {
     Struct_ov000_0225dcc4 *state = &data_ov000_0225dcc4;
     int index;
 

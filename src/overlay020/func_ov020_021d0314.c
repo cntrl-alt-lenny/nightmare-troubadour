@@ -29,7 +29,7 @@ typedef struct {
 extern UnkCommandQueue gOv020_CommandQueue;
 extern Ov020DuelInfo gOv020_DuelInfo;
 extern UnkPlayer data_ov020_0228104c[];
-extern void Ov020_StartScreenCommand(int kind, int a, int b, int c);
+extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_IsScreenCommandBusy(int kind);
 
 void func_ov020_021d0314(void) {

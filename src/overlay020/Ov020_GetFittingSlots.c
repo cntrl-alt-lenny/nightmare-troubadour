@@ -1,15 +1,13 @@
 typedef unsigned char u8;
 typedef struct Ov020Effect Ov020Effect;
 
-typedef int CardFunction();
-
 typedef struct {
     unsigned int card;
-    CardFunction *resolve;
-    CardFunction *fitsSlot;
-    CardFunction *canActivate;
-    CardFunction *start;
-    CardFunction *choose;
+    int (*resolve)(Ov020Effect *effect, Ov020Effect *previous);
+    int (*fitsSlot)(Ov020Effect *effect, int player, int slot);
+    void *canActivate;              /* functions that are not called here */
+    void *start;
+    void *choose;
 } CardEffect;
 
 typedef int (*Ov020SlotTest)(Ov020Effect *effect, int player, int slot);

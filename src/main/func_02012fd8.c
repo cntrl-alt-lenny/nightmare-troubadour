@@ -1,7 +1,6 @@
-extern void func_02018ba4(void);
-extern void func_0201302c(void);
+extern int func_02018ba4(void);
+extern int func_0201302c(int arg0);
 
-void func_02012fd8(void) {
-    func_02018ba4();
-    func_0201302c();
+int func_02012fd8(void) {
+    return func_0201302c(func_02018ba4());
 }

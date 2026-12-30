@@ -1,6 +1,6 @@
 extern int gOv020_PlayerTypes[];
 
-extern void Ov020_StartScreenCommand(int kind, int a, int b, int c);
+extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 
 void func_ov020_021b8a00(int player, int text) {
     if (gOv020_PlayerTypes[player] == 1) {

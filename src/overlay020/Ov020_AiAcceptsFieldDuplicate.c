@@ -12,6 +12,6 @@ typedef struct {
 
 extern int Ov020_CountSlotMatches(int player, int cardId);
 
-int Ov020_AiAcceptsFieldDuplicate(Ov020Effect *effect) {
+int Ov020_AiAcceptsFieldDuplicate(Ov020Effect *effect, Ov020Effect *previous) {
     return Ov020_CountSlotMatches(effect->player, effect->id) - (effect->slot <= 10) <= 0;
 }

@@ -20,7 +20,7 @@ extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_EffectFitsSlot(Ov020Effect *effect, int player, int slot);
 extern int func_ov020_02244aa4(int player, int slot, int unk2);
 
-int Ov020_AiCountPriorityMonsterTargets(Ov020Effect *effect, int player) {
+int Ov020_AiCountPriorityMonsterTargets(Ov020Effect *effect, int player, int unused) {
     int slot;
     int count = 0;
 

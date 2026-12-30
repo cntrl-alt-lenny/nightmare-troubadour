@@ -1,22 +1,16 @@
-typedef struct {
-    char pad0[0x54];
-    void *unk54;
-    int *unk58;
-    char pad5c[0x58];
-    int unkb4;
-} Model;
+#include "game/ov000_object.h"
 
-extern void func_ov000_021b91b4(int *);
-extern void func_02036c94(void *obj, int, int, int);
-extern void func_02036a68(void *obj, int, int, int);
+extern int func_ov000_021b91b4(Ov000Texture *texture);
+extern int func_02036c94(void *obj, void *texture, int, int);
+extern int func_02036a68(void *obj, void *texture, int, int);
 
-void func_ov000_021ba0c0(Model *model, int *res)
+void func_ov000_021ba0c0(Ov000Object *model, Ov000Texture *texture)
 {
     void *obj = model->unk54;
 
-    func_ov000_021b91b4(res);
-    func_02036c94(obj, *res, 0, 0);
-    func_02036a68(obj, *res, 0, 0);
-    model->unk58 = res;
-    model->unkb4 |= 2;
+    func_ov000_021b91b4(texture);
+    func_02036c94(obj, texture->unk0, 0, 0);
+    func_02036a68(obj, texture->unk0, 0, 0);
+    model->unk58 = texture;
+    model->unkB4_1 = 1;
 }

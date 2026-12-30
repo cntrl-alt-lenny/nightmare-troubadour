@@ -3,6 +3,12 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
 
+#define REG_BLDCNT (*(volatile u16 *)0x04000050)
+#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
+#define REG_MASTER_BRIGHT ((u16 *)0x0400006c)
+#define REG_DB_MASTER_BRIGHT ((u16 *)0x0400106c)
+#define REG_POWCNT1 (*(volatile u16 *)0x04000304)
+
 typedef struct {
     u8 pad0[0x1a8];
     u32 unk1a8_0 : 1;
@@ -29,11 +35,11 @@ int func_ov014_0225e320(void)
 {
     UnkStruct_ov014_022601e0 *work = &data_ov014_022601e0;
 
-    G2x_SetPlaneBrightness((volatile u16 *)0x4000050, 0x3f, -16);
-    G2x_SetPlaneBrightness((volatile u16 *)0x4001050, 0x3f, -16);
-    GXx_SetMasterBrightness_((u16 *)0x400006c, 0);
-    GXx_SetMasterBrightness_((u16 *)0x400106c, 0);
-    *(volatile u16 *)0x4000304 &= ~0x8000;
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
+    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
+    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
+    REG_POWCNT1 &= ~0x8000;
     func_020062a8(1);
     func_020062a8(2);
     func_020074b8();

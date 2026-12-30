@@ -42,7 +42,7 @@ extern int Ov020_AskYesNo(int text);
 extern int Ov020_SendSlotToGrave(Ov020Effect *effect, int player, int slot);
 extern void func_ov020_02238d8c(int player, int id);
 
-int Ov020_StartSilentMagicianLV4(Ov020Effect *effect) {
+int Ov020_StartSilentMagicianLV4(Ov020Effect *effect, struct Ov020Effect *arg) {
     char text[0x100];
 
     if (effect->event != 2) {

@@ -26,8 +26,8 @@ typedef struct {
 extern Ov015Work data_ov015_0226a4a8;
 extern u8 data_ov015_0226b854[];
 extern void CellAnimation_SetFrame(CellAnimation *sprite, u16 frame);
-extern void func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
-extern void func_0201aa54(Unk0226b854 *self, int arg1, int x, int y, int arg4);
+extern int func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern int func_0201aa54(Unk0226b854 *self, int arg1, int x, int y, int arg4);
 
 void func_ov015_022643b4(int arg0, int x, int y) {
     Unk0226b854 *text = (Unk0226b854 *)data_ov015_0226b854;

@@ -19,7 +19,7 @@ extern u32 Card_GetType(int id);
 extern int func_ov020_021c0420(int a, int b, int c);
 extern void func_ov020_021d5ee8(int player, int slot, int c, int id, int opposing);
 /* The callee ignores the fifth argument, but it is passed on the stack here. */
-extern void func_ov020_021d5df0(int a, int b, int c, int d, int id);
+extern void func_ov020_021d5df0(int a, int b, int c, int d, int unused);
 
 void func_ov020_021d595c(int player, int slot, u16 id, int opposing) {
     int canFaceDown = Card_IsToken(func_ov020_021ca8b8(player, slot)->id) == 0;

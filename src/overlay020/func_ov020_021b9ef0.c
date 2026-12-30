@@ -23,7 +23,7 @@ extern void func_ov020_021bbe28(void *dst, int size);
 extern int Ov020_AiChooseOneListCard(int player, int card, int filter);
 extern int func_ov020_0224541c(int player, int card, int filter, int limit);
 extern int Ov020_CountListableCards(int player, int card, int filter);
-extern void Ov020_StartScreenCommand(int kind, int a, int b, int c);
+extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 
 void func_ov020_021b9ef0(int player, int mode, int card, int filter) {
     gOv020_CardList.player = player;

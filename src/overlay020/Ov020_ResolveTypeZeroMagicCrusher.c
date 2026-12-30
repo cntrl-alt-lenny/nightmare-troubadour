@@ -28,7 +28,7 @@ typedef struct {
 } Unk_021ca8b8;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
+extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
 
 int Ov020_ResolveTypeZeroMagicCrusher(Ov020Effect *effect) {
     if (effect->effectNegated) {

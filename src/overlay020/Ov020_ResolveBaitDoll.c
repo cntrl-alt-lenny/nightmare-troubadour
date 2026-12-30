@@ -65,7 +65,7 @@ int Ov020_ResolveBaitDoll(Ov020Effect *effect) {
                 if (Card_GetType(id) == 0x17 && effect->unk4_4 == 0) {
                     if (func_ov020_021ef124(player, slot, id)) {
                         func_ov020_021ddc08(player, id, slot);
-                        func_ov020_021dff9c(((player << 31) & 0x80000000)
+                        func_ov020_021dff9c((((unsigned int)player << 31) & 0x80000000)
                                         | ((slot << 16) & 0x1f0000) | (id & 0xffff),
                                 (u16)(func_ov020_021ca8b8(player, slot)->player
                                         + func_ov020_021ca8b8(player, slot)->index * 2));

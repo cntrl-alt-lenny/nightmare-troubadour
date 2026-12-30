@@ -17,7 +17,7 @@ extern Unk02094c60 data_02094c60;
 
 extern int Script_GetSharedValue(int index);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern void func_020202fc(int, int);
+extern int func_020202fc(int, int);
 
 int func_ov009_021b66ac(Unk021b66ac *self) {
     int keys = data_02094c60.unk44;

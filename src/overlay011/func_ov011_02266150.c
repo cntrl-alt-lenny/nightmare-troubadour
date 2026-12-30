@@ -1,9 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    u8 pad0[0xdc];
-} Ov000Unk;
+#include "game/ov000_object.h"
 
 typedef struct {
     u8 pad0[0x1c];
@@ -11,13 +6,13 @@ typedef struct {
 
 typedef struct {
     int unk0;
-    Ov000Unk unk4;
+    Ov000Object unk4;
     int unke0;
 } Entry;
 
 typedef struct {
     u8 pad0[0x183c];
-    Ov000Unk unk183c;
+    Ov000Object unk183c;
     u8 pad1918[0x50];
     Object unk1968;
     Entry unk1984[3];
@@ -39,9 +34,9 @@ typedef struct {
 extern Ov011_02279a78 data_ov011_02279a78;
 
 extern int func_ov011_0225ea50(void);
-extern void func_ov000_021bb654(Ov000Unk *obj, int x, int y);
-extern void func_ov011_0225f2c4(Ov000Unk *obj, int, int, int);
-extern int func_ov000_021bb228(Ov000Unk *obj);
+extern void func_ov000_021bb654(Ov000Object *obj, int x, int y);
+extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
+extern int func_ov000_021bb228(Ov000Object *obj);
 extern void func_ov000_021baff0(Object *obj, int index, int frame);
 extern void func_ov000_021bafcc(Object *obj, int index, int active);
 
@@ -50,7 +45,7 @@ int func_ov011_02266150(Work *work) {
     int selected = 0;
     Object *list;
     Entry *entry;
-    Ov000Unk *obj;
+    Ov000Object *obj;
     int x = work->unk0_7 << 12;
     int y = work->unk0_16 << 12;
 

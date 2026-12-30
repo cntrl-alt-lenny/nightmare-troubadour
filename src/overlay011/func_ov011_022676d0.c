@@ -20,7 +20,7 @@ extern UnkStruct_0227b6c8 data_ov011_0227b6c8;
 extern int func_ov011_022686f4(int value);
 extern int func_ov011_0226884c(int value);
 extern int func_ov011_02268374(int value);
-extern void func_ov011_02267a38(void);
+extern int func_ov011_02267a38(void);
 
 void func_ov011_022676d0(void) {
     UnkStruct_0227b6c8 *ptr = &data_ov011_0227b6c8;

@@ -52,7 +52,7 @@ extern char data_02094d0a[];
 extern char data_02094d22[];
 extern char data_02097575[];
 
-extern void func_ov022_02261044(int index, ListRow *row);
+extern int func_ov022_02261044(int index, ListRow *row);
 extern int func_020275d8(int id);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern char *strcpy(char *dst, const char *src);

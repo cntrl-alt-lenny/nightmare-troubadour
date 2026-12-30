@@ -1,9 +1,6 @@
-typedef struct {
-    char pad0[0x6c];
-    int unk6c;
-} Object;
+#include "game/ov000_object.h"
 
-int func_ov000_021ba334(Object *obj)
+int func_ov000_021ba334(Ov000Object *obj)
 {
     return -obj->unk6c >> 12;
 }

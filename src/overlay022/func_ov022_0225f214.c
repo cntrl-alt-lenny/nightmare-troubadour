@@ -65,7 +65,7 @@ extern int func_02037508(void *arg0, void *arg1);
 extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
 extern void func_02007564(void *arg0, int arg1);
 extern void func_0203745c(void *arg0, void *arg1, void *arg2, int arg3);
-extern void func_02037224(void *obj, int value);
+extern void func_02037224(void *obj, void *value);
 extern void G3d_SetAllLightMasks(G3dModel *model, int lights);
 
 static inline void *GetDictData(const G3dDict *dict, u32 index) {
@@ -87,21 +87,21 @@ static inline void *AllocCleared(int size, int align) {
     return p;
 }
 
-void func_ov022_0225f214(Unk_ov021_0225f894 *arg0, int arg1) {
+void func_ov022_0225f214(Unk_ov021_0225f894 *arg0, const char *name) {
     char text[0x20];
     void *animation;
 
     func_ov022_0225f320(arg0);
-    OS_SPrintf(text, data_ov022_02267b28, arg1);
+    OS_SPrintf(text, data_ov022_02267b28, name);
     arg0->unk0 = func_ov000_021b8ff8(text);
     arg0->unkC = GetModel(NNS_G3dGetMdlSet(arg0->unk0), 0);
     func_020373f4(&arg0->unk10, arg0->unkC);
     G3d_SetAllCullModes(arg0->unkC, 3);
-    OS_SPrintf(text, data_ov022_02267b34, arg1);
+    OS_SPrintf(text, data_ov022_02267b34, name);
     arg0->unk4 = func_02006d98(text, 4);
     animation = func_0203b100(func_0203b0e4(arg0->unk4), 0);
     arg0->unk8 = AllocCleared(func_02037508(animation, arg0->unkC), 0x10);
     func_0203745c(arg0->unk8, animation, arg0->unkC, 0);
-    func_02037224(&arg0->unk10, (int)arg0->unk8);
+    func_02037224(&arg0->unk10, arg0->unk8);
     G3d_SetAllLightMasks(arg0->unkC, 3);
 }

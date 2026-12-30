@@ -20,7 +20,7 @@ typedef struct {
 
 extern UnkPlayer data_ov020_0228104c[];
 extern int func_ov020_021bdcc0(int player, int idx);
-extern void func_ov020_021d4a08(Ov020Effect *effect, int player, u32 *card);
+extern int func_ov020_021d4a08(Ov020Effect *effect, int player, u32 *card);
 
 int Ov020_ResolveRecoverRemovedTargets(Ov020Effect *effect) {
     if (effect->choiceCount) {

@@ -6,8 +6,8 @@ typedef struct {
     int timer;
 } Unk021bda0c;
 
-extern void func_ov004_021bd7c8(Unk021bda0c *self);
-extern void func_ov004_021bd4e0(Unk021bda0c *self);
+extern int func_ov004_021bd7c8(Unk021bda0c *self);
+extern int func_ov004_021bd4e0(Unk021bda0c *self);
 extern int func_0201edf0(Script *script);
 
 int func_ov004_021bda0c(Unk021bda0c *self) {

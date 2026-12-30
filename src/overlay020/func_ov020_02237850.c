@@ -33,7 +33,7 @@ extern Ov020Node data_ov020_022821f4[];
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern u32 Ov020_FindCard(int idx);
+extern u32 Ov020_FindCard(u32 copy);
 extern void Ov020_QueueShowCardEffect(int player, int cardId);
 
 int func_ov020_02237850(int player) {

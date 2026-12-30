@@ -1,7 +1,7 @@
 typedef struct {
     int unk0;
     int unk4[2];
-    int *unkC;
+    void **unkC;
     int unk10[2];
     int unk18;
     int unk1c;
@@ -20,19 +20,19 @@ typedef struct {
 
 extern const char data_ov000_0225a628[];
 
-extern void func_02037148(void *obj, int value);
+extern void func_02037148(void *obj, void *value);
 extern int OS_SPrintf(char *dst, const char *format, ...);
 extern void func_ov000_021b9c68(Unk_021b8e24 *arg0);
-extern void func_ov000_021b8e24(Unk_021b8e24 *arg0);
+extern int func_ov000_021b8e24(Unk_021b8e24 *arg0);
 
-void func_ov000_021c7770(Unk_021c7770 *arg0, int arg1) {
+void func_ov000_021c7770(Unk_021c7770 *arg0, const char *name) {
     int zero;
     char text[0x20];
     Unk_021b8e24 params;
 
     func_02037148(&arg0->unk1c, *arg0->unkC);
     zero = 0;
-    OS_SPrintf(text, data_ov000_0225a628, arg1);
+    OS_SPrintf(text, data_ov000_0225a628, name);
     func_ov000_021b9c68(&params);
     params.unk0 = text;
     params.unk4 = arg0->unk4;

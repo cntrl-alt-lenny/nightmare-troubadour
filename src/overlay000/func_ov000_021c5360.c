@@ -45,8 +45,8 @@ extern void func_ov000_021c693c(void);
 extern int func_ov000_021c6c30(int code);
 extern void func_ov000_021c71f0(int arg0);
 extern char *func_ov000_021c7438(int arg0);
-extern void func_ov000_021c7500(int arg0);
-extern void func_ov000_021c7770(Unk_021c7770 *arg0, int arg1);
+extern int func_ov000_021c7500(int arg0);
+extern void func_ov000_021c7770(Unk_021c7770 *arg0, const char *name);
 
 void func_ov000_021c5360(int key) {
     Struct_ov000_0225dcc4 *state = &data_ov000_0225dcc4;
@@ -83,7 +83,7 @@ void func_ov000_021c5360(int key) {
         case 0x37:
             if (func_ov000_021c66a4() != 0) {
                 state->unk48 = 1;
-                func_ov000_021c7770(&state->unk574, (int)data_ov000_0225a57c);
+                func_ov000_021c7770(&state->unk574, data_ov000_0225a57c);
                 Sound_PlayEffect(0x3a, -1, 0, 1);
             }
             return;

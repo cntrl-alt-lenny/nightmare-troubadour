@@ -1,15 +1,9 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov000_object.h"
 
 typedef struct {
-    u8 pad0[0xdc];
-} Ov000Unk;
-
-typedef struct {
-    Ov000Unk unk0;
-    Ov000Unk unkdc;
-    Ov000Unk unk1b8;
+    Ov000Object unk0;
+    Ov000Object unkdc;
+    Ov000Object unk1b8;
     u8 pad294[4];
     u16 unk298;
     u8 pad29a[2];
@@ -28,20 +22,19 @@ typedef struct {
 extern Ov011_0227906c data_ov011_0227906c;
 extern u8 data_ov011_0226bb84[];
 
-/* Defined with (void); it passes r0 and r1 on to its callee. */
-extern void func_ov000_021bb6b4(Ov000Unk *obj, u32 value);
-extern void func_ov011_0225f2c4(Ov000Unk *obj, int, int, int);
+extern void func_ov000_021bb6b4(Ov000Object *obj, u32 value);
+extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
 /* Its definition names only the first parameter; r1 and r2 are set for it here. */
-extern void func_ov000_021bb670(Ov000Unk *obj, int x, int y);
+extern void func_ov000_021bb670(Ov000Object *obj, int x, int y);
 extern int func_02027604(int id);
-extern void func_ov000_021b9fdc(Ov000Unk *obj);
+extern void func_ov000_021b9fdc(Ov000Object *obj);
 
 int func_ov011_02262328(Work *work, int message)
 {
     int x = work->unk29c_4 + data_ov011_0227906c.unk9d8;
     int y = work->unk29c_12 + data_ov011_0227906c.unk9dc;
-    Ov000Unk *first = &work->unkdc;
-    Ov000Unk *second = &work->unk1b8;
+    Ov000Object *first = &work->unkdc;
+    Ov000Object *second = &work->unk1b8;
     u8 *offset = data_ov011_0226bb84;
     int count;
 

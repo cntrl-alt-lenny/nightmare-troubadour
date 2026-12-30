@@ -55,7 +55,7 @@ int func_ov020_02229d08(void) {
                     detail.bits.unk0_8 = player;
                     detail.bits.unk0 = count;
                     func_ov020_021e04ec(
-                            ((player << 31) & 0x80000000) | 0x10200000 | (((u32)slot << 16) & 0x1f0000) | (id & 0xffff),
+                            (((unsigned int)player << 31) & 0x80000000) | 0x10200000 | (((u32)slot << 16) & 0x1f0000) | (id & 0xffff),
                             (u16)(func_ov020_021ca8b8(player, slot)->unk0_13 +
                                   func_ov020_021ca8b8(player, slot)->unk0_22 * 2),
                             detail.raw);

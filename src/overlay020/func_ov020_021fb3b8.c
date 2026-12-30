@@ -25,7 +25,7 @@ extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_021b9ef0(int player, int mode, int card, int filter);
 extern Ov020CardWord *Ov020_GetChosenListCard(void);
-extern void func_ov020_021d46c0(int player, Ov020CardWord *card);
+extern int func_ov020_021d46c0(int player, Ov020CardWord *card);
 extern void func_ov020_02238da8(int player);
 extern void Ov020_QueueDeckShuffle(int player);
 

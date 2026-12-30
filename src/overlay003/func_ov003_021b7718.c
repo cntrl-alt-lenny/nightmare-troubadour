@@ -7,7 +7,7 @@ typedef struct {
     int unk8C;
 } UnkStruct;
 
-extern int G2_GetBG2ScrPtr(void);
+extern void *G2_GetBG2ScrPtr(void);
 
 int func_ov003_021b7718(UnkStruct *self) {
     u16 *scr = (u16 *)G2_GetBG2ScrPtr();

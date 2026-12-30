@@ -1,10 +1,5 @@
-typedef struct Object Object;
+#include "game/ov000_object.h"
 
-struct Object {
-    char pad0[0xb8];
-    void (*unkB8)(Object *);
-};
-
-void func_ov000_021bb1e4(Object *obj, void (*callback)(Object *)) {
+void func_ov000_021bb1e4(Ov000Object *obj, void (*callback)(Ov000Object *)) {
     obj->unkB8 = callback;
 }

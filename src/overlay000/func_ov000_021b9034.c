@@ -3,7 +3,7 @@ typedef struct {
     unsigned short unk32;
 } Unk021b9034;
 
-extern void func_ov000_021b91b4(Unk021b9034 **arg0);
+extern int func_ov000_021b91b4(Unk021b9034 **arg0);
 extern void func_02036c2c(void *obj);
 extern int func_02036c94(void *obj, Unk021b9034 *arg1, int arg2, int arg3);
 extern void func_02036a10(void *obj);

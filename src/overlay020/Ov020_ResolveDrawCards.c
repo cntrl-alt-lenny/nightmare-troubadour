@@ -18,7 +18,7 @@ typedef struct {
 extern UnkCount data_ov020_02281058[];
 extern int Ov020_QueueEffectDraw(int player, int count);
 
-int Ov020_ResolveDrawCards(Ov020Effect *effect) {
+int Ov020_ResolveDrawCards(Ov020Effect *effect, Ov020Effect *previous) {
     int count = 0;
 
     switch (effect->id) {

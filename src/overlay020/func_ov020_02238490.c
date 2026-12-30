@@ -6,7 +6,7 @@ extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int 
 
 int func_ov020_02238490(int player) {
     if (Ov020_GetSlotEffectValue(player, 0xb, 0x140c) >= 0) {
-        if (func_ov020_021e04ec(((player << 31) & 0x80000000) | 0x450140c, 0, 0) == 0) {
+        if (func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | (0x450u << 16) | 0x140cu, 0, 0) == 0) {
             Ov020_QueueRemoveSlotEffect(player, 0xb, 0x140c, 0);
         }
         return 0;

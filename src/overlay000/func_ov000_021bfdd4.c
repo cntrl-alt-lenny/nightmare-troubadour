@@ -18,7 +18,7 @@ typedef struct {
 } Picture;
 
 extern Background data_ov000_0225cf3c;
-extern Picture data_ov000_021c7c14[];
+extern const Picture data_ov000_021c7c14[];
 
 int func_ov000_021bfdd4(void) {
     Background *background = &data_ov000_0225cf3c;

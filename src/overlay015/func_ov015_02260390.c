@@ -15,7 +15,7 @@ typedef struct {
     u32 unk18_0 : 1;
 } Unk02264150;
 
-extern short gSinCosTable[];
+extern const short gSinCosTable[];
 extern int rand(void);
 extern void func_ov015_02264150(Unk02264150 *obj, Unk02264150Sub *src);
 

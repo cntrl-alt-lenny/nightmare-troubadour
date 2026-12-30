@@ -1,7 +1,7 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-extern u32 Ov020_FindCard(int idx);
+extern u32 Ov020_FindCard(u32 copy);
 extern int Ov020_GetRawCardIdAt(int player, int slot, int index);
 
 int func_ov020_021bdbe4(int copy) {

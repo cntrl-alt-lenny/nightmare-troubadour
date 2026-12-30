@@ -1,8 +1,5 @@
-typedef struct {
-    char pad0[0x58];
-    char *unk58;
-} Unk020059a4;
+#include "game/ov000_object.h"
 
-char *func_ov000_021ba390(Unk020059a4 *self) {
+Ov000Texture *func_ov000_021ba390(Ov000Object *self) {
     return self->unk58;
 }

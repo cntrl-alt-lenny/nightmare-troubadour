@@ -3,9 +3,14 @@ typedef unsigned int u32;
 
 typedef struct {
     int unk0;
+} UnkData;
+
+typedef struct {
+    UnkData *unk0;
     unsigned int unk4_0 : 1;
     unsigned int unk4_1 : 2;
-    unsigned int unk4_3 : 29;
+    unsigned int unk4_3 : 1;
+    int unk8;
 } Ov000Unk;
 
 typedef struct {
@@ -16,7 +21,7 @@ typedef struct {
 } Ov015State;
 
 extern Ov015State data_ov015_0226b4a8;
-extern Ov000Unk *data_ov015_0226b018[];
+extern Ov000Unk *data_ov015_0226b018[4];
 extern unsigned int func_ov000_021b8cb0(Ov000Unk *obj);
 
 int func_ov015_02260cd0(void) {

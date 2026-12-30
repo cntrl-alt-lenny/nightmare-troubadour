@@ -20,7 +20,7 @@ typedef struct {
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 /* Empty parameter list: the function takes (player, slot), but this caller also passes the effect's id. */
-extern int func_ov020_021c05c8();
+extern int func_ov020_021c05c8(int player, int slot, int unused);
 extern int Ov020_IsSlotUnaffectedByEffect(Ov020Effect *effect, int player, int slot);
 
 int Ov020_FitsSlotOwnersSeal(Ov020Effect *effect, int player, int slot) {

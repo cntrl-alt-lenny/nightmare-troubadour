@@ -17,7 +17,7 @@ typedef struct {
 } Ov020Effect;
 
 extern int func_ov020_021bdd4c(int player, int idx);
-extern int func_ov020_021d53cc(int player, int copy, int flag);
+extern void func_ov020_021d53cc(int player, int copy, int flag);
 
 int func_ov020_02215180(Ov020Effect *effect) {
     if (effect->event == 0x16) {

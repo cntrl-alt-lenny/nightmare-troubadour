@@ -18,7 +18,7 @@ extern Ov011_0227906c data_ov011_0227906c;
 extern char data_ov011_02279324[];
 extern void func_ov011_0226472c(int param0, int param1);
 extern void func_ov011_0226314c(int value);
-extern void func_ov011_022658f0(void);
+extern int func_ov011_022658f0(void);
 extern int func_ov000_021b6bc8(void *);
 extern void func_ov011_02262fac(int value);
 

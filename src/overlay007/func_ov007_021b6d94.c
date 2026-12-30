@@ -1,2 +1,2 @@
-void func_ov007_021b6d94(void) {
+void func_ov007_021b6d94(void *self) {
 }

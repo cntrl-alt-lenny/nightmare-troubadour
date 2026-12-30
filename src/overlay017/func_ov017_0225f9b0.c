@@ -40,7 +40,7 @@ extern const char data_ov017_02260690[];
 extern char *func_02026d90(int arg0);
 extern char *func_02026d68(int arg0);
 extern void *Vram_GetSubBg1TileBase(void);
-extern char *G2_GetBG1CharPtr(void);
+extern void *G2_GetBG1CharPtr(void);
 extern void Text_Draw(TextState *text, const char *string, char *tiles, int x, int y, int size);
 extern int Text_IsFinished(TextState *text);
 extern char *func_020059d0(TextState *text);

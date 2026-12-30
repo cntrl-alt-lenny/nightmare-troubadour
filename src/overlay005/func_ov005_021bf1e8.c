@@ -11,7 +11,7 @@ typedef struct {
     int unk374;
 } UnkStruct;
 
-extern short gSinCosTable[];
+extern const short gSinCosTable[];
 extern void *Script_FindObject(Script *script, int type, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);
 

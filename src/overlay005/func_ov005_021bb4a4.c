@@ -10,7 +10,7 @@ extern int func_ov005_021bdefc(void *handle);
 extern int func_ov005_021bf160(UnkStruct *self);
 extern int func_ov005_021bf824(void *handle);
 extern int func_ov005_021c00a4(void *handle);
-extern void func_0201f2cc(void);
+extern int func_0201f2cc(void);
 extern void func_02026ad0(void);
 extern void func_02026f24(void);
 extern void func_02027bd4(void);

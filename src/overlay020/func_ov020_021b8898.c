@@ -1,7 +1,7 @@
 typedef unsigned short u16;
 
-extern void Ov020_StartScreenCommand(int kind, int a, int b, int c);
+extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 
 void func_ov020_021b8898(int text, int low, int high) {
-    Ov020_StartScreenCommand(0x31, 6, text, (u16)low | ((u16)high << 16));
+    Ov020_StartScreenCommand(0x31, 6, text, (u16)low | ((unsigned int)(u16)high << 16));
 }

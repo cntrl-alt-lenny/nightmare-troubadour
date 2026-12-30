@@ -19,7 +19,7 @@ typedef struct {
 } UnkStruct;
 
 extern UnkStruct data_ov015_0226b9c4;
-extern void func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern int func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 extern u32 CellAnimation_GetFrame(CellAnimation *sprite);
 extern int func_02013010(void);
 extern void CellAnimation_SetActive(CellAnimation *sprite, int active);

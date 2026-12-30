@@ -28,7 +28,7 @@ int func_ov020_022346c0(int turnPlayer) {
         int id = func_ov020_021ca8b8(player, slot)->id;
 
         if (func_ov020_021c4a40(player, slot, 0x17f8) != 0) {
-            func_ov020_021e04ec(((player << 31) & 0x80000000) | 0xa000000
+            func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | 0xa000000
                             | (((player ^ turnPlayer) << 24) & 0x1000000) | 0x200000
                             | ((slot << 16) & 0x1f0000) | (id & 0xffff),
                     (u16)(func_ov020_021ca8b8(player, slot)->player

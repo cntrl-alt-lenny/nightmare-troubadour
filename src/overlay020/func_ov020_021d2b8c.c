@@ -29,7 +29,7 @@ extern UnkPlayer data_ov020_0228104c[];
 extern UnkPlayer data_ov020_02281078[];
 extern Ov020DuelInfo gOv020_DuelInfo;
 extern int Ov020_IsScreenCommandBusy(int kind);
-extern void Ov020_StartScreenCommand(int kind, int a, int b, int c);
+extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 
 void func_ov020_021d2b8c(void) {
     int player = (gOv020_CommandQueue.command & 0x8000) ? 1 : 0;

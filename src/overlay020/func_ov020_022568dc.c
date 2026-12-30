@@ -1,6 +1,9 @@
 typedef unsigned short u16;
 typedef int s32;
 
+#define REG_BLDCNT (*(volatile u16 *)0x04000050)
+#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
+
 typedef struct {
     int unk0;
     int localPlayer;
@@ -79,12 +82,12 @@ extern void func_ov020_0226bc6c(Unk_02283540 *arg0);
 extern void func_ov020_0226aa28(Unk_022834ac *arg0);
 extern void func_ov020_022622d4(Unk_02282c80 *arg0);
 extern void Ov020_SetCardTextView(int view);
-extern int func_02012c0c(int index);
+extern void *func_02012c0c(int index);
 extern void *func_02006d98(const char *path, int mode);
 extern int func_ov020_021b96fc(char *script);
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, int p);
-extern void func_ov020_021b975c(void);
+extern void NNS_FndFreeToExpHeap(char *o, void *p);
+extern int func_ov020_021b975c(void);
 extern void Ov020_QueueShowCardEffect(int player, int cardId);
 extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness);
@@ -116,7 +119,7 @@ int func_ov020_022568dc(void) {
         script = func_02006d98((const char *)func_02012c0c(gSharedState.unkB74), 4);
         func_ov020_021b96fc(script);
         func_02007320(script);
-        NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)script);
+        NNS_FndFreeToExpHeap(data_02096f64.unk2c, script);
     } else {
         func_ov020_021b975c();
         if (gSharedState.unkB70 == 2) {
@@ -124,8 +127,8 @@ int func_ov020_022568dc(void) {
             Ov020_QueueAddPlayerEffect(gOv020_DuelInfo.localPlayer ^ 1, 0x169c, 5, 0);
         }
     }
-    G2x_SetPlaneBrightness((volatile u16 *)0x4000050, 0x3f, -16);
-    G2x_SetPlaneBrightness((volatile u16 *)0x4001050, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
     func_ov020_022658b8(&data_ov020_02282ec4);
     func_ov020_022641dc(&data_ov020_02282eb4, 1, 0);
     func_0202d7fc(func_ov020_02256dcc(), 1, 0, -1);

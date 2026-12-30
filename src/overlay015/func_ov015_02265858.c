@@ -1,6 +1,9 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
+#define REG_DB_BG1OFS (*(volatile u32 *)0x04001014)
+#define REG_DB_BG2OFS (*(volatile u32 *)0x04001018)
+
 typedef struct {
     u8 pad0[0x68];
     u32 unk68_0 : 11;
@@ -20,6 +23,6 @@ void func_ov015_02265858(void) {
     Ov000_HidePlanes(1, 0xe);
     Ov000_UpdateScreens();
     func_ov015_02265d2c();
-    *(volatile u32 *)0x4001014 = 0;
-    *(volatile u32 *)0x4001018 = 0;
+    REG_DB_BG1OFS = 0;
+    REG_DB_BG2OFS = 0;
 }

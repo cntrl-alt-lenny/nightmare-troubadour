@@ -1,9 +1,8 @@
-/* The places of the table take functions with different parameters, so none are given here. */
-typedef int CardFunction();
+typedef struct Ov020Effect Ov020Effect;
 
 typedef struct {
     unsigned int card;
-    CardFunction *function;
+    int (*function)(Ov020Effect *effect, Ov020Effect *previous);
 } CardFunctionEntry;
 
 extern const CardFunctionEntry gOv020_AiEventReplyCards[130];

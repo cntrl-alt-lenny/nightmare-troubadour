@@ -33,7 +33,7 @@ extern int func_ov020_021bdd4c(int player, int idx);
 extern int func_ov020_021c5168(int player, int owner, int index);
 extern void func_ov020_022410f8(int player, UnkCard *card, int arg2, u32 arg3);
 
-int Ov020_ResolveReviveGraveTarget(Ov020Effect *effect) {
+int Ov020_ResolveReviveGraveTarget(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player = effect->player ^ effect->swapPlayer;
     int index;
 

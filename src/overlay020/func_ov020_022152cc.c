@@ -29,7 +29,7 @@ extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_021b9ef0(int player, int mode, int card, int filter);
 extern Ov020CardWord *Ov020_GetChosenListCard(void);
 extern void func_ov020_021dbd6c(int player, u16 card, int arg2, int arg3);
-extern int Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
+extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
 extern void func_ov020_02238da8(int player);
 extern void Ov020_QueueDeckShuffle(int player);
 

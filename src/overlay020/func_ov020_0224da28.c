@@ -11,7 +11,7 @@ typedef struct {
 } Unk_021ca8b8;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int func_ov020_021f01f4(int player, int slotPlayer, int slot, int mode);
+extern int func_ov020_021f01f4(int player, int slotPlayer, int slot, void *other);
 
 int func_ov020_0224da28(int player, int targetId) {
     int i;

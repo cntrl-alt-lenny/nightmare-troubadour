@@ -27,7 +27,7 @@ typedef struct {
 extern UnkState data_ov020_02280274;
 /* Empty parameter list: the definition takes only the effect, but this caller keeps r1 intact up to
  * the call, so it passes its second parameter on as well. */
-extern int Ov020_CanActivateMiracleDig();
+extern int Ov020_CanActivateMiracleDig(Ov020Effect *effect, Ov020Effect *previous);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_021b9ef0(int player, int mode, int card, int filter);

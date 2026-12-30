@@ -14,7 +14,7 @@ extern int Card_CannotChangeControl(int x);
 extern int func_ov020_021bea3c(int player, int slot);
 extern int Ov020_FindFreeSpellZone(int player);
 
-int func_ov020_021c05c8(int player, int slot) {
+int func_ov020_021c05c8(int player, int slot, int unused) {
     int cardId = func_ov020_021ca8b8(player, slot)->unk0;
 
     if (cardId == 0) {

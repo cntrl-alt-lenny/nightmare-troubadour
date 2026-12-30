@@ -1,12 +1,4 @@
-typedef unsigned int u32;
-
-typedef struct Object Object;
-
-struct Object {
-    char pad0[0xb8];
-    void (*unkB8)(Object *);
-    char padbc[0x20];
-};
+#include "game/ov000_object.h"
 
 typedef struct Ov000Button {
     u32 active : 1;
@@ -17,29 +9,29 @@ typedef struct Ov000Button {
 } Ov000Button;
 
 typedef struct {
-    Object unk0[25];
+    Ov000Object unk0[25];
     char pad157c[0x10];
 } Ov011Row;
 
 typedef struct {
-    Object unk0[3];
+    Ov000Object unk0[3];
     char pad294[0xc];
 } Entry;
 
 typedef struct {
     Ov011Row unk0[4];
     Entry unk5630[40];
-    Object unkbf30;
+    Ov000Object unkbf30;
     char padc00c[0x10];
-    Object unkc01c;
-    Object unkc0f8;
-    Object unkc1d4;
+    Ov000Object unkc01c;
+    Ov000Object unkc0f8;
+    Ov000Object unkc1d4;
     char padc2b0[0x1c];
     Ov000Button unkc2cc[2];
-    Object unkc2f4[3];
+    Ov000Object unkc2f4[3];
     char padc588[4];
-    Object unkc58c[4];
-    Object unkc8fc;
+    Ov000Object unkc58c[4];
+    Ov000Object unkc8fc;
     char padc9d8[0xc];
     u32 unkc9e4_0 : 1;
     u32 unkc9e4_1 : 31;
@@ -47,7 +39,7 @@ typedef struct {
 
 extern Ov011_0226d06c data_ov011_0226d06c;
 
-extern int func_ov000_021bb1ec(Object *obj);
+extern int func_ov000_021bb1ec(Ov000Object *obj);
 extern void Ov000_DrawButton(Ov000Button *button);
 extern void func_ov011_022606b4(void);
 
@@ -59,7 +51,7 @@ int func_ov011_0225fc48(void) {
     u32 i;
 
     for (i = 0; i < 4; i++, row++) {
-        Object *obj = row->unk0;
+        Ov000Object *obj = row->unk0;
 
         for (j = 0; j < 25; j++, obj++) {
             func_ov000_021bb1ec(obj);

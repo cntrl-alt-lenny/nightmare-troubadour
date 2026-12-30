@@ -30,7 +30,7 @@ extern void Ov020_FormatText(char *destination, int format, const char *replacem
 extern int Ov020_AskYesNo(int text);
 extern void Ov020_QueueLoseLifePointsAsCost(int player, int amount);
 
-int Ov020_StartOptionalPaymentExceptStandby(Ov020Effect *effect) {
+int Ov020_StartOptionalPaymentExceptStandby(Ov020Effect *effect, struct Ov020Effect *arg) {
     char text[0x100];
 
     if (effect->event == 2) {

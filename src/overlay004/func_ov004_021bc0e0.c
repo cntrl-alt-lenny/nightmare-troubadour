@@ -34,7 +34,7 @@ extern int func_02006590(void);
 extern void Touch_GetPoint(int *x, int *y);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int Script_GetSharedValue(int index);
-extern void func_020202fc(int, int);
+extern int func_020202fc(int, int);
 extern void *Script_FindObject(Script *script, int type, int index);
 extern int ScriptObject_GetValueThunk(void *object, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);

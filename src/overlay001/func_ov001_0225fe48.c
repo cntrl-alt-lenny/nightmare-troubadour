@@ -11,7 +11,7 @@ typedef struct {
 } CellAnimation;
 
 extern void G2d_ApplyCellFrame(CellAnimation *sprite, int frame);
-extern void func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern int func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 
 void func_ov001_0225fe48(void *arg0, CellAnimation *sprite, int firstFrame, int value, int x, unsigned int y, int width, int digits, int showZeros, int arg9, int arg10) {
     Vec2 pos;

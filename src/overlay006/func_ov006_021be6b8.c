@@ -4,9 +4,9 @@ typedef struct {
     int unk50;
 } UnkStruct;
 
-extern void func_0201efbc(void *ptr);
-extern int func_ov006_021bd004(); /* defined without parameters, but the caller passes the state */
-extern void func_ov006_021bc970(UnkStruct *self, int arg1);
+extern int func_0201efbc(void *ptr);
+extern int func_ov006_021bd004(void *self);
+extern int func_ov006_021bc970(UnkStruct *self, int arg1);
 
 int func_ov006_021be6b8(UnkStruct *self) {
     if (self->unk0 != 0) {

@@ -1,16 +1,7 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov000_object.h"
 
 typedef struct {
-    u8 pad0[0xcc];
-    u32 unkcc;
-    u32 unkd0;
-    u8 padd4[8];
-} UnkStruct;
-
-typedef struct {
-    UnkStruct unk0[25];
+    Ov000Object unk0[25];
     void *unk157c;
     void *unk1580;
     u16 unk1584;
@@ -50,7 +41,7 @@ extern int func_ov000_021bcdf0(int id, int index);
 extern int func_ov011_02263f34(Obj *obj, int step);
 extern int func_ov011_0226401c(Obj *obj, int step);
 extern int func_ov011_022636a0(Obj *obj, int step);
-extern void func_ov000_021bb68c(UnkStruct *self, u32 value);
+extern void func_ov000_021bb68c(Ov000Object *self, u32 value);
 extern void func_ov011_02262cfc(Obj *obj, int value);
 extern void func_ov011_02263c94(Obj *obj, int all);
 
@@ -92,7 +83,7 @@ void func_ov011_02262958(void) {
         flags = 0;
         index = start + i;
         obj->unk1584 = func_ov000_021bcdf0(id, index);
-        obj->unk0[0].unkcc = obj->unk1584 | (u16)index << 16;
+        obj->unk0[0].unkCC = obj->unk1584 | (u16)index << 16;
         mode = work->unkc9f4_30;
         if (mode != 0 || obj->unk1584 != obj->unk1586) {
             switch (mode) {

@@ -18,7 +18,7 @@ typedef struct {
 } Unk_021c7a10;
 
 extern void CellAnimation_SetFrame(CellAnimation *sprite, u16 frame);
-extern void func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern int func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 
 void func_ov000_021c7a10(Unk_021c7a10 *arg0, void *arg1, int x, int y, int arg4, int frame) {
     Vec2 pos;

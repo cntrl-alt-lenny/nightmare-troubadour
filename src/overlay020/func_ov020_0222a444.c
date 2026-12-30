@@ -39,7 +39,7 @@ void func_ov020_0222a444(int player) {
                     func_ov020_021da788(player, slot, 4, 1);
                     func_ov020_021d3e44(player, slot, 0);
                     func_ov020_021e04ec(
-                            ((player << 31) & 0x80000000) | 0x3a200000 | (((u32)slot << 16) & 0x1f0000) | (id & 0xffff),
+                            (((unsigned int)player << 31) & 0x80000000) | 0x3a200000 | (((u32)slot << 16) & 0x1f0000) | (id & 0xffff),
                             (u16)(func_ov020_021ca8b8(player, slot)->unk0_13 +
                                   func_ov020_021ca8b8(player, slot)->unk0_22 * 2),
                             (u16)(player & 0xff));

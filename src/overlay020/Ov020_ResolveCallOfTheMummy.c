@@ -49,12 +49,12 @@ extern int func_ov020_02207728(int player, int slot, int index);
 extern void func_ov020_0224dcf4(int player, int id, int (*filter)(int player, int slot, int index));
 extern char *Card_GetTypeName(int type);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern void func_ov020_021b8a00(int player, char *text);
+extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
 extern int func_ov020_0222c4dc(void);
 extern void func_ov020_022410f8(int player, UnkCard *card, int arg2, u32 arg3);
 
-int Ov020_ResolveCallOfTheMummy(Ov020Effect *effect) {
+int Ov020_ResolveCallOfTheMummy(Ov020Effect *effect, struct Ov020Effect *previous) {
     char text[0x100];
     u32 i;
 
@@ -77,7 +77,7 @@ int Ov020_ResolveCallOfTheMummy(Ov020Effect *effect) {
                         func_ov020_0224dcf4(effect->player, effect->id, func_ov020_02207728);
                     } else {
                         Ov020_FormatText(text, 0x24, Card_GetTypeName(2));
-                        func_ov020_021b8a00(effect->player, text);
+                        func_ov020_021b8a00(effect->player, (int)text);
                         func_ov020_0222c5a4(func_ov020_02207728);
                     }
                     return 0x7f;

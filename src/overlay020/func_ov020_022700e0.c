@@ -47,9 +47,9 @@ extern const char data_ov020_0227f66c[];
 extern const char data_ov020_0227f658[];
 
 extern int sprintf(char *dst, const char *fmt, ...);
-extern void func_ov020_022761e8(Unk_02284280 *slots, int id, int value, Unk_be4 *position, int arg4);
+extern void *func_ov020_022761e8(Unk_02284280 *slots, int id, int value, Unk_be4 *position, int arg4);
 extern Struct_0206af70 *func_ov020_0227654c(int id);
-extern void func_020202fc(int, int);
+extern int func_020202fc(int, int);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int Script_GetSharedValue(int index);
 

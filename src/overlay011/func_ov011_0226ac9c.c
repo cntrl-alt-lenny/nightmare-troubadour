@@ -30,7 +30,7 @@ extern UnkStruct_0227d6c8 data_ov011_0227d6c8;
 extern Obj data_ov011_0227d0cc[];
 extern UnkStruct_0227b6c8 data_ov011_0227b6c8;
 extern void func_ov011_0226a174(Obj *objs);
-extern int func_ov000_021b90b4(void *arg);
+extern void *func_ov000_021b90b4(void *arg);
 extern void func_ov011_02268344(void);
 extern void func_ov011_022679f4(void);
 extern void func_ov011_022674cc(void);

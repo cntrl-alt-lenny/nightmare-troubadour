@@ -1,5 +1,5 @@
-extern void func_0205ac2c(void);
+extern int func_0205ac2c(int a, int b, int c, int d);
 
-void func_0205c250(void) {
-    func_0205ac2c();
+int func_0205c250(int a, int b, int c, int d) {
+    return func_0205ac2c(a, b, c, d);
 }

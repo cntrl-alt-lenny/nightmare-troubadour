@@ -50,7 +50,7 @@ extern UnkPlayer data_ov020_0228104c[];
 
 extern int func_ov020_0223cbec(int player, int copy);
 
-int Ov020_CanActivateUltimateOffering(Ov020Effect *effect) {
+int Ov020_CanActivateUltimateOffering(Ov020Effect *effect, int unused) {
     int allowedPhase;
     u32 i;
 

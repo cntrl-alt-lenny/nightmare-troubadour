@@ -19,7 +19,7 @@ extern Entry *func_ov000_021c3e48(void);
 extern Handler func_ov000_021c36e8(Entry *entry);
 extern void func_ov000_021c3e64(int count);
 extern void func_ov000_021c2848(void);
-extern void func_ov000_021c33a0(void);
+extern int func_ov000_021c33a0(void);
 
 void func_ov000_021c3668(void) {
     Script *script = &data_ov000_0225d1d4;

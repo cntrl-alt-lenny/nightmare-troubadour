@@ -20,7 +20,7 @@ typedef struct {
 } UnkStruct;
 
 extern char data_0208dee0[];
-extern short gSinCosTable[];
+extern const short gSinCosTable[];
 extern UnkStruct data_ov005_021c0ef4;
 
 extern Script *func_0201f130(void *entry);

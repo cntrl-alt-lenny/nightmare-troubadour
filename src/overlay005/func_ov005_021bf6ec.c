@@ -19,7 +19,7 @@ extern int func_0201edf0(Script *script);
 extern int func_ov005_021bf3d8(UnkStruct *self);
 extern int func_ov005_021bf1e8(UnkStruct *self);
 extern int func_ov005_021bfd54(Unk021c0ef4 *self, int arg1, int arg2);
-extern void func_020202fc(int, int);
+extern int func_020202fc(int, int);
 
 int func_ov005_021bf6ec(UnkStruct *self) {
     switch (self->unk4) {

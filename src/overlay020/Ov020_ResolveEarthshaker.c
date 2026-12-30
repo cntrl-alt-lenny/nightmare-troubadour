@@ -36,7 +36,7 @@ extern Unk_02282a4c data_ov020_02282a4c;
 extern void func_ov020_02238d44(int player, int low, int high);
 extern char *Card_GetAttributeName(int attribute);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern void func_ov020_021b8a00(int player, const char *text);
+extern void func_ov020_021b8a00(int player, int text);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_ov020_021c6474(int player, int slot);
 extern int Ov020_DestroySlots(Ov020Effect *effect, int mask);
@@ -63,7 +63,7 @@ int Ov020_ResolveEarthshaker(Ov020Effect *effect) {
             shown++;
         }
         Ov020_FormatText(text, 0x108, Card_GetAttributeName(shown));
-        func_ov020_021b8a00(effect->player, text);
+        func_ov020_021b8a00(effect->player, (int)text);
         return 0x7d;
     case 0x7d:
         reply = data_ov020_02282a4c.unk6C;

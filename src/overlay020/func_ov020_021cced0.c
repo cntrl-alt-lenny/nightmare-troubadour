@@ -32,7 +32,7 @@ extern Ov020DuelInfo gOv020_DuelInfo;
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_0202a6c8(int id);
 extern void Ov020_AddToDuelRecord(int id, int amount);
-extern void Ov020_StartScreenCommand(int kind, int a, int b, int c);
+extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_IsScreenCommandBusy(int kind);
 
 void func_ov020_021cced0(void) {

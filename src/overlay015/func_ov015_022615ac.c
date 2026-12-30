@@ -1,14 +1,4 @@
-typedef unsigned char u8;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    u8 padC[0x14];
-    u8 unk20;
-    u8 unk21;
-    u8 pad22[2];
-} Ov015Entry;
+#include "game/ov015_entry.h"
 
 typedef struct {
     u8 pad0[0x490];

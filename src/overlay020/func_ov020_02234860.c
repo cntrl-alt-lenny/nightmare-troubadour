@@ -9,9 +9,9 @@ typedef struct {
 
 extern Unk_0228204c data_ov020_0228204c;
 /* Defined with three parameters, but the callers pass a fourth argument. */
-extern int func_ov020_021bc208();
+extern int func_ov020_021bc208(int player, int slot, int effectId, int value);
 extern int Ov020_GetSlotEffectValue(int player, int slot, int effectId);
-extern u32 Ov020_FindCard(int idx);
+extern u32 Ov020_FindCard(u32 copy);
 extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);
 
@@ -24,7 +24,7 @@ int func_ov020_02234860(int turnPlayer) {
 
             if (copy > 0) {
                 if ((((u16)Ov020_FindCard(copy) >> 8) & 0xff) == 0xe) {
-                    func_ov020_021e04ec(((player << 31) & 0x80000000) | 0xa4e13a6, (u16)copy, 0);
+                    func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | 0xa4e13a6, (u16)copy, 0);
                 }
                 Ov020_QueueRemoveSlotEffect(player, 0xb, 0x13a6, 0);
                 return 0;

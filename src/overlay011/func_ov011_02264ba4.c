@@ -15,7 +15,7 @@ extern void func_ov011_0226472c(int index, int value);
 extern int func_ov000_021bc7e0(int arg0, int arg1);
 extern void func_ov011_022630a0(void);
 extern void func_ov011_0226314c(int value);
-extern void func_ov011_022658f0(void);
+extern int func_ov011_022658f0(void);
 extern int func_ov000_021b6bc8(void *);
 extern void func_ov011_02262fac(int value);
 

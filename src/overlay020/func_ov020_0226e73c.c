@@ -25,7 +25,7 @@ extern int func_0201bafc(GraphicsLoadRequest *load);
 extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern void func_02006d70(void *arg0);
 
-void func_ov020_0226e73c(void) {
+void func_ov020_0226e73c(int unused) {
     GraphicsLoadRequest load;
     int i;
     void *file;

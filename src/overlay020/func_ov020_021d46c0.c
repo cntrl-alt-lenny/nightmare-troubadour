@@ -58,7 +58,7 @@ int func_ov020_021d46c0(int player, Unk_Card *card) {
                     (u16)(((handCount & 0xff) << 6) | ((player & 1) | 0x16)), 0);
             func_ov020_021daea0(player, copy);
             if (card->id == 0x17cc) {
-                func_ov020_021e04ec(((player << 31) & 0x80000000) | 0x34500000 | (card->id & 0xffff),
+                func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | 0x34500000 | (card->id & 0xffff),
                         (u16)copy, event.raw);
             }
             func_ov020_02220e5c(0x1a, event.raw);

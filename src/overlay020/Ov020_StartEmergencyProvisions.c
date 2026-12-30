@@ -36,7 +36,7 @@ extern void func_ov020_021b8a00(int player, int text);
 extern int Ov020_EffectFitsSlot(Ov020Effect *effect, int player, int slot);
 extern void func_ov020_0222c098(int player, int slot, int index, int action);
 extern void func_ov020_0224e1c8(int player, int id, int (*fits)(Ov020Effect *effect, int player, int slot));
-extern void func_ov020_0222c53c(int value);
+extern void func_ov020_0222c53c(int (*filter)(Ov020Effect *effect, int player, int slot));
 extern int Ov020_CountFittingSlots(Ov020Effect *effect);
 extern int func_ov020_0222c4dc(void);
 extern int Ov020_SendSlotToGrave(Ov020Effect *effect, int player, int slot);
@@ -55,7 +55,7 @@ int Ov020_StartEmergencyProvisions(Ov020Effect *self, Ov020Effect *other) {
             }
             func_ov020_0224e1c8(self->player, self->id, Ov020_EffectFitsSlot);
         } else {
-            func_ov020_0222c53c((int)Ov020_EffectFitsSlot);
+            func_ov020_0222c53c(Ov020_EffectFitsSlot);
         }
         data_ov020_02280274.startState++;
         return 0;
@@ -66,7 +66,7 @@ int Ov020_StartEmergencyProvisions(Ov020Effect *self, Ov020Effect *other) {
         if (gOv020_PlayerTypes[self->player] == 1) {
             return 1;
         }
-        func_ov020_0222c53c((int)Ov020_EffectFitsSlot);
+        func_ov020_0222c53c(Ov020_EffectFitsSlot);
         data_ov020_02280274.startState = 4;
         return 0;
     case 3:

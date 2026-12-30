@@ -25,7 +25,7 @@ extern UnkPlayer data_ov020_0228104c[];
 extern Unk_0228204c data_ov020_0228204c;
 
 extern int func_ov020_021bfa10(int player, int cardId);
-extern void func_ov020_02240124(int a, int b, int c);
+extern int func_ov020_02240124(int a, int b, int c);
 
 int func_ov020_0222bebc(int player, int cardId) {
     UnkPlayer *state = &data_ov020_0228104c[player & 1];

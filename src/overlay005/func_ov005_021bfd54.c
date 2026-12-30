@@ -8,10 +8,10 @@ typedef struct {
     int unk6c;
 } UnkStruct;
 
-extern void func_ov005_021bfbec(UnkStruct *self);
-extern void func_ov005_021bfae4(UnkStruct *self);
-extern void func_ov005_021bf8ac(UnkStruct *self);
-extern void func_ov005_021bf9ac(UnkStruct *self, int arg1);
+extern int func_ov005_021bfbec(UnkStruct *self);
+extern int func_ov005_021bfae4(UnkStruct *self);
+extern int func_ov005_021bf8ac(UnkStruct *self);
+extern int func_ov005_021bf9ac(UnkStruct *self, int arg1);
 extern void *Script_FindObject(Script *script, int type, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);
 

@@ -38,7 +38,7 @@ typedef struct {
 extern u32 Card_GetType(int id);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void func_ov020_021d43d0(int player, int area, int copy);
-extern void func_ov020_021d79cc(Ov020Effect *effect, int player, int slot);
+extern int func_ov020_021d79cc(Ov020Effect *effect, int player, int slot);
 
 int Ov020_ResolveSolemnJudgment(Ov020Effect *effect, Ov020Effect *previous) {
     UnkSummon *summon = &effect->unk14;

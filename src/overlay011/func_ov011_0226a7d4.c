@@ -1,17 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u8 pad0[0xcc];
-    int unkCC;
-    u32 unkD0 : 8;
-    u32 unkD1 : 8;
-    u32 unkD2_0 : 1;
-    u32 unkD2_1 : 1;
-    u32 unkD2_2 : 1;
-    u32 unkD2_3 : 1;
-} UnkStruct;
+#include "game/ov000_object.h"
 
 typedef struct {
     u8 pad0[0x370];
@@ -36,17 +23,17 @@ typedef struct {
 } UnkStruct_0227b6c8;
 
 extern UnkStruct_0227b6c8 data_ov011_0227b6c8;
-extern u32 func_ov000_021bb6e8(UnkStruct *self);
+extern u32 func_ov000_021bb6e8(Ov000Object *self);
 extern int Ov000_IsFadeOver(void);
 extern int func_ov000_021bb594(void *self);
 extern int func_02006590(void);
-extern u32 func_ov000_021bb56c(UnkStruct *self);
+extern u32 func_ov000_021bb56c(Ov000Object *self);
 extern void func_ov000_021bb700(int arg0);
 extern void func_ov011_0226a278(UnkStruct_0227d0cc *self);
 extern void func_ov011_022677c0(void);
 extern void func_ov011_02268360(void);
 
-void func_ov011_0226a7d4(UnkStruct *self) {
+void func_ov011_0226a7d4(Ov000Object *self) {
     UnkStruct_0227b6c8 *ptr = &data_ov011_0227b6c8;
     int touched;
 

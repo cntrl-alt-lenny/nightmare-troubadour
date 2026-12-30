@@ -13,7 +13,7 @@ extern Struct_021b6954 data_ov009_021b6954;
 extern SharedState gSharedState;
 
 extern int func_ov009_021b6854(void *handle);
-extern void func_0201f2cc(void);
+extern int func_0201f2cc(void);
 extern void func_020074b8(void);
 
 int func_ov009_021b6458(void) {

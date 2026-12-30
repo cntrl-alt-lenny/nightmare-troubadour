@@ -1,6 +1,10 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
+
+#define REG_BLDCNT (*(volatile u16 *)0x04000050)
+#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
+
 typedef int (*SceneStep)(void);
 
 typedef struct {
@@ -55,13 +59,13 @@ extern void func_ov000_021ba5b0(void);
 extern void func_020062a8(int);
 extern void func_020074b8(void);
 extern char *strcpy(char *dst, const char *src);
-extern void func_02007aa4(int group, int index, UnkRequest *request);
+extern int func_02007aa4(int group, int index, UnkRequest *request);
 extern void func_02012158(char *arg0);
 extern void func_020120bc(int arg0, UnkRequest *request);
 extern int func_020091c8(void);
 extern void func_02005ffc(void (*callback)(void));
 extern void Overlay_Request(int first, int second, SceneStep start);
-extern void func_0201e4f8(void);
+extern int func_0201e4f8(void);
 extern int func_ov001_0225e2c0(void);
 
 int func_ov001_0225e5d8(void) {
@@ -69,8 +73,8 @@ int func_ov001_0225e5d8(void) {
     UnkEntry *entry;
     UnkRequest request;
 
-    G2x_SetPlaneBrightness((volatile u16 *)0x4000050, 0x3f, -16);
-    G2x_SetPlaneBrightness((volatile u16 *)0x4001050, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
     func_ov001_022613a4(&data_ov001_0226d524);
     func_ov001_022613a4(&data_ov001_0226d530);
     Main_SetTransferPoll(0);
@@ -95,7 +99,7 @@ int func_ov001_0225e5d8(void) {
             func_02012158(request.unk18);
             func_020120bc(0, &request);
             if (func_020091c8() != 0) {
-                func_02005ffc(func_0201e4f8);
+                func_02005ffc((void (*)(void))func_0201e4f8);
                 return 0;
             }
         }

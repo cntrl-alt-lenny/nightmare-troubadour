@@ -25,7 +25,7 @@ typedef struct {
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 /* Defined with three parameters, but r3 is set to 2 here: the call passes a fourth argument. */
-extern int func_ov020_021bc208();
+extern int func_ov020_021bc208(int player, int slot, int effectId, int value);
 extern int Ov020_CanActivateOncePerTurn(Ov020Effect *effect, Ov020Effect *unusedContext);
 
 int func_ov020_021f5a20(Ov020Effect *effect, Ov020Effect *context) {
