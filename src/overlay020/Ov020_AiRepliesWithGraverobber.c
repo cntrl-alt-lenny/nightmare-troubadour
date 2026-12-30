@@ -1,5 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 cardId;
@@ -8,18 +7,11 @@ typedef struct {
     u16 unk4;
     u16 unk6;
     u16 unk8;
-} Ov020Effect;
+} Ov020EffectView;
 
-typedef struct {
-    u8 pad0[0x10];
-    int unk10;
-    u8 pad14[0x2c];
-    int unk40;
-} Ov020AiState;
+extern Ov020_0227f858 data_ov020_0227f858;
 
-extern Ov020AiState data_ov020_0227f858;
-
-int Ov020_AiRepliesWithGraverobber(Ov020Effect *effect, Ov020Effect *previous) {
+int Ov020_AiRepliesWithGraverobber(Ov020EffectView *effect, Ov020EffectView *previous) {
     if (previous == 0) {
         return 0;
     }

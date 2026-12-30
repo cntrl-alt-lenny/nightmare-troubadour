@@ -1,18 +1,7 @@
-typedef struct {
-    int x;
-    int y;
-} Point;
+#include "game/ov000_story.h"
+#include "game/ov021_shared.h"
 
-typedef struct {
-    char pad0[0x58];
-    int unk58;
-    char pad5c[0x24];
-    int unk80;
-    char pad84[4];
-    int unk88;
-} Unk_ov021_022622e0;
-
-extern Unk_ov021_022622e0 data_ov021_022622e0;
+extern Ov021SceneState data_ov021_022622e0;
 
 Point func_ov021_02260f40(int arg0) {
     Point pos;

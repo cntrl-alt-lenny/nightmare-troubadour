@@ -1,14 +1,5 @@
-typedef unsigned int u32;
-
-typedef struct {
-    void *unk0;
-    void *unk4;
-} Ov000Texture;
-
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
+#include "game/main_shared.h"
+#include "game/ov000_object.h"
 
 extern HeapInfo data_02096f64;
 extern int (*gGfdFreeTexVramFunc)(u32 key);

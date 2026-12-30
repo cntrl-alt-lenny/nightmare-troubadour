@@ -1,13 +1,9 @@
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-} UnkState;
+#include "game/ov003_shared.h"
 
-extern int func_ov003_021b6be8(UnkState *self);
-extern int func_ov003_021b6720(UnkState *self);
+extern int func_ov003_021b6be8(Ov003_021b6be8 *self);
+extern int func_ov003_021b6720(Ov003_021b6be8 *self);
 
-int func_ov003_021b6e88(UnkState *self) {
+int func_ov003_021b6e88(Ov003_021b6be8 *self) {
     switch (self->unk4) {
     case 0:
         if (self->unk8 == 3) {

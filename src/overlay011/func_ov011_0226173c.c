@@ -1,15 +1,4 @@
-typedef unsigned char u8;
-typedef signed short s16;
-
-typedef struct {
-    u8 pad0[0xea];
-    s16 unkea;
-} Ov011_0227996c;
-
-typedef struct {
-    u8 pad0[0xc9ea];
-    s16 unkc9ea;
-} Ov011_0226d06c;
+#include "game/ov011_shared.h"
 
 extern char data_ov011_02279324[];
 extern Ov011_0226d06c data_ov011_0226d06c;

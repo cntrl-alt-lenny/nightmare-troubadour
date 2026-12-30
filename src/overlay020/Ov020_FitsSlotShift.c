@@ -1,26 +1,15 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov020_battle.h"
 
 typedef struct {
     u16 id;
     u16 player : 1;
     u16 unk2_1 : 15;
-} Ov020Effect;
-
-typedef struct {
-    int player;
-    int other;
-    u8 pad8[0x1c - 0x8];
-    int slot;
-    int otherSlot;
-} Ov020Battle;
-
-extern Ov020Battle gOv020_Battle;
+} Ov020EffectView;
 
 extern int func_ov020_021c0274(int player, int slot);
 extern int Ov020_CanAttackMonster(int player, int slot, int other, int otherSlot, int arg4);
 
-int Ov020_FitsSlotShift(Ov020Effect *effect, int player, int slot) {
+int Ov020_FitsSlotShift(Ov020EffectView *effect, int player, int slot) {
     if (slot >= 5) {
         return 0;
     }

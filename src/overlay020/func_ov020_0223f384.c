@@ -1,35 +1,9 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} Ov020CardWord;
-
-typedef struct {
-    u32 player : 1;
-    u32 slot : 5;
-    u32 faceUp : 1;
-    u32 position : 2;
-    u32 card : 15;
-    u32 copy : 8;
-    u8 pad4[4];
-    u8 count;
-    u8 pad9[0x14 - 9];
-    u8 phase;
-} Ov020Summon;
-
-typedef struct {
-    u8 pad0[0xa2c];
-    int selectedPlayer;
-    int selectedArea;
-    int selectedIndex;
-} Unk_0228204c;
+#include "game/ov020_shared.h"
 
 extern Ov020Summon data_ov020_0227f840;
 extern int gOv020_PlayerTypes[];
 extern int data_ov020_0227c77c[];
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern int func_ov020_0224068c(int player, int slot, int index);
 extern void func_ov020_0224dcf4(int player, int id, int (*filter)(int player, int slot, int index));
@@ -38,8 +12,8 @@ extern void Ov020_FormatText(char *destination, int format, const char *replacem
 extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
 extern int func_ov020_0222c4dc(void);
-extern Ov020CardWord *Ov020_GetCardWord(int player, int area, int index);
-extern void func_ov020_021d4d9c(int player, Ov020CardWord *card, int a);
+extern Ov020_021bd4e8 *Ov020_GetCardWord(int player, int area, int index);
+extern void func_ov020_021d4d9c(int player, Ov020_021bd4e8 *card, int a);
 extern int Ov020_TributeOwnSlot(int player, int slot);
 
 int func_ov020_0223f384(void) {

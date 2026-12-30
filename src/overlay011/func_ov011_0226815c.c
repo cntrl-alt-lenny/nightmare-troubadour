@@ -1,16 +1,11 @@
-typedef unsigned char u8;
+#include "game/ov011_shared.h"
 
-typedef struct {
-    u8 pad0[0x2330];
-    u8 unk2330;
-} UnkStruct_0227b6c8;
-
-extern UnkStruct_0227b6c8 data_ov011_0227b6c8;
+extern Ov011_0227b6c8 data_ov011_0227b6c8;
 extern u8 data_ov011_0226bbc4[];
 extern u8 data_ov011_0226bbc0[];
 
 int func_ov011_0226815c(int row, int column, int index) {
-    UnkStruct_0227b6c8 *ptr = &data_ov011_0227b6c8;
+    Ov011_0227b6c8 *ptr = &data_ov011_0227b6c8;
 
     switch (row) {
     case 0:

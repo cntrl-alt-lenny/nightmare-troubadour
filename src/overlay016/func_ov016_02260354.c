@@ -1,24 +1,7 @@
+#include "game/ov016_shared.h"
+
 typedef unsigned char u8;
 typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0x890];
-    int unk890_0 : 8;
-    int unk890_8 : 8;
-    int unk890_16 : 8;
-    int unk890_24 : 4;
-    int unk890_28 : 4;
-    u8 unk894;
-    u8 unk895;
-    u8 unk896;
-    u8 unk897;
-    int unk898_0 : 8;
-    u32 unk898_8 : 20;
-    u32 unk898_28 : 1;
-    u32 unk898_29 : 1;
-    u32 unk898_30 : 1;
-    u32 unk898_31 : 1;
-} Ov016Work;
 
 typedef struct {
     int unk0;

@@ -1,3 +1,5 @@
+#include "game/main_shared.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -18,13 +20,8 @@ typedef struct {
     u32 unkbff : 8;
 } Ov011_0227da00;
 
-typedef struct {
-    u8 pad0[0x46];
-    u16 unk46;
-} Unk02094c60;
-
 extern Ov011_0227da00 data_ov011_0227da00;
-extern Unk02094c60 data_02094c60;
+extern Main_02094c60 data_02094c60;
 extern unsigned int Touch_IsHeld(void);
 extern int func_02006590(void);
 extern int Ov000_IsFadeOver(void);

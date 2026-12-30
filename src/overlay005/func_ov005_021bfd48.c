@@ -1,9 +1,6 @@
-typedef struct {
-    char pad0[0x1c];
-    int unk1c;
-} Unk021b7a04;
+#include "game/ov005_shared.h"
 
-int func_ov005_021bfd48(Unk021b7a04 *self, int value) {
+int func_ov005_021bfd48(Ov005_021c0ef4 *self, int value) {
     self->unk1c = value;
     return 1;
 }

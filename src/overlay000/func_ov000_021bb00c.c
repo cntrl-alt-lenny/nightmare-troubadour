@@ -1,39 +1,30 @@
-typedef struct {
-    unsigned short count;
-} AnimationBank;
-
-typedef struct CellBank CellBank;
-typedef struct CellAnimation CellAnimation;
+#include "game/animation_bank.h"
+#include "game/library_objects.h"
+#include "game/main_shared.h"
+#include "game/scene2d.h"
 
 typedef struct {
     AnimationBank *unk0;
-    CellBank *unk4;
+    G2dCellBank *unk4;
     CellAnimation **unk8;
     int unkC;
     int unk10;
 } Unk021bb00c;
 
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
-
 extern HeapInfo data_02096f64;
-extern int func_0201bf60(CellBank **arg0, const char *arg1);
+extern int func_0201bf60(G2dCellBank **arg0, const char *arg1);
 extern int func_0201befc(AnimationBank **arg0, const char *arg1);
 extern CellAnimation *func_0201bfd4(int arg0);
 extern void DC_StoreAll(void);
 extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
 extern void func_02007564(void *arg0, int arg1);
-extern void *NNS_G2dGetAnimSequenceByIdx(AnimationBank *bank, unsigned int index);
-extern void NNS_G2dInitCellAnimation(CellAnimation *animation, const void *sequence, CellBank *cellBank);
 
 void func_ov000_021bb00c(Unk021bb00c *arg0, const char *arg1, const char *arg2)
 {
     int i;
     int count;
     AnimationBank *bank;
-    CellBank *cellBank;
+    G2dCellBank *cellBank;
     CellAnimation **animations;
     CellAnimation **allocated;
 

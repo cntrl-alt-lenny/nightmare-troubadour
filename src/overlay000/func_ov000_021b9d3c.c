@@ -1,9 +1,5 @@
 #include "game/ov000_object.h"
-
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
+#include "game/main_shared.h"
 
 typedef struct {
     char pad0[8];

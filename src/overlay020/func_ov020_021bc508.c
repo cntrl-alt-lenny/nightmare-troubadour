@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_duel.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -11,15 +10,6 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-typedef struct Ov020Node {
-    u16 unk0;
-    u16 unk2_0 : 4;
-    u16 unk2_4 : 4;
-    u16 unk2_8 : 8;
-    u16 unk4;
-    u16 unk6;
-} Ov020Node;
-
 extern Ov020Node data_ov020_022821f4[];
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 
@@ -29,8 +19,8 @@ Ov020Node *func_ov020_021bc508(int player, int slot, int effectId) {
     while (index != 0) {
         Ov020Node *node = &data_ov020_022821f4[index];
 
-        index = node->unk6;
-        if (node->unk2_0 < 6 && node->unk0 == effectId) {
+        index = node->next;
+        if (node->kind < 6 && node->pair == effectId) {
             return node;
         }
     }

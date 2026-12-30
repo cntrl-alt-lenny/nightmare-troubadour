@@ -1,15 +1,11 @@
-typedef unsigned int u32;
-
-typedef struct {
-    int id;
-} TradeCard;
+#include "game/ov022_shared.h"
 
 typedef struct {
     char pad0[0x48];
     int unk48;
     char pad4c[0x1178];
     int unk11c4[2];
-    TradeCard unk11cc[2][7];
+    Ov022TradeCard unk11cc[2][7];
     int unk1204[2];
     int unk120c[2];
     int unk1214[2];

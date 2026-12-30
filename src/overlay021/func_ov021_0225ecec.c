@@ -1,15 +1,4 @@
-typedef int BOOL;
-typedef unsigned short u16;
-
-typedef struct {
-    char pad0[0x50];
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
-    int unk64;
-} Unk_ov021_022622e0;
+#include "game/ov021_shared.h"
 
 typedef struct {
     u16 type;
@@ -19,15 +8,14 @@ typedef struct {
 
 struct SoundEntry;
 
-extern Unk_ov021_022622e0 data_ov021_022622e0;
+extern Ov021SceneState data_ov021_022622e0;
 extern BOOL Wireless_HasActivity(void);
 extern BOOL Wireless_IsConnected(void);
 extern BOOL func_02019c5c(void);
 extern BOOL func_0201a42c(int channel, void *buffer);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 int func_ov021_0225ecec(void) {
-    Unk_ov021_022622e0 *work;
+    Ov021SceneState *work;
     Message msg;
 
     if (!Wireless_HasActivity()) {

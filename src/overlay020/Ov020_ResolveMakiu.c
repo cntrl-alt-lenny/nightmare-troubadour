@@ -1,16 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4_0 : 2;
-    u16 unk4_2 : 1;
-    u16 unk4_3 : 13;
-} Ov020Effect;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u32 id : 13;
@@ -21,8 +9,6 @@ typedef struct {
 } Unk_021ca8b8;
 
 extern void Ov020_QueueSetPlayerFlag(int player, int bit, int enabled);
-extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
-extern int Ov020_EffectStillFitsSlot(Ov020Effect *effect, int player, int slot);
 extern int Ov020_GetSlotAttack(int player, int slot);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_ov020_021c6fc0(int player, int slot);
@@ -33,7 +19,7 @@ int Ov020_ResolveMakiu(Ov020Effect *effect) {
     int player, slot, attack, i, slotMask, bit, other;
 
     Ov020_QueueSetPlayerFlag(effect->player, 0x12, 1);
-    if (effect->unk4_2) {
+    if (effect->effectNegated) {
         return 0;
     }
     if (Ov020_IsTargetStillThere(effect, 0, &target)) {

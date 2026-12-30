@@ -1,14 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-} Ov020Effect;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u32 id : 13;
@@ -56,7 +46,7 @@ int func_ov020_021e6610(Ov020Effect *effect, int player, int slot) {
                 case 4:
                 case 5:
                 case 6:
-                    if (effect->unk8 & (1 << stats[2])) {
+                    if (effect->discardChoice & (1 << stats[2])) {
                         return 0;
                     }
                     return 1;

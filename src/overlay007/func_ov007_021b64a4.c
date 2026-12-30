@@ -1,26 +1,12 @@
-typedef struct {
-    char pad0[0x5fc];
-    int unk5fc;
-} Struct_02096fa8;
+#include "game/main_shared.h"
+#include "game/ov007_shared.h"
 
-typedef struct {
-    char pad0[0x18];
-    int unk18;
-} Struct_ov007_021b8ecc;
+extern Main_02096fa8 data_02096fa8;
+extern Ov007_021b8ecc data_ov007_021b8ecc;
+extern Ov007_021b8e90 data_ov007_021b8e90;
 
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    char padc[0x24];
-} Struct_ov007_021b8e90;
-
-extern Struct_02096fa8 data_02096fa8;
-extern Struct_ov007_021b8ecc data_ov007_021b8ecc;
-extern Struct_ov007_021b8e90 data_ov007_021b8e90;
-
-extern int func_ov007_021b6cf4(Struct_ov007_021b8e90 *arg0);
-extern int func_ov007_021b7c38(Struct_ov007_021b8ecc *arg0);
+extern int func_ov007_021b6cf4(Ov007_021b8e90 *arg0);
+extern int func_ov007_021b7c38(Ov007_021b8ecc *arg0);
 extern int func_0201f2cc(void);
 extern void func_02026f24(void);
 extern void func_02027bd4(void);

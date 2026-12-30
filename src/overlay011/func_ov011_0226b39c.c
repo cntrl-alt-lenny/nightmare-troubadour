@@ -1,14 +1,11 @@
-typedef struct {
-    unsigned char pad0[0xbfd];
-    unsigned char unkbfd;
-} UnkStruct_0227d6c8;
+#include "game/ov011_shared.h"
 
-extern UnkStruct_0227d6c8 data_ov011_0227da00;
+extern Ov011_0227da00 data_ov011_0227da00;
 extern int func_ov011_0226b618(int param0);
 extern int func_ov011_0226b3ec(int param0);
 
 int func_ov011_0226b39c(void) {
-    UnkStruct_0227d6c8 *ptr = &data_ov011_0227da00;
+    Ov011_0227da00 *ptr = &data_ov011_0227da00;
     int state = ptr->unkbfd;
     int flags = 0;
 

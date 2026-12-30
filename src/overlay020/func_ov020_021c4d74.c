@@ -1,25 +1,16 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
-typedef struct {
-    u32 unk0_0 : 13;
-    u32 unk0_13 : 1;
-    u32 unk0_14 : 8;
-    u32 unk0_22 : 7;
-    u32 unk0_29 : 3;
-} Unk_Card;
+extern void func_ov020_021bfb0c(int player, Ov020_021bd4e8 *card);
+extern void func_ov020_021bfb60(int player, Ov020_021bd4e8 *card);
+extern void func_ov020_021bfbb4(int player, Ov020_021bd4e8 *card);
+extern void func_ov020_021c5c10(Ov020_021bd4e8 *card);
+extern void func_ov020_021c5b60(Ov020_021bd4e8 *card, int value);
+extern void func_ov020_021c6320(int player, Ov020_021bd4e8 *card);
+extern void func_ov020_021be508(int player, int slot, Ov020_021bd4e8 *card, int value, int active);
+extern void func_ov020_021be388(int player, int slot, Ov020_021bd4e8 *card, int active);
+extern void func_ov020_021bd4e8(Ov020_021bd4e8 *card);
 
-extern void func_ov020_021bfb0c(int player, Unk_Card *card);
-extern void func_ov020_021bfb60(int player, Unk_Card *card);
-extern void func_ov020_021bfbb4(int player, Unk_Card *card);
-extern void func_ov020_021c5c10(Unk_Card *card);
-extern void func_ov020_021c5b60(Unk_Card *card, int value);
-extern void func_ov020_021c6320(int player, Unk_Card *card);
-extern void func_ov020_021be508(int player, int slot, Unk_Card *card, int value, int active);
-extern void func_ov020_021be388(int player, int slot, Unk_Card *card, int active);
-extern void func_ov020_021bd4e8(Unk_Card *card);
-
-void func_ov020_021c4d74(int player, int area, int value, Unk_Card *card) {
+void func_ov020_021c4d74(int player, int area, int value, Ov020_021bd4e8 *card) {
     switch (area) {
     case 12:
         func_ov020_021bfb0c(player, card);
@@ -48,7 +39,7 @@ void func_ov020_021c4d74(int player, int area, int value, Unk_Card *card) {
         }
         break;
     }
-    if (card->unk0_13 != player) {
+    if (card->player != player) {
         return;
     }
     if (area == 14) {

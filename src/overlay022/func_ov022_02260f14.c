@@ -1,3 +1,5 @@
+#include "game/main_shared.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -38,16 +40,10 @@ typedef struct {
     int unkD08;
 } SharedState;
 
-typedef struct {
-    char pad0[0x5cc];
-    u8 unk5cc_0 : 3;
-    u8 unk5cc_3 : 3;
-} Struct_02096fa8;
-
 extern UnkOv022_02267e44 data_ov022_02267e44;
 extern Unk02094e60 data_02094e60;
 extern SharedState gSharedState;
-extern Struct_02096fa8 data_02096fa8;
+extern Main_02096fa8 data_02096fa8;
 extern char data_02094d0a[];
 extern char data_02094d22[];
 extern char data_02097575[];

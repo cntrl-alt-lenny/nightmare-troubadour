@@ -1,9 +1,4 @@
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-} Unk021bdb74;
+#include "game/ov004_shared.h"
 
 extern char data_ov003_021bb224[];
 
@@ -14,9 +9,8 @@ extern int func_ov003_021b7b0c(void *self, int value);
 extern int func_ov003_021b7c5c(void *self);
 extern int func_ov003_021b7e5c(void *self, int value);
 extern int func_0201eda0(void);
-extern int Script_GetSharedValue(int index);
 
-int func_ov004_021bdb74(Unk021bdb74 *self) {
+int func_ov004_021bdb74(Ov004_021bedd4 *self) {
     void *window = data_ov003_021bb224;
 
     if (self->unk4 != 0) {

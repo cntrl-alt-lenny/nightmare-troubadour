@@ -1,4 +1,4 @@
-typedef unsigned char u8;
+#include "game/ov001_shared.h"
 
 typedef struct {
     u8 unk0;
@@ -13,34 +13,16 @@ typedef struct {
     int unk0[5];
 } UnkOrder;
 
-typedef struct {
-    int unk0;
-    char pad4[0x1b4];
-    int unk1b8;
-    char pad1bc[0x290];
-    u8 unk44c;
-    char pad44d[3];
-} UnkList;
-
-typedef struct {
-    UnkList unk0[6];
-} UnkLists;
-
-typedef struct {
-    char pad0[0xa3c8];
-    UnkLists unka3c8;
-} UnkOv001;
-
 extern const UnkPosTable data_ov001_02262d6c;
 extern const UnkOrder data_ov001_02262dfc;
 extern u8 data_ov001_0226d5b0[];
-extern UnkOv001 data_ov001_022631e8;
+extern Ov001_022631e8 data_ov001_022631e8;
 extern void func_ov001_02260390(void *unused0, int unused1, int value, int x, int y, int width, int digits, int pad);
 extern void func_ov001_02260314(void *unused, int row, int x, int y, int width);
 
 int func_ov001_02260174(void) {
-    UnkOv001 *work = &data_ov001_022631e8;
-    UnkLists *lists = (UnkLists *)data_ov001_0226d5b0;
+    Ov001_022631e8 *work = &data_ov001_022631e8;
+    Ov001_022631e8PartA3C8 *lists = (Ov001_022631e8PartA3C8 *)data_ov001_0226d5b0;
     UnkPosTable pos = data_ov001_02262d6c;
     int counts[4];
     int total;

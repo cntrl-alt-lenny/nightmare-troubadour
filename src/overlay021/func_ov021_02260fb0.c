@@ -1,49 +1,22 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov021_shared.h"
+#include "game/scene2d.h"
 
 typedef struct {
     u32 attr;
     u16 tile;
-} Sprite;
-
-typedef struct {
-    char pad0[0x2c];
-    void *unk2c;
-} CellAnimation;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkc;
-    CellAnimation *unk10[2];
-    void *unk18;
-    void *unk1c;
-} Unk_021c7b80;
-
-typedef struct {
-    char pad0[4];
-    int unk4;
-    int unk8;
-    char padc[0x80];
-    int unk8c;
-    char pad90[0x104];
-    Unk_021c7b80 unk194;
-} Unk_ov021_022622e0;
+} SpriteView;
 
 #define REG_MOSAIC_OBJ (*(volatile u8 *)0x0400004d)
 
-extern Unk_ov021_022622e0 data_ov021_022622e0;
+extern Ov021SceneState data_ov021_022622e0;
 extern void *func_020060f0(int arg0, int arg1);
-extern void MIi_CpuCopy16(const void *src, void *dst, unsigned int size);
-extern void func_ov021_02261ebc(Unk_021c7b80 *arg0, void *arg1, int x, int y, int arg4, int arg5);
+extern void func_ov021_02261ebc(Ov021_02261ebc *arg0, void *arg1, int x, int y, int arg4, int arg5);
 
 static inline void SetObjMosaic(int size) {
     REG_MOSAIC_OBJ = size | (size << 4);
 }
 
-static inline void SetSpritePosition(Sprite *sprite, int x, int y) {
+static inline void SetSpritePosition(SpriteView *sprite, int x, int y) {
     sprite->attr = (sprite->attr & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
 }
 
@@ -51,8 +24,8 @@ void func_ov021_02260fb0(void) {
     int lit = 0;
     int i;
     int x;
-    Sprite sprite;
-    Unk_ov021_022622e0 *work = &data_ov021_022622e0;
+    SpriteView sprite;
+    Ov021SceneState *work = &data_ov021_022622e0;
 
     switch (work->unk4) {
     case 2:

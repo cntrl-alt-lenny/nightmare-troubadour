@@ -1,15 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct {
-    u16 command;
-    u16 a;
-    u16 b;
-    u16 c;
-    u8 pad8[0x80c - 0x8];
-    int active;
-    int step;
-} UnkCommandQueue;
+#include "game/ov020_command.h"
 
 typedef struct {
     u8 pad0[0x7cc];
@@ -22,12 +11,11 @@ typedef struct {
     int unkFA0;
 } UnkDuel;
 
-extern UnkCommandQueue gOv020_CommandQueue;
 extern UnkDuel data_ov020_0228104c;
 
 void func_ov020_021cff84(void) {
-    u16 enabled = gOv020_CommandQueue.b;
-    u16 bit = gOv020_CommandQueue.a;
+    u16 enabled = gOv020_CommandQueue.current.b;
+    u16 bit = gOv020_CommandQueue.current.a;
 
     if (enabled != 0) {
         data_ov020_0228104c.unkF98 |= 1u << bit;

@@ -1,9 +1,6 @@
-typedef struct {
-    char pad0[0x980];
-    void *unk980;
-} UnkStruct_0227aa78;
+#include "game/ov011_shared.h"
 
-extern UnkStruct_0227aa78 data_ov011_0227aa78;
+extern Ov011_0227aa78 data_ov011_0227aa78;
 
 void *func_ov011_022662e4(void)
 {

@@ -1,35 +1,22 @@
+#include "game/ov006_shared.h"
+
 typedef struct Script Script;
 struct SoundEntry;
-
-typedef struct {
-    Script *unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    char pad10[0x8];
-    int unk18;
-    char pad1C[0x8];
-    int unk24;
-    char pad28[0x18];
-    int unk40;
-    int unk44;
-    int unk48;
-} UnkStruct;
 
 extern int Script_GetSharedValue(int index);
 extern int func_020202fc(int index, int value);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_0201edf0(Script *script);
-extern int func_ov006_021be27c(UnkStruct *self);
-extern int func_ov006_021be1b0(UnkStruct *self);
-extern int func_ov006_021bb8a8(UnkStruct *self);
-extern int func_ov006_021bb7dc(UnkStruct *self);
-extern int func_ov006_021bd43c(UnkStruct *self, int arg1);
-extern int func_ov006_021bd8bc(UnkStruct *self);
-extern int func_ov006_021bd854(UnkStruct *self);
-extern int func_ov006_021bd748(UnkStruct *self);
+extern int func_ov006_021be27c(Ov006_021bb7dc *self);
+extern int func_ov006_021be1b0(Ov006_021bb7dc *self);
+extern int func_ov006_021bb8a8(Ov006_021bb7dc *self);
+extern int func_ov006_021bb7dc(Ov006_021bb7dc *self);
+extern int func_ov006_021bd43c(Ov006_021bb7dc *self, int arg1);
+extern int func_ov006_021bd8bc(Ov006_021bb7dc *self);
+extern int func_ov006_021bd854(Ov006_021bb7dc *self);
+extern int func_ov006_021bd748(Ov006_021bb7dc *self);
 
-int func_ov006_021be41c(UnkStruct *self) {
+int func_ov006_021be41c(Ov006_021bb7dc *self) {
     int flags = Script_GetSharedValue(0);
 
     switch (self->unk4) {
@@ -108,8 +95,8 @@ int func_ov006_021be41c(UnkStruct *self) {
         }
         break;
     case 6:
-        if (func_0201edf0(self->unk0) == 0) {
-            self->unk0 = 0;
+        if (func_0201edf0(self->script) == 0) {
+            self->script = 0;
             self->unk4 = 7;
             self->unkC = 0;
         }

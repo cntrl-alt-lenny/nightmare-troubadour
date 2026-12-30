@@ -1,4 +1,5 @@
 #include "game/ov000_object.h"
+#include "game/ov011_shared.h"
 
 typedef struct {
     Ov000Object unk0;
@@ -6,13 +7,6 @@ typedef struct {
     u32 unke0_0 : 1;
     u32 unke0_1 : 31;
 } UnkStruct_0227c9b0;
-
-typedef struct {
-    u8 pad0[0x232c];
-    int unk232c_0 : 9;
-    int unk232c_9 : 9;
-    int unk232c_18 : 14;
-} UnkStruct_0227b6c8;
 
 typedef struct {
     u8 x;
@@ -26,14 +20,12 @@ typedef struct {
 extern UnkStruct_0227c9b0 data_ov011_0227c9b0[6];
 extern const u16 data_ov011_0226bbdc[6];
 extern const UnkStruct_0226c028 data_ov011_0226c028;
-extern UnkStruct_0227b6c8 data_ov011_0227b6c8;
+extern Ov011_0227b6c8 data_ov011_0227b6c8;
 
-typedef struct TextState TextState;
 typedef void (*DrawText)(TextState *text, const char *string, char *tiles, int x, int y, int size);
 
 extern void func_02000fd0(TextState *text, const char *string, char *tiles, int x, int y, int size);
 extern void func_020011ec(TextState *text, const char *string, char *tiles, int x, int y, int size);
-extern char *GameText_Get(int id);
 extern int func_020590c8(const char *text);
 extern int func_02000d5c(const char *text, int size);
 extern unsigned int func_ov000_021bacec(int index);
@@ -81,7 +73,7 @@ int func_ov011_02268374(int message) {
         break;
     case 2: {
         UnkStruct_0226c028 offsets = data_ov011_0226c028;
-        UnkStruct_0227b6c8 *work = &data_ov011_0227b6c8;
+        Ov011_0227b6c8 *work = &data_ov011_0227b6c8;
         int i;
 
         for (i = 0; i < sizeof(data_ov011_0226bbdc) / sizeof(data_ov011_0226bbdc[0]); i++, obj++) {

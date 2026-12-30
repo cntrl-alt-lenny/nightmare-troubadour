@@ -1,10 +1,8 @@
+#include "nitro/vec.h"
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef long long s64;
-
-typedef struct {
-    int x, y, z;
-} Vec;
 
 typedef struct {
     float x, y, z;
@@ -30,7 +28,7 @@ extern int Fx_Divide(int numerator, int denominator);
 extern float func_0205f904(float a, float b);
 extern int func_0205f840(float x);
 
-void func_ov015_022648d4(int x, int y, int width, int height, Vec *out, int noMargin) {
+void func_ov015_022648d4(int x, int y, int width, int height, Vec3 *out, int noMargin) {
     Unk022697c4 *area = &data_ov015_022697c4[data_ov015_0226b4a8.unk494_0];
     VecF *max = &area->unk18;
     int marginX = 0x5000;

@@ -1,8 +1,6 @@
-typedef struct {
-    int unk0;
-} Ov000Work;
+#include "game/ov000_shared.h"
 
-extern Ov000Work data_ov000_0225d090;
+extern Ov000_0225d090 data_ov000_0225d090;
 
 extern int func_ov015_022658f0(void);
 

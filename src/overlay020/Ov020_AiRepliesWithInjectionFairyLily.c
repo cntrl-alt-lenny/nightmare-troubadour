@@ -1,4 +1,4 @@
-typedef unsigned int u32;
+#include "game/ov020_battle.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -10,16 +10,6 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-typedef struct {
-    int player;
-    int other;
-    int direct;
-    int padC[4];
-    int slot;
-    int otherSlot;
-} Ov020Battle;
-
-extern Ov020Battle gOv020_Battle;
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 
 int Ov020_AiRepliesWithInjectionFairyLily(void) {

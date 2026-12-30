@@ -1,3 +1,5 @@
+#include "game/main_shared.h"
+
 typedef unsigned int u32;
 
 typedef struct GraphicsLoadRequest {
@@ -25,14 +27,9 @@ typedef struct {
     int unkC10;
 } SharedState;
 
-typedef struct {
-    char pad0[0x5cc];
-    unsigned char unk5cc_0 : 3;
-} Struct_02096fa8;
-
 extern SharedState gSharedState;
 extern int data_02094cf8[];
-extern Struct_02096fa8 data_02096fa8;
+extern Main_02096fa8 data_02096fa8;
 extern const char data_ov021_022621c0[];
 extern const char data_ov021_022621dc[];
 extern const char data_ov021_022621f8[];

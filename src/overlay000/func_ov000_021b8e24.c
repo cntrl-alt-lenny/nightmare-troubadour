@@ -1,14 +1,6 @@
-typedef struct {
-    unsigned int signature;
-    unsigned int unk04, unk08;
-    unsigned short headerSize;
-    unsigned short blockCount;
-} G3dResFile;
-
-typedef struct {
-    char pad0[0x2c];
-    void *unk2c;
-} Unk02096f64;
+#include "game/library_objects.h"
+#include "game/main_shared.h"
+#include "game/ov000_shared.h"
 
 typedef struct {
     void *unk0;
@@ -16,27 +8,18 @@ typedef struct {
 } Unk021b8dec;
 
 typedef struct {
-    char pad0[0x54];
-} Unk02037224;
-
-typedef struct {
-    void *unk0;
-    void *unk4;
-} Unk021b8f88;
-
-typedef struct {
     const char *unk0;
     G3dResFile **unk4;
     void **unk8;
     Unk021b8dec **unkc;
-    Unk02037224 *unk10;
+    Ov000RenderObj *unk10;
     int unk14;
     int *unk18;
     unsigned int unk1c_0 : 1;
-    Unk021b8f88 *unk20;
+    Ov015WorkPartC9C *unk20;
 } Unk021b8e24;
 
-extern Unk02096f64 data_02096f64;
+extern HeapInfo data_02096f64;
 extern void *func_02006d98(const char *path, int mode);
 extern unsigned char func_ov000_021b8f58(G3dResFile *file);
 extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
@@ -58,12 +41,12 @@ int func_ov000_021b8e24(Unk021b8e24 *arg0) {
     G3dResFile *file;
     int count;
     void **unk8;
-    Unk02037224 *unk10;
+    Ov000RenderObj *unk10;
     int unk14;
     int i;
     Unk021b8dec **objs;
     int *ids;
-    Unk021b8f88 *out;
+    Ov015WorkPartC9C *out;
 
     *arg0->unk4 = func_02006d98(arg0->unk0, 4);
     file = *arg0->unk4;

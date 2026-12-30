@@ -1,19 +1,8 @@
-typedef unsigned int u32;
+#include "game/main_shared.h"
+#include "game/ov020_duel_info.h"
 
-typedef struct {
-    char pad0[4];
-    u32 unk4_0 : 3;
-    u32 unk4_3 : 1;
-} Struct_02096fa8;
-
-typedef struct {
-    int randomSeed;
-    int localPlayer;
-} Ov020DuelInfo;
-
-extern Struct_02096fa8 data_02096fa8;
+extern Main_02096fa8 data_02096fa8;
 extern int data_ov020_0227d9c0;
-extern Ov020DuelInfo gOv020_DuelInfo;
 
 int func_ov020_02268c28(int unused, int player, int x) {
     int column;

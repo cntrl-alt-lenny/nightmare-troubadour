@@ -1,18 +1,10 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov000_shared.h"
 
 typedef struct {
-    u32 unk0 : 16;
-    u32 unk0_16 : 3;
-    u32 unk0_19 : 8;
-    u32 unk0_27 : 5;
-} Entry;
-
-typedef struct {
-    Entry unk0[0x424];
-    Entry unk1090[0xdc];
-    Entry unk1400[0x3c];
-    Entry unk14F0[0x471];
+    Ov000_021bb7a0 unk0[0x424];
+    Ov000_021bb7a0 unk1090[0xdc];
+    Ov000_021bb7a0 unk1400[0x3c];
+    Ov000_021bb7a0 unk14F0[0x471];
     u32 unk26B4;
     u32 unk26B8;
     u32 unk26BC;
@@ -25,7 +17,7 @@ typedef struct {
 
 extern Unk_0225a858 data_ov000_0225a858;
 
-extern void func_ov000_021bdd6c(Entry *items, int count);
+extern void func_ov000_021bdd6c(Ov000_021bb7a0 *items, int count);
 extern void func_ov000_021bd0bc(int arg0, int arg1);
 extern int func_02027604(int id);
 
@@ -34,8 +26,8 @@ int func_ov000_021bbbcc(int id, int index) {
 
     switch (id) {
     case 0: {
-        Entry *entries = state->unk0;
-        Entry *entry = &entries[index];
+        Ov000_021bb7a0 *entries = state->unk0;
+        Ov000_021bb7a0 *entry = &entries[index];
         int card = entries[index].unk0;
 
         if (index < state->unk26B4) {
@@ -51,8 +43,8 @@ int func_ov000_021bbbcc(int id, int index) {
         break;
     }
     case 1: {
-        Entry *entries = state->unk1090;
-        Entry *entry = &entries[index];
+        Ov000_021bb7a0 *entries = state->unk1090;
+        Ov000_021bb7a0 *entry = &entries[index];
         int card = entries[index].unk0;
 
         if (index < state->unk26B8) {
@@ -71,8 +63,8 @@ int func_ov000_021bbbcc(int id, int index) {
         break;
     }
     case 2: {
-        Entry *entries = state->unk1400;
-        Entry *entry = &entries[index];
+        Ov000_021bb7a0 *entries = state->unk1400;
+        Ov000_021bb7a0 *entry = &entries[index];
         int card = entries[index].unk0;
 
         if (index < state->unk26BC) {
@@ -91,8 +83,8 @@ int func_ov000_021bbbcc(int id, int index) {
         break;
     }
     case 4: {
-        Entry *entries = state->unk14F0;
-        Entry *entry = &entries[index];
+        Ov000_021bb7a0 *entries = state->unk14F0;
+        Ov000_021bb7a0 *entry = &entries[index];
         int card = entries[index].unk0;
 
         if (index < state->unk26C0) {

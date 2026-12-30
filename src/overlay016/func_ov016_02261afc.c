@@ -1,9 +1,5 @@
-typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0x898];
-    signed char unk898;
-} Ov016Work;
+#include "game/ov016_shared.h"
+#include "game/shared_scene.h"
 
 typedef struct {
     char pad0[0x494];
@@ -14,14 +10,7 @@ typedef struct {
     int unk4ac;
 } UnkStruct_02019a88;
 
-typedef struct {
-    char pad0[0xb64];
-    int unkB64;
-    int unkB68;
-} SharedState;
-
 extern Ov016Work data_ov016_02269080;
-extern SharedState gSharedState;
 extern UnkStruct_02019a88 *func_02019a88(void);
 extern int func_020192f8(void);
 extern int func_ov016_02260300(void);
@@ -31,8 +20,8 @@ extern void func_0202d7fc(int a, int b, int c, int d);
 extern int func_0202e214(int, int);
 
 static inline void PlayTrack(int track) {
-    gSharedState.unkB68 = gSharedState.unkB64;
-    gSharedState.unkB64 = track;
+    gSharedState.unkb68 = gSharedState.mode;
+    gSharedState.mode = track;
     func_0202d7fc(track, 1, 0, -1);
 }
 

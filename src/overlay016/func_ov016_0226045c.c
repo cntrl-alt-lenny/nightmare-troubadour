@@ -1,19 +1,5 @@
-typedef struct {
-    char pad0[0x898];
-    signed char unk898;
-    char pad899[7];
-    void *unk8a0;
-} Ov016Work;
-
-typedef struct {
-    char pad0[0x40];
-    const char *unk40[0x2e];
-} Ov016Record;
-
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
+#include "game/main_shared.h"
+#include "game/ov016_shared.h"
 
 extern Ov016Work data_ov016_02269080;
 extern Ov016Record data_ov016_02262f4c[];

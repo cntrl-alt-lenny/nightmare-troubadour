@@ -1,5 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -10,14 +9,7 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-typedef struct {
-    u8 pad0[0x24];
-    int unk24[5];
-    u8 pad38[8];
-    int unk40;
-} Ov020AiState;
-
-extern Ov020AiState data_ov020_0227f858;
+extern Ov020_0227f858 data_ov020_0227f858;
 extern Unk_021ca8b8 data_ov020_02281084[5];
 extern Unk_021ca8b8 data_ov020_02281850[5];
 

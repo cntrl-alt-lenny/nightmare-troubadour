@@ -1,8 +1,5 @@
-typedef struct {
-    char pad0[0x28];
-    char *unk28;
-} Unk020059a4;
+#include "game/scene2d.h"
 
-char *func_020059d0(Unk020059a4 *self) {
-    return self->unk28;
+char *func_020059d0(TextState *self) {
+    return self->rest;
 }

@@ -1,19 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 effectId;
-    u16 kind : 4;
-    u16 unk2_4 : 12;
-    u16 value;
-    u16 next;
-} Ov020Node;
-
-typedef struct {
-    u8 pad0[0x9b0];
-    int unk9B0;
-} Unk_0228204c;
+#include "game/ov020_duel.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -25,7 +11,7 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_ov020_02228dc8(Ov020Node *node, void *context);
@@ -39,7 +25,7 @@ int func_ov020_02228ce0(void) {
     int pass;
 
     for (pass = 0; pass < 2; pass++) {
-        player = data_ov020_0228204c.unk9B0 ^ pass;
+        player = data_ov020_0228204c.turnPlayer ^ pass;
         for (slot = 0; slot <= 4; slot++) {
             int id = func_ov020_021ca8b8(player, slot)->unk0;
 

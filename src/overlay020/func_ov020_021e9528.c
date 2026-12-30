@@ -1,19 +1,7 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x484];
-    Ov020Effect *unk484;
-} UnkState;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern int Ov020_GetRawCardIdAt(int player, int slot, int index);
 extern int Card_IsToken(int id);
 extern u32 Card_GetType(int id);

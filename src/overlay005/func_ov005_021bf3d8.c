@@ -1,14 +1,5 @@
-typedef struct Script Script;
-
-typedef struct {
-    Script *script;
-    char pad4[0x2a8];
-    char unk2ac[6][0x20];
-    int unk36c;
-    int unk370;
-    char pad374[0xc];
-    int unk380;
-} UnkStruct;
+#include "game/ov005_shared.h"
+#include "game/script_player.h"
 
 typedef struct {
     char pad0[0x1b0];
@@ -17,12 +8,9 @@ typedef struct {
 
 extern UnkData data_ov005_021c087c;
 extern char data_ov005_021c07ec[];
-extern int Script_GetSharedValue(int index);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
 
-int func_ov005_021bf3d8(UnkStruct *self) {
+int func_ov005_021bf3d8(Ov005_021bf1e8 *self) {
     int i;
     int value;
 

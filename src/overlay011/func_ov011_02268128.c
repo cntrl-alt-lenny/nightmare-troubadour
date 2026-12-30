@@ -1,15 +1,6 @@
-typedef unsigned int u32;
+#include "game/ov011_shared.h"
 
-typedef struct {
-    unsigned char pad0[0xd74];
-    u32 unkd74_0 : 1;
-    u32 unkd74_1 : 4;
-    u32 unkd74_5 : 4;
-    int unkd74_9 : 8;
-    u32 unkd74_17 : 15;
-} UnkStruct_0227c6c8;
-
-extern UnkStruct_0227c6c8 data_ov011_0227c6c8;
+extern Ov011_0227c6c8 data_ov011_0227c6c8;
 extern int func_ov011_0226815c(int param0, int param1, int param2);
 
 int func_ov011_02268128(void) {

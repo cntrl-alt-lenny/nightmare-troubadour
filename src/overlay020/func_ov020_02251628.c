@@ -1,11 +1,7 @@
+#include "game/ov020_card_tables.h"
+
 typedef struct Ov020Effect Ov020Effect;
 
-typedef struct {
-    unsigned int card;
-    int (*function)(Ov020Effect *effect, Ov020Effect *previous);
-} CardFunctionEntry;
-
-extern const CardFunctionEntry gOv020_AiBattleCards[4];
 extern int func_ov020_02251a84(int player, const CardFunctionEntry *rule);
 
 int func_ov020_02251628(int player) {

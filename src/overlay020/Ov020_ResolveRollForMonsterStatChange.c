@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -10,17 +8,7 @@ typedef struct {
     u16 unk4_0 : 2;
     u16 effectNegated : 1;
     u16 unk4_3 : 13;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-} UnkState;
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
+} Ov020EffectView;
 
 typedef struct {
     u32 unk0 : 13;
@@ -31,14 +19,14 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-extern UnkState data_ov020_02280274;
-extern Unk_02282a4c data_ov020_02282a4c;
+extern Ov020_02280274 data_ov020_02280274;
+extern Ov020_02282a4c data_ov020_02282a4c;
 extern void Ov020_RequestCardPrompt(int player, int effectId);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int Ov020_TryAddSlotEffect(Ov020Effect *effect, int player, int slot, u16 keyOrSource,
+extern int Ov020_TryAddSlotEffect(Ov020EffectView *effect, int player, int slot, u16 keyOrSource,
         u16 kindAndParameter, u16 value);
 
-int Ov020_ResolveRollForMonsterStatChange(Ov020Effect *effect) {
+int Ov020_ResolveRollForMonsterStatChange(Ov020EffectView *effect) {
     int slot;
     int player;
 
@@ -53,7 +41,7 @@ int Ov020_ResolveRollForMonsterStatChange(Ov020Effect *effect) {
         player = 1 - effect->player;
         break;
     }
-    switch (data_ov020_02280274.unk4a0) {
+    switch (data_ov020_02280274.resolveResult) {
     case 0x80:
         Ov020_RequestCardPrompt(effect->player, effect->slot);
         return 0x7f;

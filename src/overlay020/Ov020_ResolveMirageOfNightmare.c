@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -13,7 +11,7 @@ typedef struct {
     u16 unk4_4 : 1;
     u16 copy : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -29,16 +27,11 @@ typedef struct {
 } Unk_021ca8b8;
 
 typedef struct {
-    u8 pad0[0x9b0];
-    int unk9b0;
-} Unk_0228204c;
-
-typedef struct {
     int count;
     u8 pad4[0x7c8];
 } UnkCount;
 
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 extern UnkCount data_ov020_02281058[];
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_QueueEffectDraw(int player, int count);
@@ -46,7 +39,7 @@ extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int ki
 extern int Ov020_GetSlotEffectValue(int player, int slot, int effectId);
 extern void Ov020_RequestRandomDiscard(int player, int opposingEffect, int count);
 
-int Ov020_ResolveMirageOfNightmare(Ov020Effect *effect) {
+int Ov020_ResolveMirageOfNightmare(Ov020EffectView *effect) {
     if (effect->effectNegated) {
         return 0;
     }
@@ -54,7 +47,7 @@ int Ov020_ResolveMirageOfNightmare(Ov020Effect *effect) {
             func_ov020_021ca8b8(effect->player, effect->slot)->player) {
         return 0;
     }
-    if (data_ov020_0228204c.unk9b0 != effect->player) {
+    if (data_ov020_0228204c.turnPlayer != effect->player) {
         int count = 4 - data_ov020_02281058[effect->player & 1].count;
 
         if (count != 0 && Ov020_QueueEffectDraw(effect->player, count) != 0) {

@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_duel_info.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 player : 1;
@@ -23,16 +23,8 @@ typedef struct {
     Ov020Cursor cursor;
 } Ov020BoardMarkers;
 
-typedef struct {
-    int randomSeed;
-    int localPlayer;
-} Ov020DuelInfo;
-
-typedef struct Unk_022834ac Unk_022834ac;
-
-extern Ov020DuelInfo gOv020_DuelInfo;
-extern Unk_022834ac data_ov020_022834ac;
-extern int func_ov020_0226ac50(Unk_022834ac *menu);
+extern Ov020_022834ac data_ov020_022834ac;
+extern int func_ov020_0226ac50(Ov020_022834ac *menu);
 
 int func_ov020_02267774(Ov020BoardMarkers *self) {
     Ov020Cursor *cursor = &self->cursor;

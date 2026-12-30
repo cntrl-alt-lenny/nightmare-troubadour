@@ -1,3 +1,5 @@
+#include "game/ov016_shared.h"
+
 typedef unsigned int u32;
 
 typedef struct {
@@ -6,15 +8,6 @@ typedef struct {
     u32 unk494_19 : 1;
     u32 unk494_20 : 12;
 } UnkStruct_02019a88;
-
-typedef struct {
-    char pad0[0x890];
-    signed char unk890;
-    signed char unk891;
-    char pad892[3];
-    unsigned char unk895;
-    unsigned char unk896;
-} Ov016Work;
 
 extern Ov016Work data_ov016_02269080;
 extern UnkStruct_02019a88 *func_02019a88(void);

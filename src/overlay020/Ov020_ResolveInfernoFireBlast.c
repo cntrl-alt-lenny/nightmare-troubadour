@@ -1,13 +1,4 @@
-typedef unsigned short u16;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-    u16 unk4_0 : 2;
-    u16 effectNegated : 1;
-    u16 unk4_3 : 13;
-} Ov020Effect;
+#include "game/ov020_effect.h"
 
 extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern int Card_GetAttack(int id);

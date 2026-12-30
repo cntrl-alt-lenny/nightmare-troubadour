@@ -1,27 +1,15 @@
-typedef struct Script Script;
+#include "game/ov004_shared.h"
+#include "game/script_player.h"
 
-typedef struct {
-    Script *script;
-    char pad4[0xc];
-    unsigned int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
-} Unk021bd310;
-
-extern int Script_GetSharedValue(int index);
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
 extern char *GameText_Get(int id);
 extern int func_ov004_021bd38c(void *self);
 extern int func_ov004_021bd1dc(void *self, char *text, int arg);
-extern int func_ov004_021bd310(Unk021bd310 *self);
+extern int func_ov004_021bd310(Ov004_021bd310 *self);
 extern int func_ov004_021bd2c4(void *self);
 extern void func_02005be4(void);
 extern void func_02005c1c(int arg);
 
-int func_ov004_021bd4e0(Unk021bd310 *self) {
+int func_ov004_021bd4e0(Ov004_021bd310 *self) {
     int flags = Script_GetSharedValue(0);
 
     if (Script_GetSharedValue(0) & 1) {

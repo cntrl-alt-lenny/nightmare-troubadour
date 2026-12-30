@@ -1,26 +1,11 @@
-typedef struct {
-    char pad0[0xe8c];
-    int unke8c;
-} UnkOv001Sub;
+#include "game/ov001_shared.h"
 
-typedef struct {
-    char pad0[0xa368];
-    int unka368;
-    int unka36c;
-    int unka370;
-    char pada374[0x1b10];
-    int unkbe84;
-} UnkOv001;
-
-extern UnkOv001Sub data_ov001_022661e8;
-extern UnkOv001 data_ov001_022631e8;
-extern unsigned int Touch_IsHeld(void);
+extern Ov001_022661e8 data_ov001_022661e8;
+extern Ov001_022631e8 data_ov001_022631e8;
 extern int func_02006590(void);
-extern void Touch_GetPoint(int *x, int *y);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 void func_ov001_0225f7fc(void) {
-    UnkOv001 *work = &data_ov001_022631e8;
+    Ov001_022631e8 *work = &data_ov001_022631e8;
     int inside = 0;
     int x;
     int y;

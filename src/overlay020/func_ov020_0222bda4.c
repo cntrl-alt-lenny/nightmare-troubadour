@@ -1,14 +1,11 @@
-typedef struct {
-    int unk0;
-    int pad4[3];
-} Unk_0227c564;
+#include "game/ov020_shared.h"
 
 typedef struct {
     int (*unk0)(int player, int card);
     int pad4[3];
 } Unk_0227c568;
 
-extern Unk_0227c564 data_ov020_0227c560[];
+extern Ov020_0227c560 data_ov020_0227c560[];
 extern Unk_0227c568 data_ov020_0227c568[];
 
 int func_ov020_0222bda4(int player, int card) {

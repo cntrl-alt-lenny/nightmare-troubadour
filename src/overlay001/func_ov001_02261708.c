@@ -1,3 +1,5 @@
+#include "game/main_shared.h"
+
 typedef unsigned int u32;
 
 typedef struct {
@@ -5,11 +7,6 @@ typedef struct {
     u32 unk4;
     u32 unk8;
 } UnkTexture;
-
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
 
 extern HeapInfo data_02096f64;
 extern void *func_02006d98(const char *path, int mode);

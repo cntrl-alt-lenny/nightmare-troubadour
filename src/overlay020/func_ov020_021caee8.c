@@ -1,15 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u8 pad8[0x804];
-    int unk80c;
-} UnkCommandQueue;
+#include "game/ov020_command.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -20,16 +9,15 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-extern UnkCommandQueue gOv020_CommandQueue;
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 
 void func_ov020_021caee8(void) {
-    int player = (gOv020_CommandQueue.unk0 & 0x8000) ? 1 : 0;
+    int player = (gOv020_CommandQueue.current.p & 0x8000) ? 1 : 0;
     int i;
 
     for (i = 0; i < 5; i++) {
         func_ov020_021ca8b8(player, i)->unk14 &= ~0x200000;
         func_ov020_021ca8b8(player, i)->unk14 &= ~0x400000;
     }
-    gOv020_CommandQueue.unk80c = 0;
+    gOv020_CommandQueue.active = 0;
 }

@@ -1,9 +1,6 @@
-typedef unsigned int u32;
+#include "game/main_shared.h"
 
-typedef struct {
-    char pad0[0x2c];
-    void *unk2c;
-} HeapInfo;
+typedef unsigned int u32;
 
 extern HeapInfo data_02096f64;
 extern u32 func_02034edc(u32 count);

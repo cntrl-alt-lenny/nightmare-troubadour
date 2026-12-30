@@ -1,3 +1,5 @@
+#include "game/main_shared.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 
@@ -19,17 +21,11 @@ typedef struct GraphicsLoadRequest {
     int unk20;
 } GraphicsLoadRequest;
 
-typedef struct {
-    char pad0[4];
-    u32 unk4_0 : 3;
-    u32 unk4_3 : 1;
-} Struct_02096fa8;
-
 #define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
 #define REG_DB_BG1CNT (*(volatile u16 *)0x0400100a)
 #define REG_DB_BG1OFS (*(volatile u32 *)0x04001014)
 
-extern Struct_02096fa8 data_02096fa8;
+extern Main_02096fa8 data_02096fa8;
 extern const char data_ov020_0227ee8c[];
 extern const char data_ov020_0227eea4[];
 extern int func_0201bafc(GraphicsLoadRequest *load);

@@ -1,35 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u8 pad0[0x24];
-    u8 unk24[0x3c];
-    u32 unk60_0 : 4;
-    u32 unk60_4 : 4;
-    u32 unk60_8 : 3;
-    u32 unk60_11 : 8;
-    u32 unk60_19 : 8;
-    int unk64;
-    u32 unk68_0 : 9;
-    u32 unk68_9 : 2;
-    u32 unk68_11 : 8;
-    u32 unk68_19 : 8;
-    u8 pad6C[4];
-    char *unk70;
-} UnkStruct;
-
-typedef struct {
-    u8 pad0[0x1494];
-    u32 unk1494_0 : 5;
-    u32 unk1494_5 : 21;
-    u32 unk1494_26 : 5;
-} Ov015Work;
-
-typedef struct {
-    char pad0[0x2c];
-    void *unk2c;
-} HeapInfo;
+#include "game/main_shared.h"
+#include "game/ov015_shared.h"
 
 typedef union {
     struct {
@@ -54,13 +24,12 @@ typedef union {
     } bits;
 } OamAttr;
 
-extern UnkStruct data_ov015_0226b9c4;
+extern Ov015_0226b9c4 data_ov015_0226b9c4;
 extern Ov015Work data_ov015_0226a4a8;
 extern HeapInfo data_02096f64;
 
 extern void func_02007320(void *p);
 extern void NNS_FndFreeToExpHeap(void *heap, void *p);
-extern char *GameText_Get(int id);
 extern char *func_ov000_021c2c00(char *text);
 extern void func_ov015_02265784(char *text);
 extern int func_02000b40(void *arg0);
@@ -73,7 +42,7 @@ static inline void Free(void *p) {
 
 void func_ov015_02265534(void) {
     Ov015Work *state = &data_ov015_0226a4a8;
-    UnkStruct *work = &data_ov015_0226b9c4;
+    Ov015_0226b9c4 *work = &data_ov015_0226b9c4;
     int timer = work->unk64;
     int i;
     int y;

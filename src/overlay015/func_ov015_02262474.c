@@ -1,15 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
-
-typedef struct {
-    u8 pad0[0xc9c];
-    void *unkC9C[0x80];
-} Ov015Work;
+#include "game/main_shared.h"
+#include "game/ov015_shared.h"
 
 extern Ov015Work data_ov015_0226a4a8;
 extern void *data_ov015_0226b118[];
@@ -35,7 +25,7 @@ int func_ov015_02262474(void) {
             files[i] = 0;
         }
     }
-    blocks = work->unkC9C;
+    blocks = work->unkC9C_;
     for (j = 0; j < 0x80; j++) {
         block = blocks[j];
         if (block != 0) {

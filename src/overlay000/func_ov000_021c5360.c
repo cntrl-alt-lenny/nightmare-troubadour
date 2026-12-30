@@ -1,44 +1,13 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    int unk0;
-    int unk4[2];
-    int *unkC;
-    int unk10[2];
-    int unk18;
-    int unk1c;
-} Unk_021c7770;
-
-typedef struct {
-    char pad0[4];
-    u32 unk4_0 : 3;
-    u32 unk4_3 : 1;
-} Struct_02096fa8;
-
-typedef struct {
-    char pad0[0x48];
-    int unk48;
-    char pad4c[8];
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
-    int unk64;
-    int unk68;
-    char pad6c[0x5c];
-    char unkc8[0x4ac];
-    Unk_021c7770 unk574;
-} Struct_ov000_0225dcc4;
+#include "game/main_shared.h"
+#include "game/ov000_shared.h"
 
 struct SoundEntry;
 
-extern Struct_02096fa8 data_02096fa8;
-extern Struct_ov000_0225dcc4 data_ov000_0225dcc4;
+extern Main_02096fa8 data_02096fa8;
+extern Ov000_0225dcc4 data_ov000_0225dcc4;
 extern const char data_ov000_0225a57c[];
 extern const u8 data_ov000_0225a58c[];
 
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_020590c8(const char *text);
 extern int func_ov000_021c66a4(void);
 extern void func_ov000_021c693c(void);
@@ -46,10 +15,10 @@ extern int func_ov000_021c6c30(int code);
 extern void func_ov000_021c71f0(int arg0);
 extern char *func_ov000_021c7438(int arg0);
 extern int func_ov000_021c7500(int arg0);
-extern void func_ov000_021c7770(Unk_021c7770 *arg0, const char *name);
+extern void func_ov000_021c7770(Ov000_021c7770 *arg0, const char *name);
 
 void func_ov000_021c5360(int key) {
-    Struct_ov000_0225dcc4 *state = &data_ov000_0225dcc4;
+    Ov000_0225dcc4 *state = &data_ov000_0225dcc4;
     int code;
     int index;
     char *text;
@@ -58,7 +27,7 @@ void func_ov000_021c5360(int key) {
     if (state->unk5c != 3) {
         switch (key) {
         case 0xb:
-            if (data_02096fa8.unk4_0 == 0) {
+            if (data_02096fa8.language == 0) {
                 if (state->unk60 < state->unk68 - 1) {
                     state->unk60++;
                     Sound_PlayEffect(0x4c, -1, 0, 1);
@@ -91,7 +60,7 @@ void func_ov000_021c5360(int key) {
     }
 
     index = state->unk64 * 11 + state->unk54;
-    if (data_02096fa8.unk4_0 == 0) {
+    if (data_02096fa8.language == 0) {
         text = func_ov000_021c7438(state->unk5c);
         if (text[index * 2] != 0) {
             code = (((u8 *)&text[index * 2])[0] << 8) + ((u8 *)&text[index * 2])[1];

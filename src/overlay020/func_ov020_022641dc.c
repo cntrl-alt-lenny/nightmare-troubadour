@@ -1,3 +1,6 @@
+#include "game/ov020_banner.h"
+#include "game/ov020_shared.h"
+
 typedef struct GraphicsLoadRequest {
     void *file;
     int unk4;
@@ -16,22 +19,9 @@ typedef struct GraphicsLoadRequest {
     int unk20;
 } GraphicsLoadRequest;
 
-typedef struct {
-    int mode;
-    int unk4;
-    int step;
-} Ov020Banner;
-
-typedef struct {
-    char pad0[0xa4];
-    int unkA4;
-    int unkA8;
-    int unkAC;
-} Unk_02282ac8;
-
 struct SoundEntry;
 
-extern Unk_02282ac8 data_ov020_02282ac8;
+extern Ov020_02282ac8 data_ov020_02282ac8;
 extern const char *data_ov020_0227ed48[];
 extern const char data_ov020_0227ed60[];
 extern const char data_ov020_0227ed78[];
@@ -49,7 +39,7 @@ extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int f
 
 void func_ov020_022641dc(Ov020Banner *banner, int mode, int index) {
     banner->mode = mode;
-    banner->unk4 = index;
+    banner->index = index;
     banner->step = 0;
     switch (mode) {
     case 1:

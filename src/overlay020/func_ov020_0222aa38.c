@@ -1,11 +1,6 @@
-typedef unsigned char u8;
+#include "game/ov020_shared.h"
 
-typedef struct {
-    u8 pad0[0x9b0];
-    int unk9b0;
-} Unk_0228204c;
-
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 extern int Ov020_CountActiveCards(int id);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern void Ov020_QueueShowActiveCardEffects(int player, int cardId);
@@ -27,7 +22,7 @@ int func_ov020_0222aa38(void) {
         if (markedSlots != 0) {
             Ov020_QueueShowActiveCardEffects(-1, 0x12fb);
             for (scan = 0; scan < 2; scan++) {
-                player = data_ov020_0228204c.unk9b0 ^ scan;
+                player = data_ov020_0228204c.turnPlayer ^ scan;
                 opposing = func_ov020_021c45c8(1 - player, 0x12fb) > 0;
                 for (slot = 0; slot < 5; slot++) {
                     if (markedSlots & (1 << (player * 16 + slot))) {

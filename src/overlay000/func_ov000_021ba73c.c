@@ -1,25 +1,16 @@
-typedef struct Node {
-    int (*unk0)(void *);
-    void *unk4;
-    struct Node *unk8;
-    struct Node *unkC;
-} Node;
+#include "game/main_shared.h"
+#include "game/ov000_shared.h"
 
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
-
-extern Node *data_ov000_0225a844;
+extern Ov000_0225a844 *data_ov000_0225a844;
 extern HeapInfo data_02096f64;
 extern void func_02007320(void *p);
 extern void NNS_FndFreeToExpHeap(char *o, void *p);
 
-int func_ov000_021ba73c(Node *node)
+int func_ov000_021ba73c(Ov000_0225a844 *node)
 {
-    Node **head = &data_ov000_0225a844;
-    Node *next = node->unkC;
-    Node *prev = node->unk8;
+    Ov000_0225a844 **head = &data_ov000_0225a844;
+    Ov000_0225a844 *next = node->unkC;
+    Ov000_0225a844 *prev = node->unk8;
 
     if (next != 0) {
         if (prev != 0) {

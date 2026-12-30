@@ -1,3 +1,6 @@
+#include "game/ov020_duel_info.h"
+#include "game/ov020_view.h"
+
 typedef struct GraphicsLoadRequest {
     void *file;
     int unk4;
@@ -18,19 +21,6 @@ typedef struct {
     const char *name[6];
 } NameTable;
 
-typedef struct {
-    int randomSeed;
-    int localPlayer;
-} Ov020DuelInfo;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-} Ov020StatusPanel;
-
-extern Ov020DuelInfo gOv020_DuelInfo;
 extern const NameTable data_ov020_0227f374;
 extern const char data_ov020_0227f48c[];
 extern int OS_SPrintf(char *dst, const char *format, ...);
@@ -39,17 +29,17 @@ extern int func_0201bafc(GraphicsLoadRequest *load);
 extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern void func_02006d70(void *arg0);
 
-void func_ov020_0226e3c0(Ov020StatusPanel *self, int index) {
+void func_ov020_0226e3c0(Ov020DuelStatus *self, int index) {
     NameTable names;
     char path[32];
     GraphicsLoadRequest load;
     int player;
     void *file;
 
-    if (self->unk4 == 0) {
+    if (self->visible == 0) {
         return;
     }
-    player = self->unkC;
+    player = self->turnPlayer;
     if (player < 0) {
         return;
     }

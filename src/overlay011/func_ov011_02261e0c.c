@@ -1,30 +1,9 @@
-typedef struct {
-    char pad0[0x298];
-    short unk298;
-    short unk29a;
-    unsigned int unk29c_0 : 4;
-    unsigned int unk29c_4 : 28;
-} Entry;
-
-typedef struct {
-    Entry unk0[40];
-    char pad6900[0xe8];
-    unsigned int unk69e8_0 : 9;
-    unsigned int unk69e8_9 : 4;
-    unsigned int unk69e8_13 : 19;
-} Ov011_0227269c;
-
-typedef struct {
-    char pad0[0xc9f0];
-    unsigned int unkc9f0_0 : 8;
-    unsigned int unkc9f0_8 : 4;
-    unsigned int unkc9f0_12 : 20;
-} Ov011_0226d06c;
+#include "game/ov011_shared.h"
 
 extern Ov011_0227269c data_ov011_0227269c;
 extern Ov011_0226d06c data_ov011_0226d06c;
-extern int func_ov011_02262750(Entry *entry, int count);
-extern int func_ov011_02262328(Entry *entry, int count);
+extern int func_ov011_02262750(Ov011_02262328 *entry, int count);
+extern int func_ov011_02262328(Ov011_02262328 *entry, int count);
 extern int func_ov011_0226251c(Ov011_0227269c *list, int count);
 
 void func_ov011_02261e0c(void)

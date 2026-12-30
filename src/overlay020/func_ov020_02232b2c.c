@@ -1,6 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_battle.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -14,37 +13,19 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-typedef struct {
-    u16 unk0_0 : 2;
-    u16 unk0_2 : 14;
-} Unk_02281ff4;
-
-typedef struct {
-    int player;
-    int other;
-    int direct;
-    int padC[4];
-    int slot;
-    int otherSlot;
-    u8 pad24[0xd0 - 0x24];
-    u32 attackerCopy;
-    u32 attackerCount;
-} Ov020Battle;
-
-extern Ov020Battle gOv020_Battle;
-extern Unk_02281ff4 data_ov020_02281ff4[];
+extern Ov020_02281ff4 data_ov020_02281ff4[];
 extern u32 data_ov020_0227f9f8[];
 extern u32 data_ov020_0227fa0c[];
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 
 int func_ov020_02232b2c(void) {
-    u32 copy = gOv020_Battle.attackerCopy;
+    u32 copy = gOv020_Battle.savedSlots[0].counter;
     int target;
 
     if (copy != func_ov020_021ca8b8(gOv020_Battle.player, gOv020_Battle.slot)->player +
                     (func_ov020_021ca8b8(gOv020_Battle.player, gOv020_Battle.slot)->index << 1) ||
-        gOv020_Battle.attackerCount != data_ov020_02281ff4[copy].unk0_0) {
+        gOv020_Battle.savedSlots[0].flags != data_ov020_02281ff4[copy].unk0_0) {
         return 1;
     }
     if (gOv020_Battle.direct == 0) {

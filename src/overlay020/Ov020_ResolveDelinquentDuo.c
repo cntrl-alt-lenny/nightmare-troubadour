@@ -1,5 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -11,24 +10,19 @@ typedef struct {
     u16 unk4_3 : 13;
     u16 unk6;
     u16 targets[5];
-} Ov020Effect;
+} Ov020EffectView;
 
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-} UnkState;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern void Ov020_RequestRandomDiscard(int player, int opposingEffect, int count);
 extern void Ov020_RequestDiscard(int player, int count, int monstersOnly, int opposingEffect);
 
-int Ov020_ResolveDelinquentDuo(Ov020Effect *effect) {
+int Ov020_ResolveDelinquentDuo(Ov020EffectView *effect) {
     int player = effect->targets[0] & 1;
 
     if (effect->effectNegated) {
         return 0;
     }
-    switch (data_ov020_02280274.unk4a0) {
+    switch (data_ov020_02280274.resolveResult) {
     case 0x80:
         Ov020_RequestRandomDiscard(player, 1, 1);
         return 0x7f;

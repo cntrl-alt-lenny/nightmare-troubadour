@@ -1,9 +1,8 @@
-extern char data_ov003_021ba710[];
-typedef struct {
-    char pad0[0x94];
-} Unk_021bb224;
+#include "game/ov003_shared.h"
 
-extern Unk_021bb224 data_ov003_021bb224;
+extern char data_ov003_021ba710[];
+
+extern Ov003_021bb224 data_ov003_021bb224;
 extern int func_ov003_021b6f30(void *handle);
 extern int func_ov003_021b7a10(void *, int);
 extern int func_ov003_021b7e18(void *);

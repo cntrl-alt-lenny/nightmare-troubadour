@@ -1,8 +1,4 @@
-typedef struct {
-    char pad0[0x2c];
-    unsigned char unk2c;
-    int unk30;
-} Ov000State;
+#include "game/ov000_shared.h"
 
 typedef struct {
     int unk0;

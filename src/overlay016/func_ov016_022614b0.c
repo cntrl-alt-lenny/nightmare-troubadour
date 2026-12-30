@@ -1,3 +1,5 @@
+#include "game/ov016_shared.h"
+
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -13,20 +15,6 @@ typedef struct {
     Vec3f unk0;
     Vec3f unkc;
 } UnkOv016Camera;
-
-typedef struct {
-    char pad0[0x898];
-    int unk898_0 : 8;
-    u32 unk898_8 : 12;
-    u32 unk898_20 : 8;
-    u32 unk898_28 : 4;
-} Ov016Work;
-
-typedef struct {
-    char pad0[0xf0];
-    int unkf0;
-    char padf4[4];
-} Ov016Record;
 
 #define F32_TO_FX32(x) (func_0205f840(func_0205f904(4096.0f, (x))))
 #define FX_DEG_TO_IDX(deg) ((u16)(((s64)(deg) * 0xb60b60b60bLL + 0x80000000000LL) >> 44))

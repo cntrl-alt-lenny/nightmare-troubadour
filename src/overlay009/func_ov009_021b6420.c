@@ -1,19 +1,9 @@
-typedef struct Script Script;
+#include "game/ov009_shared.h"
 
-typedef struct {
-    Script *script;
-    int state;
-    int timer;
-    int unkC;
-    int unk10;
-} ScriptHolder;
+extern Ov009_021b6954 data_ov009_021b6954;
 
-extern ScriptHolder data_ov009_021b6954;
-
-extern int func_ov009_021b679c(ScriptHolder *holder);
-extern int ScriptPlayer_Update(void);
+extern int func_ov009_021b679c(Ov009_021b6954 *holder);
 extern int func_ov009_021b6794(void *self);
-extern int ScriptPlayer_Draw(void);
 
 int func_ov009_021b6420(void) {
     int running = func_ov009_021b679c(&data_ov009_021b6954);

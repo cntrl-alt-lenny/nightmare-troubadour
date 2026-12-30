@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -10,38 +8,9 @@ typedef struct {
     u32 unk0_29 : 3;
 } Unk_021ca8b8;
 
-typedef struct {
-    u32 player : 1;
-    u32 slot : 5;
-    u32 faceUp : 1;
-    u32 position : 2;
-    u32 card : 15;
-    u32 copy : 8;
-    u16 unk4;
-    u16 unk6;
-    u8 count;
-    u8 unk9[3];
-    u16 unkC[3];
-    u16 unk12_0 : 4;
-    u16 unk12_4 : 1;
-    u16 unk12_5 : 1;
-    u16 unk12_6 : 10;
-    u8 unk14;
-    u8 unk15;
-    u8 unk16;
-    u8 unk17;
-} Ov020Summon;
-
-typedef struct {
-    u8 pad0[0x300];
-    u32 unk300_0 : 6;
-    u32 unk300_6 : 1;
-    u32 unk300_7 : 25;
-} Unk_0227ff30;
-
 extern Ov020Summon data_ov020_0227f840;
 extern int gOv020_PlayerTypes[];
-extern Unk_0227ff30 data_ov020_0227ff30;
+extern Ov020_0227ff30 data_ov020_0227ff30;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void Ov020_QueueSetPlayerFlag(int player, int bit, int enabled);
@@ -50,7 +19,7 @@ extern void Ov020_SendLinkMessage(int message, int header, void *payload, int by
 void func_ov020_022414d4(void) {
     int i;
 
-    data_ov020_0227f840.unk14 = 0;
+    data_ov020_0227f840.phase = 0;
     data_ov020_0227f840.unk15 = 0;
     data_ov020_0227f840.unk16 = 0;
     data_ov020_0227f840.unk17 = 0;

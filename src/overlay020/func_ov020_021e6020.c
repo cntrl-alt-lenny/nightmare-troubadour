@@ -1,12 +1,10 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
     u16 player : 1;
     u16 unk2_1 : 15;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -18,27 +16,13 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-typedef struct {
-    u8 pad0[0x4c8];
-    u32 unk4C8;
-    u32 pad4CC;
-    u8 unk4D0[0x20];
-} UnkState;
-
-typedef struct {
-    u32 unk0_0 : 8;
-    u32 player : 1;
-    u32 slot : 4;
-    u32 unk0_13 : 19;
-} UnkEventDetail;
-
-extern UnkState data_ov020_02280274;
-extern UnkEventDetail data_ov020_02280764[];
+extern Ov020_02280274 data_ov020_02280274;
+extern Ov020_02280764 data_ov020_02280764[];
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_ov020_021c0274(int player, int slot);
 extern int Ov020_GetSlotAttack(int player, int slot);
 
-int func_ov020_021e6020(Ov020Effect *effect, int player, int slot) {
+int func_ov020_021e6020(Ov020EffectView *effect, int player, int slot) {
     u32 i;
 
     if (func_ov020_021ca8b8(player, slot)->id == 0) {

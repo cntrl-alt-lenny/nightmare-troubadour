@@ -1,26 +1,12 @@
-typedef unsigned char u8;
-
-typedef struct {
-    u8 pad0[0x9b0];
-    int turnPlayer;
-    u8 pad9B4[0x9c0 - 0x9b4];
-    int winner;
-    int unk9C4;
-    int linked;
-} Unk_0228204c;
-
-typedef struct {
-    int randomSeed;
-    int localPlayer;
-} Ov020DuelInfo;
+#include "game/ov020_duel_info.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u8 pad0[0xfa4];
     int unkFA4;
 } Unk_0228104c;
 
-extern Unk_0228204c data_ov020_0228204c;
-extern Ov020DuelInfo gOv020_DuelInfo;
+extern Ov020DuelView data_ov020_0228204c;
 extern Unk_0228104c data_ov020_0228104c;
 
 extern int func_ov020_021ba6e4(int player);

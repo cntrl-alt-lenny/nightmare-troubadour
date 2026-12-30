@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -10,13 +8,7 @@ typedef struct {
     u16 unk4_0 : 2;
     u16 effectNegated : 1;
     u16 unk4_3 : 13;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-    int unk4a4;
-} UnkState;
+} Ov020EffectView;
 
 typedef struct {
     u32 unk0 : 13;
@@ -27,26 +19,18 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-typedef struct {
-    u32 id : 13;
-    u32 copyLow : 1;
-    u32 unk0_14 : 8;
-    u32 copyHigh : 7;
-    u32 unk0_29 : 3;
-} Ov020CardWord;
-
 extern const int data_ov020_0227674c[];
 extern const int data_ov020_02276754[];
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void Ov020_BeginEventGroup(void);
-extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
+extern void func_ov020_02241118(int player, Ov020_02241118 *card, int faceUp, int position, u32 sourceAndFlags);
 extern void Ov020_EndEventGroup(void);
 extern void Ov020_QueueSetPlayerFlag(int player, int bit, int enabled);
 
-int Ov020_ResolveSummonSheepOrLambTokens(Ov020Effect *effect) {
+int Ov020_ResolveSummonSheepOrLambTokens(Ov020EffectView *effect) {
     int count = 0;
     const int *cards = 0;
 
@@ -61,7 +45,7 @@ int Ov020_ResolveSummonSheepOrLambTokens(Ov020Effect *effect) {
         break;
     }
     if (!effect->effectNegated) {
-        switch (data_ov020_02280274.unk4a0) {
+        switch (data_ov020_02280274.resolveResult) {
         case 0x80:
             if (Ov020_CountFreeMonsterZones(effect->player) < count) {
                 return 0;
@@ -73,19 +57,19 @@ int Ov020_ResolveSummonSheepOrLambTokens(Ov020Effect *effect) {
                 return 0;
             }
             Ov020_BeginEventGroup();
-            data_ov020_02280274.unk4a4 = 0;
+            data_ov020_02280274.targetIndex = 0;
             return 0x7f;
         case 0x7f:
-            if (data_ov020_02280274.unk4a4 >= count) {
+            if (data_ov020_02280274.targetIndex >= count) {
                 return 0x7e;
             } else {
-                Ov020CardWord record = {0};
+                Ov020_02241118 record = {0};
 
-                record.id = cards[data_ov020_02280274.unk4a4];
+                record.id = cards[data_ov020_02280274.targetIndex];
                 record.copyLow = effect->player;
                 func_ov020_02241118(effect->player, &record, 1, 1, 1);
             }
-            data_ov020_02280274.unk4a4++;
+            data_ov020_02280274.targetIndex++;
             return 0x7f;
         case 0x7e:
             Ov020_EndEventGroup();

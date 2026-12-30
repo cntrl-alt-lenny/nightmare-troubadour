@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_duel_info.h"
 
 typedef struct {
     u32 id : 13;
@@ -12,11 +10,6 @@ typedef struct {
     u32 copyIndex : 7;
     u32 unk0_29 : 3;
 } Ov020CardWord;
-
-typedef struct {
-    int randomSeed;
-    int localPlayer;
-} Ov020DuelInfo;
 
 typedef struct {
     int player;
@@ -33,7 +26,6 @@ typedef struct {
 
 extern u16 gOv020_CardListAreas[];
 extern Ov020CardWord gOv020_CardListCards[];
-extern Ov020DuelInfo gOv020_DuelInfo;
 extern Unk_02281758 data_ov020_02281758[];
 extern Ov020CardList gOv020_CardList;
 extern int Card_IsMonster(int id);

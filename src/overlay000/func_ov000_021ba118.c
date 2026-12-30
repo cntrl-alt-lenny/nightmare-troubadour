@@ -1,15 +1,11 @@
 #include "game/ov000_object.h"
+#include "game/library_objects.h"
 
 typedef struct {
     int x, y, z;
 } Vec;
 
-typedef struct {
-    char pad0[0xfc];
-    unsigned unkFC;
-} State;
-
-extern State gG3dGlobal;
+extern G3dGlobal gG3dGlobal;
 extern int gG3dGlobal_ModelRotation[];
 extern void func_02037754(Vec *);
 extern void func_0203777c(Vec *);
@@ -32,7 +28,7 @@ void func_ov000_021ba118(Ov000Object *obj)
     func_02037754(&scale);
     func_0203777c(&pos);
     MI_Copy36B(obj->unk70, gG3dGlobal_ModelRotation);
-    gG3dGlobal.unkFC &= ~0xa4;
+    gG3dGlobal.flags &= ~0xa4;
     NNS_G3dGlbFlushP();
     NNS_G3dGeFlushBuffer();
     func_ov000_021b8cc0(obj);

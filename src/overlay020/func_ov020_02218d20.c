@@ -1,12 +1,6 @@
-typedef struct {
-    char pad0[0x594];
-    int unk594;
-    int unk598;
-    char pad59c[8];
-    int unk5a4[3];
-} UnkState;
+#include "game/ov020_shared.h"
 
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern int data_ov020_02280818[];
 extern int Card_HasSameName(int first, int second);
 

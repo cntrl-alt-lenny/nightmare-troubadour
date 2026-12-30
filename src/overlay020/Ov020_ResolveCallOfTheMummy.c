@@ -1,18 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-    int unk4a4;
-} UnkState;
+#include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -31,16 +18,11 @@ typedef struct {
     UnkCard unk158[0x19d];
 } UnkPlayer;
 
-typedef struct {
-    u8 pad0[0xa34];
-    int unka34;
-} Unk_0228204c;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern UnkCount data_ov020_02281058[];
 extern UnkPlayer data_ov020_0228104c[];
 extern int gOv020_PlayerTypes[];
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern int Ov020_CountMonsters(int player);
 extern int Ov020_CanSpecialSummon(int player);
@@ -54,11 +36,11 @@ extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
 extern int func_ov020_0222c4dc(void);
 extern void func_ov020_022410f8(int player, UnkCard *card, int arg2, u32 arg3);
 
-int Ov020_ResolveCallOfTheMummy(Ov020Effect *effect, struct Ov020Effect *previous) {
+int Ov020_ResolveCallOfTheMummy(Ov020Effect *effect, Ov020Effect *previous) {
     char text[0x100];
     u32 i;
 
-    switch (data_ov020_02280274.unk4a0) {
+    switch (data_ov020_02280274.resolveResult) {
     case 0x80:
         if (Ov020_CountMonsters(effect->player) != 0) {
             return 0;
@@ -90,11 +72,11 @@ int Ov020_ResolveCallOfTheMummy(Ov020Effect *effect, struct Ov020Effect *previou
         if (func_ov020_0222c4dc() == 0) {
             return 0x80;
         }
-        data_ov020_02280274.unk4a4 = data_ov020_0228204c.unka34;
+        data_ov020_02280274.targetIndex = data_ov020_0228204c.selectedIndex;
         return 0x7e;
     case 0x7e:
         func_ov020_022410f8(effect->player,
-                &data_ov020_0228104c[effect->player & 1].unk158[data_ov020_02280274.unk4a4], 1, 0);
+                &data_ov020_0228104c[effect->player & 1].unk158[data_ov020_02280274.targetIndex], 1, 0);
         return 0;
     }
     return 0;

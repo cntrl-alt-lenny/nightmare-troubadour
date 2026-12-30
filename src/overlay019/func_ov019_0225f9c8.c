@@ -1,13 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 signature;
-    u32 unk04, unk08;
-    u16 headerSize;
-    u16 blockCount;
-} G3dResFile;
+#include "game/library_objects.h"
+#include "game/ov000_shared.h"
+#include "game/ov019_shared.h"
 
 typedef struct {
     u16 sizeUnit;
@@ -29,26 +22,12 @@ typedef struct {
     G3dDict dict;
 } G3dMdlSet;
 
-typedef struct G3dModel G3dModel;
-
-typedef struct {
-    char pad0[0x54];
-} RenderObj;
-
-typedef struct {
-    G3dResFile *unk0;
-    void *unk4[2];
-    void *unkC[3];
-    G3dModel *unk18;
-    RenderObj unk1c;
-} Unk_021c798c;
-
 typedef struct {
     char *unk0;
     void **unk4;
     G3dModel **unk8;
     void **unkC;
-    RenderObj *unk10;
+    Ov000RenderObj *unk10;
     int unk14;
     int *unk18;
     char pad1c[8];
@@ -58,11 +37,10 @@ extern const char data_ov019_0225feec[];
 extern const char data_ov019_0225fef8[];
 extern const char data_ov019_0225ff04[];
 
-extern void func_ov019_0225fb00(Unk_021c798c *arg0);
-extern int OS_SPrintf(char *dst, const char *format, ...);
+extern void func_ov019_0225fb00(Ov019_0225fb00 *arg0);
 extern void *func_ov000_021b8ff8(const char *path);
 extern void *NNS_G3dGetMdlSet(G3dResFile *file);
-extern void func_020373f4(RenderObj *obj, void *model);
+extern void func_020373f4(Ov000RenderObj *obj, void *model);
 extern void G3d_SetAllCullModes(G3dModel *model, int cull);
 extern void func_ov000_021b9c68(Unk_021b8e24 *arg0);
 extern int func_ov000_021b8e24(Unk_021b8e24 *arg0);
@@ -78,7 +56,7 @@ static inline void *GetModel(G3dMdlSet *set, u32 index) {
     return (u8 *)set + *(u32 *)GetDictData(&set->dict, index);
 }
 
-void func_ov019_0225f9c8(Unk_021c798c *arg0, const char *name) {
+void func_ov019_0225f9c8(Ov019_0225fb00 *arg0, const char *name) {
     char text[0x20];
 
     func_ov019_0225fb00(arg0);

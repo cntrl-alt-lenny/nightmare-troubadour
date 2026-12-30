@@ -1,18 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int resolveResult;
-} UnkState;
+#include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 unk0;
@@ -22,12 +9,10 @@ typedef struct {
     u32 pad10;
 } Unk_021ca8b8;
 
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern void Ov020_BeginEventGroup(void);
 extern void Ov020_EndEventGroup(void);
-extern int Ov020_EffectStillFitsSlot(Ov020Effect *effect, int player, int slot);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern void Ov020_FlipCardByEffect(const Ov020Effect *effect, int player, int slot, int checkFlip);
 extern int Ov020_TryChangePosition(Ov020Effect *effect, int player, int slot, int toggleFace, int minFlipKind);
 
 int Ov020_ResolveDesertSunlight(Ov020Effect *effect) {

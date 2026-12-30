@@ -1,12 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020Effect;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -23,7 +15,6 @@ typedef struct {
 } UnkPlayer;
 
 extern UnkPlayer data_ov020_0228104c[];
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 
 int Ov020_AiRepliesToOpposingCard(Ov020Effect *effect, Ov020Effect *previous) {

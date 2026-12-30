@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_command.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -13,27 +11,16 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-typedef struct {
-    u16 command;
-    u16 a;
-    u16 b;
-    u16 c;
-    u8 pad8[0x80c - 0x8];
-    int active;
-    int step;
-} UnkCommandQueue;
-
-extern UnkCommandQueue gOv020_CommandQueue;
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_0202a7f8(int id);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_IsScreenCommandBusy(int kind);
 
 void func_ov020_021cb450(void) {
-    int player = (gOv020_CommandQueue.command & 0x8000) ? 1 : 0;
-    int slotOrId = gOv020_CommandQueue.a;
-    int increment = gOv020_CommandQueue.b;
-    int amount = gOv020_CommandQueue.c;
+    int player = (gOv020_CommandQueue.current.p & 0x8000) ? 1 : 0;
+    int slotOrId = gOv020_CommandQueue.current.a;
+    int increment = gOv020_CommandQueue.current.b;
+    int amount = gOv020_CommandQueue.current.c;
 
     if (amount > 0) {
         if (gOv020_CommandQueue.step == 0) {

@@ -1,11 +1,4 @@
-typedef unsigned int u32;
-typedef unsigned char u8;
-
-typedef struct {
-    u8 pad0[0x330];
-    u32 unk330_0 : 8;
-    u32 unk330_8 : 1;
-} Ov011_0227d6c8;
+#include "game/ov011_shared.h"
 
 extern Ov011_0227d6c8 data_ov011_0227d6c8;
 

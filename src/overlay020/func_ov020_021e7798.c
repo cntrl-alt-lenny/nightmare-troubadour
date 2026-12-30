@@ -1,11 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020Effect;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -20,7 +13,7 @@ typedef struct {
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern u16 Ov020_GetCaptureSource(int player, int slot);
 
-int func_ov020_021e7798(Ov020Effect *effect, int player, int slot) {
+int func_ov020_021e7798(Ov020_021e7798 *effect, int player, int slot) {
     if (slot >= 5) {
         return 0;
     }

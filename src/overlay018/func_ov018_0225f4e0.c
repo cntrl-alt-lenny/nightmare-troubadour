@@ -1,22 +1,10 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov018_shared.h"
+#include "game/scene2d.h"
 
 typedef struct {
     int x;
     int y;
 } Vec2;
-
-typedef struct {
-    u8 pad0[8];
-    int unk8;
-    u8 padc[0x20];
-} AnimationControl;
-
-typedef struct {
-    AnimationControl control;
-    void *unk2c;
-} CellAnimation;
 
 typedef struct {
     u32 unk0_0 : 3;
@@ -34,29 +22,16 @@ typedef struct {
     u32 unkc_3 : 29;
 } Ov000Item;
 
-typedef struct {
-    char pad0[0x2c4];
-    u32 unk2c4_0 : 21;
-    u32 unk2c4_21 : 4;
-    u32 unk2c4_25 : 7;
-    u32 unk2c8_0 : 8;
-    u32 unk2c8_8 : 1;
-    u32 unk2c8_9 : 16;
-    u32 unk2c8_25 : 7;
-    u16 unk2cc;
-} Struct_ov018_022602c0;
-
 extern CellAnimation *data_ov018_02260380[];
-extern Struct_ov018_022602c0 data_ov018_022602c0;
+extern Ov018_022602c0 data_ov018_022602c0;
 extern void G2d_ApplyCellFrame(CellAnimation *sprite, int frame);
 extern char *func_ov000_021b6458(Ov000Item *self);
-extern void CellAnimation_SetFrame(CellAnimation *sprite, u16 frame);
 extern unsigned int NNS_G2dGetAnimCtrlCurrentFrame(AnimationControl *control);
 extern int func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 
 int func_ov018_0225f4e0(Ov000Item *item)
 {
-    Struct_ov018_022602c0 *state = &data_ov018_022602c0;
+    Ov018_022602c0 *state = &data_ov018_022602c0;
     int arg8 = 0;
     int arg9 = 0;
     CellAnimation *sprite = data_ov018_02260380[item->unk6];
@@ -72,7 +47,7 @@ int func_ov018_0225f4e0(Ov000Item *item)
     if (item->unk7 != 0xff) {
         G2d_ApplyCellFrame(sprite, frame);
     } else {
-        int *active = &sprite->control.unk8;
+        int *active = &sprite->control.active;
         int mode = item->unkc_1;
         u32 current;
 
@@ -117,6 +92,6 @@ int func_ov018_0225f4e0(Ov000Item *item)
             CellAnimation_SetFrame(sprite, 3);
         }
     }
-    func_0201c010((void *)1, sprite->unk2c, &pos, 0, 0, 0, 0x10, 1, arg8, arg9, 0, 0);
+    func_0201c010((void *)1, sprite->cell, &pos, 0, 0, 0, 0x10, 1, arg8, arg9, 0, 0);
     return 0;
 }

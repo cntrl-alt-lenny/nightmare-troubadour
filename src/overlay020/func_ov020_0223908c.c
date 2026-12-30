@@ -1,37 +1,14 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    int randomSeed;
-    int localPlayer;
-} Ov020DuelInfo;
-
-typedef struct {
-    u8 pad0[0x9c8];
-    int unk9C8;
-    u8 pad9CC[0xa48 - 0x9cc];
-    int unka48;
-    int unka4c;
-    int unka50;
-    int unka54;
-    int unka58;
-} Unk_0228204c;
-
-typedef struct {
-    u8 pad0[0x300];
-    u32 unk300;
-} Unk_0227ff30;
+#include "game/ov020_duel_info.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 unk0;
     u8 unk2[0x10];
 } UnkMessage;
 
-extern Ov020DuelInfo gOv020_DuelInfo;
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 extern u8 data_ov020_02282aa8[];
-extern Unk_0227ff30 data_ov020_0227ff30;
+extern Ov020_0227ff30 data_ov020_0227ff30;
 extern void Ov020_CopyDuelBytes(void *destination, const void *source, int size);
 extern void Ov020_SendLinkMessage(int message, int header, void *payload, int bytes);
 
@@ -44,7 +21,7 @@ void func_ov020_0223908c(void) {
     if (data_ov020_0228204c.unka50 != (gOv020_DuelInfo.localPlayer ^ 1)) {
         return;
     }
-    if (data_ov020_0228204c.unk9C8 == 0) {
+    if (data_ov020_0228204c.linked == 0) {
         return;
     }
     message.unk0 = data_ov020_0228204c.unka54;

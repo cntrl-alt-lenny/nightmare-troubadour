@@ -1,15 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 unk2_12 : 2;
-    u16 swapPlayer : 1;
-} Ov020Effect;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u32 id : 13;
@@ -28,7 +17,6 @@ extern UnkPlayer data_ov020_0228104c[];
 extern int data_ov020_02276770[];
 extern int func_ov020_021c5778(int player, int card);
 extern void func_ov020_021d45b4(int player, int area, int value);
-extern void Ov020_AppendEffectChoice(Ov020Effect *effect, u16 value);
 
 int func_ov020_0221b5e4(Ov020Effect *effect) {
     int i;

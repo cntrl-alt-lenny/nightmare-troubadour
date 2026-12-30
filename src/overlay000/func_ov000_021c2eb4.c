@@ -1,4 +1,4 @@
-typedef unsigned int u32;
+#include "game/ov000_shared.h"
 
 /* an argument is either the address or the number of a text */
 typedef union {
@@ -12,16 +12,8 @@ typedef struct {
     int unk8;
 } ScriptCommand;
 
-typedef struct {
-    char pad0[0x18];
-    u32 unk18_0 : 9;
-    u32 unk18_9 : 2;
-    u32 unk18_11 : 21;
-} Ov000State;
-
 extern Ov000State data_ov000_0225d1d4;
 extern char data_02097575[];
-extern char *GameText_Get(int id);
 extern void func_ov000_021c0da0(char *);
 
 int func_ov000_021c2eb4(ScriptCommand *command) {

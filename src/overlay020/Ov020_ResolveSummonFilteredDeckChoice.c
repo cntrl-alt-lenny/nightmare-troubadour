@@ -1,29 +1,11 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_card_word.h"
+#include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} Ov020CardWord;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int resolveResult;
-} UnkState;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
-extern int func_ov020_0221e0b8(Ov020Effect *effect);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_021b9ef0(int player, int mode, int card, int filter);

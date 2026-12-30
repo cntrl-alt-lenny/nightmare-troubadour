@@ -1,12 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct {
-    u8 pad0[0x12];
-    u16 unk12_0 : 1;
-    u16 unk12_1 : 1;
-    u16 unk12_2 : 14;
-} Ov020Summon;
+#include "game/ov020_shared.h"
 
 extern Ov020Summon data_ov020_0227f840;
 extern int func_ov020_0223f928(void);

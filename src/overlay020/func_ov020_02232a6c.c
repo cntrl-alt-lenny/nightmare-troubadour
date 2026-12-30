@@ -1,13 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov020_shared.h"
 
-typedef struct {
-    u8 pad0[0x9ec];
-    int unk9EC;
-    int unk9F0;
-} Unk_0228204c;
-
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);

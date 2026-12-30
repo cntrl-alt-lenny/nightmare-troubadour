@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_battle.h"
 
 typedef struct {
     u16 id;
@@ -10,7 +8,7 @@ typedef struct {
     u16 category : 2;
     u16 swapPlayer : 1;
     u16 startOK : 1;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -21,26 +19,15 @@ typedef struct {
     u32 pad10;
 } Unk_021ca8b8;
 
-typedef struct {
-    int player;
-    int other;
-    int unk8;
-    u8 padC[0x1c - 0xc];
-    int slot;
-    int otherSlot;
-} Ov020Battle;
-
-extern Ov020Battle gOv020_Battle;
-
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 
-int Ov020_CanActivateCoveringFire(Ov020Effect *effect) {
+int Ov020_CanActivateCoveringFire(Ov020EffectView *effect) {
     switch (effect->event) {
     case 0xd:
     case 0x12:
     case 0x13:
     case 0x14:
-        if (gOv020_Battle.unk8 == 0 && gOv020_Battle.player != effect->player &&
+        if (gOv020_Battle.direct == 0 && gOv020_Battle.player != effect->player &&
                 gOv020_Battle.other == effect->player &&
                 func_ov020_021ca8b8(gOv020_Battle.other, gOv020_Battle.otherSlot)->id != 0) {
             if (func_ov020_021ca8b8(gOv020_Battle.other, gOv020_Battle.otherSlot)->unkC != 0) {

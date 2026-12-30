@@ -1,19 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 6;
-    u16 unk2_12 : 2;
-    u16 unk2_14 : 2;
-    u16 unk4_0 : 5;
-    u16 copy : 8;
-    u16 unk4_13 : 3;
-    u16 unk6;
-    u32 unk8[4];
-} Ov020Effect;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -31,12 +16,12 @@ typedef struct {
 extern int Ov020_GetEquippedSlot(int player, int slot);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_ov020_021bcb5c(int player, int slot, int sourcePlayer, int sourceSlot);
-extern int func_ov020_021e7798(Ov020Effect *effect, int player, int slot);
-extern int func_ov020_021e78d0(Ov020Effect *effect, int player, int slot);
+extern int func_ov020_021e7798(Ov020_021e7798 *effect, int player, int slot);
+extern int func_ov020_021e78d0(Ov020_021e7798 *effect, int player, int slot);
 
 int func_ov020_021bc568(int player, int slot, int targetPlayer, int targetSlot) {
     int target;
-    Ov020Effect effect;
+    Ov020_021e7798 effect;
     int *words;
 
     target = Ov020_GetEquippedSlot(player, slot);

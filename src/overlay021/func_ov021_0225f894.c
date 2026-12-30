@@ -1,12 +1,6 @@
-typedef struct {
-    void *unk0;
-    void *unk4;
-    void *unk8;
-} Unk_ov021_0225f894;
+#include "game/ov021_shared.h"
 
-extern void func_02006d70(void *arg0);
-
-void func_ov021_0225f894(Unk_ov021_0225f894 *arg0) {
+void func_ov021_0225f894(Ov021_0225f894 *arg0) {
     if (arg0->unk0 != 0) {
         func_02006d70(arg0->unk0);
     }

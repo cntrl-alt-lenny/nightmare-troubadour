@@ -1,15 +1,8 @@
-typedef unsigned short u16;
-
-typedef struct {
-    char pad0[0x84];
-    int unk84;
-    int unk88;
-    int unk8C;
-} UnkStruct;
+#include "game/ov003_shared.h"
 
 extern void *G2_GetBG2ScrPtr(void);
 
-int func_ov003_021b7718(UnkStruct *self) {
+int func_ov003_021b7718(Ov003_021b7460 *self) {
     u16 *scr = (u16 *)G2_GetBG2ScrPtr();
     int width = self->unk84;
     int tile;

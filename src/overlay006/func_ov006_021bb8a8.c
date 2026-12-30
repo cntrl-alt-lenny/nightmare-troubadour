@@ -1,25 +1,11 @@
-typedef struct Script Script;
+#include "game/ov006_shared.h"
+#include "game/script_player.h"
 
-typedef struct {
-    short unk0;
-    short unk2;
-    short unk4;
-    short unk6;
-    int unk8;
-    int unkc;
-} UnkEntry;
+extern Ov006_021bf234 data_ov006_021bf234[];
 
-typedef struct {
-    Script *script;
-} UnkStruct;
-
-extern UnkEntry data_ov006_021bf234[];
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
-
-int func_ov006_021bb8a8(UnkStruct *self) {
+int func_ov006_021bb8a8(Ov006_021bb7dc *self) {
     int i;
-    UnkEntry *entry = data_ov006_021bf234;
+    Ov006_021bf234 *entry = data_ov006_021bf234;
     void *object;
 
     for (i = 0; i < 5; entry++, i++) {

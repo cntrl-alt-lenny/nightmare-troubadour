@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -16,12 +14,7 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-typedef struct {
-    u8 pad0[0x9e8];
-    u32 unk9E8;
-} Unk_0228204c;
-
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_ov020_021c4a40(int a, int b, u32 c);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);

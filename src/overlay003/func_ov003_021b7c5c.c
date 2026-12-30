@@ -1,43 +1,11 @@
-typedef struct Script Script;
+#include "game/main_shared.h"
+#include "game/ov003_shared.h"
+#include "game/script_player.h"
 
-typedef struct {
-    short id;
-    short unk2;
-    short unk4;
-    char pad6[0xc];
-    short unk12;
-    char pad14[2];
-    unsigned short unk16;
-} Unk_0206c0e0;
-
-typedef struct {
-    Script *unk0;
-    Script *unk4;
-    int unk8;
-    char padC[0x50];
-    int unk5C;
-    int unk60;
-    int unk64;
-    char pad68[0xc];
-    int unk74;
-    int unk78;
-    int unk7C;
-    int unk80;
-    int unk84;
-    int unk88;
-    int unk8C;
-    char pad90[0x44];
-    int unkD4;
-    int unkD8;
-    char padDC[4];
-} UnkStruct;
-
-extern Unk_0206c0e0 data_0206c0e0[];
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
+extern Main_0206c0e0 data_0206c0e0[];
 extern int func_02027238(int cardId);
 
-int func_ov003_021b7c5c(UnkStruct *self) {
+int func_ov003_021b7c5c(Ov003_021bb224 *self) {
     void *object;
     int flags;
 
@@ -49,12 +17,12 @@ int func_ov003_021b7c5c(UnkStruct *self) {
     if (self->unk64 != 0) {
         flags |= 0x10;
     }
-    ScriptObject_SetValue(object, 0xb, self->unkD8);
+    ScriptObject_SetValue(object, 0xb, self->unkd8);
     ScriptObject_SetValue(object, 0, flags);
-    ScriptObject_SetValue(Script_FindObject(self->unk4, 3, 1), 0xb, self->unkD8);
+    ScriptObject_SetValue(Script_FindObject(self->unk4, 3, 1), 0xb, self->unkd8);
 
     if (self->unk74 != 0 && self->unk0 != 0) {
-        Unk_0206c0e0 *entry;
+        Main_0206c0e0 *entry;
         int found;
         int id;
         void *card;

@@ -1,27 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
-typedef struct {
-    u8 pad0[0x9b0];
-    int unk9B0;
-    u8 pad9B4[4];
-    int unk9B8;
-    u8 pad9BC[0xa08 - 0x9bc];
-    u32 selectedId;
-    u32 selectedCopy;
-    u8 padA10[8];
-    int selectionDone;
-    u8 padA1C[8];
-    int actionState;
-    int selectionPlayer;
-    int selectedPlayer;
-    int selectedArea;
-    int selectedIndex;
-    int actionSlot;
-} Unk_0228204c;
-
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern int func_ov020_021daf00(int player, int idx, int flag);
 extern void func_ov020_021dffbc(u32 effect, u16 copy, void *previous);
@@ -51,8 +30,8 @@ void func_ov020_0222d474(int activate, int reply, void *previous) {
                                         (data_ov020_0228204c.selectedId & 0xffff),
                     data_ov020_0228204c.selectedCopy);
         }
-    } else if (data_ov020_0228204c.unk9B8 == 2) {
-        Ov020_QueueSetPlayerFlag(data_ov020_0228204c.unk9B0, 0x13, 1);
+    } else if (data_ov020_0228204c.phase == 2) {
+        Ov020_QueueSetPlayerFlag(data_ov020_0228204c.turnPlayer, 0x13, 1);
     }
     data_ov020_0228204c.selectionDone = 0;
 }

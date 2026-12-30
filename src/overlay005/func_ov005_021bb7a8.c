@@ -1,11 +1,6 @@
-typedef unsigned int u32;
+#include "game/ov005_shared.h"
 
-typedef struct {
-    char pad0[0x1f8];
-    u32 unk1f8;
-} UnkStruct;
-
-u32 func_ov005_021bb7a8(UnkStruct *self) {
+u32 func_ov005_021bb7a8(Ov005_021bb7a8 *self) {
     self->unk1f8 = self->unk1f8 * 0x343fd + 0x269ec3;
     return (self->unk1f8 >> 16) & 0x7fff;
 }

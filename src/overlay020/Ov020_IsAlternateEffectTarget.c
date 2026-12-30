@@ -1,7 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct Ov020Effect Ov020Effect;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -14,8 +11,6 @@ typedef struct {
 } Unk_021ca8b8;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
-extern int Ov020_EffectFitsSlot(Ov020Effect *effect, int player, int slot);
 
 int Ov020_IsAlternateEffectTarget(Ov020Effect *effect, int player, int slot) {
     if (effect == 0) {

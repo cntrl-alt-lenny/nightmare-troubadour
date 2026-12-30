@@ -1,7 +1,4 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_duel_info.h"
 
 typedef struct {
     u16 player : 1;
@@ -42,13 +39,6 @@ typedef struct Ov020PileView {
 } Ov020PileView;
 
 typedef struct {
-    int randomSeed;
-    int localPlayer;
-    u8 pad8[0x1e8 - 0x8];
-    int unk1E8;
-} Ov020DuelInfo;
-
-typedef struct {
     int x, y, z;
 } Ov020EffectPoint;
 
@@ -58,7 +48,6 @@ extern const short data_ov020_0227f5e6[][3];
 extern const short data_ov020_0227f5e8[][3];
 extern Ov020HandView data_ov020_022832a4[2];
 extern Ov020PileView data_ov020_02283144[2][4];
-extern Ov020DuelInfo gOv020_DuelInfo;
 extern void Copy32(const void *src, void *dst, unsigned int size);
 
 int func_ov020_022736c8(void *unused, int player, int area, int index, Ov020EffectPoint *out) {

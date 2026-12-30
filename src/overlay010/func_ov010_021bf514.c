@@ -1,34 +1,16 @@
-typedef struct Script Script;
-
-typedef struct {
-    Script *script;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-    int unk14;
-    int unk18;
-    char *unk1c;
-    char pad20[0x50];
-    int unk70;
-    int unk74;
-    int unk78;
-    int unk7c;
-    int unk80;
-} Unk021bf514;
+#include "game/ov010_shared.h"
+#include "game/script_player.h"
 
 extern char data_ov003_021bb224[];
 extern char data_0208f900[];
 
-extern int Script_GetSharedValue(int index);
-extern int Script_Start(Script *script);
 extern int func_0201efbc(void *ptr);
 extern Script *func_0201f130(void *entry);
 extern int func_0201eda0(void);
-extern int func_ov010_021bf204(Unk021bf514 *self, int show);
-extern int func_ov010_021bf334(Unk021bf514 *self, int value);
-extern char *func_ov010_021bf368(Unk021bf514 *self);
-extern int func_ov010_021bf370(Unk021bf514 *self, int value);
+extern int func_ov010_021bf204(Ov010_021bf204 *self, int show);
+extern int func_ov010_021bf334(Ov010_021bf204 *self, int value);
+extern char *func_ov010_021bf368(Ov010_021bf204 *self);
+extern int func_ov010_021bf370(Ov010_021bf204 *self, int value);
 extern int func_ov003_021b7a04(void *self, int value);
 extern int func_ov003_021b7a10(void *self, int show);
 extern int func_ov003_021b7a7c(void *self, int arg1);
@@ -38,7 +20,7 @@ extern int func_ov003_021b7c5c(void *self);
 extern int func_ov003_021b7e18(void *self);
 extern int func_ov003_021b7e5c(void *self, int value);
 
-int func_ov010_021bf514(Unk021bf514 *self) {
+int func_ov010_021bf514(Ov010_021bf204 *self) {
     void *window = data_ov003_021bb224;
 
     switch (self->unk4) {

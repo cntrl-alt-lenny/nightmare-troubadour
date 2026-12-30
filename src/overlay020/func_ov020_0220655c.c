@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 unk0_0 : 5;
@@ -18,21 +16,16 @@ typedef struct {
         UnkTargetBits bits;
         u16 value;
     } targets[2];
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
     u32 unk0_13 : 19;
 } UnkCard;
 
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-} UnkState;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern int func_ov020_021bdbe4(int copy);
-extern int Ov020_CanActivateSpecialSummonWithFreeZone(Ov020Effect *effect, Ov020Effect *unusedContext);
+extern int Ov020_CanActivateSpecialSummonWithFreeZone(Ov020EffectView *effect, Ov020EffectView *unusedContext);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void func_ov020_021b8a00(int player, int text);
 extern int Ov020_CountFreeMonsterZones(int player);
@@ -44,11 +37,11 @@ extern void Ov020_EndEventGroup(void);
 extern void func_ov020_02238da8(int player);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int func_ov020_0220655c(Ov020Effect *effect, Ov020Effect *previous) {
+int func_ov020_0220655c(Ov020EffectView *effect, Ov020EffectView *previous) {
     int card = func_ov020_021bdbe4(effect->targets[0].bits.copy);
     int count;
 
-    switch (data_ov020_02280274.unk4a0) {
+    switch (data_ov020_02280274.resolveResult) {
     case 0x80:
         if (Ov020_CanActivateSpecialSummonWithFreeZone(effect, previous) == 0) {
             return 0;

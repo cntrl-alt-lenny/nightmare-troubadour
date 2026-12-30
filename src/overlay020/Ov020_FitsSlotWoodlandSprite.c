@@ -1,12 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 5;
-    u16 unk2_6 : 10;
-} Ov020Effect;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -25,7 +17,7 @@ int Ov020_FitsSlotWoodlandSprite(Ov020Effect *effect, int player, int slot) {
     if (func_ov020_021ca8b8(player, slot)->unk0 == 0) {
         return 0;
     }
-    if (func_ov020_021bcc18(player, slot, effect->player, effect->unk2_1) == 0) {
+    if (func_ov020_021bcc18(player, slot, effect->player, effect->slot) == 0) {
         return 0;
     }
     return func_ov020_021bffb4(player, slot) != 0;

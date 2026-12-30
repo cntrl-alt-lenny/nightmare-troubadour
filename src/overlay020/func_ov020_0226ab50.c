@@ -1,3 +1,5 @@
+#include "game/ov020_shared.h"
+
 typedef struct {
     char pad0[0x2c];
     int actions[5];
@@ -5,21 +7,8 @@ typedef struct {
     int unk54[5];
 } Ov020ActionMenu;
 
-typedef struct {
-    char pad0[0xa4];
-    int unkA4;
-    int unkA8;
-    int unkAC;
-} Unk_02282ac8;
-
-typedef struct {
-    char pad0[0xa10];
-    int unkA10;
-    int unkA14;
-} Unk_0228204c;
-
-extern Unk_02282ac8 data_ov020_02282ac8;
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020_02282ac8 data_ov020_02282ac8;
+extern Ov020DuelView data_ov020_0228204c;
 
 void func_ov020_0226ab50(Ov020ActionMenu *menu, int mask) {
     int button;

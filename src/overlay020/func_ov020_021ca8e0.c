@@ -1,28 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 command;
-    u16 a;
-    u16 b;
-    u16 c;
-    u8 pad8[0x80c - 0x8];
-    int active;
-    int step;
-} UnkCommandQueue;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 8;
-    u32 unk0_21 : 1;
-    u32 unk0_22 : 10;
-    u32 pad4;
-    int unk8;
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
+#include "game/ov020_battle.h"
+#include "game/ov020_command.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 player : 1;
@@ -30,12 +8,7 @@ typedef struct {
     u16 index : 8;
     u16 unk0_14 : 1;
     u16 unk0_15 : 1;
-} Ov020CardLocation;
-
-typedef struct {
-    int player;
-    int other;
-} Ov020Battle;
+} Ov020CardLocationView;
 
 typedef struct {
     int unk0;
@@ -47,22 +20,20 @@ typedef struct {
     u32 unkF9C;
 } Unk_0228104c;
 
-extern UnkCommandQueue gOv020_CommandQueue;
-extern Unk_021ca8b8 data_ov020_0227f9c0[];
-extern Ov020Battle gOv020_Battle;
+extern Ov020_0227f9c0 data_ov020_0227f9c0[];
 extern Unk_0227f96c data_ov020_0227f96c[];
 extern Unk_0228104c data_ov020_0228104c;
-extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
+extern Ov020_0227f9c0 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern void func_ov020_021bd830(int player, int slot);
 extern void Ov020_CopyDuelBytes(void *destination, const void *source, int size);
 extern void func_ov020_021bbe28(void *dst, int size);
 
 void func_ov020_021ca8e0(void) {
-    int player = (gOv020_CommandQueue.command & 0x8000) ? 1 : 0;
-    int slot = gOv020_CommandQueue.a;
-    int index = gOv020_CommandQueue.b;
-    Ov020CardLocation from, to;
+    int player = (gOv020_CommandQueue.current.p & 0x8000) ? 1 : 0;
+    int slot = gOv020_CommandQueue.current.a;
+    int index = gOv020_CommandQueue.current.b;
+    Ov020CardLocationView from, to;
 
     switch (gOv020_CommandQueue.step) {
     case 0:
@@ -81,9 +52,9 @@ void func_ov020_021ca8e0(void) {
         return;
     case 1:
         func_ov020_021bd830(player, slot);
-        Ov020_CopyDuelBytes(&data_ov020_0227f9c0[index], func_ov020_021ca8b8(player, slot), sizeof(Unk_021ca8b8));
+        Ov020_CopyDuelBytes(&data_ov020_0227f9c0[index], func_ov020_021ca8b8(player, slot), sizeof(Ov020_0227f9c0));
         data_ov020_0227f9c0[index].unk0_21 = data_ov020_0227f96c[gOv020_Battle.player ^ index].unk0;
-        func_ov020_021bbe28(func_ov020_021ca8b8(player, slot), sizeof(Unk_021ca8b8));
+        func_ov020_021bbe28(func_ov020_021ca8b8(player, slot), sizeof(Ov020_0227f9c0));
         data_ov020_0228104c.unkF9C &= ~(1 << (slot + (player << 4)));
         gOv020_CommandQueue.active = 0;
         return;

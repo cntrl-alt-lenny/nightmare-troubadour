@@ -1,15 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-    u16 unk4_0 : 2;
-    u16 unk4_2 : 1;
-    u16 unk4_3 : 13;
-} Ov020Effect;
+#include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -20,15 +10,8 @@ typedef struct {
     u32 pad10;
 } Unk_021ca8b8;
 
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-} UnkState;
-
-extern UnkState data_ov020_02280274;
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
+extern Ov020_02280274 data_ov020_02280274;
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
 extern void func_ov020_021d5e88(int player, int slot, int faceUp);
 extern void func_ov020_021ddb08(int player, u16 card);
 extern void Ov020_QueueWait(int threshold);
@@ -41,7 +24,7 @@ int Ov020_ResolveRevealAndTestEffectMonster(Ov020Effect *effect) {
     int slot = ((u16)target >> 8) & 0xff;
     u16 card = func_ov020_021ca8b8(player, slot)->unk0;
 
-    switch (data_ov020_02280274.unk4a0) {
+    switch (data_ov020_02280274.resolveResult) {
     case 0x80:
         if (Ov020_IsTargetStillThere(effect, 0, 0) != 0 &&
                 func_ov020_021ca8b8(player, slot)->unkC == 0 &&

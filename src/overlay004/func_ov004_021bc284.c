@@ -1,30 +1,10 @@
-typedef short s16;
+#include "game/ov004_shared.h"
+#include "game/script_player.h"
 
-typedef struct Script Script;
+extern Ov004_021be730 data_ov004_021be730[][5];
 
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-} Entry_021be730;
-
-typedef struct {
-    Script *script;
-    char pad4[0x10];
-    int unk14;
-    int unk18;
-} Unk021bc284;
-
-extern Entry_021be730 data_ov004_021be730[][5];
-
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
-
-int func_ov004_021bc284(Unk021bc284 *self) {
-    Entry_021be730 *entry = &data_ov004_021be730[self->unk18][self->unk14];
+int func_ov004_021bc284(Ov004_021bb7d0 *self) {
+    Ov004_021be730 *entry = &data_ov004_021be730[self->unk18][self->unk14];
     void *object;
 
     object = Script_FindObject(self->script, 5, 1);

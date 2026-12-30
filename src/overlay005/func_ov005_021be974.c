@@ -1,13 +1,6 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov005_shared.h"
 
 typedef struct TextState TextState;
-
-typedef struct {
-    char pad0[0xb0];
-    int unkb0;
-    int unkb4;
-} Unk021be974;
 
 extern void *G2S_GetBG2CharPtr(void);
 extern void *G2S_GetBG2ScrPtr(void);
@@ -20,7 +13,7 @@ extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int
 extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 extern TextState data_02093df0;
 
-int func_ov005_021be974(Unk021be974 *arg0) {
+int func_ov005_021be974(Ov005_021c0a94 *arg0) {
     char *tiles = (char *)G2S_GetBG2CharPtr() + 0x220;
     int width;
     int row;

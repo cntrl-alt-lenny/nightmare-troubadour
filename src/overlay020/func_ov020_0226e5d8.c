@@ -1,4 +1,6 @@
-typedef unsigned char u8;
+#include "game/main_shared.h"
+#include "game/ov020_duel_info.h"
+#include "game/shared_scene.h"
 
 typedef struct GraphicsLoadRequest {
     void *file;
@@ -24,24 +26,7 @@ typedef struct {
     int unk2c[2];
 } Ov020DuelStatus;
 
-typedef struct {
-    int randomSeed;
-    int localPlayer;
-} Ov020DuelInfo;
-
-typedef struct {
-    char pad0[0xb94];
-    int unkB94;
-} SharedState;
-
-typedef struct {
-    char pad0[0x5cc];
-    u8 unk5cc_0 : 3;
-} Struct_02096fa8;
-
-extern Ov020DuelInfo gOv020_DuelInfo;
-extern SharedState gSharedState;
-extern Struct_02096fa8 data_02096fa8;
+extern Main_02096fa8 data_02096fa8;
 extern const char *data_ov020_0227f2a8[];
 extern const char data_ov020_0227f4e0[];
 extern const char data_ov020_0227f4fc[];
@@ -65,7 +50,7 @@ void func_ov020_0226e5d8(Ov020DuelStatus *status, int player, int face) {
     }
     if (status->unk24[player] == 0) {
         if (player == (gOv020_DuelInfo.localPlayer ^ 1)) {
-            OS_SPrintf(path, data_ov020_0227f4e0, 0x63, gSharedState.unkB94 + 1,
+            OS_SPrintf(path, data_ov020_0227f4e0, 0x63, gSharedState.gamesWon[0] + 1,
                        data_ov020_0227f2a8[face]);
         } else {
             OS_SPrintf(path, data_ov020_0227f4fc, 0, data_02096fa8.unk5cc_0 + 1,

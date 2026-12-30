@@ -1,16 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-    u16 unk4;
-    u16 targetCount : 3;
-    u16 unk6_3 : 13;
-    u16 targets[1];
-} Ov020Effect;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u8 pad0[0x414];
@@ -19,9 +7,9 @@ typedef struct {
 
 extern UnkPlayer data_ov020_0228104c[];
 extern int func_ov020_021bdd4c(int player, int idx);
-extern int func_ov020_021d4b3c(Ov020Effect *effect, int player, u32 *card);
+extern int func_ov020_021d4b3c(Ov020_021d4b3c *effect, int player, u32 *card);
 
-int func_ov020_021fafac(Ov020Effect *effect) {
+int func_ov020_021fafac(Ov020_021d4b3c *effect) {
     if (effect->targetCount != 0) {
         int index = func_ov020_021bdd4c(effect->player, effect->targets[effect->targetCount - 1]);
 

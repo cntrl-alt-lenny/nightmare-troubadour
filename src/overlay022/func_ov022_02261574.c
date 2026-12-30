@@ -1,10 +1,7 @@
+#include "game/main_shared.h"
+
 typedef unsigned short u16;
 typedef int BOOL;
-
-typedef struct {
-    char pad0[0xf4];
-    u16 unkf4;
-} Unk_020974a8;
 
 typedef struct {
     char pad0[0xba8];
@@ -26,7 +23,7 @@ typedef struct {
 
 struct SoundEntry;
 
-extern Unk_020974a8 data_020974a8;
+extern Main_020974a8 data_020974a8;
 extern SharedState gSharedState;
 extern char data_02094d0a[];
 extern char data_02094d22[];

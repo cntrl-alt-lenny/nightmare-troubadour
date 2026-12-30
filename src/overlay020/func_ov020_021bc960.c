@@ -1,15 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 unk0;
-    u32 pad4[2];
-    int unkC;
-    u16 unk10;
-    u16 chain;
-    u32 unk14;
-} Ov020Slot;
+#include "game/ov020_shared.h"
 
 typedef struct {
     int player;
@@ -18,7 +7,7 @@ typedef struct {
     int slot;
     int otherSlot;
     u8 pad24[0xa0 - 0x24];
-    Ov020Slot savedSlots[2];
+    Ov020_021bc960 savedSlots[2];
 } Ov020Battle;
 
 typedef struct Ov020Node {

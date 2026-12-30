@@ -1,21 +1,10 @@
-typedef struct {
-    char pad0[0xe8c];
-    int unke8c;
-} UnkOv001Sub;
+#include "game/ov001_shared.h"
 
-typedef struct {
-    char pad0[0xa374];
-    int unka374;
-} UnkOv001;
-
-extern UnkOv001Sub data_ov001_022661e8;
-extern UnkOv001 data_ov001_022631e8;
-extern unsigned int Touch_IsPressed(void);
-extern unsigned int Touch_IsHeld(void);
-extern void Touch_GetPoint(int *x, int *y);
+extern Ov001_022661e8 data_ov001_022661e8;
+extern Ov001_022631e8 data_ov001_022631e8;
 
 int func_ov001_02260828(int allowHeld) {
-    UnkOv001 *work = &data_ov001_022631e8;
+    Ov001_022631e8 *work = &data_ov001_022631e8;
     int x;
     int y;
     int row;

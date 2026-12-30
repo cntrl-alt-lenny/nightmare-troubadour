@@ -1,16 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 command;
-    u16 a;
-    u16 b;
-    u16 c;
-    u8 pad8[0x80c - 0x8];
-    int active;
-    int step;
-} UnkCommandQueue;
+#include "game/ov020_command.h"
 
 typedef struct {
     u32 id : 13;
@@ -19,10 +7,10 @@ typedef struct {
     u32 unk0_15 : 7;
     u32 index : 7;
     u32 unk0_29 : 3;
-} Ov020CardWord;
+} Ov020CardWordView;
 
 typedef struct {
-    Ov020CardWord card;
+    Ov020CardWordView card;
     int unk4;
     int unk8;
     int unkC;
@@ -31,16 +19,15 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-extern UnkCommandQueue gOv020_CommandQueue;
 extern int Card_IsMonster(int id);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_IsScreenCommandBusy(int kind);
 
 void func_ov020_021cb830(void) {
-    int player = (gOv020_CommandQueue.command & 0x8000) ? 1 : 0;
-    int cardId = gOv020_CommandQueue.a;
-    int bothPlayers = gOv020_CommandQueue.b;
+    int player = (gOv020_CommandQueue.current.p & 0x8000) ? 1 : 0;
+    int cardId = gOv020_CommandQueue.current.a;
+    int bothPlayers = gOv020_CommandQueue.current.b;
     int side, i, count, start, end;
 
     switch (gOv020_CommandQueue.step) {

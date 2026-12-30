@@ -1,18 +1,7 @@
-typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0x494];
-    u32 unk494_0 : 5;
-} Ov015State;
-
-typedef struct {
-    char pad0[0xb64];
-    int unkB64;
-    int unkB68;
-} SharedState;
+#include "game/ov000_shared.h"
+#include "game/shared_scene.h"
 
 extern Ov015State data_ov015_0226b4a8;
-extern SharedState gSharedState;
 
 extern int func_020192f8(void);
 extern int func_0201345c(int id);
@@ -32,7 +21,7 @@ void func_ov015_0226517c(void) {
     if (track == 0) {
         return;
     }
-    gSharedState.unkB68 = gSharedState.unkB64;
-    gSharedState.unkB64 = track;
+    gSharedState.unkb68 = gSharedState.mode;
+    gSharedState.mode = track;
     func_0202d7fc(track, 1, 0, -1);
 }

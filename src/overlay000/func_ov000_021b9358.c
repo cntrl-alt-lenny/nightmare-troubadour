@@ -1,28 +1,23 @@
-typedef unsigned int u32;
+#include "game/library_objects.h"
 
-typedef struct {
-    char pad0[0x10];
-    unsigned short unk10;
-    char pad12[0xe];
-    unsigned short unk20;
-} Data;
+typedef unsigned int u32;
 
 extern u32 (*gNNS_GfdTexVramAllocFunc)(u32 size, u32 mode, int unused);
 extern u32 (*gGfdPlttVramAlloc)(u32 size, int flag, int direction);
 extern int (*gGfdFreeTexVramFunc)(u32 key);
 extern int (*gGfdFreePlttVram)(u32 key);
-extern int NNS_G3dTexGetRequiredSize(const Data *tex);
-extern int NNS_G3dTex4x4GetRequiredSize(const Data *tex);
-extern int NNS_G3dPlttGetRequiredSize(const Data *tex);
-extern int func_ov000_021b9630(Data **p);
-extern int func_ov000_021b9640(Data **p);
-extern int func_ov000_021b9620(Data **p);
+extern int NNS_G3dTexGetRequiredSize(const G3dTex *tex);
+extern int NNS_G3dTex4x4GetRequiredSize(const G3dTex *tex);
+extern int NNS_G3dPlttGetRequiredSize(const G3dTex *tex);
+extern int func_ov000_021b9630(G3dTex **p);
+extern int func_ov000_021b9640(G3dTex **p);
+extern int func_ov000_021b9620(G3dTex **p);
 
-int func_ov000_021b9358(Data **arg0, u32 *texKey, u32 *tex4x4Key, u32 *plttKey) {
+int func_ov000_021b9358(G3dTex **arg0, u32 *texKey, u32 *tex4x4Key, u32 *plttKey) {
     u32 texSize;
     u32 tex4x4Size;
     u32 plttSize;
-    Data *tex = *arg0;
+    G3dTex *tex = *arg0;
     int texOk = 1;
     int tex4x4Ok = 1;
     int plttOk = 1;
@@ -56,7 +51,7 @@ int func_ov000_021b9358(Data **arg0, u32 *texKey, u32 *tex4x4Key, u32 *plttKey) 
         *tex4x4Key = 0;
     }
     if (plttSize != 0) {
-        *plttKey = gGfdPlttVramAlloc(plttSize, tex->unk20 & 0x8000, 0);
+        *plttKey = gGfdPlttVramAlloc(plttSize, tex->tex4x4Flags & 0x8000, 0);
         if (*plttKey == 0) {
             plttOk = 0;
         }

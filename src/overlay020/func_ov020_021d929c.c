@@ -1,17 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 13;
-    u16 swapPlayer : 1;
-    u16 unk2_15 : 1;
-    u16 unk4_0 : 4;
-    u16 trapsProtected : 1;
-    u16 unk4_5 : 11;
-} Ov020Effect;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -35,8 +22,6 @@ typedef struct {
 extern Unk_0228104c data_ov020_0228104c;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int Ov020_IsSlotUnaffectedByEffect(Ov020Effect *effect, int player, int slot);
-extern int func_ov020_021c023c(Ov020Effect *card, int side, int slot, int check);
 extern u32 Card_GetType(int id);
 
 int func_ov020_021d929c(Ov020Effect *effect, int player, int slot, int destroys) {

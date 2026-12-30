@@ -1,26 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4_0 : 2;
-    u16 effectNegated : 1;
-    u16 unk4_3 : 13;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-} UnkState;
-
-typedef struct {
-    u8 pad0[0x9b0];
-    int unk9b0;
-} Unk_0228204c;
+#include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -34,11 +13,10 @@ typedef struct {
 
 typedef int (*Ov020SlotTest)(Ov020Effect *effect, int player, int slot);
 
-extern UnkState data_ov020_02280274;
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020_02280274 data_ov020_02280274;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern void Ov020_FlipCardByEffect(const Ov020Effect *effect, int player, int slot, int checkFlip);
 extern int Ov020_CountSlotsWhere(Ov020Effect *effect, Ov020SlotTest test);
 extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
 extern void Ov020_QueueGainLifePoints(int side, int amount);
@@ -50,10 +28,10 @@ int Ov020_ResolveFlipAndCountEffectMonsters(Ov020Effect *effect) {
     if (effect->effectNegated) {
         return 0;
     }
-    switch (data_ov020_02280274.unk4a0) {
+    switch (data_ov020_02280274.resolveResult) {
     case 0x80:
         for (i = 0; i < 2; i++) {
-            player = data_ov020_0228204c.unk9b0 ^ i;
+            player = data_ov020_0228204c.turnPlayer ^ i;
             for (slot = 0; slot < 5; slot++) {
                 if (func_ov020_021ca8b8(player, slot)->id != 0 &&
                         func_ov020_021ca8b8(player, slot)->unkC == 0 &&

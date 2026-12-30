@@ -1,16 +1,9 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
     u32 unk0_13 : 19;
 } UnkCard;
-
-typedef struct {
-    u32 unk0;
-    u8 pad4[0x7c8];
-} Unk_Player;
 
 typedef struct {
     u8 pad0[0x1c];
@@ -22,7 +15,7 @@ typedef struct {
     u8 pad70e[0xbe];
 } UnkPlayer;
 
-extern Unk_Player data_ov020_02281068[];
+extern Ov020PlayerCount data_ov020_02281068[];
 extern UnkPlayer data_ov020_0228104c[];
 
 extern int Card_IsMonster(int id);
@@ -31,7 +24,7 @@ extern void func_ov020_022222b8(int player, int loc, int idx);
 void Ov020_ListCardsForMiracleDig(int player) {
     u32 i = 0;
 
-    if (data_ov020_02281068[player & 1].unk0 > i) {
+    if (data_ov020_02281068[player & 1].count > i) {
         do {
             if (Card_IsMonster(data_ov020_0228104c[player & 1].unk590[i].id) != 0 &&
                 (data_ov020_0228104c[player & 1].unk70c[i] & 0xff) != 0x80) {

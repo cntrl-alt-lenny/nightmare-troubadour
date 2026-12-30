@@ -1,20 +1,10 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov015_shared.h"
+#include "game/scene2d.h"
 
 typedef struct {
     int x;
     int y;
 } Vec2;
-
-typedef struct {
-    u8 pad0[0x2c];
-    void *unk2C;
-} CellAnimation;
-
-typedef struct {
-    u8 pad0[0x30];
-    CellAnimation *unk30;
-} Ov015Work;
 
 typedef struct {
     u8 pad0[0x14];
@@ -25,7 +15,6 @@ typedef struct {
 
 extern Ov015Work data_ov015_0226a4a8;
 extern u8 data_ov015_0226b854[];
-extern void CellAnimation_SetFrame(CellAnimation *sprite, u16 frame);
 extern int func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 extern int func_0201aa54(Unk0226b854 *self, int arg1, int x, int y, int arg4);
 
@@ -37,7 +26,7 @@ void func_ov015_022643b4(int arg0, int x, int y) {
     CellAnimation_SetFrame(sprite, 7);
     position.x = x << 12;
     position.y = y << 12;
-    func_0201c010((void *)1, sprite->unk2C, &position, 0, 0, 0, 0x11, 2, 0x80, 0, 0, 0);
+    func_0201c010((void *)1, sprite->cell, &position, 0, 0, 0, 0x11, 2, 0x80, 0, 0, 0);
     text->unk14_10 = 2;
     func_0201aa54(text, arg0, x + 4, y + 4, 0x11);
 }

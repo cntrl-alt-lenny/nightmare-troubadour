@@ -1,31 +1,9 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_card_word.h"
+#include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 category : 2;
-    u16 swapPlayer : 1;
-    u16 startOK : 1;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} Ov020CardWord;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-    int unk4a4;
-} UnkState;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern int Ov020_CanActivateSpecialSummonWithFreeZone(Ov020Effect *effect, Ov020Effect *unusedContext);
-extern int func_ov020_0221e0b8(Ov020Effect *effect);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_021b9ef0(int player, int mode, int card, int filter);
@@ -40,7 +18,7 @@ int Ov020_ResolveSummonNamedListChoice(Ov020Effect *effect, Ov020Effect *context
     int player = effect->player ^ effect->swapPlayer;
     int summonFlags;
 
-    switch (data_ov020_02280274.unk4a0) {
+    switch (data_ov020_02280274.resolveResult) {
     case 0x80:
         if (Ov020_CanActivateSpecialSummonWithFreeZone(effect, context) == 0) {
             return 0;
@@ -55,7 +33,7 @@ int Ov020_ResolveSummonNamedListChoice(Ov020Effect *effect, Ov020Effect *context
         func_ov020_021b9ef0(player, 6, effect->id, func_ov020_0221e0b8(effect));
         return 0x7e;
     case 0x7e:
-        data_ov020_02280274.unk4a4 = Ov020_FindFreeMonsterZone(player);
+        data_ov020_02280274.targetIndex = Ov020_FindFreeMonsterZone(player);
         summonFlags = 0;
         switch (effect->id) {
         case 0x10e4:

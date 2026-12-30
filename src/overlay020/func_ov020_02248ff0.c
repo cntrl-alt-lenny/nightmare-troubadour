@@ -1,4 +1,4 @@
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -9,22 +9,7 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-typedef struct {
-    int unk0;
-    int substep;
-    int pad8[3];
-    int unk14;
-    int unk18;
-    int pad1C[11];
-    int unk48;
-    int unk4C;
-    int unk50;
-    int unk54;
-    int pad58;
-    int unk5C;
-} Ov020AiState;
-
-extern Ov020AiState data_ov020_0227f858;
+extern Ov020_0227f858 data_ov020_0227f858;
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_CanStillEnterBattlePhase(int player);
 extern int func_ov020_022493c4(int player, int arg1);

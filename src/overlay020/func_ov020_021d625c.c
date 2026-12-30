@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_duel.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -11,15 +9,6 @@ typedef struct {
     u16 unk12;
     u32 unk14;
 } Unk_021ca8b8;
-
-typedef struct Ov020Node {
-    u16 unk0;
-    u16 unk2_0 : 4;
-    u16 unk2_4 : 4;
-    u16 unk2_8 : 8;
-    u16 unk4;
-    u16 unk6;
-} Ov020Node;
 
 extern Ov020Node data_ov020_022821f4[];
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
@@ -35,9 +24,9 @@ void func_ov020_021d625c(int player, int slot, int unused) {
         do {
             Ov020Node *node = &data_ov020_022821f4[index];
 
-            index = node->unk6;
+            index = node->next;
             if (func_ov020_021bbe8c(node, -1)) {
-                int source = node->unk0;
+                int source = node->pair;
 
                 Ov020_QueueRemoveSlotLinkBySource(player, slot, source, 0);
                 Ov020_DestroySlotBySourceId((u8)source, (u8)((u16)source >> 8), 0, 0);

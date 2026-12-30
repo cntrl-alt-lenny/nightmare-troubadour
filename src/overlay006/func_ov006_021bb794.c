@@ -1,13 +1,10 @@
-typedef struct Script Script;
+#include "game/script_player.h"
 
 typedef struct {
     Script *script;
     char pad4[0x20];
     int unk24;
 } UnkStruct;
-
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
 
 int func_ov006_021bb794(UnkStruct *self) {
     void *object = Script_FindObject(self->script, 4, 1);

@@ -1,13 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 signature;
-    u32 unk04, unk08;
-    u16 headerSize;
-    u16 blockCount;
-} G3dResFile;
+#include "game/library_objects.h"
+#include "game/ov000_shared.h"
+#include "game/ov015_shared.h"
 
 typedef struct {
     u16 sizeUnit;
@@ -30,38 +23,24 @@ typedef struct {
 } G3dMdlSet;
 
 typedef struct {
-    char pad0[0x54];
-} RenderObj;
-
-typedef struct {
-    int unk0;
-    char pad4[8];
-} Unk021b8dec;
-
-typedef struct {
-    void *unk0;
-    void *unk4;
-} Unk021b8f88;
-
-typedef struct {
     const char *unk0;
     G3dResFile **unk4;
     void **unk8;
-    Unk021b8dec **unkc;
-    RenderObj *unk10;
+    Ov000Unk **unkc;
+    Ov000RenderObj *unk10;
     int unk14;
     int *unk18;
     u32 unk1c_0 : 1;
-    Unk021b8f88 *unk20;
+    Ov015WorkPartC9C *unk20;
 } Unk021b8e24;
 
 typedef struct {
     u8 pad0[0x70];
-    RenderObj unk70[32];
+    Ov000RenderObj unk70[32];
     void *unkAF0[32];
-    Unk021b8dec *unkB70[64];
+    Ov000Unk *unkB70[64];
     G3dResFile *unkC70[11];
-    Unk021b8f88 unkC9C[64];
+    Ov015WorkPartC9C unkC9C[64];
     int unkE9C;
     u8 padEA0[0x5f4];
     u32 unk1494_0 : 5;
@@ -69,33 +48,16 @@ typedef struct {
     u32 unk1494_13 : 5;
     u32 unk1494_18 : 14;
     u8 unk1498;
-} Ov015Work;
-
-typedef struct {
-    u8 pad0[0x494];
-    u32 unk494_0 : 5;
-    u32 unk494_5 : 27;
-} Ov015State;
-
-typedef struct {
-    const char *unk0[2];
-    const char *unk8[3];
-    const char *unk14[3];
-    const char *unk20[3];
-    int unk2C[32];
-    int unkAC[32];
-    int unk12C[32];
-    int unk1AC;
-} UnkEntry;
+} Ov015WorkView;
 
 extern Ov015State data_ov015_0226b4a8;
-extern UnkEntry data_ov015_02269924[];
-extern Ov015Work data_ov015_0226a4a8;
+extern Ov015_02269924 data_ov015_02269924[];
+extern Ov015WorkView data_ov015_0226a4a8;
 extern int func_ov015_02262474(void);
 extern void *func_ov000_021b8ff8(const char *path);
 extern unsigned char func_ov000_021b8f6c(G3dResFile *file);
 extern void *NNS_G3dGetMdlSet(G3dResFile *file);
-extern void func_020373f4(RenderObj *obj, void *model);
+extern void func_020373f4(Ov000RenderObj *obj, void *model);
 extern void func_ov000_021b9c68(void *dest);
 extern int func_ov000_021b8e24(Unk021b8e24 *arg0);
 extern void DC_StoreAll(void);
@@ -112,8 +74,8 @@ static inline void *GetModel(G3dMdlSet *set, u32 index) {
 }
 
 int func_ov015_0226212c(void) {
-    Ov015Work *work;
-    UnkEntry *entry;
+    Ov015WorkView *work;
+    Ov015_02269924 *entry;
     u32 i;
     int total;
     int j;

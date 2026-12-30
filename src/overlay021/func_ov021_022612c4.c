@@ -1,15 +1,10 @@
-typedef struct {
-    char pad0[0x68];
-    int unk68;
-    char pad6c[0x1c];
-    int unk88;
-} Unk_ov021_022622e0;
+#include "game/ov021_shared.h"
 
-extern Unk_ov021_022622e0 data_ov021_022622e0;
+extern Ov021SceneState data_ov021_022622e0;
 extern void func_ov021_022613a8(int arg0, int x, int y, int arg3);
 
 void func_ov021_022612c4(void) {
-    Unk_ov021_022622e0 *work = &data_ov021_022622e0;
+    Ov021SceneState *work = &data_ov021_022622e0;
     int i;
 
     data_ov021_022622e0.unk68 += (work->unk68 < 0x100 ? 1 : 0) * 8;

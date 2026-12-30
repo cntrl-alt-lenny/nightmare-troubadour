@@ -1,4 +1,5 @@
-typedef unsigned int u32;
+#include "game/main_shared.h"
+#include "game/ov000_shared.h"
 
 /* an argument is either the address or the number of a text */
 typedef union {
@@ -12,18 +13,8 @@ typedef struct {
     int unk8;
 } ScriptCommand;
 
-typedef struct {
-    char pad0[0xc];
-    char *unkC;
-} Ov000State;
-
-typedef struct {
-    char pad0[0x2c];
-    char *unk2C;
-} Struct_02096f64;
-
 extern Ov000State data_ov000_0225d1d4;
-extern Struct_02096f64 data_02096f64;
+extern HeapInfo data_02096f64;
 
 extern void func_02007320(void *block);
 extern void NNS_FndFreeToExpHeap(char *o, void *p);
@@ -38,7 +29,7 @@ int func_ov000_021c2b84(ScriptCommand *command) {
         char *text = state->unkC;
 
         func_02007320(text);
-        NNS_FndFreeToExpHeap(data_02096f64.unk2C, text);
+        NNS_FndFreeToExpHeap(data_02096f64.unk2c, text);
     }
     if ((u32)command->unk4.text & 0xff000000) {
         state->unkC = func_ov000_021c2c00(command->unk4.text);

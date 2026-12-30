@@ -1,9 +1,6 @@
-typedef struct {
-    char pad0[0x2c];
-    void *unk2c;
-} Unk02096f64;
+#include "game/main_shared.h"
 
-extern Unk02096f64 data_02096f64;
+extern HeapInfo data_02096f64;
 extern void *func_0203b23c(void *arg0, int arg1);
 extern int func_02037508(void *arg0, void *arg1);
 extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);

@@ -1,11 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u8 pad0[0x9b0];
-    int unk9B0;
-} Unk_0228204c;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -17,7 +10,7 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_ov020_021c4a40(int a, int b, u32 c);
@@ -34,7 +27,7 @@ int func_ov020_0222a5f4(void) {
     int slot;
 
     for (pass = 0; pass < 2; pass++) {
-        player = data_ov020_0228204c.unk9B0 ^ pass;
+        player = data_ov020_0228204c.turnPlayer ^ pass;
         for (slot = 0; slot < 5; slot++) {
             func_ov020_021ca8b8(player, slot);
             if (func_ov020_021c4a40(player, slot, 0x1343)) {
@@ -57,8 +50,8 @@ int func_ov020_0222a5f4(void) {
                     }
                 }
                 if (duplicates) {
-                    int side = data_ov020_0228204c.unk9B0 ^
-                            (func_ov020_021c45c8(data_ov020_0228204c.unk9B0, 0x1343) == 0);
+                    int side = data_ov020_0228204c.turnPlayer ^
+                            (func_ov020_021c45c8(data_ov020_0228204c.turnPlayer, 0x1343) == 0);
 
                     Ov020_QueueShowActiveCardEffects(-1, 0x1343);
                     Ov020_DestroySlotsBySourceCardId(side, 0x1343, duplicates);

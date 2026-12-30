@@ -1,11 +1,7 @@
 #include "game/ov000_object.h"
+#include "game/main_shared.h"
 
-typedef struct {
-    char pad0[0x2c];
-    char *unk2C;
-} Heaps;
-
-extern Heaps data_02096f64;
+extern HeapInfo data_02096f64;
 extern void *func_ov000_021b90b4(Ov000Texture *texture);
 extern void func_02007320(Ov000TextureNode *node);
 extern void NNS_FndFreeToExpHeap(char *o, void *p);
@@ -30,6 +26,6 @@ int func_ov000_021bdc1c(Ov000TextureNode *node) {
     }
     func_ov000_021b90b4(node->unk0);
     func_02007320(node);
-    NNS_FndFreeToExpHeap(data_02096f64.unk2C, node);
+    NNS_FndFreeToExpHeap(data_02096f64.unk2c, node);
     return 1;
 }

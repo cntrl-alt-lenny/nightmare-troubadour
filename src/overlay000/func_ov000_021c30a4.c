@@ -1,11 +1,6 @@
-typedef struct {
-    unsigned char pad0[0x3c];
-    unsigned int unk3c_0 : 16;
-    unsigned int unk3c_16 : 1;
-    unsigned int unk3c_17 : 15;
-} Struct_ov000_0225d1d4;
+#include "game/ov000_shared.h"
 
-extern Struct_ov000_0225d1d4 data_ov000_0225d1d4;
+extern Ov000State data_ov000_0225d1d4;
 
 extern int func_02008274(void);
 extern int func_0201e4f8(void);
@@ -13,7 +8,7 @@ extern void func_02005ffc(void (*callback)(void));
 extern int func_02007ef8(void);
 
 int func_ov000_021c30a4(void) {
-    Struct_ov000_0225d1d4 *state = &data_ov000_0225d1d4;
+    Ov000State *state = &data_ov000_0225d1d4;
 
     if (!func_02008274()) {
         func_02005ffc((void (*)(void))func_0201e4f8);

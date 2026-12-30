@@ -1,31 +1,18 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/main_shared.h"
+#include "game/ov000_shared.h"
 
-typedef struct {
-    char pad0[4];
-    u32 unk4_0 : 3;
-} Struct_02096fa8;
-
-typedef struct {
-    char pad0[0x68];
-    int unk68;
-    char pad6c[0x5c];
-    char unkc8[0x36c];
-} Struct_ov000_0225dcc4;
-
-extern Struct_02096fa8 data_02096fa8;
-extern Struct_ov000_0225dcc4 data_ov000_0225dcc4;
+extern Main_02096fa8 data_02096fa8;
+extern Ov000_0225dcc4 data_ov000_0225dcc4;
 
 extern void func_ov000_021c6e18(void);
 
 int func_ov000_021c66a4(void) {
-    Struct_ov000_0225dcc4 *state = &data_ov000_0225dcc4;
+    Ov000_0225dcc4 *state = &data_ov000_0225dcc4;
     int first;
     int last;
     int i;
 
-    if (data_02096fa8.unk4_0 == 0) {
+    if (data_02096fa8.language == 0) {
         for (i = 0; i < state->unk68; i++) {
             if (state->unkc8[i * 2] != 0 &&
                 (u16)((u8)state->unkc8[i * 2 + 1] | ((u8)state->unkc8[i * 2] << 8)) != 0x8140) {

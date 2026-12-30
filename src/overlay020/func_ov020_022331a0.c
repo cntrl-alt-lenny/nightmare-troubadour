@@ -1,12 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
-typedef struct {
-    u8 pad0[0x9b8];
-    int unk9B8;
-} Unk_0228204c;
-
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern int Ov020_CanStillEnterBattlePhase(int player);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
@@ -17,7 +11,7 @@ extern int func_ov020_021c4a40(int a, int b, u32 c);
 int func_ov020_022331a0(int player) {
     int slot;
 
-    if (data_ov020_0228204c.unk9B8 != 3) {
+    if (data_ov020_0228204c.phase != 3) {
         if (Ov020_CanStillEnterBattlePhase(player) == 0) {
             return 1;
         }

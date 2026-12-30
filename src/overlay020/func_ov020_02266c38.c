@@ -1,21 +1,8 @@
+#include "game/oam_manager.h"
+#include "game/sprite_cell.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    unsigned short from, to, current;
-} OamArea;
-
-typedef struct {
-    int index;
-    OamArea sprites, matrices;
-    unsigned short id, pad12;
-    int copyWholeRange;
-} OamManager;
-
-typedef struct {
-    u32 attr;
-    u16 tile;
-} Sprite;
 
 typedef struct {
     int x;
@@ -56,11 +43,11 @@ static inline void setSprite(Sprite *sprite, const Ov020Point *center, int radiu
     int y = center->y - radius;
 
     if (effect == 0x100 || effect == 0x300) {
-        sprite->attr = (rotation << 25) | placeSprite(center->x - radius, y, shape) | effect;
+        sprite->attr01 = (rotation << 25) | placeSprite(center->x - radius, y, shape) | effect;
     } else {
-        sprite->attr = placeSprite(center->x - radius, y, shape) | effect;
+        sprite->attr01 = placeSprite(center->x - radius, y, shape) | effect;
     }
-    sprite->tile = tile | (priority << 10) | (palette << 12);
+    sprite->attr2 = tile | (priority << 10) | (palette << 12);
 }
 
 void func_ov020_02266c38(Ov020Board *board) {

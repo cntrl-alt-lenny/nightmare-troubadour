@@ -1,14 +1,9 @@
-typedef unsigned char u8;
-typedef struct Ov020Effect Ov020Effect;
+#include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef int (*Ov020SlotTest)(Ov020Effect *effect, int player, int slot);
 
-typedef struct {
-    u8 pad0[0x4bc];
-    int unk4bc;
-} UnkState;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 
 int Ov020_CountSlotsWhere(Ov020Effect *effect, Ov020SlotTest test) {
     int count = 0;

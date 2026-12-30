@@ -1,9 +1,4 @@
-typedef unsigned int u32;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} Ov020CardWord;
+#include "game/ov020_card_word.h"
 
 extern Ov020CardWord gOv020_CardListCards[];
 

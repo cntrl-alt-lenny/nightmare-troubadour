@@ -1,15 +1,10 @@
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-} UnkStruct;
+#include "game/ov005_shared.h"
 
-extern int Script_GetSharedValue(int index);
-extern int func_ov005_021bed7c(UnkStruct *self);
-extern int func_ov005_021bec60(UnkStruct *self);
-extern int func_ov005_021bebb4(UnkStruct *self);
+extern int func_ov005_021bed7c(Ov005_021c0a94 *self);
+extern int func_ov005_021bec60(Ov005_021c0a94 *self);
+extern int func_ov005_021bebb4(Ov005_021c0a94 *self);
 
-int func_ov005_021bf088(UnkStruct *self) {
+int func_ov005_021bf088(Ov005_021c0a94 *self) {
     switch (self->unk4) {
     case 0:
         if (self->unk8 == 3) {

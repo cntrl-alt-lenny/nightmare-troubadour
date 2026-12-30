@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_duel.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -12,23 +10,14 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-typedef struct Ov020Node {
-    u16 unk0;
-    u16 unk2_0 : 4;
-    u16 unk2_4 : 4;
-    u16 unk2_8 : 8;
-    u16 unk4;
-    u16 unk6;
-} Ov020Node;
-
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 
 int func_ov020_021bbe8c(Ov020Node *node, int a) {
-    int source = node->unk0;
+    int source = node->pair;
     int player = (u8)source;
     int slot = (u8)((u16)source >> 8);
 
-    switch (node->unk2_0) {
+    switch (node->kind) {
     case 10:
     case 11:
     case 12:

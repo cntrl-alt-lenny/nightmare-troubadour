@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_duel_info.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -14,36 +14,21 @@ typedef struct {
     u16 unk4_13 : 3;
     u16 unk6;
     u32 unk8[4];
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     char pad0[0xf98];
     u32 unkF98;
 } Unk_0228104c;
 
-typedef struct {
-    int unk0;
-    int unk4;
-} Ov020DuelInfo;
-
-typedef struct {
-    char pad0[0x9b0];
-    int unk9B0;
-    char pad9B4[4];
-    int unk9B8;
-    char pad9BC[0x80];
-    int unkA3C;
-} Unk_0228204c;
-
 extern Unk_0228104c data_ov020_0228104c;
-extern Ov020DuelInfo gOv020_DuelInfo;
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern int func_0202a97c(int id);
 extern int func_ov020_021f035c(int player, int slot);
 extern int func_ov020_021beeb8(int id, int event);
 
-int func_ov020_021ef8c8(Ov020Effect *effect, Ov020Effect *previous) {
+int func_ov020_021ef8c8(Ov020EffectView *effect, Ov020EffectView *previous) {
     int side = effect->player ^ effect->swapPlayer;
 
     if (previous) {
@@ -68,7 +53,7 @@ int func_ov020_021ef8c8(Ov020Effect *effect, Ov020Effect *previous) {
                 }
             }
             if (summoned == 0) {
-                if (side == gOv020_DuelInfo.unk4) {
+                if (side == gOv020_DuelInfo.localPlayer) {
                     data_ov020_0228204c.unkA3C = 22;
                 }
                 return 0;
@@ -81,9 +66,9 @@ int func_ov020_021ef8c8(Ov020Effect *effect, Ov020Effect *previous) {
         case 0x1367:
             break;
         default:
-            if (!(data_ov020_0228204c.unk9B0 == side &&
-                    (data_ov020_0228204c.unk9B8 == 2 || data_ov020_0228204c.unk9B8 == 4))) {
-                if (side == gOv020_DuelInfo.unk4) {
+            if (!(data_ov020_0228204c.turnPlayer == side &&
+                    (data_ov020_0228204c.phase == 2 || data_ov020_0228204c.phase == 4))) {
+                if (side == gOv020_DuelInfo.localPlayer) {
                     data_ov020_0228204c.unkA3C = 22;
                 }
                 return 0;
@@ -92,7 +77,7 @@ int func_ov020_021ef8c8(Ov020Effect *effect, Ov020Effect *previous) {
         }
     }
     if ((data_ov020_0228104c.unkF98 & 1) && func_ov020_021beeb8(effect->id, effect->event) == 0) {
-        if (side == gOv020_DuelInfo.unk4) {
+        if (side == gOv020_DuelInfo.localPlayer) {
             data_ov020_0228204c.unkA3C = 21;
         }
         return 0;

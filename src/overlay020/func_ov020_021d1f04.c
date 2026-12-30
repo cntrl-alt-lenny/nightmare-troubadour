@@ -1,31 +1,14 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov020_command.h"
+#include "game/ov020_duel_info.h"
 
-typedef struct {
-    u16 command;
-    u16 a;
-    u16 b;
-    u16 c;
-    u8 pad8[0x80c - 0x8];
-    int active;
-    int step;
-} UnkCommandQueue;
-
-typedef struct {
-    int randomSeed;
-    int localPlayer;
-} Ov020DuelInfo;
-
-extern UnkCommandQueue gOv020_CommandQueue;
-extern Ov020DuelInfo gOv020_DuelInfo;
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_IsScreenCommandBusy(int kind);
 extern void Ov020_AddToDuelRecord(int id, int amount);
 
 void func_ov020_021d1f04(void) {
-    int player = (gOv020_CommandQueue.command & 0x8000) ? 1 : 0;
-    int cardId = gOv020_CommandQueue.a;
-    int fusionCopy = gOv020_CommandQueue.b;
+    int player = (gOv020_CommandQueue.current.p & 0x8000) ? 1 : 0;
+    int cardId = gOv020_CommandQueue.current.a;
+    int fusionCopy = gOv020_CommandQueue.current.b;
 
     switch (gOv020_CommandQueue.step) {
     case 0:

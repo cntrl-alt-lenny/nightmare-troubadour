@@ -1,24 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    u8 pad0[0x48c];
-    u32 unk48C_0 : 25;
-    u32 unk48C_25 : 1;
-} Ov015State;
-
-typedef struct {
-    u8 pad0[0x1448];
-    int unk1448;
-    int unk144C;
-    u8 pad1450[8];
-    int unk1458;
-    int unk145C;
-    u8 pad1460[0x5c];
-    u8 unk14BC;
-    int unk14C0;
-    int unk14C4;
-} Ov015Work;
+#include "game/ov000_shared.h"
+#include "game/ov015_shared.h"
 
 extern Ov015State data_ov015_0226b4a8;
 extern Ov015Work data_ov015_0226a4a8;

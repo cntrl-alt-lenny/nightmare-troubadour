@@ -1,12 +1,6 @@
-typedef struct {
-    char pad0[0x9ec];
-    unsigned int unk9ec_0 : 16;
-    unsigned int unk9ec_16 : 4;
-    unsigned int unk9ec_20 : 8;
-    unsigned int unk9ec_28 : 4;
-} Work;
+#include "game/ov011_shared.h"
 
-extern Work data_ov011_0227906c;
+extern Ov011_0227906c data_ov011_0227906c;
 
 extern void func_ov011_02262958(void);
 extern void func_ov011_02261eb0(void);

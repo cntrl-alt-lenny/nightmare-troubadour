@@ -1,16 +1,9 @@
-typedef unsigned short u16;
+#include "game/ov003_shared.h"
 
 #define DB_BG_PALETTE ((u16 *)0x05000400)
 #define BG_PALETTE ((u16 *)0x05000000)
 
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-} UnkStruct;
-
-int func_ov003_021b8e4c(UnkStruct *self) {
+int func_ov003_021b8e4c(Ov003_021b8e4c *self) {
     int b = self->unkC * 31 / 255;
     int g = self->unk8 * 31 / 255;
     int r = self->unk4 * 31 / 255;

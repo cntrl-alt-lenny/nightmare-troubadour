@@ -1,10 +1,7 @@
+#include "game/ov020_duel_info.h"
+
 typedef struct Ov020Effect Ov020Effect;
 typedef int (*TargetFilter)(Ov020Effect *effect, int player, int slot);
-
-typedef struct {
-    int randomSeed;
-    int localPlayer;
-} Ov020DuelInfo;
 
 typedef struct {
     char pad0[0xa10];
@@ -19,7 +16,6 @@ typedef struct {
     TargetFilter unkA40;
 } Unk_0228204c;
 
-extern Ov020DuelInfo gOv020_DuelInfo;
 extern Unk_0228204c data_ov020_0228204c;
 
 void func_ov020_0222c53c(TargetFilter filter) {

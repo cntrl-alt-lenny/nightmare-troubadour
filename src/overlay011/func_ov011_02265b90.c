@@ -1,31 +1,13 @@
 #include "game/ov000_object.h"
-
-typedef struct {
-    Ov000Object unk0;
-    Ov000Texture *unkdc;
-    char unke0[0x20];
-    int unk100;
-    u32 unk104_0 : 1;
-    u32 unk104_1 : 4;
-    u32 unk104_5 : 27;
-    u8 pad108[0x1b28];
-    int unk1c30;
-} Ov011_02279a78;
-
-typedef struct {
-    char pad0[4];
-    u32 language : 3;
-    u32 unk4_3 : 1;
-    u32 unk4_4 : 28;
-} Struct_02096fa8;
+#include "game/main_shared.h"
+#include "game/ov011_shared.h"
 
 extern Ov011_02279a78 data_ov011_02279a78;
-extern Struct_02096fa8 data_02096fa8;
+extern Main_02096fa8 data_02096fa8;
 
 extern Ov000Texture *func_ov000_021ba390(Ov000Object *self);
 extern void func_ov000_021b9fdc(Ov000Object *obj);
 extern int func_ov000_021b90cc(Ov000Texture *texture);
-extern void Text_SetWidthModeForLanguage(int language);
 extern unsigned int func_ov000_021bacec(int index);
 extern Ov000Texture *func_ov000_021ba414(int, int, char *, int, int, int, int, unsigned int, unsigned int, int, void (*)(void *, char *, int, int, int, int));
 extern int func_ov000_021b92ac(Ov000Texture *arg0);

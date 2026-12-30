@@ -1,3 +1,5 @@
+#include "game/main_shared.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 
@@ -10,13 +12,7 @@ typedef struct {
     u16 unk16;
 } Struct_020192dc;
 
-typedef struct {
-    char pad0[4];
-    u32 unk4_0 : 3;
-    u32 unk4_3 : 1;
-} Struct_02096fa8;
-
-extern Struct_02096fa8 data_02096fa8;
+extern Main_02096fa8 data_02096fa8;
 
 extern Struct_020192dc *func_020192dc(void);
 extern void func_02027d90(int arg0);
@@ -32,7 +28,7 @@ int func_ov000_021c3140(void) {
     int id;
     int other;
 
-    func_02027d90(data_02096fa8.unk4_0);
+    func_02027d90(data_02096fa8.language);
     func_020274ec(func_020192dc()->unk14, 1);
     func_02027538(func_020192dc()->unk16, 1);
     id = func_020192dc()->unk16;

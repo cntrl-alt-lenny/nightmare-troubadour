@@ -1,18 +1,9 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/scene2d.h"
 
 typedef struct {
     int x;
     int y;
 } Vec2;
-
-typedef struct {
-    char pad0[8];
-    int active;
-    char padc[0x20];
-    void *cell;
-} CellAnimation;
 
 typedef struct {
     u32 unk0_0 : 3;
@@ -46,9 +37,9 @@ int func_ov015_02269668(Button *button) {
     if (button->unk7 != 0xff) {
         G2d_ApplyCellFrame(sprite, frame);
     } else if (pressed) {
-        sprite->active = 1;
+        sprite->control.active = 1;
     } else {
-        sprite->active = 0;
+        sprite->control.active = 0;
     }
     if (pressed) {
         position.y += 0x1000;

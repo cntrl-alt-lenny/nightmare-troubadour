@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_battle.h"
 
 typedef struct {
     u16 id;
@@ -16,7 +14,7 @@ typedef struct {
     u16 unk4_13 : 3;
     u16 unk6;
     u16 targets[4];
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -30,21 +28,11 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-typedef struct {
-    int player;
-    int other;
-    int direct;
-    int padC[4];
-    int slot;
-    int otherSlot;
-} Ov020Battle;
-
-extern Ov020Battle gOv020_Battle;
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_ov020_021bcb5c(int player, int slot, int sourcePlayer, int sourceSlot);
 extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 
-int Ov020_ResolveMirrorWall(Ov020Effect *effect) {
+int Ov020_ResolveMirrorWall(Ov020EffectView *effect) {
     int attacker = gOv020_Battle.player;
     int attackerSlot = gOv020_Battle.slot;
 

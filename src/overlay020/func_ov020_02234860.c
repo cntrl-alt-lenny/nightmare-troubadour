@@ -1,13 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
-typedef struct {
-    u8 pad0[0x9e8];
-    u32 unk9E8;
-} Unk_0228204c;
-
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 /* Defined with three parameters, but the callers pass a fourth argument. */
 extern int func_ov020_021bc208(int player, int slot, int effectId, int value);
 extern int Ov020_GetSlotEffectValue(int player, int slot, int effectId);

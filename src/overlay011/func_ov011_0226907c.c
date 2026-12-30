@@ -1,4 +1,5 @@
 #include "game/ov000_object.h"
+#include "game/ov011_shared.h"
 
 typedef struct {
     u8 unk0;
@@ -11,13 +12,8 @@ typedef struct {
     UnkRect unk0[4];
 } UnkStruct_0226c054;
 
-typedef struct {
-    u8 pad0[0x2b0];
-    int *unk2b0;
-} UnkStruct_0227d6c8;
-
 extern const UnkStruct_0226c054 data_ov011_0226c054;
-extern UnkStruct_0227d6c8 data_ov011_0227d6c8;
+extern Ov011_0227d6c8 data_ov011_0227d6c8;
 extern void func_ov000_021ba008(Ov000Object *model, int *res);
 extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int height);
 extern void func_ov000_021bb5c0(Ov000Object *model, int width, int height);

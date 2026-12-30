@@ -1,26 +1,10 @@
-typedef struct {
-    char pad0[0x14];
-    int unk14;
-    char pad18[0xc];
-    int unk24;
-    char pad28[0x34];
-    int unk5C;
-    int unk60;
-    int unk64;
-    int unk68;
-} UnkStruct;
+#include "game/ov006_shared.h"
 
-typedef struct {
-    void *script;
-    char pad4[0x50];
-    int unk54;
-} UnkStruct2;
+extern Ov006_021c03f4 data_ov006_021c03f4;
 
-extern UnkStruct2 data_ov006_021c03f4;
+extern int func_ov006_021bed94(Ov006_021c03f4 *self, int arg1);
 
-extern int func_ov006_021bed94(UnkStruct2 *self, int arg1);
-
-int func_ov006_021bd43c(UnkStruct *self, int arg1) {
+int func_ov006_021bd43c(Ov006_021bb7dc *self, int arg1) {
     int mode;
 
     if (arg1 != 0) {

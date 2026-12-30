@@ -1,9 +1,6 @@
-typedef struct {
-    char pad0[0x26b0];
-    int unk26B0;
-} Unk_0225a858;
+#include "game/ov000_shared.h"
 
-extern Unk_0225a858 data_ov000_0225a858;
+extern Ov000_0225a858 data_ov000_0225a858;
 
 extern int func_ov000_021bc25c(int index, int id);
 extern int func_ov000_021bbbac(int index, int id);
@@ -13,7 +10,7 @@ extern int func_ov000_021bcbd8(int index);
 extern int Card_IsRitualMonster(int id);
 
 int func_ov000_021bbe7c(int from, int id, int to) {
-    Unk_0225a858 *state = &data_ov000_0225a858;
+    Ov000_0225a858 *state = &data_ov000_0225a858;
 
     switch (from) {
     case 0:

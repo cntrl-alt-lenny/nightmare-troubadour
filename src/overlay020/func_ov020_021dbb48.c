@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -8,11 +7,6 @@ typedef struct {
     u32 index : 7;
     u32 unk0_29 : 3;
 } CardWord;
-
-typedef struct {
-    u32 count;
-    char pad4[0x7c8];
-} PlayerCount;
 
 typedef struct {
     char pad0[0x10];
@@ -26,8 +20,8 @@ typedef struct {
 } Player;
 
 extern Player data_ov020_0228104c[];
-extern PlayerCount data_ov020_0228105c[];
-extern PlayerCount data_ov020_02281064[];
+extern Ov020PlayerCount data_ov020_0228105c[];
+extern Ov020PlayerCount data_ov020_02281064[];
 
 extern int Card_HasSameName(int first, int second);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);

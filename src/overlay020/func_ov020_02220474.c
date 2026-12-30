@@ -1,16 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 unk2_12 : 2;
-    u16 swapPlayer : 1;
-    u16 unk2_15 : 1;
-} Ov020Effect;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -41,11 +29,11 @@ typedef struct {
 extern UnkCount data_ov020_02281058[];
 extern UnkPlayer data_ov020_0228104c[];
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int func_ov020_021f01f4(int player, int side, int slot, Ov020Effect *other);
+extern int func_ov020_021f01f4(int player, int side, int slot, Ov020_021f0114 *other);
 extern int func_ov020_02220730(int id);
-extern int func_ov020_021f0114(int player, int index, Ov020Effect *other);
+extern int func_ov020_021f0114(int player, int index, Ov020_021f0114 *other);
 
-int func_ov020_02220474(Ov020Effect *effect, int player, int applyFilter) {
+int func_ov020_02220474(Ov020_021f0114 *effect, int player, int applyFilter) {
     int restricted = 0;
     int side, slot, id, handId;
     Ov020CardWord *card;

@@ -1,32 +1,12 @@
-typedef struct {
-    char pad0[0x2c];
-    void *unk2c;
-} CellAnimation;
+#include "game/ov000_shared.h"
+#include "game/scene2d.h"
 
-typedef struct {
-    int unk0;
-    int unk4;
-    char pad8[8];
-    CellAnimation *unk10;
-} Unk_021c7a10;
+extern Ov000_0225dcc4 data_ov000_0225dcc4;
 
-typedef struct {
-    char pad0[0x4c];
-    int unk4c;
-    char pad50[4];
-    int unk54;
-    char pad58[4];
-    int unk5c;
-    char pad60[0x46c];
-    Unk_021c7a10 unk4cc;
-} Struct_ov000_0225dcc4;
-
-extern Struct_ov000_0225dcc4 data_ov000_0225dcc4;
-
-extern void func_ov000_021c7a10(Unk_021c7a10 *arg0, void *arg1, int x, int y, int arg4, int frame);
+extern void func_ov000_021c7a10(Ov000_021c7a10 *arg0, void *arg1, int x, int y, int arg4, int frame);
 
 void func_ov000_021c4924(void) {
-    Struct_ov000_0225dcc4 *state = &data_ov000_0225dcc4;
+    Ov000_0225dcc4 *state = &data_ov000_0225dcc4;
     int x = state->unk54 % 11 * 16 + 0x31;
     int y = state->unk54 / 11 * 16 + 0x28;
     int width = 15;

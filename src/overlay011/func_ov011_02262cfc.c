@@ -1,16 +1,5 @@
 #include "game/ov000_object.h"
-
-typedef struct {
-    Ov000Object unk0[25];
-    char pad157c[8];
-    u16 unk1584;
-    char pad1586[2];
-    u32 unk1588_0 : 17;
-    u32 unk1588_17 : 3;
-    u32 unk1588_20 : 3;
-    u32 unk1588_23 : 3;
-    u32 unk1588_26 : 6;
-} Ov011Row;
+#include "game/ov011_shared.h"
 
 extern u32 Card_GetIcon(int id);
 extern int func_02027604(int id);

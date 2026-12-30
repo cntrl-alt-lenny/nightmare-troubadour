@@ -1,32 +1,9 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 category : 2;
-    u16 swapPlayer : 1;
-    u16 startOK : 1;
-    u16 unk4;
-    u16 unk6;
-    u16 targets[3];
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4ac];
-    int startState;
-} UnkState;
-
-typedef struct {
-    u8 pad0[0xa04];
-    int dialogResult;
-} Unk_0228204c;
+#include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 extern int gOv020_PlayerTypes[];
-extern UnkState data_ov020_02280274;
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020_02280274 data_ov020_02280274;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern int Ov020_AskYesNo(int text);
 extern int Ov020_RunCanActivateTest(Ov020Effect *effect, Ov020Effect *context);

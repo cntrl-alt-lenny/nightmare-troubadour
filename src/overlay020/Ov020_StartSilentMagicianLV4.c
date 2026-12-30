@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -11,7 +9,7 @@ typedef struct {
     u16 unk4_0 : 5;
     u16 copy : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -21,28 +19,18 @@ typedef struct {
     u32 unk0_29 : 3;
 } Unk_021ca8b8;
 
-typedef struct {
-    u8 pad0[0x4ac];
-    int startState;
-} UnkState;
-
-typedef struct {
-    u8 pad0[0xa04];
-    int dialogResult;
-} Unk_0228204c;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern int gOv020_PlayerTypes[];
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
 extern int Ov020_AskYesNo(int text);
-extern int Ov020_SendSlotToGrave(Ov020Effect *effect, int player, int slot);
+extern int Ov020_SendSlotToGrave(Ov020EffectView *effect, int player, int slot);
 extern void func_ov020_02238d8c(int player, int id);
 
-int Ov020_StartSilentMagicianLV4(Ov020Effect *effect, struct Ov020Effect *arg) {
+int Ov020_StartSilentMagicianLV4(Ov020EffectView *effect, struct Ov020EffectView *arg) {
     char text[0x100];
 
     if (effect->event != 2) {

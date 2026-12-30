@@ -1,40 +1,14 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov000_object.h"
+#include "game/ov011_shared.h"
 
 typedef struct {
-    void *unk0;
-    void *unk4;
-    void *unk8;
-} Ov000Texture;
-
-typedef struct {
-    u8 pad0[0x58];
-    Ov000Texture *unk58;
-    u8 pad5c[0x80];
-} Model;
-
-typedef struct {
-    Model unk0[3];
+    Ov000Object unk0[3];
     Ov000Texture *unk294;
 } Ov011_02279088;
 
-typedef struct {
-    u8 pad0[0x9f4];
-    u32 unk9f4_0 : 16;
-    u32 unk9f4_16 : 3;
-    u32 unk9f4_19 : 13;
-} Ov011_0227906c;
-
-typedef struct {
-    u8 pad0[0xc9f4];
-    u32 unkc9f4_0 : 16;
-    u32 unkc9f4_16 : 3;
-    u32 unkc9f4_19 : 13;
-} Ov011_0226d06c;
-
 extern Ov011_0227906c data_ov011_0227906c;
 extern int data_ov011_0226c2e4[];
-extern Model data_ov011_02279088[];
+extern Ov000Object data_ov011_02279088[];
 extern Ov011_0226d06c data_ov011_0226d06c;
 extern const char data_ov011_0226be74[];
 extern const char data_ov011_0226be8c[];
@@ -47,20 +21,20 @@ extern const char data_ov011_0226bf10[];
 extern void *func_02006d98(const char *path, int mode);
 extern Ov000Texture *func_ov000_021b9650(int unk0, void *file);
 extern int func_ov000_021b92ac(Ov000Texture *texture);
-extern Ov000Texture *func_ov000_021ba390(Model *model);
+extern Ov000Texture *func_ov000_021ba390(Ov000Object *model);
 /* The sources of some of these declare fewer parameters, but the registers
    are set here and handed on. */
-extern void func_ov000_021bb588(Model *model, Ov000Texture *texture);
-extern void func_ov000_021bb628(Model *model, int x, int y, int width, int height);
-extern void func_ov000_021bb5c0(Model *model, int x, int y);
-extern void func_ov000_021bb654(Model *model, int x, int y);
-extern void func_ov000_021bb5d8(Model *model, int value);
-extern int func_ov011_0225f2c4(Model *model, int arg1, int index, int arg3);
+extern void func_ov000_021bb588(Ov000Object *model, Ov000Texture *texture);
+extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int height);
+extern void func_ov000_021bb5c0(Ov000Object *model, int x, int y);
+extern void func_ov000_021bb654(Ov000Object *model, int x, int y);
+extern void func_ov000_021bb5d8(Ov000Object *model, int value);
+extern int func_ov011_0225f2c4(Ov000Object *model, int arg1, int index, int arg3);
 extern int func_ov000_021b90cc(Ov000Texture *texture);
 
 int func_ov011_0226347c(void *arg0, int step) {
     Ov011_02279088 *work = (Ov011_02279088 *)data_ov011_02279088;
-    Model *model = &work->unk0[2];
+    Ov000Object *model = &work->unk0[2];
     Ov011_0226d06c *state = &data_ov011_0226d06c;
     int index = data_ov011_0227906c.unk9f4_16 - 1 > 2 ? 2 : state->unkc9f4_16 - 1;
     const char *paths[3];

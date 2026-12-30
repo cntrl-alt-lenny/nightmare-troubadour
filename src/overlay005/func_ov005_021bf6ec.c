@@ -1,27 +1,15 @@
-typedef struct Script Script;
+#include "game/ov005_shared.h"
 
-typedef struct {
-    Script *script;
-    int unk4;
-    int unk8;
-    char padc[0x36c];
-    int unk378;
-    char pad37c[8];
-    int unk384;
-} UnkStruct;
-
-typedef struct Unk021c0ef4 Unk021c0ef4;
-
-extern Unk021c0ef4 data_ov005_021c0ef4;
-extern int func_ov005_021bf4cc(UnkStruct *self);
-extern int func_0201f454(UnkStruct *self);
+extern Ov005_021c0ef4 data_ov005_021c0ef4;
+extern int func_ov005_021bf4cc(Ov005_021bf1e8 *self);
+extern int func_0201f454(Ov005_021bf1e8 *self);
 extern int func_0201edf0(Script *script);
-extern int func_ov005_021bf3d8(UnkStruct *self);
-extern int func_ov005_021bf1e8(UnkStruct *self);
-extern int func_ov005_021bfd54(Unk021c0ef4 *self, int arg1, int arg2);
+extern int func_ov005_021bf3d8(Ov005_021bf1e8 *self);
+extern int func_ov005_021bf1e8(Ov005_021bf1e8 *self);
+extern int func_ov005_021bfd54(Ov005_021c0ef4 *self, int arg1, int arg2);
 extern int func_020202fc(int, int);
 
-int func_ov005_021bf6ec(UnkStruct *self) {
+int func_ov005_021bf6ec(Ov005_021bf1e8 *self) {
     switch (self->unk4) {
     case 0:
         if (self->unk8 == 3) {

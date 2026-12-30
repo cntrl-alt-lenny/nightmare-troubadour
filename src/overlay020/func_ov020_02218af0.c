@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -24,16 +22,8 @@ typedef struct {
     UnkCard unk158[(0x7cc - 0x158) / 4];
 } UnkPlayer;
 
-typedef struct {
-    u8 pad0[0x59c];
-    u32 unk59c;
-    int unk5a0;
-    u8 pad5a4[0xc];
-    int unk5b0[1];
-} UnkState;
-
 extern UnkPlayer data_ov020_0228104c[];
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_ov020_021c2c04(int player, int slot);
 extern int Ov020_IsCardProhibited(int cardId, int copy);
@@ -75,16 +65,16 @@ int func_ov020_02218af0(int player, int area, int index) {
         if (slot <= 4 && ((func_ov020_021ca8b8(player, slot)->unk14 >> 5) & 1) != 0) {
             return 0;
         }
-        if (data_ov020_02280274.unk5a0 != 0) {
+        if (data_ov020_02280274.unk5A0 != 0) {
             return 0;
         }
     }
-    for (i = 0; i < data_ov020_02280274.unk59c; i++) {
-        if (copy == data_ov020_02280274.unk5b0[i]) {
+    for (i = 0; i < data_ov020_02280274.unk59C; i++) {
+        if (copy == data_ov020_02280274.unk5B0[i]) {
             return 0;
         }
     }
-    if (Ov020_FindFreeMonsterZone(player) < 0 && data_ov020_02280274.unk59c == 0) {
+    if (Ov020_FindFreeMonsterZone(player) < 0 && data_ov020_02280274.unk59C == 0) {
         if (slot > 4) {
             return 0;
         }

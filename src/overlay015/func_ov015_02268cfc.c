@@ -1,12 +1,7 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov015_shared.h"
+#include "game/scene2d.h"
 
 #define REG_BG1OFS (*(volatile u32 *)0x04000014)
-
-typedef struct {
-    char pad0[0x34];
-} TextState;
 
 typedef struct {
     u8 x;
@@ -17,27 +12,13 @@ typedef struct {
     BytePair unk0[3];
 } BytePairs;
 
-typedef struct {
-    char pad0[0xb5c];
-    TextState unkb5c;
-    TextState unkb90;
-} Ov015Work;
-
 extern BytePairs data_ov015_0226a108;
 extern BytePairs data_ov015_0226a100;
 extern TextState data_ov015_0226c550[];
-extern Ov015Work data_ov015_0226ba90;
-
-extern void *Vram_GetSubBg0TileBase(void);
-extern unsigned short *G2S_GetBG0ScrPtr(void);
-extern void *G2_GetBG1CharPtr(void);
-extern void *G2_GetBG1ScrPtr(void);
-extern void Text_InitArea(TextState *text, int width, int height);
-extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
-extern void Text_SetSpacing(TextState *text, int advance, int lineHeight);
+extern Ov015_0226ba90 data_ov015_0226ba90;
 
 void func_ov015_02268cfc(void) {
-    Ov015Work *work = &data_ov015_0226ba90;
+    Ov015_0226ba90 *work = &data_ov015_0226ba90;
     int offset = 0x20;
     TextState *area = data_ov015_0226c550;
     BytePairs sizes = data_ov015_0226a108;

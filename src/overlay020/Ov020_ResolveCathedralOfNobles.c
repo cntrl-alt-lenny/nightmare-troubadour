@@ -1,25 +1,14 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_card_word.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
     u16 player : 1;
     u16 slot : 5;
     u16 unk2_6 : 10;
-} Ov020Effect;
+} Ov020EffectView;
 
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} Ov020CardWord;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int resolveResult;
-} UnkState;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
@@ -30,7 +19,7 @@ extern Ov020CardWord *Ov020_GetChosenListCard(void);
 extern void func_ov020_022410f8(int player, Ov020CardWord *card, int arg2, u32 arg3);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveCathedralOfNobles(Ov020Effect *effect) {
+int Ov020_ResolveCathedralOfNobles(Ov020EffectView *effect) {
     switch (data_ov020_02280274.resolveResult) {
     case 0x80:
         if (Ov020_CountFreeMonsterZones(effect->player) == 0) {

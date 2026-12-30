@@ -1,10 +1,6 @@
-typedef struct {
-    unsigned int unk0_0 : 1;
-    unsigned int unk0_1 : 8;
-    unsigned int unk0_9 : 23;
-} Flags;
+#include "game/ov000_shared.h"
 
-extern Flags data_ov000_0225d1ec;
+extern Ov000_0225d1ec data_ov000_0225d1ec;
 extern int func_ov000_021c3bd0(int *args, int arg1, int arg2, int arg3);
 extern void func_ov000_021c3e64(int count);
 

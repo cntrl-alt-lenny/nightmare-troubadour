@@ -1,5 +1,6 @@
+#include "game/ov000_object.h"
+
 extern unsigned int func_ov000_021bacec(int index);
-typedef struct Ov000Texture Ov000Texture;
 typedef void (*DrawText)(void *context, const char *text, char *tiles, int x, int y, int size);
 
 extern void func_02000db4(void *context, const char *text, char *tiles, int x, int y, int size);

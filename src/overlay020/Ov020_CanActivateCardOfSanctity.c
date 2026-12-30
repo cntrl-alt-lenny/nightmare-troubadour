@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -13,12 +11,7 @@ typedef struct {
     u16 unk4_0 : 5;
     u16 copy : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
-
-typedef struct {
-    u32 unk0;
-    u8 pad4[0x7c8];
-} Unk_Player;
+} Ov020EffectView;
 
 typedef struct {
     u32 unk0 : 13;
@@ -32,14 +25,14 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-extern Unk_Player data_ov020_0228105c[];
+extern Ov020PlayerCount data_ov020_0228105c[];
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int Ov020_CountHandExceptSource(Ov020Effect *effect, int player);
+extern int Ov020_CountHandExceptSource(Ov020EffectView *effect, int player);
 
-int Ov020_CanActivateCardOfSanctity(Ov020Effect *effect) {
+int Ov020_CanActivateCardOfSanctity(Ov020EffectView *effect) {
     int i;
 
-    if (data_ov020_0228105c[effect->player & 1].unk0 < 2) {
+    if (data_ov020_0228105c[effect->player & 1].count < 2) {
         return 0;
     }
     for (i = 0; i <= 10; i++) {

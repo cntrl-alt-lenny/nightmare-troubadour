@@ -1,21 +1,12 @@
 #include "game/ov000_object.h"
 #include "game/ov011_work.h"
+#include "game/ov011_shared.h"
 
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
-
-typedef struct {
-    u8 pad0[0xbfe];
-    u8 unkbfe;
-    u8 padbff;
-    u32 unkc00_0 : 16;
-    u32 unkc00_16 : 1;
-} Ov011_0227da00;
 
 extern Ov011_0227da00 data_ov011_0227da00;
 
 extern char *func_ov011_022662d0(void);
-extern void Ov000_FadeOut(int white, int frames);
-extern int Ov000_IsFadeOver(void);
 extern void func_ov011_0225e6a4(void);
 extern void func_ov011_022617d0(void);
 extern void func_ov011_022662f4(void);
@@ -39,9 +30,6 @@ extern int func_ov011_0226ad44(void);
 extern void func_ov011_0225f6d0(Ov011ObjectGroup *group);
 extern void func_ov011_0225f8e0(Ov000Object *objs);
 extern void func_ov000_021bb740(void);
-extern void SpriteList_Send(int);
-extern void SpriteList_Clear(int);
-extern void Ov000_UpdateScreens(void);
 
 int func_ov011_0225e500(void) {
     Ov011Work *work = &data_ov011_0226c2e4;

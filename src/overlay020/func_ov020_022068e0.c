@@ -1,12 +1,10 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
     u16 player : 1;
     u16 unk2_1 : 15;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -14,27 +12,16 @@ typedef struct {
 } UnkCard;
 
 typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-    int unk4a4;
-} UnkState;
-
-typedef struct {
-    u8 pad0[0xa34];
-    int selectedIndex;
-} Unk_0228204c;
-
-typedef struct {
     u8 pad0[0x158];
     UnkCard unk158[(0x7cc - 0x158) / 4];
 } UnkPlayer;
 
 extern int gOv020_PlayerTypes[];
-extern UnkState data_ov020_02280274;
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020_02280274 data_ov020_02280274;
+extern Ov020DuelView data_ov020_0228204c;
 extern UnkPlayer data_ov020_0228104c[];
 
-extern int func_ov020_0222b798(Ov020Effect *effect, Ov020Effect *previous);
+extern int func_ov020_0222b798(Ov020EffectView *effect, Ov020EffectView *previous);
 extern int func_ov020_021fbca4(int player, int slot, int index);
 extern void func_ov020_0224dcf4(int player, int id, int (*filter)(int player, int slot, int index));
 extern char *Card_GetAttributeName(int attribute);
@@ -44,10 +31,10 @@ extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
 extern int func_ov020_0222c4dc(void);
 extern void func_ov020_022410f8(int player, UnkCard *card, int arg2, u32 arg3);
 
-int func_ov020_022068e0(Ov020Effect *effect, Ov020Effect *previous) {
+int func_ov020_022068e0(Ov020EffectView *effect, Ov020EffectView *previous) {
     char text[0x100];
 
-    switch (data_ov020_02280274.unk4a0) {
+    switch (data_ov020_02280274.resolveResult) {
     case 0x80:
         if (func_ov020_0222b798(effect, previous) != 0) {
             if (gOv020_PlayerTypes[effect->player] == 1) {
@@ -64,11 +51,11 @@ int func_ov020_022068e0(Ov020Effect *effect, Ov020Effect *previous) {
         if (func_ov020_0222c4dc() == 0) {
             return 0x80;
         }
-        data_ov020_02280274.unk4a4 = data_ov020_0228204c.selectedIndex;
+        data_ov020_02280274.targetIndex = data_ov020_0228204c.selectedIndex;
         return 0x7e;
     case 0x7e:
         func_ov020_022410f8(effect->player,
-                &data_ov020_0228104c[effect->player & 1].unk158[data_ov020_02280274.unk4a4], 1, 0);
+                &data_ov020_0228104c[effect->player & 1].unk158[data_ov020_02280274.targetIndex], 1, 0);
         return 0;
     }
     return 0;

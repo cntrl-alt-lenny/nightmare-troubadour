@@ -1,14 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    u8 pad0[0x14];
-} Ov000Item;
-
-typedef struct {
-    u8 pad0[0xf00];
-    Ov000Item unkF00;
-} Ov015Work;
+#include "game/ov015_shared.h"
 
 extern Ov015Work data_ov015_0226a4a8;
 extern Ov000Item data_ov015_0226b358[];

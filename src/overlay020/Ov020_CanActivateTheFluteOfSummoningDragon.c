@@ -1,21 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 unk2_12 : 2;
-    u16 swapPlayer : 1;
-    u16 unk2_15 : 1;
-    u16 unk4_0 : 5;
-    u16 copy : 8;
-    u16 unk4_13 : 3;
-    u16 unk6;
-    u32 unk8[4];
-} Ov020Effect;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u32 id : 13;

@@ -1,19 +1,13 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov003_shared.h"
 
 typedef struct {
     int unk0[20];
 } FrameTable;
 
-typedef struct {
-    char pad0[0xd4];
-    int unkd4;
-} UnkStruct;
-
 extern const FrameTable data_ov003_021b9a1c;
 extern void *G2_GetBG2ScrPtr(void);
 
-int func_ov003_021b7460(UnkStruct *self, int visible) {
+int func_ov003_021b7460(Ov003_021b7460 *self, int visible) {
     FrameTable table = data_ov003_021b9a1c;
     int frame = table.unk0[(u32)(self->unkd4 / 4) % 20];
     u16 *dest = (u16 *)(G2_GetBG2ScrPtr() + 0x4f6);

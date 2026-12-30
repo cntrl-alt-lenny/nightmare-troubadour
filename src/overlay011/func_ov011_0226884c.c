@@ -1,4 +1,5 @@
 #include "game/ov000_object.h"
+#include "game/ov011_shared.h"
 
 typedef struct {
     u8 x;
@@ -17,22 +18,8 @@ typedef struct {
     UnkPosition unk0[3];
 } UnkStruct_0226bffc;
 
-typedef struct {
-    u8 pad0[0x32c];
-    int unk32c_0 : 9;
-    int unk32c_9 : 9;
-} UnkStruct_0227d6c8;
-
-typedef struct {
-    Ov000Object unk0;
-    Ov000Object unkdc[8];
-    Ov000Object unk7bc[4];
-    Ov000Object unkb2c[6];
-    Ov000Object unk1054[3];
-} UnkStruct_0227b6c8;
-
-extern UnkStruct_0227d6c8 data_ov011_0227d6c8;
-extern UnkStruct_0227b6c8 data_ov011_0227b6c8;
+extern Ov011_0227d6c8 data_ov011_0227d6c8;
+extern Ov011_0227b6c8 data_ov011_0227b6c8;
 extern const UnkStruct_0226c034 data_ov011_0226c034;
 extern const UnkStruct_0226c01c data_ov011_0226c01c;
 extern const UnkStruct_0226bffc data_ov011_0226bffc;
@@ -49,7 +36,7 @@ extern void func_ov000_021b9fdc(Ov000Object *obj);
 int func_ov011_0226884c(int arg0) {
     int x = data_ov011_0227d6c8.unk32c_0;
     int y = data_ov011_0227d6c8.unk32c_9;
-    UnkStruct_0227b6c8 *ptr = &data_ov011_0227b6c8;
+    Ov011_0227b6c8 *ptr = &data_ov011_0227b6c8;
 
     switch (arg0) {
     case 2: {

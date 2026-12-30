@@ -1,13 +1,4 @@
-typedef struct {
-    char pad0[0xc9ea];
-    short unkc9ea;
-    short unkc9ec;
-} Ov011_0226d06c;
-
-typedef struct {
-    char pad0[0xea];
-    short unkea;
-} Ov011_0227996c;
+#include "game/ov011_shared.h"
 
 extern char data_ov011_02279324[];
 extern Ov011_0226d06c data_ov011_0226d06c;

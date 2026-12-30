@@ -1,3 +1,5 @@
+#include "game/main_shared.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 
@@ -27,11 +29,6 @@ typedef struct {
     u16 unk9c;
     u16 unk9e;
 } Portrait;
-
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
 
 extern HeapInfo data_02096f64;
 

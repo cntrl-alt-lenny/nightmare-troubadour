@@ -1,4 +1,4 @@
-typedef unsigned short u16;
+#include "game/ov020_battle.h"
 
 typedef struct {
     u16 id;
@@ -8,20 +8,11 @@ typedef struct {
     u16 category : 2;
     u16 swapPlayer : 1;
     u16 startOK : 1;
-} Ov020Effect;
+} Ov020EffectView;
 
-typedef struct {
-    int player;
-    int other;
-    int pad8[5];
-    int slot;
-    int otherSlot;
-} Ov020Battle;
-
-extern Ov020Battle gOv020_Battle;
 extern int func_ov020_021c0274(int player, int slot);
 
-int func_ov020_021f0450(Ov020Effect *effect) {
+int func_ov020_021f0450(Ov020EffectView *effect) {
     if (effect->event != 0x12 && effect->event != 0x13) {
         return 0;
     }

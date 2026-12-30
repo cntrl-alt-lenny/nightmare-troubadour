@@ -1,16 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov000_shared.h"
 
-typedef struct {
-    u8 pad0[0x9c];
-    int unk9c;
-    u8 pada0[0x8c];
-    u32 unk12c_0 : 2;
-    u32 unk12c_2 : 8;
-    u32 unk12c_10 : 22;
-} Story;
-
-extern Story data_ov000_0225cf5c;
+extern Ov000_0225cf5c data_ov000_0225cf5c;
 extern void func_ov000_021c0f28(void);
 extern void func_ov000_021c0edc(void);
 extern void func_ov000_021c10fc(u32 open);

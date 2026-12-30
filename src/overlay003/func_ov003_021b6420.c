@@ -1,18 +1,15 @@
+#include "game/main_shared.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
 
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-} Unk02094c60;
-
 extern char data_ov003_021ba710[];
 extern char data_ov003_021bb224[];
 extern u32 data_02067c84;
 extern u32 data_02093e54;
-extern Unk02094c60 data_02094c60;
+extern Main_02094c60 data_02094c60;
 extern int func_ov003_021b6e88(void *self);
 extern int func_ov003_021b7c5c(void *self);
 extern int ScriptPlayer_Update(void);

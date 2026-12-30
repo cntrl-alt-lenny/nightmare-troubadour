@@ -1,4 +1,5 @@
-typedef unsigned int u32;
+#include "game/library_objects.h"
+#include "game/ov000_shared.h"
 
 typedef struct {
     int x, y, z;
@@ -6,46 +7,32 @@ typedef struct {
 
 typedef struct {
     int unk0;
-    u32 unk4_0 : 1;
-    u32 unk4_1 : 2;
-    u32 unk4_3 : 1;
-    int unk8;
-} Unk021b8cec;
-
-typedef struct {
-    int unk0;
     int unk4;
-} Ov000Obj;
+} Ov000ObjView;
 
 typedef struct {
     int unk0;
     char pad4[8];
-    Unk021b8cec *unkC;
+    Ov000Unk *unkC;
     char pad10[4];
-    Unk021b8cec *unk14;
+    Ov000Unk *unk14;
     char pad18[4];
-    Ov000Obj unk1C;
+    Ov000ObjView unk1C;
 } Unk_0225f8ec;
-
-typedef struct {
-    char pad0[0xfc];
-    unsigned unkFC;
-} State;
 
 extern const Vec data_ov019_0225fdfc;
 extern const Vec data_ov019_0225fe14;
-extern State gG3dGlobal;
+extern G3dGlobal gG3dGlobal;
 extern int gG3dGlobal_ModelRotation[];
 
-extern void func_ov000_021b8c98(Unk021b8cec *obj, unsigned int value);
-extern void func_ov000_021b8c80(Unk021b8cec *obj, u32 value);
-extern void func_ov000_021b8cec(Unk021b8cec *obj);
+extern void func_ov000_021b8c98(Ov000Unk *obj, unsigned int value);
+extern void func_ov000_021b8c80(Ov000Unk *obj, u32 value);
+extern void func_ov000_021b8cec(Ov000Unk *obj);
 extern void MTX_Identity33_(int *);
-extern void MI_Copy36B(int *, int *);
 extern void func_02037754(Vec *);
 extern void func_0203777c(Vec *);
 extern void NNS_G3dGlbFlushP(void);
-extern void func_0203a024(Ov000Obj *obj);
+extern void func_0203a024(Ov000ObjView *obj);
 
 void func_ov019_0225f8ec(Unk_0225f8ec *arg0, int unused2, int unused3, int unused4)
 {
@@ -65,7 +52,7 @@ void func_ov019_0225f8ec(Unk_0225f8ec *arg0, int unused2, int unused3, int unuse
 
         MTX_Identity33_(rotation);
         MI_Copy36B(rotation, gG3dGlobal_ModelRotation);
-        gG3dGlobal.unkFC &= ~0xa4;
+        gG3dGlobal.flags &= ~0xa4;
         func_02037754(&scale);
         func_0203777c(&pos);
         NNS_G3dGlbFlushP();

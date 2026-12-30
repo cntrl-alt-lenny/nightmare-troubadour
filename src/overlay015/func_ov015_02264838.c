@@ -1,10 +1,5 @@
-typedef unsigned char u8;
+#include "game/ov015_entry.h"
 
-typedef struct {
-    u8 pad0[0x20];
-    u8 unk20;
-} Ov015Object;
-
-u8 func_ov015_02264838(Ov015Object *obj) {
+u8 func_ov015_02264838(Ov015Entry *obj) {
     return obj->unk20;
 }

@@ -1,13 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-} Ov020Effect;
+#include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -22,23 +14,9 @@ typedef struct {
     Unk_Card hand[(0x7cc - 0x158) / 4];
 } UnkPlayer;
 
-typedef struct {
-    u8 pad0[0x4ac];
-    int startState;
-} UnkState;
-
-typedef struct {
-    u8 pad0[0xa04];
-    int dialogResult;
-    u8 padA08[0xa2c - 0xa08];
-    int selectedPlayer;
-    int selectedArea;
-    int selectedIndex;
-} Unk_0228204c;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern int gOv020_PlayerTypes[];
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 extern UnkPlayer data_ov020_0228104c[];
 
 extern int Ov020_CountFaceUpCardsOf(int player, int id);

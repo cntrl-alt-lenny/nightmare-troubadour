@@ -1,18 +1,8 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} UnkCard;
+#include "game/ov020_shared.h"
 
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 
-void func_ov020_021d4874(int player, UnkCard *card, int opposing) {
+void func_ov020_021d4874(int player, Ov020_021bd4e8 *card, int opposing) {
     int flags = (opposing != 0) ? 1 : 0;
     int playerBit = (player != 0) ? 0x8000 : 0;
 

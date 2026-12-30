@@ -1,19 +1,9 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov000_shared.h"
 
-typedef struct {
-    u32 unk0_0 : 4;
-    u32 unk0_4 : 3;
-    u32 unk0_7 : 16;
-    u32 unk0_23 : 9;
-    u8 unk4[4];
-    int unk8;
-} Entry;
-
-extern Entry *func_ov000_021be924(int index);
+extern Ov000_021be924 *func_ov000_021be924(int index);
 
 void func_ov000_021be8c4(int index) {
-    Entry *entry = func_ov000_021be924(index);
+    Ov000_021be924 *entry = func_ov000_021be924(index);
     int i;
 
     entry->unk0_4 = 0;

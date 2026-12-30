@@ -1,11 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    u8 pad0[0x450];
-    int unk450;
-    int unk454;
-} Ov015State;
+#include "game/ov000_shared.h"
 
 typedef struct {
     void *unk0;

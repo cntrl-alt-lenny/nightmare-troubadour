@@ -1,26 +1,18 @@
-typedef struct Unk021bcea4 {
-    int unk0;
-    int unk4;
-    int unk8;
-    char padC[0x1c];
-    int unk28;
-    int unk2C;
-} Unk021bcea4;
+#include "game/ov004_shared.h"
 
 struct SoundEntry;
 
-extern int Script_GetSharedValue(int index);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_020202fc(int index, int value);
-extern int func_ov004_021bccfc(Unk021bcea4 *self);
-extern int func_ov004_021bc80c(Unk021bcea4 *self);
-extern int func_ov004_021bbe64(Unk021bcea4 *self);
-extern int func_ov004_021bc284(Unk021bcea4 *self);
-extern int func_ov004_021bc0e0(Unk021bcea4 *self);
-extern int func_ov004_021bba14(Unk021bcea4 *self);
-extern int func_ov004_021bbf90(Unk021bcea4 *self);
+extern int func_ov004_021bccfc(Ov004_021bb7d0 *self);
+extern int func_ov004_021bc80c(Ov004_021bb7d0 *self);
+extern int func_ov004_021bbe64(Ov004_021bb7d0 *self);
+extern int func_ov004_021bc284(Ov004_021bb7d0 *self);
+extern int func_ov004_021bc0e0(Ov004_021bb7d0 *self);
+extern int func_ov004_021bba14(Ov004_021bb7d0 *self);
+extern int func_ov004_021bbf90(Ov004_021bb7d0 *self);
 
-int func_ov004_021bcea4(Unk021bcea4 *self) {
+int func_ov004_021bcea4(Ov004_021bb7d0 *self) {
     int flags = Script_GetSharedValue(0);
     int linked;
 

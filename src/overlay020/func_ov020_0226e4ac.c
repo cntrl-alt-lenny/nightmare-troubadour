@@ -1,3 +1,5 @@
+#include "game/ov020_duel_info.h"
+
 typedef struct GraphicsLoadRequest {
     void *file;
     int unk4;
@@ -23,12 +25,6 @@ typedef struct {
     int turnPlayer;
 } Ov020StatusPanel;
 
-typedef struct {
-    int randomSeed;
-    int localPlayer;
-} Ov020DuelInfo;
-
-extern Ov020DuelInfo gOv020_DuelInfo;
 extern const char data_ov020_0227f4a8[];
 extern const char data_ov020_0227f4c4[];
 extern int OS_SPrintf(char *dst, const char *format, ...);

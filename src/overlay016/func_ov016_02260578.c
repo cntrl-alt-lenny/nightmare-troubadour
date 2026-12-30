@@ -1,22 +1,7 @@
+#include "game/main_shared.h"
+#include "game/ov016_shared.h"
+
 typedef unsigned int u32;
-
-typedef struct {
-    char pad0[4];
-    u32 unk4_0 : 3;
-    u32 unk4_3 : 29;
-    char pad8[0xc58];
-    u32 unkc60;
-} Struct_02096fa8;
-
-typedef struct {
-    char pad0[0x898];
-    int unk898_0 : 8;
-    u32 unk898_8 : 20;
-    u32 unk898_28 : 1;
-    u32 unk898_29 : 1;
-    u32 unk898_30 : 1;
-    u32 unk898_31 : 1;
-} Ov016Work;
 
 typedef struct {
     char pad0[0x3c];
@@ -26,7 +11,7 @@ typedef struct {
     char pad0[0xc];
 } Struct_02026c5c;
 
-extern Struct_02096fa8 data_02096fa8;
+extern Main_02096fa8 data_02096fa8;
 extern Ov016Work data_ov016_02269080;
 extern void func_02027eb8(Struct_02027eb8 *arg0);
 extern void func_02027d90(int arg0);
@@ -50,7 +35,7 @@ void func_ov016_02260578(void) {
     func_02027eb8(&unk14);
     func_02027d90(-1);
     func_02026c5c(&unk50);
-    func_02026b9c(data_02096fa8.unk4_0);
+    func_02026b9c(data_02096fa8.language);
     func_02019a50();
     for (i = 0; i < 20; i++) {
         int j;

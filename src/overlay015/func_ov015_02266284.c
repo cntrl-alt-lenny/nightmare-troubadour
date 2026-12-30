@@ -1,26 +1,14 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct GraphicsFile GraphicsFile;
-
-typedef struct {
-    GraphicsFile *file;
-    u16 width;
-    u16 height;
-    u32 unk8_0 : 1;
-    u32 unk8_1 : 1;
-} Struct_0226ba38;
+#include "game/graphics_file.h"
+#include "game/ov015_shared.h"
 
 typedef struct {
     u32 rows[8];
 } Tile;
 
-extern Struct_0226ba38 data_ov015_0226ba38;
-extern char *GraphicsFile_GetBackgroundTiles(GraphicsFile *file);
+extern Ov015_0226ba38 data_ov015_0226ba38;
 
 int func_ov015_02266284(int x, int y) {
-    Struct_0226ba38 *image = &data_ov015_0226ba38;
+    Ov015_0226ba38 *image = &data_ov015_0226ba38;
 
     if (image->unk8_1) {
         u8 *pixels = (u8 *)GraphicsFile_GetBackgroundTiles(image->file);

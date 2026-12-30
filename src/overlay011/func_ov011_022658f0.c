@@ -1,21 +1,7 @@
 #include "game/ov000_object.h"
 #include "game/ov011_work.h"
-
-typedef struct {
-    u8 pad0[0xc30];
-    int unkc30;
-} UnkStruct_0227aa78;
-
-typedef struct {
-    u8 pad0[0x478];
-    Ov000Object unk478[10];
-    Ov000Object unkd10[2];
-} Ov011_02279a78;
-
-typedef struct {
-    u32 unk0;
-    u32 unk4_0 : 3;
-} Struct_02096fa8;
+#include "game/main_shared.h"
+#include "game/ov011_shared.h"
 
 typedef struct {
     u8 x;
@@ -36,12 +22,12 @@ typedef struct {
     NumberLayout unk0[4];
 } NumberLayoutTable;
 
-extern UnkStruct_0227aa78 data_ov011_0227aa78;
+extern Ov011_0227aa78 data_ov011_0227aa78;
 extern Ov000Object data_ov011_02279b80[];
 extern const PositionTable data_ov011_0226bf28;
 extern Ov011_02279a78 data_ov011_02279a78;
 extern const NumberLayoutTable data_ov011_0226bf38;
-extern Struct_02096fa8 data_02096fa8;
+extern Main_02096fa8 data_02096fa8;
 
 extern u32 func_ov011_02263070(void);
 extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
@@ -101,7 +87,7 @@ int func_ov011_022658f0(void) {
         }
         func_ov011_02263d24(objs, 6, value, 0x10000, 0x79000, 4, 1, 0);
         func_ov011_0225f2c4(&objs[1], 0, 0x2f, 0);
-        if (data_02096fa8.unk4_0 >= 3) {
+        if (data_02096fa8.language >= 3) {
             func_ov000_021bb654(&objs[1], 0xa000, 0x6e000);
         } else {
             func_ov000_021bb654(&objs[1], 0xb000, 0x6e000);

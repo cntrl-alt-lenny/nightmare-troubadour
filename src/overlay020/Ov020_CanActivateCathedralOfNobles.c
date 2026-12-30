@@ -1,9 +1,4 @@
-typedef unsigned short u16;
-
-typedef struct {
-    u16 card;
-    u16 player : 1;
-} Ov020Effect;
+#include "game/ov020_effect.h"
 
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountActiveCards(int id);

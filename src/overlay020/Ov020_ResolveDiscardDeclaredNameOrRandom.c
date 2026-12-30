@@ -1,16 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4;
-    u16 unk6;
-    u16 targets[4];
-} Ov020Effect;
+#include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -32,12 +21,7 @@ typedef struct {
     u8 pad4[0x7c8];
 } UnkCount;
 
-typedef struct {
-    u8 pad0[0x4a0];
-    int resolveResult;
-} UnkState;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern UnkPlayer data_ov020_0228104c[];
 extern UnkCount data_ov020_02281058[];
 extern int Ov020_RunCanActivateTest(Ov020Effect *effect, Ov020Effect *context);

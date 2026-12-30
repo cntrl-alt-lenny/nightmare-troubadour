@@ -1,17 +1,12 @@
-typedef struct Node {
-    int (*unk0)(void *);
-    void *unk4;
-    struct Node *unk8;
-    struct Node *unkC;
-} Node;
+#include "game/ov000_shared.h"
 
-extern Node *data_ov000_0225a844;
-extern int func_ov000_021ba73c(Node *node);
+extern Ov000_0225a844 *data_ov000_0225a844;
+extern int func_ov000_021ba73c(Ov000_0225a844 *node);
 
 void func_ov000_021ba600(void)
 {
-    Node *node = data_ov000_0225a844;
-    Node *next;
+    Ov000_0225a844 *node = data_ov000_0225a844;
+    Ov000_0225a844 *next;
 
     while (node != 0) {
         if (node->unk0(node->unk4) != 0) {

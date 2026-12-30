@@ -1,4 +1,6 @@
-typedef unsigned short u16;
+#include "game/ov020_board.h"
+#include "game/ov020_shared.h"
+#include "game/ov020_status.h"
 
 typedef struct {
     u16 player : 1;
@@ -6,26 +8,11 @@ typedef struct {
     u16 index : 8;
     u16 faceUp : 1;
     u16 battlePosition : 1;
-} Ov020BoardLocation;
+} Ov020BoardLocationView;
 
 typedef struct {
     int x, y, z;
 } Ov020EffectPoint;
-
-typedef struct {
-    int script;
-    int effectId;
-} Ov020SpriteEffect;
-
-typedef struct {
-    int unk0;
-    char pad4[0x24];
-} Ov020Entry;
-
-typedef struct {
-    char pad0[0x34];
-    Ov020Entry entries[8];
-} Ov020Entries;
 
 typedef struct {
     Ov020Entries view;
@@ -37,24 +24,19 @@ typedef struct {
     int cardId;
     int step;
     int timer;
-    Ov020BoardLocation selected;
+    Ov020BoardLocationView selected;
     char padBD2[0xbe4 - 0xbd2];
     Ov020EffectPoint position;
     char padBF0[0xc24 - 0xbf0];
     int recovery;
 } Ov020Animation;
 
-typedef struct {
-    int unk0;
-    int unk4;
-} Unk_02283560;
-
 struct SoundEntry;
 
 extern Ov020SpriteEffect data_ov020_02284280[16];
 extern const char data_ov020_0227f66c[];
 extern const char data_ov020_0227f658[];
-extern Unk_02283560 data_ov020_02283560;
+extern Ov020StatusPanel data_ov020_02283560;
 extern int sprintf(char *dst, const char *fmt, ...);
 extern int func_ov020_02272c94(Ov020Entries *view);
 extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *position, int arg4);
@@ -75,7 +57,7 @@ static inline int contains(Ov020SpriteEffect *p, int onBoard) {
 int func_ov020_022712b4(Ov020Animation *self) {
     switch (self->step) {
     case 0: {
-        Ov020BoardLocation selection = self->selected;
+        Ov020BoardLocationView selection = self->selected;
         Ov020SpriteEffect *array = data_ov020_02284280;
         int onBoard = selection.area < 16 ? 1 : 0;
         int flags = selection.area == 14 ? 1 : 0;
@@ -84,13 +66,13 @@ int func_ov020_022712b4(Ov020Animation *self) {
         sprintf(self->paths[0], data_ov020_0227f66c, self->cardId);
         sprintf(self->paths[1], data_ov020_0227f658);
         Sound_PlayEffect(0x41, -1, 0, 1);
-        data_ov020_02283560.unk4 = 0;
+        data_ov020_02283560.visible = 0;
         self->step = 1;
         self->timer = 0;
         break;
     }
     case 1: {
-        Ov020BoardLocation selection = self->selected;
+        Ov020BoardLocationView selection = self->selected;
         Ov020SpriteEffect *array = data_ov020_02284280;
         int onBoard = selection.area < 16 ? 1 : 0;
 
@@ -103,7 +85,7 @@ int func_ov020_022712b4(Ov020Animation *self) {
         break;
     }
     case 2:
-        data_ov020_02283560.unk4 = 1;
+        data_ov020_02283560.visible = 1;
         self->recovery = 12;
         self->mode = 0;
         return 0;

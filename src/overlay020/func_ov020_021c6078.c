@@ -1,13 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 unk0;
-    u16 unk2 : 4;
-    u16 unk2_4 : 12;
-    u16 unk4;
-    u16 unk6;
-} Ov020Node;
+#include "game/ov020_duel.h"
 
 typedef struct {
     int unk0;

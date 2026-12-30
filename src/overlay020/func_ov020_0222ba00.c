@@ -1,4 +1,4 @@
-typedef struct Ov020Effect Ov020Effect;
+#include "game/ov020_effect.h"
 
 typedef int (*Ov020SlotTest)(Ov020Effect *effect, int player, int slot);
 

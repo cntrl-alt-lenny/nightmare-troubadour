@@ -1,21 +1,12 @@
-typedef struct Script Script;
+#include "game/ov005_shared.h"
+#include "game/script_player.h"
 
-typedef struct {
-    Script *script;
-    char pad4[0x1c];
-    int unk20;
-    char pad24[0x48];
-    int unk6c;
-} UnkStruct;
+extern int func_ov005_021bfbec(Ov005_021c0ef4 *self);
+extern int func_ov005_021bfae4(Ov005_021c0ef4 *self);
+extern int func_ov005_021bf8ac(Ov005_021c0ef4 *self);
+extern int func_ov005_021bf9ac(Ov005_021c0ef4 *self, int arg1);
 
-extern int func_ov005_021bfbec(UnkStruct *self);
-extern int func_ov005_021bfae4(UnkStruct *self);
-extern int func_ov005_021bf8ac(UnkStruct *self);
-extern int func_ov005_021bf9ac(UnkStruct *self, int arg1);
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
-
-int func_ov005_021bfd54(UnkStruct *self, int arg1, int arg2) {
+int func_ov005_021bfd54(Ov005_021c0ef4 *self, int arg1, int arg2) {
     void *object;
 
     if (self->unk20 != arg1 || arg2 != 0) {

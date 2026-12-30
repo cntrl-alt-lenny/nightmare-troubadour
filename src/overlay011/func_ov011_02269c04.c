@@ -1,37 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u8 pad0[0xd0];
-    u32 unkD0 : 8;
-    u32 unkD1 : 8;
-    u32 unkD2_0 : 1;
-    u32 unkD2_1 : 1;
-    u32 unkD2_2 : 1;
-    u32 unkD2_3 : 1;
-    u8 padD4[8];
-} Obj;
-
-typedef struct {
-    Obj unk0[4];
-    u32 unk370_0 : 1;
-    u32 unk370_1 : 4;
-    u32 unk370_5 : 4;
-    u32 unk370_9 : 12;
-    u32 unk370_21 : 4;
-    u32 unk370_25 : 7;
-    int unk374;
-    int unk378;
-    int unk37c;
-    int unk380;
-} UnkStruct_0227d0cc;
-
-typedef struct {
-    u8 pad0[0x44];
-    u16 unk44;
-    u16 unk46;
-} Unk02094c60;
+#include "game/main_shared.h"
+#include "game/ov000_object.h"
+#include "game/ov011_shared.h"
 
 typedef struct {
     u8 row;
@@ -52,18 +21,15 @@ typedef struct {
 struct SoundEntry;
 
 extern const CursorTable data_ov011_0226c0dc;
-extern Unk02094c60 data_02094c60;
+extern Main_02094c60 data_02094c60;
 
-extern int Ov000_IsFadeOver(void);
-extern unsigned int Touch_IsHeld(void);
 extern int func_02006590(void);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern void func_ov011_0226a278(UnkStruct_0227d0cc *self);
+extern void func_ov011_0226a278(Ov011_0226a278 *self);
 extern void func_ov011_02268360(void);
 extern void func_ov011_02267758(void);
-extern void func_ov011_0226a060(Obj *objs, int x, int y, int stepX, int stepY);
+extern void func_ov011_0226a060(Ov000Object *objs, int x, int y, int stepX, int stepY);
 
-void func_ov011_02269c04(UnkStruct_0227d0cc *self) {
+void func_ov011_02269c04(Ov011_0226a278 *self) {
     CursorTable table = data_ov011_0226c0dc;
 
     if (!Ov000_IsFadeOver()) {

@@ -1,19 +1,9 @@
-typedef struct {
-    char pad0[0x64];
-    int unk64;
-    char pad68[4];
-    int unk6C;
-    char pad70[0x14];
-    int unk84;
-    int unk88;
-    int unk8C;
-    int unk90;
-} UnkStruct;
+#include "game/ov003_shared.h"
 
-extern int func_ov003_021b7718(UnkStruct *self);
-extern int func_ov003_021b7460(UnkStruct *self, int);
+extern int func_ov003_021b7718(Ov003_021b7460 *self);
+extern int func_ov003_021b7460(Ov003_021b7460 *self, int);
 
-int func_ov003_021b7c10(UnkStruct *self) {
+int func_ov003_021b7c10(Ov003_021b7460 *self) {
     if (self->unk84 > self->unk88) {
         func_ov003_021b7718(self);
     }

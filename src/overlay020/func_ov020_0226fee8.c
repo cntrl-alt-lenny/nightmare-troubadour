@@ -1,3 +1,6 @@
+#include "game/ov020_board.h"
+#include "game/ov020_status.h"
+
 enum { PATH_SIZE = 0x28 };
 
 typedef struct {
@@ -15,19 +18,9 @@ typedef struct {
     int recovery;
 } Ov020Animation;
 
-typedef struct {
-    int unk0;
-    int unk4;
-} Unk_02283560;
-
-typedef struct {
-    int script;
-    int effectId;
-} Ov020SpriteEffect;
-
 struct SoundEntry;
 
-extern Unk_02283560 data_ov020_02283560;
+extern Ov020StatusPanel data_ov020_02283560;
 extern Ov020SpriteEffect data_ov020_02284280[16];
 extern const char data_ov020_0227f66c[];
 extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, void *a, int b);
@@ -59,7 +52,7 @@ static inline int IsEffectActive(Ov020SpriteEffect *effect, int effectId) {
 int func_ov020_0226fee8(Ov020Animation *self) {
     switch (self->step) {
     case 0:
-        data_ov020_02283560.unk4 = 0;
+        data_ov020_02283560.visible = 0;
         self->step = 1;
         self->timer = 0;
         break;
@@ -103,7 +96,7 @@ int func_ov020_0226fee8(Ov020Animation *self) {
         }
         break;
     case 4:
-        data_ov020_02283560.unk4 = 1;
+        data_ov020_02283560.visible = 1;
         self->recovery = 0xc;
         self->mode = 0;
         return 0;

@@ -1,17 +1,4 @@
-typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0x9ec];
-    u32 unk9ec_0 : 16;
-    u32 unk9ec_16 : 4;
-    u32 unk9ec_20 : 12;
-} Ov011_0227906c;
-
-typedef struct {
-    char pad0[0xc9ea];
-    short unkc9ea;
-    short unkc9ec;
-} Ov011_0226d06c;
+#include "game/ov011_shared.h"
 
 extern char data_ov011_02279324[];
 extern Ov011_0226d06c data_ov011_0226d06c;

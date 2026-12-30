@@ -1,10 +1,5 @@
 #include "game/ov015_entry.h"
-
-typedef struct {
-    u8 pad0[0x490];
-    u8 unk490;
-    u8 unk491;
-} Ov015State;
+#include "game/ov000_shared.h"
 
 extern Ov015State data_ov015_0226b4a8;
 

@@ -1,4 +1,5 @@
 #include "game/ov000_object.h"
+#include "game/ov011_shared.h"
 
 typedef struct {
     Ov000Object unk0;
@@ -7,20 +8,10 @@ typedef struct {
     u32 unke0_1 : 31;
 } Ov011_0227e0ac;
 
-typedef struct {
-    u8 pad0[0xc00];
-    u32 unkc00_0 : 8;
-    u32 unkc00_8 : 8;
-    u32 unkc00_16 : 1;
-    u32 unkc00_17 : 4;
-} Ov011_0227da00;
-
 extern Ov011_0227e0ac data_ov011_0227e0ac[5];
 extern Ov011_0227da00 data_ov011_0227da00;
 
-extern char *GameText_Get(int id);
 extern unsigned int func_ov000_021bacec(int index);
-typedef struct TextState TextState;
 typedef void (*TextDrawFunc)(TextState *text, const char *string, char *tiles, int x, int y, int size);
 
 extern void func_020011ec(TextState *text, const char *string, char *tiles, int x, int y, int size);

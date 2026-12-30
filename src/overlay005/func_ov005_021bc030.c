@@ -1,12 +1,6 @@
-typedef unsigned int u32;
+#include "game/main_shared.h"
 
-typedef struct {
-    char pad0[0x5fc];
-    int unk5fc;
-    char pad600[0x604];
-    u32 unkc04[20];
-    u32 unkc54;
-} Struct_02096fa8;
+typedef unsigned int u32;
 
 typedef struct {
     char pad0[0xb4];
@@ -18,7 +12,7 @@ typedef struct {
     int unk1d0;
 } UnkStruct;
 
-extern Struct_02096fa8 data_02096fa8;
+extern Main_02096fa8 data_02096fa8;
 extern u32 data_02097b0c[];
 extern int func_020274c8(int arg0);
 extern void func_02027538(int arg0, int arg1);

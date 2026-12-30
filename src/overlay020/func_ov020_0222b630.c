@@ -1,4 +1,4 @@
-typedef struct Ov020Effect Ov020Effect;
+#include "game/ov020_effect.h"
 
 typedef struct {
     unsigned int card;

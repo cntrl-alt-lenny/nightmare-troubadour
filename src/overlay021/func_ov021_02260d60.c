@@ -1,3 +1,5 @@
+#include "game/main_shared.h"
+
 typedef int BOOL;
 typedef unsigned short u16;
 
@@ -18,18 +20,12 @@ typedef struct {
     int unkC10;
 } SharedState;
 
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-    u16 unk46;
-} Unk02094c60;
-
 struct SoundEntry;
 
 extern SharedState gSharedState;
 extern int data_02094d74[];
 extern Unk_ov021_022622e0 data_ov021_022622e0;
-extern Unk02094c60 data_02094c60;
+extern Main_02094c60 data_02094c60;
 
 extern BOOL Wireless_IsParent(void);
 extern unsigned int Touch_IsHeld(void);

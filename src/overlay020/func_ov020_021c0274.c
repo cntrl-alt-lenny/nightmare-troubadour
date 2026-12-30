@@ -1,5 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -10,12 +9,7 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-typedef struct {
-    u8 pad0[0x4bc];
-    int unk4BC;
-} UnkState;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_CountActiveCards(int id);
 extern int func_ov020_021c6c50(int player, int slot);
@@ -27,7 +21,7 @@ int func_ov020_021c0274(int player, int slot) {
     if (func_ov020_021ca8b8(player, slot)->unkC == 0) {
         return 1;
     }
-    if (data_ov020_02280274.unk4BC != 0) {
+    if (data_ov020_02280274.unk4bc != 0) {
         return 1;
     }
     if (slot <= 4) {

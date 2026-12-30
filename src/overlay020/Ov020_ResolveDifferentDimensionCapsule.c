@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -12,7 +10,7 @@ typedef struct {
     u16 unk4_4 : 1;
     u16 copy : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 unk0 : 13;
@@ -30,12 +28,7 @@ typedef struct {
     u32 pad10;
 } Unk_021ca8b8;
 
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-} UnkState;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_021b9ef0(int player, int mode, int card, int filter);
@@ -45,10 +38,10 @@ extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveDifferentDimensionCapsule(Ov020Effect *effect) {
+int Ov020_ResolveDifferentDimensionCapsule(Ov020EffectView *effect) {
     int copy;
 
-    switch (data_ov020_02280274.unk4a0) {
+    switch (data_ov020_02280274.resolveResult) {
     case 0x80:
         if (Ov020_CountListableCards(effect->player, effect->id, 0) == 0) {
             effect->unk4_3 = 1;

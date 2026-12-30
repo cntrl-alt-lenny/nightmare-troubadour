@@ -1,4 +1,5 @@
-typedef struct Script Script;
+#include "game/ov003_shared.h"
+
 struct SoundEntry;
 
 typedef struct {
@@ -23,24 +24,13 @@ typedef struct {
     int unk2B4;
 } Struct_ov010_021bfc3c;
 
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-    int unk14;
-    int unk18;
-} UnkStruct_021b8df4;
+extern Ov003_021b8e4c data_ov003_021bb378;
 
-extern UnkStruct_021b8df4 data_ov003_021bb378;
-
-extern int Script_GetSharedValue(int index);
 extern int func_020202fc(int index, int value);
 extern int func_020274a4(int id);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern int func_ov003_021b8e4c(UnkStruct_021b8df4 *self);
-extern int func_ov003_021b8f04(UnkStruct_021b8df4 *self);
+extern int func_ov003_021b8e4c(Ov003_021b8e4c *self);
+extern int func_ov003_021b8f04(Ov003_021b8e4c *self);
 extern int func_ov010_021bc00c(Struct_ov010_021bfc3c *self, int arg1);
 extern int func_ov010_021bc0f0(Struct_ov010_021bfc3c *self);
 extern int func_ov010_021bc238(Struct_ov010_021bfc3c *self);

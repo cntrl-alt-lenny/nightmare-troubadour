@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -21,20 +19,15 @@ typedef union {
 } UnkEvent;
 
 typedef struct {
-    u32 unk0;
-    u8 pad4[0x7c8];
-} UnkCount;
-
-typedef struct {
     u8 pad0[0x10];
     u32 unk10;
     u8 pad14[0x298 - 0x14];
     Unk_Card unk298[(0x7cc - 0x298) / 4];
 } UnkPlayer;
 
-extern UnkCount data_ov020_0228105c[];
+extern Ov020PlayerCount data_ov020_0228105c[];
 extern UnkPlayer data_ov020_0228104c[];
-extern UnkCount data_ov020_02281058[];
+extern Ov020PlayerCount data_ov020_02281058[];
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void func_ov020_021daea0(int player, int copy);
 extern int func_ov020_021e04ec(u32 packed, int copy, int value);
@@ -43,13 +36,13 @@ extern void func_ov020_02220e5c(int event, u32 details);
 int func_ov020_021d46c0(int player, Unk_Card *card) {
     UnkEvent event;
     int copy = card->player + (card->index << 1);
-    u32 count = data_ov020_0228105c[player & 1].unk0;
+    u32 count = data_ov020_0228105c[player & 1].count;
     u32 i;
 
     for (i = 0; i < count; i++) {
         if (copy == data_ov020_0228104c[player & 1].unk298[i].player +
                 (data_ov020_0228104c[player & 1].unk298[i].index << 1)) {
-            u32 handCount = data_ov020_02281058[player & 1].unk0;
+            u32 handCount = data_ov020_02281058[player & 1].count;
 
             event.bits.player = player;
             event.bits.unk0_9 = 1;

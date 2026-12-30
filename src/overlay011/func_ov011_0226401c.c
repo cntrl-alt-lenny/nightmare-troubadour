@@ -1,20 +1,5 @@
 #include "game/ov000_object.h"
-
-typedef struct {
-    Ov000Object unk0[25];
-    int *unk157c;
-    Ov000Texture *unk1580;
-    u16 unk1584;
-    u16 unk1586;
-    u32 unk1588_0 : 16;
-    u32 unk1588_16 : 1;
-    u32 unk1588_17 : 15;
-} Obj;
-
-typedef struct {
-    char pad0[0xc9e0];
-    int unkc9e0;
-} Ov011_0226d06c;
+#include "game/ov011_shared.h"
 
 extern Ov011_0226d06c data_ov011_0226d06c;
 extern char *Card_GetName(int id);
@@ -31,7 +16,7 @@ extern void func_ov000_021bb5d8(Ov000Object *model, int value);
 extern void func_ov000_021bb6b4(Ov000Object *model, unsigned int value);
 extern void func_0203abf4(void *obj, int value);
 
-int func_ov011_0226401c(Obj *obj, int step)
+int func_ov011_0226401c(Ov011Row *obj, int step)
 {
     Ov011_0226d06c *work = &data_ov011_0226d06c;
     Ov000Object *model = &obj->unk0[1];

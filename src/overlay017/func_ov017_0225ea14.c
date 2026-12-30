@@ -1,54 +1,23 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u8 pad0[8];
-    u16 value;
-    u16 total;
-    u8 page;
-} Ov000Curve;
-
-typedef struct {
-    u8 pad0[0x12c];
-    u32 unk12c;
-    u8 pad130[0x344];
-    u32 unk474_0 : 1;
-    u32 unk474_1 : 16;
-    u32 unk474_17 : 15;
-    u8 pad478[3];
-    u8 unk47b;
-    u32 unk47c_0 : 8;
-    u32 unk47c_8 : 8;
-    u32 unk47c_16 : 1;
-    u32 unk47c_17 : 15;
-    u8 unk480;
-} Struct_ov017_02260770;
-
-typedef struct {
-    u8 pad0[0x44];
-    u16 unk44;
-    u16 unk46;
-} Unk02094c60;
+#include "game/main_shared.h"
+#include "game/ov000_shared.h"
+#include "game/ov017_shared.h"
 
 struct SoundEntry;
 
-extern Struct_ov017_02260770 data_ov017_02260770;
-extern Ov000Curve data_ov017_0226097c;
-extern Unk02094c60 data_02094c60;
+extern Ov017_02260770 data_ov017_02260770;
+extern Ov000_02279324 data_ov017_0226097c;
+extern Main_02094c60 data_02094c60;
 
-extern unsigned int Touch_IsHeld(void);
 extern int func_02006590(void);
-extern void func_ov000_021b6b8c(Ov000Curve *bar);
-extern void func_ov000_021b6ba0(Ov000Curve *bar);
-extern void func_ov000_021b6b54(Ov000Curve *bar);
-extern void func_ov000_021b6b34(Ov000Curve *bar);
+extern void func_ov000_021b6b8c(Ov000_02279324 *bar);
+extern void func_ov000_021b6ba0(Ov000_02279324 *bar);
+extern void func_ov000_021b6b54(Ov000_02279324 *bar);
+extern void func_ov000_021b6b34(Ov000_02279324 *bar);
 extern int func_ov000_021b6bc8(void *bar);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 void func_ov017_0225ea14(void) {
-    Struct_ov017_02260770 *state = &data_ov017_02260770;
-    Ov000Curve *bar = &data_ov017_0226097c;
+    Ov017_02260770 *state = &data_ov017_02260770;
+    Ov000_02279324 *bar = &data_ov017_0226097c;
     int row = state->unk47b;
 
     if (state->unk47c_8 == 0) {
@@ -105,7 +74,7 @@ void func_ov017_0225ea14(void) {
         }
     } else if (state->unk47c_16) {
         if (data_02094c60.unk44 & 0x300) {
-            state->unk12c |= 4;
+            state->unk12C |= 4;
         }
     }
 }

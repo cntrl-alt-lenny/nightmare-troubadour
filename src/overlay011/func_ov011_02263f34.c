@@ -1,4 +1,5 @@
 #include "game/ov000_object.h"
+#include "game/ov011_shared.h"
 
 typedef struct {
     Ov000Object unk0[25];
@@ -7,11 +8,6 @@ typedef struct {
     unsigned short unk1584;
     unsigned short unk1586;
 } Obj;
-
-typedef struct {
-    char pad0[0xc9e0];
-    int unkc9e0;
-} Ov011_0226d06c;
 
 extern Ov011_0226d06c data_ov011_0226d06c;
 extern int func_ov000_021bdad8(int id, int **out);

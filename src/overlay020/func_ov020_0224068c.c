@@ -1,16 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 player : 1;
-    u32 slot : 5;
-    u32 faceUp : 1;
-    u32 position : 2;
-    u32 card : 15;
-    u32 copy : 8;
-    u8 pad4[4];
-    u8 count;
-} Ov020Summon;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;

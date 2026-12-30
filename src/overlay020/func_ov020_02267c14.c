@@ -1,12 +1,4 @@
-typedef unsigned short u16;
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
+#include "game/ov020_board.h"
 
 typedef union {
     u16 raw;

@@ -1,29 +1,23 @@
-typedef unsigned int u32;
+#include "game/ov005_shared.h"
 
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
 
-typedef struct {
-    void *unk0;
-} UnkStruct;
-
 extern char data_ov005_021c087c[];
-extern UnkStruct data_ov005_021c0a94;
+extern Ov005_021c0a94 data_ov005_021c0a94;
 extern char data_ov005_021c0b60[];
 extern char data_ov005_021c0ef4[];
 extern u32 data_02067c84;
 extern u32 data_02093e54;
 
 extern int func_ov005_021bdb54(void *self);
-extern int func_ov005_021bf088(UnkStruct *self);
+extern int func_ov005_021bf088(Ov005_021c0a94 *self);
 extern int func_ov005_021bf6ec(void *self);
 extern int func_ov005_021bfe3c(void *self);
-extern int ScriptPlayer_Update(void);
 extern void func_0200b2dc(void);
 extern int func_ov005_021bdb4c(void *self);
 extern int func_ov005_021bf080(void *self);
 extern int func_ov005_021bf6e4(void *self);
 extern int func_ov005_021bfe0c(void *self);
-extern int ScriptPlayer_Draw(void);
 extern void func_0200aec4(void);
 
 int func_ov005_021bb3e0(void) {

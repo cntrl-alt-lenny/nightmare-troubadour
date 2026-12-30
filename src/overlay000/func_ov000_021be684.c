@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov000_shared.h"
 
 typedef struct {
     u32 id : 16;
@@ -8,14 +6,9 @@ typedef struct {
     u32 unk0_19 : 13;
 } Entry;
 
-typedef struct {
-    char pad0[0x26ac];
-    u8 unk26AC[8];
-} Unk_0225a858;
-
 typedef int (*CompareFunc)(const u16 *a, const u16 *b);
 
-extern Unk_0225a858 data_ov000_0225a858;
+extern Ov000_0225a858 data_ov000_0225a858;
 
 extern void func_ov000_021be808(int order, void *base, int count);
 extern int func_ov000_021be528(const u16 *a, const u16 *b);
@@ -30,7 +23,7 @@ extern int func_ov000_021be320(const u16 *a, const u16 *b);
 extern void DC_StoreRange(const void *start, u32 size);
 
 void func_ov000_021be684(int mode, Entry *entries, int count, int arg3) {
-    Unk_0225a858 *state = &data_ov000_0225a858;
+    Ov000_0225a858 *state = &data_ov000_0225a858;
     int kind = entries[0].unk0_16;
 
     if (count > 1) {

@@ -1,3 +1,5 @@
+#include "game/main_shared.h"
+
 typedef unsigned short u16;
 
 typedef struct {
@@ -23,16 +25,10 @@ typedef struct {
     int unkC10;
 } SharedState;
 
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-    u16 unk46;
-} Unk02094c60;
-
 extern Unk_ov021_022622e0 data_ov021_022622e0;
 extern int data_02094d74[];
 extern SharedState gSharedState;
-extern Unk02094c60 data_02094c60;
+extern Main_02094c60 data_02094c60;
 
 extern int rand(void);
 extern void func_ov021_022604c0(int arg0, int arg1);

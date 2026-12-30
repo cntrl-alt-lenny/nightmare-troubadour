@@ -1,66 +1,24 @@
-typedef signed char s8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
-
-typedef struct {
-    s8 active;
-    s8 extraRotation;
-    s8 angle;
-    s8 flip;
-    short moveTicks;
-    short x, y;
-    Ov020BoardLocation location;
-    int cardId;
-    int flashTicks;
-} Ov020BoardCard;
+#include "game/oam_manager.h"
+#include "game/ov020_board.h"
+#include "game/ov020_duel_info.h"
+#include "game/sprite_cell.h"
 
 typedef struct {
     Ov020BoardCard top, second;
     Ov020BoardLocation location;
     short count;
-} Ov020PileView;
+} Ov020PileViewView;
 
 typedef struct {
     int x, y;
 } Ov020Point;
 
-typedef struct {
-    int unk0;
-    int localPlayer;
-} Ov020DuelInfo;
-
-typedef struct {
-    unsigned short from, to, current;
-} OamArea;
-
-typedef struct {
-    int index;
-    OamArea sprites, matrices;
-    unsigned short id, pad12;
-    int copyWholeRange;
-} OamManager;
-
-typedef struct {
-    u32 attr;
-    u16 tile;
-} Sprite;
-
-extern Ov020DuelInfo gOv020_DuelInfo;
 extern OamManager gOv020_BoardOamManager;
 extern void func_ov020_02258cc0(Ov020BoardCard *card);
-extern int Ov020_GetCardAnimationBusyValue(Ov020BoardCard *card);
 extern Ov020Point Ov020_GetPileBasePosition(int player, int area);
 extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
 
-void func_ov020_0225a8d8(Ov020PileView *pile) {
+void func_ov020_0225a8d8(Ov020PileViewView *pile) {
     Ov020Point position;
     Sprite icon;
     Ov020Point result;
@@ -88,7 +46,7 @@ void func_ov020_0225a8d8(Ov020PileView *pile) {
     height = height - 1 + x * 3;
     y = position.y - 16;
     x = position.x - 16;
-    icon.attr = ((x & 0x1ff) << 16) | ((y & 0xff) | 0x80000000);
-    icon.tile = ((height << 9) + 0x800) / 128 | 0x2800;
+    icon.attr01 = ((x & 0x1ff) << 16) | ((y & 0xff) | 0x80000000);
+    icon.attr2 = ((height << 9) + 0x800) / 128 | 0x2800;
     NNS_G2dEntryOamManagerOam(&gOv020_BoardOamManager, &icon, 1);
 }

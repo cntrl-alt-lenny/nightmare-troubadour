@@ -1,34 +1,8 @@
-typedef signed char s8;
-typedef unsigned short u16;
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
-
-typedef struct Ov020BoardCard {
-    s8 active;
-    s8 extraRotation;
-    s8 angle;
-    s8 flip;
-    short moveTicks;
-    short x, y;
-    Ov020BoardLocation location;
-    int cardId;
-    int flashTicks;
-} Ov020BoardCard;
+#include "game/ov020_board.h"
 
 typedef struct {
     int x, y, z;
 } Ov020EffectPoint;
-
-typedef struct {
-    int script;
-    int effectId;
-} Ov020SpriteEffect;
 
 typedef struct {
     char pad0[0xbbc];
@@ -50,12 +24,10 @@ typedef struct {
     int signalMaterial;
 } Ov020Animation;
 
-typedef struct Ov020BoardEntries Ov020BoardEntries;
 struct SoundEntry;
 
 extern Ov020BoardEntries data_ov020_02282ec4;
 extern Ov020SpriteEffect data_ov020_02284280[16];
-extern Ov020BoardCard *Ov020_FetchBoardCardEntry(Ov020BoardEntries *board, int player, int area, int index);
 extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *position, int arg4);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 

@@ -1,15 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 pad4[4];
-    u16 unkC;
-} Ov020Effect;
+#include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -24,21 +14,9 @@ typedef struct {
     Unk_Card hand[(0x7cc - 0x158) / 4];
 } UnkPlayer;
 
-typedef struct {
-    u8 pad0[0x4ac];
-    int startState;
-} UnkState;
-
-typedef struct {
-    u8 pad0[0xa2c];
-    int selectedPlayer;
-    int selectedArea;
-    int selectedIndex;
-} Unk_0228204c;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern int gOv020_PlayerTypes[];
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 extern UnkPlayer data_ov020_0228104c[];
 
 extern void func_ov020_021b8a00(int player, int text);
@@ -72,7 +50,7 @@ int Ov020_StartChooseAndDiscardHandCard(Ov020Effect *effect, Ov020Effect *previo
                 Ov020_StartMarkOncePerTurn(effect, previous);
                 break;
             case 0x18cb:
-                effect->unkC = func_ov020_021c6078(player,
+                effect->targets[2] = func_ov020_021c6078(player,
                         data_ov020_0228104c[player & 1].hand[index].player +
                         data_ov020_0228104c[player & 1].hand[index].index * 2);
                 break;

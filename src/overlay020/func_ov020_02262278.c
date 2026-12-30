@@ -1,23 +1,11 @@
-typedef struct {
-    char pad0[0x38];
-    int unk38;
-} Ov020Dialog;
+#include "game/ov020_shared.h"
 
-typedef struct {
-    char pad0[0xa4];
-    int unkA4;
-    int unkA8;
-    int unkAC;
-} Unk_02282ac8;
-
-typedef struct Unk_022834ac Unk_022834ac;
-
-extern Unk_02282ac8 data_ov020_02282ac8;
-extern Unk_022834ac data_ov020_022834ac;
+extern Ov020_02282ac8 data_ov020_02282ac8;
+extern Ov020_022834ac data_ov020_022834ac;
 extern void Ov020_SetCardTextView(int view);
-extern void func_ov020_0226a980(Unk_022834ac *menu, int active);
+extern void func_ov020_0226a980(Ov020_022834ac *menu, int active);
 
-void func_ov020_02262278(Ov020Dialog *dialog) {
+void func_ov020_02262278(Ov020_02262278 *dialog) {
     int delay;
 
     dialog->unk38 = 1;

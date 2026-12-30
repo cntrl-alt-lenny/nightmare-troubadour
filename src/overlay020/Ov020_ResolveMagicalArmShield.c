@@ -1,40 +1,15 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4_0 : 2;
-    u16 effectNegated : 1;
-    u16 unk4_3 : 13;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-} UnkState;
+#include "game/ov020_battle.h"
+#include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u8 pad0[0xf98];
     u32 unkF98;
 } Unk_0228104c;
 
-typedef struct {
-    int player;
-    u8 pad4[0x18];
-    int slot;
-} Ov020Battle;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern Unk_0228104c data_ov020_0228104c;
-extern Ov020Battle gOv020_Battle;
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
 extern int Ov020_CanActivateOnOpposingAttack(Ov020Effect *effect, Ov020Effect *previous);
-extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
-extern int Ov020_EffectStillFitsSlot(Ov020Effect *effect, int player, int slot);
 extern int Ov020_FindFreeMonsterZone(int player);
 extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 extern void func_ov020_021d55b8(u16 source, u16 destination);
@@ -52,7 +27,7 @@ int Ov020_ResolveMagicalArmShield(Ov020Effect *effect, Ov020Effect *previous) {
     if (effect->effectNegated) {
         return 0;
     }
-    switch (data_ov020_02280274.unk4a0) {
+    switch (data_ov020_02280274.resolveResult) {
     case 0x80:
         if (Ov020_CanActivateOnOpposingAttack(effect, previous) == 0) {
             return 0;

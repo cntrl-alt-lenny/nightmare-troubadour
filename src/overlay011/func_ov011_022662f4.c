@@ -1,3 +1,5 @@
+#include "game/main_shared.h"
+
 typedef unsigned short u16;
 typedef int BOOL;
 
@@ -7,22 +9,12 @@ typedef struct {
 } CardTextState;
 
 typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
-
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-} Unk02094c60;
-
-typedef struct {
     int unk0;
 } UnkStruct_0227b6b0;
 
 extern UnkStruct_0227b6b0 data_ov011_0227b6b0;
 extern HeapInfo data_02096f64;
-extern Unk02094c60 data_02094c60;
+extern Main_02094c60 data_02094c60;
 
 extern CardTextState *CardText_GetState(void);
 extern void *func_02027028(int card);

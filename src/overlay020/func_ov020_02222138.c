@@ -1,12 +1,6 @@
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
-typedef struct {
-    u32 unk0_0 : 13;
-    u32 unk0_13 : 13;
-    u32 unk0_26 : 6;
-} UnkCard;
-
-extern UnkCard data_ov020_0227e068[];
+extern Ov020_0227e068 data_ov020_0227e068[];
 
 extern u32 Card_GetAttribute(int id);
 

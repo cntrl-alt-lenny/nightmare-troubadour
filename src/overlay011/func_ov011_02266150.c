@@ -1,23 +1,6 @@
 #include "game/ov000_object.h"
-
-typedef struct {
-    u8 pad0[0x1c];
-} Object;
-
-typedef struct {
-    int unk0;
-    Ov000Object unk4;
-    int unke0;
-} Entry;
-
-typedef struct {
-    u8 pad0[0x183c];
-    Ov000Object unk183c;
-    u8 pad1918[0x50];
-    Object unk1968;
-    Entry unk1984[3];
-    int unk1c30;
-} Ov011_02279a78;
+#include "game/ov000_shared.h"
+#include "game/ov011_shared.h"
 
 typedef struct {
     u32 unk0_0 : 3;
@@ -37,14 +20,14 @@ extern int func_ov011_0225ea50(void);
 extern void func_ov000_021bb654(Ov000Object *obj, int x, int y);
 extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
 extern int func_ov000_021bb228(Ov000Object *obj);
-extern void func_ov000_021baff0(Object *obj, int index, int frame);
-extern void func_ov000_021bafcc(Object *obj, int index, int active);
+extern void func_ov000_021baff0(Ov000_021bafcc *obj, int index, int frame);
+extern void func_ov000_021bafcc(Ov000_021bafcc *obj, int index, int active);
 
 int func_ov011_02266150(Work *work) {
     Ov011_02279a78 *data = &data_ov011_02279a78;
     int selected = 0;
-    Object *list;
-    Entry *entry;
+    Ov000_021bafcc *list;
+    Ov000_021bb0d0 *entry;
     Ov000Object *obj;
     int x = work->unk0_7 << 12;
     int y = work->unk0_16 << 12;

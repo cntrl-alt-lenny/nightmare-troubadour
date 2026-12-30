@@ -1,6 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -15,18 +14,8 @@ typedef struct {
     UnkCard hand[0x19d];
 } UnkPlayer;
 
-typedef struct {
-    u8 pad0[0xc];
-    u16 unkC;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x484];
-    Ov020Effect *unk484;
-} UnkState;
-
 extern UnkPlayer data_ov020_0228104c[];
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 
 extern int Card_IsMonster(int id);
 extern u32 Card_GetType(int id);
@@ -45,7 +34,7 @@ void Ov020_ListCardsForBeastSoulSwap(int player, int unused, int handIndex) {
     if (Card_GetType(id) != 11) {
         return;
     }
-    if (data_ov020_02280274.unk484->unkC !=
+    if (data_ov020_02280274.unk484->targets[2] !=
             func_ov020_021c6078(player, data_ov020_0228104c[player & 1].hand[handIndex].player +
                     data_ov020_0228104c[player & 1].hand[handIndex].index * 2)) {
         return;

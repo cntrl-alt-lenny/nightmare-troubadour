@@ -1,15 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct {
-    u16 command;
-    u16 a;
-    u16 b;
-    u16 c;
-    u8 pad8[0x80c - 0x8];
-    int active;
-    int step;
-} UnkCommandQueue;
+#include "game/ov020_command.h"
 
 typedef struct {
     u8 pad0[0x7cc];
@@ -22,14 +11,13 @@ typedef struct {
     int unkFA0;
 } UnkDuel;
 
-extern UnkCommandQueue gOv020_CommandQueue;
 extern UnkDuel data_ov020_0228104c;
 extern int func_ov020_021c4b44(int cardId);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_IsScreenCommandBusy(int kind);
 
 void func_ov020_021cfda8(void) {
-    u16 cardId = gOv020_CommandQueue.a;
+    u16 cardId = gOv020_CommandQueue.current.a;
 
     data_ov020_0228104c.unkFA0 = func_ov020_021c4b44(cardId);
     if (gOv020_CommandQueue.step == 0) {

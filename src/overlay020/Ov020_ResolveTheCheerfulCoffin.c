@@ -1,7 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -11,28 +8,17 @@ typedef struct {
     u16 unk4_0 : 2;
     u16 effectNegated : 1;
     u16 unk4_3 : 13;
-} Ov020Effect;
+} Ov020EffectView;
 
-typedef struct {
-    u8 pad0[0x4a0];
-    int resolveResult;
-    int targetIndex;
-} UnkState;
-
-typedef struct {
-    u8 pad0[0xa04];
-    int dialogResult;
-} Unk_0228204c;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern int gOv020_PlayerTypes[];
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 extern void func_ov020_021b8a00(int player, int text);
-extern int Ov020_CanActivateWithAnyMonsterInHand(Ov020Effect *effect, Ov020Effect *unusedContext);
+extern int Ov020_CanActivateWithAnyMonsterInHand(Ov020EffectView *effect, Ov020EffectView *unusedContext);
 extern int Ov020_AskYesNo(int text);
 extern void Ov020_RequestDiscard(s32 player, s32 count, s32 monstersOnly, s32 opposingEffect);
 
-int Ov020_ResolveTheCheerfulCoffin(Ov020Effect *effect, Ov020Effect *previous) {
+int Ov020_ResolveTheCheerfulCoffin(Ov020EffectView *effect, Ov020EffectView *previous) {
     int player = effect->player;
 
     if (effect->effectNegated) {

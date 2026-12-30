@@ -1,13 +1,8 @@
-typedef unsigned short u16;
+#include "game/ov020_shared.h"
 
-typedef struct {
-    u16 id;
-    u16 materials[3];
-} FusionRecipe;
+extern Ov020FusionRecipe data_ov020_0227de44[];
 
-extern FusionRecipe data_ov020_0227de44[];
-
-FusionRecipe *func_ov020_02218f38(int key) {
+Ov020FusionRecipe *func_ov020_02218f38(int key) {
     unsigned int i;
 
     for (i = 0; i < 0x44; i++) {

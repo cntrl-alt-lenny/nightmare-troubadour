@@ -1,3 +1,5 @@
+#include "game/library_objects.h"
+
 typedef unsigned short u16;
 
 typedef struct {
@@ -28,13 +30,8 @@ typedef struct {
     Unk_0225f6a0_20 *unk20;
 } Unk_0225f6a0;
 
-typedef struct {
-    char pad0[0xfc];
-    unsigned unkFC;
-} State;
-
 extern const Vec data_ov021_022620c0;
-extern State gG3dGlobal;
+extern G3dGlobal gG3dGlobal;
 extern int gG3dGlobal_ModelRotation[];
 
 extern void func_020421a0(int *, int, int);
@@ -59,7 +56,7 @@ void func_ov021_0225f6a0(Unk_0225f6a0 *arg0, int x, int y, int frame, int flippe
         pos.y = y << 12;
         func_020421a0(rotation, 0, flipped ? -0x1000 : 0x1000);
         MI_Copy36B(rotation, gG3dGlobal_ModelRotation);
-        gG3dGlobal.unkFC &= ~0xa4;
+        gG3dGlobal.flags &= ~0xa4;
         func_02037754(&scale);
         func_0203777c(&pos);
         NNS_G3dGlbFlushP();

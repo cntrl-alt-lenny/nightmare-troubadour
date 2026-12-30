@@ -1,12 +1,4 @@
-typedef unsigned int u32;
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Unk_Card;
+#include "game/ov020_shared.h"
 
 typedef union {
     struct {
@@ -18,7 +10,7 @@ typedef union {
     u32 raw;
 } UnkEvent;
 
-extern void func_ov020_021d4d9c(int player, Unk_Card *card, int a);
+extern void func_ov020_021d4d9c(int player, Ov020_021bd4e8 *card, int a);
 extern int Ov020_CountActiveCards(int id);
 extern void func_ov020_0222a978(int player, int amount);
 extern void func_ov020_0222a444(int player);
@@ -26,7 +18,7 @@ extern u32 Card_GetType(int id);
 extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void func_ov020_02220e5c(int event, u32 details);
 
-void func_ov020_021d52a4(int player, int handIndex, Unk_Card *card, int opposing) {
+void func_ov020_021d52a4(int player, int handIndex, Ov020_021bd4e8 *card, int opposing) {
     UnkEvent event;
 
     if (handIndex < 0) {

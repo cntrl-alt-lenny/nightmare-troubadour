@@ -1,5 +1,4 @@
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -16,13 +15,8 @@ typedef struct {
     UnkCard unk298[0x14d];
 } UnkPlayer;
 
-typedef struct {
-    u32 unk0;
-    u8 pad4[0x7c8];
-} UnkCount;
-
 extern UnkPlayer data_ov020_0228104c[];
-extern UnkCount data_ov020_0228105c[];
+extern Ov020PlayerCount data_ov020_0228105c[];
 
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
 extern void func_ov020_022222b8(int player, int loc, int idx);
@@ -30,7 +24,7 @@ extern void func_ov020_022222b8(int player, int loc, int idx);
 void Ov020_ListCardsForUnmarkedDeckParasite(int player) {
     u32 i = 0;
 
-    if (data_ov020_0228105c[player & 1].unk0 > i) {
+    if (data_ov020_0228105c[player & 1].count > i) {
         do {
             if (data_ov020_0228104c[player & 1].unk298[i].id == 0x12a1 &&
                 !Ov020_SlotHasEffectValue(player, 11, 0x12a1,

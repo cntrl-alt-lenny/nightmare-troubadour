@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -20,24 +18,16 @@ typedef struct {
     u16 unk6;
 } Unk_022821f4;
 
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 1;
-    u32 unk0_14 : 8;
-    u32 unk0_22 : 7;
-    u32 unk0_29 : 3;
-} Unk_021bd4e8;
-
 extern Unk_022821f4 data_ov020_022821f4[];
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void func_ov020_021bd8d4(int index);
 
-void func_ov020_021bd4e8(Unk_021bd4e8 *card) {
+void func_ov020_021bd4e8(Ov020_021bd4e8 *card) {
     int player;
     int slot;
     int index;
     int next;
-    int copy = card->unk0_22 * 2 + card->unk0_13;
+    int copy = card->index * 2 + card->player;
 
     for (player = 0; player < 2; player++) {
         for (slot = 5; slot <= 10; slot++) {

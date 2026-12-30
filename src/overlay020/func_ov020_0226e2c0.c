@@ -1,3 +1,5 @@
+#include "game/shared_scene.h"
+
 typedef struct GraphicsLoadRequest {
     void *file;
     int unk4;
@@ -14,12 +16,6 @@ typedef struct GraphicsLoadRequest {
     int unk20;
 } GraphicsLoadRequest;
 
-typedef struct {
-    char pad0[0xb70];
-    int unkB70;
-} SharedState;
-
-extern SharedState gSharedState;
 extern const char data_ov020_0227f288[];
 extern const char data_ov020_0227f448[];
 extern const char data_ov020_0227f44c[];
@@ -37,7 +33,7 @@ void func_ov020_0226e2c0(void *unused, int kind, int number) {
     const char *name = 0;
     void *file;
 
-    if (gSharedState.unkB70 == 3) {
+    if (gSharedState.part == 3) {
         switch (kind) {
         case 1:
             name = data_ov020_0227f448;

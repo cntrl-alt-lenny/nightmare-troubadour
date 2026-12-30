@@ -1,4 +1,5 @@
 #include "game/ov000_object.h"
+#include "game/ov011_shared.h"
 
 typedef struct {
     Ov000Object unk0;
@@ -12,19 +13,6 @@ typedef struct {
     u32 unk29c_12 : 8;
     u32 unk29c_20 : 12;
 } Entry;
-
-typedef struct {
-    Entry unk0[40];
-    Ov000Object unk6900;
-    Ov000Texture *unk69dc;
-    u8 pad69e0[4];
-    int unk69e4_0 : 16;
-    int unk69e4_16 : 9;
-    int unk69e4_25 : 7;
-    int unk69e8_0 : 9;
-    int unk69e8_9 : 4;
-    int unk69e8_13 : 19;
-} Ov011_0227269c;
 
 extern Ov011_0227269c data_ov011_0227269c;
 

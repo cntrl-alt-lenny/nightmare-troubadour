@@ -1,3 +1,5 @@
+#include "game/main_shared.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int BOOL;
@@ -19,17 +21,12 @@ typedef struct {
 } Struct_02094160;
 
 typedef struct {
-    char pad0[0x5cc];
-    u8 unk5cc_0 : 3;
-} Struct_02096fa8;
-
-typedef struct {
     char unk0[0x100];
 } UnkRequest;
 
 extern UnkOv022_02267e44 data_ov022_02267e44;
 extern Struct_02094160 gSharedState;
-extern Struct_02096fa8 data_02096fa8;
+extern Main_02096fa8 data_02096fa8;
 
 extern BOOL func_0201a42c(int channel, void *buffer);
 extern void func_ov022_0225f590(int arg0);

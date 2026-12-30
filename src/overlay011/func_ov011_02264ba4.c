@@ -1,10 +1,4 @@
-typedef struct {
-    char pad0[0xc2b8];
-    char unkc2b8[0x73c];
-    unsigned int unkc9f4_0 : 16;
-    unsigned int unkc9f4_16 : 3;
-    unsigned int unkc9f4_19 : 13;
-} Ov011_0226d06c;
+#include "game/ov011_shared.h"
 
 extern Ov011_0226d06c data_ov011_0226d06c;
 extern int func_ov011_02264ca0(void);
@@ -43,7 +37,7 @@ int func_ov011_02264ba4(int from, int index, int to)
                 func_ov011_0226314c(value);
             }
             func_ov011_022658f0();
-            func_ov011_02262fac(func_ov000_021b6bc8(work->unkc2b8));
+            func_ov011_02262fac(func_ov000_021b6bc8(work->unkC2B8));
             return 1;
         }
     }

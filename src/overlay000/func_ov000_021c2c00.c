@@ -1,3 +1,5 @@
+#include "game/main_shared.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -8,18 +10,8 @@ typedef struct {
     u16 unk16;
 } Struct_020192dc;
 
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
-
-typedef struct {
-    int unk0;
-    u32 unk4_0 : 3;
-} Struct_02096fa8;
-
 extern HeapInfo data_02096f64;
-extern Struct_02096fa8 data_02096fa8;
+extern Main_02096fa8 data_02096fa8;
 extern char data_02097575[];
 extern char data_02097586[];
 extern char data_02097591[];
@@ -62,7 +54,7 @@ char *func_ov000_021c2c00(char *text) {
             break;
         case 'O':
             if (!strncmp((u8 *)text + from, (u8 *)data_ov000_02258280, 9)) {
-                func_02027d90(data_02096fa8.unk4_0);
+                func_02027d90(data_02096fa8.language);
                 name = Card_GetName(work->unk14);
                 strcpy(copy + to, name);
                 to += func_020590c8(name);
@@ -73,7 +65,7 @@ char *func_ov000_021c2c00(char *text) {
             break;
         case 'Y':
             if (!strncmp((u8 *)text + from, (u8 *)data_ov000_0225828c, 10)) {
-                func_02027d90(data_02096fa8.unk4_0);
+                func_02027d90(data_02096fa8.language);
                 name = Card_GetName(work->unk16);
                 strcpy(copy + to, name);
                 to += func_020590c8(name);

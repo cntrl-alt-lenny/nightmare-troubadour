@@ -1,11 +1,8 @@
+#include "game/main_shared.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
 
 typedef struct {
     char unk0[5];

@@ -1,8 +1,4 @@
-typedef struct {
-    int step;
-    int unk4;
-    int unk8;
-} Ov021SceneState;
+#include "game/ov021_shared.h"
 
 extern Ov021SceneState data_ov021_022622e0;
 extern int (*data_ov021_022620e8[])(void);

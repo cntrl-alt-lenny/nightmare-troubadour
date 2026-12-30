@@ -1,21 +1,11 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_battle.h"
 
 typedef struct {
     u16 id;
     u16 player : 1;
     u16 slot : 5;
     u16 event : 6;
-} Ov020Effect;
-
-typedef struct {
-    int player;
-    int other;
-    u8 pad8[0x1c - 0x8];
-    int slot;
-    int otherSlot;
-} Ov020Battle;
+} Ov020EffectView;
 
 typedef struct {
     u8 pad0[0x10];
@@ -23,14 +13,13 @@ typedef struct {
     u8 pad14[0x7cc - 0x14];
 } UnkPlayer;
 
-extern Ov020Battle gOv020_Battle;
 extern UnkPlayer data_ov020_0228104c[];
 
 extern int func_ov020_021c6c50(int player, int slot);
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountFreeMonsterZones(int player);
 
-int Ov020_CanActivateMagiciansCircle(Ov020Effect *effect) {
+int Ov020_CanActivateMagiciansCircle(Ov020EffectView *effect) {
     int i;
 
     if (effect->event != 0x12) {

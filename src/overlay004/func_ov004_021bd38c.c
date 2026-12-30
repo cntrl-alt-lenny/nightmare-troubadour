@@ -1,7 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct TextState TextState;
+#include "game/scene2d.h"
 
 #define REG_DISPCNT (*(volatile u32 *)0x04000000)
 #define REG_BG3CNT (*(volatile u16 *)0x0400000e)
@@ -15,10 +12,6 @@ extern u16 data_02060934[];
 extern TextState data_02093df0;
 
 extern void DC_FlushRange(void *start, u32 size);
-extern void GX_LoadBGPltt(void *src, int offset, unsigned int size);
-extern void Text_InitArea(TextState *text, int width, int height);
-extern void *G2_GetBG3ScrPtr(void);
-extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 extern int func_ov004_021bd1dc(void *self, char *text, int arg);
 
 static inline void SetWindow0Inside(int planes, int effect) {

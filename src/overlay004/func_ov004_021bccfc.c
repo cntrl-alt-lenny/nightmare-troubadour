@@ -1,39 +1,15 @@
-typedef short s16;
-typedef unsigned int u32;
-
-typedef struct Script Script;
-
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-} Entry_021be730;
-
-typedef struct {
-    char pad0[4];
-    u32 language : 3;
-    u32 unk4_3 : 1;
-    u32 unk4_4 : 28;
-} Struct_02096fa8;
-
-typedef struct {
-    Script *script;
-} Unk021bccfc;
+#include "game/main_shared.h"
+#include "game/ov004_shared.h"
+#include "game/script_player.h"
 
 extern char data_020911a0[];
-extern Struct_02096fa8 data_02096fa8;
+extern Main_02096fa8 data_02096fa8;
 extern int data_ov004_021be4e0[];
-extern Entry_021be730 data_ov004_021be730[][5];
+extern Ov004_021be730 data_ov004_021be730[][5];
 
 extern Script *func_0201f130(void *entry);
-extern int Script_Start(Script *script);
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
 
-int func_ov004_021bccfc(Unk021bccfc *self) {
+int func_ov004_021bccfc(Ov004_021bb7d0 *self) {
     int language;
     void *object;
     int i;

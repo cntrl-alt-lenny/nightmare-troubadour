@@ -1,16 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4_0 : 2;
-    u16 unk4_2 : 1;
-    u16 unk4_3 : 13;
-} Ov020Effect;
+#include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -26,11 +15,6 @@ typedef struct {
 } Unk_021ca8b8;
 
 typedef struct {
-    u8 pad0[0x4a0];
-    int unk4A0;
-} UnkState;
-
-typedef struct {
     u8 pad0[0xf98];
     u32 unkF98;
 } Unk_0228104c;
@@ -42,12 +26,10 @@ typedef struct {
     u32 otherSlot;
 } Ov020Battle;
 
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern Unk_0228104c data_ov020_0228104c;
 extern Ov020Battle gOv020_Battle;
 
-extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void func_ov020_021da88c(int a, int b);
@@ -55,9 +37,9 @@ extern int Ov020_TryChangePosition(Ov020Effect *effect, int player, int slot, in
 extern void func_ov020_02238c6c(int a);
 
 int Ov020_ResolveDarkSpiritOfTheSilent(Ov020Effect *effect) {
-    switch (data_ov020_02280274.unk4A0) {
+    switch (data_ov020_02280274.resolveResult) {
     case 0x80:
-        if (effect->unk4_2) return 0;
+        if (effect->effectNegated) return 0;
         if (data_ov020_0228104c.unkF98 & 1) return 0;
         if (!((data_ov020_0228104c.unkF98 >> 1) & 1)) return 0;
         if (Ov020_IsTargetStillThere(effect, 0, 0)) {

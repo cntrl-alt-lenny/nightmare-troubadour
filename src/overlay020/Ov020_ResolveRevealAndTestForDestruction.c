@@ -1,9 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-} Ov020Effect;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u32 id : 13;
@@ -15,7 +10,6 @@ typedef struct {
 } Unk_021ca8b8;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
 extern u32 Card_GetType(int id);
 extern int Ov020_TryDestroySlot(Ov020Effect *effect, int player, int slot);
 extern void func_ov020_021d5e88(int player, int slot, int faceUp);

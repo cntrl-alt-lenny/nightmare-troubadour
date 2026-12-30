@@ -1,24 +1,9 @@
 #include "game/ov000_object.h"
+#include "game/ov011_shared.h"
 
 typedef struct {
     const char *paths[1];
 } PathList;
-
-typedef struct {
-    Ov000Object unk0;
-    Ov000Texture *unkdc;
-    Ov000Object unke0;
-    u8 pad1bc[0xa40];
-    u32 unkbfc_0 : 4;
-    u32 unkbfc_4 : 4;
-    u32 unkbfd : 8;
-    u32 unkbfe : 8;
-    u32 unkbff : 8;
-    u32 unkc00_0 : 8;
-    u32 unkc00_8 : 8;
-    u32 unkc00_16 : 1;
-    u32 unkc00_17 : 4;
-} Ov011_0227da00;
 
 extern const PathList data_ov011_0226c244;
 extern Ov011_0227da00 data_ov011_0227da00;

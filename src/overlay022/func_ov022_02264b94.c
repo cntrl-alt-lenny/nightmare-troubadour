@@ -1,29 +1,11 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov022_shared.h"
 
-typedef struct {
-    u8 unk0;
-    char unk1[0x17];
-    u32 unk18;
-    int unk1c;
-    char pad20[0xe0];
-} UnkOv022Entry;
-
-typedef struct {
-    char pad0[0x204];
-    int unk204;
-    UnkOv022Entry unk208[15];
-    int unk1108;
-    int unk110c[30];
-} UnkOv022_02267e44;
-
-extern UnkOv022_02267e44 data_ov022_02267e44;
+extern Ov022_02267e44 data_ov022_02267e44;
 extern char data_020975a9[];
-extern char *GameText_Get(int id);
 extern char *func_02012c24(int index);
 
 char *func_ov022_02264b94(int row) {
-    UnkOv022_02267e44 *scene = &data_ov022_02267e44;
+    Ov022_02267e44 *scene = &data_ov022_02267e44;
 
     if (row == 0) {
         return data_020975a9;

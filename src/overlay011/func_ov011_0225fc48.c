@@ -1,46 +1,10 @@
 #include "game/ov000_object.h"
-
-typedef struct Ov000Button {
-    u32 active : 1;
-    u32 shown : 1;
-    u32 unk0_2 : 30;
-    char pad4[0xc];
-    int (*draw)(struct Ov000Button *button);
-} Ov000Button;
-
-typedef struct {
-    Ov000Object unk0[25];
-    char pad157c[0x10];
-} Ov011Row;
-
-typedef struct {
-    Ov000Object unk0[3];
-    char pad294[0xc];
-} Entry;
-
-typedef struct {
-    Ov011Row unk0[4];
-    Entry unk5630[40];
-    Ov000Object unkbf30;
-    char padc00c[0x10];
-    Ov000Object unkc01c;
-    Ov000Object unkc0f8;
-    Ov000Object unkc1d4;
-    char padc2b0[0x1c];
-    Ov000Button unkc2cc[2];
-    Ov000Object unkc2f4[3];
-    char padc588[4];
-    Ov000Object unkc58c[4];
-    Ov000Object unkc8fc;
-    char padc9d8[0xc];
-    u32 unkc9e4_0 : 1;
-    u32 unkc9e4_1 : 31;
-} Ov011_0226d06c;
+#include "game/ov000_core.h"
+#include "game/ov011_shared.h"
 
 extern Ov011_0226d06c data_ov011_0226d06c;
 
 extern int func_ov000_021bb1ec(Ov000Object *obj);
-extern void Ov000_DrawButton(Ov000Button *button);
 extern void func_ov011_022606b4(void);
 
 int func_ov011_0225fc48(void) {
@@ -70,7 +34,7 @@ int func_ov011_0225fc48(void) {
         func_ov000_021bb1ec(&work->unkc2f4[i]);
     }
     for (i = 0; i < 40; i++) {
-        Entry *entry = &work->unk5630[i];
+        Ov011_0226d06cPart5630 *entry = &work->unk5630[i];
 
         func_ov000_021bb1ec(&entry->unk0[0]);
         func_ov000_021bb1ec(&entry->unk0[1]);

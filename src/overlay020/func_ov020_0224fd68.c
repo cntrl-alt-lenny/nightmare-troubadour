@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -19,16 +18,11 @@ typedef struct {
     char pad15c[0x670];
 } UnkPlayer;
 
-typedef struct {
-    char pad0[0x9b8];
-    int phase;
-} Unk_0228204c;
-
 typedef int (*Filter)(int player, int slot, int index);
 
 extern UnkCount data_ov020_02281058[];
 extern UnkPlayer data_ov020_0228104c[];
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern u32 Card_GetLevel(int id);
 extern int func_ov020_02246d1c(int player, int flag, u16 id);

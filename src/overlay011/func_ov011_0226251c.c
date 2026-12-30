@@ -1,5 +1,6 @@
 #include "game/ov000_object.h"
 #include "game/ov011_work.h"
+#include "game/ov011_shared.h"
 
 typedef struct {
     const char *paths[4];
@@ -16,21 +17,7 @@ typedef struct {
     int unk69e8_0 : 9;
     int unk69e8_9 : 4;
     int unk69e8_13 : 19;
-} Ov011_0227269c;
-
-typedef struct {
-    u8 pad0[0x9f4];
-    u32 unk9f4_0 : 16;
-    u32 unk9f4_16 : 3;
-    u32 unk9f4_19 : 13;
-} Ov011_0227906c;
-
-typedef struct {
-    u8 pad0[0xc9f4];
-    u32 unkc9f4_0 : 16;
-    u32 unkc9f4_16 : 3;
-    u32 unkc9f4_19 : 13;
-} Ov011_0226d06c;
+} Ov011_0227269cView;
 
 extern Ov011_0227906c data_ov011_0227906c;
 extern Ov011_0226d06c data_ov011_0226d06c;
@@ -51,7 +38,7 @@ extern int func_ov000_021b90cc(Ov000Texture *texture);
 extern void func_ov000_021b9fdc(Ov000Object *model);
 extern void *func_ov000_021b90b4(void *arg);
 
-int func_ov011_0226251c(Ov011_0227269c *list, int message)
+int func_ov011_0226251c(Ov011_0227269cView *list, int message)
 {
     Ov011_0226d06c *work = &data_ov011_0226d06c;
     Ov000Object *model = &list->unk6900;

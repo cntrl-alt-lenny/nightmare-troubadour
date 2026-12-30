@@ -1,17 +1,7 @@
-typedef struct Script Script;
+#include "game/ov006_shared.h"
+#include "game/script_player.h"
 
-typedef struct {
-    Script *script;
-    char pad4[0x20];
-    int unk24;
-    int unk28;
-    int unk2C;
-} UnkStruct;
-
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
-
-int func_ov006_021bb9bc(UnkStruct *self) {
+int func_ov006_021bb9bc(Ov006_021bb7dc *self) {
     int row = self->unk24 == 0 ? self->unk28 : self->unk2C;
     void *object = Script_FindObject(self->script, 4, 2);
     int value;

@@ -1,18 +1,8 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} UnkCard;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u8 pad0[0x158];
-    UnkCard unk158[(0x7cc - 0x158) / 4];
+    Ov020_021d5140 unk158[(0x7cc - 0x158) / 4];
 } UnkPlayer;
 
 typedef struct {
@@ -20,29 +10,18 @@ typedef struct {
     u8 pad4[0x7c8];
 } UnkCount;
 
-typedef struct {
-    u8 pad0[0xa58];
-    int unka58;
-} Unk_0228204c;
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6C;
-    u16 unk6E;
-} Unk_02282a4c;
-
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 extern UnkPlayer data_ov020_0228104c[];
 extern UnkCount data_ov020_02281058[];
-extern Unk_02282a4c data_ov020_02282a4c;
+extern Ov020_02282a4c data_ov020_02282a4c;
 extern unsigned int Ov020_Random(unsigned int upperBound);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void func_ov020_021d45b4(int player, int area, int value);
-extern void func_ov020_021d5140(int player, UnkCard *card, int flags);
+extern void func_ov020_021d5140(int player, Ov020_021d5140 *card, int flags);
 
 int func_ov020_0223a900(int player, int flag, int count) {
     int index;
-    UnkCard *card;
+    Ov020_021d5140 *card;
     int indexOnly = count == 0;
 
     if (data_ov020_02281058[player & 1].unk0 == 0) {
@@ -60,7 +39,7 @@ int func_ov020_0223a900(int player, int flag, int count) {
             card = &data_ov020_0228104c[player & 1].unk158[index];
             func_ov020_021d45b4(player, 11, card->index * 2 + card->player);
             if (indexOnly) {
-                data_ov020_02282a4c.unk6C = index;
+                data_ov020_02282a4c.unk6c = index;
                 data_ov020_0228204c.unka58++;
                 return 0;
             }

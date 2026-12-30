@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_duel_info.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -14,7 +14,7 @@ typedef struct {
     u16 unk4_13 : 3;
     u16 unk6;
     u32 unk8[4];
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -37,32 +37,21 @@ typedef struct {
     char pad4[0x7c8];
 } UnkPlayer;
 
-typedef struct {
-    int unk0;
-    int unk4;
-} Ov020DuelInfo;
-
-typedef struct {
-    char pad0[0xa3c];
-    int unkA3C;
-} Unk_0228204c;
-
 extern UnkPlayer data_ov020_0228104c[];
-extern Ov020DuelInfo gOv020_DuelInfo;
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 
-extern int func_ov020_021ef4f0(Ov020Effect *effect);
+extern int func_ov020_021ef4f0(Ov020EffectView *effect);
 extern int func_0202a97c(int id);
-extern int func_ov020_021edb44(Ov020Effect *effect);
+extern int func_ov020_021edb44(Ov020EffectView *effect);
 extern int Ov020_CountActiveCards(int id);
 extern u32 Card_GetIcon(int id);
 extern int Ov020_FindFreeSpellZone(int player);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void *Ov020_GetCardWordByCopy(int copy);
-extern int func_ov020_0222b798(Ov020Effect *effect, Ov020Effect *previous);
+extern int func_ov020_0222b798(Ov020EffectView *effect, Ov020EffectView *previous);
 extern void func_ov020_021bbe28(void *dst, int size);
 
-int func_ov020_021ef2ec(Ov020Effect *effect, Ov020Effect *other) {
+int func_ov020_021ef2ec(Ov020EffectView *effect, Ov020EffectView *other) {
     int side = effect->player ^ effect->swapPlayer;
     int cost;
 
@@ -81,7 +70,7 @@ int func_ov020_021ef2ec(Ov020Effect *effect, Ov020Effect *other) {
         cost += Ov020_CountActiveCards(0x132c) * 500;
     }
     if (data_ov020_0228104c[side & 1].unk0 <= cost) {
-        if (side == gOv020_DuelInfo.unk4) {
+        if (side == gOv020_DuelInfo.localPlayer) {
             data_ov020_0228204c.unkA3C = 23;
         }
         return 0;

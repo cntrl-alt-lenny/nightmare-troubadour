@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -10,7 +8,7 @@ typedef struct {
     u16 unk6_0 : 3;
     u16 unk6_3 : 13;
     u16 targets[4];
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u32 id : 13;
@@ -21,29 +19,24 @@ typedef struct {
 } Ov020CardWord;
 
 typedef struct {
-    u8 pad0[0x4ac];
-    int unk4ac;
-} UnkState;
-
-typedef struct {
     int unk0;
     u8 pad4[0x7c8];
 } UnkCount;
 
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern UnkCount data_ov020_02281058[];
 extern void func_ov020_021d520c(int player, int handIndex);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern int func_ov020_021b9e2c(void);
 extern Ov020CardWord *Ov020_GetListCard(int index);
 
-int Ov020_StartRopeOfLife(Ov020Effect *effect) {
+int Ov020_StartRopeOfLife(Ov020EffectView *effect) {
     int i;
 
-    switch (data_ov020_02280274.unk4ac) {
+    switch (data_ov020_02280274.startState) {
     case 0:
         if (data_ov020_02281058[effect->player & 1].unk0 == 0) {
-            data_ov020_02280274.unk4ac++;
+            data_ov020_02280274.startState++;
             return 0;
         }
         func_ov020_021d520c(effect->player, 0);

@@ -1,24 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    int unk0;
-} UnkData;
-
-typedef struct {
-    UnkData *unk0;
-    unsigned int unk4_0 : 1;
-    unsigned int unk4_1 : 2;
-    unsigned int unk4_3 : 1;
-    int unk8;
-} Ov000Unk;
-
-typedef struct {
-    u8 pad0[0x49c];
-    u32 unk49C_0 : 8;
-    u32 unk49C_8 : 4;
-    u32 unk49C_12 : 1;
-} Ov015State;
+#include "game/ov000_shared.h"
 
 extern Ov015State data_ov015_0226b4a8;
 extern Ov000Unk *data_ov015_0226b018[4];

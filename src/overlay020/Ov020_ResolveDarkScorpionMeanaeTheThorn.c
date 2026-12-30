@@ -1,41 +1,18 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_card_word.h"
+#include "game/ov020_shared.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-    u16 unk4;
-    u16 unk6;
-    u16 targets[4];
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Ov020CardWord;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-} UnkState;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void func_ov020_021b8a00(int player, int text);
 extern void func_ov020_021b9ef0(int player, int mode, int card, int filter);
 extern Ov020CardWord *Ov020_GetChosenListCard(void);
 extern int func_ov020_021d46c0(int player, Ov020CardWord *card);
-extern int func_ov020_021d4b3c(Ov020Effect *effect, int player, Ov020CardWord *card);
+extern int func_ov020_021d4b3c(Ov020_021d4b3c *effect, int player, Ov020CardWord *card);
 
-int Ov020_ResolveDarkScorpionMeanaeTheThorn(Ov020Effect *effect) {
+int Ov020_ResolveDarkScorpionMeanaeTheThorn(Ov020_021d4b3c *effect) {
     int option = effect->targets[2];
 
-    switch (data_ov020_02280274.unk4a0) {
+    switch (data_ov020_02280274.resolveResult) {
     case 0x80:
         if (Ov020_CountListableCards(effect->player, effect->id, option) == 0) {
             if (option == 1) {

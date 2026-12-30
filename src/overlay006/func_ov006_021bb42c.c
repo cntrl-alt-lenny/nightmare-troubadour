@@ -1,32 +1,13 @@
-typedef unsigned int u32;
+#include "game/ov006_shared.h"
+#include "game/shared_scene.h"
 
-typedef struct {
-    void *unk0;
-    char pad4[0x14];
-    int unk18;
-    int unk1C;
-    int unk20;
-    char pad24[0x2c];
-    int unk50;
-} UnkStruct;
-
-typedef struct {
-    void *unk0;
-} UnkStruct2;
-
-typedef struct {
-    char pad0[0x30];
-    int unk30;
-} SharedState;
-
-extern UnkStruct data_ov006_021c0370;
-extern UnkStruct2 data_ov006_021c03f4;
+extern Ov006_021bb7dc data_ov006_021c0370;
+extern Ov006_021c03f4 data_ov006_021c03f4;
 extern u32 data_02097c34[];
-extern SharedState gSharedState;
 
 extern void func_02011fa4(int id, int value);
-extern int func_ov006_021be6b8(UnkStruct *self);
-extern int func_ov006_021beffc(UnkStruct2 *self);
+extern int func_ov006_021be6b8(Ov006_021bb7dc *self);
+extern int func_ov006_021beffc(Ov006_021c03f4 *self);
 extern int func_0201f2cc(void);
 extern void func_02026db4(void);
 extern void func_02026f24(void);
@@ -40,9 +21,9 @@ int func_ov006_021bb42c(void) {
         int value = data_ov006_021c0370.unk20;
 
         func_02011fa4(id, (data_02097c34[id / 32] & (1 << (id % 32))) ? 0 : value + 1);
-        gSharedState.unk30 = 1;
+        gSharedState.extraFrames = 1;
     } else {
-        gSharedState.unk30 = 0;
+        gSharedState.extraFrames = 0;
     }
     func_ov006_021be6b8(&data_ov006_021c0370);
     func_ov006_021beffc(&data_ov006_021c03f4);

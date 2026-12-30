@@ -1,19 +1,6 @@
-typedef short s16;
-
-typedef struct {
-    s16 id;
-    s16 unk2;
-} Struct_0206af70;
-
-typedef struct {
-    int unk0;
-    int unk4;
-} Unk_02283560;
-
-typedef struct {
-    int unk0;
-    int unk4;
-} Unk_02284280;
+#include "game/ov020_board.h"
+#include "game/ov020_shared.h"
+#include "game/ov020_status.h"
 
 typedef struct {
     int unk0;
@@ -41,14 +28,14 @@ typedef struct {
 
 struct SoundEntry;
 
-extern Unk_02283560 data_ov020_02283560;
-extern Unk_02284280 data_ov020_02284280[16];
+extern Ov020StatusPanel data_ov020_02283560;
+extern Ov020SpriteEffect data_ov020_02284280[16];
 extern const char data_ov020_0227f66c[];
 extern const char data_ov020_0227f658[];
 
 extern int sprintf(char *dst, const char *fmt, ...);
-extern void *func_ov020_022761e8(Unk_02284280 *slots, int id, int value, Unk_be4 *position, int arg4);
-extern Struct_0206af70 *func_ov020_0227654c(int id);
+extern void *func_ov020_022761e8(Ov020SpriteEffect *slots, int id, int value, Unk_be4 *position, int arg4);
+extern Ov020_0227654c *func_ov020_0227654c(int id);
 extern int func_020202fc(int, int);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int Script_GetSharedValue(int index);
@@ -56,13 +43,13 @@ extern int Script_GetSharedValue(int index);
 int func_ov020_022700e0(Ov020Animation *self) {
     switch (self->unkbc8) {
     case 0:
-        data_ov020_02283560.unk4 = 0;
+        data_ov020_02283560.visible = 0;
         self->unkbc8 = 1;
         self->unkbcc = 0;
         break;
     case 1: {
         int id;
-        Struct_0206af70 *entry;
+        Ov020_0227654c *entry;
 
         if (self->unkbcc < 60) {
             break;
@@ -111,7 +98,7 @@ int func_ov020_022700e0(Ov020Animation *self) {
         func_020202fc(0, self->unkc10 == 0 ? flags & ~8 : flags | 8);
         self->unkc24 = 12;
         self->unkbbc = 0;
-        data_ov020_02283560.unk4 = 1;
+        data_ov020_02283560.visible = 1;
         return 0;
     }
     }

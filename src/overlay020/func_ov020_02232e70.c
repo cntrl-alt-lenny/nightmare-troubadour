@@ -1,5 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_battle.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -14,34 +14,19 @@ typedef struct {
 } Unk_021ca8b8;
 
 typedef struct {
-    int player;
-    int other;
-    int direct;
-    int padC[4];
-    int slot;
-    int otherSlot;
-} Ov020Battle;
-
-typedef struct {
-    u16 unk0_0 : 2;
-    u16 unk0_2 : 14;
-} Unk_02281ff4;
-
-typedef struct {
     int attackerCopy;
     int attackerCount;
     int targetCopy[5];
     int targetCount[5];
     int canAttack[5];
-} AttackSnapshot;
+} AttackSnapshotView;
 
-extern Ov020Battle gOv020_Battle;
-extern Unk_02281ff4 data_ov020_02281ff4[];
+extern Ov020_02281ff4 data_ov020_02281ff4[];
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_CanAttackMonster(int player, int slot, int other, int otherSlot, int arg4);
 
-void func_ov020_02232e70(AttackSnapshot *snapshot) {
+void func_ov020_02232e70(AttackSnapshotView *snapshot) {
     int slot;
 
     snapshot->attackerCopy = func_ov020_021ca8b8(gOv020_Battle.player, gOv020_Battle.slot)->player +

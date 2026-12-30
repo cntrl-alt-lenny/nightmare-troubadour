@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_duel_info.h"
 
 typedef struct {
     u16 id;
@@ -10,12 +9,6 @@ typedef struct {
     u16 swapPlayer : 1;
 } Ov020Effect;
 
-typedef struct {
-    int randomSeed;
-    int localPlayer;
-} Ov020DuelInfo;
-
-extern Ov020DuelInfo gOv020_DuelInfo;
 extern u32 Card_GetType(int id);
 extern void Ov020_SetDuelRecord(int id, int value);
 extern void Ov020_AddToDuelRecord(int id, int amount);

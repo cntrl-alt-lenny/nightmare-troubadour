@@ -1,5 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -12,29 +11,17 @@ typedef struct {
     u16 unk4_0 : 5;
     u16 unk4_5 : 8;
     u16 unk4_13 : 3;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4ac];
-    int startState;
-} UnkState;
+} Ov020EffectView;
 
 typedef struct {
     int lifePoints;
     u8 pad4[0x7cc - 0x4];
 } UnkPlayer;
 
-typedef struct {
-    u8 pad0[0x9b0];
-    int turnPlayer;
-    u8 pad9B4[0xa04 - 0x9b4];
-    int dialogResult;
-} Unk_0228204c;
-
 extern int gOv020_PlayerTypes[];
 extern UnkPlayer data_ov020_0228104c[];
-extern UnkState data_ov020_02280274;
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020_02280274 data_ov020_02280274;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
@@ -42,7 +29,7 @@ extern int Ov020_AskYesNo(int text);
 extern void Ov020_QueueLoseLifePointsAsCost(int player, int amount);
 extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
-int func_ov020_021eb778(Ov020Effect *effect) {
+int func_ov020_021eb778(Ov020EffectView *effect) {
     char text[0x100];
 
     if (effect->event == 0x16) {

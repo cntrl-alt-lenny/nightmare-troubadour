@@ -1,12 +1,6 @@
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "game/ov020_shared.h"
 
-typedef struct {
-    u8 pad0[0x9b0];
-    int unk9b0;
-} Unk_0228204c;
-
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern int func_ov020_021c4a40(int a, int b, u32 c);
 extern int Ov020_GetSlotSpellCounterCount(int player, int slot);
@@ -18,7 +12,7 @@ int func_ov020_02228b28(void) {
     int pass;
 
     for (pass = 0; pass < 2; pass++) {
-        player = data_ov020_0228204c.unk9b0 ^ pass;
+        player = data_ov020_0228204c.turnPlayer ^ pass;
         for (slot = 5; slot < 10; slot++) {
             if (func_ov020_021c4a40(player, slot, 0x1624) &&
                 Ov020_GetSlotSpellCounterCount(player, slot) == 0) {

@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -9,19 +8,7 @@ typedef struct {
     u16 unk4;
     u16 unk6;
     u16 unk8;
-} Ov020Effect;
-
-typedef struct {
-    u32 unk0_0 : 13;
-    u32 unk0_13 : 13;
-    u32 unk0_26 : 6;
-} UnkCard;
-
-typedef struct {
-    char pad0[0x4a4];
-    int unk4a4;
-    int unk4a8;
-} UnkState;
+} Ov020EffectView;
 
 typedef struct {
     u32 unk0 : 13;
@@ -32,18 +19,18 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-extern UnkCard data_ov020_0227e068[];
-extern UnkState data_ov020_02280274;
+extern Ov020_0227e068 data_ov020_0227e068[];
+extern Ov020_02280274 data_ov020_02280274;
 extern int func_ov020_02222138(int id, int idx);
 extern int func_ov020_02222094(int player, int idx);
 extern int Ov020_FindFreeMonsterZone(int player);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern int func_ov020_02221abc(Ov020Effect *effect, int player, int arg2, int slot);
+extern int func_ov020_02221abc(Ov020EffectView *effect, int player, int arg2, int slot);
 extern int func_ov020_021c3a58(int player, int slot);
 extern int func_ov020_02221fd4(int player, int id);
 extern int func_ov020_02221f2c(int player);
 
-int func_ov020_022217a4(Ov020Effect *effect, int idx) {
+int func_ov020_022217a4(Ov020EffectView *effect, int idx) {
     int slot;
     int total;
 
@@ -57,7 +44,7 @@ int func_ov020_022217a4(Ov020Effect *effect, int idx) {
     if (Ov020_FindFreeMonsterZone(effect->player) < 0) {
         for (slot = 0; slot < 5; slot++) {
             if (func_ov020_021ca8b8(effect->player, slot)->unk0 != 0) {
-                data_ov020_02280274.unk4a4 = data_ov020_0227e068[idx].unk0_26;
+                data_ov020_02280274.targetIndex = data_ov020_0227e068[idx].unk0_26;
                 data_ov020_02280274.unk4a8 = 0xff;
                 if (func_ov020_02221abc(effect, effect->player, 0, slot) != 0 &&
                     func_ov020_021c3a58(effect->player, slot) != 0) {

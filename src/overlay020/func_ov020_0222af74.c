@@ -1,11 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u8 pad0[0x9b0];
-    int unk9B0;
-} Unk_0228204c;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -19,7 +12,7 @@ typedef struct {
     u32 pad10;
 } Unk_021ca8b8;
 
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern int func_ov020_021c4a40(int a, int b, u32 c);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
@@ -31,7 +24,7 @@ void func_ov020_0222af74(int summonPlayer, int summonSlot) {
     int slot;
 
     for (pass = 0; pass < 2; pass++) {
-        player = data_ov020_0228204c.unk9B0 ^ pass;
+        player = data_ov020_0228204c.turnPlayer ^ pass;
         for (slot = 0; slot < 5; slot++) {
             if ((player != summonPlayer || slot != summonSlot)
                     && func_ov020_021c4a40(player, slot, 0x104c) != 0) {

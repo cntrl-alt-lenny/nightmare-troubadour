@@ -1,7 +1,4 @@
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov011_shared.h"
 
 typedef struct {
     u8 pad0[0xc4];
@@ -17,21 +14,6 @@ typedef struct {
     int unkd8;
 } Object;
 
-typedef struct {
-    u8 pad0[0xc9ea];
-    s16 unkc9ea;
-    s16 unkc9ec;
-    u8 padc9ee[6];
-    u32 unkc9f4_0 : 16;
-    u32 unkc9f4_16 : 3;
-    u32 unkc9f4_19 : 3;
-    u32 unkc9f4_22 : 3;
-    u32 unkc9f4_25 : 3;
-    u32 unkc9f4_28 : 1;
-    u32 unkc9f4_29 : 1;
-    u32 unkc9f4_30 : 2;
-} Ov011_0226d06c;
-
 struct SoundEntry;
 
 extern Ov011_0226d06c data_ov011_0226d06c;
@@ -39,7 +21,6 @@ extern Ov011_0226d06c data_ov011_0226d06c;
 extern u32 func_ov000_021bb6e8(Object *obj);
 extern int func_ov011_02262fe0(void);
 extern int func_ov000_021bb594(void *self);
-extern void Touch_GetPoint(int *x, int *y);
 /* The sources of some of these declare fewer parameters, but the registers
    are set here and handed on. */
 extern void func_ov000_021bb648(Object *obj, int *x, int *y);
@@ -47,7 +28,6 @@ extern void func_ov000_021bb670(Object *obj, int x, int y);
 extern void func_ov000_021bb5d8(Object *obj, int value);
 extern int func_ov000_021bb710(Object *obj, int value);
 extern void func_ov000_021bb700(int arg0);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_02006590(void);
 extern u32 func_ov011_02263088(void);
 extern u32 func_ov011_02263070(void);

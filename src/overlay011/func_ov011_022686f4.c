@@ -1,23 +1,12 @@
 #include "game/ov000_object.h"
-
-typedef struct G3dTex G3dTex;
+#include "game/ov011_shared.h"
 
 typedef struct {
     const char *paths[1];
 } PathList;
 
-typedef struct {
-    Ov000Object unk0;
-    u8 paddc[0x1924];
-    void *unk1a00;
-    u8 pad1a04[0x928];
-    int unk232c_0 : 9;
-    int unk232c_9 : 9;
-    int unk232c_18 : 14;
-} UnkStruct_0227b6c8;
-
 extern const PathList data_ov011_0226bff0;
-extern UnkStruct_0227b6c8 data_ov011_0227b6c8;
+extern Ov011_0227b6c8 data_ov011_0227b6c8;
 extern void *func_02006d98(const char *path, int mode);
 extern void *func_ov000_021b9650(int unk0, void *file);
 extern int func_ov000_021b92ac(Ov000Texture *arg0);
@@ -33,7 +22,7 @@ extern void *func_ov000_021b90b4(void *arg);
 
 int func_ov011_022686f4(int message) {
     PathList list = data_ov011_0226bff0;
-    UnkStruct_0227b6c8 *ptr = &data_ov011_0227b6c8;
+    Ov011_0227b6c8 *ptr = &data_ov011_0227b6c8;
     Ov000Object *model = &ptr->unk0;
     char *res;
     int x;

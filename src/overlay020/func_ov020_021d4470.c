@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -11,12 +9,7 @@ typedef struct {
     u32 pad10;
 } Unk_021ca8b8;
 
-typedef struct {
-    u8 pad0[0x9a8];
-    u32 unk9A8;
-} Unk_0228204c;
-
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);

@@ -1,8 +1,4 @@
-typedef struct {
-    int mode;
-    int unk4;
-    int step;
-} Ov020Banner;
+#include "game/ov020_banner.h"
 
 extern void func_ov020_022643b0(Ov020Banner *banner);
 extern void func_ov020_02264850(Ov020Banner *banner);
@@ -13,7 +9,7 @@ void func_ov020_02264160(Ov020Banner *banner) {
         func_ov020_022643b0(banner);
         break;
     case 2:
-        if (banner->unk4 == 3) {
+        if (banner->index == 3) {
             return;
         }
         func_ov020_02264850(banner);

@@ -1,16 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4_0 : 4;
-    u16 unk4_4 : 1;
-    u16 unk4_5 : 11;
-} Ov020Effect;
+#include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -24,17 +13,9 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4A0;
-} UnkState;
+extern Ov020_02280274 data_ov020_02280274;
 
-extern UnkState data_ov020_02280274;
-
-extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
-extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
-extern void Ov020_FlipCardByEffect(const Ov020Effect *effect, int player, int slot, int checkFlip);
 extern void func_ov020_021ddb08(int player, u16 card);
 extern void Ov020_QueueWait(int threshold);
 extern u32 Card_GetType(int id);
@@ -51,7 +32,7 @@ int Ov020_ResolveBaitDoll(Ov020Effect *effect) {
     int owner;
     int target;
 
-    switch (data_ov020_02280274.unk4A0) {
+    switch (data_ov020_02280274.resolveResult) {
     case 0x80:
         if (Ov020_IsTargetStillThere(effect, 0, 0)) {
             target = Ov020_GetTargetSlot(effect, 0);
@@ -62,7 +43,7 @@ int Ov020_ResolveBaitDoll(Ov020Effect *effect) {
                 Ov020_FlipCardByEffect(effect, player, slot, 0);
                 func_ov020_021ddb08(player, id);
                 Ov020_QueueWait(0x1e);
-                if (Card_GetType(id) == 0x17 && effect->unk4_4 == 0) {
+                if (Card_GetType(id) == 0x17 && effect->trapsProtected == 0) {
                     if (func_ov020_021ef124(player, slot, id)) {
                         func_ov020_021ddc08(player, id, slot);
                         func_ov020_021dff9c((((unsigned int)player << 31) & 0x80000000)

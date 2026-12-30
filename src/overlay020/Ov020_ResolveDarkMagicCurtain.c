@@ -1,6 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_card_word.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u16 id;
@@ -10,12 +9,7 @@ typedef struct {
     u16 unk4_0 : 2;
     u16 effectNegated : 1;
     u16 unk4_3 : 13;
-} Ov020Effect;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-} UnkState;
+} Ov020EffectView;
 
 typedef struct {
     u32 unk0 : 13;
@@ -26,14 +20,7 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 marked : 1;
-    u32 unk0_15 : 17;
-} Ov020CardWord;
-
-extern UnkState data_ov020_02280274;
+extern Ov020_02280274 data_ov020_02280274;
 extern Ov020CardWord gOv020_CardListCards[];
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountFreeMonsterZones(int player);
@@ -45,9 +32,9 @@ extern void func_ov020_02238da8(int player);
 extern void Ov020_QueueDeckShuffle(int player);
 extern void Ov020_QueueSetPlayerFlag(int player, int bit, int enabled);
 
-int Ov020_ResolveDarkMagicCurtain(Ov020Effect *effect) {
+int Ov020_ResolveDarkMagicCurtain(Ov020EffectView *effect) {
     if (!effect->effectNegated) {
-        switch (data_ov020_02280274.unk4a0) {
+        switch (data_ov020_02280274.resolveResult) {
         case 0x80:
             if (Ov020_CanSpecialSummon(effect->player) == 0) {
                 return 0;

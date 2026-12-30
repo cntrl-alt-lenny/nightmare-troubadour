@@ -1,12 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020Effect;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -27,7 +19,7 @@ extern int Card_IsRitualMonster(int id);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void func_ov020_021daea0(int player, int copy);
 
-int func_ov020_021d4b3c(Ov020Effect *effect, int player, Unk_Card *card) {
+int func_ov020_021d4b3c(Ov020_021d4b3c *effect, int player, Unk_Card *card) {
     if (func_ov020_021c56e8(player, card) >= 0) {
         int opposing = effect->player != player ? 1 : 0;
         u32 count = data_ov020_02281058[player & 1].unk0;

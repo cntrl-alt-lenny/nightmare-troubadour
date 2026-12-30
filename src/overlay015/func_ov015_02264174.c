@@ -1,35 +1,22 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    int x, y, z;
-} Vec;
+#include "game/main_shared.h"
+#include "game/ov015_shared.h"
+#include "nitro/vec.h"
 
 typedef struct {
     u8 pad0[0x21];
     u8 unk21;
 } Unk02263ca4;
 
-typedef struct {
-    u8 pad0[0x1494];
-    u32 unk1494_0 : 5;
-} Ov015Work;
-
-typedef struct {
-    int unk0;
-    u32 unk4_0 : 3;
-} Struct_02096fa8;
-
-extern const Vec data_ov015_02269cf4;
+extern const Vec3 data_ov015_02269cf4;
 extern Ov015Work data_ov015_0226a4a8;
-extern Struct_02096fa8 data_02096fa8;
+extern Main_02096fa8 data_02096fa8;
 extern void MTX_Identity33_(int *);
-extern void func_ov015_022642d8(int index, Vec *scale, Vec *pos, int *rotation);
-extern void func_ov015_022648d4(int x, int y, int width, int height, Vec *out, int noMargin);
+extern void func_ov015_022642d8(int index, Vec3 *scale, Vec3 *pos, int *rotation);
+extern void func_ov015_022648d4(int x, int y, int width, int height, Vec3 *out, int noMargin);
 
-void func_ov015_02264174(Unk02263ca4 *obj, Vec *src, int hidden) {
-    Vec pos;
-    Vec scale = data_ov015_02269cf4;
+void func_ov015_02264174(Unk02263ca4 *obj, Vec3 *src, int hidden) {
+    Vec3 pos;
+    Vec3 scale = data_ov015_02269cf4;
     int rotation[9];
     Ov015Work *work;
     int index;
@@ -45,7 +32,7 @@ void func_ov015_02264174(Unk02263ca4 *obj, Vec *src, int hidden) {
         index = 6;
         break;
     case 2:
-        if (data_02096fa8.unk4_0 <= 1) {
+        if (data_02096fa8.language <= 1) {
             index = 4;
         } else {
             index = 5;

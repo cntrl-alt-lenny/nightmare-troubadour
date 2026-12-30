@@ -1,11 +1,5 @@
-typedef struct Script Script;
-
-typedef struct {
-    short unk0;
-    char pad2[6];
-    int unk8;
-    char padc[4];
-} Unk021bfa88;
+#include "game/ov010_shared.h"
+#include "game/script_player.h"
 
 typedef struct {
     Script *script;
@@ -17,15 +11,13 @@ typedef struct {
     int unk2b8;
 } Unk021bb7cc;
 
-extern Unk021bfa88 data_ov010_021bfa88[];
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
+extern Ov010_021bfa88 data_ov010_021bfa88[];
 
 int func_ov010_021bb7cc(Unk021bb7cc *arg0) {
     int value;
     void *object;
     int i;
-    Unk021bfa88 *entry = data_ov010_021bfa88;
+    Ov010_021bfa88 *entry = data_ov010_021bfa88;
 
     for (i = 0; i < 4; i++, entry++) {
         if (entry->unk8 >= 4) {

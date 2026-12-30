@@ -1,5 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 id : 13;
@@ -14,15 +13,8 @@ typedef struct {
     Ov020CardWord unk3D8[(0x7cc - 0x3d8) / 4];
 } UnkPlayer;
 
-typedef struct {
-    u8 pad0[0xa0c];
-    int unkA0C;
-    u8 padA10[0x1c];
-    int unkA2C;
-} Unk_0228204c;
-
 extern UnkPlayer data_ov020_0228104c[];
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 
 extern int func_ov020_021bf980(int player, int cardId);
 extern int func_ov020_02240124(int a, int b, int c);
@@ -30,8 +22,8 @@ extern int func_ov020_02240124(int a, int b, int c);
 int func_ov020_0222be28(int player, int cardId) {
     UnkPlayer *state = &data_ov020_0228104c[player & 1];
 
-    data_ov020_0228204c.unkA2C = player;
-    data_ov020_0228204c.unkA0C = state->unk3D8[func_ov020_021bf980(player, cardId)].player
+    data_ov020_0228204c.selectedPlayer = player;
+    data_ov020_0228204c.selectedCopy = state->unk3D8[func_ov020_021bf980(player, cardId)].player
             + (state->unk3D8[func_ov020_021bf980(player, cardId)].index << 1);
     func_ov020_02240124(1, 1, 0);
     return 0;

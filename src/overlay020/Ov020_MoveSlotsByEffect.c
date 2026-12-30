@@ -1,14 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 13;
-    u16 unk2_14 : 1;
-    u16 unk2_15 : 1;
-} Ov020Effect;
+#include "game/ov020_effect.h"
+#include "game/ov020_shared.h"
 
 typedef struct {
     u32 unk0 : 13;
@@ -24,13 +15,8 @@ typedef struct {
     u32 unkF9C;
 } UnkDuel;
 
-typedef struct {
-    u8 pad0[0x9b0];
-    int unk9B0;
-} Unk_0228204c;
-
 extern UnkDuel data_ov020_0228104c;
-extern Unk_0228204c data_ov020_0228204c;
+extern Ov020DuelView data_ov020_0228204c;
 extern u32 func_ov020_021d9218(Ov020Effect *effect, u32 mask, int flag);
 extern void func_ov020_021d8a98(int player, int slot, int flag, int id, int opposing);
 extern int func_ov020_021ee454(void);
@@ -57,7 +43,7 @@ u32 Ov020_MoveSlotsByEffect(Ov020Effect *effect, u32 mask, int kind, int flags) 
     saved = data_ov020_0228104c.unkF9C;
     selected = func_ov020_021d9218(effect, mask, flag);
     for (i = 0; i < 2; i++) {
-        player = data_ov020_0228204c.unk9B0 ^ i;
+        player = data_ov020_0228204c.turnPlayer ^ i;
         for (slot = 0, bit = player << 4; slot <= 10; bit++, slot++) {
             if (selected & (1 << bit)) {
                 func_ov020_021d8a98(player, slot, flag, effect->id, player != effect->player);
@@ -72,7 +58,7 @@ u32 Ov020_MoveSlotsByEffect(Ov020Effect *effect, u32 mask, int kind, int flags) 
         Ov020_BeginEventGroup();
         data_ov020_0228104c.unkF9C = saved | selected;
         for (i = 0; i < 2; i++) {
-            side = data_ov020_0228204c.unk9B0 ^ i;
+            side = data_ov020_0228204c.turnPlayer ^ i;
             for (index = 0, position = side << 4; index <= 10; position++, index++) {
                 if (selected & (1 << position)) {
                     int code;
@@ -85,7 +71,7 @@ u32 Ov020_MoveSlotsByEffect(Ov020Effect *effect, u32 mask, int kind, int flags) 
                     }
                     data_ov020_0228104c.unkF9C &= ~(1 << position);
                     func_ov020_021d7d60(side, index, code,
-                            flags + (side != (effect->player ^ effect->unk2_14)), effect->id);
+                            flags + (side != (effect->player ^ effect->swapPlayer)), effect->id);
                 }
             }
         }

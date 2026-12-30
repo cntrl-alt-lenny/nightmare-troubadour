@@ -1,3 +1,5 @@
+#include "game/ov000_shared.h"
+
 typedef struct {
     int unk0;
     int unk4[2];
@@ -7,28 +9,16 @@ typedef struct {
     int unk1c;
 } Unk_021c7770;
 
-typedef struct {
-    char *unk0;
-    int *unk4;
-    int *unk8;
-    int *unkC;
-    int *unk10;
-    int unk14;
-    int *unk18;
-    char pad1c[0xc];
-} Unk_021b8e24;
-
 extern const char data_ov000_0225a628[];
 
 extern void func_02037148(void *obj, void *value);
-extern int OS_SPrintf(char *dst, const char *format, ...);
-extern void func_ov000_021b9c68(Unk_021b8e24 *arg0);
-extern int func_ov000_021b8e24(Unk_021b8e24 *arg0);
+extern void func_ov000_021b9c68(Ov000_021b8e24 *arg0);
+extern int func_ov000_021b8e24(Ov000_021b8e24 *arg0);
 
 void func_ov000_021c7770(Unk_021c7770 *arg0, const char *name) {
     int zero;
     char text[0x20];
-    Unk_021b8e24 params;
+    Ov000_021b8e24 params;
 
     func_02037148(&arg0->unk1c, *arg0->unkC);
     zero = 0;

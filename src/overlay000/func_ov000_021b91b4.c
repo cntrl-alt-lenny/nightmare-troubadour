@@ -1,15 +1,6 @@
-typedef struct G3dTex G3dTex;
-
-typedef struct {
-    G3dTex *unk0;
-    void *unk4;
-    void *unk8;
-} Ov000Texture;
-
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
+#include "game/library_objects.h"
+#include "game/main_shared.h"
+#include "game/ov000_object.h"
 
 extern HeapInfo data_02096f64;
 extern int func_ov000_021b9358(Ov000Texture *texture, int *texKey, int *tex4x4Key, int *plttKey);

@@ -1,8 +1,5 @@
-typedef struct {
-    char pad0[0x1450];
-    int unk1450;
-    int unk1454;
-} Ov015Work;
+#include "game/ov015_shared.h"
+#include "game/shared_scene.h"
 
 typedef struct {
     char pad0[4];
@@ -11,14 +8,7 @@ typedef struct {
     unsigned char unk10;
 } Struct_020192dc;
 
-typedef struct {
-    char pad0[0x30];
-    int unk30;
-    int unk34;
-} Struct_02094160;
-
 extern Ov015Work data_ov015_0226a4a8;
-extern Struct_02094160 gSharedState;
 
 extern int func_ov000_021c384c(void);
 extern int func_ov000_021c383c(void);
@@ -35,84 +25,84 @@ void func_ov015_0225fca0(void) {
     switch (func_ov000_021c384c()) {
     case 1:
         func_ov015_022604d8(6);
-        gSharedState.unk30 = func_ov000_021c383c();
+        gSharedState.extraFrames = func_ov000_021c383c();
         break;
     case 2:
         func_ov015_022604d8(8);
         break;
     case 8:
         func_ov015_022604d8(6);
-        gSharedState.unk34 = 1;
-        gSharedState.unk30 = -1;
+        gSharedState.version = 1;
+        gSharedState.extraFrames = -1;
         break;
     case 0x10:
         func_ov015_022604d8(6);
-        gSharedState.unk34 = 2;
-        gSharedState.unk30 = -1;
+        gSharedState.version = 2;
+        gSharedState.extraFrames = -1;
         break;
     case 0x80:
         func_ov015_022604d8(6);
-        gSharedState.unk34 = 3;
-        gSharedState.unk30 = -1;
+        gSharedState.version = 3;
+        gSharedState.extraFrames = -1;
         break;
     case 0x20:
         func_ov015_022604d8(6);
-        gSharedState.unk34 = 4;
-        gSharedState.unk30 = -1;
+        gSharedState.version = 4;
+        gSharedState.extraFrames = -1;
         break;
     case 0x40:
         func_ov015_022604d8(6);
-        gSharedState.unk34 = 5;
-        gSharedState.unk30 = -1;
+        gSharedState.version = 5;
+        gSharedState.extraFrames = -1;
         break;
     case 0x400:
         func_ov015_022604d8(6);
-        gSharedState.unk34 = 10;
-        gSharedState.unk30 = -1;
+        gSharedState.version = 10;
+        gSharedState.extraFrames = -1;
         break;
     case 0x800:
         func_ov015_022604d8(6);
-        gSharedState.unk34 = 11;
-        gSharedState.unk30 = -1;
+        gSharedState.version = 11;
+        gSharedState.extraFrames = -1;
         break;
     default:
         switch (func_020192dc()->unk4) {
         case 1:
             func_ov015_022604d8(6);
-            gSharedState.unk30 = func_020192dc()->unk10;
+            gSharedState.extraFrames = func_020192dc()->unk10;
             break;
         case 2:
             func_ov015_022604d8(8);
             break;
         case 8:
             func_ov015_022604d8(6);
-            gSharedState.unk34 = 1;
-            gSharedState.unk30 = -1;
+            gSharedState.version = 1;
+            gSharedState.extraFrames = -1;
             break;
         case 0x10:
             func_ov015_022604d8(6);
-            gSharedState.unk34 = 2;
-            gSharedState.unk30 = -1;
+            gSharedState.version = 2;
+            gSharedState.extraFrames = -1;
             break;
         case 0x20:
             func_ov015_022604d8(6);
-            gSharedState.unk34 = 4;
-            gSharedState.unk30 = -1;
+            gSharedState.version = 4;
+            gSharedState.extraFrames = -1;
             break;
         case 0x40:
             func_ov015_022604d8(6);
-            gSharedState.unk34 = 5;
-            gSharedState.unk30 = -1;
+            gSharedState.version = 5;
+            gSharedState.extraFrames = -1;
             break;
         case 0x400:
             func_ov015_022604d8(6);
-            gSharedState.unk34 = 10;
-            gSharedState.unk30 = -1;
+            gSharedState.version = 10;
+            gSharedState.extraFrames = -1;
             break;
         case 0x800:
             func_ov015_022604d8(6);
-            gSharedState.unk34 = 11;
-            gSharedState.unk30 = -1;
+            gSharedState.version = 11;
+            gSharedState.extraFrames = -1;
             break;
         default:
             func_ov015_0226029c(func_ov015_022646f4());

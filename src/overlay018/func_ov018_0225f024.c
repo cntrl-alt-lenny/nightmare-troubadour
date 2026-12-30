@@ -1,18 +1,9 @@
-typedef struct {
-    unsigned short count;
-} AnimationBank;
-
-typedef struct CellBank CellBank;
-typedef struct CellAnimation CellAnimation;
-typedef struct PictureData PictureData;
-
-typedef struct {
-    int unk0[9];
-} ImageProxy;
-
-typedef struct {
-    int unk0[5];
-} PaletteProxy;
+#include "game/animation_bank.h"
+#include "game/library_objects.h"
+#include "game/main_shared.h"
+#include "game/ov018_shared.h"
+#include "game/picture_data.h"
+#include "game/scene2d.h"
 
 typedef struct {
     int unk0;
@@ -21,49 +12,35 @@ typedef struct {
 } PaletteData;
 
 typedef struct {
-    ImageProxy unk0[3];
-    PaletteProxy unk6c[2];
-} Struct_ov018_022602c0;
-
-typedef struct {
     const char *unk0;
     const char *unk4;
     const char *unk8;
     const char *unkc;
 } FileNames;
 
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
-
-extern Struct_ov018_022602c0 data_ov018_022602c0;
+extern Ov018_022602c0 data_ov018_022602c0;
 extern HeapInfo data_02096f64;
 
-extern void NNS_G2dInitImageProxy(int *p);
-extern void func_02036278(PaletteProxy *proxy);
-extern int func_0201bf60(CellBank **arg0, const char *arg1);
+extern void func_02036278(Ov018PaletteProxy *proxy);
+extern int func_0201bf60(G2dCellBank **arg0, const char *arg1);
 extern int func_0201befc(AnimationBank **arg0, const char *arg1);
 extern CellAnimation *func_0201bfd4(int arg0);
-extern void *NNS_G2dGetAnimSequenceByIdx(AnimationBank *bank, unsigned int index);
-extern void NNS_G2dInitCellAnimation(CellAnimation *animation, const void *sequence, CellBank *cellBank);
 extern void *func_0201be98(PictureData **out, const char *name);
 extern void *func_0201be34(PaletteData **out, const char *name);
-extern void NNS_G2dLoadImage1DMapping(PictureData *h, int offset, int mode, int *out);
-extern void func_0201bd54(void *colours, int offset, int engine, PaletteProxy *proxy, int size);
+extern void func_0201bd54(void *colours, int offset, int engine, Ov018PaletteProxy *proxy, int size);
 extern void func_02007320(void *p);
 extern void NNS_FndFreeToExpHeap(char *o, void *p);
 
-void func_ov018_0225f024(AnimationBank **bank, CellBank **cellBank, CellAnimation **animations, int imageOffset,
+void func_ov018_0225f024(AnimationBank **bank, G2dCellBank **cellBank, CellAnimation **animations, int imageOffset,
     int paletteOffset, int engine, FileNames *names, int format)
 {
     PictureData *picture;
     PaletteData *palette;
-    ImageProxy *image;
-    PaletteProxy *proxy;
+    Ov018ImageProxy *image;
+    Ov018PaletteProxy *proxy;
     void *file;
     int i;
-    Struct_ov018_022602c0 *state = &data_ov018_022602c0;
+    Ov018_022602c0 *state = &data_ov018_022602c0;
     int index = 0;
 
     switch (engine) {
