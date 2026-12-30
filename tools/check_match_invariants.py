@@ -79,6 +79,7 @@ class Issue:
     path: str | None            # file path (repo-relative), if known
     message: str
     suggestion: str
+    is_function: bool = False   # the offending symbol is a function by its kind, not by its name
 
 
 # --------------------------------------------------------------------------- #
@@ -167,6 +168,7 @@ def check_complete_tu_renames(
                             f"if the identity is known; leave as-is if "
                             f"renaming would be a guess (see brief 003)."
                         ),
+                        is_function=s.is_function,
                     ))
                     break
     return out
@@ -735,7 +737,8 @@ def main() -> int:
     )
 
     if args.names_can_wait:
-        rest = [i for i in issues if i.check != "complete_tu_rename" or i.severity != "warn"]
+        rest = [i for i in issues if not (
+            i.check == "complete_tu_rename" and i.severity == "warn" and i.is_function)]
         if not args.json:
             print(f"{len(issues) - len(rest)} functions with C have no name yet")
         issues = rest
