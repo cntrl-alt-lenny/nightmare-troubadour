@@ -13,13 +13,14 @@ What it does:
      delinks.txt that do not fit their compiler suffix;
   2. builds the three games at the same time, each from its own build/<region>/build.ninja,
      and compares their SHA-1 with the original. The old ROM is deleted first, so it is
-     always linked anew. After a change that deletes or moves source files, use --clean:
-     an old object file must not hide a missing one;
+     always packed anew; ninja links again only when something changed. --clean deletes the
+     whole build/<region>/ first, so that nothing old is left;
   3. then, again at the same time: check_references.py, check_fake_matches.py and
-     check_call_mismatches.py --check, and the tests, divided over several processes.
+     check_call_mismatches.py --check, and the tests, divided over several processes. A
+     test that one plain collection finds and no process ran fails the gate.
 
-A region that already passed at this very commit, with nothing changed since, is skipped
-and says SKIP; --clean builds it again.
+A region that already passed at this very commit, in a clean tree and with the ROM it built
+still there unchanged, is skipped and says SKIP; --clean builds it again.
 
 The output is the real output of every step, region by region. Do not pipe it through
 another program, which would replace the exit code: `--log PATH` writes the file. The last
@@ -35,11 +36,14 @@ from __future__ import annotations
 
 import argparse
 import ast
+import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import traceback
@@ -53,7 +57,6 @@ ROOT = Path(__file__).resolve().parent.parent
 PY = sys.executable
 REGIONS = ["eur", "usa", "jpn"]
 DSD_MARKER = "0.11"  # the pinned dsd tag (configure.DSD_VERSION = v0.11.0)
-TOOLCHAIN_RULE = "download_tool"
 TOOLCHAIN_MARKERS = (
     "mwccarm.exe",
     "mwldarm.exe",
@@ -66,12 +69,13 @@ TOOLCHAIN_MARKERS = (
     "requests.exceptions.",
     "zipfile.badzipfile",
 )
-STATE_PATH = ROOT / "build" / "gate3-state.json"
-CPUS = os.cpu_count() or 4
-TEST_PROCESSES = max(1, min(8, CPUS // 2))
+PROCESSES = max(2, min(6, os.cpu_count() or 4))  # at the same time; more would need too much memory
+TEST_PARTS = 10  # more than PROCESSES, so that no process waits for one long part
 SPLIT_BYTES = 30_000  # a test file larger than this is divided by class
 SLOW = 5  # tests that start programs count as this many times their size
 _LOCAL = threading.local()
+_SLOTS = threading.BoundedSemaphore(PROCESSES)
+_DOWNLOADS = threading.Lock()
 
 
 def say(text: str = "", end: str = "\n") -> None:
@@ -145,10 +149,14 @@ def worktree_clean() -> bool:
     return result.returncode == 0 and not result.stdout.strip()
 
 
+def state_path() -> Path:
+    return ROOT / "build" / "gate3-state.json"
+
+
 def load_gate_state() -> dict[str, object] | None:
     """Load a valid resume record; malformed or missing state fails closed."""
     try:
-        state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+        state = json.loads(state_path().read_text(encoding="utf-8"))
     except (FileNotFoundError, OSError, json.JSONDecodeError):
         return None
     if not isinstance(state, dict) or not isinstance(state.get("sha"), str):
@@ -159,6 +167,32 @@ def load_gate_state() -> dict[str, object] | None:
     return state
 
 
+def rom_path(region: str) -> Path:
+    return ROOT / f"nightmare-troubadour_{region}.nds"
+
+
+def rom_hash(region: str) -> str | None:
+    """The SHA-1 of the ROM that was built, or None when there is none."""
+    try:
+        with rom_path(region).open("rb") as stream:
+            return hashlib.file_digest(stream, "sha1").hexdigest()
+    except OSError:
+        return None
+
+
+def forget_pass(regions: list[str]) -> None:
+    """A region that is about to be built has no pass until it earns one again."""
+    state = load_gate_state()
+    if state is None:
+        state_path().unlink(missing_ok=True)
+        return
+    kept = state["regions"]
+    assert isinstance(kept, dict)
+    for region in regions:
+        kept.pop(region, None)
+    state_path().write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+
+
 def save_gate_state(sha: str, region: str, pass_line: str) -> None:
     """Record one observed region pass as a gitignored build artifact."""
     state = load_gate_state()
@@ -166,13 +200,18 @@ def save_gate_state(sha: str, region: str, pass_line: str) -> None:
         state = {"sha": sha, "regions": {}}
     regions = state["regions"]
     assert isinstance(regions, dict)
-    regions[region] = {"sha": sha, "pass": pass_line}
-    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+    regions[region] = {"sha": sha, "pass": pass_line, "rom": rom_hash(region)}
+    state_path().parent.mkdir(parents=True, exist_ok=True)
+    state_path().write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
 
 
 def resume_regions(sha: str | None, *, clean: bool) -> dict[str, str]:
-    """Return only same-HEAD, clean-tree, non-cleaned region records."""
+    """The regions whose saved pass still holds: same commit, clean tree, and the ROM they
+    built is there unchanged."""
+    if clean:
+        print("gate3: --clean invalidates saved region results; re-running all regions")
+        state_path().unlink(missing_ok=True)
+        return {}
     if sha is None:
         print("gate3: resume disabled — HEAD could not be identified; re-running all regions")
         return {}
@@ -180,13 +219,6 @@ def resume_regions(sha: str | None, *, clean: bool) -> dict[str, str]:
         print("gate3: resume disabled — working tree is dirty; re-running all regions")
         return {}
     state = load_gate_state()
-    if clean:
-        print("gate3: --clean invalidates saved region results; re-running all regions")
-        try:
-            STATE_PATH.unlink()
-        except FileNotFoundError:
-            pass
-        return {}
     if state is None or state.get("sha") != sha:
         print("gate3: resume disabled — state missing or from another commit; re-running all regions")
         return {}
@@ -194,9 +226,13 @@ def resume_regions(sha: str | None, *, clean: bool) -> dict[str, str]:
     assert isinstance(regions, dict)
     valid: dict[str, str] = {}
     for region, record in regions.items():
-        if isinstance(region, str) and isinstance(record, dict):
-            if record.get("sha") == sha and isinstance(record.get("pass"), str):
-                valid[region] = record["pass"]
+        if region not in REGIONS or not isinstance(record, dict) or record.get("sha") != sha \
+                or not isinstance(record.get("pass"), str):
+            continue
+        if not record.get("rom") or record["rom"] != rom_hash(region):
+            print(f"[{region}] its ROM is gone or was changed since it passed; building it again")
+            continue
+        valid[region] = record["pass"]
     return valid
 
 
@@ -238,13 +274,14 @@ def check_dsd_binary() -> bool:
     return True
 
 
-def run(cmd: list[str]) -> CommandResult:
+def run(cmd: list[str], env: dict[str, str] | None = None) -> CommandResult:
     """Run from ROOT, stream output live, and retain it for attribution."""
     say(f"\n$ {' '.join(cmd)}")
     try:
         proc = subprocess.Popen(
             cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             text=True, encoding="utf-8", errors="replace", bufsize=1,
+            env=None if env is None else {**os.environ, **env},
         )
     except OSError as exc:
         output = f"{type(exc).__name__}: {exc}"
@@ -262,30 +299,26 @@ def run(cmd: list[str]) -> CommandResult:
     )
 
 
-def clean_non_toolchain_outputs(ninja: tuple[str, ...] = ("ninja",)) -> CommandResult:
-    """Clean generated outputs while preserving downloaded tool binaries.
-
-    `ninja -t clean` without rule selection also removes outputs of the
-    `download_tool` rule, forcing every `--clean` gate to re-download the
-    compiler bundle and creating avoidable locked-file races between
-    worktrees. Clean every current generated-output rule except the
-    downloader so newly added output rules remain covered automatically.
-    """
-    rules_result = run([*ninja, "-t", "rules"])
-    if rules_result.returncode != 0:
-        return rules_result
-    rules = sorted({
-        line.strip() for line in rules_result.output.splitlines()
-        if line.strip() and not line.startswith("$")
-        and line.strip() != TOOLCHAIN_RULE
-    })
-    if not rules:
-        return CommandResult(1, "ninja reported no generated-output rules", True)
-    return run([*ninja, "-t", "clean", "-r", *rules])
+def remove_build(region: str) -> None:
+    """Delete build/<region>/: every object, also one whose source is gone and that ninja
+    therefore no longer knows. The downloaded tools are elsewhere and stay."""
+    if region not in REGIONS:
+        raise ValueError(region)
+    folder = ROOT / "build" / region
+    if folder.exists():
+        shutil.rmtree(folder)
 
 
-def gate_region(ver: str, clean: bool) -> RegionResult:
+def gate_region(ver: str, clean: bool, jobs: int = PROCESSES) -> RegionResult:
     say(f"\n{'=' * 20} {ver} {'=' * 20}")
+    rom_path(ver).unlink(missing_ok=True)
+    if clean:
+        try:
+            remove_build(ver)
+        except OSError as exc:
+            say(f"[{ver}] CLEAN-FAIL: {exc}")
+            return RegionResult(False, True)
+        say(f"[{ver}] build/{ver} deleted")
     configured = run([PY, "tools/configure.py", ver, "--only-region-file"])
     if configured.returncode != 0:
         if configured.infrastructure:
@@ -293,20 +326,12 @@ def gate_region(ver: str, clean: bool) -> RegionResult:
             return RegionResult(False, True)
         say(f"[{ver}] CONFIGURE-FAIL")
         return RegionResult(False)
-    # Clean-tree: always remove the built ROM so `ninja sha1` relinks from
-    # current inputs (never trusts a lingering .nds); --clean also wipes the
-    # object tree to defeat stale-.o masking on delete/move changes.
-    (ROOT / f"nightmare-troubadour_{ver}.nds").unlink(missing_ok=True)
     ninja = ("ninja", "-f", f"build/{ver}/build.ninja")
-    if clean:
-        cleaned = clean_non_toolchain_outputs(ninja)
-        if cleaned.returncode != 0:
-            if cleaned.infrastructure:
-                say(f"[{ver}] INFRASTRUCTURE ERROR")
-                return RegionResult(False, True)
-            say(f"[{ver}] CLEAN-FAIL")
-            return RegionResult(False)
-    checked = run([*ninja, "-j", str(max(2, CPUS // 3 + 1)), "sha1"])
+    # The regions share the downloaded tools: one of them fetches what is missing, the others wait.
+    with _DOWNLOADS:
+        checked = run([*ninja, "downloads"])
+    if checked.returncode == 0:
+        checked = run([*ninja, "-j", str(jobs), "sha1"])
     if checked.returncode != 0:
         if checked.infrastructure:
             say(f"[{ver}] INFRASTRUCTURE ERROR")
@@ -318,49 +343,35 @@ def gate_region(ver: str, clean: bool) -> RegionResult:
     return RegionResult(True, pass_line=pass_line)
 
 
-def test_shards(count: int) -> list[list[str]]:
-    """The pytest arguments of each process. Together they are all of tests/, once.
+def divide_tests(ids: list[str], count: int) -> list[list[str]]:
+    """The arguments of each pytest process: together they name every one of `ids` once.
 
-    Work is divided by estimated time: whole files, and the test classes of large files. What is
-    left of a divided file runs with those classes deselected, so nothing can be missed.
+    Work is divided by estimated time: whole files, and the classes and functions of large files.
+    Every part is named by its exact id. (--deselect would not do: it goes by the beginning of the
+    id, so that TestRel would also take away TestRela.)
     """
-    pieces: list[tuple[int, list[str]]] = []
-    for path in sorted((ROOT / "tests").rglob("test_*.py")):
-        name = path.relative_to(ROOT).as_posix()
-        text = path.read_text(encoding="utf-8")
+    sizes: dict[str, dict[str, int]] = {}  # file -> class or function -> size
+    weights: dict[str, int] = {}
+    for file in {i.split("::")[0] for i in ids}:
+        text = (ROOT / file).read_text(encoding="utf-8")
         weight = SLOW if "subprocess" in text else 1
-        size, rest = weight * len(text), [name]
-        if size > SPLIT_BYTES:
-            for node in ast.parse(text).body:
-                if isinstance(node, ast.ClassDef) and any(
-                    isinstance(item, ast.FunctionDef) and item.name.startswith("test_") for item in node.body
-                ):
-                    part = weight * len(ast.get_source_segment(text, node) or "")
-                    pieces.append((part, [f"{name}::{node.name}"]))
-                    rest += ["--deselect", f"{name}::{node.name}"]
-                    size -= part
-        pieces.append((size, rest))
-    shards: list[tuple[int, list[str]]] = [(0, []) for _ in range(max(1, min(count, len(pieces))))]
-    for size, arguments in sorted(pieces, key=lambda piece: (-piece[0], piece[1])):
-        lightest = min(range(len(shards)), key=lambda i: shards[i][0])
-        total, listed = shards[lightest]
-        shards[lightest] = (total + size, listed + arguments)
-    return [_without_conflicts(arguments) for _, arguments in shards]
-
-
-def _without_conflicts(arguments: list[str]) -> list[str]:
-    """--deselect holds for the whole process. Where a divided class came back to the rest
-    of its own file, the file simply runs it again as a part of itself."""
-    asked = {a for before, a in zip(["", *arguments], arguments, strict=False) if before != "--deselect"}
-    kept: list[str] = []
-    back = set()
-    for argument in arguments:
-        if kept and kept[-1] == "--deselect" and argument in asked:
-            kept.pop()
-            back.add(argument)
+        weights[file] = weight * len(text)
+        sizes[file] = {node.name: weight * len(ast.get_source_segment(text, node) or "")
+                       for node in ast.parse(text).body if isinstance(node, (ast.ClassDef, ast.FunctionDef))}
+    pieces: dict[str, int] = {}
+    for test in ids:
+        file, name = test.split("::")[:2]
+        name = name.split("[")[0]
+        if weights[file] > SPLIT_BYTES:
+            pieces[f"{file}::{name}"] = sizes[file].get(name, 0)
         else:
-            kept.append(argument)
-    return [a for before, a in zip(["", *kept], kept, strict=False) if a not in back or before == "--deselect"]
+            pieces[file] = weights[file]
+    parts: list[tuple[int, list[str]]] = [(0, []) for _ in range(max(1, min(count, len(pieces))))]
+    for piece, size in sorted(pieces.items(), key=lambda item: (-item[1], item[0])):
+        lightest = min(range(len(parts)), key=lambda i: parts[i][0])
+        total, listed = parts[lightest]
+        parts[lightest] = (total + size, [*listed, piece])
+    return [listed for _, listed in parts]
 
 
 def add_summaries(outputs: list[str]) -> str | None:
@@ -373,31 +384,58 @@ def add_summaries(outputs: list[str]) -> str | None:
             return None
         for number, word in counts:
             total[word] += int(number)
-    del total["deselected"]  # they ran in another process
     return ", ".join(f"{number} {word}" for word, number in total.items())
 
 
+def compare_ids(expected: list[str], ran: list[str]) -> list[str]:
+    """What is wrong when the tests that ran are not exactly those of the plain collection."""
+    wanted, seen = Counter(expected), Counter(ran)
+    return ([f"collected but not run: {i}" for i in sorted((wanted - seen).elements())]
+            + [f"run but not collected, or run twice: {i}" for i in sorted((seen - wanted).elements())])
+
+
 def run_tests(invariants: bool) -> bool:
-    """pytest over tests/, in several processes; True when all passed. A process that
-    failed shows its whole output. check_match_invariants.py is for information only."""
+    """pytest over tests/, in several processes; True when every test ran and passed. A process
+    that failed shows its whole output. check_match_invariants.py is for information only."""
     start = time.monotonic()
-    command = [PY, "-m", "pytest", "-q", "-p", "no:cacheprovider"]
-    shards = test_shards(TEST_PROCESSES)
-    say(f"\n$ {' '.join(command)} tests   (in {len(shards)} processes)")
+    command = [PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-p", "gate3_ids"]
+    with tempfile.TemporaryDirectory() as directory:
+        folder = Path(directory)
 
-    def one(shard: list[str]) -> CommandResult:
-        _LOCAL.lines = []  # shown below, and only when something failed
-        return run([*command, *shard])
+        def pytest(name: str, *arguments: str) -> tuple[CommandResult, list[str]]:
+            """The result, and the ids that tools/gate3_ids.py wrote."""
+            _LOCAL.lines = []  # shown below, and only when something failed
+            ids = folder / f"{name}.ids"
+            tools = os.pathsep.join(filter(None, [str(Path(__file__).resolve().parent),
+                                                  os.environ.get("PYTHONPATH")]))
+            with _SLOTS:
+                result = run([*command, *arguments], {"GATE3_IDS": str(ids), "PYTHONPATH": tools})
+            return result, ids.read_text(encoding="utf-8").splitlines() if ids.is_file() else []
 
-    with ThreadPoolExecutor(len(shards)) as pool:
-        results = list(pool.map(one, shards))
+        with ThreadPoolExecutor(PROCESSES) as pool:
+            collection, expected = pool.submit(pytest, "all", "--collect-only", "tests").result()
+            if collection.returncode != 0 or not expected:
+                say(collection.output)
+                say("[pytest] FAIL: the tests could not be collected")
+                return False
+            parts = divide_tests(expected, TEST_PARTS)
+            say(f"\n$ {' '.join(command)} tests   (in {len(parts)} parts, up to {PROCESSES} at a time)")
+            jobs = []
+            for number, part in enumerate(parts):
+                (folder / f"{number}.args").write_text("\n".join(part) + "\n", encoding="utf-8")
+                jobs.append(pool.submit(pytest, str(number), f"@{folder / f'{number}.args'}"))
+            finished = [job.result() for job in jobs]
+    results = [result for result, _ in finished]
     summary = add_summaries([result.output for result in results])
-    # 5: every test of this process was deselected, because another one runs it
-    failed = [r for r in results if r.returncode != 0 and not (r.returncode == 5 and " deselected in " in r.output)]
+    failed = [result for result in results if result.returncode != 0]
     for result in failed if summary is not None else results:
         say(result.output)
-    say(f"{summary or 'no pytest summary'} in {time.monotonic() - start:.1f}s")
-    tests_ok = summary is not None and "passed" in summary and not failed
+    lost = compare_ids(expected, [i for _, ids in finished for i in ids])
+    for line in lost:
+        say(f"  {line}")
+    say(f"{summary or 'no pytest summary'} in {time.monotonic() - start:.1f}s; "
+        f"{len(expected)} tests collected, {len(lost)} lost or run twice")
+    tests_ok = summary is not None and "passed" in summary and not failed and not lost
     say("[pytest] " + ("OK" if tests_ok else "FAIL"))
     if invariants:
         code = run([PY, "tools/check_match_invariants.py"]).returncode
@@ -421,7 +459,8 @@ def run_checkers(regions: list[str], *, source_lint: bool) -> dict[str, int]:
         commands["call-mismatches"] = ["tools/check_call_mismatches.py", "--check", *versions]
 
     def one(name: str) -> int:
-        code = run([PY, *commands[name]]).returncode
+        with _SLOTS:
+            code = run([PY, *commands[name]]).returncode
         say(f"[{name}] exit {code}")
         return code
 
@@ -530,8 +569,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     ap.add_argument(
         "--clean", action="store_true",
-        help="clean generated outputs before each region (preserves downloaded "
-             "tools; use when a change deletes or moves source, not for pure additions)",
+        help="delete build/<region>/ and the built ROM first, and ignore saved results "
+             "(downloaded tools stay)",
     )
     ap.add_argument("--no-tests", action="store_true",
                     help="skip the pytest step")
@@ -594,8 +633,10 @@ def _gate(ap: argparse.ArgumentParser, args: argparse.Namespace) -> int:
     if scope == "all":
         saved = resume_regions(current_commit_sha(), clean=args.clean)
         before = current_commit_sha()
+        todo = [ver for ver in regions if ver not in saved]
+        forget_pass(todo)
         built = side_by_side([
-            lambda ver=ver: gate_region(ver, args.clean) for ver in regions if ver not in saved
+            lambda ver=ver: gate_region(ver, args.clean, max(1, PROCESSES // len(todo))) for ver in todo
         ])
         region_results: list[RegionResult] = []
         for ver in regions:
@@ -610,6 +651,7 @@ def _gate(ap: argparse.ArgumentParser, args: argparse.Namespace) -> int:
                 if sha is not None and sha == before:
                     save_gate_state(sha, ver, result.pass_line)
     else:
+        forget_pass(regions)
         region_results = [gate_region(ver, args.clean) for ver in regions]
     failed = [ver for ver, result in zip(regions, region_results, strict=True)
               if not result.ok]
@@ -620,7 +662,12 @@ def _gate(ap: argparse.ArgumentParser, args: argparse.Namespace) -> int:
     tests_ran = not args.no_tests and scope in ("all", "tests")
     if tests_ran and regions:
         print(f"\n{'=' * 20} eur config for the tests {'=' * 20}", flush=True)
-        run([PY, "tools/configure.py", "eur"])
+        configured = run([PY, "tools/configure.py", "eur"])
+        if configured.returncode != 0:
+            print("\n==================== GATE FAIL ====================", flush=True)
+            print(f"  configure for the tests failed (exit {configured.returncode}); no check or test ran", flush=True)
+            return 2 if configured.infrastructure else 1
+    roms = {ver: rom_hash(ver) for ver in regions}
     print(f"\n{'=' * 20} checks and tests {'=' * 20}", flush=True)
     with ThreadPoolExecutor(1) as pool:
         def quietly() -> tuple[bool, str]:
@@ -632,10 +679,11 @@ def _gate(ap: argparse.ArgumentParser, args: argparse.Namespace) -> int:
         tests_ok, output = testing.result() if testing else (True, "")
         print(output, end="", flush=True)
 
+    touched = [ver for ver in regions if rom_hash(ver) != roms[ver]]
     label, exit_code = verdict(
         failed=failed,
         checks_run=len(regions) + int(tests_ran) + len(checkers),
-        tests_ok=tests_ok,
+        tests_ok=tests_ok and not touched,
         infrastructure=infrastructure,
         checkers=checkers,
     )
@@ -649,6 +697,8 @@ def _gate(ap: argparse.ArgumentParser, args: argparse.Namespace) -> int:
             print(f"  {name} check did not pass (exit {code})", flush=True)
     if not tests_ok:
         print("  tests failed", flush=True)
+    for ver in touched:
+        print(f"  a check or a test changed the built ROM of {ver}", flush=True)
     return exit_code
 
 
