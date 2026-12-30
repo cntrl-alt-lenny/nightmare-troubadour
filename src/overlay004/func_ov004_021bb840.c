@@ -17,7 +17,6 @@ extern int func_0202d370(u32 id);
 extern int func_0202e214(u32 id, int frames);
 extern int func_020202fc(int, int);
 extern void *func_0202d7fc(int a, int b, int c, int d);
-extern int func_ov004_021bb7d0(Ov004_021bb7d0 *self, int arg);
 
 int func_ov004_021bb840(Ov004_021bb7d0 *self) {
     Ov004_021be8c0 *entry = &data_ov004_021be8c0[self->unk18][self->unk14];

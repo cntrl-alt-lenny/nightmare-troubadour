@@ -7,7 +7,6 @@ extern int func_020278f4(int code);
 extern u32 Card_GetPack(int id);
 extern int func_020274a4(int cardId);
 extern int func_020202fc(int index, int value);
-extern int func_ov004_021bd990(Ov004_021bd310 *self, int index);
 
 int func_ov004_021bc36c(Ov004_021bb7d0 *self) {
     int i;

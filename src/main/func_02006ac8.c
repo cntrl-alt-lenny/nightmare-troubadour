@@ -61,7 +61,7 @@ void func_02006ac8(void) {
     func_020084e8();
     REG_POWCNT1 = (REG_POWCNT1 & ~0x20e) | 0x20e;
     GX_SetBankForLCDC(0x1ff);
-    MI_CpuClearFast((void *)0x6800000, 0xa4000);
+    MI_CpuClearFast(VRAM_LCDC, 0xa4000);
     func_02043820();
     G3d_InstallCommandBuffer(data_02093e5c);
     GX_VBlankIntr(1);

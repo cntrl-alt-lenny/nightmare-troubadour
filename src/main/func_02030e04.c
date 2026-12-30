@@ -68,8 +68,8 @@ SoundBlock *func_02030e04(SoundLoadRequest *request, int bankNo, int waveArcNo, 
         head->unk1b = 0;
         head->unk1a = 7;
         head->unkc = size;
-        /* waveOffset[2 * count] ends the two tables. Indexing by count changes the register allocation. */
-        *(unsigned int *)((char *)head + allocSize + 0x1c) = 0;
+        /* The last word after the two wave offset tables is their terminator. */
+        ((unsigned int *)((char *)(head + 1) + allocSize))[-1] = 0;
         if (flags & 0x8000) {
             if (size != func_02031418(0, fileId, (char *)(head + 1), size, 0, 0)) {
                 return 0;

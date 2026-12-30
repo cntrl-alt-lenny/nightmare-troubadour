@@ -29,7 +29,6 @@ extern const NumberLayoutTable data_ov011_0226bf38;
 
 extern u32 func_ov011_02263070(void);
 extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
-/* Its definition names only the first parameter; r1 and r2 are set for it here. */
 extern void func_ov000_021bb654(Ov000Object *obj, int x, int y);
 extern int func_ov000_021bc9f4(int id);
 extern void func_ov011_02263d24(Ov000Object *objs, int arg1, int value, int x, unsigned int y, int width, int count, int fill);

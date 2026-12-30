@@ -6,7 +6,6 @@ extern unsigned int Touch_IsHeld(void);
 extern u32 func_02006590(void);
 extern void Touch_GetPoint(int *x, int *y);
 extern int func_020202fc(int index, int value);
-extern int func_ov004_021bd990(Ov004_021bd310 *self, int index);
 
 int func_ov004_021bc80c(Ov004_021bb7d0 *self) {
     void *object;

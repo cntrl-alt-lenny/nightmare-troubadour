@@ -1,3 +1,4 @@
+#include "game/sprite_load.h"
 #include "game/cell_animation.h"
 #include "game/main_shared.h"
 

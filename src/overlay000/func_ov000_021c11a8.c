@@ -1,4 +1,4 @@
-#include "game/animation_bank.h"
+#include "game/sprite_load.h"
 #include "game/background_load.h"
 #include "game/main_shared.h"
 #include <nitro/mi.h>
@@ -21,9 +21,6 @@ extern void func_02006d70(void *arg0);
 extern void func_02007320(void *block);
 extern void func_0201bc9c(AnimationBank *animations, CellAnimation **sprites, void **loaded);
 extern void func_0201c2f8(void);
-extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, const char *const *paths,
-    int extended, int paletteSize, void **loaded);
 extern void func_ov000_021c006c(void);
 
 int func_ov000_021c11a8(void) {
@@ -96,7 +93,7 @@ int func_ov000_021c11a8(void) {
     files = data_ov000_02257f74;
     func_0201c2f8();
     func_0201bb2c(&story->iconAnimations, &story->iconCells, story->icons,
-        0x1f800, 0x40, 2, files.paths, 0, 0x20, story->iconsLoaded);
+        0x1f800, 0x40, 2, &files, 0, 0x20, story->iconsLoaded);
 
     MI_CpuClearFast(Layer_GetMap(8), 0x800);
     MI_CpuClearFast(Layer_GetTiles(8), 0x20);

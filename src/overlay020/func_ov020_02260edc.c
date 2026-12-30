@@ -17,7 +17,7 @@ void func_ov020_02260edc(Ov020Dialog *self) {
     load.layer = 8;
     load.map = self->row * 64 + 8;
     load.tileOffset = 0xa040;
-    load.extendedSlot = 7;
+    load.extendedSlot = -1;
     load.paletteOffset = 0xa00;
     load.useExtendedPalette = 1;
     GraphicsLoad_Run(&load);
@@ -27,7 +27,7 @@ void func_ov020_02260edc(Ov020Dialog *self) {
     load.layer = 8;
     load.mapBuffer = self->frameRows;
     load.tileOffset = 0xb840;
-    load.extendedSlot = 7;
+    load.extendedSlot = -1;
     load.paletteOffset = 0xa00;
     load.useExtendedPalette = 1;
     GraphicsLoad_Run(&load);

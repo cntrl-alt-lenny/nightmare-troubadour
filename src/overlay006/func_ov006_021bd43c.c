@@ -1,7 +1,5 @@
 #include "game/ov006_shared.h"
 
-extern int func_ov006_021bed94(Ov006_021c03f4 *self, int arg1);
-
 int func_ov006_021bd43c(Ov006_021bb7dc *self, int arg1) {
     int mode;
 

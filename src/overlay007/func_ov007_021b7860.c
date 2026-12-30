@@ -9,7 +9,6 @@ extern void *Script_FindObject(Script *script, int type, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);
 extern int func_020202b8(int option, char *value);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern int func_ov007_021b6f04(Ov007_021b8ecc *self);
 
 int func_ov007_021b7860(Ov007_021b8ecc *self) {
     int i;

@@ -3,7 +3,6 @@
 #include "game/save.h"
 #include "game/card_files.h"
 
-extern void func_02027eb8(CardFiles *arg0);
 extern void func_02027d90(int arg0);
 extern void func_02026c5c(UnkStruct_021ab294 *arg0);
 extern void func_02026b9c(int arg0);

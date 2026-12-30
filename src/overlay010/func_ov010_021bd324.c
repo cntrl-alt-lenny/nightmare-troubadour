@@ -30,7 +30,6 @@ extern u32 Card_GetId(int index);
 extern int Card_IsToken(int id);
 extern int func_020274c8(int cardId);
 extern int func_02027480(int cardId);
-extern int func_ov003_021b8ab4(Ov003ScrollBar *bar);
 extern void func_02057ab0(void *base, int count, int size, Compare compare);
 extern int func_ov010_021bb77c(const void *left, const void *right);
 extern int func_ov010_021bf35c(void *self, int value);

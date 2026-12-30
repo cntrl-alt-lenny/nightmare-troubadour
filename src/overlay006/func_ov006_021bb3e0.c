@@ -1,7 +1,5 @@
 #include "game/ov006_shared.h"
 
-extern int func_ov006_021be41c(Ov006_021bb7dc *state);
-extern int func_ov006_021bee04(Ov006_021c03f4 *state);
 extern int ScriptPlayer_Update(void);
 extern int func_ov006_021be414(void *self);
 extern int func_ov006_021bedfc(void *self);

@@ -1,12 +1,5 @@
+#include "game/scene2d.h"
 typedef unsigned int u32;
-
-typedef struct {
-    int width;
-    int height;
-    int x;
-    int y;
-    char pad10[0x24];
-} TextState;
 
 typedef void (*DrawGlyph)(TextState *text, int code, char *tiles, int x, int y, int size);
 

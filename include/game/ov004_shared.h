@@ -66,4 +66,41 @@ extern int func_ov004_021bc36c(Ov004_021bb7d0 *self);
 extern int func_ov004_021bc80c(Ov004_021bb7d0 *self);
 extern int func_ov004_021bdb38(Ov004_021bedd4 *self, int value);
 
+extern int func_ov004_021bd180(Ov004_021bb7d0 *self);
+extern int func_ov004_021bd1dc(Ov004_021bd310 *self, char *string, int arg);
+
+extern int func_ov004_021bcea4(Ov004_021bb7d0 *self);
+
+extern int func_ov004_021bda0c(Ov004_021bd310 *self);
+
+extern int func_ov004_021bdb74(Ov004_021bedd4 *self);
+
+extern int func_ov004_021bdb44(Ov004_021bedd4 *self);
+
+extern int func_ov004_021bdaa8(Ov004_021bd310 *self);
+
+extern int func_ov004_021bdc8c(Ov004_021bedd4 *self);
+
+extern int func_ov004_021bdadc(Ov004_021bd310 *self);
+
+extern int func_ov004_021bdcc8(Ov004_021bedd4 *self);
+
+extern int func_ov004_021bb7d0(Ov004_021bb7d0 *self, int arg);
+
+extern int func_ov004_021bc284(Ov004_021bb7d0 *self);
+
+extern int func_ov004_021bd990(Ov004_021bd310 *self, int index);
+
+extern int func_ov004_021bbe64(Ov004_021bb7d0 *self);
+
+extern int func_ov004_021bc0e0(Ov004_021bb7d0 *self);
+
+extern int func_ov004_021bbf90(Ov004_021bb7d0 *self);
+
+extern int func_ov004_021bd310(Ov004_021bd310 *self);
+
+extern int func_ov004_021bd7c8(Ov004_021bd310 *self);
+
+extern int func_ov004_021bd4e0(Ov004_021bd310 *self);
+
 #endif /* GAME_OV004_SHARED_H_ */

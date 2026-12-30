@@ -1,10 +1,5 @@
 #include "game/ov020_effect.h"
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 18;
-} Ov020CardWord;
+#include "game/ov020_card_word.h"
 
 extern void *Ov020_GetCardWordByCopy(int copy);
 extern int Card_IsMonster(int id);

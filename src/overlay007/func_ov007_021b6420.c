@@ -8,8 +8,6 @@ extern u32 data_02093e54;
 
 extern int ScriptPlayer_Update(void);
 extern void func_0200b2dc(void);
-extern int func_ov007_021b6c50(Ov007_021b8e90 *arg0);
-extern int func_ov007_021b7b70(Ov007_021b8ecc *arg0);
 extern int ScriptPlayer_Draw(void);
 extern void func_0200aec4(void);
 

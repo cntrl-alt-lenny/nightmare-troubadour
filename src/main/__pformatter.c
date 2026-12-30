@@ -12,7 +12,7 @@ extern u8 data_02093c00[];
 
 extern char *func_02058db0(const char *s, int c);
 extern int Runtime_GetStringLength(const char *s);
-extern u8 *func_020574d4(const u8 *s, char **ap, PrintfFormat *format);
+extern const u8 *func_020574d4(const u8 *s, char **ap, PrintfFormat *format);
 extern u8 *func_02056f88(u64 value, u8 *end, PrintfFormat format);
 extern u8 *func_02057270(unsigned int value, u8 *end, PrintfFormat format);
 extern u8 *func_02056440(double value, u8 *end, PrintfFormat format);
@@ -53,7 +53,7 @@ int __pformatter(int (*write)(void *, const char *, int), void *context, char *f
         if (count != 0 && !write(context, text, count)) {
             return -1;
         }
-        text = (char *)func_020574d4((const u8 *)spec, &ap, &format);
+        text = (const char *)func_020574d4((const u8 *)spec, &ap, &format);
         switch (format.conversion) {
         case 'd':
         case 'i':

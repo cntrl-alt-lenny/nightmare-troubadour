@@ -33,7 +33,6 @@ extern void GXS_SetGraphicsMode(unsigned int v);
 extern void GX_DispOn(void);
 extern void func_02005c1c(int mask);
 extern void Text_SetWidthModeForLanguage(int language);
-extern void func_02027eb8(CardFiles *files);
 extern void func_02027d90(int language);
 extern int func_0201f308(void);
 extern int ScriptPlayer_SetOption(int option, int value);

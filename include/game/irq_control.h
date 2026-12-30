@@ -5,7 +5,7 @@
 
 extern int OS_DisableInterrupts_IrqAndFiq(void);
 extern int OS_EnableInterrupts(void);
-extern IrqCallback OS_GetIrqFunction(unsigned int mask);
+extern DtcmIrqHandler OS_GetIrqFunction(unsigned int mask);
 extern int OS_RestoreInterrupts_IrqAndFiq(int state);
 extern void OSi_CommonCallback(int tag, void *payload, int error);
 extern void OSi_IrqHandlerDma0(void);

@@ -6,10 +6,7 @@
 #include "game/ov020_player.h"
 
 typedef struct {
-    union {
-        u32 value;
-        int signedValue;
-    };
+    u32 value;
     char unk04[sizeof(Ov020Player) - sizeof(u32)];
 } Ov020PlayerWord;
 

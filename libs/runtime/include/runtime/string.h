@@ -16,6 +16,10 @@ int memcmp(const void *left, const void *right, unsigned int count);
 char *strcpy(char *dst, const char *src);
 char *strcat(char *dst, const char *src);
 
+/* Built into the compiler, which knows it with exactly these types: a copy of constant size, written
+ * out in place. The games have no such function. */
+void *__memcpy(void *dst, void *src, unsigned long size);
+
 #ifdef __cplusplus
 }
 #endif

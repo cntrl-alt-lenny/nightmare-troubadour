@@ -6,7 +6,7 @@ static inline u32 blend(u32 pixels, u32 bg) {
     return pixels | (bg & (mask ^ 0x88888888));
 }
 
-/* ARM gives zero for a shift of 32. Guards and 64-bit shifts both enlarge this loop. */
+/* ARM gives zero for a register shift by 32. A guard changes the loop. */
 static inline u32 readWord(u32 src) {
     u32 shift = (src & 3) * 8;
 

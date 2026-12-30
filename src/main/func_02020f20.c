@@ -1,3 +1,4 @@
+#include "game/scene2d.h"
 #include <nitro/mi.h>
 #include "game/script_views.h"
 #include "game/script_objects.h"
@@ -31,7 +32,7 @@ int func_02020f20(ScriptCamera *camera) {
         case 0x20: {
             Screen_Reset();
             GX_SetBankForLCDC(0x1ff);
-            MI_CpuClearFast((void *)0x06800000, 0xa4000);
+            MI_CpuClearFast(VRAM_LCDC, 0xa4000);
             func_02043820();
             GX_SetBankForBG(0x60);
             GX_SetBankForTex(3);

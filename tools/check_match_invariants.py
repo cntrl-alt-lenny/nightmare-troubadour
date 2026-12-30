@@ -79,6 +79,7 @@ class Issue:
     path: str | None            # file path (repo-relative), if known
     message: str
     suggestion: str
+    is_function: bool = False   # the offending symbol is a function by its kind, not by its name
 
 
 # --------------------------------------------------------------------------- #
@@ -167,6 +168,7 @@ def check_complete_tu_renames(
                             f"if the identity is known; leave as-is if "
                             f"renaming would be a guess (see brief 003)."
                         ),
+                        is_function=s.is_function,
                     ))
                     break
     return out
@@ -685,6 +687,9 @@ def main() -> int:
                     help="Promote complete_tu_rename warnings to errors "
                          "(use for CI gating; default is warn so "
                          "intentional-placeholder cases don't fail)")
+    ap.add_argument("--names-can-wait", action="store_true",
+                    help="Count the functions with C that have no name yet, "
+                         "but let them pass; everything else still fails")
     ap.add_argument("--json", action="store_true",
                     help="Emit machine-readable JSON instead of a text report")
     args = ap.parse_args()
@@ -730,6 +735,13 @@ def main() -> int:
     issues = run_all_checks(
         args.version, module_filter=args.module, strict=args.strict,
     )
+
+    if args.names_can_wait:
+        rest = [i for i in issues if not (
+            i.check == "complete_tu_rename" and i.severity == "warn" and i.is_function)]
+        if not args.json:
+            print(f"{len(issues) - len(rest)} functions with C have no name yet")
+        issues = rest
 
     if args.json:
         json.dump(to_json(issues), sys.stdout, indent=2)

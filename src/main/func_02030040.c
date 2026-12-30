@@ -1,5 +1,7 @@
+#include "game/library_objects.h"
 #include "game/sound_load.h"
 #include <nnsys/snd_arc_info.h>
+
 typedef struct {
     unsigned int unk0;
     unsigned short unk4[4];
@@ -9,16 +11,6 @@ typedef struct {
     unsigned int unk0 : 24;
     unsigned int unk3 : 8;
 } SndArcWaveArcInfo;
-
-typedef struct {
-    void *unk0;
-    void *unk4;
-} SndWaveArcLink;
-
-typedef struct {
-    char pad0[0x18];
-    SndWaveArcLink unk18[4];
-} SndBank;
 
 extern int data_021ac2a0;
 extern char data_021ab790[];
@@ -81,8 +73,8 @@ int func_02030040(SoundLoadRequest *request, int flags, int release) {
                             func_0202fa40(block);
                             request->unk38[j] = 0;
                             if (bank != 0) {
-                                bank->unk18[i].unk0 = 0;
-                                bank->unk18[i].unk4 = 0;
+                                bank->waveArcLink[i].waveArc = 0;
+                                bank->waveArcLink[i].next = 0;
                             }
                         }
                     }

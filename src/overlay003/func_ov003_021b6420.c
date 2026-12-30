@@ -5,11 +5,8 @@
 extern char data_ov003_021ba710[];
 extern u32 data_02067c84;
 extern u32 data_02093e54;
-extern int func_ov003_021b6e88(Ov003_021b6be8 *self);
-extern int func_ov003_021b7c5c(Ov003_021bb224 *self);
 extern void func_0200b2dc(void);
 extern int func_ov003_021b6e80(void *self);
-extern int func_ov003_021b7c10(Ov003_021bb224 *self);
 extern void func_0200aec4(void);
 
 int func_ov003_021b6420(void) {

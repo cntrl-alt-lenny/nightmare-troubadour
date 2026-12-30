@@ -1,9 +1,7 @@
 #include "game/ov010_shared.h"
 
 extern char data_ov010_021bfc3c[];
-extern int func_ov010_021be5f8(Ov010_021bbeb0 *handle);
 extern int func_ov010_021bebe4(void **handle);
-extern int func_ov010_021bf7c0(Ov010_021bf204 *handle);
 extern int func_0201f2cc(void);
 extern void func_02026ad0(void);
 extern void func_02026f24(void);

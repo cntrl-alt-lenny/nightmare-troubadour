@@ -776,6 +776,7 @@ Ov020_AiHasPriorityOpposingBackRow	1	value	strong strong	p1
 Ov020_AiIsBehindOrHasPriorityTarget	1	value	strong strong	p1
 Ov020_AiIsFirstTargetOrBroadThreat	2	value	strong strong	p1 p2 max=2
 Ov020_AiIsListCardSelected	1	value	strong strong	max=1
+Ov020_AiIsOpposingEffectIcon2To4	2	value	strong strong	p1 p2
 Ov020_AiLacksMatchingPlayerEffect	1	value	strong strong	p1
 Ov020_AiNeedsAttackProtection	1	value	strong strong	p1
 Ov020_AiOpponentHasMonsters	1	value	strong strong	p1
@@ -833,7 +834,6 @@ Ov020_AiShouldDiscardForRemoval	1	value	strong strong	p1
 Ov020_AiShouldEquipOpposingMonster	1	value	strong strong	p1
 Ov020_AiShouldGainLife	1	?	strong unknown	p1
 Ov020_AiShouldRemoveInsteadOfAttacking	1	value	strong strong	p1
-Ov020_AiShouldRemoveOpposingBackRow	2	value	strong strong	p1 p2
 Ov020_AiShouldReplaceHand	1	value	strong strong	p1
 Ov020_AiShouldRevealSetMonsters	1	value	strong strong	p1
 Ov020_AiShouldTributeForFixedDamage	1	value	strong strong	p1
@@ -1777,7 +1777,7 @@ Ov020_ListCardsForTypeSummonUpTo1500Atk	2	?	strong unknown
 Ov020_ListCardsForUnmarkedDeckParasite	1	?	strong unknown	
 Ov020_ListCardsForVisibleRemovedSummons	1	?	strong unknown	
 Ov020_ListCardsForWitchOfTheBlackForest	1	?	strong unknown	
-Ov020_ListGraveFusionMaterials	1	?	strong unknown	
+Ov020_ListGraveCardsWithMoveMark2	1	?	strong unknown	
 Ov020_ListGraveRevivalCardsExceptCopy	3	?	strong unknown	
 Ov020_MatchesArchfiendDieRoll	2	value	strong strong	max=2
 Ov020_MoveDeckTopToHand	1	?	strong unknown	max=1

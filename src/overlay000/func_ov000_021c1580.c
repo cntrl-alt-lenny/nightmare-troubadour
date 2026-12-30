@@ -3,8 +3,6 @@
 #include "game/ov000_shared.h"
 #include "game/save.h"
 
-extern CardFiles *func_02019aec(void);
-extern void func_02027eb8(CardFiles *files);
 extern void func_02026fd4(int unusedLanguage);
 extern void func_ov000_021c0fd0(int size);
 extern int func_ov000_021c11a8(void);

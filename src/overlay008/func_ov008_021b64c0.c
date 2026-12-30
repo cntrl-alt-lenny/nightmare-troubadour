@@ -17,7 +17,6 @@ extern void GXS_SetGraphicsMode(unsigned int v);
 extern void GX_DispOn(void);
 extern void func_02005c1c(int mask);
 extern void Text_SetWidthModeForLanguage(int language);
-extern void func_02027eb8(CardFiles *files);
 extern void func_02027d90(int language);
 extern int func_0201f308(void);
 extern void func_0200ecf8(void);
@@ -29,7 +28,6 @@ extern void GX_SetBankForBGExtPltt(int banks);
 extern void GX_SetBankForSubBG(int banks);
 extern void GX_SetBankForSubBGExtPltt(int banks);
 extern void func_02026fd4(int unusedLanguage);
-extern int func_ov008_021b6d3c(Ov008_021b6980 *self);
 
 int func_ov008_021b64c0(void) {
     MI_CpuFillFast(MAIN_OAM, 0xc0, 0x400);

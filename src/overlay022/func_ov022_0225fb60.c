@@ -3,6 +3,7 @@
 #include "game/shared_scene.h"
 #include "game/main_shared.h"
 
+/* This sends 0x1a bytes with three leading halfwords. The shared PlayerPacket occupies 0x56 bytes. */
 typedef struct {
     u16 unk0;
     u16 unk2;

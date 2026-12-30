@@ -2,16 +2,7 @@
 #include "game/ov020_view.h"
 #include "game/ov020_board.h"
 #include "game/ov020_status.h"
-
-typedef struct {
-    int unk0;
-    char pad4[0x24];
-} Ov020Entry;
-
-typedef struct {
-    char pad0[0x34];
-    Ov020Entry entries[8];
-} Ov020Entries;
+#include "game/ov020_shared.h"
 
 typedef struct {
     Ov020Entries view;

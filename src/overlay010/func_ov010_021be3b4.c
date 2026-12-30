@@ -6,11 +6,7 @@ struct SoundEntry;
 
 extern int func_020202fc(int index, int value);
 extern int func_020274a4(int cardId);
-extern int func_ov010_021bc0f0(Ov010_021bbeb0 *self);
-extern int func_ov010_021bc238(Ov010_021bbeb0 *self);
-extern int func_ov010_021bc364(Ov010_021bbeb0 *self);
 extern int func_ov010_021bd96c(Ov010_021bbeb0 *self);
-extern int func_ov010_021be0cc(Ov010_021bbeb0 *self);
 
 int func_ov010_021be3b4(void *record) {
     Ov010_021bbeb0 *self = record;

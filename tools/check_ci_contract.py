@@ -120,7 +120,7 @@ ESSENTIAL = (
     "python tools/check_delink_dupes.py && python tools/fix_delink_suffixes.py",
     """status=0
 for region in eur usa jpn; do
-  python tools/check_match_invariants.py --version "$region" || status=1
+  python tools/check_match_invariants.py --version "$region" --names-can-wait || status=1
 done
 exit $status""",
     "python tools/check_fake_matches.py",

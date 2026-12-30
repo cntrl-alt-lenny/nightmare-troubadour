@@ -105,7 +105,7 @@ int func_ov020_021bb27c(void) {
         gOv020_Chain.eventCount = count;
         for (i = 0; i < count; i++) {
             gOv020_Chain.events[i] = payload[0];
-            gOv020_Chain.details[i] = payload[1] | (payload[2] << 16);
+            gOv020_Chain.details[i] = payload[1] | ((u32)payload[2] << 16);
             payload += 3;
         }
         return 1;
@@ -129,9 +129,9 @@ int func_ov020_021bb27c(void) {
         return 1;
     case 20:
         func_ov020_021e0530(data_ov020_0227ff30.args[0],
-                data_ov020_0227ff30.args[1] | (data_ov020_0227ff30.args[2] << 16),
+                data_ov020_0227ff30.args[1] | ((u32)data_ov020_0227ff30.args[2] << 16),
                 data_ov020_0227ff30.args[5],
-                data_ov020_0227ff30.args[3] | (data_ov020_0227ff30.args[4] << 16));
+                data_ov020_0227ff30.args[3] | ((u32)data_ov020_0227ff30.args[4] << 16));
         return 1;
     case 15:
         gOv020_Chain.unk590 = data_ov020_0227ff30.args[0];
@@ -201,7 +201,7 @@ int func_ov020_021bb27c(void) {
         data_ov020_0227ff30.reply.unk300_3 = 1;
         return 1;
     case 5:
-        gOv020_DuelInfo.randomSeed = (data_ov020_0227ff30.args[1] << 16) + data_ov020_0227ff30.args[0];
+        gOv020_DuelInfo.randomSeed = ((u32)data_ov020_0227ff30.args[1] << 16) + data_ov020_0227ff30.args[0];
         data_ov020_0227ff30.reply.unk300_4 = 1;
         return 1;
     case 6:

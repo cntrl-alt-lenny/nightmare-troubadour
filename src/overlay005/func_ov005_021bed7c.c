@@ -10,7 +10,6 @@ extern int Script_Start(Script *script);
 extern void *Script_FindObject(Script *script, int type, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);
 extern int func_020202b8(int option, char *value);
-extern int func_ov005_021bea54(Ov005_021c0a94 *arg0);
 
 int func_ov005_021bed7c(Ov005_021c0a94 *arg0) {
     int language;

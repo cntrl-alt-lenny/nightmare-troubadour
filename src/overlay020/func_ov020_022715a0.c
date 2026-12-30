@@ -1,19 +1,9 @@
 #include "game/scene2d.h"
 #include "game/ov020_view.h"
 #include "game/ov020_board.h"
+#include "game/ov020_shared.h"
 
 typedef struct Script Script;
-
-typedef struct {
-    int unk0;
-    char pad4[0x24];
-} Ov020Entry;
-
-typedef struct {
-    Script *script;
-    char pad4[0x30];
-    Ov020Entry entries[8];
-} Ov020Entries;
 
 typedef struct {
     Ov020Entries view;

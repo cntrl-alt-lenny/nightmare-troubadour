@@ -1,10 +1,6 @@
 #include "game/script_player.h"
 #include "game/ov010_shared.h"
 
-extern int func_ov010_021bf118(Ov010_021bf204 *self);
-extern int func_ov010_021beff4(Ov010_021bf204 *self);
-extern int func_ov010_021bec68(Ov010_021bf204 *self);
-
 int func_ov010_021bf370(Ov010_021bf204 *record, int value) {
     Ov010_021bf204 *self = (Ov010_021bf204 *)record;
     void *object;

@@ -3,12 +3,8 @@
 #include "game/ov020_duel_info.h"
 #include "game/ov020_view.h"
 
-/* The base position uses an output pointer. Returning a point adds a copy in the area 10 call. */
-void Ov020_GetPileTopPosition(Ov020Point *out, Ov020PileView *pile) {
-    Ov020Point pos, base;
-
-    Ov020_GetPileBasePosition(&base, pile->location.player, pile->location.area);
-    pos = base;
+Ov020Point Ov020_GetPileTopPosition(Ov020PileView *pile) {
+    Ov020Point pos = Ov020_GetPileBasePosition(pile->location.player, pile->location.area);
     int height = pile->count / 10;
     int flip;
 
@@ -31,5 +27,5 @@ void Ov020_GetPileTopPosition(Ov020Point *out, Ov020PileView *pile) {
         pos.y -= 3;
         break;
     }
-    *out = pos;
+    return pos;
 }

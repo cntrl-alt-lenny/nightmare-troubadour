@@ -1,5 +1,6 @@
 #include "game/ov016_shared.h"
 
+/* This copies four words for an indexed lookup. The shared TextOffsets has only two named words. */
 typedef struct {
     int unk0[4];
 } TextOffsets;

@@ -17,4 +17,12 @@ typedef struct Ov009_021b6954 {
 
 extern Ov009_021b6954 data_ov009_021b6954;
 
+extern int func_ov009_021b6880(Ov009_021b6954 *arg0);
+
+extern int func_ov009_021b679c(Ov009_021b6954 *holder);
+
+extern int func_ov009_021b675c(Ov009_021b6954 *holder);
+
+extern int func_ov009_021b66ac(Ov009_021b6954 *self);
+
 #endif /* GAME_OV009_SHARED_H_ */

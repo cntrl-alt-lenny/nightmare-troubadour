@@ -1,3 +1,4 @@
+#include "game/card_data.h"
 #include <runtime/string.h>
 #include "game/ov022_shared.h"
 #include "game/save.h"
@@ -7,7 +8,6 @@ extern char data_02094d0a[];
 extern char data_02094d22[];
 extern char data_02097575[];
 
-extern int func_020275d8(int id);
 extern void func_02019f5c(int index);
 
 void func_ov022_02260f14(int index) {
@@ -16,7 +16,8 @@ void func_ov022_02260f14(int index) {
 
     func_ov022_02261044(index, &row);
     if (row.unk0 >= 0xfa0) {
-        if (func_020275d8(row.unk0) < 3) {
+        int owned = func_020275d8(row.unk0);
+        if (owned < 3) {
             data_02094e60.card = row.unk0;
             gSharedState.newCards = 3 - func_020275d8(row.unk0);
             scene->unk40 = 8;

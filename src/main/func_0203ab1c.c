@@ -1,20 +1,13 @@
+#include "game/library_objects.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct Model {
-    int unk0;
-    int unk4;
-    u32 unk8;
-    char padC[0xc];
-    u8 unk18;
-} Model;
+extern void func_0203ac84(G3dModel *model, u32 index, int value);
 
-extern void func_0203ac84(Model *model, u32 index, int value);
-
-void func_0203ab1c(Model *model, int value) {
+void func_0203ab1c(G3dModel *model, int value) {
     u32 i;
 
-    for (i = 0; i < model->unk18; i++) {
+    for (i = 0; i < model->materialCount; i++) {
         func_0203ac84(model, i, value);
     }
 }

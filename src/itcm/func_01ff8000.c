@@ -1,9 +1,5 @@
 #include "game/irq_callback.h"
-
-typedef struct {
-    short sample;
-    unsigned char index;
-} AdpcmState;
+#include "game/adpcm_state.h"
 
 void func_01ff8000(const void *in, short *out, int count, int start, AdpcmState *state) {
     const int *src = in;

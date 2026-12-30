@@ -3,6 +3,7 @@
 #include <nnsys/fnd_heap.h>
 #include "game/main_shared.h"
 #include "game/save.h"
+#include "game/memory.h"
 
 typedef struct {
     const char *unk0[6];
@@ -15,12 +16,6 @@ typedef struct {
     int position;
     char pad2c[0x18];
 } File;
-
-typedef struct {
-    void *dst;
-    int remaining;
-    char pad8[8];
-} Unpacker;
 
 extern const LanguageCodes data_02067ca0;
 extern char data_02067d70[];

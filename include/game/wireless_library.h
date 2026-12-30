@@ -104,29 +104,28 @@ typedef struct {
     unsigned char unk02[0xa];
     int mpStarted;              /* 0x0c: packets are being exchanged */
     char unk10[0x2c];
-    unsigned short mpSendSize;  /* 0x3c */
-    unsigned short mpReceiveSize; /* 0x3e: from one console */
+    unsigned short unk3c, unk3e;
     unsigned char unk40[6];
     unsigned short receivedSize; /* 0x46: bytes invalidated by func_02052d48 */
     char unk48[8];
     void *unk50;
     char pad54[0x32];
     unsigned short unk86;
-    char pad88[0x34];
-    unsigned short linkLevel;   /* 0xbc */
-    char unkbe[4];
+    char pad88[0x30];
+    unsigned short linkLevel;   /* 0xb8 */
+    char unkba[8];
     unsigned short unkc2;
-    char padc4[0x34];
-    unsigned short maxChildren; /* 0xf8 (guess): packets the parent makes room for */
-    unsigned char unkfa[0x84];
-    unsigned short unk17e;
-    unsigned short unk180;
-    unsigned short childAids;   /* 0x182: the children connected to this parent */
-    unsigned short ownAid, unk186;
-    unsigned short isChild;     /* 0x188 (guess): 0 on the parent; may be a child's own aid */
+    char padc4[0x30];
+    unsigned short maxChildren; /* 0xf4: packets the parent makes room for */
+    unsigned char unkf6[0x88];
+    unsigned short childAids;   /* 0x17e: the children connected to this parent */
+    unsigned short unk180, unk182;
+    unsigned short ownAid;      /* 0x184: zero on the parent */
+    unsigned short unk186, unk188;
     unsigned char unk18a[4];
-    unsigned short unk18e;
-    unsigned char pad190[0x670];
+    unsigned short mpSendSize;  /* 0x18e */
+    unsigned short mpReceiveSize; /* 0x190: from one console */
+    unsigned char pad192[0x66e];
 } WmStatus;                     /* 0x800 bytes */
 
 typedef struct {

@@ -30,7 +30,6 @@ extern void GXS_SetGraphicsMode(unsigned int v);
 extern void GX_DispOn(void);
 extern void func_02005c1c(int mask);
 extern void Text_SetWidthModeForLanguage(int language);
-extern void func_02027eb8(CardFiles *files);
 extern void func_02027d90(int language);
 extern void func_02026fd4(int unusedLanguage);
 extern void func_02026c5c(UnkStruct_021ab294 *arg0);
@@ -40,8 +39,6 @@ extern int ScriptPlayer_SetOption(int option, int value);
 extern void func_0200ecf8(void);
 extern int func_02010240(int textureBanks, int paletteBanks, u32 compressedEnd, u32 compressedStart, u32 paletteStart);
 extern int func_ov005_021bdf34(void *self);
-extern int func_ov005_021bf198(Ov005_021c0a94 *self);
-extern int func_ov005_021c0100(Ov005_021c0ef4 *self);
 
 int func_ov005_021bb504(void) {
     MI_CpuFillFast(MAIN_OAM, 0xc0, 0x400);

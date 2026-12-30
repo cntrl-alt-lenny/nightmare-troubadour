@@ -1,9 +1,6 @@
 #include "game/ov004_shared.h"
 #include "game/script_player.h"
 
-extern int func_ov004_021bc284(Ov004_021bb7d0 *self);
-extern int func_ov004_021bb7d0(Ov004_021bb7d0 *self, int arg);
-
 int func_ov004_021bbe64(Ov004_021bb7d0 *self) {
     int row;
     int col;

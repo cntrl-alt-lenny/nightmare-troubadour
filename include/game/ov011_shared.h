@@ -365,4 +365,12 @@ extern Ov011_0227b6c8Part1840 data_ov011_0227cf08[1];
 extern void func_ov011_02269244(Ov011_0226a278 *self);
 extern void func_ov011_02269ea0(Ov011_0226a278 *self);
 
+typedef struct {
+    Ov000Object unk0;
+    Ov000Texture *unkdc;
+    u32 unke0_0 : 1;
+    u32 unke0_1 : 31;
+} Ov011_0227e0ac;
+extern Ov011_0227e0ac data_ov011_0227e0ac[5];
+
 #endif /* GAME_OV011_SHARED_H_ */

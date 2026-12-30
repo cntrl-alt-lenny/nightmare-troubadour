@@ -117,4 +117,36 @@ extern int func_ov003_021b6720(Ov003_021b6be8 *self);
 
 extern int func_ov003_021b8f04(Ov003_021b8e4c *self);
 
+extern int func_ov003_021b6fb8(Ov003_021bb224 *self, int index);
+extern int func_ov003_021b7084(Ov003_021bb224 *self, int index);
+extern int func_ov003_021b7794(Ov003_021bb224 *self);
+extern int func_ov003_021b7890(Ov003_021bb224 *self);
+extern int func_ov003_021b92a8(Ov003_021bb3a8 *self);
+
+extern int func_ov003_021b6e88(Ov003_021b6be8 *self);
+
+extern int func_ov003_021b7c5c(Ov003_021bb224 *self);
+
+extern int func_ov003_021b7c10(Ov003_021bb224 *self);
+
+extern int func_ov003_021b7e18(Ov003_021bb224 *arg0);
+
+extern int func_ov003_021b6be8(Ov003_021b6be8 *self);
+
+extern int func_ov003_021b7154(Ov003_021bb224 *self);
+
+extern int func_ov003_021b7718(Ov003_021bb224 *self);
+
+extern int func_ov003_021b96fc(Ov003_021bb3a8 *holder);
+
+extern int func_ov003_021b9674(Ov003_021bb3a8 *holder);
+
+extern int func_ov003_021b7af0(Ov003_021bb224 *self, int value);
+
+extern int func_ov003_021b805c(Ov003ScrollBar *self);
+
+extern int func_ov003_021b8ab4(Ov003ScrollBar *bar);
+
+extern int func_ov003_021b8df4(Ov003_021b8e4c *arg0, int arg1, int arg2, int arg3);
+
 #endif /* GAME_OV003_SHARED_H_ */

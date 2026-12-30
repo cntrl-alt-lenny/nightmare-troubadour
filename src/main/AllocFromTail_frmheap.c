@@ -1,13 +1,8 @@
 #include <nitro/mi.h>
+#include "game/library_objects.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    void *headAlloc;
-    void *tailAlloc;
-    void *states;
-} FndFrmHeapBody;
 
 void *AllocFromTail_frmheap(FndFrmHeapBody *body, u32 size, u32 align) {
     u32 top = (u32)body->tailAlloc;

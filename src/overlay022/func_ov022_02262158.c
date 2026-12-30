@@ -4,8 +4,8 @@
 #include "game/ov022_shared.h"
 #include "game/scene2d.h"
 
-/* Packet 6 carries a deck at sp + 6. Packet 0x11 has a shorter header
- * and its deck at sp + 0x108 is word aligned for the recipe reader. */
+/* The decks start at byte 4 in packet 6 and byte 2 in packet 0x11.
+ * Embedding NamedDeck changes stack alignment in the first and adds padding in the second. */
 typedef struct {
     char unk0[sizeof(NamedDeck)];
 } UnkRequest;

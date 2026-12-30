@@ -1,3 +1,4 @@
+#include "game/scene2d.h"
 #include "game/background_load.h"
 #include <nitro/mi.h>
 #include "game/save.h"
@@ -52,19 +53,19 @@ void func_ov020_02261d1c(Ov020Results *results) {
     GraphicsLoad_Run(&load);
     func_02006d70(load.file);
 
-    MIi_CpuCopyFast(data_02060934, (void *)0x50006a0, 0x20);
+    MIi_CpuCopyFast(data_02060934, DB_OBJ_PALETTE(5), 0x20);
     Palette_MakeGradient(palette, 0x3ff, 0);
-    MIi_CpuCopyFast(palette, (void *)0x50006c0, 0x20);
-    MIi_CpuCopyFast(palette, (void *)0x5000420, 0x20);
+    MIi_CpuCopyFast(palette, DB_OBJ_PALETTE(6), 0x20);
+    MIi_CpuCopyFast(palette, DB_BG_PALETTE(1), 0x20);
     Palette_MakeGradient(palette, 0x27e0, 0);
-    MIi_CpuCopyFast(palette, (void *)0x50006e0, 0x20);
-    MIi_CpuCopyFast(palette, (void *)0x5000440, 0x20);
+    MIi_CpuCopyFast(palette, DB_OBJ_PALETTE(7), 0x20);
+    MIi_CpuCopyFast(palette, DB_BG_PALETTE(2), 0x20);
     Palette_MakeGradient(palette, 0, 0x3ff);
-    MIi_CpuCopyFast(palette, (void *)0x5000460, 0x20);
+    MIi_CpuCopyFast(palette, DB_BG_PALETTE(3), 0x20);
     Palette_MakeGradient(palette, 0, 0x27e0);
-    MIi_CpuCopyFast(palette, (void *)0x5000480, 0x20);
+    MIi_CpuCopyFast(palette, DB_BG_PALETTE(4), 0x20);
 
-    tiles = (char *)0x6600000;
+    tiles = (char *)SUB_OBJ_TILES;
     digitTiles = tiles + 0xde80;
     MI_CpuClearFast(digitTiles, 0x500);
     Text_SetWidthModeForLanguage(0);

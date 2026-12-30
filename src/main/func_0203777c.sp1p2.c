@@ -1,12 +1,10 @@
 #include "game/model_globals.h"
-typedef unsigned int u32;
-
-extern Vec3 gG3dGlobal_BasePosition[];
+#include "game/model_matrices.h"
 
 void func_0203777c(const Vec3 *src) {
     G3dGlobal *state;
 
-    gG3dGlobal_BasePosition[0] = *src;
+    gG3dGlobal_BasePosition = *src;
     state = &gG3dGlobal;
     state->flags &= ~0xa4;
 }

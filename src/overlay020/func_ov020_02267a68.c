@@ -1,11 +1,6 @@
+#include "game/ov020_markers.h"
 #include "game/scene2d.h"
 #include "game/background_load.h"
-
-typedef struct {
-    char pad0[0x5c8];
-    int linkCount;
-    int linkTimer;
-} Ov020BoardMarkers;
 
 extern const char data_ov020_0227ef0c[];
 extern void *func_02006d98(const char *path, int mode);

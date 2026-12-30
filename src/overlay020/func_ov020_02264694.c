@@ -31,7 +31,7 @@ void func_ov020_02264694(Ov020Banner *banner) {
     load.map = 0;
     load.tileOffset = 0;
     load.useExtendedPalette = 1;
-    load.extendedSlot = 7;
+    load.extendedSlot = -1;
     load.paletteOffset = 0x200;
     GraphicsLoad_Run(&load);
     func_02006d70(load.file);
@@ -43,7 +43,7 @@ void func_ov020_02264694(Ov020Banner *banner) {
     load.map = 0;
     load.tileOffset = 0;
     load.useExtendedPalette = 1;
-    load.extendedSlot = 7;
+    load.extendedSlot = -1;
     load.paletteOffset = 0x200;
     GraphicsLoad_Run(&load);
     func_02006d70(load.file);

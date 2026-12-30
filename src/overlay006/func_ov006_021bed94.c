@@ -1,8 +1,6 @@
 #include "game/ov006_shared.h"
 #include "game/script_player.h"
 
-extern int func_ov006_021be79c(Ov006_021c03f4 *self);
-
 int func_ov006_021bed94(Ov006_021c03f4 *self, int arg1) {
     self->unk54 = arg1;
     if (self->script == 0) {

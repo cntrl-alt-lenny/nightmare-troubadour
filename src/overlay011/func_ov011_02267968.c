@@ -4,7 +4,6 @@
 extern char data_ov011_0227d89c[];
 extern void func_ov011_0226a324(int row, int column, int *x, int *y, int *width, int *height);
 extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
-/* Its definition names only the first parameter; r1 and r2 are set for it here. */
 extern void func_ov000_021bb654(Ov000Object *obj, int x, int y);
 
 void func_ov011_02267968(void) {

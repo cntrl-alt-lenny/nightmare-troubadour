@@ -1,15 +1,10 @@
+#include "game/library_objects.h"
 typedef unsigned char u8;
 
-typedef struct Model {
-    char pad0[0x17];
-    u8 unk17;
-    u8 unk18;
-} Model;
-
-int func_02037508(const u8 *anm, const Model *model) {
+int func_02037508(const u8 *anm, const G3dModel *model) {
     switch (*anm) {
     case 'M':
-        return (model->unk18 * 2 + 0x1c) & ~3;
+        return (model->materialCount * 2 + 0x1c) & ~3;
     case 'J':
     case 'V':
         return (model->unk17 * 2 + 0x1c) & ~3;

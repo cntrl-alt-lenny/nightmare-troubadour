@@ -20,8 +20,6 @@ extern const char data_ov011_0226bf10[];
 extern void *func_02006d98(const char *path, int mode);
 extern int func_ov000_021b92ac(Ov000Texture *texture);
 extern Ov000Texture *func_ov000_021ba390(Ov000Object *model);
-/* The sources of some of these declare fewer parameters, but the registers
-   are set here and handed on. */
 extern void func_ov000_021bb588(Ov000Object *model, Ov000Texture *texture);
 extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int height);
 extern void func_ov000_021bb5c0(Ov000Object *model, int x, int y);

@@ -88,16 +88,12 @@ typedef struct Ov000State {
     int unk8;
     char *unkC;
     u8 pad10[8];
-    union {
-        struct { u32 firstBit : 1, : 31; };
-        struct {
-            u32 unk18_0 : 9;
-            u32 unk18_9 : 2;
-            int brightFrom : 8;
-            int brightTo : 8;
-            u32 unk18_27 : 5;
-        };
-    };
+    u32 unk18_0 : 1;
+    u32 unk18_1 : 8;
+    u32 unk18_9 : 2;
+    int brightFrom : 8;
+    int brightTo : 8;
+    u32 unk18_27 : 5;
     s8 blendFrom, blendTo;
     u8 fadeStep, fadeLeft;
     u32 fadeKind : 1;
@@ -550,5 +546,7 @@ extern void func_ov000_021b9c68(Ov000_021b8e24 *dest);
 extern void func_ov000_021bd22c(NamedDeck *arg0);
 
 extern Ov000CameraView data_ov000_0225a720;
+
+extern void func_ov000_021bb174(Ov000_021bb0d0 *owner, Ov000Texture *texture, Ov000_021bafcc *sprite, int index);
 
 #endif /* GAME_OV000_SHARED_H_ */

@@ -1,47 +1,9 @@
+#include "game/sound.h"
 #include <nitro/io.h>
 #include <nitro/mi.h>
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    int adpcm;
-    u32 offset;
-    u16 filled;
-} SoundStreamChannel;
-
-typedef struct {
-    u32 samplePosition;
-    u16 blockCount;
-    u16 filled;
-    SoundStreamChannel channels[2];
-} SoundStreamCursor;
-
-typedef struct {
-    char pad0[0x19];
-    u8 loop;
-    char pad1a[6];
-    u32 loopStart;
-    u32 sampleCount;
-    u32 dataOffset;
-} SoundStreamHeader;
-
-typedef struct {
-    char pad0[0x60];
-    int romBase[2];
-    u32 pos;
-    u32 channelOffset;
-    u32 end;
-    SoundStreamHeader *header;
-    SoundStreamCursor *cursors;
-    char pad7c[0x34];
-    u16 flags;
-    u16 blockSamples;
-    char padb4[4];
-    u16 channelCount;
-    char padba[4];
-    u8 sampleBytes;
-} SoundStreamPlayer;
 
 extern void DC_InvalidateRange(void *p, unsigned int size);
 extern int func_0202f708(int *pos, int offset, void *buf, int count);
@@ -113,7 +75,7 @@ int Sound_ReadStreamPcm(SoundStreamPlayer *player, void **buffers, int index) {
     if (total != samples * player->channelCount) {
         return 0;
     }
-    cursor->samplePosition = cursor->channels[0].offset;
+    cursor->pos = cursor->channels[0].offset;
     cursor->blockCount++;
     return 1;
 }

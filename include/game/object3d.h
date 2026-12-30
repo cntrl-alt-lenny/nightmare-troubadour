@@ -30,7 +30,9 @@ typedef struct {
     char unk00[0x41];
     s8 child, sibling;              /* index of a node, -1 for none */
     s8 visible;
-    char unk44[0x8];
+    int unk44;
+    s8 drawCount, drawStart;        /* pairs in Model.drawIndices, start in bytes */
+    char unk4a[2];
     int scaleX, scaleY, scaleZ;
     u16 rotationX, rotationY, rotationZ;    /* 0x58 */
     short unk5e;
@@ -53,11 +55,15 @@ typedef struct {
 
 /* The same two in a model file, where offsets count from its start. */
 typedef struct {
-    char unk00[0x1c];
-    int unk1c;
+    int format;
+    short width, height;
+    int pixelOffset, pixelBytes;
+    int extraOffset, extraBytes;
+    int unk18, unk1c;
 } FileTexture;                      /* 0x20 bytes */
 typedef struct FilePalette {
-    char unk00[0x8];
+    int colourOffset;
+    int size;
 } FilePalette;                     /* 8 bytes */
 
 typedef struct { char pad0[0x58]; } ModelMaterial;

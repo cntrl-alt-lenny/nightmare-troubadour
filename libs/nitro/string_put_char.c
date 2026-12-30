@@ -1,9 +1,4 @@
-/* Where Os_FormatTextToBuffer writes its text. Its third word, the start, is not needed here. */
-typedef struct TextSink {
-    unsigned int room;
-    char *cursor;
-    char *start;
-} TextSink;
+#include "game/format_text.h"
 
 /* Adds a character if there is room for it. The cursor moves on in any case, so that it gives
  * the length of the whole text. */

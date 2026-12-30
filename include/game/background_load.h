@@ -31,7 +31,7 @@ typedef struct GraphicsLoadRequest {
     unsigned short skipTiles : 1;
     struct {
         unsigned int x : 7, y : 7;       /* tiles */
-        unsigned int extendedSlot : 3;
+        int extendedSlot : 3;       /* -1 skips the palette */
         unsigned int unk18 : 7, objectMode : 2, : 1, : 5;
     };
     int paletteBytes;           /* 0x1c: zero uses the whole palette */

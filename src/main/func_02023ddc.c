@@ -1,15 +1,10 @@
+#include "game/script_objects.h"
 #include "game/scene2d.h"
 typedef unsigned short u16;
 
-typedef struct {
-    char pad0[0xc8];
-    short unkC8;
-    short unkCA;
-} ScriptBackground;
-
 int func_02023ddc(ScriptBackground *background) {
-    int index = background->unkC8;
-    int value = background->unkCA;
+    int index = background->layer;
+    int value = background->priority;
 
     switch (index) {
     case 0:

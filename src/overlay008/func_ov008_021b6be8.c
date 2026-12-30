@@ -1,11 +1,6 @@
 #include "game/ov008_shared.h"
 #include "game/script_player.h"
 
-extern int func_ov008_021b6980(Ov008_021b6980 *arg0, int show);
-extern int func_ov008_021b68e8(Ov008_021b6980 *arg0);
-extern int func_ov008_021b670c(Ov008_021b6980 *arg0);
-extern int func_ov008_021b6ad0(Ov008_021b6980 *arg0);
-
 int func_ov008_021b6be8(Ov008_021b6980 *arg0) {
     switch (arg0->state) {
     case 0:

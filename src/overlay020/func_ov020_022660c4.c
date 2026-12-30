@@ -22,7 +22,7 @@ extern int func_ov020_021c7000(int player, int slot, int otherPlayer, int otherS
 static inline void getPoint(Ov020Point *result, Ov020Board *board, int player, int area, int index) {
     Ov020Point point;
 
-    func_ov020_02268c9c(&point, &board->entries, player, area, index);
+    point = func_ov020_02268c9c(&board->entries, player, area, index);
     *result = point;
 }
 

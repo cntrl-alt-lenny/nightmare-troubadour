@@ -6,7 +6,7 @@
 typedef struct {
     short sample;
     unsigned char index;
-    unsigned char unk03;
+    unsigned char channel; /* 0xff when no channel is saved */
 } AdpcmState;
 
 #endif /* GAME_ADPCM_STATE_H_ */

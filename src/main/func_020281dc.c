@@ -1,4 +1,5 @@
 #include "game/text.h"
+#include <runtime/string.h>
 #include <nitro/mi.h>
 #include "game/card_text.h"
 #include "game/save.h"
@@ -9,7 +10,6 @@ extern const char data_02069d00[];
 extern char data_02069d08[9];
 extern const char data_02069d14[];
 
-extern void *__memcpy(void *dst, void *src, unsigned long n);
 extern u32 Card_GetAttribute(int id);
 extern void func_02028594(int attribute);
 extern void func_02028688(int icon);

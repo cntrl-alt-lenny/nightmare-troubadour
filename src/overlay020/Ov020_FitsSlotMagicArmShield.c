@@ -1,8 +1,6 @@
 #include "game/ov020_battle.h"
 
 extern int func_ov020_021c0274(int player, int slot);
-/* Defined with (int player, int slot), but this caller also passes the card id in r2:
- * the parameter list is left empty because the two do not agree. */
 extern int Ov020_CanChangeControl(int player, int slot, int unused);
 
 int Ov020_FitsSlotMagicArmShield(Ov020Effect *effect, int player, int slot) {

@@ -54,12 +54,12 @@ int Sound_DecodeAdpcmSamples(SoundStreamPlayer *player, void **buffers, int inde
 
         if (offset == 0) {
             channel->adpcm = *(const AdpcmState *)in;
-        } else if (index != 0 || channel->adpcm.unk03 == 0xff) {
+        } else if (index != 0 || channel->adpcm.channel == 0xff) {
             if (func_02032e6c(player, &channel->adpcm, pos, i) == 0) {
                 func_01ff8104(&channel->adpcm, (const int *)player->adpcm[i][index], offset);
             }
         }
-        channel->adpcm.unk03 = i;
+        channel->adpcm.channel = i;
         func_01ff8000(in + 4, (short *)buffers[i] + cursor->filled, count, offset, &channel->adpcm);
         SaveAdpcmState(player, channel, pos + count);
         i++;

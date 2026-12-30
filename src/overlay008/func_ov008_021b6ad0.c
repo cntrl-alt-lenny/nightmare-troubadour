@@ -3,7 +3,6 @@
 
 extern u32 func_02006590(void);
 extern int func_020202fc(int, int);
-extern int func_ov008_021b69e8(Ov008_021b6980 *arg0);
 
 int func_ov008_021b6ad0(Ov008_021b6980 *arg0) {
     u16 keys = data_02094c60.unk44;

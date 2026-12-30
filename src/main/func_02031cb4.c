@@ -64,7 +64,7 @@ int func_02031cb4(SoundStreamPlayer *player) {
     pan->frames = 0;
     for (i = 0; i < 8; i++) {
         player->state->slots[i].key = 0;
-        player->state->slots[i].adpcm.unk03 = 0xff;
+        player->state->slots[i].adpcm.channel = 0xff;
     }
     player->unkc0 = 0;
     player->nextAdpcmSlot = 0;

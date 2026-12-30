@@ -6,7 +6,6 @@
 extern int data_ov020_0227d784[2];
 extern int data_ov020_0227d794[2];
 
-extern void func_ov020_02259d40(Ov020Point *out, Ov020HandView *hand, int index);
 extern u32 Touch_IsPressed(void);
 extern u32 Touch_IsHeld(void);
 
@@ -30,7 +29,7 @@ static inline int getFirstPosition(Ov020Point *out, Ov020HandView *hand) {
     Ov020Point position;
     int first = hand->first;
 
-    func_ov020_02259d40(&position, hand, first);
+    position = func_ov020_02259d40(hand, first);
     *out = position;
     return first;
 }
