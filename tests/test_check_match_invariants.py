@@ -359,13 +359,15 @@ class TestExitCodeFor(unittest.TestCase):
             ), patch("sys.argv", ["check_match_invariants.py", "--version", "eur", "--names-can-wait"]), \
                     contextlib.redirect_stdout(io.StringIO()) as out:
                 return main(), out.getvalue()
-        unnamed = Issue("complete_tu_rename", "warn", "ov005", 0x100, None, "m1", "s1")
+        unnamed = Issue("complete_tu_rename", "warn", "ov005", 0x100, None, "m1", "s1", "func_ov005_00000100")
+        data = Issue("complete_tu_rename", "warn", "ov005", 0x200, None, "m4", "s4", "data_ov005_00000200")
         orphan = Issue("orphan_extern", "warn", None, None, "src/foo.c:12", "m2", "s2")
         drift = Issue("cross_file_name_drift", "error", None, None, "src/foo.c:12", "m3", "s3")
         code, text = run(unnamed)
         self.assertEqual(code, 0)
         self.assertIn("1 functions with C have no name yet", text)
         self.assertEqual(run(unnamed, orphan)[0], 1)
+        self.assertEqual(run(unnamed, data)[0], 1)
         self.assertEqual(run(unnamed, drift)[0], 2)
 
     def test_empty_config_refuses_vacuous_clean_result(self):
