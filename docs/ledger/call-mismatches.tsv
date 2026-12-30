@@ -1,3 +1,4 @@
 kind	function	defined_in	caller	reason
 declared	Ov020_DealEffectDamage	src/overlay020/Ov020_DealEffectDamage.c	include/game/ov020_costs.h	not read yet
 too many	Ov020_ResolveApplyKindTwoToFittingSlots	src/overlay020/Ov020_ResolveApplyKindTwoToFittingSlots.c	src/overlay020/Ov020_ResolveCurseOfAnubis.c	not read yet
+too many	func_ov020_0223bc9c	src/overlay020/func_ov020_0223bc9c.c	src/overlay020/func_ov020_02239144.c	not read yet

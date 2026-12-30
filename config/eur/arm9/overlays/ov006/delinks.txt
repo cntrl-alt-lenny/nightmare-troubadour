@@ -69,6 +69,10 @@ src/overlay006/func_ov006_021bd004.c:
     complete
     .text start:0x021bd004 end:0x021bd00c
 
+src/overlay006/func_ov006_021bd00c.c:
+    complete
+    .text start:0x021bd00c end:0x021bd43c
+
 src/overlay006/func_ov006_021bd43c.c:
     complete
     .text start:0x021bd43c end:0x021bd510

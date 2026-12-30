@@ -13,6 +13,10 @@ src/overlay003/func_ov003_021b64a4.c:
     complete
     .text start:0x021b64a4 end:0x021b64f0
 
+src/overlay003/func_ov003_021b6720.c:
+    complete
+    .text start:0x021b6720 end:0x021b6be8
+
 src/overlay003/func_ov003_021b6be8.c:
     complete
     .text start:0x021b6be8 end:0x021b6e80
