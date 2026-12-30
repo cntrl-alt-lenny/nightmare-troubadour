@@ -1,16 +1,14 @@
 # Compiler quirks
 
-What the toolchain does that a first attempt at matching a function in this game
-will not expect. Each entry says what you see, why, what to do, which compiler
-tier it concerns, and where the full write-up is. Every source path is at the
-git tag `archive/pre-redesign-2026-09-23`; read one with
-`git show archive/pre-redesign-2026-09-23:<path>`.
+What the compilers do that a first attempt at matching a function will not expect. Each entry says
+what you see, why, what to do and which compilers it concerns.
 
-The five tiers are chosen by file name ([`BUILD.md`](../BUILD.md)): `.c` is
-mwcc 2.0/sp1p5, `.sp1p2.c` is 2.0/sp1p2, `.legacy.c` is 1.2/sp2p3,
-`.legacy_sp3.c` is 1.2/sp4 and `.thumb.c` is 1.2/base. All share the same flags.
-The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
-2026, and its files were not renamed.
+**All of it was learned on another game**, GX Spirit Caller, with the same family of compilers. The
+functions named as examples are in that game, not in this one. There the default was 2.0; this game
+was built with 1.2, so entries marked 2.0 matter only if a part of this game turns out to use it.
+Add what this game teaches, with a function that shows it, and correct what proves wrong here.
+
+Which file name picks which compiler is in [`tools/compilers.py`](../tools/compilers.py).
 
 ## Picking the tier
 
@@ -20,9 +18,8 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
   has `pop {..., lr}` then `bx lr`.
 - **Cause:** only mwcc 1.2/sp2p3 and earlier emit the two-step return. No flag
   or pragma makes 2.0 do it (`-O0` does, but also spills arguments).
-- **Do:** rename the file to `.legacy.c`.
+- **Do:** use such a compiler. In this game it is the default.
 - **Tier:** 1.2/sp2p3.
-- **Source:** `docs/research/style-a-epilogue.md`.
 
 ### `push` without r3 plus `sub sp, #4`, returning `pop {..., pc}`
 
@@ -33,40 +30,14 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
   `sub sp, #4` appears in both 1.2 tiers and is sometimes absent from
   either, so only the pop shape tells sp2p3 from the later two.
 - **Tier:** 1.2/sp4.
-- **Source:** `docs/research/sp3-routing-decision.md` and the pitfall notes in
-  `docs/research/style-a-epilogue.md`.
-
-### Loads in another order on 1.2/sp3
-
-- **See:** an old draft or ledger row for `.legacy_sp3.c` that has the right
-  length but loads and stores a few values in another order or in other
-  registers. In `DwcAp_InitConnection` the target reads one configuration byte at a
-  time and sp3 reads two before it stores the first.
-- **Cause:** the patch level. The tier used 1.2/sp3 until December 2026. 1.2/sp4
-  gives the same object, relocations included, for all 1,469 `.legacy_sp3.c`
-  files of the three regions, and it also matches `NNSi_G3dFuncSbc_NODEMIX`,
-  `Dwc_InitSession` and `DwcAp_InitConnection`, which are not exact on sp3.
-- **Do:** compile a draft that was stuck on sp3 again before you change it.
-- **Tier:** 1.2/sp4.
-- **Source:** `LEGACY_SP3_MWCC_VERSION` in `tools/configure.py`.
 
 ### Thumb switch: `add r0, pc; bx r0`
 
-- **See:** a Thumb function with a jump table is right except at the jump. The
-  target has `add r0, pc` and `bx r0`; 1.2/sp2p3 has `add pc, r0`, and the
-  offsets around it move by two bytes.
-- **Cause:** the patch level. Of the 25 installed compilers only 1.2/base,
-  1.2/sp2 and 1.2/b56 emit the `bx` form. 1.2/sp2 matches none of the six
-  functions that have it. 1.2/b56 matches all six but not `func_ov004_021dd040`
-  and `func_ov004_021dd150`. Only 1.2/base matches everything. The tier used 1.2/sp2p3 until December 2026;
-  1.2/base gives the same object, relocations included, for all 131 `.thumb.c`
-  files of the three regions.
-- **Do:** nothing, `.thumb.c` compiles with 1.2/base. The `.legacy.c` tier stays
-  on 1.2/sp2p3: three of its files declare `__memcpy` with a `const` source,
-  which 1.2/base refuses.
-- **Tier:** 1.2/base.
-- **Source:** `func_ov004_021dcbf0` and `THUMB_MWCC_VERSION` in
-  `tools/configure.py`.
+- **See:** a Thumb function with a jump table is right except at the jump. The target has
+  `add r0, pc` and `bx r0`; yours has `add pc, r0`, and the offsets around it move by two bytes.
+- **Cause:** the patch level. Only 1.2/base, 1.2/sp2 and 1.2/b56 give the `bx` form.
+- **Do:** try these three, 1.2/base first.
+- **Tier:** 1.2, Thumb.
 
 ### Leaf function with a completely different shape
 
@@ -76,36 +47,16 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
   `and` into an `lsl`/`lsr` pair, folds several MMIO base addresses into one,
   rewrites `ands; bne` as `tst; bne` and uses `mvn` where flat thunks had
   `sub`.
-- **Do:** try the same body as `.legacy.c` before reshaping the C.
+- **Do:** try the same body on 1.2 before reshaping the C.
 - **Tier:** 2.0 (the fix is 1.2/sp2p3).
-- **Source:** `docs/research/codegen-walls.md` C-71, C-15 and C-23.
 
 ### One word too long on 2.0/sp1p5
 
-- **See:** a one-step (`pop {..., pc}`) function that is right except for one to
-  eight extra words. Where the target stores several registers with one `stm`,
-  ours stores the last register on its own: `Text_DrawOwnGlyph` has
-  `stm sp, {r0, r2, lr}`, and sp1p5 gives `stm sp, {r0, r2}` and
-  `str lr, [sp, #8]`. Functions with 64-bit arithmetic come out seven or eight
-  words too long.
-- **Cause:** the patch level. 2.0/sp1p5 is probably slightly newer than the
-  compiler the game was built with. When this tier was added, 2.0/sp1p2 gave
-  the same code as sp1p5 for every one of the 10,248 EUR files on the default
-  tier except one. It also turned ten stuck functions (7,024 bytes) into exact
-  matches, and none of the 157 unsolved functions with a draft scored worse.
-  By now 14 functions match only there.
-- **Do:** compile the same C as `.sp1p2.c`. Do this before reshaping any draft
-  that is stuck on the default tier; `cmatch_loop.py` does it by itself. Use
-  the suffix only when the same source does not match on the default tier.
-- **Exception:** `func_ov002_02254d94` matches on sp1p5 only. The target has
-  `mul r1, r8, r1` at +0x118 where sp1p2 gives `smulbb r1, r8, r1`, and no
-  spelling tried so far changes that. It is why the default is still sp1p5.
-- **Tier:** 2.0/sp1p2. 2.0/sp1 gave the same code in every case compared (the
-  same 10,248 files, the ten functions and the drafts), so nothing yet tells
-  the two apart; sp1p2 was taken as the one nearer the default.
-- **Source:** the `.sp1p2.c` files, for example
-  `src/main/Text_DrawOwnGlyph.sp1p2.c` and
-  `src/overlay002/func_ov002_0229f9a4.sp1p2.c`.
+- **See:** a one-step (`pop {..., pc}`) function that is right except for one to eight extra words.
+  Where the target stores several registers with one `stm`, ours stores the last on its own.
+- **Cause:** the patch level.
+- **Do:** compile the same C as `.sp1p2.c` before reshaping it.
+- **Tier:** 2.0/sp1p2.
 
 ## Reading objdiff
 
@@ -120,7 +71,6 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
 - **Do:** trust the three-ROM SHA-1. Look at the resolved diff only for a real
   byte difference.
 - **Tier:** all.
-- **Source:** `docs/research/objdiff-fuzzy-vs-complete-metric.md`.
 
 ### `ninja report` fails for units you did not touch
 
@@ -131,7 +81,6 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
 - **Do:** nothing. `objdiff_filter_panic_units.py` drops those units before the
   report. Do not "fix" them in source.
 - **Tier:** none (tooling).
-- **Source:** `docs/research/objdiff-arm-crash-workaround.md`.
 
 ## Layout and linking
 
@@ -142,40 +91,20 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
   `ALIGNALL(4)` and mwasmarm pads `.text` to a multiple of 4.
   `patch_section_align.py` and `patch_lcf_arm9_align.py` undo all three in the
   build.
-- **Do:** check that those build steps ran (a full `ninja`). Ship SWI and
-  other tiny Thumb thunks as one `.s` each, like `src/main/Div.s`: dsd
-  rejects a unit with several separate `.text` ranges.
+- **Do:** check that those build steps ran (a full `ninja`).
 - **Tier:** all.
-- **Source:** `docs/research/thumb-align-wall.md`.
-
-### 8- or 12-byte shims, and ov004's data moving by 0x400
-
-- **See:** a `func_<addr>` that is only `ldr; bx` plus a word; or ov004
-  `.rodata`, `.data` and `.bss` shifted by about 1 KB.
-- **Cause:** mwldarm makes interwork veneers. ov004's come from its data
-  symbols sharing addresses with ov002 functions (the two overlays share a
-  base). `patch_ov004_veneers.py` and `ALIGNALL(2)` on ov004 undo them in the
-  build.
-- **Do:** ship a shim as `.s` with an explicit `.thumb` or `.arm` directive.
-  Never pass `-nointerworking`: it fixes ov004 and breaks ov002.
-- **Tier:** mwldarm 2.0/sp1p5.
-- **Source:** `docs/research/ov004-thunk-section-fix.md` and
-  `docs/research/codegen-walls.md` C-31.
 
 ### `Undefined: "func_<addr>"` from a `bl`
 
 - **See:** the link fails on a call into an address that several overlays
   share.
 - **Cause:** dsd cannot tell which overlay the call targets.
-- **Do:** name the target in the right module's `symbols.txt` if it is known.
-  Otherwise ship the function as `.s` with the call as a hand-encoded `.word`.
+- **Do:** find out which one is meant, and correct the open line in `relocs.txt` with that evidence.
 - **Tier:** none (analysis).
-- **Source:** `docs/research/codegen-walls.md` C-32.
 
 ## What a symptom means
 
-From two studies of 23 December 2026: one watched the compiler at work, the
-other compared public projects. The last column names a function that shows it.
+The last column names a Spirit Caller function that shows it.
 
 | You see | It means | Example |
 |---|---|---|
@@ -205,7 +134,6 @@ other compared public projects. The last column names a function that shows it.
   `.legacy_sp3.c`. To get two, declare two distinct externs and alias the
   second in `symbols.txt`.
 - **Tier:** one word is `.legacy_sp3.c`; two words is 2.0.
-- **Source:** `docs/research/codegen-walls.md` C-24 and C-27.
 
 ### Predicated instead of branched, or the reverse
 
@@ -217,8 +145,6 @@ other compared public projects. The last column names a function that shows it.
   shared tail where the target branches to it. Each guard in a function can
   need a different form.
 - **Tier:** 2.0 mainly.
-- **Source:** `docs/research/codegen-walls.md` C-1, C-29 and C-55, and
-  `docs/research/reshape-recipes/lever-payoff.md` ranks 1, 12, 13 and 17.
 
 ### A load the target repeats is missing
 
@@ -233,8 +159,6 @@ other compared public projects. The last column names a function that shows it.
   struct or pointer (`type` of the match record in `Dwc_HandlePeerDisconnect`). Re-reading through an output
   pointer, not a local, does the same for out-parameters.
 - **Tier:** all.
-- **Source:** `docs/research/codegen-walls.md` C-3 and C-73, and
-  `docs/research/reshape-recipes/lever-payoff.md` rank 2.
 
 ### Same instructions, different registers
 
@@ -252,8 +176,6 @@ other compared public projects. The last column names a function that shows it.
   declarations of the callees, whether a variable belongs to this file, and
   the other compiler tiers.
 - **Tier:** all.
-- **Source:** `docs/research/codegen-walls.md` C-56, C-57, C-81, P-4, P-11 and
-  P-15.
 
 ### Shifts and masks come out wrong
 
@@ -264,7 +186,6 @@ other compared public projects. The last column names a function that shows it.
   than `& 0xff` to keep the byte mask, and write `%` directly rather than
   expanding it by hand.
 - **Tier:** 2.0.
-- **Source:** `docs/research/codegen-walls.md` C-17, C-22, C-52 and C-53.
 
 ### A `switch` from a jump table is off by one everywhere
 
@@ -274,26 +195,36 @@ other compared public projects. The last column names a function that shows it.
   the table's second row.
 - **Do:** read the table from one row after the dispatch instruction.
 - **Tier:** all.
-- **Source:** `docs/research/codegen-walls.md` C-47.
 
 ### An offset above 0xfff is stored to the wrong address
 
 - **See:** the target does `add` then `str [rN, #off]`; your compile folds
   both into one `str` whose offset has lost its high bits.
 - **Cause:** a 2.0 constant-folding bug; no C spelling tried avoids it.
-- **Do:** ship the function as `.s`.
+- **Do:** nothing found yet.
 - **Tier:** 2.0.
-- **Source:** `docs/research/codegen-walls.md` P-41.
 
-## Writing `.s`
+### Maths: write the operator, not the call
 
-- **See:** assembler errors, or a `.s` that breaks bytes in other modules.
-- **Cause:** mwasmarm takes `swi 0x...` and coprocessor operands without `#`.
-  `ldr rN, =data_label` pseudo-ops place literal pools differently from mwcc,
-  which once broke every module in the rebuild.
-- **Do:** start from an existing `.s`: `src/main/Div.s` for a SWI,
-  `src/main/MIi_UncompressBackward.s` for coprocessor access. Write literal pools out
-  by hand.
-- **Tier:** mwasmarm 2.0/sp1p5.
-- **Source:** `docs/research/codegen-walls.md` C-8 and
-  `docs/research/sp3-routing-decision.md`.
+- **See:** a call to a helper such as `_u32_div_f`, `_s32_div_f`, `_dls` or `_deq`.
+- **Cause:** the compiler calls these itself for `/`, `%`, `<` and `==`.
+- **Do:** give the helper its real name in `symbols.txt` and write the operator. One call gives both
+  the quotient and the remainder. A `<` on doubles answers in the flags (`bl _dls; bcs`), so no
+  explicit call can match it. Inside the maths library itself keep explicit calls.
+- **Tier:** all.
+
+### One bit of a 16-bit hardware register
+
+- **See:** the arguments of the next call are prepared before the register is written, not after.
+- **Cause:** `REG &= x` lets the compiler move them.
+- **Do:** read the register into a `u16` local, change the local, write it back.
+- **Tier:** 2.0; try it on 1.2.
+
+### Right bytes, but a reference to another name
+
+- **See:** `fastmatch.py` or `check_references.py` objects to a reference with the right address.
+- **Cause:** the original names a label inside or just after an object, and yours is written as
+  `object + offset`.
+- **Do:** try declaring that label itself. Some labels fall inside a real array or structure and are
+  no variables; then this is wrong.
+- **Tier:** all.

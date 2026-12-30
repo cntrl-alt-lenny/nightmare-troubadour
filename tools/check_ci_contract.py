@@ -43,9 +43,9 @@ resolved statically; it is reported as UNRESOLVABLE rather than guessed at, so
 this tool never invents a passing answer it cannot justify.
 
 Usage:
-    python3.13 tools/check_ci_contract.py                  # static checks
-    python3.13 tools/check_ci_contract.py --verify-ruleset # also diff vs GitHub
-    python3.13 tools/check_ci_contract.py --list           # show resolved contexts
+    python tools/check_ci_contract.py                  # static checks
+    python tools/check_ci_contract.py --verify-ruleset # also diff vs GitHub
+    python tools/check_ci_contract.py --list           # show resolved contexts
 
 Exit codes:
     0   configuration is coherent

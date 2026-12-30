@@ -200,11 +200,8 @@ class TestLoadRegionItcm(unittest.TestCase):
     def test_itcm_functions_have_correct_module_and_known_symbol(self):
         eur = load_region("eur")
         by_addr = {f.addr: f for f in eur["itcm"]}
-        # func_01ff8180 is one of the two Finding-5 sole-blocked EUR
-        # callees (referenced from src/main/func_0207c934.legacy.c and
-        # Entry.c) — pin its presence and module tag directly.
-        self.assertIn(0x01ff8180, by_addr)
-        func = by_addr[0x01ff8180]
+        self.assertIn(0x01ff81d4, by_addr)
+        func = by_addr[0x01ff81d4]
         self.assertEqual(func.module, "itcm")
         self.assertEqual(func.size, 0x58)
 

@@ -145,26 +145,13 @@ class TestConformance(unittest.TestCase):
         import port_to_region as m
         self.assertIs(m.ROUTING_SUFFIXES, ROUTING_SUFFIXES)
 
-    def test_batch_sha1(self) -> None:
-        # brief 690: batch_sha1.py's own _c_to_s_rel() hand-rolled a bare
-        # `c_rel[:-2] + ".s"` that never stripped the routing infix, so
-        # every .legacy.c/.legacy_sp3.c candidate (and, before brief 587,
-        # every .thumb.c one) resolved to a nonexistent .s path and
-        # failed with "No delinks.txt entry found" for its whole batch.
-        import batch_sha1 as m
-        self.assertIs(m.strip_routing_suffix, strip_routing_suffix)
+    def test_fastmatch(self) -> None:
+        import fastmatch as m
+        self.assertIs(m.ROUTING_SUFFIXES, ROUTING_SUFFIXES)
 
-    def test_batch_sha1_c_to_s_rel_strips_routing_infix(self) -> None:
-        import batch_sha1 as m
-        self.assertEqual(
-            m._c_to_s_rel("src/main/func_abc.legacy_sp3.c"), "src/main/func_abc.s")
-        self.assertEqual(
-            m._c_to_s_rel("src/main/func_abc.legacy.c"), "src/main/func_abc.s")
-        self.assertEqual(
-            m._c_to_s_rel("src/main/func_abc.sp1p2.c"), "src/main/func_abc.s")
-        self.assertEqual(
-            m._c_to_s_rel("src/overlay004/func_x.thumb.c"), "src/overlay004/func_x.s")
-        self.assertEqual(m._c_to_s_rel("src/main/func_abc.c"), "src/main/func_abc.s")
+    def test_patch_objects_legacy(self) -> None:
+        import patch_objects_legacy as m
+        self.assertEqual(m.LEGACY_SUFFIXES, tuple(f"{infix}.c" for infix in ROUTING_SUFFIXES))
 
 
 if __name__ == "__main__":

@@ -78,7 +78,7 @@ Usage
 -----
 
     python tools/patch_rom_header_crc.py \\
-        --rom gx-spirit-caller_eur.nds \\
+        --rom nightmare-troubadour_eur.nds \\
         --orig orig/baserom_eur.nds
 
 Idempotent — already-correct ROMs are left untouched (no mtime
@@ -214,7 +214,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--rom", type=Path, required=True,
         help="Path to the built NDS ROM (e.g. "
-             "gx-spirit-caller_eur.nds).",
+             "nightmare-troubadour_eur.nds).",
     )
     ap.add_argument(
         "--orig", type=Path, required=True,

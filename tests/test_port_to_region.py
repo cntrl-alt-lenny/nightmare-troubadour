@@ -2039,17 +2039,47 @@ class TestNamedExternAndPlaceholderClassification(unittest.TestCase):
 class TestDelinksEntrySections(unittest.TestCase):
     """A file with several functions, or its own data, needs every range.
 
-    Each test runs the tool itself on a real unit (three functions and a .bss
-    object), changing only the USA symbol data it reads. The object has a real
-    name; `by_address` puts its placeholder back into the source.
+    Each test runs the tool itself on a small tree with one unit (three functions and a
+    .bss object), changing only the USA symbol data it reads. The object has a real
+    name; `by_address` puts its placeholder into the source instead.
     """
 
     ENTRY = (
-        "#   src/usa/main/Script_InitLightPool.c:\n"
+        "#   src/usa/main/Pool_Init.c:\n"
         "#       complete\n"
         "#       .text start:0x02023f28 end:0x0202404c\n"
         "#       .bss start:0x0219a804 end:0x0219a80c\n"
     )
+    SOURCE = (
+        "typedef struct { int *entries; int count; } Pool;\n"
+        "extern void Fill32(int value, void *to, int size);\n"
+        "Pool gPool = { 0 };\n"
+        "int Pool_Init(int count) { Fill32(0, &gPool, 8); gPool.count = count; return 1; }\n"
+        "int Pool_Free(void) { gPool.entries = 0; return 1; }\n"
+        "int *Pool_Create(void) { Fill32(0, gPool.entries, 4); return gPool.entries; }\n"
+    )
+    # start of the unit, of Fill32 and of the object
+    LAYOUT = {"eur": (0x02023F7C, 0x020944C0, 0x0219A8E4), "usa": (0x02023F28, 0x020943CC, 0x0219A804)}
+
+    def _tree(self, root):
+        for region, (text, fill, pool) in self.LAYOUT.items():
+            arm9 = root / "config" / region / "arm9"
+            arm9.mkdir(parents=True)
+            (arm9 / "symbols.txt").write_text(
+                f"Pool_Init kind:function(arm,size=0x70) addr:{text:#010x}\n"
+                f"Pool_Free kind:function(arm,size=0x38) addr:{text + 0x70:#010x}\n"
+                f"Pool_Create kind:function(arm,size=0x7c) addr:{text + 0xA8:#010x}\n"
+                f"Fill32 kind:function(arm,size=0x14) addr:{fill:#010x}\n"
+                f"gPool kind:bss addr:{pool:#010x}\n", encoding="utf-8")
+            (arm9 / "relocs.txt").write_text("".join(
+                f"from:{text + at:#010x} kind:{kind} to:{to:#010x} module:main\n"
+                for at, kind, to in ((0x18, "arm_call", fill), (0x68, "load", pool), (0xA0, "load", pool),
+                                     (0x104, "arm_call", fill), (0x11C, "load", pool))), encoding="utf-8")
+            unit = (f"src/main/Pool_Init.c:\n    complete\n    .text start:{text:#010x} end:{text + 0x124:#010x}\n"
+                    f"    .bss start:{pool:#010x} end:{pool + 8:#010x}\n") if region == "eur" else ""
+            (arm9 / "delinks.txt").write_text(
+                "    .text start:0x02000000 end:0x020a0000 kind:code align:32\n"
+                "    .bss start:0x02190000 end:0x021a0000 kind:bss align:32\n\n" + unit, encoding="utf-8")
 
     def _run_main(self, *extra, edit_funcs=None, edit_data=None, edit_relocs=None,
                   by_address=False):
@@ -2062,18 +2092,19 @@ class TestDelinksEntrySections(unittest.TestCase):
                 return table
             return wrapper
 
-        source = port_to_region.SRC_DIR / "main/Script_InitLightPool.c"
-        read_text = Path.read_text
-
-        def read(path, *args, **kwargs):
-            text = read_text(path, *args, **kwargs)
-            if by_address and path == source:
-                text = text.replace("gScriptLightPool", "data_0219a8e4")
-            return text
-
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        root = Path(folder.name)
+        self._tree(root)
+        source = root / "src/main/Pool_Init.c"
+        source.parent.mkdir(parents=True)
+        source.write_text(self.SOURCE.replace("gPool", "data_0219a8e4") if by_address else self.SOURCE,
+                          encoding="utf-8")
         out = io.StringIO()
         with (
-            patch.object(Path, "read_text", read),
+            patch.multiple(port_to_region, ROOT=root, SRC_DIR=root / "src"),
+            patch.multiple(find_region_siblings, ROOT=root, SRC_DIR=root / "src",
+                           CONFIG_DIR=root / "config", EXTRACT_DIR=root / "extract"),
             patch.object(find_region_siblings, "load_region", edited(
                 find_region_siblings.load_region, edit_funcs)),
             patch.object(port_to_region, "load_region_data_symbols", edited(
@@ -2113,7 +2144,7 @@ class TestDelinksEntrySections(unittest.TestCase):
         code, out = self._run_main(edit_funcs=self._move_second_function)
         self.assertEqual(code, 4)
         self.assertIn("REFUSED", out)
-        self.assertIn("Script_FreeLightPool does not directly follow Script_InitLightPool", out)
+        self.assertIn("Pool_Free does not directly follow Pool_Init", out)
 
     def test_unresolved_data_range_is_refused(self):
         for by_address in (True, False):

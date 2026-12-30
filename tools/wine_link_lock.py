@@ -33,7 +33,7 @@ if sys.platform != "win32":
 else:
     fcntl = None  # pragma: no cover — never invoked on Windows (see configure.py)
 
-LOCK_PATH = Path(tempfile.gettempdir()) / "spirit-caller-gate.lock"
+LOCK_PATH = Path(tempfile.gettempdir()) / "nightmare-troubadour-link.lock"
 
 
 def main(argv: list[str]) -> int:

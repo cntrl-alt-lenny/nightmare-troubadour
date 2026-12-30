@@ -16,7 +16,6 @@ Usage:
 """
 
 import argparse
-import fnmatch
 import hashlib
 import io
 import os
@@ -28,6 +27,7 @@ from typing import NamedTuple
 
 import ninja_syntax
 
+from compilers import CC_FLAGS as CC_FLAG_LIST, COMPILERS, LINKER, compiler_of, language_flag
 from get_platform import get_platform
 
 
@@ -35,7 +35,6 @@ DEFAULT_WIBO_PATH = "./wibo"
 # macOS auto-detects whichever Win32 runner is on PATH:
 #   - `wine`   → wine-stable cask (deprecated, disabled 2026-09-01)
 #   - `wine64` → Gcenx/wine/game-porting-toolkit cask (post-deprecation)
-# See docs/research/wine-migration.md for the migration write-up.
 DEFAULT_MACOS_WINE_CANDIDATES = ("wine", "wine64")
 
 
@@ -64,6 +63,9 @@ parser.add_argument("--compiler", type=Path, required=False, help="Path to pre-i
 parser.add_argument("--no-extract", action="store_true", help="Skip extract step")
 parser.add_argument("--dsd", type=Path, required=False, help="Path to pre-installed dsd CLI")
 parser.add_argument("--skip-sha1", action="store_true", help="Skip baserom SHA-1 verification (not recommended)")
+parser.add_argument("--only-region-file", action="store_true",
+                    help="Write build/<version>/build.ninja only and leave ./build.ninja alone "
+                         "(gate3.py builds all regions at once that way)")
 parser.add_argument('version', help='Game version (e.g. "usa")')
 args = parser.parse_args()
 
@@ -74,56 +76,10 @@ args = parser.parse_args()
 
 GAME = "nightmare-troubadour"
 DSD_VERSION = 'v0.11.0'
-WIBO_VERSION = '0.6.16'
+# 0.6.16 makes mwccarm miscompile some large functions. A new version needs its checksum
+# in tools/tool_hashes.json.
+WIBO_VERSION = '1.3.0'
 OBJDIFF_VERSION = 'v2.7.1'
-MWCC_VERSION = "2.0/sp1p5"
-# Older mwcc revision used by the original ROM for a subset of TUs
-# that emit Style A epilogues (`pop {regs, lr}; bx lr`). mwcc 2.0
-# tightened the optimiser in 1.2/sp3 onward to merge `pop +
-# bx lr` into `pop {pc}` (Style B). Per-TU routing is the
-# dual-compiler approach pokediamond / pokeplatinum / pokeheartgold
-# also use; see docs/research/style-a-epilogue.md for the per-version
-# sweep that confirmed the boundary.
-LEGACY_MWCC_VERSION = "1.2/sp2p3"
-LEGACY_C_SUFFIX = ".legacy.c"  # filename routing convention
-# Third routing tier — mwcc 1.2/sp4. Same `push {regs, lr}; sub sp,
-# #4` prologue as sp2p3, but `pop {regs, pc}` (Style B) epilogue
-# instead of `pop {regs, lr}; bx lr` (Style A). The combination is
-# unique to sp3 and sp4: neither sp1p5 (default — no sub-sp; r3-spill) nor
-# sp2p3 (Style A epilogue) emits it. brief 044 / PR #337
-# (docs/research/sp3-routing-decision.md) verified the count and
-# justified shipping the tier; brief 042 (PR #334) verified W-B
-# (`func_020467f4`) byte-matches under sp3. The tier used sp3 until
-# December 2026 and the suffix keeps that name. sp4 gives the same
-# object for every file of the tier and matches functions sp3 does
-# not; see docs/compiler-quirks.md, "Loads in another order on 1.2/sp3".
-LEGACY_SP3_MWCC_VERSION = "1.2/sp4"
-LEGACY_SP3_C_SUFFIX = ".legacy_sp3.c"  # filename routing convention
-# Patch-level tier — mwcc 2.0/sp1p2, an earlier patch of the default
-# 2.0/sp1p5. The two agree on every matched default-tier unit but one
-# (func_ov002_02254d94, which needs sp1p5), and differ where sp1p5
-# emits an extra or reordered instruction the original does not have.
-# The project default stays sp1p5; see docs/compiler-quirks.md,
-# "One word too long on 2.0/sp1p5".
-SP1P2_MWCC_VERSION = "2.0/sp1p2"
-SP1P2_C_SUFFIX = ".sp1p2.c"  # filename routing convention
-# Thumb routing tier — the overlay's `021dbxxx`-`021ddxxx` Thumb
-# utility cohort. The original ROM compiled this Thumb code with the
-# first mwcc 1.2 (NOT the default 2.0/sp1p5): a call-having Thumb TU
-# needs the ARMv4T-safe interworking frame `push {lr}; sub sp, #4` …
-# `add sp, #4; pop {r3}; bx r3`, which 1.2 up to sp2p3 emits and
-# 2.0/sp1p5 (`pop {r3, pc}`) does not, and its larger switches need
-# `add r0, pc; bx r0`, which 1.2/sp2p3 (`add pc, r0`) does not emit. It
-# is a *compiler-version* difference, not a `-proc` one. The tier shared
-# the `.legacy.c` binary until December 2026; every file it had then
-# compiles to the same object on both. See docs/compiler-quirks.md,
-# "Thumb switch: `add r0, pc; bx r0`". Source files carry `#pragma thumb on`. 4-aligned starts only
-# (mwcc emits Thumb `.text` with sh_addralign=4; 2-aligned funcs still
-# need the `.s` escape). brief 393; docs/research/brief-393-*.md.
-THUMB_MWCC_VERSION = "1.2/base"
-THUMB_C_SUFFIX = ".thumb.c"  # filename routing convention
-DECOMP_ME_COMPILER = "mwcc_30_131"
-
 # Known-good SHA-1 hashes of clean baserom dumps, keyed by version.
 # Leave None until a verified dump is hashed by a human; once set, a wrong
 # dump fails configure.py with a clear error.
@@ -139,24 +95,7 @@ GAME_CODE = {
     "jpn": "AYGJ",
 }
 
-CC_FLAGS = " ".join([
-    "-O4,p",                # Optimize maximally (adjust if objdiff disagrees)
-    "-enum int",            # Use int-sized enums
-    "-char signed",         # Char type is signed
-    "-str noreuse",         # Equivalent strings are different objects
-    "-proc arm946e",        # Target processor
-    "-gccext,on",           # Enable GCC extensions
-    "-fp soft",             # Compute float operations in software
-    "-inline noauto",       # Inline only functions marked with 'inline'
-    "-Cpp_exceptions off",  # Disable C++ exceptions
-    "-RTTI off",            # Disable runtime type information
-    "-interworking",        # Enable ARM/Thumb interworking
-    "-w off",               # Disable warnings
-    "-sym on",              # Debug info, including line numbers
-    "-gccinc",              # Interpret #include "..." and #include <...> equally
-    "-nolink",              # Do not link
-    "-msgstyle gcc",        # Use GCC-like messages
-])
+CC_FLAGS = " ".join(CC_FLAG_LIST)
 LD_FLAGS = " ".join([
     "-proc arm946e",
     "-nostdlib",
@@ -184,8 +123,6 @@ ASM_FLAGS = " ".join([
     "-g",
 ])
 DSD_OBJDIFF_ARGS = " ".join([
-    "--scratch",
-    f"--compiler {DECOMP_ME_COMPILER}",
     f'--c-flags "{CC_FLAGS} -lang=c99"',
     "--custom-make ninja",
 ])
@@ -206,12 +143,7 @@ libs_path        = root_path / "libs"
 extract_path     = root_path / "extract"
 orig_path        = root_path / "orig"
 tools_path       = root_path / "tools"
-mwcc_root            = args.compiler or tools_path / "mwccarm"
-mwcc_path            = mwcc_root / MWCC_VERSION
-mwcc_legacy_path     = mwcc_root / LEGACY_MWCC_VERSION
-mwcc_legacy_sp3_path = mwcc_root / LEGACY_SP3_MWCC_VERSION
-mwcc_sp1p2_path      = mwcc_root / SP1P2_MWCC_VERSION
-mwcc_thumb_path      = mwcc_root / THUMB_MWCC_VERSION
+mwcc_root        = args.compiler or tools_path / "mwccarm"
 
 
 # --------------------------------------------------------------------------- #
@@ -243,7 +175,7 @@ if platform.system == "windows":
     WINE_ENV = ""
 elif platform.system == "macos":
     WINE = args.wine if args.wine is not None else _resolve_macos_wine()
-    # Brief 608 (docs/research/brief-608-wineprefix-spike.md): every lane
+    # Every checkout
     # sharing the default `~/.wine` serialises on ONE wineserver, even
     # across worktrees -- transform_dep.py already reads WINEPREFIX from
     # the environment (falling back to ~/.wine), set by nobody. Defaulting
@@ -256,50 +188,21 @@ elif platform.system == "macos":
 else:
     WINE = args.wine if args.wine is not None else DEFAULT_WIBO_PATH
     WINE_ENV = ""  # wibo has no wineserver/prefix concept
+# Ninja fetches wibo, so every step that runs it must depend on it.
+DOWNLOADS_WIBO = platform.system == "linux" and WINE == DEFAULT_WIBO_PATH
+RUNNER_DEPS = [WINE] if DOWNLOADS_WIBO else []
 DSD = str(args.dsd or os.path.join('.', str(root_path / f"dsd{EXE}")))
 OBJDIFF = os.path.join('.', str(root_path / f"objdiff-cli{EXE}"))
-CC = os.path.join('.', str(mwcc_path / "mwccarm.exe"))
-LD = os.path.join('.', str(mwcc_path / "mwldarm.exe"))
-# Legacy compiler for Style A TUs. Linker stays on MWCC_VERSION —
-# only the mwccarm.exe path differs per-TU.
-LEGACY_CC = os.path.join('.', str(mwcc_legacy_path / "mwccarm.exe"))
-# Third compiler tier — mwcc 1.2/sp4 — for TUs whose
-# prologue/epilogue combination matches neither sp1p5 (default) nor
-# sp2p3 (.legacy.c). See `LEGACY_SP3_MWCC_VERSION` above for
-# rationale. Routed via `*.legacy_sp3.c` (`is_legacy_sp3_c()`).
-LEGACY_SP3_CC = os.path.join('.', str(mwcc_legacy_sp3_path / "mwccarm.exe"))
-# Patch-level tier — mwcc 2.0/sp1p2. See `SP1P2_MWCC_VERSION` above.
-# Routed via `*.sp1p2.c` (`is_sp1p2_c()`).
-SP1P2_CC = os.path.join('.', str(mwcc_sp1p2_path / "mwccarm.exe"))
-# Thumb tier — mwcc 1.2/base. See `THUMB_MWCC_VERSION` above.
-# Routed via `*.thumb.c` (`is_thumb_c()`).
-THUMB_CC = os.path.join('.', str(mwcc_thumb_path / "mwccarm.exe"))
-# mwasmarm ships inside the same mwccarm.zip bundle we already
-# download. Used for hand-written .s assembly — the only escape
-# hatch for the Thumb section-alignment wall (see
-# docs/research/thumb-align-wall.md + brief 013). Pokediamond +
-# pokeheartgold ship BIOS SWI thunks this way.
-ASM = os.path.join('.', str(mwcc_path / "mwasmarm.exe"))
+
+
+def mwcc_tool(version: str, tool: str) -> str:
+    return os.path.join('.', str(mwcc_root / version / tool))
+
+
+LD = mwcc_tool(LINKER, "mwldarm.exe")
+# mwasmarm ships in the same bundle; for hand-written .s files.
+ASM = mwcc_tool(LINKER, "mwasmarm.exe")
 PYTHON = sys.executable
-
-# Per-TU compiler routing. Keep the binary and language flag together so
-# adding another compiler tier or experimenting with one flag is a one-line
-# table change rather than another copy of the routing logic below.
-MWCC_BY_SUFFIX = {
-    LEGACY_SP3_C_SUFFIX: (LEGACY_SP3_CC, "-lang=c99"),
-    THUMB_C_SUFFIX: (THUMB_CC, "-lang=c99"),
-    LEGACY_C_SUFFIX: (LEGACY_CC, "-lang=c99"),
-    SP1P2_C_SUFFIX: (SP1P2_CC, "-lang=c99"),
-    ".c": (CC, "-lang=c99"),
-}
-
-# Ordered path-glob overrides for source-language flags. The broad `*.c`
-# entry is the new default; a future per-directory experiment can be added
-# ahead of it without changing the compiler-rule generator.
-SOURCE_FLAGS_BY_GLOB = {
-    "*.cpp": "-lang=c++",
-    "*.c": MWCC_BY_SUFFIX[".c"][1],
-}
 
 
 # --------------------------------------------------------------------------- #
@@ -323,7 +226,7 @@ def _wrap_chain_for_windows(chain: str, system: str | None = None) -> str:
     correctness. The three rules treated here — `delink`, `lcf`,
     `mwasm` — chain steps that are required on every platform (gap
     `.o` alignment fixups, LCF rewrites, mwasm size-trim), so the
-    Windows fix has to keep running them. See brief 058 / PR #393.
+    Windows fix has to keep running them.
 
     `system` is injectable for tests; falls back to the module-level
     `platform.system` (set at import time by `get_platform()`).
@@ -500,9 +403,15 @@ def main():
     with io.StringIO() as graph:
         n = ninja_syntax.Writer(graph)
 
+        n.variable("builddir", project.game_build.as_posix())
+        n.newline()
+
+        # `generator`: a tool that is there stays, also in a fresh checkout without a
+        # Ninja log. After changing a version here, delete the old file.
         n.rule(
             name="download_tool",
-            command=f'{PYTHON} tools/download_tool.py $tool $tag --path $path'
+            command=f'{PYTHON} tools/download_tool.py $tool $tag --path $path',
+            generator=True,
         )
         n.newline()
 
@@ -520,39 +429,11 @@ def main():
         )
         n.newline()
 
-        # After `dsd delink` produces the gap `.o` files, patch each
-        # one's `.text` sh_addralign 4 -> 2. Without this step
-        # `mwldarm` uses max(section.sh_addralign, ALIGNALL) which
-        # means the ALIGNALL(2) in the LCF is useless — every gap
-        # `.o` still forces 4-alignment at link time, cascade-shifting
-        # every Thumb thunk downstream. See PR #115 second-round
-        # bisect in the same PR body.
-        #
-        # Only alignment, not size trimming: dsd delink extracts
-        # pre-built bytes from the baserom, so there's no mwasm
-        # size-pad artifact to undo. Keep --trim-padding off here
-        # (it would produce correct output on already-exact-size
-        # sections but it's wasted work, and the tool's
-        # no-op-on-already-clean path would dominate).
-        # dsd's delink.yaml and gap `.o`s are side effects under the
-        # delinks directory. The --dir mode walks that tree recursively —
-        # cross-platform (ninja's `find | xargs` breaks on Windows
-        # cmd.exe). The declared stamp is touched only after both
-        # side-effect-producing steps succeed, so Ninja can trust it.
+        # `dsd delink` gives every piece cut from the ROM a 4-aligned `.text`, but
+        # some Thumb functions start on a 2-byte boundary. patch_section_align.py
+        # lowers the alignment, or the linker would push them apart. The pieces are
+        # side effects; the stamp, touched last, is what Ninja sees.
         patch_align = "tools/patch_section_align.py"
-        # NOTE: brief 132 added `tools/strip_overlay_func_collisions.py`
-        # for symbol-collision research, but it is NOT wired into
-        # this rule because empirical testing showed mwldarm 2.0/sp1p5
-        # ignores both `STT_FUNC` symbol type and `SHF_EXECINSTR`
-        # section flag when deciding to emit interwork veneers. The
-        # tool is kept as a standalone research utility — invoke
-        # manually via `python tools/strip_overlay_func_collisions.py
-        # --config-dir config/<ver>/arm9 --delinks-dir build/<ver>/delinks`
-        # to enumerate collisions (783 ov002 FUNCs in ov004's
-        # .rodata VA range). See
-        # docs/research/ov004-thunk-section-fix.md (Phase 2 section)
-        # for the full investigation log and brief 133+ candidate
-        # plans (post-link binary patching).
         n.rule(
             name="delink",
             command=_wrap_chain_for_windows(
@@ -563,14 +444,15 @@ def main():
         )
         n.newline()
 
-        mwcc_cmd = f'{WINE_ENV}{WINE} "{MWCC_BY_SUFFIX[".c"][0]}" {CC_FLAGS} {CC_INCLUDES} $cc_flags -d $game_version -MD -c $in -o $basedir'
-        mwcc_implicit = [MWCC_BY_SUFFIX[".c"][0]]
+        # One rule for all compilers: each build edge sets $cc and $lang from the
+        # table in tools/compilers.py.
+        mwcc_cmd = (f'{WINE_ENV}{WINE} "$cc" {CC_FLAGS} {CC_INCLUDES} $lang'
+                    ' -d $game_version -MD -c $in -o $basedir')
+        mwcc_implicit = [*RUNNER_DEPS]
         if platform.system != "windows":
             transform_dep = "tools/transform_dep.py"
-            # WINE_ENV also prefixes this call: `VAR=val cmd1 && cmd2` only
-            # scopes VAR to cmd1 in POSIX shell, but transform_dep.py reads
-            # WINEPREFIX itself to translate the .d file mwcc just wrote --
-            # it must resolve to the SAME prefix the compile just used.
+            # WINE_ENV also prefixes this call: transform_dep.py reads WINEPREFIX to
+            # translate the .d file, and it must be the prefix the compile just used.
             mwcc_cmd += f" && {WINE_ENV}{PYTHON} {transform_dep} $basefile.d $basefile.d"
             mwcc_implicit.append(transform_dep)
         n.rule(
@@ -580,114 +462,10 @@ def main():
         )
         n.newline()
 
-        # Per-TU dual-compiler rule for Style A epilogue TUs. Same
-        # CC_FLAGS / CC_INCLUDES as the default `mwcc` rule — the only
-        # difference is the binary path. Files routed via the
-        # `*.legacy.c` suffix (`is_legacy_c()`) compile through this
-        # rule. See docs/research/style-a-epilogue.md for the
-        # mwcc-version sweep that motivated the routing.
-        mwcc_legacy_cmd = f'{WINE_ENV}{WINE} "{MWCC_BY_SUFFIX[LEGACY_C_SUFFIX][0]}" {CC_FLAGS} {CC_INCLUDES} $cc_flags -d $game_version -MD -c $in -o $basedir'
-        mwcc_legacy_implicit = [LEGACY_CC]
-        if platform.system != "windows":
-            mwcc_legacy_cmd += f" && {WINE_ENV}{PYTHON} {transform_dep} $basefile.d $basefile.d"
-            mwcc_legacy_implicit.append(transform_dep)
-        n.rule(
-            name="mwcc_legacy",
-            command=mwcc_legacy_cmd,
-            depfile="$basefile.d",
-        )
-        n.newline()
-
-        # Third-tier per-TU compiler rule for the sp3/sp4 epilogue
-        # shapes (no r3-spill + sub-sp + pop-into-pc). Files routed
-        # via the `*.legacy_sp3.c` suffix (`is_legacy_sp3_c()`)
-        # compile through this rule. Same CC_FLAGS / CC_INCLUDES as
-        # the default `mwcc` and `mwcc_legacy` rules; only the
-        # mwccarm.exe path differs. See
-        # docs/research/sp3-routing-decision.md (brief 044) for the
-        # 3-tier discriminator and the candidate count that
-        # justified shipping this third tier.
-        mwcc_legacy_sp3_cmd = f'{WINE_ENV}{WINE} "{MWCC_BY_SUFFIX[LEGACY_SP3_C_SUFFIX][0]}" {CC_FLAGS} {CC_INCLUDES} $cc_flags -d $game_version -MD -c $in -o $basedir'
-        mwcc_legacy_sp3_implicit = [LEGACY_SP3_CC]
-        if platform.system != "windows":
-            mwcc_legacy_sp3_cmd += f" && {WINE_ENV}{PYTHON} {transform_dep} $basefile.d $basefile.d"
-            mwcc_legacy_sp3_implicit.append(transform_dep)
-        n.rule(
-            name="mwcc_legacy_sp3",
-            command=mwcc_legacy_sp3_cmd,
-            depfile="$basefile.d",
-        )
-        n.newline()
-
-        # Patch-level per-TU rule: files routed via the `*.sp1p2.c`
-        # suffix (`is_sp1p2_c()`) compile with mwcc 2.0/sp1p2. Same
-        # CC_FLAGS / CC_INCLUDES as the default `mwcc` rule; only the
-        # mwccarm.exe path differs. See SP1P2_MWCC_VERSION above.
-        mwcc_sp1p2_cmd = f'{WINE_ENV}{WINE} "{MWCC_BY_SUFFIX[SP1P2_C_SUFFIX][0]}" {CC_FLAGS} {CC_INCLUDES} $cc_flags -d $game_version -MD -c $in -o $basedir'
-        mwcc_sp1p2_implicit = [SP1P2_CC]
-        if platform.system != "windows":
-            mwcc_sp1p2_cmd += f" && {WINE_ENV}{PYTHON} {transform_dep} $basefile.d $basefile.d"
-            mwcc_sp1p2_implicit.append(transform_dep)
-        n.rule(
-            name="mwcc_sp1p2",
-            command=mwcc_sp1p2_cmd,
-            depfile="$basefile.d",
-        )
-        n.newline()
-
-        # Thumb-cohort per-TU rule. Files routed via the `*.thumb.c`
-        # suffix (`is_thumb_c()`) compile through mwcc 1.2/base
-        # (THUMB_CC) — only the first 1.2 compilers emit
-        # the ARMv4T interworking frame the original Thumb cohort uses
-        # (`push {lr}; sub sp, #4` … `pop {r3}; bx r3`) and its
-        # `add r0, pc; bx r0` switches; the default
-        # 2.0 compiler emits `pop {r3, pc}` and never byte-matches a
-        # call-having Thumb TU. Same CC_FLAGS / CC_INCLUDES (incl.
-        # `-proc arm946e` — the frame is version-, not proc-, driven)
-        # and the same `transform_dep` tail as the other tiers; only
-        # the binary path differs. Source files carry `#pragma thumb
-        # on`. See THUMB_C_SUFFIX above + docs/research/brief-393-*.md.
-        mwcc_thumb_cmd = f'{WINE_ENV}{WINE} "{MWCC_BY_SUFFIX[THUMB_C_SUFFIX][0]}" {CC_FLAGS} {CC_INCLUDES} $cc_flags -d $game_version -MD -c $in -o $basedir'
-        mwcc_thumb_implicit = [THUMB_CC]
-        if platform.system != "windows":
-            mwcc_thumb_cmd += f" && {WINE_ENV}{PYTHON} {transform_dep} $basefile.d $basefile.d"
-            mwcc_thumb_implicit.append(transform_dep)
-        n.rule(
-            name="mwcc_thumb",
-            command=mwcc_thumb_cmd,
-            depfile="$basefile.d",
-        )
-        n.newline()
-
-        # Assembly rule — unlocks the .s escape hatch for the Thumb
-        # section-alignment wall (see docs/research/thumb-align-wall.md).
-        # Scoped just to .s files under src/ + libs/; .c files stay on
-        # the mwcc rule. Uses mwasmarm.exe from the same mwccarm bundle.
-        #
-        # Post-compile, we patch the emitted .o's `.text` section
-        # header so its `sh_addralign` is 2 instead of the 4 that
-        # mwasmarm emits regardless of source-level `.thumb` /
-        # `.balign 2` directives. Required to let mwldarm place
-        # Thumb thunks at 2-aligned (not-4-aligned) addresses like
-        # the baserom does — see brief 013 / PR #110 for the
-        # empirical confirmation that the pokediamond `.s`-pattern
-        # alone isn't sufficient for our scattered-thunk layout.
-        # `--trim-padding` flag added in PR #116 fix for PR #115's
-        # regression: mwasmarm also pads `.text` section SIZE to a
-        # 4-byte multiple with trailing 0x0000 bytes. For size-6
-        # thunks (VBlankIntrWait, Mod) that's a 2-byte cascade shift
-        # at link time. The trim path reverses it at the .o level.
-        #
-        # Brief 208 extends the trim path with delinks-aware false-
-        # positive suppression: `.s` files whose last pool entry
-        # is a small literal (e.g. `.word 0x7fff` → trailing bytes
-        # `00 00`) trip brief 204's trim heuristic but should NOT
-        # be trimmed — the trailing zeros are real literal content,
-        # not mwasm padding. The `--delinks` / `--source-path` pair
-        # lets the patcher cross-reference the TU's intended slot
-        # size from delinks.txt. If mwasm emitted exactly the
-        # declared slot size, the trim is suppressed. See
-        # docs/research/first-wave-wall-literal-tail-trim.md.
+        # Hand-written .s files. mwasmarm marks `.text` as 4-aligned and pads its size
+        # to a multiple of 4 whatever the source says; patch_section_align.py undoes
+        # both, with delinks.txt saying how long the function really is (a last pool
+        # word that ends in zeros is no padding).
         patch_align = "tools/patch_section_align.py"
         delinks_args = " ".join(
             f"--delinks {d}" for d in project.delinks_files
@@ -702,41 +480,18 @@ def main():
         # the .o whenever delinks.txt changes — important because
         # a TU's slot size in delinks.txt drives the trim-protect
         # decision.
-        mwasm_implicit = [ASM, patch_align] + list(project.delinks_files)
+        mwasm_implicit = [ASM, patch_align, *RUNNER_DEPS] + list(project.delinks_files)
         n.rule(
             name="mwasm",
             command=mwasm_cmd,
         )
         n.newline()
 
-        # Post-process the dsd-generated arm9.lcf to rewrite the
-        # `.arm9` segment's `ALIGNALL(4)` to `ALIGNALL(2)`. Without
-        # this, mwldarm honors the ALIGNALL floor and re-raises
-        # our .o-level sh_addralign=2 back to 4 at link time,
-        # defeating the Thumb-thunk fix. See PR #115 bisect and
-        # docs/research/thumb-align-wall.md.
-        #
-        # Also chained: `patch_objects_legacy.py`. dsd lcf strips
-        # `.legacy.` from objects.txt entries while preserving the
-        # full filename in arm9.lcf, breaking mwldarm's link step
-        # for every `.legacy.c`-routed TU (brief 037 → brief 038
-        # escalation → brief 039 fix). The patcher rewrites
-        # `func_X.o` → `func_X.legacy.o` post-emit. No-op on
-        # default `.c` files; idempotent. See
-        # docs/research/style-a-epilogue.md for the dual-compiler
-        # context.
+        # Two repairs of what `dsd lcf` writes: ALIGNALL(4) becomes ALIGNALL(2) for the
+        # main program, which holds the 2-aligned Thumb functions; and `func_X.o` in
+        # objects.txt becomes `func_X.thumb.o` and the like, the name arm9.lcf uses.
         patch_lcf = "tools/patch_lcf_arm9_align.py"
         patch_objects = "tools/patch_objects_legacy.py"
-        # Brief 131: also patch `.ov004` (ALIGNALL 4 → 2). dsd's
-        # gap-carving for ov004 exposes 2-aligned Thumb function
-        # boundaries inside the segment; without the patch mwldarm's
-        # ALIGNALL(4) floor inserts 2-byte padding between gap
-        # objects, shifting every downstream byte. Combined with the
-        # `-nointerworking` LD flag (suppresses 86 spurious thumb→arm
-        # veneers), this resolves ov004's full 1024-byte cascade and
-        # the corresponding 16-byte cascade in ARM9 main. See
-        # docs/research/ov004-thunk-section-fix.md for the full
-        # bisect + flip-to-OK evidence.
         n.rule(
             name="lcf",
             # v0.11+ `dsd lcf` writes to conventional paths under the build dir:
@@ -744,7 +499,6 @@ def main():
             command=_wrap_chain_for_windows(
                 dsd_command("lcf", "-c $config_path") +
                 f" && {PYTHON} {patch_lcf} $lcf_file"
-                f" --also-segments .ov004"
                 f" && {PYTHON} {patch_objects}"
                 f" --config-dir $config_dir"
                 f" --objects $objects_file"
@@ -752,61 +506,13 @@ def main():
         )
         n.newline()
 
-        # Brief 134 (W7 final mitigation): mwldarm produces both
-        # `arm9.o` (the linked ELF — declared output) AND the
-        # per-module flat binaries (`build/<region>/build/arm9.bin`,
-        # `arm9_ov*.bin`, etc.) as undeclared side effects, driven
-        # by the `MEMORY {... > build/<name>.bin }` directives in
-        # the LCF. Two patch passes chain off the link:
-        #
-        #   1. patch_ov004_veneers.py — splices mwldarm's 86
-        #      spurious thumb→arm interwork veneers out of ov004's
-        #      .bin and un-shifts the +0x400 cascade inside it
-        #      (1610 internal load literals + 2 .init ARM BLs).
-        #
-        #   2. patch_module_literals.py — applied to main.bin to
-        #      un-shift the 10 load-literal pointers that target
-        #      ov004's shifted .bss range from outside ov004.
-        #      Idempotent; runs on every rebuild but a no-op on
-        #      already-correct binaries.
-        #
-        # `dsd check modules` reads each .bin directly via the
-        # paths in `config.yaml`, so chaining these inside the
-        # mwld rule ensures the checksums reflect the patched
-        # state. See docs/research/ov004-thunk-section-fix.md
-        # for the full W7 history (Phase 1 ALIGNALL → Phase 2
-        # falsification → Phase 3 these tools).
-        patch_ov004 = "tools/patch_ov004_veneers.py"
-        patch_literals = "tools/patch_module_literals.py"
-        # Brief 180: pass mwldarm's `arm9.o.xMAP` as a new patcher
-        # input. The map is auto-emitted beside `arm9.o` because
-        # `LD_FLAGS` includes `-map closure,unused`. The patcher
-        # uses the per-TU section bounds in the `.ov004` block to
-        # close the multi-segment `.rodata` layout cascade brief
-        # 179 bisected at the `data_ov004_021ded69` Variant A
-        # claim (`docs/research/ov004-odd-aligned-layout-cascade.md`).
-        # Falls back to the brief 134/142/146/164/168 splice path
-        # when the map shows no cascade.
+        # The link writes arm9.o and, as the linker script says, one flat file per
+        # module under build/<region>/build/, which dsd reads.
         mwld_chain = (
             f'{WINE_ENV}{WINE} "{LD}" {LD_FLAGS} @$objects_file '
             f'$lcf_file -o $out'
-            f' && {PYTHON} {patch_literals}'
-            f' --binary $main_bin'
-            f' --relocs $main_relocs'
-            f' --base-va 0x02000000'
         )
-        # Brief 608/614: per-worktree WINEPREFIX lets compiles run fully
-        # concurrent (no shared wineserver to fight over), but the link
-        # itself stays serialised machine-wide -- brief 608 only measured
-        # 2-way link concurrency with no compile load alongside it, so the
-        # untested cases (3-4 way, link-during-compile) default to caution
-        # rather than an untested guess. `wine_link_lock.py` takes a
-        # cross-process flock (same lock file batch_carve.py's old
-        # gate-lock used, for compatibility with any not-yet-updated
-        # worktree still running the previous locking scheme) around ONLY
-        # this rule -- compiles above are never gated by it. No-op on
-        # Windows: mwldarm runs natively there, no wineserver/Rosetta
-        # contention to serialise against.
+        # Under Wine one link at a time for the whole machine (tools/wine_link_lock.py).
         if platform.system != "windows":
             mwld_chain = (
                 f"{PYTHON} tools/wine_link_lock.py sh -c {shlex.quote(mwld_chain)}"
@@ -817,40 +523,15 @@ def main():
         )
         n.newline()
 
-        # Brief 134 (W7 final mitigation, part 2): `dsd rom config`
-        # reads arm9.o (the LINKED ELF, pre-patch) and writes
-        # arm9_overlays.yaml + per-module yamls. The ov004 entry
-        # ends up with stale code_size + ctor_start + ctor_end
-        # (mwldarm's shifted values) because the ELF still reflects
-        # the pre-patch link layout. Chain patch_ov004_veneers.py
-        # with `--overlays-yaml` here so the YAML metadata is
-        # rewritten to match the patched .bin's actual size + orig
-        # ctor VAs. Without this, `dsd rom build` would mis-pack
-        # ov004 into the ROM (correct .bin content but wrong
-        # length/ctor declared in the overlays table).
         n.rule(
             name="rom_config",
-            command=_wrap_chain_for_windows(
-                dsd_command("rom config", "--elf $in", "--config $config_path")
-            ),
+            command=dsd_command("rom config", "--elf $in", "--config $config_path"),
         )
         n.newline()
 
-        # Brief 138: macOS Finder (and Windows Explorer) leak
-        # `.DS_Store` / `._*` / `Thumbs.db` / `desktop.ini` into
-        # `extract/<region>/files/` during development. `dsd rom
-        # build` scans that directory and includes every file it
-        # finds in the FNT / FAT — the extra `.DS_Store` entry
-        # shifts every downstream row, cascading ~100K bytes of
-        # ROM diff vs orig (99.995% of the post-brief-134 gap per
-        # brief 137's scoping). The `cleanup_macos_junk` rule
-        # runs before `rom_build` and removes those files. The
-        # stamp output + `restat=True` lets the cleanup execute
-        # every ninja invocation (so re-appearing junk gets
-        # caught) while keeping rom_build's cache warm when
-        # nothing actually changed. See
-        # docs/research/sha1-gap-scoping.md for the brief 137
-        # bisection + brief 138 fix scope.
+        # `dsd rom build` packs every file it finds in extract/<region>/files/, so a
+        # `.DS_Store` or `Thumbs.db` left there would change the ROM. Runs every time;
+        # `restat` keeps the ROM when nothing was removed.
         clean_junk = "tools/clean_macos_junk.py"
         n.rule(
             name="cleanup_macos_junk",
@@ -863,19 +544,8 @@ def main():
         )
         n.newline()
 
-        # Brief 140 part 2: `dsd rom build` leaves the secure-
-        # area CRC at 0x6C unset (zero) and writes a stale
-        # header CRC at 0x15E (CRC over a header that includes
-        # the wrong-zero 0x6C). The 4-byte residue brief 137
-        # attributed to ROM-header CRCs. Chain
-        # `patch_rom_header_crc.py` after the ROM is written:
-        # it copies the secure-area CRC from orig (the post-
-        # decryption CRC is identical because our built secure
-        # area is byte-identical to orig) and computes the
-        # header CRC over the now-canonical header bytes. The
-        # patcher is idempotent + writes only when bytes change
-        # so `ninja sha1`'s SHA-1 check stays cached on rebuilds
-        # that don't actually change the ROM.
+        # `dsd rom build` leaves the secure-area checksum empty and the header checksum
+        # wrong; patch_rom_header_crc.py writes both.
         patch_header_crc = "tools/patch_rom_header_crc.py"
         n.rule(
             name="rom_build",
@@ -894,41 +564,9 @@ def main():
         )
         n.newline()
 
-        # Brief 187 / 206 / 210: three post-processing steps run
-        # before `objdiff-cli report generate` consumes the
-        # `objdiff.json`. All three rewrite their inputs in place
-        # and are idempotent.
-        #
-        # Step 1 — `objdiff_filter_panic_units.py` (brief 187):
-        # drop units that would crash report generation:
-        #   (a) `objdiff-cli` panics on code-less ELF objects
-        #       (~20 `_dsd_gap@main` data-only TUs trigger the ARM
-        #       arch crash at `objdiff-core/src/arch/arm.rs:130`).
-        #   (b) Unmatched routed units (`.legacy`, `.sp1p2`) reference
-        #       `.o` files that don't exist yet — `Failed to open`.
-        # See `docs/research/objdiff-arm-crash-workaround.md`.
-        #
-        # Step 2 — `objdiff_resolve_relocs.py` (brief 206): apply
-        # relocations on both target + base `.o` to a fictional
-        # virtual base address, strip the reloc tables, write
-        # `*.resolved` sidecars and repoint the JSON at them.
-        # Closes the `matched_functions` under-counting gap for
-        # every tier-routed `.c` / `.s` ship — see
-        # `docs/research/objdiff-fuzzy-vs-complete-metric.md`.
-        #
-        # Step 3 — `patch_arm_mapping_symbols.py` (brief 210):
-        # rewrite `$d` mapping symbols to `$a` for `.text` ranges
-        # that decode as ARM instructions. mwasmarm tags every
-        # `.word 0xHEX` directive as `$d` (data), so brief 192's
-        # C-32 hand-encoded cross-overlay BL recipe produces .o
-        # files with their entire `.text` marked as data even
-        # though the bytes are byte-identical ARM instructions.
-        # objdiff's diff reader treats those as data → low
-        # `fuzzy_match_percent`. This step rewrites the mapping
-        # symbols so objdiff sees the right code/data boundaries
-        # on both sides. See `docs/research/
-        # brief-209-stragger-investigation.md` for the diagnosis
-        # and the per-pick verdict matrix this step addresses.
+        # Three repairs of objdiff.json before objdiff-cli counts: leave out units it
+        # stops on, resolve relocations on both sides, and mark hand-encoded ARM words
+        # as code.
         objdiff_filter = "tools/objdiff_filter_panic_units.py"
         objdiff_resolve = "tools/objdiff_resolve_relocs.py"
         objdiff_mapping = "tools/patch_arm_mapping_symbols.py"
@@ -940,12 +578,6 @@ def main():
                 f" && {PYTHON} {objdiff_mapping} --in objdiff.json"
                 f" && {OBJDIFF} report generate -o $out"
             ),
-        )
-        n.newline()
-
-        n.rule(
-            name="m2ctx",
-            command=f"{PYTHON} tools/m2ctx.py -f $out $in"
         )
         n.newline()
 
@@ -982,15 +614,7 @@ def main():
         add_tool_downloads(n)
         add_extract_build(n, project)
         add_delink_and_lcf_builds(n, project)
-        add_mwcc_builds(
-            n,
-            project,
-            mwcc_implicit,
-            mwcc_legacy_implicit,
-            mwcc_legacy_sp3_implicit,
-            mwcc_sp1p2_implicit,
-            mwcc_thumb_implicit,
-        )
+        add_mwcc_builds(n, project, mwcc_implicit)
         add_mwasm_builds(n, project, mwasm_implicit)
         add_mwld_and_rom_builds(n, project)
         add_check_builds(n, project)
@@ -998,7 +622,13 @@ def main():
         add_progress_build(n, project)
         add_heatmap_build(n, project)
 
-        build_ninja_path.write_text(graph.getvalue())
+        # Each region has its own file, so that all three can build at the same time;
+        # ./build.ninja is a copy of the region configured last. Both keep Ninja's log
+        # in build/<region>/, so neither rebuilds what the other has built.
+        project.game_build.mkdir(parents=True, exist_ok=True)
+        (project.game_build / "build.ninja").write_text(graph.getvalue(), encoding="utf-8")
+        if not args.only_region_file:
+            build_ninja_path.write_text(graph.getvalue(), encoding="utf-8")
 
 
 class ToolDownload(NamedTuple):
@@ -1017,20 +647,11 @@ def tool_downloads() -> list[ToolDownload]:
         downloads.append(ToolDownload("dsd", DSD_VERSION, DSD, DSD))
     downloads.append(ToolDownload("objdiff", OBJDIFF_VERSION, OBJDIFF, OBJDIFF))
     if args.compiler is None:
-        # The mwccarm `latest` bundle ships every published 1.2 + 2.0
-        # SP under `tools/mwccarm/<series>/<sp>/`, so a single
-        # download covers the default (`MWCC_VERSION`), the Style A
-        # legacy compiler (`LEGACY_MWCC_VERSION`), the third sp3
-        # tier (`LEGACY_SP3_MWCC_VERSION`), the patch-level tier
-        # (`SP1P2_MWCC_VERSION`) and the Thumb tier
-        # (`THUMB_MWCC_VERSION`). See
-        # docs/research/style-a-epilogue.md and
-        # docs/research/sp3-routing-decision.md for the per-tier
-        # sweeps that motivated each routing.
-        bundle = [CC, LD, ASM, LEGACY_CC, LEGACY_SP3_CC, SP1P2_CC, THUMB_CC]
+        # One download holds all compilers.
+        bundle = [LD, ASM, *(mwcc_tool(v, "mwccarm.exe") for v in dict.fromkeys(COMPILERS.values()))]
         downloads.append(ToolDownload("mwccarm", "latest", tools_path, bundle))
     # wibo is Linux-only; macOS uses a system-installed `wine`, so no download there.
-    if platform.system == "linux" and WINE == DEFAULT_WIBO_PATH:
+    if DOWNLOADS_WIBO:
         downloads.append(ToolDownload("wibo", WIBO_VERSION, WINE, WINE))
     return downloads
 
@@ -1060,65 +681,22 @@ def add_extract_build(n: ninja_syntax.Writer, project: Project):
 def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
     link = project.link_inputs()
     elf_file = str(project.arm9_o())
-    # Brief 134: pass the ov004 + main .bin / relocs paths to
-    # the mwld rule so the post-link patchers (veneer-splice for
-    # ov004; load-literal un-shift for main) can run as part of
-    # the link step. mwldarm writes per-module .bin files as
-    # LCF-driven side effects of the link; we patch them before
-    # any downstream consumer (dsd check modules, dsd rom build)
-    # reads them. Both patchers are idempotent.
-    ov004_bin = str(project.game_build / "build" / "arm9_ov004.bin")
-    ov004_relocs = str(
-        project.game_config / "arm9" / "overlays" / "ov004" / "relocs.txt"
-    )
-    ov004_delinks = str(
-        project.game_config / "arm9" / "overlays" / "ov004" / "delinks.txt"
-    )
-    main_bin = str(project.game_build / "build" / "arm9.bin")
-    main_relocs = str(project.game_config / "arm9" / "relocs.txt")
-    # Brief 180: mwldarm emits `arm9.o.xMAP` beside `arm9.o` (driven
-    # by `-map closure,unused` in `LD_FLAGS`). The map is the truth
-    # source for `patch_ov004_veneers.py`'s layout-reconstruction
-    # path — closes the multi-segment `.rodata` cascade brief 179
-    # bisected at the `data_ov004_021ded69` Variant A claim.
+    # `-map` in LD_FLAGS makes the linker write this file beside arm9.o.
     arm9_map = f"{elf_file}.xMAP"
     n.build(
         inputs=[*project.source_object_files(), *link],
         implicit=[
             LD,
-            "tools/patch_ov004_veneers.py",
-            "tools/patch_module_literals.py",
             "tools/wine_link_lock.py",
-            ov004_relocs,
-            ov004_delinks,
-            main_relocs,
+            *RUNNER_DEPS,
         ],
         rule="mwld",
         outputs=elf_file,
-        # `arm9.o.xMAP` is a side-effect output of the mwldarm link
-        # (driven by `-map closure,unused` in LD_FLAGS). Declared
-        # here as an implicit_output so downstream consumers
-        # (`patch_ov004_veneers.py` via the `arm9_map` implicit
-        # input + the `rom_config` rule's implicit dependency below)
-        # see a clean dependency edge. Without this, fresh worktrees
-        # without a pre-existing `build/<ver>/arm9.o.xMAP` fail with
-        # "missing implicit dependency" during `ninja sha1` — brief
-        # 215 flagged this as a bootstrap blocker for any fresh
-        # scaffolder checkout. Brief 216 ships the declaration; the
-        # `-map` flag in LD_FLAGS already guarantees the file gets
-        # emitted, so this is purely a graph-correctness fix, no
-        # behavioral change for builds that previously succeeded.
         implicit_outputs=arm9_map,
         variables={
             "target_dir": str(project.game_build),
             "objects_file": link.object_list,
             "lcf_file": link.script,
-            "ov004_bin": ov004_bin,
-            "ov004_relocs": ov004_relocs,
-            "ov004_delinks": ov004_delinks,
-            "arm9_map": arm9_map,
-            "main_bin": main_bin,
-            "main_relocs": main_relocs,
         },
     )
     n.newline()
@@ -1127,40 +705,20 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
     n.newline()
 
     rom_config_file = str(project.build_rom_config())
-    overlays_yaml = str(
-        project.game_build / "build" / "arm9_overlays.yaml"
-    )
     n.build(
         inputs=elf_file,
         implicit=[
             DSD,
-            "tools/patch_ov004_veneers.py",
-            ov004_relocs,
-            ov004_delinks,
-            arm9_map,
         ],
         rule="rom_config",
         outputs=rom_config_file,
         variables={
             "config_path": str(project.arm9_config_yaml()),
-            "ov004_bin": ov004_bin,
-            "ov004_relocs": ov004_relocs,
-            "ov004_delinks": ov004_delinks,
-            "arm9_map": arm9_map,
-            "overlays_yaml": overlays_yaml,
         },
     )
     n.newline()
 
-    # Brief 138: macOS-junk cleanup as a stand-alone rule that
-    # runs before `dsd rom build`. The stamp file is the rule's
-    # output; combined with `restat=True` on the rule, ninja only
-    # propagates downstream rebuilds when the cleanup actually
-    # modified something. The cleanup ITSELF runs on every ninja
-    # invocation because its input is a phony target that's
-    # always considered dirty — that way junk that re-appears
-    # after a build (e.g. user Finder-browses extract/) gets
-    # caught on the next `ninja rom` without manual intervention.
+    # Its input is a phony target, which is always out of date, so it runs every time.
     cleanup_stamp = str(
         project.game_build / "cleanup_macos_junk.stamp"
     )
@@ -1182,11 +740,6 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
     n.newline()
 
     rom_file = project.build_rom()
-    # Brief 140 part 2: thread the orig baserom path through to
-    # the patcher chained inside the rom_build rule. The orig is
-    # required for the secure-area CRC copy at 0x6C; configure.py
-    # already SHA-1-verifies it at config time so it's a known
-    # build dependency.
     orig_rom = str(project.baserom())
     n.build(
         inputs=rom_config_file,
@@ -1218,76 +771,25 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
     n.newline()
 
 
-def add_mwcc_builds(
-    n: ninja_syntax.Writer,
-    project: Project,
-    mwcc_implicit: list,
-    mwcc_legacy_implicit: list,
-    mwcc_legacy_sp3_implicit: list,
-    mwcc_sp1p2_implicit: list,
-    mwcc_thumb_implicit: list,
-):
-    """Emit one mwcc build per .c / .cpp file under src/ + libs/.
-
-    Routing (checked in order; first match wins — the suffixes are
-    mutually exclusive in practice but the ordering is defensive):
-
-      - `*.legacy_sp3.c` → `mwcc_legacy_sp3` rule
-        (mwcc 1.2/sp4, sub-sp prologue + Style B epilogue).
-      - `*.sp1p2.c` → `mwcc_sp1p2` rule
-        (mwcc 2.0/sp1p2, an earlier patch of the default compiler).
-      - `*.thumb.c` → `mwcc_thumb` rule
-        (mwcc 1.2/base + `#pragma thumb on`; ARMv4T interworking
-        frame for the call-having Thumb cohort).
-      - `*.legacy.c` → `mwcc_legacy` rule
-        (mwcc 1.2/sp2p3, sub-sp prologue + Style A epilogue).
-      - everything else → default `mwcc` rule
-        (mwcc 2.0/sp1p5, r3-spill prologue + Style B epilogue).
-
-    `.thumb.c` is checked before `.legacy.c` only for clarity; the
-    order between them is not correctness-sensitive (a `.thumb.c` is never also a `.legacy.c`).
-
-    See docs/research/sp3-routing-decision.md (brief 044) for the
-    3-tier ARM discriminator and docs/research/brief-393-*.md for the
-    Thumb tier.
-    """
+def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: list[str]):
+    """One build per .c / .cpp file under src/ and libs/; its name picks the compiler
+    (tools/compilers.py)."""
     for source_file in get_c_cpp_files(
             [src_path, libs_path], region=project.game_version):
         src_obj_path = project.game_build / source_file
-        cc_flags = [_source_language_flags(source_file)]
-        if is_legacy_sp3_c(source_file):
-            rule = "mwcc_legacy_sp3"
-            implicit = mwcc_legacy_sp3_implicit
-        elif is_sp1p2_c(source_file):
-            rule = "mwcc_sp1p2"
-            implicit = mwcc_sp1p2_implicit
-        elif is_thumb_c(source_file):
-            rule = "mwcc_thumb"
-            implicit = mwcc_thumb_implicit
-        elif is_legacy_c(source_file):
-            rule = "mwcc_legacy"
-            implicit = mwcc_legacy_implicit
-        else:
-            rule = "mwcc"
-            implicit = mwcc_implicit
+        cc = mwcc_tool(compiler_of(source_file), "mwccarm.exe")
         n.build(
             inputs=str(source_file),
-            implicit=implicit,
-            rule=rule,
+            implicit=[cc, *mwcc_implicit],
+            rule="mwcc",
             outputs=str(src_obj_path.with_suffix(".o")),
             variables={
                 "game_version": project.game_version,
-                "cc_flags": " ".join(cc_flags),
+                "cc": cc,
+                "lang": language_flag(source_file),
                 "basedir": os.path.dirname(src_obj_path),
                 "basefile": str(src_obj_path.with_suffix("")),
             },
-        )
-        n.newline()
-
-        n.build(
-            inputs=str(source_file),
-            rule="m2ctx",
-            outputs=project.output_of(source_file, ".ctx" + source_file.suffix),
         )
         n.newline()
 
@@ -1338,25 +840,9 @@ def add_mwasm_builds(
 ):
     """Emit one `mwasm` build per .s file under src/ + libs/.
 
-    No m2ctx / scratch-context sibling here (unlike the C path) —
-    decomp.me's asm scratches are fed the extracted disassembly
-    directly, not a preprocessed source file, so there's nothing
-    useful to preprocess from a hand-written .s file.
-
-    Each file's implicit deps are scoped to just the ONE delinks.txt
-    that documents it (`_index_delinks_by_source`), instead of ALL of
-    `project.delinks_files` (every delinks.txt in the region — one per
-    module, ~27 for EUR). Before this change, editing a single
-    module's delinks.txt (e.g. flipping one C-match candidate .s ->
-    .c) marked every remaining `.s` build edge in the ENTIRE project
-    stale, not just that module's own files — see
-    docs/research/speed/buildcost-analysis.md for the full trace and
-    docs/research/speed/optimization1-implementation.md for this fix.
-    `mwasm_implicit` (ASM + patch_align + the FULL delinks list, as
-    built by the caller) is kept and used only as a per-file fallback
-    for any `.s` this index can't place — correctness never regresses
-    even if a real-world tree hits an edge case the index misses; only
-    that one file's speed win is forfeited.
+    Each file depends on the one delinks.txt that lists it, so editing one module's
+    list does not rebuild the .s files of all others. A file that no list names gets
+    `mwasm_implicit`, which has them all.
     """
     full_delinks = list(project.delinks_files)
     base_implicit = mwasm_implicit[:len(mwasm_implicit) - len(full_delinks)]
@@ -1403,8 +889,7 @@ def add_mwasm_builds(
 # region-specific source — only included when the current build
 # targets region R. Paths under `src/<module>/...` without a
 # region prefix (e.g. `src/main/`, `src/overlay002/`) are the EUR
-# baseline and only appear in EUR builds. See brief 064
-# deliverable 2's strawman convention.
+# baseline and only appear in EUR builds.
 KNOWN_REGIONS: tuple[str, ...] = ("eur", "usa", "jpn")
 
 
@@ -1413,7 +898,7 @@ def _is_region_source_excluded(path: Path, region: str | None) -> bool:
     doesn't match `region`. Filters cross-region sources out of
     per-region builds.
 
-    Rules (per deliverable-2 strawman):
+    Rules:
       - `src/<R>/...` where R ∈ KNOWN_REGIONS  → for region R only
       - `src/<module>/...` (no region prefix)  → EUR baseline,
         only included in EUR builds
@@ -1426,6 +911,8 @@ def _is_region_source_excluded(path: Path, region: str | None) -> bool:
         return False
     parts = path.parts
     for i, p in enumerate(parts):
+        if p == "libs":  # libs/<name>/src/ is a library's own folder
+            return False
         if p == "src" and i + 1 < len(parts):
             sub = parts[i + 1]
             if sub in KNOWN_REGIONS:
@@ -1479,60 +966,12 @@ def get_source_files(dirs: list[Path], region: str | None = None):
     yield from get_asm_files(dirs, region=region)
 
 
-def _source_language_flags(name):
-    """Return the per-TU language flags selected by the path-glob table."""
-    normalized = str(name).replace("\\", "/")
-    for pattern, flags in SOURCE_FLAGS_BY_GLOB.items():
-        if fnmatch.fnmatch(normalized, pattern):
-            return flags
-    return ""
-
-
 def is_cpp(name):
     return Path(str(name)).suffix in [".cpp"]
 
 
 def is_c(name):
     return Path(str(name)).suffix in [".c"]
-
-
-def is_legacy_c(name):
-    """A `.legacy.c` file routes through mwcc 1.2/sp2p3 (Style A
-    epilogue) instead of the default mwcc 2.0/sp1p5 (Style B). The
-    suffix decision is per-file; the rest of the project's CC_FLAGS
-    are unchanged. See LEGACY_C_SUFFIX above and
-    docs/research/style-a-epilogue.md."""
-    # Path.suffix only returns the LAST dotted suffix (so `.c` here),
-    # not the full multi-dot tail; check the literal end-of-name.
-    return str(name).endswith(LEGACY_C_SUFFIX)
-
-
-def is_legacy_sp3_c(name):
-    """A `.legacy_sp3.c` file routes through mwcc 1.2/sp4 — the
-    third compiler tier. Used for TUs whose prologue/epilogue
-    combination (sub-sp + Style B pop-into-pc, no r3-spill)
-    matches neither the default sp1p5 nor the sp2p3 .legacy.c
-    routing. See LEGACY_SP3_C_SUFFIX above and
-    docs/research/sp3-routing-decision.md (brief 044)."""
-    return str(name).endswith(LEGACY_SP3_C_SUFFIX)
-
-
-def is_sp1p2_c(name):
-    """A `.sp1p2.c` file routes through mwcc 2.0/sp1p2, an earlier
-    patch of the default 2.0/sp1p5, for units the default compiles
-    with an extra or reordered instruction. See SP1P2_C_SUFFIX above
-    and docs/compiler-quirks.md."""
-    return str(name).endswith(SP1P2_C_SUFFIX)
-
-
-def is_thumb_c(name):
-    """A `.thumb.c` file routes through mwcc 1.2/base so the
-    overlay Thumb cohort gets the ARMv4T interworking frame and the
-    switch form the original ROM used. The source must
-    carry `#pragma thumb on`; only 4-aligned-start funcs qualify
-    (2-aligned still need the `.s` escape). See THUMB_C_SUFFIX above
-    and docs/research/brief-393-*.md."""
-    return str(name).endswith(THUMB_C_SUFFIX)
 
 
 def is_asm(name):
