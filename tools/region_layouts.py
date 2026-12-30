@@ -222,6 +222,61 @@ def accesses(region: Region, key: Key, size: int, wanted: set[Key], decoders: di
     return found
 
 
+def load_use(region: Region, key: Key, at: int, size: int, reg: int, decoders: dict):
+    """Identify a nearby comparison or direct call using the loaded argument."""
+    from capstone import arm
+
+    mod, start = key
+    data = region.original(mod, start + at, start + min(size, at + 16), mask=False)
+    instructions = decoders[key in region.thumb].disasm(data, start + at, count=4)
+    next(instructions)
+    for ins in instructions:
+        if ins.cc != arm.ARM_CC_AL:
+            break
+        if ins.id == arm.ARM_INS_BL and arm.ARM_REG_R0 <= reg <= arm.ARM_REG_R3:
+            for _, kind, addr, add, module in region.relocs_in(mod, ins.address, ins.address + ins.size):
+                if kind.endswith("_call") and not add:
+                    return "call", (module, addr)
+            break
+        reads, writes = ins.regs_access()
+        if ins.id == arm.ARM_INS_CMP and reg in reads:
+            return "cmp", ins.op_str
+        if reg in reads or reg in writes or arm.ARM_REG_PC in writes:
+            break
+    return None
+
+
+def coincident_loads(names: Names, key: Key, target: Key, size: int, before, after, at: int, decoders) -> bool:
+    """Two unrelated loads can land at the same instruction offset after scheduling.
+
+    Require both to have unchanged counterparts in the same ordered access prefix,
+    one feeding the same mapped call and the other the same comparison. A moved
+    field, a swap or an unknown use cannot explain away a contradiction.
+    """
+    base, op, _, reg, old = before[at]
+    if op != "ldr" or old == after[at][-1]:
+        return False
+    uses = set()
+    ours = ((i, row[1:]) for i, row in before.items() if row[0] == base)
+    theirs = ((j, row[1:]) for j, row in after.items() if row[0] == after[at][0])
+    for (i, left), (j, right) in zip(ours, theirs, strict=False):
+        if left != right:
+            return False
+        if at not in (i, j):
+            continue
+        first = load_use(names.eur, key, i, size, reg, decoders)
+        second = load_use(names.other, target, j, size, reg, decoders)
+        if not first or not second:
+            return False
+        kind, value = first
+        if second != (kind, names.map.get(value) if kind == "call" else value):
+            return False
+        uses.add(kind)
+        if i >= at and j >= at:
+            return uses == {"cmp", "call"}
+    return False
+
+
 def offsets(names: Names, bases: set[Key], arguments=None) -> dict:
     """Use independently decoded instructions in both images, including rejected ports."""
     sizes = [{(m, a): n for m, rows in r.functions.items() for a, n in rows} for r in (names.eur, names.other)]
@@ -239,7 +294,11 @@ def offsets(names: Names, bases: set[Key], arguments=None) -> dict:
         after = accesses(names.other, target, size, targets, decoders, args)
         for at, (base, *op, old) in before.items():
             if at in after and after[at][:-1] == (names.map.get(base, base), *op):
-                seen[base][old].add(after[at][-1])
+                if coincident_loads(names, key, target, size, before, after, at, decoders):
+                    seen[base][old].add(old)
+                    seen[base][after[at][-1]].add(after[at][-1])
+                else:
+                    seen[base][old].add(after[at][-1])
     return seen
 
 

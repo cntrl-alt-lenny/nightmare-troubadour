@@ -2126,6 +2126,15 @@ def undeclared_uses(text: str) -> set[str]:
         used.difference_update(WORD.findall(match[0]))
     # A type name (including a typedef), pointer, closing struct brace or
     # another declarator can precede a definition. Leave ambiguous uses alone.
+    # A call after an inner block is still a use. A closing brace can also
+    # finish a record type, so only disregard braces closing control blocks.
+    if re.search(r"}\s*\w+\s*\(", code):
+        blocks = []
+        for brace in re.finditer(r"[{}]", code):
+            if brace[0] == "{":
+                blocks.append(bool(re.search(r"(?:\)|\belse|\bdo)\s*$", code[:brace.start()])))
+            elif blocks and blocks.pop():
+                code = code[:brace.start()] + ";" + code[brace.end():]
     for match in re.finditer(r"(?:\b(?!(?:return|sizeof|case)\b)\w+\s+|[}*,]\s*)"
                              r"(?P<name>[A-Za-z_]\w*)\s*(?=[\[;=,()])", code):
         used.discard(match["name"])
@@ -2336,13 +2345,16 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int, pending: Pa
                 if held:        # the compiler does not complain about a missing prototype
                     restore_declarations(port, held, updated, macro_calls.get(port.target))
                 built = compile_unit(root, shadow, region, port.target, port.text)
-                if isinstance(built, str) and private and port.same_code:
+                if isinstance(built, str) and private:
                     seen = set()
                     kept = reached_headers(port.target, port.text, updated, seen)
                     relevant = sorted(seen & private.keys())
                     if relevant:
                         before = port.text
-                        port.text = regional_members(before, "\n".join(private[p] for p in relevant), kept)
+                        if port.same_code:
+                            port.text = regional_members(before, "\n".join(private[p] for p in relevant), kept)
+                        # The regional layout itself may change the code, for example an array stride.
+                        # A missing prototype still belongs in the caller. Verify all bytes below.
                         private_externs(port, reached_headers(port.target, before, with_private), kept, symbols)
                         if port.text != before:
                             built = compile_unit(root, shadow, region, port.target, port.text)

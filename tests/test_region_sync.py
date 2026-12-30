@@ -976,6 +976,35 @@ class TestPlan(unittest.TestCase):
                 else:
                     self.assertEqual(len(plan["good"]), 1)
 
+    def test_changed_stride_still_needs_the_prototype_missing_from_an_own_header(self):
+        unit = "src/main/read.c"
+        line = "extern int Draw(int index);\n"
+
+        def compile_read(root, shadow, region, path, text):
+            if line not in text:
+                return "function has no prototype"
+            built = shadow / "read.o"
+            built.write_bytes(small_elf(code(2), "Read", None))
+            return built
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for path, text in ((unit, '#include "game/scene.h"\nint Read(void) { return Draw(1); }\n'),
+                               ("include/game/scene.h", line),
+                               ("src/usa/game/scene.h", f"/* {rs.OWN_HEADER} */\n")):
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_text(text, encoding="utf-8")
+            eur = region("eur", [("Read", 0, code(1)), ("Draw", 0, code(7))],
+                         units={unit: ("main", {".text": (BASE, BASE + 8)})})
+            usa = region("usa", [("Read", 0, code(2)), ("Draw", 0, code(7))])
+            table = {("main", a): (("main", a), "callers") for a in (BASE, BASE + 8)}
+            with mock.patch.object(rs, "table_pairs", return_value=table):
+                plan = self.plan(root, eur, usa, compile_read)
+            [port] = plan["ports"]
+            self.assertFalse(port.same_code)
+            self.assertIn(line, port.text)
+            self.assertEqual(plan["good"], [port])
+
     def test_plan_needs_both_the_restored_declaration_and_the_renamed_object(self):
         unit = "src/main/read.c"
         line = "extern int cards[2];\n"
@@ -1262,6 +1291,12 @@ class TestHeaders(unittest.TestCase):
             port = rs.Port("src/main/a.c", "main", 4, "src/jpn/main/a.c", text=text)
             rs.restore_declarations(port, {path: {"cards": line}}, headers.get)
             self.assertEqual(line in port.text, expected)
+
+    def test_call_after_block_needs_a_private_prototype(self):
+        text = "void Run(void) { if (stop) { return; } Play(1); }"
+        self.assertIn("Play", rs.undeclared_uses(text))
+        self.assertNotIn("Play", rs.undeclared_uses("extern void Play(int);\n" + text))
+        self.assertNotIn("Play", rs.undeclared_uses("struct { int n; } Play(void);"))
 
     def test_an_outer_header_follows_a_regional_include(self):
         with tempfile.TemporaryDirectory() as d:
@@ -1998,6 +2033,29 @@ class TestReview(unittest.TestCase):
             self.assertEqual(bool(plan["layout_errors"]), traced)
             if not traced:
                 self.assertIn("no pointer evidence", str(plan["layouts"]))
+
+    def test_different_loads_coincide_after_rescheduling(self):
+        # The first value goes to a call, the second to a comparison. In USA
+        # the comparison's load occupies the old position of the argument load.
+        def game(name, first, second, reverse=False):
+            nop = 0xe1a02002
+            call = [0xe5940000 + first, 0xeb000000]
+            compare = [0xe5940000 + second, 0xe3500000]
+            body = compare + call if reverse else call + compare
+            pad = [nop, nop]
+            # EUR also reads another object before it accesses this one.
+            words = [0xe1a04000, *([0xe5912000, nop] + body if name == "eur" else body + pad), 0xe12fff1e]
+            where = BASE + words.index(0xeb000000) * 4
+            return region(name, [("Run", 0, struct.pack("<8I", *words)), ("Use", 0, code(3))],
+                          [(where, "arm_call", BASE + 32)])
+
+        table = {("main", a): (("main", a), "callers") for a in (BASE, BASE + 32)}
+        header = ("typedef struct { int a,b,c; } State;\ntypedef struct { int v; } Other;\n"
+                  "void Run(State *s, Other *other);\n")
+        for first, second, reverse in [(0, 4, False), (8, 4, False), (0, 8, False), (4, 0, True)]:
+            with self.subTest(first=first, second=second, reverse=reverse):
+                plan = self.plan(game("eur", 0, 4), game("usa", first, second, reverse), header, table)
+                self.assertEqual(bool(plan["layout_errors"]), (first, second) != (0, 4))
 
     def test_shrinking_pointer_array_before_a_bitfield_tail(self):
         def game(name, start):
