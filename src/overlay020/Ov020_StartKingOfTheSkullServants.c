@@ -1,0 +1,59 @@
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+typedef struct {
+    u16 id;
+    u16 player : 1;
+    u16 unk2_1 : 15;
+    u16 unk4_0 : 5;
+    u16 copy : 8;
+    u16 unk4_13 : 3;
+} Ov020Effect;
+
+typedef struct {
+    u32 id : 13;
+    u32 player : 1;
+    u32 unk0_14 : 8;
+    u32 index : 7;
+    u32 unk0_29 : 3;
+} UnkCard;
+
+typedef struct {
+    u8 pad0[0x4ac];
+    int unk4ac;
+} UnkState;
+
+extern UnkState data_ov020_02280274;
+
+extern int func_ov020_021c9d34(int player);
+extern int Ov020_CanActivateSpecialSummonFromList(Ov020Effect *effect, Ov020Effect *unusedContext);
+extern void func_ov020_021b8a00(int player, int text);
+extern void func_ov020_021b9ef0(int player, int mode, int card, int filter);
+extern UnkCard *Ov020_GetChosenListCard(void);
+extern void func_ov020_021d4874(int player, UnkCard *card, int opposing);
+
+int Ov020_StartKingOfTheSkullServants(Ov020Effect *effect, Ov020Effect *unusedContext) {
+    switch (data_ov020_02280274.unk4ac) {
+    case 0:
+        if (func_ov020_021c9d34(effect->player) == 0) {
+            return -1;
+        }
+        if (Ov020_CanActivateSpecialSummonFromList(effect, unusedContext) == 0) {
+            return -1;
+        }
+        func_ov020_021b8a00(effect->player, 0x56);
+        data_ov020_02280274.unk4ac++;
+        return 0;
+    case 1:
+        func_ov020_021b9ef0(effect->player, 6, effect->id, effect->copy);
+        data_ov020_02280274.unk4ac++;
+        return 0;
+    case 2:
+        func_ov020_021d4874(effect->player, Ov020_GetChosenListCard(), 0);
+        data_ov020_02280274.unk4ac++;
+        return 0;
+    default:
+        return 1;
+    }
+}

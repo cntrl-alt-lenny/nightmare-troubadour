@@ -20,6 +20,10 @@ src/overlay000/Ov000_DrawButton.c:
     complete
     .text start:0x021b6468 end:0x021b64ac
 
+src/overlay000/func_ov000_021b64ac.c:
+    complete
+    .text start:0x021b64ac end:0x021b6664
+
 src/overlay000/func_ov000_021b6664.c:
     complete
     .text start:0x021b6664 end:0x021b666c
@@ -27,6 +31,10 @@ src/overlay000/func_ov000_021b6664.c:
 src/overlay000/func_ov000_021b666c.c:
     complete
     .text start:0x021b666c end:0x021b6678
+
+src/overlay000/func_ov000_021b671c.c:
+    complete
+    .text start:0x021b671c end:0x021b6a78
 
 src/overlay000/func_ov000_021b6a78.c:
     complete
@@ -199,6 +207,10 @@ src/overlay000/func_ov000_021b86fc.c:
 src/overlay000/func_ov000_021b88cc.c:
     complete
     .text start:0x021b88cc end:0x021b88e8
+
+src/overlay000/func_ov000_021b88e8.c:
+    complete
+    .text start:0x021b88e8 end:0x021b8b20
 
 src/overlay000/func_ov000_021b8c0c.c:
     complete
@@ -852,6 +864,10 @@ src/overlay000/func_ov000_021bee20.c:
     complete
     .text start:0x021bee20 end:0x021bee7c
 
+src/overlay000/func_ov000_021bf720.c:
+    complete
+    .text start:0x021bf720 end:0x021bf924
+
 src/overlay000/func_ov000_021bf924.c:
     complete
     .text start:0x021bf924 end:0x021bfb84
@@ -871,6 +887,10 @@ src/overlay000/func_ov000_021bfbd8.c:
 src/overlay000/func_ov000_021bfc10.c:
     complete
     .text start:0x021bfc10 end:0x021bfc6c
+
+src/overlay000/func_ov000_021bfc6c.c:
+    complete
+    .text start:0x021bfc6c end:0x021bfdb8
 
 src/overlay000/func_ov000_021bfdb8.c:
     complete
@@ -1055,6 +1075,14 @@ src/overlay000/func_ov000_021c1d00.c:
 src/overlay000/func_ov000_021c1ec8.c:
     complete
     .text start:0x021c1ec8 end:0x021c1f2c
+
+src/overlay000/func_ov000_021c1f2c.c:
+    complete
+    .text start:0x021c1f2c end:0x021c2130
+
+src/overlay000/func_ov000_021c2130.c:
+    complete
+    .text start:0x021c2130 end:0x021c227c
 
 src/overlay000/func_ov000_021c227c.c:
     complete
@@ -1304,9 +1332,17 @@ src/overlay000/func_ov000_021c3378.c:
     complete
     .text start:0x021c3378 end:0x021c33a0
 
+src/overlay000/func_ov000_021c33a0.c:
+    complete
+    .text start:0x021c33a0 end:0x021c3514
+
 src/overlay000/func_ov000_021c3514.c:
     complete
     .text start:0x021c3514 end:0x021c3530
+
+src/overlay000/func_ov000_021c3530.c:
+    complete
+    .text start:0x021c3530 end:0x021c3658
 
 src/overlay000/func_ov000_021c3658.c:
     complete

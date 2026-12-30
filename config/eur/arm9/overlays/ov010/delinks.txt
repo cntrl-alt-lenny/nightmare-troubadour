@@ -89,6 +89,10 @@ src/overlay010/func_ov010_021be8b8.c:
     complete
     .text start:0x021be8b8 end:0x021be908
 
+src/overlay010/func_ov010_021be908.c:
+    complete
+    .text start:0x021be908 end:0x021bea8c
+
 src/overlay010/func_ov010_021bea8c.c:
     complete
     .text start:0x021bea8c end:0x021beafc
