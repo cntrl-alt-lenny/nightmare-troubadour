@@ -33,7 +33,7 @@ Four scenes run from main itself: "Story" (ストーリー), "3D script", "Duel 
 | 8 | Game over | ゲームオーバー | `021b66a0` | no file names or texts of its own | likely |
 | 9 | Notice | 注意書き | `021b6640` | no file names or texts of its own | likely |
 | 10 | Card list | カードリスト | `021bb710` | `/card24/`, `/pack3d_d/` | certain |
-| 11 | Trunk: decks, side deck, choice of cards to trade | トランク, サイド交換, トレード候補 | `0225e2f8`, `0225e2dc`, `0225e2c0` | `trunk/deck_menu` | certain |
+| 11 | Trunk: decks, side deck, choice of cards to trade | トランク, サイド交換, トレード候補 | `0225e2f8`, `0225e2dc`, `0225e2c0` | `Trunk/deck_menu` | certain |
 | 12 | Ending | エンディング | `0225e2c0` | `/ending/` | certain |
 | 13 | Logo screens at start-up | ロゴ | `0225e2c0` | `/logo/nintendo`, `konamilogo256` | certain |
 | 14 | Title screen | タイトル | `0225e2c0` | `title/` | certain |
@@ -42,7 +42,7 @@ Four scenes run from main itself: "Story" (ストーリー), "3D script", "Duel 
 | 17 | Mail | メール | `0225e2c0` | `/pc/`: it opens from the PC | certain |
 | 18 | PC menu | ＰＣメニュー | `0225e2c0` | `/pc/jp0202` | certain |
 | 19 | "D menu" | Ｄメニュー | `0225e2c0` | `dmenu/`, `dmenu/duel_disk` | certain |
-| 20 | The duel | none of its own: the duel scenes run from main | | over 100 `/duel2d/` paths | certain |
+| 20 | The duel | none of its own: the duel scenes run from main | | nearly 100 `/duel2d/` paths | certain |
 | 21 | Rock-paper-scissors before a duel | none | | `/janken/` (janken = rock-paper-scissors), `/Janken/Coin_gu` | likely |
 | 22 | Wireless play; receiving a card | 通信, カードゲット | `0225e2c0`, `02264c60` | `/WLink/`, `ts_trade_ok` | certain |
 

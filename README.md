@@ -1,3 +1,4 @@
+<!-- markdownlint-disable MD033 -->
 <p align="center">
   <img src="assets/github-banner.png" alt="Yu-Gi-Oh! Nightmare Troubadour, decompilation: gold and violet letters over a duel field and binary code" width="100%">
 </p>
@@ -32,7 +33,7 @@ so what was learned there is checked here and put to use again.
 ## Progress
 
 <p align="center">
-  <img src="https://github.com/cntrl-alt-lenny/nightmare-troubadour/raw/progress-visuals/assets/progress-combined.svg" alt="Decompilation progress for the European, USA and Japanese versions" width="760">
+  <img src="https://github.com/cntrl-alt-lenny/nightmare-troubadour/raw/progress-visuals/progress-combined.svg" alt="Decompilation progress for the European, USA and Japanese versions" width="760">
 </p>
 
 <div align="center">
@@ -56,9 +57,9 @@ which is why the ROMs already match in full. The chart above updates itself.</su
 <details>
 <summary><strong>Heatmaps</strong>: every source file as one cell, sized by bytes</summary>
 <br>
-<p align="center"><strong>Europe</strong><br><img src="https://github.com/cntrl-alt-lenny/nightmare-troubadour/raw/progress-visuals/assets/progress-heatmap-eur.svg" alt="Heatmap of the European version" width="100%"></p>
-<p align="center"><strong>USA</strong><br><img src="https://github.com/cntrl-alt-lenny/nightmare-troubadour/raw/progress-visuals/assets/progress-heatmap-usa.svg" alt="Heatmap of the USA version" width="100%"></p>
-<p align="center"><strong>Japan</strong><br><img src="https://github.com/cntrl-alt-lenny/nightmare-troubadour/raw/progress-visuals/assets/progress-heatmap-jpn.svg" alt="Heatmap of the Japanese version" width="100%"></p>
+<p align="center"><strong>Europe</strong><br><img src="https://github.com/cntrl-alt-lenny/nightmare-troubadour/raw/progress-visuals/progress-heatmap-eur.svg" alt="Heatmap of the European version" width="100%"></p>
+<p align="center"><strong>USA</strong><br><img src="https://github.com/cntrl-alt-lenny/nightmare-troubadour/raw/progress-visuals/progress-heatmap-usa.svg" alt="Heatmap of the USA version" width="100%"></p>
+<p align="center"><strong>Japan</strong><br><img src="https://github.com/cntrl-alt-lenny/nightmare-troubadour/raw/progress-visuals/progress-heatmap-jpn.svg" alt="Heatmap of the Japanese version" width="100%"></p>
 </details>
 
 ## More to explore
