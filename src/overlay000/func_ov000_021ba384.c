@@ -1,9 +1,6 @@
-typedef struct {
-    char pad0[0x64];
-    int unk64, unk68;
-} Object;
+#include "game/ov000_object.h"
 
-void func_ov000_021ba384(Object *obj, int x, int y)
+void func_ov000_021ba384(Ov000Object *obj, int x, int y)
 {
     obj->unk64 = x;
     obj->unk68 = y;

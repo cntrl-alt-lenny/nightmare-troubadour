@@ -1,22 +1,12 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct Ov000Texture Ov000Texture;
+#include "game/ov000_object.h"
 
 typedef struct {
     const char *paths[4];
 } PathList;
 
 typedef struct {
-    u8 pad0[0x54];
-    void *unk54;
-    Ov000Texture *unk58;
-    u8 pad5c[0x80];
-} Model;
-
-typedef struct {
     u8 pad0[0x6900];
-    Model unk6900;
+    Ov000Object unk6900;
     Ov000Texture *unk69dc;
     u8 pad69e0[4];
     int unk69e4_0 : 16;
@@ -49,23 +39,23 @@ extern int data_ov011_0226c2e4[];
 extern void *func_02006d98(const char *path, int mode);
 extern Ov000Texture *func_ov000_021b9650(int unk0, void *file);
 extern int func_ov000_021b92ac(Ov000Texture *texture);
-extern Ov000Texture *func_ov000_021ba390(Model *model);
+extern Ov000Texture *func_ov000_021ba390(Ov000Object *model);
 /* 021bb588, 021bb5c0 and 021bb5d8 are defined with (void); they pass their arguments on. */
-extern void func_ov000_021bb588(Model *model, Ov000Texture *texture);
-extern void func_ov000_021bb5c0(Model *model, int width, int height);
-extern void func_ov000_021bb5d8(Model *model, int value);
-extern void func_ov000_021bb628(Model *model, int x, int y, int width, int height);
+extern void func_ov000_021bb588(Ov000Object *model, Ov000Texture *texture);
+extern void func_ov000_021bb5c0(Ov000Object *model, int width, int height);
+extern void func_ov000_021bb5d8(Ov000Object *model, int value);
+extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int height);
 /* Its definition names only the first parameter; r1 and r2 are set for it here. */
-extern void func_ov000_021bb654(Model *model, int x, int y);
-extern void func_ov000_021bb6cc(Model *model, u32 value);
+extern void func_ov000_021bb654(Ov000Object *model, int x, int y);
+extern void func_ov000_021bb6cc(Ov000Object *model, u32 value);
 extern int func_ov000_021b90cc(Ov000Texture *texture);
-extern void func_ov000_021b9fdc(Model *model);
+extern void func_ov000_021b9fdc(Ov000Object *model);
 extern void *func_ov000_021b90b4(void *arg);
 
 int func_ov011_0226251c(Ov011_0227269c *list, int message)
 {
     Ov011_0226d06c *work = &data_ov011_0226d06c;
-    Model *model = &list->unk6900;
+    Ov000Object *model = &list->unk6900;
     int index = data_ov011_0227906c.unk9f4_16 - 1 > 2 ? 2 : work->unkc9f4_16 - 1;
     int mode = data_ov011_0226c2e4[0x350];
     PathList paths = data_ov011_0226bd88;

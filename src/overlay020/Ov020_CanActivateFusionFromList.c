@@ -25,7 +25,7 @@ extern Unk_0228204c data_ov020_0228204c;
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 
-int Ov020_CanActivateFusionFromList(Ov020Effect *effect) {
+int Ov020_CanActivateFusionFromList(Ov020Effect *effect, Ov020Effect *previous) {
     int player = effect->player ^ effect->swapPlayer;
 
     if (Ov020_CanSpecialSummon(player) == 0) {

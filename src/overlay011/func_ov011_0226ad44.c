@@ -1,34 +1,25 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct Object Object;
-
-struct Object {
-    char pad0[0xb8];
-    void (*unkB8)(Object *);
-    char padbc[0x20];
-};
+#include "game/ov000_object.h"
 
 typedef struct {
     int unk0;
-    Object unk4;
+    Ov000Object unk4;
     int unke0;
 } Owner;
 
 typedef struct {
-    Object unk0;
+    Ov000Object unk0;
     u8 paddc[8];
 } Entry;
 
 typedef struct {
-    Object unk0;
+    Ov000Object unk0;
     u8 paddc[4];
-    Object unke0;
+    Ov000Object unke0;
     u8 pad1bc[0x18];
     Owner unk1d4[5];
     u8 pad648[0x64];
     Entry unk6ac[5];
-    Object unkb20;
+    Ov000Object unkb20;
     u32 unkbfc_0 : 4;
     u32 unkbfc_4 : 4;
     u32 unkbfd : 8;
@@ -40,7 +31,7 @@ typedef struct {
 } Ov011_0227da00;
 
 extern Ov011_0227da00 data_ov011_0227da00;
-extern int func_ov000_021bb1ec(Object *obj);
+extern int func_ov000_021bb1ec(Ov000Object *obj);
 extern int func_ov000_021bb0d0(Owner *owner);
 
 int func_ov011_0226ad44(void) {

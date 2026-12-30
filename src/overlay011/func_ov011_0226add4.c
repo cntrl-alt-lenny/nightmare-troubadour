@@ -1,13 +1,8 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    u8 pad0[0xdc];
-} Object;
+#include "game/ov000_object.h"
 
 typedef struct {
     int unk0;
-    Object unk4;
+    Ov000Object unk4;
     int unke0;
 } Owner;
 
@@ -18,19 +13,19 @@ typedef struct {
 } Ov000Button;
 
 typedef struct {
-    Object unk0;
+    Ov000Object unk0;
     u8 paddc[8];
 } Entry;
 
 typedef struct {
-    Object unk0;
+    Ov000Object unk0;
     u8 paddc[4];
-    Object unke0;
+    Ov000Object unke0;
     u8 pad1bc[0x18];
     Owner unk1d4[5];
     Ov000Button unk648[5];
     Entry unk6ac[5];
-    Object unkb20;
+    Ov000Object unkb20;
     u32 unkbfc_0 : 4;
     u32 unkbfc_4 : 4;
     u32 unkbfd : 8;
@@ -49,12 +44,12 @@ extern Ov011_0227da00 data_ov011_0227da00;
 extern const Offsets data_ov011_0226c248;
 extern int func_ov011_0226b39c(void);
 extern void func_ov011_0226b214(void);
-extern void func_ov000_021bb654(Object *self, int x, int y);
-extern int func_ov000_021bb228(Object *obj);
+extern void func_ov000_021bb654(Ov000Object *self, int x, int y);
+extern int func_ov000_021bb228(Ov000Object *obj);
 extern int func_ov011_0226afc0(void);
 extern void func_ov011_0226b1c8(void);
 extern int func_ov011_0226b08c(u32 index);
-extern void func_ov000_021bb6b4(Object *obj, u32 value);
+extern void func_ov000_021bb6b4(Ov000Object *obj, u32 value);
 extern int Ov000_IsFadeOver(void);
 extern void func_ov000_021b64ac(Ov000Button *button);
 extern void Ov000_DrawButton(Ov000Button *button);

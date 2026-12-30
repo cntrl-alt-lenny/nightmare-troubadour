@@ -1,40 +1,35 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov000_object.h"
 
 #define ARRAY_COUNT(array) (sizeof(array) / sizeof((array)[0]))
 
 typedef struct {
-    u8 pad0[0xdc];
-} Object;
-
-typedef struct {
-    Object unk0;
+    Ov000Object unk0;
     u8 paddc[8];
 } UnkE4;
 
 typedef struct {
-    Object unk0;
-    Object unkdc;
+    Ov000Object unk0;
+    Ov000Object unkdc;
     u8 pad1b8[8];
 } Unk1c0;
 
 typedef struct {
-    Object unk0;
+    Ov000Object unk0;
     u8 paddc[0x6e0];
-    Object unk7bc[4];
-    Object unkb2c[6];
-    Object unk1054[3];
+    Ov000Object unk7bc[4];
+    Ov000Object unkb2c[6];
+    Ov000Object unk1054[3];
     UnkE4 unk12e8[6];
     Unk1c0 unk1840[1];
     u8 pad1a00[0x388];
-    Object unk1d88[6];
+    Ov000Object unk1d88[6];
 } UnkStruct_0227b6c8;
 
-extern Object data_ov011_0227d0cc[];
+extern Ov000Object data_ov011_0227d0cc[];
 extern UnkStruct_0227b6c8 data_ov011_0227b6c8;
-extern Object data_ov011_0227b7a4[8];
-extern void func_ov011_0226a244(Object *objs);
-extern int func_ov000_021bb1ec(Object *obj);
+extern Ov000Object data_ov011_0227b7a4[8];
+extern void func_ov011_0226a244(Ov000Object *objs);
+extern int func_ov000_021bb1ec(Ov000Object *obj);
 
 int func_ov011_0226659c(void) {
     int j;

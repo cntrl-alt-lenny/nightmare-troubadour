@@ -1,16 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    u8 pad0[0xd0];
-    u32 unkD0 : 8;
-    u32 unkD1 : 8;
-    u32 unkD2_0 : 1;
-    u32 unkD2_1 : 1;
-    u32 unkD2_2 : 1;
-    u32 unkD2_3 : 1;
-    u8 padD4[8];
-} UnkStruct;
+#include "game/ov000_object.h"
 
 typedef struct {
     u32 unk0_0 : 3;
@@ -22,12 +10,12 @@ typedef struct {
     u8 unk6;
 } UnkParam;
 
-extern UnkStruct data_ov011_02279360[];
+extern Ov000Object data_ov011_02279360[];
 /* Empty list: the known definition names only self, but r1 and r2 are set here too. */
-extern void func_ov000_021bb654(UnkStruct *self, int x, int y);
+extern void func_ov000_021bb654(Ov000Object *self, int x, int y);
 
 int func_ov011_02264878(UnkParam *param) {
-    UnkStruct *obj = &data_ov011_02279360[param->unk6];
+    Ov000Object *obj = &data_ov011_02279360[param->unk6];
     int x = param->unk0_7 << 12;
     int y = param->unk0_16 << 12;
     int isOne = 0;

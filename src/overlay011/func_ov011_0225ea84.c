@@ -1,28 +1,11 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov000_object.h"
 
 typedef struct G3dTex G3dTex;
 
 #define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
 
 typedef struct {
-    G3dTex *unk0;
-    void *unk4;
-    void *unk8;
-} Ov000Texture;
-
-typedef struct {
-    char pad0[0x54];
-    void *unk54;
-    int unk58;
-    char pad5c[0x58];
-    u32 unkb4_0 : 1;
-    u32 unkb4_1 : 1;
-    char padb8[0x24];
-} Obj;
-
-typedef struct {
-    Obj unk0[4];
+    Ov000Object unk0[4];
     char pad370[4];
     int unk374;
     int unk378;
@@ -32,8 +15,8 @@ typedef struct {
 
 typedef struct {
     char pad0[8];
-    Obj unk8;
-    Obj unke4;
+    Ov000Object unk8;
+    Ov000Object unke4;
     char pad1c0[0x7f4];
     Ov000Texture *unk9b4;
     ObjGroup unk9b8;
@@ -43,7 +26,7 @@ typedef struct {
 } Ov011_0226c2e4;
 
 extern Ov011_0226c2e4 data_ov011_0226c2e4;
-extern Obj data_ov011_0226c3c8;
+extern Ov000Object data_ov011_0226c3c8;
 extern const char data_ov011_0226bd54[];
 extern const char data_ov011_0226bd6c[];
 
@@ -51,17 +34,17 @@ extern void func_ov011_0225f5cc(void);
 extern void *func_02006d98(const char *path, int mode);
 extern Ov000Texture *func_ov000_021b9650(int unk0, void *file);
 extern int func_ov000_021b91b4(Ov000Texture *texture);
-extern void func_ov000_021ba204(Obj *obj, Ov000Texture *texture);
-extern void func_ov000_021ba2fc(Obj *obj, int a, int b, int c, int d);
-extern void func_ov000_021ba2f0(Obj *obj, int x, int y);
-extern void func_ov000_021ba354(Obj *obj, int x, int y);
-extern void func_ov000_021ba344(Obj *obj, int z);
-extern void func_ov000_021bb318(Obj *obj, Ov000Texture *texture);
-extern int func_ov011_0225f2c4(Obj *obj, int, int, int);
+extern void func_ov000_021ba204(Ov000Object *obj, Ov000Texture *texture);
+extern void func_ov000_021ba2fc(Ov000Object *obj, int a, int b, int c, int d);
+extern void func_ov000_021ba2f0(Ov000Object *obj, int x, int y);
+extern void func_ov000_021ba354(Ov000Object *obj, int x, int y);
+extern void func_ov000_021ba344(Ov000Object *obj, int z);
+extern void func_ov000_021bb318(Ov000Object *obj, Ov000Texture *texture);
+extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
 /* Defined with (void); it passes r0 and r1 on to its callee. */
-extern void func_ov000_021bb5d8(Obj *obj, int value);
-extern void func_ov000_021bb6cc(Obj *obj, u32 value);
-extern void func_ov000_021bb310(Obj *obj, u32 value);
+extern void func_ov000_021bb5d8(Ov000Object *obj, int value);
+extern void func_ov000_021bb6cc(Ov000Object *obj, u32 value);
+extern void func_ov000_021bb310(Ov000Object *obj, u32 value);
 extern void func_ov011_022663d8(void);
 extern void NNS_G3dGlbLightVector(unsigned int a, int x, int y, int z);
 extern void NNS_G3dGlbLightColor(unsigned int a, unsigned int b);
@@ -85,7 +68,7 @@ extern void GX_DispOn(void);
 
 int func_ov011_0225ea84(void) {
     Ov011_0226c2e4 *work = &data_ov011_0226c2e4;
-    Obj *obj;
+    Ov000Object *obj;
     void *file;
     Ov000Texture *texture;
 

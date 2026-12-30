@@ -1,15 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0x54];
-    void *unk54;
-    int unk58;
-    char pad5c[0x58];
-    u32 unkb4_0 : 1;
-    u32 unkb4_1 : 1;
-    char padb8[0x24];
-} Obj;
+#include "game/ov000_object.h"
 
 typedef struct {
     u8 x;
@@ -35,11 +24,11 @@ typedef struct {
 } UnkStruct_0227d6c8;
 
 typedef struct {
-    Obj unk0;
-    Obj unkdc[8];
-    Obj unk7bc[4];
-    Obj unkb2c[6];
-    Obj unk1054[3];
+    Ov000Object unk0;
+    Ov000Object unkdc[8];
+    Ov000Object unk7bc[4];
+    Ov000Object unkb2c[6];
+    Ov000Object unk1054[3];
 } UnkStruct_0227b6c8;
 
 extern UnkStruct_0227d6c8 data_ov011_0227d6c8;
@@ -50,13 +39,13 @@ extern const UnkStruct_0226bffc data_ov011_0226bffc;
 extern const u8 data_ov011_0226bbc4[];
 extern const u8 data_ov011_0226bbc0[];
 
-extern int func_ov011_0225f2c4(Obj *obj, int, int, int);
-extern void func_ov000_021bb654(Obj *obj, int x, int y);
+extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
+extern void func_ov000_021bb654(Ov000Object *obj, int x, int y);
 /* Defined with (void); they pass r0 and r1 on to their callees. */
-extern void func_ov000_021bb6b4(Obj *obj, u32 value);
-extern void func_ov000_021bb5d8(Obj *obj, int value);
+extern void func_ov000_021bb6b4(Ov000Object *obj, u32 value);
+extern void func_ov000_021bb5d8(Ov000Object *obj, int value);
 extern void func_ov011_02268bd0(void);
-extern void func_ov000_021b9fdc(Obj *obj);
+extern void func_ov000_021b9fdc(Ov000Object *obj);
 
 int func_ov011_0226884c(int arg0) {
     int x = data_ov011_0227d6c8.unk32c_0;
@@ -69,7 +58,7 @@ int func_ov011_0226884c(int arg0) {
         u32 i;
 
         for (i = 0; i < 8; i++) {
-            Obj *obj = &ptr->unkdc[i];
+            Ov000Object *obj = &ptr->unkdc[i];
 
             func_ov011_0225f2c4(obj, 0, 4, i);
             func_ov000_021bb654(obj, (x + first.unk0[i].x) << 12, (y + first.unk0[i].y) << 12);
@@ -83,7 +72,7 @@ int func_ov011_0226884c(int arg0) {
             u32 i;
 
             for (i = 0; i < 6; i++) {
-                Obj *obj = &ptr->unkb2c[i];
+                Ov000Object *obj = &ptr->unkb2c[i];
 
                 func_ov011_0225f2c4(obj, 0, 1, data_ov011_0226bbc4[i] - 1);
                 func_ov000_021bb654(obj, (x + second.unk0[i].x) << 12, (y + second.unk0[i].y) << 12);
@@ -96,7 +85,7 @@ int func_ov011_0226884c(int arg0) {
             u32 i;
 
             for (i = 0; i < 3; i++) {
-                Obj *obj = &ptr->unk1054[i];
+                Ov000Object *obj = &ptr->unk1054[i];
 
                 func_ov011_0225f2c4(obj, 0, 1, data_ov011_0226bbc0[i] - 1);
                 func_ov000_021bb654(obj, (x + third.unk0[i].x) << 12, (y + third.unk0[i].y) << 12);

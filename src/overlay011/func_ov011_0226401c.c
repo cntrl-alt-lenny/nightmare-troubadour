@@ -1,23 +1,7 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov000_object.h"
 
 typedef struct {
-    char pad0[0x54];
-    void *unk54;
-    char *unk58;
-    char pad5c[0x58];
-    int unkb4;
-    char padb8[0x24];
-} Model;
-
-typedef struct {
-    void *unk0;
-    void *unk4;
-    void *unk8;
-} Ov000Texture;
-
-typedef struct {
-    Model unk0[25];
+    Ov000Object unk0[25];
     int *unk157c;
     Ov000Texture *unk1580;
     u16 unk1584;
@@ -36,21 +20,21 @@ extern Ov011_0226d06c data_ov011_0226d06c;
 extern char *Card_GetName(int id);
 extern Ov000Texture *func_ov000_021ba398(int a, int b, int index, const char *text, int d, int e, int f);
 extern int func_ov000_021b92ac(Ov000Texture *texture);
-extern char *func_ov000_021ba390(Model *model);
-extern void func_ov000_021ba008(Model *model, int *res);
+extern char *func_ov000_021ba390(Ov000Object *model);
+extern void func_ov000_021ba008(Ov000Object *model, int *res);
 extern int func_ov000_021b90cc(Ov000Texture *texture);
-extern void func_ov000_021bb628(Model *model, int x, int y, int z, int w);
+extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int z, int w);
 /* The sources of the next three declare no parameters, but the registers
    are set here and handed on. */
-extern void func_ov000_021bb5c0(Model *model, int x, int y);
-extern void func_ov000_021bb5d8(Model *model, int value);
-extern void func_ov000_021bb6b4(Model *model, unsigned int value);
+extern void func_ov000_021bb5c0(Ov000Object *model, int x, int y);
+extern void func_ov000_021bb5d8(Ov000Object *model, int value);
+extern void func_ov000_021bb6b4(Ov000Object *model, unsigned int value);
 extern void func_0203abf4(void *obj, int value);
 
 int func_ov011_0226401c(Obj *obj, int step)
 {
     Ov011_0226d06c *work = &data_ov011_0226d06c;
-    Model *model = &obj->unk0[1];
+    Ov000Object *model = &obj->unk0[1];
     Ov000Texture *texture;
 
     switch (step) {

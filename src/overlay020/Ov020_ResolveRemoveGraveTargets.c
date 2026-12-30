@@ -38,7 +38,7 @@ extern u32 Ov020_FindCard(int idx);
 extern Ov020CardWord *Ov020_GetCardWord(int player, int area, int index);
 extern void func_ov020_021d4874(int player, Ov020CardWord *card, int opposing);
 
-int Ov020_ResolveRemoveGraveTargets(Ov020Effect *effect) {
+int Ov020_ResolveRemoveGraveTargets(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int location;
     int fromField = Ov020_SlotHasEffect(effect->player, 11, 0x14a0);
 

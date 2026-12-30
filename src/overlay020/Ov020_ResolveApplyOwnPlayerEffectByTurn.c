@@ -25,7 +25,7 @@ typedef struct {
 extern Unk_0228204c data_ov020_0228204c;
 extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
-int Ov020_ResolveApplyOwnPlayerEffectByTurn(Ov020Effect *effect) {
+int Ov020_ResolveApplyOwnPlayerEffectByTurn(Ov020Effect *effect, Ov020Effect *unused1) {
     int turns;
     u8 parameter;
 

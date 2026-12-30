@@ -31,7 +31,7 @@ extern Ov020CardWord *Ov020_GetChosenListCard(void);
 extern void func_ov020_022410f8(int player, Ov020CardWord *card, int arg2, u32 arg3);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveSummonFilteredDeckChoice(Ov020Effect *effect, int unused) {
+int Ov020_ResolveSummonFilteredDeckChoice(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (data_ov020_02280274.resolveResult) {
     case 0x80:
         if (Ov020_CanSpecialSummon(effect->player) == 0) {

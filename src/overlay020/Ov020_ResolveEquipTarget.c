@@ -36,7 +36,7 @@ extern u32 Card_GetType(int id);
 extern void func_ov020_021d66d0(int player, u16 equip, u16 target);
 extern void func_ov020_021d3e44(int player, int slot, int value);
 
-int Ov020_ResolveEquipTarget(Ov020Effect *effect) {
+int Ov020_ResolveEquipTarget(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int target;
 
     if (effect->copy != func_ov020_021ca8b8(effect->player, effect->slot)->player +

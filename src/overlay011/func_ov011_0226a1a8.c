@@ -1,12 +1,7 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov000_object.h"
 
 typedef struct {
-    u8 pad0[0xdc];
-} Ov000Unk;
-
-typedef struct {
-    Ov000Unk unk0[4];
+    Ov000Object unk0[4];
     u32 unk370_0 : 1;
     u32 unk370_1 : 4;
     u32 unk370_5 : 4;
@@ -22,7 +17,7 @@ typedef struct {
 extern void func_ov011_0226a324(int row, int column, int *x, int *y, int *width, int *height);
 extern void func_ov011_0226a498(UnkStruct_0227d0cc *self, int x, int y, int width, int height, int);
 extern void func_ov011_0226a278(UnkStruct_0227d0cc *self);
-extern void func_ov000_021bb6b4(Ov000Unk *obj, unsigned int value);
+extern void func_ov000_021bb6b4(Ov000Object *obj, unsigned int value);
 
 void func_ov011_0226a1a8(UnkStruct_0227d0cc *self) {
     u32 i;

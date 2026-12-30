@@ -1,5 +1,7 @@
-extern void func_ov000_021ba2b4(void *obj, int value);
+#include "game/ov000_object.h"
 
-void func_ov000_021bb6b4(void *obj, int value) {
+extern void func_ov000_021ba2b4(Ov000Object *obj, int value);
+
+void func_ov000_021bb6b4(Ov000Object *obj, int value) {
     func_ov000_021ba2b4(obj, value);
 }

@@ -1,16 +1,7 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov000_object.h"
 
 typedef struct {
-    int unk0;
-    u32 unk4_0 : 1;
-    u32 unk4_1 : 2;
-    u32 unk4_3 : 29;
-    char pad8[0xd4];
-} Ov000Unk;
-
-typedef struct {
-    Ov000Unk unk0[25];
+    Ov000Object unk0[25];
     char pad157c[8];
     u16 unk1584;
     char pad1586[2];
@@ -25,9 +16,9 @@ extern u32 Card_GetIcon(int id);
 extern int func_02027604(int id);
 extern u32 Card_GetAttribute(int id);
 /* Its own source declares no parameters, but it hands r0 and r1 on to
-   func_ov000_021ba2b4(Ov000Unk *, unsigned int). */
-extern void func_ov000_021bb6b4(Ov000Unk *obj, u32 value);
-extern void func_ov000_021bb68c(Ov000Unk *self, u32 value);
+   func_ov000_021ba2b4(Ov000Object *, unsigned int). */
+extern void func_ov000_021bb6b4(Ov000Object *obj, u32 value);
+extern void func_ov000_021bb68c(Ov000Object *self, u32 value);
 
 void func_ov011_02262cfc(Ov011Row *row, u32 value) {
     int id = row->unk1584;
