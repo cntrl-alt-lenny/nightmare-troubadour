@@ -23,12 +23,15 @@ typedef struct {
     u16 unk0_2 : 14;
 } Unk_02281ff4;
 
-typedef struct {
-    u16 player : 1;
-    u16 slot : 4;
-    u16 copy : 8;
-    u16 state : 2;
-    u16 unk0_15 : 1;
+typedef union {
+    struct {
+        u16 player : 1;
+        u16 slot : 4;
+        u16 copy : 8;
+        u16 state : 2;
+        u16 unk0_15 : 1;
+    };
+    u16 raw;
 } Ov020PackedTargetView;
 
 typedef struct {
@@ -57,7 +60,7 @@ void Ov020_AddTarget(Ov020Effect *record, int player, int slot) {
                   func_ov020_021ca8b8(player, slot)->unk0.unk0_22 * 2;
     target.state = data_ov020_02281ff4[target.copy].unk0_0;
     func_ov020_021d4620(player, slot);
-    Ov020_AppendEffectChoice((Ov020Effect *)effect, *(u16 *)&target);
+    Ov020_AppendEffectChoice((Ov020Effect *)effect, target.raw);
     effect->targetCount++;
     if (func_ov020_021ca8b8(player, slot)->unkC == 0) {
         return;

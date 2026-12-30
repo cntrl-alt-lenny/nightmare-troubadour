@@ -1,5 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -10,7 +9,7 @@ typedef struct {
     u16 choiceCount : 3;
     u16 unk6_3 : 13;
     u16 targets[6];
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u8 pad0[0x4b0];
@@ -29,20 +28,18 @@ typedef struct {
 extern UnkState data_ov020_02280274;
 extern Unk_0228204c data_ov020_0228204c;
 extern int gOv020_PlayerTypes[];
-extern int Ov020_CountFittingSlots(Ov020Effect *effect);
 extern void func_ov020_021b8a00(int player, int text);
 extern int Ov020_AskYesNo(int text);
-extern int Ov020_EffectFitsSlot(Ov020Effect *effect, int player, int slot);
 extern void func_ov020_0224e1c8(int player, int id, int (*filter)(Ov020Effect *effect, int player, int slot));
 extern void func_ov020_0222c53c(int (*filter)(Ov020Effect *effect, int player, int slot));
 extern int func_ov020_0222c4dc(void);
-extern void Ov020_AddTarget(Ov020Effect *effect, int player, int slot);
 
-int func_ov020_0221a18c(Ov020Effect *effect, int unused) {
+int func_ov020_0221a18c(Ov020Effect *record, int unused) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     switch (data_ov020_02280274.unk4b0) {
     case 0:
         effect->choiceCount = effect->targetCount = 0;
-        if (Ov020_CountFittingSlots(effect) == 0) {
+        if (Ov020_CountFittingSlots((Ov020Effect *)effect) == 0) {
             return -1;
         }
         switch (effect->id) {
@@ -77,8 +74,7 @@ int func_ov020_0221a18c(Ov020Effect *effect, int unused) {
             data_ov020_02280274.unk4b0 = 0;
             return 0;
         }
-        Ov020_AddTarget(effect, data_ov020_0228204c.unkA2C,
-                data_ov020_0228204c.unkA30 + data_ov020_0228204c.unkA34);
+        Ov020_AddTarget((Ov020Effect *)effect, data_ov020_0228204c.unkA2C, data_ov020_0228204c.unkA30 + data_ov020_0228204c.unkA34);
         data_ov020_02280274.unk4b0++;
         return 0;
     default:

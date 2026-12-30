@@ -67,7 +67,7 @@ void func_ov020_021d5660(int from, int to) {
     if (func_ov020_021ca8b8(player, slot)->unk10 != 0) {
         return;
     }
-    if (func_ov020_021e04ec(((newPlayer << 31) & 0x80000000) | 0x200000 |
+    if (func_ov020_021e04ec((((u32)newPlayer << 31) & 0x80000000) | 0x200000 |
                                     (((u32)newSlot << 16) & 0x1f0000) |
                                     (func_ov020_021ca8b8(player, slot)->id & 0xffff),
                 (u16)(func_ov020_021ca8b8(player, slot)->player +

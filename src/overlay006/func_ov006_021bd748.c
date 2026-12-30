@@ -42,7 +42,7 @@ int func_ov006_021bd748(Ov006_021bb7dc *self) {
         self->unk8 = 0;
         self->unk40 = 1;
         id = self->unk6C[self->unk30 + 1 + self->unk28].node->id;
-        data_02097c0c[id / 32] |= 1 << (id % 32);
+        data_02097c0c[id / 32] |= 1u << (id % 32);
         func_ov006_021bcc84(self);
         func_ov006_021bc138(self);
     } else if ((keys & 0x301) || func_02006590()) {

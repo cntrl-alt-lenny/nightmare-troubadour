@@ -21,28 +21,29 @@ extern int gOv020_PlayerTypes[];
 extern UnkState data_ov020_02280274;
 extern int func_ov020_0224e4dc(Ov020Effect *effect, Ov020Effect *previous, int card);
 extern void func_ov020_021b8a00(int player, int text);
-extern void func_ov020_0222c53c(int value);
+extern void func_ov020_0222c53c(int (*filter)(Ov020Effect *effect, int player, int slot));
 extern int Ov020_ChoosePlayerFieldTarget(Ov020Effect *effect, Ov020Effect *previous);
 
-int Ov020_ChooseFieldTargetAndSaveId(Ov020EffectView *effect, Ov020EffectView *previous) {
+int Ov020_ChooseFieldTargetAndSaveId(Ov020Effect *record, Ov020Effect *previous) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     int side;
     int slot;
 
     if (gOv020_PlayerTypes[effect->player] == 1) {
-        return func_ov020_0224e4dc((Ov020Effect *)effect, (Ov020Effect *)previous, 0);
+        return func_ov020_0224e4dc(record, previous, 0);
     }
     if (data_ov020_02280274.choiceState == 0) {
         effect->targetCount = 0;
         effect->choiceCount = effect->targetCount;
-        if (Ov020_CountFittingSlots((Ov020Effect *)effect) > 1) {
+        if (Ov020_CountFittingSlots(record) > 1) {
             func_ov020_021b8a00(effect->player, 0x10f);
-            func_ov020_0222c53c((int)Ov020_EffectFitsSlot);
+            func_ov020_0222c53c(Ov020_EffectFitsSlot);
             data_ov020_02280274.choiceState++;
         } else {
             for (side = 0; side < 2; side++) {
                 for (slot = 0; slot <= 4; slot++) {
-                    if (Ov020_EffectFitsSlot((Ov020Effect *)effect, side, slot) != 0) {
-                        Ov020_AddTarget((Ov020Effect *)effect, side, slot);
+                    if (Ov020_EffectFitsSlot(record, side, slot) != 0) {
+                        Ov020_AddTarget(record, side, slot);
                         return 1;
                     }
                 }
@@ -50,5 +51,5 @@ int Ov020_ChooseFieldTargetAndSaveId(Ov020EffectView *effect, Ov020EffectView *p
         }
         return 0;
     }
-    return Ov020_ChoosePlayerFieldTarget((Ov020Effect *)effect, (Ov020Effect *)previous);
+    return Ov020_ChoosePlayerFieldTarget(record, previous);
 }

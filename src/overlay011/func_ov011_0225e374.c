@@ -28,7 +28,7 @@ extern void func_020120bc(int arg0, DeckRecord *request);
 extern BOOL Wireless_HasActivity(void);
 extern BOOL Wireless_IsParent(void);
 extern int func_020119d4(void);
-extern void func_02005ffc(void (*callback)(void));
+extern void func_02005ffc(int (*scene)(void));
 extern void func_ov000_021bd108(Main_02094d80 *obj);
 extern void func_ov011_0225e2c0(void);
 extern void Overlay_Request(int first, int second, SceneStepView start);
@@ -72,7 +72,7 @@ int func_ov011_0225e374(void) {
         func_ov000_021bd22c(request.unk0);
         func_ov011_022654d0(request.unk0);
         func_020120bc(isChild, (DeckRecord *)&request);
-        func_02005ffc((void (*)(void))func_020119d4);
+        func_02005ffc(func_020119d4);
         break;
     }
     case 2:

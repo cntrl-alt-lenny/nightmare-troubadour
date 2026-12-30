@@ -29,12 +29,15 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
+typedef union {
+    struct {
+        u16 player : 1;
+        u16 area : 5;
+        u16 index : 8;
+        u16 faceUp : 1;
+        u16 battlePosition : 1;
+    };
+    u16 raw;
 } Ov020CardLocation;
 
 extern UnkCommandQueue gOv020_CommandQueue;
@@ -75,6 +78,6 @@ void func_ov020_021cb1e0(void) {
         }
         ((Ov020CardWordView *)Ov020_GetCardWord(player, area, 0))->index = func_ov020_021be5ec(player);
     }
-    Ov020_StartScreenCommand(0x1c, *(u16 *)&packed, cardId, 0);
+    Ov020_StartScreenCommand(0x1c, packed.raw, cardId, 0);
     gOv020_CommandQueue.active = 0;
 }

@@ -39,7 +39,7 @@ void func_ov020_021d6554(int player, u16 source, u16 target, int kind) {
     }
     Ov020_QueueCommand((u16)((player ? 0x8000 : 0) | 0x41), source, target, (u16)kind);
     if (func_ov020_021c4a40(targetPlayer, targetSlot, 0x13c3) != 0) {
-        func_ov020_021e04ec(((targetPlayer << 31) & 0x80000000) | 0x30200000
+        func_ov020_021e04ec((((u32)targetPlayer << 31) & 0x80000000) | 0x30200000
                                     | ((targetSlot << 16) & 0x1f0000)
                                     | (func_ov020_021ca8b8(targetPlayer, targetSlot)->id & 0xffff),
                 (u16)(func_ov020_021ca8b8(targetPlayer, targetSlot)->index * 2

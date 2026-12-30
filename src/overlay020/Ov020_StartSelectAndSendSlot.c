@@ -15,7 +15,7 @@ extern Ov020_02280274 data_ov020_02280274;
 extern Ov020DuelView data_ov020_0228204c;
 
 extern void func_ov020_021b8a00(int player, int text);
-extern void func_ov020_0224e1c8(int player, int count, int fitsSlot);
+extern void func_ov020_0224e1c8(int player, int id, int (*fits)(Ov020Effect *effect, int player, int slot));
 extern void func_ov020_0222c53c(int (*filter)(Ov020Effect *effect, int player, int slot));
 extern int func_ov020_0222c4dc(void);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
@@ -26,7 +26,7 @@ int Ov020_StartSelectAndSendSlot(Ov020Effect *effect) {
     case 0:
         func_ov020_021b8a00(effect->player, 0x3a);
         if (gOv020_PlayerTypes[effect->player] == 1) {
-            func_ov020_0224e1c8(effect->player, 1, (int)Ov020_EffectFitsSlot);
+            func_ov020_0224e1c8(effect->player, 1, Ov020_EffectFitsSlot);
         } else {
             func_ov020_0222c53c(Ov020_EffectFitsSlot);
         }

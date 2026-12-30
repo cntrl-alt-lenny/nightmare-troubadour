@@ -10,8 +10,9 @@ typedef struct {
 extern const Vec3 data_ov015_02269cf4;
 extern Ov015Work data_ov015_0226a4a8;
 extern Main_02096fa8 data_02096fa8;
-extern void MTX_Identity33_(int *);
-extern void func_ov015_022642d8(int index, Vec3 *scale, Vec3 *pos, int *rotation);
+struct MtxFx33;
+extern void MTX_Identity33_(struct MtxFx33 *mtx);
+extern void func_ov015_022642d8(int index, Vec3 *scale, Vec3 *pos, const struct MtxFx33 *rotation);
 extern void func_ov015_022648d4(int x, int y, int width, int height, Vec3 *out, int noMargin);
 
 void func_ov015_02264174(Unk02263ca4 *obj, Vec3 *src, int hidden) {
@@ -24,7 +25,7 @@ void func_ov015_02264174(Unk02263ca4 *obj, Vec3 *src, int hidden) {
 
     work = &data_ov015_0226a4a8;
 
-    MTX_Identity33_(rotation);
+    MTX_Identity33_((struct MtxFx33 *)rotation);
     func_ov015_022648d4(src->x >> 12, src->y >> 12, 0x200, 0x200, &pos, 0);
     pos.y = src->z;
     switch (kind) {
@@ -75,5 +76,5 @@ void func_ov015_02264174(Unk02263ca4 *obj, Vec3 *src, int hidden) {
     if (hidden) {
         return;
     }
-    func_ov015_022642d8(index, &scale, &pos, rotation);
+    func_ov015_022642d8(index, &scale, &pos, (struct MtxFx33 *)rotation);
 }

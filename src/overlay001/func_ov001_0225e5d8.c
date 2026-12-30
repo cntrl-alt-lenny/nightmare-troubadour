@@ -60,7 +60,7 @@ extern int func_02007aa4(int group, int index, DeckRecord *request);
 extern void func_02012158(char *arg0);
 extern void func_020120bc(int arg0, DeckRecord *request);
 extern int func_020091c8(void);
-extern void func_02005ffc(void (*callback)(void));
+extern void func_02005ffc(int (*scene)(void));
 extern void Overlay_Request(int first, int second, SceneStep start);
 extern int func_0201e4f8(void);
 extern int func_ov001_0225e2c0(void);
@@ -96,7 +96,7 @@ int func_ov001_0225e5d8(void) {
             func_02012158(request.unk18_);
             func_020120bc(0, &request);
             if (func_020091c8() != 0) {
-                func_02005ffc((void (*)(void))func_0201e4f8);
+                func_02005ffc(func_0201e4f8);
                 return 0;
             }
         }

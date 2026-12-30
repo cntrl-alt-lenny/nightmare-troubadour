@@ -27,7 +27,7 @@ void func_ov020_02228bcc(int player) {
     for (slot = 5; slot < 10; slot++) {
         if (func_ov020_021c4a40(side, slot, 0x159b) != 0) {
             if (((func_ov020_021ca8b8(side, slot)->unk14 >> 4) & 1) == 0) {
-                if (func_ov020_021e04ec(((side << 31) & 0x80000000) | 0x200000 |
+                if (func_ov020_021e04ec((((u32)side << 31) & 0x80000000) | 0x200000 |
                                                 (((u32)slot << 16) & 0x1f0000) | 0x159b,
                             (u16)(func_ov020_021ca8b8(side, slot)->player +
                                   func_ov020_021ca8b8(side, slot)->index * 2),

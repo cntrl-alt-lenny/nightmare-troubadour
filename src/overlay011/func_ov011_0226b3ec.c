@@ -12,10 +12,10 @@ extern Ov011_0227e0ac data_ov011_0227e0ac[5];
 extern Ov011_0227da00 data_ov011_0227da00;
 
 extern unsigned int func_ov000_021bacec(int index);
-typedef void (*TextDrawFunc)(TextState *text, const char *string, char *tiles, int x, int y, int size);
+typedef void (*DrawText)(TextState *text, const char *string, char *tiles, int x, int y, int size);
 
 extern void func_020011ec(TextState *text, const char *string, char *tiles, int x, int y, int size);
-extern Ov000Texture *func_ov000_021ba414(int, int, char *, int, int, int, int, unsigned int, unsigned int, int, TextDrawFunc);
+extern Ov000Texture *func_ov000_021ba414(int, int, const char *, int, int, int, int, unsigned int, unsigned int, int, DrawText);
 extern int func_ov000_021b92ac(Ov000Texture *texture);
 extern Ov000Texture *func_ov000_021ba390(Ov000Object *model);
 extern void func_ov000_021ba008(Ov000Object *model, Ov000Texture *res);

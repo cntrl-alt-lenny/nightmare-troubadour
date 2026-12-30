@@ -1,5 +1,7 @@
 #include "game/ov020_shared.h"
 
+#define OBJ_PALETTE_ROW_1 ((void *)0x05000620)
+
 typedef struct GraphicsLoadRequest {
     void *file;
     int unk4;
@@ -45,7 +47,7 @@ void func_ov020_0226aa28(Ov020_022834ac *self) {
     cursor.paletteOffset = 0x20;
     GraphicsLoad_Run(&cursor);
     func_02006d70(file);
-    MIi_CpuCopyFast((void *)0x05000620, self->unk74, 0x20);
+    MIi_CpuCopyFast(OBJ_PALETTE_ROW_1, self->unk74, 0x20);
     for (j = 0; j < 3; j++) {
         file = func_02006d98(data_ov020_0227da08[j], 4);
         func_0201bafc(&load);

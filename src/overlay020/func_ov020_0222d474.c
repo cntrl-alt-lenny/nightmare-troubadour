@@ -20,12 +20,12 @@ void func_ov020_0222d474(int activate, int reply, void *previous) {
     }
     if (activate != 0) {
         if (reply != 0) {
-            func_ov020_021dffbc(((data_ov020_0228204c.selectedPlayer << 31) & 0x80000000) |
+            func_ov020_021dffbc((((u32)data_ov020_0228204c.selectedPlayer << 31) & 0x80000000) |
                                         ((data_ov020_0228204c.actionSlot << 16) & 0x1f0000) |
                                         (data_ov020_0228204c.selectedId & 0xffff),
                     data_ov020_0228204c.selectedCopy, previous);
         } else {
-            func_ov020_021e0254(((data_ov020_0228204c.selectedPlayer << 31) & 0x80000000) |
+            func_ov020_021e0254((((u32)data_ov020_0228204c.selectedPlayer << 31) & 0x80000000) |
                                         ((data_ov020_0228204c.actionSlot << 16) & 0x1f0000) |
                                         (data_ov020_0228204c.selectedId & 0xffff),
                     data_ov020_0228204c.selectedCopy);

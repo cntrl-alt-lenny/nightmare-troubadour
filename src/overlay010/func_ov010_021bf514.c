@@ -10,7 +10,7 @@ extern Script *func_0201f130(void *entry);
 extern int func_0201eda0(void);
 extern int func_ov010_021bf204(Ov010_021bf204 *self, int show);
 extern int func_ov010_021bf334(Ov010_021bf204 *self, int value);
-extern char *func_ov010_021bf368(Ov010_021bf204 *self);
+extern int func_ov010_021bf368(Ov010_021bf204 *self);
 extern int func_ov010_021bf370(Ov010_021bf204 *self, int value);
 extern int func_ov003_021b7a04(void *self, int value);
 extern int func_ov003_021b7a10(Ov003_021bb224 *self, int show);
@@ -52,7 +52,7 @@ int func_ov010_021bf514(Ov010_021bf204 *self) {
             Script_Start(self->script);
             self->unk80 = 0;
             func_ov010_021bf334(self, 0);
-            func_ov010_021bf370(self, (int)func_ov010_021bf368(self));
+            func_ov010_021bf370(self, func_ov010_021bf368(self));
             func_ov010_021bf204(self, 0);
             self->unk14 = 0;
             self->unkC = 0;

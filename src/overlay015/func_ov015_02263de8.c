@@ -1,11 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    int x, y, z;
-} Vec;
-
-typedef Vec Vec3;
+#include "nitro/vec.h"
+#include "game/ov015_shared.h"
 
 typedef struct {
     void *unk0;
@@ -32,29 +26,19 @@ typedef struct {
     u8 unk23;
 } Unk02263ca4;
 
-typedef struct {
-    u8 pad0[0x1448];
-    int unk1448;
-    int unk144C;
-    u8 pad1450[0x44];
-    u32 unk1494_0 : 5;
-} Ov015Work;
-
 struct SoundEntry;
 
-extern const Vec data_ov015_02269cd0;
+extern const Vec3 data_ov015_02269cd0;
 extern Ov015Work data_ov015_0226a4a8;
 
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int VEC_Distance(Vec3 *a, Vec3 *b);
-extern void VEC_Subtract(const Vec3 *left, const Vec3 *right, Vec3 *result);
-extern void VEC_Normalize(const Vec3 *v, Vec3 *out);
-extern void func_ov015_022648d4(int x, int y, int width, int height, Vec *out, int noMargin);
-extern void func_ov000_021b9c94(int *m, int *v);
+extern void func_ov015_022648d4(int x, int y, int width, int height, Vec3 *out, int noMargin);
+struct MtxFx33;
+extern void func_ov000_021b9c94(struct MtxFx33 *m, int *v);
 extern int func_02019968(void);
 extern int func_020190d8(int id);
-extern void func_ov015_0226433c(int index, int resource, int value, Vec *scale, Vec *pos, int *rotation);
-extern void func_ov015_022642d8(int index, Vec *scale, Vec *pos, int *rotation);
+extern void func_ov015_0226433c(int index, int resource, int value, Vec3 *scale, Vec3 *pos, const struct MtxFx33 *rotation);
+extern void func_ov015_022642d8(int index, Vec3 *scale, Vec3 *pos, const struct MtxFx33 *rotation);
 extern int func_ov015_02264b38(int id);
 extern void func_ov015_022643b4(int arg0, int x, int y);
 
@@ -64,11 +48,11 @@ static inline void Vec3_Set(Vec3 *vec, int x, int y, int z) {
     vec->z = z;
 }
 
-void func_ov015_02263de8(Unk02263ca4 *obj, Vec *src, int hidden) {
+void func_ov015_02263de8(Unk02263ca4 *obj, Vec3 *src, int hidden) {
     Ov015Work *work;
-    Vec scale = data_ov015_02269cd0;
+    Vec3 scale = data_ov015_02269cd0;
     Vec3 angle = {0, 0, 0};
-    Vec pos;
+    Vec3 pos;
     int rotation[9];
     Vec3 cur;
     Vec3 dir;
@@ -125,7 +109,7 @@ void func_ov015_02263de8(Unk02263ca4 *obj, Vec *src, int hidden) {
     } else {
         pos.y = 0;
     }
-    func_ov000_021b9c94(rotation, &angle.x);
+    func_ov000_021b9c94((struct MtxFx33 *)rotation, &angle.x);
     if (!hidden) {
         if (func_02019968() && obj->unk21 == 0) {
             int resource = 0;
@@ -138,9 +122,9 @@ void func_ov015_02263de8(Unk02263ca4 *obj, Vec *src, int hidden) {
                 resource = 0x1f;
                 break;
             }
-            func_ov015_0226433c(0x12, resource, func_020190d8(id) << 12, &scale, &pos, rotation);
+            func_ov015_0226433c(0x12, resource, func_020190d8(id) << 12, &scale, &pos, (struct MtxFx33 *)rotation);
         }
-        func_ov015_022642d8(3, &scale, &pos, rotation);
+        func_ov015_022642d8(3, &scale, &pos, (struct MtxFx33 *)rotation);
         if (obj->unk21 == 0 && obj->unk1C_22 && obj->unk1C_21) {
             if (obj->unk1C_23 == 0xff) {
                 obj->unk1C_23 = (u8)func_ov015_02264b38(id);

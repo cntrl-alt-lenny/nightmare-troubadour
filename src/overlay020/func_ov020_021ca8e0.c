@@ -13,12 +13,15 @@ typedef struct {
     u32 unk14;
 } Unk_021ca8b8;
 
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 unk0_14 : 1;
-    u16 unk0_15 : 1;
+typedef union {
+    struct {
+        u16 player : 1;
+        u16 area : 5;
+        u16 index : 8;
+        u16 unk0_14 : 1;
+        u16 unk0_15 : 1;
+    };
+    u16 raw;
 } Ov020CardLocationView;
 
 typedef struct {
@@ -58,7 +61,7 @@ void func_ov020_021ca8e0(void) {
         to.index = 0xff;
         to.unk0_15 = from.unk0_15;
         to.unk0_14 = from.unk0_14;
-        Ov020_StartScreenCommand(0x19, func_ov020_021ca8b8(player, slot)->unk0, *(u16 *)&from, *(u16 *)&to);
+        Ov020_StartScreenCommand(0x19, func_ov020_021ca8b8(player, slot)->unk0, from.raw, to.raw);
         gOv020_CommandQueue.step++;
         return;
     case 1:

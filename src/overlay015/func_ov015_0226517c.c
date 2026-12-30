@@ -5,7 +5,7 @@ extern Ov015State data_ov015_0226b4a8;
 
 extern int func_020192f8(void);
 extern int func_0201345c(int id);
-extern int func_02013834(int arg0);
+extern int func_02013834(void);
 extern void func_0202d7fc(int a, int b, int c, int d);
 
 void func_ov015_0226517c(void) {
@@ -15,7 +15,8 @@ void func_ov015_0226517c(void) {
     if (override != 0) {
         track = override;
     }
-    if (func_02013834(func_0201345c(9))) {
+    func_0201345c(9);
+    if (func_02013834()) {
         return;
     }
     if (track == 0) {

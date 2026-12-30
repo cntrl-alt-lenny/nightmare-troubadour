@@ -21,8 +21,6 @@ extern Ov011_0226d06c data_ov011_0226d06c;
 extern u32 func_ov000_021bb6e8(Ov000Object *obj);
 extern int func_ov011_02262fe0(void);
 extern int func_ov000_021bb594(Ov000Object *self);
-/* The sources of some of these declare fewer parameters, but the registers
-   are set here and handed on. */
 extern void func_ov000_021bb648(Ov000Object *obj, int *x, int *y);
 extern void func_ov000_021bb670(Ov000Object *obj, int x, int y);
 extern void func_ov000_021bb5d8(Ov000Object *obj, int value);

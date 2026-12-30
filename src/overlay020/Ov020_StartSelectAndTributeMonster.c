@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
 
 typedef struct {
     u16 id;
@@ -14,7 +12,7 @@ typedef struct {
     u16 choiceCount : 3;
     u16 unk6_3 : 13;
     u16 targets[3];
-} Ov020Effect;
+} Ov020EffectView;
 
 typedef struct {
     u8 pad0[0x4ac];
@@ -36,7 +34,6 @@ extern Unk_0228204c data_ov020_0228204c;
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
 extern void func_ov020_021b8a00(int player, int text);
-extern int Ov020_EffectFitsSlot(Ov020Effect *effect, int player, int slot);
 extern void func_ov020_0224e1c8(int player, int id, int (*filter)(Ov020Effect *effect, int player, int slot));
 extern void func_ov020_0222c53c(int (*filter)(Ov020Effect *effect, int player, int slot));
 extern int func_ov020_0222c4dc(void);
@@ -44,8 +41,8 @@ extern int Ov020_TributeOwnSlot(int player, int slot);
 extern int Ov020_GetSlotAttack(int player, int slot);
 extern int func_ov020_021c6c60(int player, int slot);
 
-int Ov020_StartSelectAndTributeMonster(void *record, Ov020Effect *previous) {
-    Ov020Effect *effect = record;
+int Ov020_StartSelectAndTributeMonster(Ov020Effect *record, Ov020Effect *previous) {
+    Ov020EffectView *effect = (Ov020EffectView *)record;
     char prompt[0x200];
     int tributeId;
     int player, slot;

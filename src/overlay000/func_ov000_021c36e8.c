@@ -1,9 +1,8 @@
 #include "game/ov000_shared.h"
 
-typedef struct Entry Entry;
-typedef int (*Handler)(Entry *entry);
+typedef int (*Handler)(Ov000_021c36e8 *entry);
 
-struct Entry {
+typedef struct {
     union {
         int index;
         Handler handler;
@@ -12,7 +11,7 @@ struct Entry {
     int unk8;
     int unkC;
     int unk10;
-};
+} Entry;
 
 typedef struct {
     Handler unk0[13];

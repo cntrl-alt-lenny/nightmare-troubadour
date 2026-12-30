@@ -16,11 +16,6 @@ typedef struct {
     s16 unk6;
 } UnkRange;
 
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-} UnkSize;
-
 #define REG_MTX_MODE       (*(vu32 *)0x04000440)
 #define REG_MTX_PUSH       (*(vu32 *)0x04000444)
 #define REG_MTX_POP        (*(vu32 *)0x04000448)
@@ -42,7 +37,7 @@ typedef struct {
 extern void G3d_ResetDrawingState(void);
 extern void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, int scale, int load, int *out);
 
-void func_ov001_02261428(void *record, int x, int y, Ov001_02261428 *range, UnkSize *size) {
+void func_ov001_02261428(void *record, int x, int y, Ov001_02261428 *range, Ov001_02261428_2 *size) {
     UnkTexture *texture = record;
     int texSize;
     int width = range->unk4 - range->unk0;

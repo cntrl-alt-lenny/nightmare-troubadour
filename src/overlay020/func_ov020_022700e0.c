@@ -5,11 +5,6 @@
 typedef struct {
     int unk0;
     int unk4;
-} Unk_02284280;
-
-typedef struct {
-    int unk0;
-    int unk4;
 } Unk_be4;
 
 typedef struct {
@@ -34,7 +29,7 @@ typedef struct {
 struct SoundEntry;
 
 extern Ov020StatusPanel data_ov020_02283560;
-extern Unk_02284280 data_ov020_02284280[16];
+extern Ov020SpriteEffect data_ov020_02284280[16];
 extern const char data_ov020_0227f66c[];
 extern const char data_ov020_0227f658[];
 
@@ -62,7 +57,7 @@ int func_ov020_022700e0(Ov020Animation *self) {
         if (self->unkbc4 == 0) {
             id = 0;
         } else {
-            func_ov020_022761e8((Ov020SpriteEffect *)data_ov020_02284280, 0x17, 0, 0, 0);
+            func_ov020_022761e8(data_ov020_02284280, 0x17, 0, 0, 0);
             id = self->unkbc4;
             sprintf(self->unk924, data_ov020_0227f66c, id);
             sprintf(self->unk94c, data_ov020_0227f658);

@@ -47,7 +47,7 @@ int func_ov011_0226884c(int arg0) {
             Ov000Object *obj = &ptr->unkdc[i];
 
             func_ov011_0225f2c4(obj, 0, 4, i);
-            func_ov000_021bb654(obj, (x + first.unk0[i].x) << 12, (y + first.unk0[i].y) << 12);
+            func_ov000_021bb654(obj, (x + first.unk0[i].x) * 0x1000, (y + first.unk0[i].y) * 0x1000);
             func_ov000_021bb6b4(obj, 1);
             func_ov000_021bb5d8(obj, 4);
         }
@@ -61,7 +61,7 @@ int func_ov011_0226884c(int arg0) {
                 Ov000Object *obj = &ptr->unkb2c[i];
 
                 func_ov011_0225f2c4(obj, 0, 1, data_ov011_0226bbc4[i] - 1);
-                func_ov000_021bb654(obj, (x + second.unk0[i].x) << 12, (y + second.unk0[i].y) << 12);
+                func_ov000_021bb654(obj, (x + second.unk0[i].x) * 0x1000, (y + second.unk0[i].y) * 0x1000);
                 func_ov000_021bb6b4(obj, 1);
                 func_ov000_021bb5d8(obj, 4);
             }
@@ -74,7 +74,7 @@ int func_ov011_0226884c(int arg0) {
                 Ov000Object *obj = &ptr->unk1054[i];
 
                 func_ov011_0225f2c4(obj, 0, 1, data_ov011_0226bbc0[i] - 1);
-                func_ov000_021bb654(obj, (x + third.unk0[i].x) << 12, (y + third.unk0[i].y) << 12);
+                func_ov000_021bb654(obj, (x + third.unk0[i].x) * 0x1000, (y + third.unk0[i].y) * 0x1000);
                 func_ov000_021bb6b4(obj, 1);
                 func_ov000_021bb5d8(obj, 4);
             }

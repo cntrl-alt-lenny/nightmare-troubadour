@@ -123,8 +123,8 @@ typedef struct Ov001_022613a4 {
 } Ov001_022613a4;                   /* 0xc bytes */
 
 typedef struct Ov001_02261428_2 {
-    short unk0;
-    short unk2;
+    u16 unk0;
+    u16 unk2;
 } Ov001_02261428_2;                 /* 0x4 bytes */
 
 /* data_ov001_0226d1e8 */

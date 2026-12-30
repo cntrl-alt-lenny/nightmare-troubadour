@@ -10,7 +10,7 @@ int func_ov020_022356a8(int turnPlayer) {
     for (side = 0; side < 2; side++) {
         int player = turnPlayer ^ side;
         if (Ov020_GetSlotEffectValue(player, 0xb, 0x15b8) >= 0) {
-            if (func_ov020_021e04ec(((u32)(player << 31) & 0x80000000) | 0xa5015b8, 0, 0) == 0) {
+            if (func_ov020_021e04ec((((u32)player << 31) & 0x80000000) | 0xa5015b8, 0, 0) == 0) {
                 Ov020_QueueRemoveSlotEffect(player, 0xb, 0x15b8, 0);
             }
             return 0;

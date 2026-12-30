@@ -24,14 +24,17 @@ typedef struct {
     UnkCard hand[0x19d];
 } UnkPlayer;
 
-typedef struct {
-    u32 copy : 8;
-    u32 player : 1;
-    u32 slot : 4;
-    u32 unk0_13 : 1;
-    u32 unk0_14 : 1;
-    u32 unk0_15 : 1;
-    u32 unk0_16 : 16;
+typedef union {
+    struct {
+        u32 copy : 8;
+        u32 player : 1;
+        u32 slot : 4;
+        u32 unk0_13 : 1;
+        u32 unk0_14 : 1;
+        u32 unk0_15 : 1;
+        u32 unk0_16 : 16;
+    };
+    u32 raw;
 } SummonEvent;
 
 typedef struct {
@@ -74,7 +77,7 @@ int func_ov020_021daf00(int player, int idx, int flag) {
         out.unk0_13 = 0;
         out.unk0_14 = 0;
         out.unk0_15 = 0;
-        func_ov020_02220e5c(10, *(u32 *)&out);
+        func_ov020_02220e5c(10, out.raw);
     }
     return r;
 }

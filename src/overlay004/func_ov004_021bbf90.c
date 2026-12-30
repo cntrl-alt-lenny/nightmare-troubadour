@@ -2,8 +2,6 @@
 
 #define OBJ_PALETTE ((u16 *)0x05000600)
 
-#define OBJ_PALETTE ((u16 *)0x05000600)
-
 #define OBJ_PALETTE_ROW_1 ((u16 *)0x05000620)
 
 extern const u16 data_ov004_021bdd14[];

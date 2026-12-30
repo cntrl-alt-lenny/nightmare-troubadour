@@ -28,7 +28,7 @@ int func_ov006_021bcc84(Ov006_021bb7dc *self) {
         for (i = 0; i < 0xc0U; i++) {
             node = func_ov006_021bcf00(self, i);
             if (node != 0) {
-                node->unk16_1 = (data_02096fa8.unkC64[i / 32] & (1 << (i % 32))) ? 1 : 0;
+                node->unk16_1 = (data_02096fa8.unkC64[i / 32] & (1u << (i % 32))) ? 1 : 0;
             }
         }
         node = func_ov006_021bcf00(self, 0);
@@ -55,7 +55,7 @@ int func_ov006_021bcc84(Ov006_021bb7dc *self) {
         for (i = 0; i < 0x24U; i++) {
             node = func_ov006_021bcf00(self, i);
             if (node != 0) {
-                node->unk16_1 = (data_02096fa8.unkC84[i / 32] & (1 << (i % 32))) ? 1 : 0;
+                node->unk16_1 = (data_02096fa8.unkC84[i / 32] & (1u << (i % 32))) ? 1 : 0;
             }
         }
         node = func_ov006_021bcf00(self, 0);

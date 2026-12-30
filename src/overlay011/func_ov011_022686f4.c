@@ -40,7 +40,7 @@ int func_ov011_022686f4(int message) {
         func_ov000_021bb588(model, (Ov000Texture *)ptr->unk1a00);
         func_ov000_021bb628(model, 0, 0, 0x100000, 0xa0000);
         func_ov000_021bb5c0(model, 0x100000, 0xa0000);
-        func_ov000_021bb654(model, x << 12, y << 12);
+        func_ov000_021bb654(model, x * 0x1000, y * 0x1000);
         func_ov000_021bb5d8(model, 6);
         func_0203abf4(model->unk54, 0x7fff);
         ptr->unk1a00 = res;

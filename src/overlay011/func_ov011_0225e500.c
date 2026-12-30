@@ -6,7 +6,7 @@
 
 extern Ov011_0227da00 data_ov011_0227da00;
 
-extern char *func_ov011_022662d0(void);
+extern int func_ov011_022662d0(void);
 extern void func_ov011_0225e6a4(void);
 extern void func_ov011_022617d0(void);
 extern void func_ov011_022662f4(void);

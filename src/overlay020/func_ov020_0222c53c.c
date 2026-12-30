@@ -1,6 +1,6 @@
 #include "game/ov020_duel_info.h"
+#include "game/ov020_effect.h"
 
-typedef struct Ov020Effect Ov020Effect;
 typedef int (*TargetFilter)(Ov020Effect *effect, int player, int slot);
 
 typedef struct {

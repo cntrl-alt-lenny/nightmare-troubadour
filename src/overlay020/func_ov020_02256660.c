@@ -6,6 +6,8 @@
 #include "game/ov020_view.h"
 #include "game/shared_scene.h"
 
+#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
+
 /* 32 bits at a time: PA with PB, PC with PD */
 #define REG_DB_BG2PA (*(volatile u32 *)0x04001020)
 #define REG_DB_BG2PC (*(volatile u32 *)0x04001024)
@@ -68,7 +70,7 @@ extern void func_02035868(OamManager *manager);
 extern int func_0202d420(void);
 
 int func_ov020_02256660(void) {
-    int result;
+    int result; /* the loop always runs once: searchPlace is not negative */
     int i;
 
     if (data_ov020_02282ac8.unk84 != 0) {
@@ -126,7 +128,7 @@ int func_ov020_02256660(void) {
     NNS_G2dApplyOamManagerToHW(&gOv020_BoardOamManager);
     func_02035868(&data_ov020_02282b14);
     func_02035868(&gOv020_BoardOamManager);
-    *(volatile u32 *)0x04000540 = (data_02067c84 << 1) | data_02093e54;
+    REG_SWAP_BUFFERS = (data_02067c84 << 1) | data_02093e54;
     if (result != 0) {
         return func_0202d420() < 0x29;
     }

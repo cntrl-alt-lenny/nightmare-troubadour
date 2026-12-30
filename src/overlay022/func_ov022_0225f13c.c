@@ -8,7 +8,8 @@ extern const Vec3 data_ov022_02267ad0;
 extern G3dGlobal gG3dGlobal;
 extern int gG3dGlobal_ModelRotation[];
 
-extern void func_02042168(int *, int, int);
+struct MtxFx33;
+extern void func_02042168(struct MtxFx33 *mtx, int sin, int cos);
 extern void func_02037754(Vec3 *);
 extern void func_0203777c(Vec3 *);
 extern void NNS_G3dGlbFlushP(void);
@@ -27,7 +28,7 @@ void func_ov022_0225f13c(Ov022_0225f13c *arg0, int x, int y, u32 frame)
 
         pos.x = x << 12;
         pos.y = y << 12;
-        func_02042168(rotation, 0x1000, 0);
+        func_02042168((struct MtxFx33 *)rotation, 0x1000, 0);
         MI_Copy36B(rotation, gG3dGlobal_ModelRotation);
         gG3dGlobal.flags &= ~0xa4;
         func_02037754(&scale);

@@ -8,7 +8,7 @@ extern void Ov020_FormatDialogNumber(char *destination, const char *format, int 
 extern void func_ov020_021b8a00(int player, int text);
 extern int Ov020_FitsUnchosenSlot(Ov020Effect *effect, int player, int slot);
 extern void func_ov020_0224e1c8(int player, int id, int (*fits)(Ov020Effect *effect, int player, int slot));
-extern void func_ov020_0222c508(int value);
+extern void func_ov020_0222c508(int (*fits)(Ov020Effect *effect, int player, int slot));
 extern int func_ov020_0222c4dc(void);
 
 int func_ov020_0221d84c(Ov020Effect *effect) {
@@ -33,7 +33,7 @@ int func_ov020_0221d84c(Ov020Effect *effect) {
         if (gOv020_PlayerTypes[effect->player] == 1) {
             func_ov020_0224e1c8(effect->player, effect->id, Ov020_FitsUnchosenSlot);
         } else {
-            func_ov020_0222c508((int)Ov020_FitsUnchosenSlot);
+            func_ov020_0222c508(Ov020_FitsUnchosenSlot);
         }
         data_ov020_02280274.choiceState++;
         return 0;

@@ -1,10 +1,12 @@
-extern const short gSinCosTable[];
-extern void MTX_Identity33_(int *);
-extern void func_02042168(int *, int, int);
-extern void func_02042184(int *, int, int);
-extern void func_020421a0(int *, int, int);
+#include "nitro/fx_mtx.h"
 
-void func_ov000_021b9c94(int *m, int *v)
+extern const short gSinCosTable[];
+extern void MTX_Identity33_(MtxFx33 *mtx);
+extern void func_02042168(MtxFx33 *, int, int);
+extern void func_02042184(MtxFx33 *, int, int);
+extern void func_020421a0(MtxFx33 *, int, int);
+
+void func_ov000_021b9c94(MtxFx33 *m, int *v)
 {
     int i;
     MTX_Identity33_(m);

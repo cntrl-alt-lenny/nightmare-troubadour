@@ -17,7 +17,7 @@ typedef struct {
     char pad24[0x24];
     int unk48;
     char pad4c[0x38];
-    u16 unk84[1];
+    u16 unk84[]; /* unk20 entries */
 } Ov020Rewards;
 
 extern Ov020DuelInfo gOv020_DuelInfo;

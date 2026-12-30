@@ -10,7 +10,8 @@ extern int gG3dGlobal_ModelRotation[];
 extern void func_ov000_021b8c98(Ov000Unk *obj, unsigned int value);
 extern void func_ov000_021b8c80(Ov000Unk *obj, u32 value);
 extern void func_ov000_021b8cec(Ov000Unk *obj);
-extern void func_02042168(int *, int, int);
+struct MtxFx33;
+extern void func_02042168(struct MtxFx33 *mtx, int sin, int cos);
 extern void func_02037754(Vec3 *);
 extern void func_0203777c(Vec3 *);
 extern void NNS_G3dGlbFlushP(void);
@@ -37,7 +38,7 @@ void func_ov000_021c7654(Ov000_021c7654 *arg0, int x, int y, int unused) {
 
         pos.x = x << 12;
         pos.y = y << 12;
-        func_02042168(rotation, 0xfc2, -0x2c7);
+        func_02042168((struct MtxFx33 *)rotation, 0xfc2, -0x2c7);
         MI_Copy36B(rotation, gG3dGlobal_ModelRotation);
         gG3dGlobal.flags &= ~0xa4;
         func_02037754(&scale);

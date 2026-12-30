@@ -2,12 +2,15 @@
 #include "game/ov020_command.h"
 #include "game/ov020_shared.h"
 
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
+typedef union {
+    struct {
+        u16 player : 1;
+        u16 area : 5;
+        u16 index : 8;
+        u16 faceUp : 1;
+        u16 battlePosition : 1;
+    };
+    u16 raw;
 } UnkCardLocation;
 
 typedef struct {
@@ -62,7 +65,7 @@ void func_ov020_021cf404(void) {
         from.battlePosition = 0;
         from.faceUp = 0;
         to.faceUp = (u16)Ov020_IsCardVisible(to.player, to.area, to.index);
-        Ov020_StartScreenCommand(0x18, gOv020_CommandQueue.card.id, *(u16 *)&from, *(u16 *)&to);
+        Ov020_StartScreenCommand(0x18, gOv020_CommandQueue.card.id, from.raw, to.raw);
         gOv020_CommandQueue.step++;
         return;
     case 2:

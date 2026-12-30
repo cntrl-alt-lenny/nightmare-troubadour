@@ -1,6 +1,7 @@
 #include "game/ov000_object.h"
 #include "game/main_shared.h"
 #include "game/ov011_shared.h"
+#include "game/scene2d.h"
 
 extern Ov011_02279a78 data_ov011_02279a78;
 extern Main_02096fa8 data_02096fa8;
@@ -9,14 +10,16 @@ extern Ov000Texture *func_ov000_021ba390(Ov000Object *self);
 extern void func_ov000_021b9fdc(Ov000Object *obj);
 extern int func_ov000_021b90cc(Ov000Texture *texture);
 extern unsigned int func_ov000_021bacec(int index);
-extern Ov000Texture *func_ov000_021ba414(int, int, char *, int, int, int, int, unsigned int, unsigned int, int, void (*)(void *, char *, int, int, int, int));
+typedef void (*DrawText)(TextState *text, const char *string, char *tiles, int x, int y, int size);
+
+extern void func_0200125c(TextState *text, const char *string, char *tiles, int x, int y, int size);
+extern Ov000Texture *func_ov000_021ba414(int, int, const char *, int, int, int, int, unsigned int, unsigned int, int, DrawText);
 extern int func_ov000_021b92ac(Ov000Texture *arg0);
 extern void func_ov000_021ba0c0(Ov000Object *model, Ov000Texture *res);
 extern void func_ov000_021bb654(Ov000Object *self, int x, int y);
 extern void func_ov000_021bb5d8(Ov000Object *model, int value);
 extern void func_ov000_021bb6b4(Ov000Object *model, int value);
 extern void func_0203abf4(void *obj, int value);
-extern void func_0200125c(void *context, char *text, int tiles, int x, int y, int size);
 
 int func_ov011_02265b90(int value) {
     Ov011_02279a78 *data = &data_ov011_02279a78;

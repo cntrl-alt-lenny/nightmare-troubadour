@@ -20,7 +20,7 @@ int func_ov006_021bb42c(void) {
         int id = data_ov006_021c0370.unk1C;
         int value = data_ov006_021c0370.unk20;
 
-        func_02011fa4(id, (data_02097c34[id / 32] & (1 << (id % 32))) ? 0 : value + 1);
+        func_02011fa4(id, (data_02097c34[id / 32] & (1u << (id % 32))) ? 0 : value + 1);
         gSharedState.extraFrames = 1;
     } else {
         gSharedState.extraFrames = 0;

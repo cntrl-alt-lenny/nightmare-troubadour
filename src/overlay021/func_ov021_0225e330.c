@@ -56,7 +56,7 @@ extern void func_020074b8(void);
 extern void GX_SetGraphicsMode(u32 displayMode, u32 bgMode, u32 bg0Is3d);
 extern void GXS_SetGraphicsMode(unsigned int v);
 extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness);
-extern void func_02005ffc(void (*callback)(void));
+extern void func_02005ffc(int (*scene)(void));
 extern int func_020119d4(void);
 
 int func_ov021_0225e330(void) {
@@ -84,6 +84,6 @@ int func_ov021_0225e330(void) {
     G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
     G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
     gSharedState.unkC1C = gSharedState.unkC10 ^ data_ov021_022622e0.unk54;
-    func_02005ffc((void (*)(void))func_020119d4);
+    func_02005ffc(func_020119d4);
     return 1;
 }
