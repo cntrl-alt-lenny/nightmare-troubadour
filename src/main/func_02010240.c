@@ -1,7 +1,6 @@
 #include <nitro/mi.h>
 #include "game/object3d.h"
 
-/* The same state from 0x1000 on. */
 extern void GX_SetBankForTex(int banks);
 extern void GX_SetBankForTexPltt(int banks);
 

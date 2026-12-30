@@ -1,3 +1,4 @@
+#include "game/library_objects.h"
 #include <nitro/mi.h>
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -21,15 +22,9 @@ typedef struct AnmObj {
     u16 unk1A[];
 } AnmObj;
 
-typedef struct {
-    char pad0[0x17];
-    u8 unk17;
-    u8 unk18;
-} Model;
-
 extern void *data_0209376c;
 
-void func_0203c8b8(AnmObj *obj, JointAnm *anm, Model *model) {
+void func_0203c8b8(AnmObj *obj, JointAnm *anm, G3dModel *model) {
     u32 i;
     u16 *offsets;
 

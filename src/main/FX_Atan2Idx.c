@@ -6,6 +6,7 @@ typedef unsigned short u16;
 u16 FX_Atan2Idx(int x, int y) {
     int base, add, n;
 
+    /* Negate in unsigned arithmetic so INT_MIN keeps its bit pattern for the signed comparisons. */
     if (x > 0) {
         if (y > 0) {
             if (y > x) {
@@ -21,7 +22,7 @@ u16 FX_Atan2Idx(int x, int y) {
                 return 0x2000;
             }
         } else if (y < 0) {
-            y = -y;
+            y = (int)(0u - (unsigned int)y);
             if (y < x) {
                 n = y;
                 y = x;
@@ -38,9 +39,9 @@ u16 FX_Atan2Idx(int x, int y) {
             return 0x4000;
         }
     } else if (x < 0) {
-        x = -x;
+        x = (int)(0u - (unsigned int)x);
         if (y < 0) {
-            y = -y;
+            y = (int)(0u - (unsigned int)y);
             if (y > x) {
                 base = -0x8000;
                 n = x;

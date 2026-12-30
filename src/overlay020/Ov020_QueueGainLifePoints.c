@@ -34,6 +34,7 @@ void Ov020_QueueGainLifePoints(int player, int amount) {
         amount = 0xffff;
     }
     Ov020_QueueCommand((player != 0 ? 0x8000 : 0) | 0x23, amount, 4, 0);
+    /* Only bits 0 to 16 are supplied. The upper 15 bits are unspecified. */
     event.bits.player = player;
     event.bits.amount = amount;
     func_ov020_02220e5c(0x11, event.packed);

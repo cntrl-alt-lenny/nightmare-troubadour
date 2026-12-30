@@ -16,8 +16,6 @@
 #include "game/ov020_summon.h"
 #include "game/ov020_summon_rules.h"
 
-/* Ov020_IsCardVisible  whether a card shows */
-
 extern unsigned int Card_GetLevel(int id);
 
 /* Goes through the top four cards of the deck: a card of frame 0 and level 3 or less is summoned, or

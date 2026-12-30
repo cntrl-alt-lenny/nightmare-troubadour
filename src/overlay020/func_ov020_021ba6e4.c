@@ -4,8 +4,7 @@
 
 extern int Ov020_HasExodiaInHand(int player);
 extern int func_ov020_021ba860(int player);
-/* Callers pass a fourth argument that the definition does not take. */
-extern int Ov020_SlotHasEffectKind(int player, int slot, int effectId, int value);
+extern int Ov020_SlotHasEffectKind(int player, int slot, int effectId, int kind);
 extern int Ov020_CountMonsters(int player);
 
 int func_ov020_021ba6e4(int player) {

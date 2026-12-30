@@ -228,3 +228,13 @@ addr	module	text_size	tier	shape	result	match_pct	park_class	park_family	brief	a
 0x0205a400	main	1096	1.2/base	readGuard	parked	96.4	codegen	review	fix-final-readGuard	1
 0x0226b830	ov011	568	1.2/base	staleRecord	parked	unknown	compile	review	fix-final-staleRecord	1
 0x02032e6c	main	112	1.2/base	staleChannelField	parked	unknown	compile	review	fix-small	1
+0x02031688	main	20	1.2/base	SoundStreamPlayer.isReady	parked	unknown	codegen	review	fix-end	1
+0x021c1ec8	ov000	100	1.2/base	PortraitFormats.unk00	parked	unknown	compile	review	fix-end	1
+0x021c28c0	ov000	56	1.2/base	Ov000Unk.unk4_1	parked	unknown	codegen	review	fix-end	1
+0x021c2940	ov000	60	1.2/base	Ov000Unk.unk4_1	parked	unknown	codegen	review	fix-end	1
+0x021c3228	ov000	48	1.2/base	Ov000Unk.unk4_1	parked	unknown	codegen	review	fix-end	1
+0x02265cf8	ov011	1112	1.2/base	Point.x and y	parked	unknown	codegen	review	fix-end	1
+0x02260ca0	ov015	48	1.2/base	Ov015Entry.unk20	parked	unknown	codegen	review	fix-end	1
+0x022612f4	ov016	444	1.2/base	TextOffsets.unk00 and unk04	parked	unknown	codegen	review	fix-end	1
+0x0225fb60	ov022	584	1.2/base	PlayerPacket.unk00	parked	unknown	codegen	review	fix-end	1
+0x022441e8	ov020	1284	1.2/base	Ov020SummonWord.raw	parked	unknown	codegen	review	fix-end	1

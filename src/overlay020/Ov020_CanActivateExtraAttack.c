@@ -1,8 +1,7 @@
 #include "game/ov020_effect.h"
 #include "game/ov020_player.h"
 
-/* Defined with three parameters, but r3 is set to 2 here: the call passes a fourth argument. */
-extern int Ov020_SlotHasEffectKind(int player, int slot, int effectId, int value);
+extern int Ov020_SlotHasEffectKind(int player, int slot, int effectId, int kind);
 extern int Ov020_CanActivateOncePerTurn(Ov020Effect *effect, Ov020Effect *unusedContext);
 
 int Ov020_CanActivateExtraAttack(Ov020Effect *effect, Ov020Effect *context) {

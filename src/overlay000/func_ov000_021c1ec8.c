@@ -1,3 +1,4 @@
+/* This copies four pointers (0x10 bytes). The shared PortraitFormats holds 0x20 opaque bytes. */
 typedef struct {
     const char *formats[4];
 } PortraitFormats;

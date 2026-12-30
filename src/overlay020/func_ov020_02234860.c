@@ -1,8 +1,7 @@
 #include "game/ov020_events.h"
 #include "game/ov020_turn_view.h"
 
-/* Defined with three parameters, but the callers pass a fourth argument. */
-extern int Ov020_SlotHasEffectKind(int player, int slot, int effectId, int value);
+extern int Ov020_SlotHasEffectKind(int player, int slot, int effectId, int kind);
 extern int Ov020_GetSlotEffectValue(int player, int slot, int effectId);
 extern u32 Ov020_FindCard(u32 copy);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);

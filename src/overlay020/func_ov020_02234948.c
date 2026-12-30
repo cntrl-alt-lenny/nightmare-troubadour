@@ -1,8 +1,7 @@
 #include "game/ov020_events.h"
 #include "game/ov020_turn_view.h"
 
-/* Defined with three parameters, but this caller passes a fourth argument. */
-extern int func_ov020_021bc19c(int player, int slot, int effectId, int value);
+extern int func_ov020_021bc19c(int player, int slot, int effectId, int kind);
 extern void Ov020_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
 
 int func_ov020_02234948(int turnPlayer) {

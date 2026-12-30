@@ -5,7 +5,6 @@
 #include "game/ov020_player_fields.h"
 #include "game/ov020_slot_stats.h"
 
-/* failedDraw of the first player */
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 
 void Ov020_CommandDrawCards(void) {

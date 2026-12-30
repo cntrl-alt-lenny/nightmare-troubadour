@@ -16,6 +16,7 @@ typedef struct {
     Position unk0[2];
 } Positions;
 
+/* Each pair occupies four bytes here. The shared Point uses two 32-bit words. */
 typedef struct {
     u16 x;
     u16 y;

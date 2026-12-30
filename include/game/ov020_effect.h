@@ -5,7 +5,7 @@
 
 #include "types.h"
 
-enum { EVENT_CARD_DRAWN = 25, EVENT_SLOT_DEPARTURE = 27, EVENT_USE_SPELL_TRAP_TABLE = 35 };
+enum { EVENT_CARD_DRAWN = 25, EVENT_SLOT_DEPARTURE = 27 };
 
 typedef union {
     struct {

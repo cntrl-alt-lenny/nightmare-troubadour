@@ -1,7 +1,6 @@
 #include "game/ov020_player.h"
 
-/* Empty parameter list: the definition takes three parameters, but this caller also passes a fourth, 5. */
-extern int Ov020_SlotHasEffectKind(int player, int slot, int effectId, int value);
+extern int Ov020_SlotHasEffectKind(int player, int slot, int effectId, int kind);
 
 int Ov020_IsTrapMonster(int player, int slot) {
     switch (Ov020_GetSlot(player, slot)->card.id) {
