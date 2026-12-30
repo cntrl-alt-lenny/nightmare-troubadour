@@ -13,6 +13,10 @@ src/overlay010/func_ov010_021bb490.c:
     complete
     .text start:0x021bb490 end:0x021bb4e4
 
+src/overlay010/func_ov010_021bb710.c:
+    complete
+    .text start:0x021bb710 end:0x021bb77c
+
 src/overlay010/func_ov010_021bb77c.c:
     complete
     .text start:0x021bb77c end:0x021bb7cc
@@ -80,6 +84,10 @@ src/overlay010/func_ov010_021be8b0.c:
 src/overlay010/func_ov010_021be8b4.c:
     complete
     .text start:0x021be8b4 end:0x021be8b8
+
+src/overlay010/func_ov010_021be8b8.c:
+    complete
+    .text start:0x021be8b8 end:0x021be908
 
 src/overlay010/func_ov010_021bea8c.c:
     complete
