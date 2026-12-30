@@ -202,6 +202,28 @@ class TestCallMismatches(unittest.TestCase):
         (self.root / "src/usa").rmdir()
         self.assertEqual(self._run("--version", "usa")[0], 2)
 
+    def test_libraries_without_src_are_read(self):
+        for path in sorted((self.root / "src").rglob("*"), reverse=True):
+            path.rmdir() if path.is_dir() else path.unlink()
+        (self.root / "src").rmdir()
+        self._write("libs/two.c", TWO)
+        self.assertEqual(list(ccm.source_files(self.root, "eur")), ["libs/two.c"])
+        self.assertEqual(list(ccm.source_files(self.root, "usa")), ["libs/two.c"])
+
+    def test_a_source_that_config_names_must_exist(self):
+        config = self.root / "config/eur/arm9"
+        config.mkdir(parents=True)
+        for name, code in (("libs/two.c", 0), ("libs/gone.c", 2), ("src/main/gone.c", 2)):
+            self._write("libs/two.c", TWO)
+            self._write("src/main/two.c", "")
+            (config / "delinks.txt").write_text(f"{name}:\n    complete\n    .text start:0x0 end:0x4\n")
+            with self.subTest(name):
+                if code:
+                    with self.assertRaisesRegex(FileNotFoundError, "gone.c is missing"):
+                        ccm.source_files(self.root, "eur")
+                else:
+                    self.assertIn(name, ccm.source_files(self.root, "eur"))
+
     def test_check_reports_both_sides_of_a_swap_without_writing(self):
         self._body("return two(x);")
         self._run("--version", "eur", "--write")
