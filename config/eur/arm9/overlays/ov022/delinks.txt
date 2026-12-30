@@ -7,6 +7,10 @@ src/overlay022/func_ov022_0225e2c0.c:
     complete
     .text start:0x0225e2c0 end:0x0225e320
 
+src/overlay022/func_ov022_0225e320.c:
+    complete
+    .text start:0x0225e320 end:0x0225e630
+
 src/overlay022/func_ov022_0225e630.c:
     complete
     .text start:0x0225e630 end:0x0225e660
@@ -86,6 +90,10 @@ src/overlay022/func_ov022_0225fda8.c:
 src/overlay022/func_ov022_0225fe4c.c:
     complete
     .text start:0x0225fe4c end:0x02260068
+
+src/overlay022/func_ov022_02260068.c:
+    complete
+    .text start:0x02260068 end:0x02260474
 
 src/overlay022/func_ov022_02260474.c:
     complete
@@ -322,6 +330,10 @@ src/overlay022/func_ov022_022674e0.c:
 src/overlay022/func_ov022_02267528.c:
     complete
     .text start:0x02267528 end:0x022675c0
+
+src/overlay022/func_ov022_022675c0.c:
+    complete
+    .text start:0x022675c0 end:0x02267900
 
 src/overlay022/Ov022_LoadTradeCard.c:
     complete
