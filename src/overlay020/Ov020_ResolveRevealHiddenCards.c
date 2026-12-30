@@ -1,15 +1,14 @@
+#include "game/ov020_field_selection.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_types.h"
 
-/* No parameter list: the filter passed here is defined without parameters, others take some. */
-typedef int (*TargetFilter)();
+typedef int (*TargetFilter)(int player, int area, int index);
 extern void Ov020_QueueSetHandOpen(int player, int open);
 extern void func_ov020_021d5e88(int player, int slot, int faceUp);
 extern void Ov020_QueueWait(int threshold);
-extern void func_ov020_0222c5a4(TargetFilter filter);
-extern int func_ov020_02201264(void);
+extern int func_ov020_02201264(int unusedPlayer, int unusedArea, int unusedIndex);
 
-int Ov020_ResolveRevealHiddenCards(Ov020Effect *effect) {
+int Ov020_ResolveRevealHiddenCards(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int j, i;
 
     switch (gOv020_Chain.resolveResult) {

@@ -1,13 +1,6 @@
-typedef unsigned int u32;
+#include "game/ov020_board.h"
 
-typedef struct {
-    char pad0[0xa0];
-    int player;
-    int count;
-    int first;
-    char padAC[0x10];
-    u32 revealed[4];
-} Ov020HandView;
+typedef unsigned int u32;
 
 extern void Ov020_RefreshHandView(Ov020HandView *hand, int index, int clearRevealed);
 
@@ -16,7 +9,7 @@ void func_ov020_02259e78(Ov020HandView *hand, int index) {
 
     for (i = 0; i < 4; i++) {
         if (i == index / 32) {
-            u32 mask = (1 << (index & 0x1f)) - 1;
+            u32 mask = (1u << (index & 0x1f)) - 1;
             u32 word = hand->revealed[i];
             hand->revealed[i] = word & mask;
             hand->revealed[i] |= ~mask & (word >> 1);

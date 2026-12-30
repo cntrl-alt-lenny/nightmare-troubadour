@@ -3,7 +3,7 @@
 #include "game/ov020_costs.h"
 #include "game/ov020_queue.h"
 
-int Ov020_ResolveRepeatLifeChangePerGraveCopy(Ov020Effect *effect) {
+int Ov020_ResolveRepeatLifeChangePerGraveCopy(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
 
     if (effect->effectNegated) {

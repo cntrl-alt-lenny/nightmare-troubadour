@@ -1,5 +1,6 @@
+#include "game/scene2d.h"
+#include "game/ov020_board.h"
 #include "game/ov020_status.h"
-typedef unsigned int u32;
 
 typedef struct {
     char pad0[0x924];
@@ -13,22 +14,11 @@ typedef struct {
     int unkc24;
 } Ov020Animation;
 
-typedef struct {
-    int script;
-    int effectId;
-} Ov020SpriteEffect;
-
-typedef struct Ov020EffectPoint Ov020EffectPoint;
-typedef struct SoundEntry SoundEntry;
-
-extern Ov020SpriteEffect data_ov020_02284280[16];
 extern const char data_ov020_0227f66c[];
 extern const int data_ov020_0227f590[5];
 extern int func_ov020_02256dcc(void);
 extern int func_0202d1d0(u32 id, int volume, int frames);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *position, int arg4);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 
 static inline int isEffectRunning(int i, Ov020SpriteEffect *effect) {
     for (; i < 16; i++, effect++) {
@@ -56,7 +46,7 @@ int func_ov020_0226fc70(Ov020Animation *self) {
         if (self->unkbcc >= 45) {
             int i;
 
-            func_ov020_022761e8(data_ov020_02284280, 0x15, 0, 0, 0);
+            func_ov020_022761e8(data_ov020_02284280.slots, 0x15, 0, 0, 0);
             for (i = 0; i < 5; i++) {
                 sprintf(self->unk924[i], data_ov020_0227f66c, data_ov020_0227f590[i]);
             }
@@ -65,7 +55,7 @@ int func_ov020_0226fc70(Ov020Animation *self) {
         }
         break;
     case 2: {
-        Ov020SpriteEffect *effects = data_ov020_02284280;
+        Ov020SpriteEffect *effects = data_ov020_02284280.slots;
 
         if (self->unkbcc == 55 || self->unkbcc == 70 || self->unkbcc == 85 || self->unkbcc == 100 ||
                 self->unkbcc == 115) {

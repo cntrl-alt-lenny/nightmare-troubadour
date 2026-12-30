@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/scene2d.h"
 #include "game/ov003_shared.h"
 
@@ -19,7 +19,7 @@ extern int Card_GetAttackOrUnknown(int id);
 extern int Card_GetDefenceOrUnknown(int id);
 extern int sprintf(char *dst, const char *fmt, ...);
 extern void *__memcpy(void *dst, void *src, unsigned long n);
-extern unsigned char *strcat(unsigned char *dst, const unsigned char *src);
+extern char *strcat(char *dst, const char *src);
 extern void func_02001698(TextState *text, const char *string, char *tiles, int x, int y, int size);
 extern u32 Card_GetIcon(int id);
 extern char *Card_GetIconName(int icon);
@@ -61,7 +61,7 @@ int func_ov003_021b7154(Ov003_021bb224 *self) {
         } else {
             sprintf(defenceText, data_ov003_021b9ac0, defence);
         }
-        strcat((u8 *)line, (u8 *)defenceText);
+        strcat(line, defenceText);
         func_02001698(&data_02093df0, line, tiles, 0, 2, 12);
         Text_WriteMap(&data_02093df0, G2_GetBG3ScrPtr() + 0x2ce, 0x91, 2);
     } else {

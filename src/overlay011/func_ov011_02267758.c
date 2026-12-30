@@ -1,7 +1,6 @@
 #include "game/ov000_object.h"
 #include "game/ov011_shared.h"
-
-extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
+#include "game/ov000_shared.h"
 
 void func_ov011_02267758(void) {
     Ov011_0227b6c8 *ptr = &data_ov011_0227b6c8;

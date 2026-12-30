@@ -1,3 +1,4 @@
+#include "game/ov020_core.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_duel.h"
 
@@ -13,7 +14,6 @@ extern int Ov020_AiScoreFaceDownFlipMonster(int player, int slot);
 extern int Ov020_AiChooseRandomFittingTarget(Ov020Effect *effect, int player);
 extern int Ov020_GetSlotAttack(int player, int slot);
 extern int func_ov020_022451dc(int player, int target, int arg2, int arg3, int arg4);
-extern void Ov020_ComputeCardStats(int player, int slot, int *stats);
 extern int func_ov020_022507fc(int player, u32 mask, int unk2, int unk3);
 extern int Ov020_AiScoreFaceUpFlipMonster(int player, int slot);
 
@@ -266,7 +266,7 @@ int func_ov020_0224e4dc(Ov020Effect *effect, Ov020Effect *previous, int card) {
     case 0x10e6:
     case 0x130a:
     case 0x1581: {
-        int stats[6];
+        Ov020CardStats stats;
         int attack = 0;
         int i;
 
@@ -285,14 +285,14 @@ int func_ov020_0224e4dc(Ov020Effect *effect, Ov020Effect *previous, int card) {
             if (Ov020_EffectFitsSlot(effect, 1 - effect->player, i) == 0) {
                 continue;
             }
-            Ov020_ComputeCardStats(1 - effect->player, i, stats);
+            Ov020_ComputeCardStats(1 - effect->player, i, &stats);
             if (Ov020_GetSlot(1 - effect->player, i)->battlePosition == 0) {
-                if (effect->id != 0x10e6 && stats[4] >= attack && stats[5] < attack) {
+                if (effect->id != 0x10e6 && stats.attack >= attack && stats.defense < attack) {
                     Ov020_AddTarget(effect, 1 - effect->player, i);
                     return 1;
                 }
             } else {
-                if (effect->id != 0x130a && stats[5] >= attack && stats[4] < attack) {
+                if (effect->id != 0x130a && stats.defense >= attack && stats.attack < attack) {
                     Ov020_AddTarget(effect, 1 - effect->player, i);
                     return 1;
                 }

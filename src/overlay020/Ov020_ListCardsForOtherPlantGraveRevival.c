@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_field.h"
@@ -11,7 +12,7 @@ void Ov020_ListCardsForOtherPlantGraveRevival(int player, int card, int unusedAr
     u32 i = 0;
     Ov020CardWord *graveCard;
 
-    if (i < DUEL.players[player & 1].graveCount) {
+    if (i < gOv020_Duel_GraveCount[player & 1].value) {
         graveCard = DUEL.players[player & 1].grave;
         do {
             if (Card_GetType(graveCard->id) == 13 && card != graveCard->id) {
@@ -21,6 +22,6 @@ void Ov020_ListCardsForOtherPlantGraveRevival(int player, int card, int unusedAr
             }
             i++;
             graveCard++;
-        } while (i < DUEL.players[player & 1].graveCount);
+        } while (i < gOv020_Duel.players[player & 1].graveCount);
     }
 }

@@ -1,16 +1,18 @@
+#include "game/ov020_effect_steps.h"
+#include "game/ov020_events.h"
+#include "game/ov020_slot_effects.h"
+#include "game/ov020_display_commands.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_saved_slots.h"
 #include "game/ov020_turn_view.h"
 
 #define DEPARTURE_TRIGGER(player, slot, id) \
-    ((((player) << 31) & 0x80000000) | 0x2c200000 | (((slot) << 16) & 0x1f0000) | ((id) & 0xffff))
+    ((((unsigned int)(player) << 31) & 0x80000000) | 0x2c200000 | (((slot) << 16) & 0x1f0000) | ((id) & 0xffff))
 
 extern int func_ov020_021c491c(Ov020BattleCard *side);
 extern int func_ov020_02229f60(int player);
 extern int Ov020_CountFaceUpCardsOf(int player, int id);
-extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 extern int Card_IsMonster(int id);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void func_ov020_021ddc08(int player, u16 a, int b);
 extern void Ov020_BeginEventGroup(void);
 extern int func_ov020_021d7084(Ov020Effect *effect, int battleSide);
@@ -18,12 +20,10 @@ extern int Ov020_DestroySlotBySourceId(int player, int slot, int opposing, int s
 extern int Card_IsToken(int id);
 extern int Ov020_CountActiveCards(int id);
 extern void func_ov020_021d735c(Ov020Slot *saved, u32 event);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern u16 Ov020_GetCaptureSource(int player, int slot);
 extern void func_ov020_021d617c(int player, int slot);
 extern u16 func_ov020_021bc6d8(int player, int slot, int requireActive);
-extern void Ov020_QueueShowCardEffect(int player, int cardId);
 extern void Ov020_EndEventGroup(void);
 
 int func_ov020_0222e5c8(int player) {

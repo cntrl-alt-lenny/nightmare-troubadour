@@ -3,7 +3,7 @@
 extern int Ov020_FindInGrave(int player, int copy);
 extern void Ov020_QueueMoveCopyGraveToDeck(int player, int copy, int flag);
 
-int Ov020_ResolveReturnGraveChoiceToDeck(Ov020Effect *effect) {
+int Ov020_ResolveReturnGraveChoiceToDeck(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int copy;
 
     if (effect->choiceCount == 1) {

@@ -1,12 +1,4 @@
-typedef struct {
-    unsigned char pad0[0x10c];
-    unsigned int active : 1;
-    unsigned int playing : 1;
-    unsigned int startRequested : 1;
-    unsigned char pad110[0x38];
-    int *unk148;
-} SndArcStrmPlayer;
-
+#include "game/library_objects.h"
 void func_02041e78(SndArcStrmPlayer *self) {
     if (self->unk148 != 0) {
         *self->unk148 = 0;

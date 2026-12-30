@@ -36,6 +36,34 @@ extern void bindMdlPltt_Internal_(G3dMaterialSet *materials, G3dBindList *list, 
 extern void bindMdlTex_Internal_(G3dMaterialSet *materials, G3dBindList *list, G3dTex *tex,
     G3dTexDictData *data);
 
+typedef struct {
+    unsigned int unk0;
+    char pad4[8];
+    unsigned short unkC;
+    unsigned short unkE;
+} G3dFileHeader;
+
+typedef struct {
+    char pad0[4];
+    unsigned short numFrames;
+    char pad6[2];
+    unsigned int unk8, unkc, unk10;
+    unsigned short offsets[];
+} G3dJointResource;
+
+typedef struct {
+    char pad0[8];
+    unsigned short textureNames;
+    unsigned short paletteNames;
+    G3dDictionary dict;
+} G3dPatternResource;
+
+typedef struct {
+    unsigned short frame;
+    unsigned char textureIndex;
+    unsigned char paletteIndex;
+} G3dPatternKey;
+
 /* The model block of a resource file. */
 typedef struct ModelSet {
     char unk00[0x8];

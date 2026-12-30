@@ -9,8 +9,6 @@ itcm	0x01ff86f4	MIi_DmaSetParams_noInt	exact	only place; used by 1 exact functio
 itcm	0x01ff872c	MIi_DmaSetParams_wait	exact	only place; used by 2 exact functions
 itcm	0x01ff87a0	MIi_DmaSetParams	exact	only place; used by 5 exact functions
 itcm	0x01ff87f0	MI_SendGXCommand	exact	only place
-main	0x0200021c	CpuSet	sure	used by 1 exact functions, 100% alike
-main	0x02000640	WaitByLoop	sure	used by 3 exact functions, 100% alike
 main	0x02000914	MIi_UncompressBackward	sure	used by 1 exact functions, 74% alike
 main	0x02000cf4	Text_GetWidthWithSpaces	exact	only place
 main	0x0200155c	Text_DrawWithOutline	exact	only place

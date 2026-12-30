@@ -2,7 +2,7 @@
 
 extern int Ov020_CountFaceUpCardsOf(int player, int id);
 
-int Ov020_CanActivateOjamaDeltaHurricane(Ov020Effect *effect) {
+int Ov020_CanActivateOjamaDeltaHurricane(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (Ov020_CountFaceUpCardsOf(effect->player, 0x1681) == 0) {
         return 0;
     }

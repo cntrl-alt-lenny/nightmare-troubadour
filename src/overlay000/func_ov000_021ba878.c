@@ -7,7 +7,7 @@
 
 extern void func_02007564(void *block, int group);
 extern int func_ov000_021b9b1c(GraphicsFile *file, G3dTex *texture, ImageBlock **image, PaletteBlock **palette);
-extern void func_02007320(Ov000TextureNode *p);
+extern void func_02007320(void *block);
 
 #define RED(c) ((c) & 0xff)
 #define GREEN(c) (((c) >> 8) & 0xff)

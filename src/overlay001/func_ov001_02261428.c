@@ -1,7 +1,9 @@
 #include "game/ov001_shared.h"
+#include "game/display_load.h"
+#include "game/object3d.h"
+#include "game/ov000_core.h"
 
 typedef short s16;
-typedef volatile unsigned int vu32;
 
 typedef struct {
     int unk0;
@@ -16,26 +18,9 @@ typedef struct {
     s16 unk6;
 } UnkRange;
 
-#define REG_MTX_MODE       (*(vu32 *)0x04000440)
-#define REG_MTX_PUSH       (*(vu32 *)0x04000444)
-#define REG_MTX_POP        (*(vu32 *)0x04000448)
-#define REG_MTX_IDENTITY   (*(vu32 *)0x04000454)
-#define REG_MTX_SCALE      (*(vu32 *)0x0400046c)
-#define REG_MTX_TRANS      (*(vu32 *)0x04000470)
-#define REG_TEXCOORD       (*(vu32 *)0x04000488)
-#define REG_VTX_16         (*(vu32 *)0x0400048c)
-#define REG_POLYGON_ATTR   (*(vu32 *)0x040004a4)
-#define REG_TEXIMAGE_PARAM (*(vu32 *)0x040004a8)
-#define REG_PLTT_BASE      (*(vu32 *)0x040004ac)
-#define REG_DIF_AMB        (*(vu32 *)0x040004c0)
-#define REG_SPE_EMI        (*(vu32 *)0x040004c4)
-#define REG_BEGIN_VTXS     (*(vu32 *)0x04000500)
-#define REG_END_VTXS       (*(vu32 *)0x04000504)
-
 #define TEXCOORD(s, t) ((u16)(s16)((s) << 4) | ((u16)(s16)((t) << 4) << 16))
 
 extern void G3d_ResetDrawingState(void);
-extern void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, int scale, int load, int *out);
 
 void func_ov001_02261428(void *record, int x, int y, Ov001_02261428 *range, Ov001_02261428_2 *size) {
     UnkTexture *texture = record;

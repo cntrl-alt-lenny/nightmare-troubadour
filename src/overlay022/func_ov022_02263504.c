@@ -1,14 +1,11 @@
 #include "game/ov022_shared.h"
 #include "game/save.h"
-
-typedef struct {
-    char unk0[0x100];
-} UnkRequest;
+#include "game/named_deck.h"
 
 typedef struct {
     u16 unk0;
     u16 unk2;
-    UnkRequest unk4;
+    NamedDeck unk4;
 } UnkPacket;
 
 extern BOOL Wireless_IsConnected(void);
@@ -17,7 +14,6 @@ extern int Wireless_GetState(void);
 extern BOOL Wireless_Send(int channel, void *buffer, int size);
 extern int func_ov022_02263d28(void);
 extern void func_ov022_02263e9c(void);
-extern void func_02012060(int arg0, UnkRequest *request);
 extern void func_ov022_0226361c(void);
 extern void func_ov022_0225effc(void);
 

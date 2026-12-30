@@ -5,7 +5,7 @@
 extern void func_ov020_021b88fc(int text, int first, int second, int third, int fourth, u32 flags);
 extern void Ov020_RequestCardPromptWithValue(int player, int effectId, int value);
 
-int Ov020_ChooseMooyanCurry(Ov020Effect *effect) {
+int Ov020_ChooseMooyanCurry(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player = effect->player;
 
     if (gOv020_PlayerTypes[player] == 1) {

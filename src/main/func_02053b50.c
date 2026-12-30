@@ -1,3 +1,5 @@
+#include "game/wireless_library.h"
+#include <nitro/mi.h>
 typedef struct {
     unsigned short command;
     unsigned short pad02;
@@ -8,20 +10,12 @@ typedef struct {
     unsigned short unk26;
 } StartConnectCommand;
 
-typedef struct {
-    unsigned char pad00[0xc];
-    StartConnectCommand *command;
-} WmWork;
-
 extern void *WMi_GetSystemWork(void);
 extern int WMi_CheckStateEx(int count, ...);
 extern void DC_StoreRange(const void *start, unsigned int size);
-extern void WMi_SetCallbackTable(int index, int callback);
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
-extern void MI_CpuFill8(void *dst, unsigned char value, unsigned int size);
-extern int WMi_SendCommand(int command, int count, ...);
 
-int func_02053b50(int callback, unsigned short *parent, void *unk08, unsigned int unk20,
+int func_02053b50(WmCallback callback, unsigned short *parent, void *unk08, unsigned int unk20,
     unsigned short unk26) {
     WmWork *work;
     StartConnectCommand *command;
@@ -37,7 +31,7 @@ int func_02053b50(int callback, unsigned short *parent, void *unk08, unsigned in
     DC_StoreRange(parent, *parent << 1);
     WMi_SetCallbackTable(12, callback);
     work = WMi_GetSystemWork();
-    command = work->command;
+    command = work->unk00c;
     command->command = 12;
     command->parent = parent;
     if (unk08 != 0) {

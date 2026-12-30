@@ -1,9 +1,9 @@
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_player.h"
 
 extern int Ov020_ReturnSlotToDeck(Ov020Effect *effect, int player, int slot);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 
 int Ov020_ResolveReturnSelfAndSummonFirstChoice(Ov020Effect *effect, Ov020Effect *previous) {
     switch (gOv020_Chain.resolveResult) {

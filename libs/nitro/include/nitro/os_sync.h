@@ -10,8 +10,8 @@ extern "C" {
 #endif
 
 /* The thread that runs waits in the queue; NULL is allowed and means no queue. */
-void OS_SleepThread(void *queue);
-void OS_WakeupThread(void *queue);
+void OS_SleepThread(unsigned short *queue);
+void OS_WakeupThread(unsigned short *queue);
 void OS_WakeupThreadDirect(void *thread);
 void OS_InitMutex(void *mutex);
 void OS_LockMutex(void *mutex);

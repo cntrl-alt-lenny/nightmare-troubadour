@@ -4,7 +4,7 @@
 
 extern int Card_GetDefence(int id);
 
-int Ov020_ResolveUnity(Ov020Effect *effect) {
+int Ov020_ResolveUnity(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int target;
 
     if (Ov020_IsTargetStillThere(effect, 0, &target) != 0) {

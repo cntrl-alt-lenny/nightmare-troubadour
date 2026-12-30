@@ -1,3 +1,5 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
@@ -5,13 +7,12 @@
 typedef int (*TargetFilter)(Ov020Effect *effect, int player, int slot);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0222c53c(TargetFilter filter);
 extern int Ov020_FitsAlternateSpellOrTrap(Ov020Effect *effect, int player, int slot);
 extern int Ov020_FitsAlternateMonsterTarget(Ov020Effect *effect, int player, int slot);
 extern int Ov020_FitsSameSideAlternateMonster(Ov020Effect *effect, int player, int slot);
 
 int Ov020_ChooseReplacementEffectTarget(Ov020Effect *effect, Ov020Effect *previous) {
+    /* Only 0x1327, 0x140a and 0x1719 dispatch here. Each selects a filter below. */
     TargetFilter filter;
     int player;
     int slot;
@@ -32,7 +33,7 @@ int Ov020_ChooseReplacementEffectTarget(Ov020Effect *effect, Ov020Effect *previo
     switch (gOv020_Chain.choiceState) {
     case 0:
         Ov020_FormatText(buffer, 0x8a, Card_GetName(previous->id));
-        Ov020_ShowPrompt(effect->player, (int)buffer);
+        Ov020_ShowPrompt(effect->player, Ov020_TextMessage(buffer));
         gOv020_Chain.effect = previous;
         if (gOv020_PlayerTypes[effect->player] == 1) {
             for (i = 0; i < 2; i++) {

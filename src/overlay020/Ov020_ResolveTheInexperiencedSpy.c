@@ -1,18 +1,18 @@
+#include "game/ov020_prompt.h"
+#include "game/ov020_field_selection.h"
+#include "game/ov020_selection.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_turn_view.h"
 
-typedef int (*TargetFilter)(int player, int area);
+typedef int (*TargetFilter)(int player, int area, int index);
 
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0222c5a4(TargetFilter filter);
-extern int Ov020_GetOpponentHandAction(int player, int area);
 extern void Ov020_QueueShowTargetCopy(int player, int slot, int value);
 extern void func_ov020_021ddb08(int player, u16 cardId);
 extern void Ov020_QueueShowHandCard(int player, int copy);
 
-int Ov020_ResolveTheInexperiencedSpy(Ov020Effect *effect) {
+int Ov020_ResolveTheInexperiencedSpy(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int side;
     int target = effect->targets[0] & 1;
 

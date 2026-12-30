@@ -1,47 +1,6 @@
+#include "game/ov020_board.h"
 #include "game/types.h"
 #include "game/ov020_duel_info.h"
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
-
-typedef struct Ov020BoardCard {
-    s8 active;
-    s8 extraRotation;
-    s8 angle;
-    s8 flip;
-    short moveTicks;
-    short x, y;
-    Ov020BoardLocation location;
-    int cardId;
-    int flashTicks;
-} Ov020BoardCard;
-
-typedef struct Ov020HandView {
-    Ov020BoardCard cards[8];
-    int player;
-    int count;
-    int first;
-    int arrowHold;
-    int previousHold;
-    int shuffleTicks;
-    int highlightedArrow;
-    u32 revealed[4];
-} Ov020HandView;
-
-typedef struct Ov020PileView {
-    Ov020BoardCard top, second;
-    Ov020BoardLocation location;
-    short count;
-} Ov020PileView;
-
-typedef struct {
-    int x, y, z;
-} Ov020EffectPoint;
 
 /* One table of x, y, z rows; the original has a symbol for each column. */
 extern const short data_ov020_0227f5e4[][3];

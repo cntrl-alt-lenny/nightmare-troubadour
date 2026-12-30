@@ -7,36 +7,35 @@
 #define NITRO_FS_ARCHIVE_H_
 
 #include <nitro/os_thread_queue.h>
-#include <nitro/types.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 typedef struct FSArchive {
-    u32            name;         /* +0x00: packed */
+    unsigned int            name;         /* +0x00: packed */
     struct FSArchive *next;      /* +0x04: in the list of archives */
     struct FSArchive *prev;      /* +0x08 */
     OSThreadQueue  syncQueue;    /* +0x0c: waiting for the read of a synchronous command */
     OSThreadQueue  waitQueue;    /* +0x0e: blocked threads */
-    vu32           flags;        /* +0x10 */
+    volatile unsigned int           flags;        /* +0x10 */
     struct {
         void *unk14;
         void *pendingList;   /* +0x18 */
     };
     void          *mapBase;      /* +0x1c */
     void          *region1Ptr;   /* +0x20 */
-    u32            region1Size;  /* +0x24 */
+    unsigned int            region1Size;  /* +0x24 */
     void          *region2Ptr;   /* +0x28 */
-    u32            region2Size;  /* +0x2c */
-    u32            fatOffset;    /* +0x30 */
-    u32            nameOffset;   /* +0x34 */
+    unsigned int            region2Size;  /* +0x2c */
+    unsigned int            fatOffset;    /* +0x30 */
+    unsigned int            nameOffset;   /* +0x34 */
     void          *tableBuffer;  /* +0x38: 0 while the tables are not loaded */
     void          *callbackA;    /* +0x3c */
     void          *callbackB;    /* +0x40 */
     void          *callbackC;    /* +0x44 */
     void          *procHandler;  /* +0x48 */
-    s32            modeBits;     /* +0x4c */
+    int            modeBits;     /* +0x4c */
 } FSArchive;                     /* 0x50 (80) bytes */
 
 #ifdef __cplusplus

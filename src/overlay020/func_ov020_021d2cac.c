@@ -16,7 +16,7 @@ int func_ov020_021d2cac(void) {
     if (Ov020_IsScreenCommandBusy(0) != 0) {
         return 1;
     }
-    if (data_ov020_0228204c.linked != 0 && data_ov020_0227ff30.unk300_7) {
+    if (data_ov020_0228204c.linked != 0 && data_ov020_0227ff30.reply.unk300_7) {
         return func_ov020_021d2ebc();
     }
     switch (data_ov020_0228204c.unka44) {
@@ -29,11 +29,11 @@ int func_ov020_021d2cac(void) {
         for (i = 0; i < gOv020_CommandQueue.count; i++) {
             Ov020_CopyDuelBytes(&data_ov020_02280838[i], &data_ov020_02280838[i + 1], sizeof(Ov020Command));
         }
-        data_ov020_0227ff30.unk300_8 = 1;
+        data_ov020_0227ff30.reply.unk300_8 = 1;
         gOv020_CommandQueue.active = 1;
         if (data_ov020_0228204c.linked != 0) {
             Ov020_SendLinkMessage(7, -1, &gOv020_CommandQueue.current, sizeof(Ov020Command));
-            data_ov020_0227ff30.unk300_8 = 0;
+            data_ov020_0227ff30.reply.unk300_8 = 0;
         }
         gOv020_CommandQueue.step = 0;
         gOv020_CommandQueue.remaining = 0;
@@ -47,7 +47,7 @@ int func_ov020_021d2cac(void) {
         data_ov020_0228204c.unka44++;
         /* fall through */
     case 2:
-        if (!data_ov020_0227ff30.unk300_8) {
+        if (!data_ov020_0227ff30.reply.unk300_8) {
             return 1;
         }
         data_ov020_0228204c.unka44 = 0;

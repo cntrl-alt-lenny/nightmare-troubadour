@@ -1,3 +1,6 @@
+#include "game/ov020_effect_steps.h"
+#include "game/ov020_events.h"
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_turn_view.h"
@@ -14,16 +17,13 @@ extern void func_ov020_021ddb08(int player, u16 cardId);
 extern void Ov020_QueueShowHandCard(int player, int copy);
 extern int Card_IsMonster(int id);
 extern int Card_GetAttack(int id);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern u32 Card_GetType(int id);
 extern void func_ov020_021d52a4(int player, int handIndex, Ov020CardWord *record, int opposing);
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void Ov020_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
 extern void func_ov020_02229c48(int player);
 extern void Ov020_EndEventGroup(void);
 extern int Ov020_IsCardActiveAt(int player, int slot, int id);
-extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
 int func_ov020_021dc4f0(int player, int count, int effect) {

@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/object3d.h"
 
 int func_0200f344(void *item, Object3d *object, int kind, int useExistingAddress) {

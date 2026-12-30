@@ -1,16 +1,5 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 signature;
-    u32 unk4;
-    u32 unk8;
-    u16 headerSize;
-    u16 blockCount;
-} G3dResFile;
-
-typedef struct G3dModelSet G3dModelSet;
-typedef struct G3dTex G3dTex;
+#include "game/types.h"
+#include "game/model_resources.h"
 
 typedef int (*PlttVramFreeFunc)(u32 key);
 typedef int (*FreeFunc)(u32 key);
@@ -20,14 +9,14 @@ extern FreeFunc gGfdFreeTexVramFunc;
 
 extern void *NNS_G3dGetMdlSet(G3dResFile *file);
 extern void *NNS_G3dGetTex(G3dResFile *file);
-extern void func_02036924(G3dModelSet *set);
+extern void func_02036924(ModelSet *set);
 extern u32 func_02036f68(G3dTex *tex);
 extern void func_02037008(G3dTex *tex, u32 *texKey, u32 *tex4x4Key);
 
 void func_0203a608(G3dResFile *file) {
     switch (file->signature) {
     case 0x30444d42: { /* 'BMD0' */
-        G3dModelSet *set = NNS_G3dGetMdlSet(file);
+        ModelSet *set = NNS_G3dGetMdlSet(file);
 
         if (NNS_G3dGetTex(file) != 0) {
             func_02036924(set);

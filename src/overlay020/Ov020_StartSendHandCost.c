@@ -2,7 +2,7 @@
 #include "game/ov020_request.h"
 #include "game/ov020_start_effect.h"
 
-int Ov020_StartSendHandCost(Ov020Effect *effect) {
+int Ov020_StartSendHandCost(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int n = func_ov020_021ed7c4(effect);
 
     if (n > 0) {

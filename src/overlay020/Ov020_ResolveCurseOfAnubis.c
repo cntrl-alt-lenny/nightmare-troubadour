@@ -5,7 +5,7 @@
 extern void Ov020_BeginEventGroup(void);
 extern void Ov020_EndEventGroup(void);
 extern int Ov020_TryChangePosition(Ov020Effect *effect, int player, int slot, int toggleFace, int minFlipKind);
-extern int Ov020_ResolveApplyKindTwoToFittingSlots(Ov020Effect *effect, Ov020Effect *previous);
+extern int Ov020_ResolveApplyKindTwoToFittingSlots(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 
 int Ov020_ResolveCurseOfAnubis(Ov020Effect *effect, Ov020Effect *previous) {
     int player, slot, i;

@@ -1,5 +1,5 @@
 #include <nitro/g2.h>
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 
 void func_ov017_0225fc2c(int flags)
 {

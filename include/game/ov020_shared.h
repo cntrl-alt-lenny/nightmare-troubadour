@@ -82,7 +82,8 @@ typedef struct Ov020_02280764 {
 
 /* data_ov020_02282ac8 */
 typedef struct Ov020_02282ac8 {
-    int step, unk4;
+    int step;
+    u32 unk4;
     u8 pad8[0x7c];
     u32 unk84;
     u32 unk88;
@@ -103,25 +104,6 @@ typedef struct Ov020_02281ff4 {
     u16 unk0_2 : 14;
 } Ov020_02281ff4;                   /* 0x2 bytes */
 
-/* gOv020_SavedBattleSlots */
-typedef struct Ov020_0227f9c0 {
-    union {
-        struct {
-            u32 id : 13;
-            u32 player : 1;
-            u32 : 7;
-            u32 unk0_21 : 1;
-            u32 unk0_22 : 10;
-        };
-        Ov020CardWord card;
-    };
-    u8 pad4[4];
-    int unk8;
-    int unkC;
-    u8 pad10[4];
-    u32 unk14;
-} Ov020_0227f9c0;                   /* 0x18 bytes */
-
 typedef struct Ov020_021d4b3c {
     u16 id;
     u16 player : 1;
@@ -137,12 +119,6 @@ typedef struct Ov020FusionRecipe {
     u16 materials[3];
 } Ov020FusionRecipe;                /* 0x8 bytes */
 
-typedef struct Ov020EffectPoint {
-    int x;
-    int y;
-    int z;
-} Ov020EffectPoint;                 /* 0xc bytes */
-
 typedef struct Ov020_021f0114 {
     u16 id;
     u16 player : 1;
@@ -157,16 +133,6 @@ typedef struct Ov020_021f0114 {
     u16 unk6;
     u32 unk8[4];
 } Ov020_021f0114;                   /* 0x18 bytes */
-
-typedef struct Ov020_0226a7bc {
-    u8 pad0[0x2c];
-    int actions[5];
-    int unk40[5];
-    int unk54[5];
-    int unk68;
-    int unk6c;
-    int unk70;
-} Ov020_0226a7bc;                   /* 0x74 bytes */
 
 /* The player and slot label starts two bytes into the first chain link. */
 typedef struct {
@@ -191,12 +157,6 @@ typedef struct Ov020_0227e068 {
     u32 unk0_13 : 13;
     u32 unk0_26 : 6;
 } Ov020_0227e068;                   /* 0x4 bytes */
-
-/* gOv020_AreaActions */
-typedef struct Ov020_0227c560 {
-    int unk0;
-    u8 pad4[0xc];
-} Ov020_0227c560;                   /* 0x10 bytes */
 
 typedef struct Ov020_021e7798 {
     u16 id;
@@ -235,14 +195,6 @@ typedef struct Ov020_CanActivateMiracleDigRecord {
     u16 unk4_3 : 13;
 } Ov020_CanActivateMiracleDigRecord; /* 0x6 bytes */
 
-typedef struct Ov020_021d5140 {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Ov020_021d5140;                   /* 0x4 bytes */
-
 typedef struct Ov020_022544b4 {
     u16 id;
     u16 player : 1;
@@ -252,19 +204,6 @@ typedef struct Ov020_022544b4 {
     u16 swapPlayer : 1;
     u16 startOK : 1;
 } Ov020_022544b4;                   /* 0x4 bytes */
-
-typedef struct Ov020_02262278 {
-    u8 pad0[4];
-    int unk4;
-    u32 unk8;
-    u8 padC[0x10];
-    int unk1c;
-    u8 pad20[0x18];
-    int unk38;
-    int unk3c;
-    u8 pad40[0x18];
-    int *unk58;
-} Ov020_02262278;                   /* 0x5c bytes */
 
 typedef struct Ov020_02267cf0 {
     u8 pad0[0x5a0];
@@ -283,18 +222,21 @@ typedef struct Ov020Entry {
 } Ov020Entry;                       /* 0x28 bytes */
 
 typedef struct Ov020Entries {
-    u8 pad0[0x34];
+    struct Script *script;
+    u8 pad4[0x30];
     Ov020Entry entries[8];
 } Ov020Entries;                     /* 0x174 bytes */
 
 typedef struct Ov020_02276504 {
     short id;
-    u8 pad2[0x12];
+    u8 pad2[6];
+    short unk8, unka, unkc, unke, unk10, unk12;
 } Ov020_02276504;                   /* 0x14 bytes */
 
 typedef struct Ov020_02276474 {
     short id;
-    u8 pad2[6];
+    u8 unk2, unk3, unk4, unk5;
+    u16 flags;
 } Ov020_02276474;                   /* 0x8 bytes */
 
 typedef struct Ov020_021d79ccPart14 {

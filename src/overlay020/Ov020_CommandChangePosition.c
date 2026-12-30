@@ -5,7 +5,7 @@ extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_IsScreenCommandBusy(int kind);
 extern void func_ov020_021ca198(int player, int slot, int bit, int enabled);
 extern void func_ov020_021bd198(int player, int slot);
-extern void func_ov020_021bd6a4(int player, int slot, u16 effect, int all);
+extern void func_ov020_021bd6a4(int player, int slot, u16 source, int removeAll);
 
 void Ov020_CommandChangePosition(void) {
     int player = (gOv020_CommandQueue.current.p & 0x8000) ? 1 : 0;

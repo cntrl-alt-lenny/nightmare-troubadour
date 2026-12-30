@@ -1,3 +1,8 @@
+#include "game/sprite_cell.h"
+#include "game/scene2d.h"
+#include "nnsys/g2d.h"
+#include "game/ov020_board.h"
+#include "game/ov020_position.h"
 #include "game/angle_tables.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_markers.h"
@@ -5,97 +10,19 @@
 #include "game/ov020_shared.h"
 #include "game/shared_scene.h"
 
-typedef struct {
-    u32 attr01;
-    u16 attr2;
-} Sprite;
-
-typedef struct {
-    int x;
-    int y;
-} Ov020Point;
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocationView;
-
-typedef struct {
-    s8 active;
-    s8 extraRotation;
-    s8 angle;
-    s8 flip;
-    short moveTicks;
-    short x, y;
-    Ov020BoardLocationView location;
-    int cardId;
-    int flashTicks;
-} Ov020BoardCardView;
-
-typedef struct {
-    Ov020BoardCardView cards[8];
-    int player;
-    int count;
-    int first;
-    int arrowHold;
-    int previousHold;
-    int shuffleTicks;
-    int highlightedArrow;
-    u32 revealed[4];
-} Ov020HandViewView;
-
-typedef struct {
-    Ov020BoardCardView top, second;
-    Ov020BoardLocationView location;
-    short count;
-} Ov020PileViewView;
-
-typedef struct {
-    Ov020BoardCardView field[2][11];
-    Ov020BoardCardView extra[2][5];
-    Ov020PileViewView piles[2][4];
-    Ov020HandViewView hands[2];
-} Ov020BoardEntriesView;
-
-/* The cursor uses bit 14 for visibility. The same bit means face up on a card. */
-typedef union {
-    u16 raw;
-    Ov020BoardLocationView location;
-    struct {
-        u16 player : 1;
-        u16 area : 5;
-        u16 index : 8;
-        u16 visible : 1;
-        u16 unk15 : 1;
-    };
-} Ov020CursorView;
-
-typedef struct {
-    Ov020BoardEntriesView entries;
-    int previewTicks;
-    int missedTouch;
-    int tick;
-    int opponentWait;
-    u32 selectable[2];
-    Ov020CursorView cursor;
-    Ov020CursorView requested;
-    Ov020CursorView previous;
-} Ov020BoardMarkersView;
+#ifndef DB_OBJ_PALETTE
+#define DB_OBJ_PALETTE(n) ((u16 *)(0x05000600 + (n) * PALETTE_SIZE))
+#endif
 
 extern int func_ov020_0226ac50(unsigned short *active);
-extern void func_ov020_02268c9c(Ov020Point *out, Ov020BoardEntriesView *board, int player, int area, int index);
-extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
+extern void func_ov020_02268c9c(Ov020Point *out, Ov020BoardEntries *board, int player, int area, int index);
 extern u32 Touch_IsHeld(void);
-extern int func_ov020_022675c8(Ov020BoardMarkersView *unused);
 
-static inline int is_cursor_visible(const Ov020BoardMarkersView *self) {
+static inline int is_cursor_visible(const Ov020BoardMarkers *self) {
     return self->cursor.visible;
 }
 
-void func_ov020_022659b4(Ov020BoardMarkersView *self) {
+void func_ov020_022659b4(Ov020BoardMarkers *self) {
     Sprite sprite;
     Ov020Point deck, zone, card;
     Sprite cursor;
@@ -203,6 +130,6 @@ void func_ov020_022659b4(Ov020BoardMarkersView *self) {
     for (i = 0; i < 6; i++) {
         colours[i] = 31 + (((colours[i] - 31) * n) >> 8);
     }
-    ((u16 *)0x05000600)[15] = colours[0] | (colours[1] << 5) | (colours[2] << 10);
-    ((u16 *)0x05000600)[14] = colours[3] | (colours[4] << 5) | (colours[5] << 10);
+    DB_OBJ_PALETTE(0)[15] = colours[0] | (colours[1] << 5) | (colours[2] << 10);
+    DB_OBJ_PALETTE(0)[14] = colours[3] | (colours[4] << 5) | (colours[5] << 10);
 }

@@ -1,3 +1,4 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_field.h"
 #include "game/card_ids.h"

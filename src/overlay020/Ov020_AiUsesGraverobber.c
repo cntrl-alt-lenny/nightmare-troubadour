@@ -1,17 +1,12 @@
+#include "game/ov020_card_tables.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_shared.h"
 
-typedef struct {
-    u32 card;
-    int (*function)(Ov020Effect *effect, Ov020Effect *previous);
-} CardFunctionEntry;
-
-extern const CardFunctionEntry gOv020_AiMainPhaseOneCards[0x8b];
 extern u32 Card_GetType(int id);
 extern int Ov020_CountInGraveByExactId(int side, u32 id);
 extern int Ov020_CanPlayHandOrSetCard(Ov020Effect *effect, Ov020Effect *other);
 
-int Ov020_AiUsesGraverobber(Ov020Effect *effect) {
+int Ov020_AiUsesGraverobber(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     Ov020Effect copy = *effect;
     int i = 0;
 

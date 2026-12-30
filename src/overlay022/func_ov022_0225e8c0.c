@@ -1,7 +1,6 @@
 #include "game/ov022_shared.h"
 #include "game/shared_scene.h"
-
-extern DeckCards data_02094d80[2];
+#include "game/main_shared.h"
 
 extern BOOL Wireless_IsConnected(void);
 extern int Wireless_GetActivity(void);
@@ -26,9 +25,9 @@ int func_ov022_0225e8c0(void) {
             break;
         case 3:
             for (i = 0; i < 2; i++) {
-                scene->unk11c4[i] = data_02094d80[i].sideCount;
-                for (j = 0; j < data_02094d80[i].sideCount; j++) {
-                    scene->unk11CC[i][j].id = data_02094d80[i].side[j];
+                scene->unk11c4[i] = data_02094d80[i].unk4;
+                for (j = 0; j < (u32)data_02094d80[i].unk4; j++) {
+                    scene->unk11CC[i][j].id = data_02094d80[i].unkAC[j];
                 }
             }
             scene->unk40 = 3;

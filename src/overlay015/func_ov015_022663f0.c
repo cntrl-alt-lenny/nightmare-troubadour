@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov015_shared.h"
 
 void func_ov015_022663f0(void) {

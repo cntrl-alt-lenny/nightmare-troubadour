@@ -4,7 +4,7 @@
 extern int Ov020_CountFaceUpCardsOf(int player, int id);
 extern int Ov020_CountMonstersInHand(int player);
 
-int Ov020_CanActivateRoyalTribute(Ov020Effect *effect) {
+int Ov020_CanActivateRoyalTribute(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (Ov020_CountFaceUpCardsOf(effect->player, 0x159d) == 0) {
         return 0;
     }

@@ -6,7 +6,7 @@ extern int Ov020_CountMonsters(int player);
 extern int Ov020_CountSpellsAndTraps(int a);
 extern int Ov020_GetEquippedSlot(int player, int slot);
 
-int Ov020_AiUsesGiantTrunade(Ov020Effect *effect) {
+int Ov020_AiUsesGiantTrunade(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int location;
 
     if (Ov020_FindFaceUpSpellOrTrap(effect->player, 0x1366) >= 0) {

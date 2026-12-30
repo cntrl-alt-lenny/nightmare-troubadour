@@ -1,12 +1,8 @@
 #include "game/ov004_shared.h"
 #include "game/ov003_shared.h"
 
-extern int func_ov003_021b7a10(Ov003_021bb224 *self, int show);
-extern int func_ov003_021b7a7c(Ov003_021bb224 *self, int arg1);
 extern int func_ov003_021b7af0(Ov003_021bb224 *self, int value);
-extern int func_ov003_021b7b0c(Ov003_021bb224 *self, int value);
 extern int func_ov003_021b7c5c(Ov003_021bb224 *self);
-extern int func_ov003_021b7e5c(Ov003_021bb224 *self, int value);
 extern int func_0201eda0(void);
 
 int func_ov004_021bdb74(Ov004_021bedd4 *self) {

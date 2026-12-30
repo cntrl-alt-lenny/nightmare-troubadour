@@ -1,12 +1,9 @@
-typedef struct ImagePaletteProxy {
-    unsigned char pad0[8];
-    int unk8[3];
-} ImagePaletteProxy;
+#include "game/sprite_palette.h"
 
-void func_02036278(ImagePaletteProxy *proxy) {
+void func_02036278(SpritePaletteLocation *proxy) {
     int i;
 
     for (i = 0; i < 3; i++) {
-        proxy->unk8[i] = -1;
+        proxy->location[i] = -1;
     }
 }

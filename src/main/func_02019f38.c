@@ -1,7 +1,7 @@
 extern int gWirelessMode;
-extern int gWirelessTimer;
+extern int gWirelessActivity;
 
 void func_02019f38(void) {
     gWirelessMode = 3;
-    gWirelessTimer = 0;
+    gWirelessActivity = 0;
 }

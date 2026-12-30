@@ -14,9 +14,7 @@
 /* A command word: the number in the top byte, then how to read the operands, then the first one. */
 #define COMMAND(word) ((word) >> 24)
 
-typedef struct ScriptVec {
-    int x, y, z;
-} ScriptVec;
+typedef Vec3 ScriptVec;
 
 /* A value moving to a target over some frames. */
 typedef struct ScriptMotion {
@@ -95,11 +93,6 @@ typedef struct {
     u16 borrowed : 1;
 } ScriptModelResources;             /* 0x28 bytes */
 
-/* Room for a mounted archive image, MountedArchive of game/file_system.h: that header cannot be
- * included beside a u32 of one's own. */
-typedef struct MountedArchive {
-    char unk00[0x68];
-} MountedArchive;
 struct NarcHeader;
 
 typedef struct ScriptModel {
@@ -126,6 +119,12 @@ typedef struct ScriptModel {
     };
 } ScriptModel;                      /* 0x168 bytes */
 
+typedef struct {
+    ScriptModel models[0x80];
+    ModelTexture texture;
+} ScriptModels;
+extern ScriptModels data_02190a94;
+
 /* A background in the script data. */
 typedef struct {
     const char *file;
@@ -144,7 +143,7 @@ typedef struct ScriptBackground {
     ScriptMotion motion;            /* 0xb8 */
     short layer, priority;
     short unkcc;
-    u16 active : 1, visible : 1, : 1, loading : 1;
+    u16 active : 1, visible : 1, unkce_2 : 1, loading : 1;
 } ScriptBackground;                 /* 0xd0 bytes */
 
 /* A sprite of one picture, in the script data. */
@@ -234,5 +233,14 @@ extern int Script_SetClearColour(ScriptCamera *camera);
 extern int Script_EnableWindowEffect(ScriptEffect *effect);
 extern int Script_DisableWindowEffect(ScriptEffect *effect);
 extern int Script_SetWindowMasks(ScriptEffect *effect);
+
+ScriptObjectState *func_020208d4(const void *commands);
+ScriptCamera *func_0202146c(const void *commands);
+ScriptLightSet *func_02021a68(const void *commands);
+ScriptModel *func_02023cf8(const void *commands);
+ScriptBackground *func_02024bb0(const void *commands);
+ScriptEffect *func_020269ac(const void *commands);
+extern ScriptSprite data_0219c534[128];
+ScriptSprite *func_02025c50(const void *commands);
 
 #endif /* GAME_SCRIPT_OBJECTS_H_ */

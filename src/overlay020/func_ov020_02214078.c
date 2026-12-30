@@ -11,7 +11,7 @@ extern int Ov020_CanSpecialSummon(int player);
 extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
 extern void Ov020_AddToDuelRecord(int id, int amount);
 
-int func_ov020_02214078(Ov020Effect *effect) {
+int func_ov020_02214078(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (effect->copy != Ov020_GetSlot(effect->player, effect->slot)->card.player +

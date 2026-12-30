@@ -1,4 +1,5 @@
-#include "game/memory_clear.h"
+#include "game/scene2d.h"
+#include <nitro/mi.h>
 #include "game/script_objects.h"
 
 extern int func_02025240(ScriptSprite *sprite);
@@ -19,12 +20,12 @@ int func_0202542c(ScriptSprite *sprite, ScriptSpriteData *data) {
     sprite->motion.slot = -1;
     sprite->motion.flags &= ~1;
     if (sprite->screen == 0) {
-        volatile u32 *r = (volatile u32 *)0x04000000;
+        volatile u32 *r = &REG_DISPCNT;
         u32 planes = (*r & 0x1f00) >> 8;
 
         *r = (*r & ~0x1f00) | ((planes | 0x10) << 8);
     } else {
-        volatile u32 *r = (volatile u32 *)0x04001000;
+        volatile u32 *r = &REG_DB_DISPCNT;
         u32 planes = (*r & 0x1f00) >> 8;
 
         *r = (*r & ~0x1f00) | ((planes | 0x10) << 8);

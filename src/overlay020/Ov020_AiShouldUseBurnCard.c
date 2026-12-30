@@ -4,7 +4,7 @@ extern int func_ov020_021c45c8(int player, int cardId);
 extern int Ov020_CountInHand(int player, int cardId);
 extern int Ov020_CountInDeck(int player, int cardId);
 
-int Ov020_AiShouldUseBurnCard(Ov020Effect *effect) {
+int Ov020_AiShouldUseBurnCard(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int copiesInHand;
 
     if (func_ov020_021c45c8(effect->player, 0x159b) != 0) {

@@ -1,10 +1,10 @@
+#include "game/ov020_slot_stats.h"
 #include "game/ov020_turn_view.h"
 
 extern int Ov020_CanStillEnterBattlePhase(int player);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov020_GetSlotEffectValue(int player, int slot, int effectId);
 extern int func_ov020_021c2310(int player, int slot, int a);
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 
 int func_ov020_022331a0(int player) {
     int slot;

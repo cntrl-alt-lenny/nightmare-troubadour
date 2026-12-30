@@ -10,6 +10,7 @@ extern Ov020Point data_ov020_0227d9b8;
 extern void Ov020_GetPileTopPosition(Ov020Point *out, Ov020PileView *pile);
 extern void func_ov020_02259d40(Ov020Point *out, Ov020HandView *hand, int index);
 
+/* The base position uses an output pointer. Returning a point adds a copy in the area 10 call. */
 void func_ov020_02268c9c(Ov020Point *out, Ov020BoardEntries *board, int player, int area, int index) {
     Ov020Point point;
     int other = gOv020_DuelInfo.localPlayer ^ 1;

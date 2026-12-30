@@ -1,7 +1,7 @@
 #include "game/ov020_chain.h"
 #include "game/ov020_slot_effects.h"
 
-int Ov020_HasPlayerStartedEffect(u16 id) {
+int Ov020_HasPlayerStartedEffect(int id) {
     Ov020Effect effect = {0};
     effect.id = id;
     effect.category = 3;

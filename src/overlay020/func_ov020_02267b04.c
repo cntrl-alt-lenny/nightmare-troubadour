@@ -1,15 +1,6 @@
+#include "game/scene2d.h"
+#include "game/ov020_board.h"
 #include "game/background_load.h"
-
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
 
 typedef struct {
     char pad0[0x5a8];
@@ -18,12 +9,9 @@ typedef struct {
     int unk5cc;
 } Ov020BoardMarkers;
 
-typedef struct SoundEntry SoundEntry;
-
 extern const char data_ov020_0227ef0c[];
 extern void *func_02006d98(const char *path, int mode);
 extern void func_02006d70(void *arg0);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 
 void func_ov020_02267b04(Ov020BoardMarkers *self, int player, int area, int linkNumber) {
     GraphicsLoadRequest load;

@@ -7,7 +7,7 @@ extern int Ov020_TryDestroyFirstTarget(Ov020Effect *effect);
 extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
 extern void Ov020_EndEventGroup(void);
 
-int Ov020_ResolveDestroyAndDamageBoth(Ov020Effect *effect) {
+int Ov020_ResolveDestroyAndDamageBoth(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int target;
     int player;
     int slot;

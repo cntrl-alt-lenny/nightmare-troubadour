@@ -1,25 +1,9 @@
+#include "game/model_resources.h"
 #include "nitro/vec.h"
 
 typedef signed short s16;
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    int x;
-    int y;
-    int z;
-} Vec3View;
-
-typedef struct {
-    u32 info;
-    u32 offset;
-} RotTrack;
-
-typedef struct {
-    unsigned char pad0[0xc];
-    u32 unkC;
-    u32 unk10;
-} JointAnm;
 
 extern int func_0203b274(int *mtx, s16 *array3, s16 *array5, u32 info);
 
@@ -33,7 +17,7 @@ static inline void CrossRows(int *mtx) {
     mtx[8] = z;
 }
 
-void func_0203b760(int *mtx, int frame, const RotTrack *track, const JointAnm *anm) {
+void func_0203b760(int *mtx, int frame, const u32 *track, G3dJointResource *anm) {
     s16 *array3;
     s16 *array5;
     u32 first;
@@ -43,10 +27,10 @@ void func_0203b760(int *mtx, int frame, const RotTrack *track, const JointAnm *a
     u16 *indices;
 
     index = frame >> 12;
-    array3 = (s16 *)((char *)anm + anm->unkC);
+    array3 = (s16 *)((char *)anm + anm->unkc);
     array5 = (s16 *)((char *)anm + anm->unk10);
-    info = track->info;
-    indices = (u16 *)((char *)anm + track->offset);
+    info = track[0];
+    indices = (u16 *)((char *)anm + track[1]);
 
     switch (info & 0xc0000000) {
     case 0:
@@ -90,13 +74,13 @@ void func_0203b760(int *mtx, int frame, const RotTrack *track, const JointAnm *a
                 mtx[3] = mtx[3] * 3 + tmp[3];
                 mtx[4] = mtx[4] * 3 + tmp[4];
                 mtx[5] = mtx[5] * 3 + tmp[5];
-                VEC_Normalize((const Vec3 *)((Vec3View *)&mtx[0]), (Vec3 *)((Vec3View *)&mtx[0]));
-                VEC_Normalize((const Vec3 *)((Vec3View *)&mtx[3]), (Vec3 *)((Vec3View *)&mtx[3]));
+                VEC_Normalize((const Vec3 *)&mtx[0], (Vec3 *)&mtx[0]);
+                VEC_Normalize((const Vec3 *)&mtx[3], (Vec3 *)&mtx[3]);
                 if (!cross) {
                     mtx[6] = mtx[6] * 3 + tmp[6];
                     mtx[7] = mtx[7] * 3 + tmp[7];
                     mtx[8] = mtx[8] * 3 + tmp[8];
-                    VEC_Normalize((const Vec3 *)((Vec3View *)&mtx[6]), (Vec3 *)((Vec3View *)&mtx[6]));
+                    VEC_Normalize((const Vec3 *)&mtx[6], (Vec3 *)&mtx[6]);
                 } else {
                     CrossRows(mtx);
                 }
@@ -119,13 +103,13 @@ void func_0203b760(int *mtx, int frame, const RotTrack *track, const JointAnm *a
         mtx[3] += tmp[3];
         mtx[4] += tmp[4];
         mtx[5] += tmp[5];
-        VEC_Normalize((const Vec3 *)((Vec3View *)&mtx[0]), (Vec3 *)((Vec3View *)&mtx[0]));
-        VEC_Normalize((const Vec3 *)((Vec3View *)&mtx[3]), (Vec3 *)((Vec3View *)&mtx[3]));
+        VEC_Normalize((const Vec3 *)&mtx[0], (Vec3 *)&mtx[0]);
+        VEC_Normalize((const Vec3 *)&mtx[3], (Vec3 *)&mtx[3]);
         if (!cross) {
             mtx[6] += tmp[6];
             mtx[7] += tmp[7];
             mtx[8] += tmp[8];
-            VEC_Normalize((const Vec3 *)((Vec3View *)&mtx[6]), (Vec3 *)((Vec3View *)&mtx[6]));
+            VEC_Normalize((const Vec3 *)&mtx[6], (Vec3 *)&mtx[6]);
         } else {
             CrossRows(mtx);
         }

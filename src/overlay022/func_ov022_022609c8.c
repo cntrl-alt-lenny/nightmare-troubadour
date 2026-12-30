@@ -1,65 +1,23 @@
+#include "game/ov000_curve.h"
+#include "game/scene2d.h"
+#include "game/ov022_shared.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct {
-    u32 unk0;
-    char unk4;
-    char pad5;
-    char unk6[0x11];
-    char unk17;
-    char pad18[0x10];
-} ListRow;
-
-typedef struct {
-    char pad0[0xa];
-    u16 unka;
-} ScrollBar;
-
-typedef struct {
-    char pad0[0x50];
-    int unk50;
-    char pad54[0x1c];
-    int unk70;
-    int unk74;
-    int unk78;
-    int unk7c;
-    char pad80[8];
-    int unk88;
-    int unk8c;
-    char pad90[8];
-    int unk98;
-    ListRow unk9c[4];
-    ListRow unk13c[4];
-    ScrollBar unk1dc;
-} UnkOv022_02267e44;
-
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-    u16 unk46;
-} Unk02094c60;
-
 struct SoundEntry;
 
-extern UnkOv022_02267e44 data_ov022_02267e44;
-extern Unk02094c60 data_02094c60;
-
-extern int func_ov022_02261044(int index, ListRow *row);
-extern void func_ov000_021b671c(void *list);
-extern int func_ov000_021b6bc8(void *list);
 extern unsigned int Touch_IsHeld(void);
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern void Touch_GetStartPoint(int *x, int *y);
 extern void Touch_GetPoint(int *x, int *y);
 extern void func_ov022_02260f14(int index);
-extern void func_ov000_021b6bc0(void *list, int value);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_ov022_0226145c(void);
 extern int func_ov022_02261378(void);
 extern void func_ov022_0226170c(int arg0, int arg1);
 
 void func_ov022_022609c8(void) {
-    UnkOv022_02267e44 *scene = &data_ov022_02267e44;
+    Ov022_02267e44 *scene = &data_ov022_02267e44;
     int button = 2;
     int isReturn = 0;
     int i;
@@ -77,7 +35,7 @@ void func_ov022_022609c8(void) {
     for (i = scene->unk7c; i < 32; i++) {
         if (func_ov022_02261044(i, 0)) {
             scene->unk7c = scene->unk7c > i + 1 ? scene->unk7c : i + 1;
-            scene->unk1dc.unka = scene->unk7c * 8;
+            scene->unk1dc.total = scene->unk7c * 8;
         }
     }
     if (scene->unk7c >= 3) {

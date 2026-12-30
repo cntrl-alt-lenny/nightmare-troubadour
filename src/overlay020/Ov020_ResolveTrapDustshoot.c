@@ -1,3 +1,4 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_request_values.h"
@@ -7,9 +8,8 @@ extern void Ov020_RequestChooseOtherHandCard(int player, int effectId, int value
 extern void Ov020_QueueMoveCopyHandToDeck(int player, int index, int onTop);
 extern void Ov020_QueueDeckShuffle(int player);
 extern void Ov020_QueueSetHandOpen(int player, int open);
-extern void Ov020_ShowPrompt(int player, int text);
 
-int Ov020_ResolveTrapDustshoot(Ov020Effect *effect) {
+int Ov020_ResolveTrapDustshoot(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (gOv020_HandCounts[(1 - effect->player) & 1].value == 0) {

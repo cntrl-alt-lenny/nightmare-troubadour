@@ -4,11 +4,10 @@
 
 #include "ov020_effect.h"
 
-/* The link message and the flags used while the other player replies.
- * Duel setup clears the whole 0x344 bytes up to the chain. */
+#include "ov020_command.h"
+
+/* Also addressed directly at the reply flags, 0x300 bytes into the message. */
 typedef struct {
-    u16 message;
-    u16 args[0x17f];
     union {
         u32 unk300;
         struct {
@@ -16,12 +15,23 @@ typedef struct {
             u32 unk300_7 : 1, unk300_8 : 1, unk300_9 : 1, unk300_10 : 1, : 3;
             u32 unk300_14 : 1, unk300_15 : 1, unk300_16 : 1, unk300_17 : 1;
             u32 unk300_18 : 1, unk300_19 : 1;
-            int unk300_20 : 4;
+            int balance : 4;
         };
     };
-    u8 pad304[0x38];
+    Ov020Effect effects[2];
+    Ov020Command command;
     u8 unk33c, unk33d, unk33e, unk33f;
-    u8 pad340[4];
+    u16 unk40, unk42;
+} Ov020LinkReply;
+
+extern Ov020LinkReply data_ov020_02280230;
+
+/* The link message and the flags used while the other player replies.
+ * Duel setup clears the whole 0x344 bytes up to the chain. */
+typedef struct {
+    u16 message;
+    u16 args[0x17f];
+    Ov020LinkReply reply;
 } Ov020_0227ff30;
 
 extern Ov020_0227ff30 data_ov020_0227ff30;

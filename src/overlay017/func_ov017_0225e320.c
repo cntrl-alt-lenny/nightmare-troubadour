@@ -1,10 +1,8 @@
+#include "game/scene2d.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
-
-#define REG_BLDCNT (*(volatile u16 *)0x04000050)
-#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
-#define REG_BG2OFS (*(volatile u32 *)0x04000018)
 
 extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness);
 extern void func_02026f24(void);

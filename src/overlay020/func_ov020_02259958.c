@@ -1,16 +1,6 @@
+#include "game/ov020_position.h"
+#include "game/ov020_board.h"
 #include "game/ov020_duel_info.h"
-
-typedef struct {
-    char pad0[0xa0];
-    int player;
-    int count;
-    int first;
-} Ov020HandView;
-
-typedef struct {
-    int x;
-    int y;
-} Ov020Point;
 
 extern void func_ov020_02259d40(Ov020Point *out, Ov020HandView *hand, int index);
 

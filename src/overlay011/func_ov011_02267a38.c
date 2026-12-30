@@ -1,48 +1,9 @@
 #include "game/ov000_object.h"
 #include "game/text.h"
+#include "game/ov000_shared.h"
+#include "game/ov011_shared.h"
 
 #define ARRAY_COUNT(array) (sizeof(array) / sizeof((array)[0]))
-
-typedef struct {
-    Ov000Object unk0;
-    Ov000Object unkdc;
-    Ov000Texture *unk1b8;
-    u32 unk1bc_0 : 8;
-    u32 unk1bc_8 : 1;
-    u32 unk1bc_9 : 23;
-} UnkStruct_0227cf08;
-
-typedef struct {
-    Ov000Object unk0[4];
-    u32 unk370_0 : 1;
-    u32 unk370_1 : 4;
-    u32 unk370_5 : 4;
-    int unk370_9 : 8;
-    u32 unk370_17 : 15;
-    int unk374;
-    int unk378;
-    u32 unk37c;
-    int unk380;
-} UnkStruct_0227d0cc;
-
-typedef struct {
-    u8 pad0[0x334];
-    u8 unk334;
-} UnkStruct_0227d6c8;
-
-typedef struct {
-    u8 pad0[0x1840];
-    UnkStruct_0227cf08 unk1840[1];
-    u8 pad1a00[4];
-    UnkStruct_0227d0cc unk1a04;
-    u8 pad1d88[0x5a4];
-    u32 unk232c_0 : 19;
-    u32 unk232c_19 : 8;
-    u32 unk232c_27 : 5;
-    u8 unk2330;
-    u8 pad2331[3];
-    u8 unk2334;
-} UnkStruct_0227b6c8;
 
 typedef struct {
     u8 unk0[4];
@@ -54,9 +15,6 @@ typedef struct {
 
 typedef void (*DrawText)(TextState *text, const char *string, char *tiles, int x, int y, int size);
 
-extern UnkStruct_0227d6c8 data_ov011_0227d6c8;
-extern UnkStruct_0227cf08 data_ov011_0227cf08[1];
-extern UnkStruct_0227b6c8 data_ov011_0227b6c8;
 extern const UnkStruct_0226bfec data_ov011_0226bfec;
 extern const UnkStruct_0226bff4 data_ov011_0226bff4;
 
@@ -77,10 +35,7 @@ extern Ov000Texture *func_ov000_021ba390(Ov000Object *self);
 extern int func_ov011_0225f2c4(Ov000Object *model, int arg1, int index, int arg3);
 extern void func_ov000_021bb5c0(Ov000Object *obj, int x, int y);
 extern void func_ov000_021bb670(Ov000Object *self, int x, int y);
-extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
-extern void func_ov000_021bb5d8(Ov000Object *obj, int z);
 extern void func_ov000_021ba008(Ov000Object *model, Ov000Texture *texture);
-extern int func_ov000_021b90cc(Ov000Texture *texture);
 extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int height);
 extern void func_ov000_021bb654(Ov000Object *self, int x, int y);
 extern void func_ov000_021b9fdc(Ov000Object *obj);
@@ -88,8 +43,8 @@ extern void *func_ov000_021b90b4(void *arg);
 
 int func_ov011_02267a38(void) {
     int state = data_ov011_0227d6c8.unk334;
-    UnkStruct_0227cf08 *obj = data_ov011_0227cf08;
-    UnkStruct_0227b6c8 *ptr = &data_ov011_0227b6c8;
+    Ov011_0227b6c8Part1840 *obj = data_ov011_0227cf08;
+    Ov011_0227b6c8 *ptr = &data_ov011_0227b6c8;
 
     switch (state) {
     case 1: {
@@ -102,6 +57,9 @@ int func_ov011_02267a38(void) {
             func_ov011_022680e4(0);
             break;
         }
+        /* Touch targets use columns 1 to 8, 4, 6 and 3 on rows 1 to 4.
+         * The side buttons also select column 0 (including row 0). The original
+         * indexes the four IDs before the column-0 override on row 2 in mode 5. */
         switch (row) {
         case 0:
             break;
@@ -173,7 +131,7 @@ int func_ov011_02267a38(void) {
 
         for (i = 0; i < ARRAY_COUNT(data_ov011_0227cf08); i++, obj++) {
             Ov000Object *frame;
-            int x = ptr->unk1a04.unk374 + ptr->unk1a04.unk37c / 2 + 4;
+            int x = ptr->unk1a04.unk374 + (u32)ptr->unk1a04.unk37c / 2 + 4;
             int y = ptr->unk1a04.unk378 + ptr->unk1a04.unk380 + 0x14;
             Ov000Texture *texture = func_ov000_021ba390(&obj->unk0);
             int index;

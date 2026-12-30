@@ -20,7 +20,7 @@ void CARDi_ReadRom(unsigned int dma, unsigned int source, void *dest, unsigned i
     CARD_CheckEnabled();
     saved = OS_DisableIrq();
     while (service->flags & CARD_FLAG_BUSY) {
-        OS_SleepThread(&service->busyQueue);
+        OS_SleepThread(&service->busyQueue.waiting);
     }
     service->flags |= CARD_FLAG_BUSY;
     OS_RestoreIrq(saved);

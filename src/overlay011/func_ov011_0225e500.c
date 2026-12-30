@@ -1,8 +1,7 @@
 #include "game/ov000_object.h"
 #include "game/ov011_work.h"
 #include "game/ov011_shared.h"
-
-#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
+#include "game/ov000_core.h"
 
 extern int func_ov011_022662d0(void);
 extern void func_ov011_0225e6a4(void);

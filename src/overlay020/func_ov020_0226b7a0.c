@@ -1,6 +1,6 @@
 #include "game/ov020_status.h"
 #include "game/scene2d.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 
 extern TextState data_02093df0;
 extern void *Vram_GetSubBg0TileBase(void);

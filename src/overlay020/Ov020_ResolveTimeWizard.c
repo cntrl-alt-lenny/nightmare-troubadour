@@ -1,3 +1,7 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_prompt.h"
+#include "game/ov020_piles.h"
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_player.h"
@@ -6,14 +10,6 @@
 #include "game/ov020_turn_view.h"
 
 #include "game/ov020_costs.h"
-
-typedef struct {
-    u32 id : 13;
-    u32 copyLow : 1;
-    u32 unk0_14 : 8;
-    u32 copyHigh : 7;
-    u32 unk0_29 : 3;
-} Ov020CardWordView;
 
 typedef int (*Ov020SlotTest)(Ov020Effect *effect, int player, int slot);
 
@@ -26,16 +22,11 @@ extern int Ov020_CountSlotsWhere(Ov020Effect *effect, Ov020SlotTest test);
 extern int Ov020_GetSlotAttack(int player, int slot);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern int Ov020_AskYesNo(int text);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0222c53c(Ov020SlotTest filter);
 extern int Ov020_TributeOwnSlot(int player, int slot);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWordView *card, int faceUp, u32 sourceAndFlags);
-extern int func_ov020_021d46c0(int player, Ov020CardWordView *card);
 extern void Ov020_QueueDeckShuffle(int player);
 extern int Ov020_FitsDarkMagicianTribute(Ov020Effect *effect, int player, int slot);
 
-int Ov020_ResolveTimeWizard(Ov020Effect *effect) {
+int Ov020_ResolveTimeWizard(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     char question[256], halfQuestion[256], prompt[256];
     int i, attack;
 
@@ -79,7 +70,7 @@ int Ov020_ResolveTimeWizard(Ov020Effect *effect) {
             Ov020_FormatText(halfQuestion, 0x39, Card_GetName(0xfc9));
             /* A text argument is a message number or the address of a string. */
             Ov020_FormatText(question, (int)halfQuestion, Card_GetName(0x146e));
-            Ov020_AskYesNo((int)question);
+            Ov020_AskYesNo(Ov020_TextMessage(question));
         }
         return 0x77;
     case 0x77:
@@ -87,7 +78,7 @@ int Ov020_ResolveTimeWizard(Ov020Effect *effect) {
             return 0xa;
         }
         Ov020_FormatText(prompt, 0x13, Card_GetName(0xfc9));
-        Ov020_ShowPrompt(effect->player, (int)prompt);
+        Ov020_ShowPrompt(effect->player, Ov020_TextMessage(prompt));
         func_ov020_0222c53c(Ov020_FitsDarkMagicianTribute);
         return 0x6d;
     case 0x6d:
@@ -101,7 +92,7 @@ int Ov020_ResolveTimeWizard(Ov020Effect *effect) {
         Ov020_OpenCardList(effect->player, 6, effect->id, 0);
         return 0x63;
     case 0x63:
-        Ov020_StartSpecialSummonAskPosition(effect->player, (Ov020CardWordView *)Ov020_GetChosenListCard(), 1, 1);
+        Ov020_StartSpecialSummonAskPosition(effect->player, Ov020_GetChosenListCard(), 1, 1);
         return 0x61;
     case 0x61:
         if (Ov020_CountListableCards(effect->player, 0x146e, 0) <= 0) {
@@ -113,7 +104,7 @@ int Ov020_ResolveTimeWizard(Ov020Effect *effect) {
         Ov020_OpenCardList(effect->player, 6, 0x146e, 0);
         return 0x5f;
     case 0x5f:
-        if (func_ov020_021d46c0(effect->player, (Ov020CardWordView *)Ov020_GetChosenListCard())) {
+        if (func_ov020_021d46c0(effect->player, Ov020_GetChosenListCard())) {
             Ov020_QueueDeckShuffle(effect->player);
         }
         return 0xa;

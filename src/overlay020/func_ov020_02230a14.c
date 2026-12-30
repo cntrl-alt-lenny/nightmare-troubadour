@@ -1,3 +1,6 @@
+#include "game/ov020_effect_steps.h"
+#include "game/ov020_events.h"
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_turn_view.h"
 
@@ -10,10 +13,7 @@ extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void func_ov020_02232e70(AttackSnapshot *snapshot);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov020_GetSlotEffectValue(int player, int slot, int effectId);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 extern int func_ov020_021c49e8(int player, int slot);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void func_ov020_021ddc08(int player, u16 a, int b);
 extern int Ov020_DestroySlotBySourceId(int player, int slot, int opposing, int sourceCardId);
 extern int func_ov020_02232b2c(void);

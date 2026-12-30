@@ -1,3 +1,6 @@
+#include "game/ov020_field_selection.h"
+#include "game/ov020_ai_filter.h"
+#include "game/ov020_piles.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_player_types.h"
@@ -8,12 +11,10 @@ typedef int (*TargetFilter)(int player, int area, int index);
 
 extern int func_ov020_0223aec8(int player, int area, int index);
 extern int Ov020_ShowHandCardPrompt(int text);
-extern void func_ov020_0224dcf4(int player, int cardId, TargetFilter filter);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern void func_ov020_0222c570(TargetFilter filter);
 extern int Ov020_IsTargetPicked(void);
 extern void func_ov020_021d4cfc(int player, int handIndex);
-extern void func_ov020_021d4d9c(int player, void *card, int a);
 extern void func_ov020_021d520c(int player, int handIndex);
 extern void Ov020_DiscardHandCard(int player, int handIndex, int opposing);
 

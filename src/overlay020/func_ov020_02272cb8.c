@@ -1,20 +1,13 @@
-typedef struct {
-    short id;
-    unsigned char unk2;
-    unsigned char unk3;
-    unsigned char unk4;
-    unsigned char unk5;
-    unsigned short flags;
-} Unk_0206afd0;
+#include "game/ov020_shared.h"
 
 typedef struct {
     char pad0[0x10];
     int unk10;
 } Ov020View;
 
-extern Unk_0206afd0 *func_ov020_02272c34(void *unused, int id, int allowFallback);
+extern Ov020_02276474 *func_ov020_02272c34(void *unused, int id, int allowFallback);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern unsigned char *strcat(unsigned char *dst, const unsigned char *src);
+extern char *strcat(char *dst, const char *src);
 
 extern const int data_ov020_0227f564[3];
 extern const int data_ov020_0227f570[4];
@@ -22,7 +15,7 @@ extern const int data_ov020_0227f580[4];
 extern const char data_ov020_0227f694[];
 extern const char data_ov020_0227f698[];
 extern const char data_ov020_0227f69c[];
-extern const unsigned char data_ov020_0227f6a4[];
+extern const char data_ov020_0227f6a4[];
 extern const char data_ov020_0227f6a8[];
 extern const char data_ov020_0227f6ac[];
 extern const char data_ov020_0227f6b4[];
@@ -35,7 +28,7 @@ extern const char data_ov020_0227f6d0[];
 int func_ov020_02272cb8(Ov020View *view, int cardId, int arg2, int arg3, char *dst) {
     char name[8];
     int first;
-    Unk_0206afd0 *entry;
+    Ov020_02276474 *entry;
     int result = -1;
 
     entry = func_ov020_02272c34(view, cardId, 1);
@@ -90,7 +83,7 @@ int func_ov020_02272cb8(Ov020View *view, int cardId, int arg2, int arg3, char *d
                         }
                         sprintf(name, data_ov020_0227f69c, frame + 1);
                         if (frame == 0 && (entry->flags & 2)) {
-                            strcat((unsigned char *)name, data_ov020_0227f6a4);
+                            strcat(name, data_ov020_0227f6a4);
                         }
                         result = 0;
                     }
@@ -102,7 +95,7 @@ int func_ov020_02272cb8(Ov020View *view, int cardId, int arg2, int arg3, char *d
                     }
                     sprintf(name, data_ov020_0227f69c, (count == 1) ? frame : frame + 1);
                     if (frame == 0 && (entry->flags & 2)) {
-                        strcat((unsigned char *)name, data_ov020_0227f6a4);
+                        strcat(name, data_ov020_0227f6a4);
                     }
                     result = 0;
                 }
@@ -154,7 +147,7 @@ int func_ov020_02272cb8(Ov020View *view, int cardId, int arg2, int arg3, char *d
                         }
                         sprintf(name, data_ov020_0227f6ac, frame + 1);
                         if (frame == 0 && (entry->flags & 2)) {
-                            strcat((unsigned char *)name, data_ov020_0227f6a4);
+                            strcat(name, data_ov020_0227f6a4);
                         }
                         result = 0;
                     }
@@ -166,7 +159,7 @@ int func_ov020_02272cb8(Ov020View *view, int cardId, int arg2, int arg3, char *d
                     }
                     sprintf(name, data_ov020_0227f6ac, (count == 1) ? frame : frame + 1);
                     if (frame == 0 && (entry->flags & 2)) {
-                        strcat((unsigned char *)name, data_ov020_0227f6a4);
+                        strcat(name, data_ov020_0227f6a4);
                     }
                     result = 0;
                 }

@@ -1,14 +1,5 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Ov020CardWord;
-
-extern Ov020CardWord *Ov020_GetCardWord(int player, int area, int index);
 
 void func_ov020_0222c098(int player, int area, int index, int action) {
     Ov020CardWord *playerEntry;

@@ -1,9 +1,7 @@
+#include "game/scene2d.h"
 #include "game/background_load.h"
 #include "game/save.h"
 
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
-#define REG_DB_BG1CNT (*(volatile u16 *)0x0400100a)
-#define REG_DB_BG1OFS (*(volatile u32 *)0x04001014)
 extern const char data_ov020_0227ee8c[];
 extern const char data_ov020_0227eea4[];
 extern void *func_02006d98(const char *path, int mode);

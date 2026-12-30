@@ -1,25 +1,10 @@
-typedef struct {
-    int unk0;
-    char pad4[0x18];
-} UnkStruct_020138e4;
-
-typedef struct {
-    char pad0[0x3c0];
-    UnkStruct_020138e4 unk3c0;
-    char pad3dc[0x482 - 0x3dc];
-    char unk482;
-    char pad483[0x494 - 0x483];
-    unsigned int unk494_0 : 18;
-    unsigned int unk494_18 : 1;
-    unsigned int unk494_19 : 13;
-} UnkStruct_02019a88;
-
-extern UnkStruct_02019a88 *func_02019a88(void);
+#include "game/main_shared.h"
+extern Main_02019a88 *func_02019a88(void);
 extern int func_ov000_021c3fa8(int arg0, int arg1);
 
 void func_02013484(void) {
-    UnkStruct_02019a88 *work = func_02019a88();
-    UnkStruct_020138e4 *event = &work->unk3c0;
+    Main_02019a88 *work = func_02019a88();
+    Main_020192dc *event = &work->unk3c0;
 
     switch (work->unk482) {
     case '4':

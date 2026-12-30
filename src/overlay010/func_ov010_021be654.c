@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov003_shared.h"
 #include "game/save.h"
 
@@ -21,7 +21,7 @@ typedef struct {
 extern char data_ov010_021bfc3c[];
 
 extern int func_02027984(u32 pack, int *out, int capacity);
-extern void *func_020274c8(const char *arg0);
+extern int func_020274c8(int cardId);
 extern u32 Card_GetId(int index);
 extern int Card_IsToken(int id);
 extern int func_ov003_021b8fb8(void *arg0);
@@ -50,7 +50,7 @@ int func_ov010_021be654(Struct_ov010_021bfc3c *self) {
             count = func_02027984(self->unk50[self->unk4C], cards, 60);
             owned = 0;
             for (j = 0; j < count; j++) {
-                if ((int)func_020274c8((const char *)cards[j])) {
+                if (func_020274c8(cards[j])) {
                     owned++;
                 }
             }
@@ -64,12 +64,12 @@ int func_ov010_021be654(Struct_ov010_021bfc3c *self) {
         id = Card_GetId(index + 1);
         if (!Card_IsToken(id)) {
             if (id == 0x17cc || id == 0x18aa || id == 0x18c5) {
-                if ((int)func_020274c8((const char *)id)) {
+                if (func_020274c8(id)) {
                     specialHave++;
                 }
                 specialTotal++;
             } else {
-                if ((int)func_020274c8((const char *)id)) {
+                if (func_020274c8(id)) {
                     have++;
                 }
                 total++;

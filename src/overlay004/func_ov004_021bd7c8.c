@@ -1,9 +1,8 @@
 #include "game/ov004_shared.h"
 #include "game/script_player.h"
 
-extern char data_02091c70[];
+extern const u32 data_02091c70[];
 
-extern Script *func_0201f130(void *entry);
 extern int func_ov004_021bd990(Ov004_021bd310 *self, int index);
 
 int func_ov004_021bd7c8(Ov004_021bd310 *self) {

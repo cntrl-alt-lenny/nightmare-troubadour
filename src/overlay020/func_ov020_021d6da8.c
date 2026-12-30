@@ -1,20 +1,11 @@
+#include "game/ov020_battle.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_saved_slots.h"
-
-typedef struct {
-    int player;
-    int other;
-    int direct;
-    int padC[4];
-    int slot;
-    int otherSlot;
-} Ov020Battle;
 
 /* A card location packed into one command argument. */
 #define MOVE_LOCATION(player, area, index) \
     (((player) & 1) | (((area) & 0x1f) << 1) | ((index) << 6))
 
-extern Ov020Battle gOv020_Battle;
 extern int Card_IsToken(int id);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int Ov020_CountActiveCards(int id);

@@ -4,7 +4,7 @@
 #include "game/ov020_queue.h"
 #include "game/ov020_queue_moves.h"
 
-int Ov020_ResolveEquipSelfFromGrave(Ov020Effect *effect) {
+int Ov020_ResolveEquipSelfFromGrave(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int packed;
     int targetPlayer, targetSlot, index;
 

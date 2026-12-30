@@ -3,7 +3,7 @@
 #include "game/ov020_events.h"
 #include "game/ov020_leave_field.h"
 
-int Ov020_ResolveBlastHeldByATribute(Ov020Effect *effect) {
+int Ov020_ResolveBlastHeldByATribute(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int mask;
 
     Ov020_BeginEventGroup();

@@ -5,12 +5,11 @@
 #include "game/types.h"
 #include "ov020_card_word.h"
 
-/* The older field names remain aliases for files that still use them. */
 typedef struct Ov020Slot {
     Ov020CardWord card;
     u32 serial;                     /* 0x04: counts up with every card placed */
-    union { int battlePosition; int value; }; /* 0x08 */
-    union { int faceUp; int active; }; /* 0x0c */
+    int battlePosition;             /* 0x08 */
+    int faceUp;                     /* 0x0c */
     u16 counter;                    /* 0x10 */
     u16 chain;                      /* 0x12: first entry in Ov020Duel.nodes */
     u32 flags;                      /* 0x14 */
@@ -28,7 +27,7 @@ typedef struct {
     int unk20;
     int unk24;
     int unk28;
-    union { int unk2c, result; };
+    int unk2c;
     int unk30[2];
     Ov020Slot slots[12];            /* 0x38 */
     Ov020CardWord hand[80];         /* 0x158 */

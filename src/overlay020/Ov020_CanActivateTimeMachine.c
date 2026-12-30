@@ -11,7 +11,7 @@ extern int Card_IsToon(int id);
 extern int Card_IsSpecialSummonOnly(int card);
 extern int Ov020_HasFaceUpToonWorld(int arg);
 
-int Ov020_CanActivateTimeMachine(Ov020Effect *effect) {
+int Ov020_CanActivateTimeMachine(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int count = 0;
     u32 i;
     u32 location;

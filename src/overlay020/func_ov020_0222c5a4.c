@@ -1,9 +1,8 @@
+#include "game/ov020_field_selection.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_turn_view.h"
 
-typedef int (*TargetFilter)(int player, int area, int index);
-
-void func_ov020_0222c5a4(TargetFilter filter) {
+void func_ov020_0222c5a4(Ov020AiFilter filter) {
     data_ov020_0228204c.selectionKind = 7;
     data_ov020_0228204c.filter = filter;
     data_ov020_0228204c.actionRunning = 0;

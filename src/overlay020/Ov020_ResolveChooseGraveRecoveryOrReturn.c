@@ -1,12 +1,13 @@
+#include "game/ov020_slot_effects.h"
+#include "game/ov020_prompt.h"
+#include "game/ov020_card_word.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_piles.h"
 
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_QueueMoveCopyGraveToDeck(int player, int copy, int flag);
 
-int Ov020_ResolveChooseGraveRecoveryOrReturn(Ov020Effect *effect) {
+int Ov020_ResolveChooseGraveRecoveryOrReturn(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player;
     Ov020CardWord *row;
 

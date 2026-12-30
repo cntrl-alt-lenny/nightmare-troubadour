@@ -5,7 +5,7 @@ extern void Ov020_RequestDiscard(s32 player, s32 count, s32 monstersOnly, s32 op
 extern void Ov020_RequestChooseOtherHandCard(int player, int effectId, int value);
 extern void Ov020_DiscardHandCard(int player, int handIndex, int opposing);
 
-int Ov020_ResolveDiscardFromChosenHand(Ov020Effect *effect) {
+int Ov020_ResolveDiscardFromChosenHand(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int target = effect->targets[0] & 1;
 
     if (effect->effectNegated) {

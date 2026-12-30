@@ -1,12 +1,12 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 
 extern int Ov020_FindInDeckByName(int player, int cardId);
 extern int func_ov020_021d46c0(int player, Ov020CardWord *card);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveSearchPolymerization(Ov020Effect *effect) {
+int Ov020_ResolveSearchPolymerization(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int index;
 
     switch (gOv020_Chain.resolveResult) {

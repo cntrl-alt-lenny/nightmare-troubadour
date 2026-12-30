@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_slot_effects.h"
@@ -9,7 +10,7 @@
 void Ov020_ListCardsForFoolishBurial(int player, int unusedCard, int unusedFilter) {
     int side = player & 1;
     unsigned int index = 0;
-    if (DUEL.players[side].deckCount > index) {
+    if (gOv020_Duel_DeckCount[side].value > index) {
         Ov020CardWord *card = DUEL.players[side].deck;
         Ov020Player *state = &DUEL.players[side];
         do {

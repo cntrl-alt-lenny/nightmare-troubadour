@@ -1,6 +1,7 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov000_shared.h"
 
+/* Pointer addition reverses the operands of the tile address calculation. */
 extern void *Layer_GetTiles(int layer);
 
 void func_ov000_021c0edc(void) {

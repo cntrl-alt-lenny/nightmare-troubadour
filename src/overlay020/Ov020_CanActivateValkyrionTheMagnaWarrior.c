@@ -4,7 +4,7 @@
 #include "game/ov020_field_counts.h"
 #include "game/ov020_summon_rules.h"
 
-int Ov020_CanActivateValkyrionTheMagnaWarrior(Ov020Effect *effect) {
+int Ov020_CanActivateValkyrionTheMagnaWarrior(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int actingPlayer = effect->player ^ effect->swapPlayer;
 
     if (Ov020_CanTribute(actingPlayer, effect->player, effect->slot) == 0) {

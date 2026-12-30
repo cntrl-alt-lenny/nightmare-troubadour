@@ -1,12 +1,12 @@
 #include "game/background_load.h"
 #include "game/main_shared.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov000_shared.h"
+#include <nnsys/fnd_heap.h>
+#include "game/scene2d.h"
 
 typedef enum { BACK_TILES = 2, FRONT_TILES = 5 } BackgroundTiles;
 
-#define REG_DB_BG0CNT (*(volatile u16 *)0x4001008)
-#define REG_DB_BG1CNT (*(volatile u16 *)0x400100a)
 extern void Copy32(const void *src, void *dst, unsigned int size);
 extern void func_ov000_021bfb84(void);
 extern void func_ov000_021c1cd8(int picture, int variant, int partOfDay, int effect, char *path);
@@ -15,7 +15,6 @@ extern void *Layer_GetTiles(int layer);
 extern void *func_02006d98(const char *name, int align);
 extern void Ov000_ShowPlanes(int screen, int planes);
 extern void Ov000_HidePlanes(int screen, int planes);
-extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
 extern void func_02007564(void *block, int group);
 
 void func_ov000_021beab4(int picture, int variant, int partOfDay) {

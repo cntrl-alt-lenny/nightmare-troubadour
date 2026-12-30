@@ -1,17 +1,8 @@
+#include "game/scene2d.h"
+#include "game/ov020_board.h"
 #include "game/ov020_status.h"
-typedef unsigned int u32;
 
 typedef struct Script Script;
-typedef struct SoundEntry SoundEntry;
-
-typedef struct {
-    int x, y, z;
-} Ov020EffectPoint;
-
-typedef struct {
-    Script *script;
-    int effectId;
-} Ov020SpriteEffect;
 
 typedef struct {
     char pad0[0xbbc];
@@ -24,12 +15,8 @@ typedef struct {
     int recovery;
 } Ov020Animation;
 
-extern Ov020SpriteEffect data_ov020_02284280[16];
-
-extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *start, Ov020EffectPoint *end);
 extern void *Script_FindObject(Script *script, int type, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 
 static inline int contains(Ov020SpriteEffect *p, int id) {
     int i;
@@ -55,14 +42,14 @@ int func_ov020_0226fa8c(Ov020Animation *self) {
         if (self->timer < 45) {
             break;
         }
-        object = Script_FindObject(func_ov020_022761e8(data_ov020_02284280,0x18, self->argument, 0, 0), 6, 0);
+        object = Script_FindObject(func_ov020_022761e8(data_ov020_02284280.slots,0x18, self->argument, 0, 0), 6, 0);
         ScriptObject_SetValue(object, 13, self->argument);
         self->step = 2;
         self->timer = 0;
         break;
     }
     case 2: {
-        Ov020SpriteEffect *array = data_ov020_02284280;
+        Ov020SpriteEffect *array = data_ov020_02284280.slots;
 
         if (self->argument == 5) {
             if (self->timer == 9 || self->timer == 24 || self->timer == 39 || self->timer == 54 ||

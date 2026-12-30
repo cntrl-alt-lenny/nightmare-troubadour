@@ -1,11 +1,11 @@
+#include "game/ov020_piles.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 
 extern int Ov020_ResolveNegateAndDestroyEffect(Ov020Effect *effect, Ov020Effect *previous);
 extern void Ov020_QueueSetHandOpen(int player, int open);
-extern void func_ov020_021d4d9c(int player, void *card, int a);
-extern void func_ov020_021dbd6c(int player, int cardId, int all, int opposing);
+extern void func_ov020_021d4d9c(int player, Ov020CardWord *card, int a);
 extern void Ov020_RequestShowOtherDeck(int player);
 
 int Ov020_ResolveSpellVanishing(Ov020Effect *effect, Ov020Effect *previous) {

@@ -1,10 +1,10 @@
 #include "game/ov020_shared.h"
 #include "game/ov020_status.h"
 
-extern void func_ov020_0226acb4(Ov020_0226a7bc *menu, int button, int action);
+extern void func_ov020_0226acb4(Ov020_022834ac *menu, int button, int action);
 extern void Ov020_SetCardTextView(int view);
 
-void func_ov020_0226a7bc(Ov020_0226a7bc *menu, int index) {
+void func_ov020_0226a7bc(Ov020_022834ac *menu, int index) {
     int i;
     int delay;
 
@@ -15,7 +15,7 @@ void func_ov020_0226a7bc(Ov020_0226a7bc *menu, int index) {
         func_ov020_0226acb4(menu, index, menu->unk40[index]);
         menu->unk54[index] = 4;
     }
-    menu->unk68 = index;
+    menu->current = index;
     if (index != 0) {
         if (data_ov020_02282ac8.unkA4 != 0) {
             Ov020_SetCardTextView(0);
@@ -27,7 +27,7 @@ void func_ov020_0226a7bc(Ov020_0226a7bc *menu, int index) {
         }
     }
     data_ov020_02282ac8.unkA8 = 0;
-    menu->unk70 = 7;
+    menu->timer = 7;
     delay = data_ov020_02282ac8.unkAC;
     if (delay < 8) {
         delay = 8;

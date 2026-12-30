@@ -1,15 +1,15 @@
+#include "game/ov020_slot_effects.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_turn_view.h"
 
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
 extern int func_ov020_02235e90(int player);
 extern int func_ov020_02235e28(int player);
 extern int func_ov020_021c2248(int player, int slot, int mode);
 extern int Ov020_CanAttackMonster(int player, int slot, int other, int otherSlot, int arg4);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern int Ov020_RunBattleStep(int player);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 

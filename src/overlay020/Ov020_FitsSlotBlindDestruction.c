@@ -8,7 +8,7 @@ int Ov020_FitsSlotBlindDestruction(Ov020Effect *self, int player, int idx) {
         return 0;
     if (Ov020_GetSlot(player, idx)->card.id == 0)
         return 0;
-    if (Ov020_GetSlot(player, idx)->active == 0)
+    if (Ov020_GetSlot(player, idx)->faceUp == 0)
         return 0;
     if (self->targets[0] != 0) {
         n = func_ov020_021c6c60(player, idx);

@@ -1,15 +1,16 @@
+#include "game/ov020_core.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 
 extern int Ov020_AiFindPreferredTribute(int player, int forSummon);
 extern void Ov020_AiGetHighestAttackAndDefense(int player, int *attack, int *defence, int faceUpOnly);
 extern int Card_IsMonster(int id);
-extern int func_ov020_02246d1c(int player, int flag, u16 id);
+extern int func_ov020_02246d1c(int player, int level, int cardId);
 extern int func_ov020_0223cbec(int player, int copy);
 extern int func_ov020_022467ac(int player, int copy);
 extern int func_ov020_02246904(int player, int id, int mode, int chosen, u16 *tributes);
 extern int func_ov020_022475bc(int player, int cardId, int faceUp, int arg3);
-extern void func_ov020_02248bb8(int player, int id, int tributeCount, u16 *tributes, int *stats);
+extern void func_ov020_02248bb8(int player, int id, int tributeCount, u16 *tributes, Ov020CardStats *stats);
 extern int func_ov020_02247f4c(int player, int attack, int defense);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int func_ov020_021ca054(int player);
@@ -28,7 +29,7 @@ int func_ov020_02248414(int player, int *setMonster) {
     int ownAttack;
     int ownDefence;
     u16 tributes[3];
-    int stats[6];
+    Ov020CardStats stats;
     int ownBest;
     int hasPreferredTribute;
     int selected = -1;
@@ -54,7 +55,7 @@ int func_ov020_02248414(int player, int *setMonster) {
             if (Card_IsMonster(id) == 0) {
                 continue;
             }
-            if (func_ov020_02246d1c(player, 2, id) != 0) {
+            if (func_ov020_02246d1c(player, 2, (u16)id) != 0) {
                 continue;
             }
             summonMask = func_ov020_0223cbec(player, gOv020_Duel.players[player & 1].hand[i].player +
@@ -77,11 +78,11 @@ int func_ov020_02248414(int player, int *setMonster) {
                 continue;
             }
             position = func_ov020_022475bc(player, id, 0, 0);
-            func_ov020_02248bb8(player, id, tributeCount, tributes, stats);
+            func_ov020_02248bb8(player, id, tributeCount, tributes, &stats);
             if (position == -1) {
-                position = func_ov020_02247f4c(player, stats[4], stats[5]);
+                position = func_ov020_02247f4c(player, stats.attack, stats.defense);
                 if (position == -1) {
-                    position = stats[4] <= stats[5];
+                    position = stats.attack <= stats.defense;
                 }
             }
             position = position == 0;
@@ -91,7 +92,7 @@ int func_ov020_02248414(int player, int *setMonster) {
             if (summonMask == 0x40 && position != 0) {
                 continue;
             }
-            power = stats[4] > stats[5] ? stats[4] : stats[5];
+            power = stats.attack > stats.defense ? stats.attack : stats.defense;
             if (hasPreferredTribute != 0 && tributeCount != 0) {
                 selected = i;
                 *setMonster = position == 0;
@@ -195,7 +196,7 @@ int func_ov020_02248414(int player, int *setMonster) {
                         gOv020_Duel.players[player & 1].hand[i].index * 2) > 4) {
                     continue;
                 }
-                if (func_ov020_02246d1c(player, priority, card) != 0) {
+                if (func_ov020_02246d1c(player, priority, (u16)card) != 0) {
                     continue;
                 }
                 summonMask = func_ov020_0223cbec(player, gOv020_Duel.players[player & 1].hand[i].player +

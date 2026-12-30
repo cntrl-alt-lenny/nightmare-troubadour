@@ -4,7 +4,7 @@
 #include "game/ov020_choose_targets.h"
 #include "game/ov020_piles.h"
 
-int Ov020_ResolveCliffTheTrapRemover(Ov020Effect *effect) {
+int Ov020_ResolveCliffTheTrapRemover(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (effect->targets[2]) {
     case 1:
         Ov020_TryDestroyFirstTarget(effect);

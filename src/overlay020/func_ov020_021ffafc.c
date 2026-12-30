@@ -1,3 +1,4 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_types.h"
@@ -8,17 +9,15 @@ extern void Ov020_QueueGainLifePoints(int side, int amount);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountListableCards(int player, int card, int filter);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_BeginEventGroup(void);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern int Ov020_AskYesNo(const char *text);
 extern int Ov020_FindInDeckByName(int player, int cardId);
 extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
 extern void Ov020_QueueDeckShuffle(int player);
 extern void Ov020_EndEventGroup(void);
 
-int func_ov020_021ffafc(Ov020Effect *effect) {
+int func_ov020_021ffafc(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     char text[0x100];
 
     if (effect->effectNegated) {
@@ -66,7 +65,7 @@ int func_ov020_021ffafc(Ov020Effect *effect) {
             Ov020_FormatText(text, 0x34, Card_GetName(effect->id));
             break;
         }
-        Ov020_AskYesNo(text);
+        Ov020_AskYesNo(Ov020_TextMessage(text));
         return gOv020_Chain.resolveResult - 1;
     case 0x1a:
     case 0x7e:

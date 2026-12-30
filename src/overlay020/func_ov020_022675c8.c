@@ -1,8 +1,9 @@
+#include "game/ov020_markers.h"
 #include "game/save.h"
 
 extern void Touch_GetStartPoint(int *x, int *y);
 
-int func_ov020_022675c8(int unused) {
+int func_ov020_022675c8(Ov020BoardMarkers *unused) {
     int x;
     int y;
 

@@ -7,7 +7,7 @@ extern void Ov020_QueueSetHandOpen(int player, int open);
 extern int Card_IsMonster(int id);
 extern void func_ov020_021d4d9c(int player, Ov020CardWord *card, int a);
 
-int Ov020_ResolveRoyalTribute(Ov020Effect *effect) {
+int Ov020_ResolveRoyalTribute(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         Ov020_QueueSetHandOpen(effect->player, 1);

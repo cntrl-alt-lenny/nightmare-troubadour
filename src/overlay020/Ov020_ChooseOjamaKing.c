@@ -1,3 +1,5 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
@@ -5,14 +7,10 @@
 typedef int (*Ov020SlotTest)(Ov020Effect *effect, int player, int slot);
 
 extern int Ov020_CountSlotsWhere(Ov020Effect *effect, Ov020SlotTest test);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0224e1c8(int player, int id, Ov020SlotTest test);
-extern void func_ov020_0222c508(Ov020SlotTest test);
-extern void func_ov020_0222c53c(Ov020SlotTest test);
 extern void func_ov020_021d45ec(int player, int area);
 extern int Ov020_FitsUnusedOpponentMonsterZone(Ov020Effect *effect, int player, int slot);
 
-int Ov020_ChooseOjamaKing(Ov020Effect *effect) {
+int Ov020_ChooseOjamaKing(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player, slot;
 
     switch (gOv020_Chain.choiceState) {

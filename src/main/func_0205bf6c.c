@@ -1,3 +1,13 @@
+/*
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunSoft, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ *
+ * Adapted from fdlibm s_scalbn.c to match the game.
+ */
 extern int func_0205eefc(double a, double b);
 extern double func_0205df84(double a, double b);
 extern double func_0205da60(double a, double b);

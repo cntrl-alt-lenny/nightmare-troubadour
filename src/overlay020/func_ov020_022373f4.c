@@ -1,7 +1,7 @@
+#include "game/ov020_slot_stats.h"
 #include "game/ov020_player.h"
 #include "game/ov020_turn_view.h"
 
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 extern int func_ov020_021c9e3c(int player);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern void func_ov020_021ddc08(int player, u16 a, int b);

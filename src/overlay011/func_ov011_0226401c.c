@@ -1,19 +1,16 @@
 #include "game/ov000_object.h"
 #include "game/ov011_shared.h"
+#include "game/object3d.h"
+#include "game/ov000_shared.h"
 
 extern char *Card_GetName(int id);
 extern Ov000Texture *func_ov000_021ba398(int a, int b, int index, const char *text, int d, int e, int f);
 extern int func_ov000_021b92ac(Ov000Texture *texture);
 extern Ov000Texture *func_ov000_021ba390(Ov000Object *model);
 extern void func_ov000_021ba008(Ov000Object *model, Ov000Texture *res);
-extern int func_ov000_021b90cc(Ov000Texture *texture);
 extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int z, int w);
-/* The sources of the next three declare no parameters, but the registers
-   are set here and handed on. */
 extern void func_ov000_021bb5c0(Ov000Object *model, int x, int y);
-extern void func_ov000_021bb5d8(Ov000Object *model, int value);
-extern void func_ov000_021bb6b4(Ov000Object *model, int value);
-extern void func_0203abf4(void *obj, int value);
+extern void func_0203abf4(Model *model, int value);
 
 int func_ov011_0226401c(Ov011Row *obj, int step)
 {

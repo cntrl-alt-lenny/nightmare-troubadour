@@ -5,7 +5,7 @@
 #include "game/ov020_summon.h"
 #include "game/ov020_summon_rules.h"
 
-int Ov020_ResolveReviveStoredCopy(Ov020Effect *effect) {
+int Ov020_ResolveReviveStoredCopy(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (Ov020_CanSpecialSummon(effect->player) == 0) {
         return 0;
     }

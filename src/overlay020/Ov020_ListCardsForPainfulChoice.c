@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_slot_effects.h"
 #include "game/ov020_areas.h"
@@ -33,7 +34,7 @@ void Ov020_ListCardsForPainfulChoice(int player, int unusedEffectId, int filter)
         Ov020Player *owner;
         u32 i = 0;
 
-        if (DUEL.players[player & 1].deckCount > i) {
+        if (gOv020_Duel_DeckCount[player & 1].value > i) {
             /* The offset is spelled out to keep the original's registers. */
             owner = (Ov020Player *)((char *)&DUEL + (int)sizeof(Ov020Player) * (player & 1));
             card = owner->deck;

@@ -21,7 +21,7 @@ typedef struct {
     u8 data[4];
 } NodeData;
 
-void func_0203c7a0(void *result) {
+void func_0203c7a0(G3dJointResult *result) {
     Dict *dict = gG3dRenderState->nodeDictionary;
     DictEntries *entries = (DictEntries *)((u8 *)dict + dict->entriesOffset);
     NodeData *node = (NodeData *)((u8 *)dict + *(u32 *)&entries->data[entries->entrySize * gG3dRenderState->pc[1]]);

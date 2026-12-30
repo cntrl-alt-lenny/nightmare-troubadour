@@ -1,3 +1,4 @@
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 
 typedef struct UnkCard UnkCard;
@@ -7,10 +8,9 @@ extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_FindInGrave(int player, int idx);
 extern void Ov020_BeginEventGroup(void);
 extern void *Ov020_GetCardWordByCopy(int copy);
-extern void Ov020_StartSpecialSummonAskPosition(int player, UnkCard *card, int arg2, u32 arg3);
 extern void Ov020_EndEventGroup(void);
 
-int Ov020_ResolveReviveCompleteMaterialGroup(Ov020Effect *effect) {
+int Ov020_ResolveReviveCompleteMaterialGroup(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
 
     switch (gOv020_Chain.resolveResult) {

@@ -1,27 +1,20 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_request_values.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-} Ov020EffectView;
-
 extern void Ov020_RequestRandomHandIndexOrRemoval(int player, int value);
 extern void Ov020_RequestCardPrompt(int player, int effectId);
-extern const char *func_ov020_021ed0c0(int id, int index);
+extern int func_ov020_021ed0c0(int id, int index);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern void Ov020_ShowPrompt(int player, const char *text);
 extern void Ov020_QueueShowHandCard(int player, int copy);
 extern int Card_IsMonster(int id);
 extern u32 Card_GetType(int id);
 extern int Ov020_ReturnSlotToHand(Ov020Effect *effect, int player, int slot);
 
-int Ov020_ResolveOrdealOfATraveler(Ov020EffectView *effect) {
+int Ov020_ResolveOrdealOfATraveler(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     char text[0x100];
 
     switch (gOv020_Chain.resolveResult) {
@@ -36,8 +29,8 @@ int Ov020_ResolveOrdealOfATraveler(Ov020EffectView *effect) {
         Ov020_RequestCardPrompt(1 - effect->player, effect->id);
         return 0x7e;
     case 0x7e:
-        Ov020_FormatText(text, 0x108, func_ov020_021ed0c0(effect->id, data_ov020_02282a4c.replyValues[0]));
-        Ov020_ShowPrompt(effect->player, text);
+        Ov020_FormatText(text, 0x108, (const char *)func_ov020_021ed0c0(effect->id, data_ov020_02282a4c.replyValues[0]));
+        Ov020_ShowPrompt(effect->player, Ov020_TextMessage(text));
         return 0x7d;
     case 0x7d: {
         int id;
@@ -60,7 +53,7 @@ int Ov020_ResolveOrdealOfATraveler(Ov020EffectView *effect) {
             break;
         }
         if (!matches) {
-            Ov020_ReturnSlotToHand((Ov020Effect *)effect, gOv020_Battle.player, gOv020_Battle.slot);
+            Ov020_ReturnSlotToHand(effect, gOv020_Battle.player, gOv020_Battle.slot);
         }
         return 0;
     }

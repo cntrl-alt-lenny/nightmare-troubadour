@@ -1,12 +1,12 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
 extern int Ov020_CanActivateRedirectAttackOrEffect(Ov020Effect *effect, Ov020Effect *previous);
-extern int Ov020_AskYesNo(int text);
 extern int Ov020_ChooseReplacementEffectTarget(Ov020Effect *effect, Ov020Effect *previous);
-extern int func_ov020_0221a18c(Ov020Effect *effect, Ov020Effect *previous);
+extern int func_ov020_0221a18c(Ov020Effect *effect, Ov020Effect *unused);
 
 int Ov020_ChooseShift(Ov020Effect *effect, Ov020Effect *previous) {
     int canRedirectEffect;

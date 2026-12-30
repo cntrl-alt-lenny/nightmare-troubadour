@@ -8,7 +8,7 @@ extern int Ov020_CountActiveCards(int id);
 extern int Card_IsToken(int id);
 extern u32 Card_GetType(int id);
 
-int Ov020_CanActivateManticoreOfDarkness(Ov020Effect *effect) {
+int Ov020_CanActivateManticoreOfDarkness(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int i;
     int id;
 

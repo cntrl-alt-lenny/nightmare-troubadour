@@ -12,23 +12,23 @@ void TP_GetCalibratedPoint(TouchSample *result, const TouchSample *raw) {
         result->touch = raw->touch;
         result->validity = raw->validity;
         if (raw->touch == 0) {
-            result->x = 0;
-            result->y = 0;
+            result->pixelX = 0;
+            result->pixelY = 0;
             return;
         }
-        result->x = (((long long)((unsigned short)raw->x * 4) - calibration->x.origin) *
+        result->pixelX = (((long long)(raw->x * 4) - calibration->x.origin) *
                      calibration->x.scale) >> 22;
-        if (result->x < 0) {
-            result->x = 0;
-        } else if (result->x > 255) {
-            result->x = 255;
+        if (result->pixelX < 0) {
+            result->pixelX = 0;
+        } else if (result->pixelX > 255) {
+            result->pixelX = 255;
         }
-        result->y = (((long long)((unsigned short)raw->y * 4) - calibration->y.origin) *
+        result->pixelY = (((long long)(raw->y * 4) - calibration->y.origin) *
                      calibration->y.scale) >> 22;
-        if (result->y < 0) {
-            result->y = 0;
-        } else if (result->y > 191) {
-            result->y = 191;
+        if (result->pixelY < 0) {
+            result->pixelY = 0;
+        } else if (result->pixelY > 191) {
+            result->pixelY = 191;
         }
     }
 }

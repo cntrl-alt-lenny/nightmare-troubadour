@@ -2,7 +2,7 @@
 #include "game/ov020_player.h"
 #include "game/ov020_turn_view.h"
 
-int func_ov020_021f315c(Ov020Effect *effect) {
+int func_ov020_021f315c(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (effect->player != data_ov020_0228204c.turnPlayer) {
         return 0;
     }

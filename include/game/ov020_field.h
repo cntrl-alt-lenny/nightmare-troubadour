@@ -20,7 +20,7 @@ enum {
 #define EFFECT_ACTIVE(face, flags) \
     (((face) & ~(((flags) >> 5) & 1)) & ~(((flags) >> 1) & 1))
 
-int Ov020_HasChosenSlot(Ov020Effect *effect, u32 player, u32 slot);
+int Ov020_HasChosenSlot(Ov020Effect *effect, int player, int slot);
 int Ov020_IsSpellTrapSetBlocked(int cardId);
 
 #endif /* GAME_OV020_FIELD_H_ */

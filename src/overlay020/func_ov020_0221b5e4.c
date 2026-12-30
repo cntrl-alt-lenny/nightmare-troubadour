@@ -5,7 +5,7 @@ extern int data_ov020_02276770[];
 extern int Ov020_FindLastInGraveByName(int player, int card);
 extern void Ov020_QueueShowTargetCopy(int player, int area, int value);
 
-int func_ov020_0221b5e4(Ov020Effect *effect) {
+int func_ov020_0221b5e4(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
 
     for (i = 0; i < 3; i++) {

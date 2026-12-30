@@ -1,32 +1,10 @@
+#include "game/sound_entry.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct SoundLoad {
-    char pad0[0x5a];
-    signed char unk5a;
-} SoundLoad;
-
-typedef struct SoundEntry {
-    SoundLoad *unk0;
-    char pad4[0x30];
-    u32 unk34;
-    char pad38[0x14];
-    u16 unk4c;
-    signed char unk4e;
-    char pad4f[4];
-    signed char unk53;
-    char pad54[4];
-} SoundEntry;
-
-typedef struct SoundDef {
-    u8 unk0;
-    char pad1[7];
-} SoundDef;
-
-extern SoundDef *data_021ab734;
 extern SoundEntry data_021ab9a4[16];
-extern void func_0202e5a4(void *p, int a);
+extern void func_0202e5a4(SoundEntry *p, int a);
 
 int func_0202dfbc(u32 id) {
     int i;
@@ -37,7 +15,7 @@ int func_0202dfbc(u32 id) {
     SoundEntry *other;
     int order;
     u32 entryId;
-    SoundDef *def;
+    Unk021ab734 *def;
 
     if (((id >> 20) & 0xf) != 3) {
         return 0;
@@ -51,7 +29,7 @@ int func_0202dfbc(u32 id) {
         if (entry->unk4e < 0) {
             continue;
         }
-        entryId = entry->unk34;
+        entryId = entry->id;
         def = &data_021ab734[entryId & 0xffff];
         order = entry->unk53;
         if (order < 0 || order >= limit) {
@@ -74,10 +52,10 @@ int func_0202dfbc(u32 id) {
         if (other == 0) {
             return 0;
         }
-        id = other->unk34;
+        id = other->id;
         entry = data_021ab9a4;
         for (i = 0; i < 16; i++, entry++) {
-            if (entry->unk4e >= 0 && entry->unk34 == id) {
+            if (entry->unk4e >= 0 && entry->id == id) {
                 func_0202e5a4(entry, 0);
             }
         }

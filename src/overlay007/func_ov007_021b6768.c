@@ -1,5 +1,6 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/save.h"
+#include "game/ov007_shared.h"
 
 typedef struct TextState TextState;
 

@@ -7,7 +7,7 @@ extern int Ov020_QueueEffectDraw(int player, int count);
 extern void Ov020_RequestChooseHandCard(int player, int id);
 extern void Ov020_QueueMoveCopyHandToDeck(int player, int handIndex, int unk);
 
-int func_ov020_02215980(Ov020Effect *effect) {
+int func_ov020_02215980(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         Ov020_QueueEffectDraw(effect->player, Ov020_CountInGraveByExactId(effect->player, effect->id) + 1);

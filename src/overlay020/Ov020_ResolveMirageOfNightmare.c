@@ -7,7 +7,7 @@
 extern int Ov020_QueueEffectDraw(int player, int count);
 extern void Ov020_RequestRandomDiscard(int player, int opposingEffect, int count);
 
-int Ov020_ResolveMirageOfNightmare(Ov020Effect *effect) {
+int Ov020_ResolveMirageOfNightmare(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }

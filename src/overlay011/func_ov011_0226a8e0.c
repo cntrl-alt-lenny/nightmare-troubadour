@@ -1,16 +1,7 @@
 #include "game/ov011_shared.h"
-
-typedef struct {
-    u32 unk0_0 : 4;
-    u32 unk0_4 : 3;
-    u32 unk0_7 : 16;
-    u32 unk0_23 : 9;
-    u8 unk4[4];
-    int unk8;
-} Entry;
+#include "game/ov000_shared.h"
 
 extern u32 func_ov011_02263070(void);
-extern Entry *func_ov000_021be924(int index);
 extern u32 func_ov000_021bd090(void);
 extern void func_ov000_021bce5c(u32 value);
 extern void func_ov000_021bcfdc(int id, int arg1, int arg2, int arg3);
@@ -20,7 +11,7 @@ extern void func_ov000_021bb868(int index);
 void func_ov011_0226a8e0(void) {
     Ov011_0227b6c8 *ptr = &data_ov011_0227b6c8;
     int index;
-    Entry *entry;
+    Ov000_021be924 *entry;
     u32 value;
     int i;
 

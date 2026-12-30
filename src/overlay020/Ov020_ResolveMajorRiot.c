@@ -4,17 +4,6 @@
 #include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-    u16 unk4_0 : 2;
-    u16 effectNegated : 1;
-    u16 unk4_3 : 13;
-    u16 unk6;
-    u16 targets[5];
-} Ov020EffectView;
-
 extern int Ov020_ReturnSlotsToHand(Ov020Effect *effect, int mask);
 extern int Card_IsMonster(int id);
 extern int Card_IsToken(int id);
@@ -32,7 +21,7 @@ extern void Ov020_RequestCardPromptWithValue(int player, int effectId, int value
 extern void func_ov020_021d4470(int player, u32 mask);
 extern void Ov020_EndEventGroup(void);
 
-int Ov020_ResolveMajorRiot(Ov020EffectView *effect) {
+int Ov020_ResolveMajorRiot(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player = data_ov020_0228204c.turnPlayer ^ gOv020_Chain.targetIndex;
     int i, j, mask, id;
     u32 handIndex;
@@ -44,7 +33,7 @@ int Ov020_ResolveMajorRiot(Ov020EffectView *effect) {
         }
         effect->targets[0] = effect->targets[1] = 0;
         effect->targets[2] = effect->targets[3] = 0;
-        mask = Ov020_ReturnSlotsToHand((Ov020Effect *)effect, 0x1f001f);
+        mask = Ov020_ReturnSlotsToHand(effect, 0x1f001f);
         for (i = 0; i < 2; i++) {
             for (j = 0; j < 5; j++) {
                 if (mask & (1 << (j + i * 16))) {

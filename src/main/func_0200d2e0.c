@@ -1,25 +1,6 @@
+#include "game/object3d.h"
 #include <nnsys/fnd_heap.h>
 #include "game/main_shared.h"
-
-typedef struct ModelPalette {
-    void *colours;
-    u32 size;
-    u32 address;
-} ModelPalette;
-
-typedef struct Object3d {
-    char pad0[0x18];
-    ModelPalette *palettes;
-    char pad1c[0x64];
-    u32 unk80_0 : 26;
-    u32 paletteMovePending : 1;
-    u32 paletteAdjusted : 1;
-    u32 unk80_28 : 4;
-    char pad84[0xcd8];
-    void *paletteBackup;
-    int adjustedPalette;
-    struct Object3d *parent;
-} Object3d;
 
 extern void func_02007564(void *block, int group);
 extern void Copy32(const void *src, void *dst, unsigned int size);
@@ -38,7 +19,7 @@ int func_0200d2e0(Object3d *object, int index, int amount) {
     if (object->parent != 0) {
         return 0;
     }
-    palette = &object->palettes[index];
+    palette = &object->model.palettes[index];
     if (object->paletteBackup == 0) {
         void *backup = NNS_FndAllocFromExpHeapEx(data_02096f64.unk2c, palette->size, 0x20);
 

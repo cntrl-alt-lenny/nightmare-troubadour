@@ -13,7 +13,7 @@ void Ov020_RequestChooseHandCard(int player, int effectId);
 void Ov020_RequestChooseOtherHandCard(int player, int effectId, int reveal);
 void Ov020_RequestCoinToss(int player, int slot, int count, int prediction);
 void Ov020_RequestDDDesignatorHandChoice(int player, int effectId, int declaredId);
-void Ov020_RequestDamageStep(u32 markAttackUsed);
+void Ov020_RequestDamageStep(int value);
 void Ov020_RequestDieRoll(int player, int slot);
 void Ov020_RequestDiscard(s32 player, s32 count, s32 monstersOnly, s32 opposingEffect);
 void Ov020_RequestDiscardAsCost(int player, int count, int monstersOnly, int spellsOnly);

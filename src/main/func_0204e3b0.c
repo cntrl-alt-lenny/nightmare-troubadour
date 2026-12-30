@@ -1,22 +1,12 @@
-typedef struct {
-    char pad0[0x10];
-    unsigned int flags;
-} Archive;
-
-typedef struct {
-    char pad0[8];
-    Archive *archive;
-    unsigned int flags;
-} File;
-
+#include "game/file_system.h"
 extern int OS_DisableIrq(void);
 extern int OS_RestoreIrq(int state);
 
-static inline int isBusy(const File *file) {
+static inline int isBusy(const FsFile *file) {
     return (file->flags & 1) ? 1u : 0u;
 }
 
-void func_0204e3b0(File *file) {
+void func_0204e3b0(FsFile *file) {
     int state = OS_DisableIrq();
 
     if (isBusy(file)) {

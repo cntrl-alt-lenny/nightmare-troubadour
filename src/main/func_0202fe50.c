@@ -1,5 +1,4 @@
-extern int func_0202fe60(int a, int b, int c);
-
-int func_0202fe50(int a, int b) {
-    return func_0202fe60(a, b, 0);
+#include "game/sound_load.h"
+SoundLoadRequest *func_0202fe50(unsigned int soundId, int flags) {
+    return func_0202fe60(soundId, flags, 0);
 }

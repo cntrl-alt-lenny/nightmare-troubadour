@@ -1,9 +1,5 @@
-#include "game/memory_clear.h"
-
-typedef struct {
-    const void *unk0;
-    char pad4[0xcc];
-} ScriptBackground;
+#include "game/script_objects.h"
+#include <nitro/mi.h>
 
 extern ScriptBackground data_0219beb4[8];
 
@@ -13,7 +9,7 @@ ScriptBackground *func_02024bb0(const void *value) {
     int i;
 
     for (i = 0; i < 8; i++) {
-        if (pool[i].unk0 == 0) {
+        if (pool[i].state.commands == 0) {
             break;
         }
     }
@@ -22,6 +18,6 @@ ScriptBackground *func_02024bb0(const void *value) {
     }
     slot = &pool[i];
     MI_CpuClear32(slot, sizeof(ScriptBackground));
-    pool[i].unk0 = value;
+    pool[i].state.commands = value;
     return slot;
 }

@@ -1,7 +1,5 @@
 #include "game/ov015_shared.h"
-
-#define REG_DB_BG1OFS (*(volatile u32 *)0x04001014)
-#define REG_DB_BG2OFS (*(volatile u32 *)0x04001018)
+#include "game/scene2d.h"
 
 extern void func_ov015_02265d2c(void);
 

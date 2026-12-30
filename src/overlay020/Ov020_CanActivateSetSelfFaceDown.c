@@ -3,7 +3,7 @@
 extern int Ov020_CountActiveCards(int id);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 
-int Ov020_CanActivateSetSelfFaceDown(Ov020Effect *effect) {
+int Ov020_CanActivateSetSelfFaceDown(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (Ov020_CountActiveCards(0x135d) != 0) {
         return 0;
     }

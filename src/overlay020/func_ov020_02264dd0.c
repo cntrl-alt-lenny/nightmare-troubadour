@@ -1,27 +1,10 @@
+#include "game/ov020_banner.h"
+#include "game/scene2d.h"
 #include "game/ov020_status.h"
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-} Ov020Banner;
 
 struct Mtx22 {
     int m[4];
 };
-
-struct SoundEntry;
-
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
-#define REG_BG3CNT (*(volatile u16 *)0x0400000e)
-#define REG_BG2OFS (*(volatile u32 *)0x04000018)
-#define REG_BG3OFS (*(volatile u32 *)0x0400001c)
-#define REG_BLDCNT (*(volatile u16 *)0x04000050)
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
-#define REG_DB_BG2CNT (*(volatile u16 *)0x0400100c)
-#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
 
 #define PLANE_BG2 4
 #define PLANE_BG3 8
@@ -33,14 +16,13 @@ extern u32 data_ov020_02282b5c[];
 extern u32 data_ov020_02282b4c[];
 
 extern void func_020420c8(int *matrix, int x, int y);
-extern void G2x_SetBGyAffine_(void *reg, const struct Mtx22 *mtx, int centerX, int centerY, int scrollX, int scrollY);
-extern void G2x_SetPlaneBrightness(volatile u16 *reg, int planes, int brightness);
+extern void G2x_SetBGyAffine_(volatile unsigned int *reg, const struct Mtx22 *mtx, int centerX, int centerY,
+                       s32 scrollX, s32 scrollY);
 extern void G2x_SetBlendAlpha_(volatile unsigned short *reg, int planes1, int planes2, int weight1, int weight2);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern void func_ov020_0226e934(Ov020DuelStatus *arg0, int arg1);
 
 #define SET_LAYER(reg, y) G2x_SetBGyAffine_((reg), &matrix, 0x80, 0x18, 0, (y))
-#define SET_OFFSET(reg, y) ((reg) = ((y) << 16) & 0x1ff0000)
+#define SET_OFFSET(reg, y) ((reg) = ((u32)(y) << 16) & 0x1ff0000)
 #define SHOW_PLANES(reg, planes) { \
     u32 visible = ((reg) & 0x1f00) >> 8; \
     (reg) = ((reg) & ~0x1f00) | ((visible | (planes)) << 8); \
@@ -54,9 +36,9 @@ void func_ov020_02264dd0(Ov020Banner *banner) {
     struct Mtx22 matrix;
     int frame;
 
-    ++banner->unk8;
+    ++banner->step;
     func_020420c8(matrix.m, 0x1000, 0x1000);
-    frame = banner->unk8;
+    frame = banner->step;
     if (frame <= 1) {
         SET_LAYER(data_ov020_02282b5c, 192);
     } else if (frame < 8) {
@@ -90,7 +72,7 @@ void func_ov020_02264dd0(Ov020Banner *banner) {
         if (frame == 56) {
             Sound_PlayEffect(0x44, -1, 0, 1);
         }
-        done = (banner->unk8 - 40) * 2;
+        done = (banner->step - 40) * 2;
         left = 32 - done;
         lowerY = (done * 96 + left * 324) / 32;
         upperY = (done * 48 + left * -188) / 32;
@@ -140,7 +122,7 @@ void func_ov020_02264dd0(Ov020Banner *banner) {
         HIDE_PLANES(REG_DB_DISPCNT, PICTURE_PLANES);
         REG_BLDCNT = 0;
         REG_DB_BLDCNT = 0;
-        banner->unk0 = 0;
+        banner->mode = 0;
         func_ov020_0226e934(&data_ov020_02283560, 1);
     }
 }

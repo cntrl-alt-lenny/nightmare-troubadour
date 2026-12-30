@@ -4,7 +4,7 @@
 typedef unsigned int u32;
 
 extern Main_02019a88 *func_02019a88(void);
-extern int func_02018ba4(void);
+extern unsigned char func_02018ba4(void);
 extern int func_ov000_021c3fa8(int arg0, int arg1);
 extern void func_ov000_021c3e7c(int arg0);
 extern int func_ov000_021c3748(void);

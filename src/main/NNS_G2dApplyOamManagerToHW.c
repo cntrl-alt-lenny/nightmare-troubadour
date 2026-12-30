@@ -53,13 +53,9 @@ void NNS_G2dApplyOamManagerToHW(void *object) {
             ptr += 8;
         }
         if (valid_range(manager)) {
-            u32 base = manager->index;
-
-            base *= sizeof(OamBuffers);
-            base += (u32)gNNS_G2dOamManagerBuffers;
-            base += 0x100;
-            unsigned char *ptr = (unsigned char *)(base + manager->matrices.from * 32);
-            /* The original compiler reloads the upper bound with this same-type cast. */
+            unsigned char *ptr = (unsigned char *)&gNNS_G2dOamManagerBuffers[manager->index]
+                + 0x100 + manager->matrices.from * 32;
+            /* Direct access loses a load and shortens the function from 0x214 to 0x210. */
             u16 count = ((OamManager *)manager)->matrices.to - manager->matrices.from + 1;
             u16 offset = manager->matrices.from << 5;
             u16 i;

@@ -1,20 +1,12 @@
+#include "game/ov020_display_commands.h"
 #include "game/ov020_card_word.h"
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Unk_Card;
 
 extern void func_ov020_021d52a4(int player, int handIndex, Ov020CardWord *card, int opposing);
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
-extern void Ov020_QueueShowCardEffect(int player, int cardId);
 extern void Ov020_QueueLoseLifePointsByEffect(int player, int amount, int byOpponent, u16 cardId);
 
 void func_ov020_021d520c(int player, int handIndex) {
-    Unk_Card *card;
+    Ov020CardWord *card;
 
     if (handIndex < 0) {
         return;

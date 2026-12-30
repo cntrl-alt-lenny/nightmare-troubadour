@@ -4,7 +4,7 @@
 extern int Ov020_GetSlotAttack(int player, int slot);
 extern int Ov020_TryAddSlotEffect(Ov020Effect *effect, int player, int slot, u16 keyOrSource, u16 kindAndParameter, u16 value);
 
-int Ov020_ResolveRiryoku(Ov020Effect *effect) {
+int Ov020_ResolveRiryoku(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int first, second;
     int firstPlayer, firstSlot, secondPlayer, secondSlot, half;
 

@@ -1,22 +1,20 @@
 #include "game/main_shared.h"
 #include "game/ov000_shared.h"
 #include "game/ov011_shared.h"
+#include "game/ov000_curve.h"
 
 struct SoundEntry;
 
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern int func_ov011_02261bb8(void);
-extern void func_ov000_021b6b8c(Ov000_02279324 *bar);
-extern void func_ov000_021b6ba0(Ov000_02279324 *bar);
 extern int func_ov000_021bb808(int id);
-extern int func_ov000_021b6bc8(void *list);
 extern void func_ov011_0226111c(void);
 extern void func_ov011_022615f0(void);
 extern void func_ov011_02261690(void);
 
 void func_ov011_02260dc4(void) {
     Ov011_0226d06c *work = &data_ov011_0226d06c;
-    Ov000_02279324 *bar = &data_ov011_02279324;
+    Ov000Curve *bar = &data_ov011_02279324;
     int total = bar->total;
 
     if (Touch_IsHeld()) {
@@ -47,9 +45,9 @@ void func_ov011_02260dc4(void) {
             if (work->unkc9ea < total - 1) {
                 work->unkc9ea++;
             }
-            count = func_ov000_021bb808(work->unkc9f4_16 - 1) - func_ov000_021b6bc8(bar) * 8 >= 0x28
+            count = func_ov000_021bb808(work->unkc9f4_16 - 1) - (int)func_ov000_021b6bc8(bar) * 8 >= 0x28
                 ? 0x28
-                : func_ov000_021bb808(work->unkc9f4_16 - 1) - func_ov000_021b6bc8(bar) * 8;
+                : func_ov000_021bb808(work->unkc9f4_16 - 1) - (int)func_ov000_021b6bc8(bar) * 8;
             columns = count - (func_ov011_02261bb8() - 1) * 8 >= 8
                 ? 8
                 : count - (func_ov011_02261bb8() - 1) * 8;
@@ -61,9 +59,9 @@ void func_ov011_02260dc4(void) {
             int count;
             int columns;
 
-            count = func_ov000_021bb808(work->unkc9f4_16 - 1) - func_ov000_021b6bc8(bar) * 8 >= 0x28
+            count = func_ov000_021bb808(work->unkc9f4_16 - 1) - (int)func_ov000_021b6bc8(bar) * 8 >= 0x28
                 ? 0x28
-                : func_ov000_021bb808(work->unkc9f4_16 - 1) - func_ov000_021b6bc8(bar) * 8;
+                : func_ov000_021bb808(work->unkc9f4_16 - 1) - (int)func_ov000_021b6bc8(bar) * 8;
             columns = count - (func_ov011_02261bb8() - 1) * 8 >= 8
                 ? 8
                 : count - (func_ov011_02261bb8() - 1) * 8;
@@ -76,9 +74,9 @@ void func_ov011_02260dc4(void) {
             int count;
             int columns;
 
-            count = func_ov000_021bb808(work->unkc9f4_16 - 1) - func_ov000_021b6bc8(bar) * 8 >= 0x28
+            count = func_ov000_021bb808(work->unkc9f4_16 - 1) - (int)func_ov000_021b6bc8(bar) * 8 >= 0x28
                 ? 0x28
-                : func_ov000_021bb808(work->unkc9f4_16 - 1) - func_ov000_021b6bc8(bar) * 8;
+                : func_ov000_021bb808(work->unkc9f4_16 - 1) - (int)func_ov000_021b6bc8(bar) * 8;
             columns = count - (func_ov011_02261bb8() - 1) * 8 >= 8
                 ? 8
                 : count - (func_ov011_02261bb8() - 1) * 8;

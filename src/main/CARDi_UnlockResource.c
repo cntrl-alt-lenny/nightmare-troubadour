@@ -20,7 +20,7 @@ void CARDi_UnlockResource(int lockId, int resource) {
         if (service->lockDepth == 0) {
             service->holderId = CARD_NO_HOLDER;
             service->resource = CARD_RESOURCE_NONE;
-            OS_WakeupThread(&service->lockQueue);
+            OS_WakeupThread(&service->lockQueue.waiting);
         }
     }
 

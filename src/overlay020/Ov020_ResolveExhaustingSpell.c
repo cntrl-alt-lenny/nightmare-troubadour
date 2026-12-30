@@ -1,10 +1,11 @@
+#include "game/ov020_effect.h"
 #include "game/ov020_player.h"
 #include "game/ov020_turn_view.h"
 
 extern int Ov020_GetSlotSpellCounterCount(int player, int slot);
 extern void Ov020_QueueChangeCappedCounters(int player, int slot, int change);
 
-int Ov020_ResolveExhaustingSpell(void) {
+int Ov020_ResolveExhaustingSpell(Ov020Effect *unusedEffect, Ov020Effect *unusedPrevious) {
     int player;
     int slot;
     int i;

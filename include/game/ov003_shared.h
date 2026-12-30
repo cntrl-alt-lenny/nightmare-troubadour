@@ -5,6 +5,13 @@
 
 #include "types.h"
 #include "game/script_player.h"
+#include "game/scene2d.h"
+
+typedef struct Ov003_021b6be8PartC {
+    char unk0[0x20];
+    int unk20;
+    int unk24;
+} Ov003_021b6be8PartC;              /* 0x28 bytes */
 
 /* data_ov003_021bb224 */
 typedef struct Ov003_021bb224 {
@@ -12,7 +19,7 @@ typedef struct Ov003_021bb224 {
     void *unk4;
     int unk8;
     union {
-        char unkC[0x58];
+        Ov003_021b6be8PartC entries[2];
         struct {
             u8 padC_1[0x50];
             int unk5C;
@@ -21,7 +28,7 @@ typedef struct Ov003_021bb224 {
     };
     int unk64;
     int unk68;
-    u8 pad6C[4];
+    int unk6C;
     int unk70;
     int unk74;
     int unk78;
@@ -31,7 +38,9 @@ typedef struct Ov003_021bb224 {
     int unk88;
     int unk8C;
     int unk90;
-    u8 pad94[0x40];
+    int unk94, unk98;
+    u8 pad9C[4];
+    TextState unkA0;
     int unkD4;
     int unkd8;
     u8 padDC[4];
@@ -42,27 +51,8 @@ typedef struct Ov003_021bb3a8 {
     Script *script;
     int state;
     int timer;
-} Ov003_021bb3a8;                   /* 0xc bytes */
-
-typedef struct Ov003_021b7460 {
-    u8 pad0[0x64];
-    int unk64;
-    u8 pad68[4];
-    int unk6C;
-    u8 pad70[0x14];
-    int unk84;
-    int unk88;
-    int unk8C;
-    int unk90;
-    u8 pad94[0x40];
-    int unkd4;
-} Ov003_021b7460;                   /* 0xd8 bytes */
-
-typedef struct Ov003_021b6be8PartC {
-    char unk0[0x20];
-    int unk20;
-    int unk24;
-} Ov003_021b6be8PartC;              /* 0x28 bytes */
+    int unkC, unk10, unk14, unk18, unk1C;
+} Ov003_021bb3a8;
 
 typedef struct Ov003_021b6be8 {
     Script *unk0;
@@ -113,5 +103,18 @@ extern Ov003_021bb224 data_ov003_021bb224;
 extern Ov003ScrollBar data_ov003_021bb310;
 extern Ov003_021b8e4c data_ov003_021bb378;
 extern Ov003_021bb3a8 data_ov003_021bb3a8;
+extern int func_ov003_021b7460(Ov003_021bb224 *self, int visible);
+extern int func_ov003_021b7570(Ov003_021bb224 *self, int next);
+extern int func_ov003_021b79e8(Ov003_021bb224 *self);
+extern int func_ov003_021b79f0(Ov003_021bb224 *self, int value);
+extern int func_ov003_021b7a10(Ov003_021bb224 *self, int show);
+extern char *func_ov003_021b7a74(Ov003_021bb224 *record);
+extern int func_ov003_021b7a7c(Ov003_021bb224 *self, int shown);
+extern int func_ov003_021b7b0c(Ov003_021bb224 *self, int card);
+extern int func_ov003_021b7e5c(Ov003_021bb224 *self, int mode);
+extern int func_ov003_021b8e4c(Ov003_021b8e4c *self);
+extern int func_ov003_021b6720(Ov003_021b6be8 *self);
+
+extern int func_ov003_021b8f04(Ov003_021b8e4c *self);
 
 #endif /* GAME_OV003_SHARED_H_ */

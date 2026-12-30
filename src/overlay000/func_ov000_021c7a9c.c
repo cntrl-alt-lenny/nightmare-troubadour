@@ -1,5 +1,7 @@
 #include <nitro/os_format.h>
 #include "game/ov000_shared.h"
+#include "game/scene2d.h"
+#include "game/animation_bank.h"
 
 typedef struct {
     const char *unk0[4];
@@ -8,8 +10,9 @@ typedef struct {
 extern const Unk_0225a494 data_ov000_0225a494;
 extern const char data_ov000_0225a690[];
 
-extern void func_ov000_021c7b80(Ov000_021c7b80 *arg0);
-extern void func_0201bb2c(int *arg0, int *arg1, void *arg2, int arg3, int arg4, int arg5, char **arg6, int arg7, int arg8, void **arg9);
+extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
+    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
+    int paletteSize, void **loaded);
 
 void func_ov000_021c7a9c(Ov000_021c7b80 *arg0, const char *arg1, int arg2, int arg3, int arg4) {
     char names[4][0x20];
@@ -25,7 +28,7 @@ void func_ov000_021c7a9c(Ov000_021c7b80 *arg0, const char *arg1, int arg2, int a
         files[i] = names[i];
     }
     mode = arg2 == 1 ? 1 : 2;
-    func_0201bb2c(&arg0->unk8, &arg0->unkc, arg0->unk10, arg3, arg4 << 9, mode, files, arg4 > 0 ? 1 : 0, 0x200, &arg0->unk90);
+    func_0201bb2c(&arg0->unk8, &arg0->unkc, arg0->unk10, arg3, arg4 << 9, mode, (const char *const *)files, arg4 > 0 ? 1 : 0, 0x200, &arg0->unk90);
     arg0->unk4 = arg3;
     arg0->unk0 = arg4;
 }

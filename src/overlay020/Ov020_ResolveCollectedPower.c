@@ -2,22 +2,6 @@
 #include "game/ov020_player.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-    u16 unk4_0 : 1;
-    u16 unk4_1 : 1;
-    u16 unk4_2 : 1;
-    u16 unk4_3 : 1;
-    u16 unk4_4 : 1;
-    u16 copy : 8;
-    u16 unk4_13 : 3;
-    u16 unk6;
-    u16 targets[3];
-} Ov020EffectView;
-
 extern void Ov020_BeginEventGroup(void);
 extern int func_ov020_021bfe00(int player, int slot, int cardId);
 extern int Ov020_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
@@ -25,15 +9,15 @@ extern int func_ov020_021bc568(int player, int slot, int targetPlayer, int targe
 extern int Ov020_DestroySlots(Ov020Effect *effect, int mask);
 extern void Ov020_EndEventGroup(void);
 
-int Ov020_ResolveCollectedPower(Ov020EffectView *effect, Ov020EffectView *previous) {
+int Ov020_ResolveCollectedPower(Ov020Effect *effect, Ov020Effect *previous) {
     int target, targetPlayer, targetSlot, i, player, slot;
     u16 id;
 
-    if (effect->unk4_2) {
+    if (effect->effectNegated) {
         return 0;
     }
-    if (Ov020_IsTargetStillThere((Ov020Effect *)effect, 0, 0)) {
-        target = Ov020_GetTargetSlot((Ov020Effect *)effect, 0);
+    if (Ov020_IsTargetStillThere(effect, 0, 0)) {
+        target = Ov020_GetTargetSlot(effect, 0);
         targetPlayer = target & 0xff;
         targetSlot = ((int)(u16)target >> 8) & 0xff;
         switch (gOv020_Chain.resolveResult) {
@@ -66,7 +50,7 @@ int Ov020_ResolveCollectedPower(Ov020EffectView *effect, Ov020EffectView *previo
             }
             return 0x7e;
         case 0x7e:
-            Ov020_DestroySlots((Ov020Effect *)effect, effect->targets[1] | (effect->targets[2] << 16));
+            Ov020_DestroySlots(effect, effect->targets[1] | (effect->targets[2] << 16));
             Ov020_EndEventGroup();
             return 0;
         }

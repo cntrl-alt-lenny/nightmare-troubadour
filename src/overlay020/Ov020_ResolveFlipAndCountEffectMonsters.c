@@ -8,7 +8,7 @@ extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
 extern void Ov020_QueueGainLifePoints(int side, int amount);
 extern int Ov020_IsFaceUpEffectMonster(Ov020Effect *effect, int player, int slot);
 
-int Ov020_ResolveFlipAndCountEffectMonsters(Ov020Effect *effect) {
+int Ov020_ResolveFlipAndCountEffectMonsters(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player, slot, i, count;
 
     if (effect->effectNegated) {

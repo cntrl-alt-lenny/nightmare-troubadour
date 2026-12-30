@@ -1,23 +1,6 @@
+#include "game/object3d.h"
+#include <nitro/mi.h>
 #include "game/main_shared.h"
-#include "game/memory_clear.h"
-
-typedef struct {
-    int keyCount;
-    int unk4;
-    float *values;
-    u16 *durations;
-} MatrixCurve;
-
-typedef struct {
-    int active;
-    u16 unk4, unk6;
-    MatrixCurve **curves;
-} MatrixTrack;
-
-typedef struct {
-    int count;
-    MatrixTrack **tracks;
-} MatrixTracks;
 
 typedef struct {
     int active;
@@ -31,11 +14,11 @@ typedef struct {
     int valueOffset, durationOffset;
 } MatrixFileCurve;
 
-typedef struct {
+struct MatrixTrackFile {
     char pad0[0x18];
     int count;
     int trackOffset;
-} MatrixTrackFile;
+};
 
 extern void *NNS_FndAllocFromExpHeapEx(void *heap, unsigned int requested, int align);
 extern void func_02007564(void *block, int group);
@@ -97,9 +80,9 @@ MatrixTracks *func_0200e024(MatrixTrackFile *file) {
             curves = (MatrixFileCurve *)((char *)file + track->curveOffset);
             animation->tracks[i]->active = track->active;
             animation->tracks[i]->unk4 = track->unk4;
-            animation->tracks[i]->unk6 = track->unk6;
+            animation->tracks[i]->unk06 = track->unk6;
             for (j = 0; j < 5; j++) {
-                animation->tracks[i]->curves[j]->keyCount = curves[j].keyCount;
+                animation->tracks[i]->curves[j]->count = curves[j].keyCount;
                 animation->tracks[i]->curves[j]->values = (float *)((char *)file + curves[j].valueOffset);
                 animation->tracks[i]->curves[j]->durations = (u16 *)((char *)file + curves[j].durationOffset);
             }

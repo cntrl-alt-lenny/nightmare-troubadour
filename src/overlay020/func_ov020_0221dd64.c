@@ -5,7 +5,7 @@ extern void Ov020_RequestTributeChoice(int player, u16 excludedLocation, int opt
 extern int Ov020_GetSlotAttack(int player, int slot);
 extern int Ov020_TributeOwnSlot(int player, int slot);
 
-int func_ov020_0221dd64(Ov020Effect *effect) {
+int func_ov020_0221dd64(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player;
     int slot;
     int attack;

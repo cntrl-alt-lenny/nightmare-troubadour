@@ -9,7 +9,9 @@
 #include "game/ov000_core.h"
 #include "game/ov000_shared.h"
 #include "game/ov015_entry.h"
+#include "game/ov000_story.h"
 #include "game/scene2d.h"
+#include "game/background_load.h"
 
 /* data_ov015_0226a4a8 */
 typedef struct Ov015Work {
@@ -18,8 +20,8 @@ typedef struct Ov015Work {
     u8 pad34[0x3c];
     union {
         struct {
-            Ov000RenderObj unk70[0x20];
-            void *unkAF0[0x20];
+            G3dRenderObj unk70[0x20];
+            G3dModel *unkAF0[0x20];
         };
         u8 unk70_[0xb00];
     };
@@ -29,20 +31,26 @@ typedef struct Ov015Work {
         Ov015WorkPartC9C unkC9C[0x40];
         void *unkC9C_[0x80];
     };
-    int unkE9C;
+    u32 unkE9C;
     u8 padEA0[0x10];
-    Ov000Button unkEB0;
-    Ov000Button unkEC4;
-    Ov000Button unkED8;
-    u8 padEEC[0x14];
-    Ov000Button unkF00;
+    union {
+        struct {
+            Ov000Button unkEB0, unkEC4, unkED8;
+        };
+        Ov000Button buttons[4];     /* 0xeb0 */
+    };
+    union {
+        Ov000Button unkF00;
+        Ov000Button extraButtons[1];
+    };
     Ov000Button unkF14;
     Ov000Button unkF28;
     u8 padF3C[0x40];
     union {
+        /* The list ends before the graphics file in unk1000. Its count is unk490. */
+        Ov015Entry unkF7C[(0x84 + sizeof(((Ov015State *)0)->pad0)) / sizeof(Ov015Entry)];
         struct {
-            Ov015Entry unkF7C[0x22];
-            u8 pad1444[4];
+            u8 padF7C[0x1448 - 0xf7c];
             int unk1448;
             int unk144C;
             int unk1450;
@@ -62,15 +70,28 @@ typedef struct Ov015Work {
             u32 unk1494_0 : 5;
             u32 unk1494_5 : 8;
             u32 unk1494_13 : 5;
-            u32 : 8;
+            u32 unk1494_18 : 8;
             u32 unk1494_26 : 5;
-            u8 unk1498;
+            union {
+                u8 unk1498;
+                struct {
+                    u32 : 8;
+                    u32 unk1498_8 : 5;
+                    u32 unk1498_13 : 16, : 3;
+                };
+            };
             u32 unk149C_0 : 8;
             u32 unk149C_8 : 4;
             u32 unk149C_12 : 20;
             u8 pad14A0[4];
-            u16 unk14A4;
-            u8 pad14A6[0xa];
+            union {
+                u16 unk14A4;
+                struct {
+                    u32 : 16, unk14A4_16 : 3, : 13;
+                };
+            };
+            u8 pad14A8[4];
+            u32 unk14AC_0 : 2, unk14AC_2 : 2, unk14AC_4 : 8, : 20;
             u32 unk14B0_0 : 20;
             u32 unk14B0_20 : 1;
             u32 unk14B0_21 : 11;
@@ -79,7 +100,9 @@ typedef struct Ov015Work {
             u8 unk14BC;
             int unk14C0;
             int unk14C4;
-            u8 pad14C8[0xd];
+            u8 pad14C8[8];
+            u32 unk14D0_0 : 8, : 8, unk14D0_16 : 8, unk14D0_24 : 1, : 7;
+            u8 pad14D4;
             u8 unk14D5;
             int unk14D8;
         };
@@ -87,20 +110,25 @@ typedef struct Ov015Work {
             u8 padF7C_1[0x84];
             Ov015State unk1000;
         };
-        Ov015Entry unkF7C_[0x24];
         struct {
-            u8 padF7C_3[0x84];
-            Ov015State unk1000_;
+            u8 padF7C_2[0x13f4 - 0xf7c];
+            Ov015_0226505c unk13F4;
+            Ov000Button *unk1410[5];
+            u8 pad1424[0x1c];
+            int unk1440, unk1444;
         };
     };
 } Ov015Work;                        /* 0x151c bytes */
 
 /* data_ov015_0226b9c4 */
 typedef struct Ov015_0226b9c4 {
-    u8 pad0[8];
+    struct AnimationBank *animations;
+    CellBank *cells;
     CellAnimation *unk8;
     u8 padC[0x18];
-    u8 unk24[0x3c];
+    TextState unk24;
+    int unk58;
+    void *unk5C;
     u32 unk60_0 : 4;
     u32 unk60_4 : 4;
     u32 unk60_8 : 3;
@@ -123,16 +151,37 @@ typedef struct Ov015_0226b9c4 {
 
 /* data_ov015_0226ba90 */
 typedef struct Ov015_0226ba90 {
-    u8 pad0[0x640];
-    u32 unk640_0 : 9;
+    G3dRenderObj unk0[8];
+    G3dModel *unk2a0[8];
+    Ov015WorkPartC9C unk2c0[4];
+    Ov000Unk *unk2e0[8];
+    G3dResFile *unk300[2];
+    G3dResFile *unk308[2];
+    G3dResFile *unk310[2];
+    int unk318;
+    struct AnimationBank *unk31c[3];
+    CellBank *unk328[3];
+    CellAnimation *unk334[5];
+    CellAnimation *unk348[11];
+    void *unk374[4];
+    void *unk384[4];
+    u8 pad394[0x480 - 0x394];
+    Ov000Curve scroll;
+    u8 pad494[0x4d0 - 0x494];
+    Portrait unk4d0;
+    u8 pad570[0xa0];
+    u8 unk610[0x30];
+    u32 unk640_0 : 1;
+    u32 unk640_1 : 8;
     u32 unk640_9 : 8;
     u32 unk640_17 : 1;
     u32 unk640_18 : 4;
     u32 unk640_22 : 10;
-    u8 pad644[0x518];
+    u8 unk644[0xac0 - 0x644];
+    TextState unkac0[3];
     TextState unkb5c;
     TextState unkb90;
-    u32 unkBC4_0 : 17;
+    u32 unkBC4_0 : 8, unkBC4_8 : 8, unkBC4_16 : 1;
     u32 unkBC4_17 : 8;
     u32 unkBC4_25 : 7;
     u8 unkBC8;
@@ -144,7 +193,8 @@ typedef struct Ov015_0226ba90 {
     u32 unkBCC_9 : 8;
     u32 unkBCC_17 : 8;
     u32 unkBCC_25 : 7;
-} Ov015_0226ba90;                   /* 0xbd0 bytes */
+    int unkbd0;
+} Ov015_0226ba90;                   /* 0xbd4 bytes */
 
 typedef struct Ov015VecF {
     float x;
@@ -197,16 +247,18 @@ typedef struct Ov015_02264150 {
 
 /* data_ov015_0226b854: a text and, behind it, sixteen identifiers with their counts */
 typedef struct Ov015_0226b854 {
-    u8 pad0[0x14];
-    u16 unk14_0 : 10;
-    u16 unk14_10 : 2;
-    u16 unk14_12 : 4;
-    u8 pad16[0xe];
+    GraphicsLoadRequest load;
     char unk24[0x10];
     u8 unk34[0x10];
     u32 unk44_0 : 5;
     u32 unk44_5 : 27;
 } Ov015_0226b854;                   /* 0x48 bytes */
+
+/* The counts at +0x34 also have a separate symbol. */
+extern u8 data_ov015_0226b854[sizeof(Ov015_0226b854)];
+static inline Ov015_0226b854 *Ov015_GetTextTable(void) {
+    return (Ov015_0226b854 *)data_ov015_0226b854;
+}
 
 extern Ov015_022697c4 data_ov015_022697c4[];
 extern Ov015_02269924 data_ov015_02269924[];

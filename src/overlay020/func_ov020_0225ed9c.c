@@ -1,20 +1,7 @@
-#include "game/memory_clear.h"
+#include "game/ov020_dialog.h"
+#include <nitro/mi.h>
 
-typedef unsigned char u8;
-typedef unsigned int u32;
 typedef struct TextState TextState;
-typedef struct Ov020Dialog {
-    int unk0;
-    int unk4;
-    char pad8[0x1c];
-    int unk24;
-    char pad28[0x2c];
-    int unk54;
-    int *unk58;
-    int unk5c;
-    int *unk60;
-} Ov020Dialog;
-
 extern TextState data_02093df0;
 extern int func_ov020_021b9e2c(void);
 extern void Text_InitArea(TextState *text, int width, int height);
@@ -45,11 +32,12 @@ void func_ov020_0225ed9c(Ov020Dialog *dialog) {
     digits = base + 0xdf00;
     do {
         cardId = func_ov020_02262574(dialog, dialog->unk24 + i);
-        switch (dialog->unk54) {
+        switch (dialog->sort) {
         case 0:
         case 1:
         case 5: {
             int length;
+            /* The original copies the first four bytes of the name in one word. */
             const int *name = (const int *)Card_GetName(cardId);
             MI_CpuClearFast(dst, 0x200);
             *(int *)text = *name;
@@ -67,11 +55,11 @@ void func_ov020_0225ed9c(Ov020Dialog *dialog) {
         case 4:
             if (Card_IsMonster(cardId)) {
                 int x, value;
-                icon = icons + (dialog->unk54 - 2) * 64;
+                icon = icons + (dialog->sort - 2) * 64;
                 MI_CpuClearFast(dst, 0x200);
                 x = 26;
                 value = 0;
-                switch (dialog->unk54) {
+                switch (dialog->sort) {
                 case 2:
                     func_ov020_0225f6c4(dst, 0, 8, icon);
                     value = Card_GetAttack(cardId);

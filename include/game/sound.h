@@ -69,13 +69,13 @@ typedef struct {
     int blockCount;                 /* 0x2c */
     int unk30;
     int blockSamples;               /* 0x34 */
-    int unk38, unk3c;
+    int unk38, lastBlockSamples;
 } SoundStreamHeader;                /* 0x40 bytes */
 
 #include "game/adpcm_state.h"
 
 typedef struct SoundStreamChannel {
-    AdpcmState adpcm;
+    union { AdpcmState adpcm; int packed; };
     unsigned int offset;
     unsigned short filled, unk0a;
 } SoundStreamChannel;
@@ -83,18 +83,19 @@ typedef struct SoundStreamChannel {
 /* A place in a stream. A player's state memory starts with two of them. */
 typedef struct SoundStreamCursor {
     union { unsigned int pos; int samplePosition; };
-    short blockCount;              /* 0x04 */
+    unsigned short blockCount;              /* 0x04 */
     unsigned short filled;          /* 0x06: decoded PCM samples so far */
     SoundStreamChannel channels[2];
 } SoundStreamCursor;                /* 0x20 bytes */
 
 typedef struct {
+    int key;
+    union { AdpcmState adpcm; int packed; };
+} AdpcmSlot;
+
+typedef struct {
     SoundStreamCursor cursors[2];
-    struct {
-        int unk0;
-        char pad4[3];
-        unsigned char unk7;
-    } slots[8];
+    AdpcmSlot slots[8];
 } SoundStreamState;
 
 typedef struct SoundStreamPlayer {
@@ -119,9 +120,9 @@ typedef struct SoundStreamPlayer {
     unsigned char channels[2];
     unsigned short flags;           /* 0xb0: SOUND_STREAM_... */
     unsigned short blockSamples;    /* 0xb2 */
-    unsigned short unkb4, unkb6;
+    unsigned short nextAdpcmSlot, unkb6;
     unsigned short channelCount;    /* 0xb8 */
-    unsigned short unkba;
+    short unkba;
     unsigned char unkbc, unkbd;
     unsigned char sampleBytes;      /* 0xbe: Sound_ReadStreamPcm */
     unsigned char decodeAdpcm;
@@ -130,7 +131,7 @@ typedef struct SoundStreamPlayer {
     char unkc2[0x2];
 } SoundStreamPlayer;                /* 0xc4 bytes */
 
-void *func_02030e04(SoundLoadRequest *request, int bankNo, int waveArcNo, int flags);
+SoundBlock *func_02030e04(SoundLoadRequest *request, int bankNo, int waveArcNo, int flags);
 void *Sound_LoadArchiveFile(int fileId, int type, int flags);
 int Sound_LoadBankWaveArchives(SoundLoadRequest *request, int bankNo, int flags);
 int Sound_LoadBank(SoundLoadRequest *request, int bankNo, int flags);

@@ -3,7 +3,7 @@
 
 extern int Ov020_CountMonstersWithFilters(int player, int faceUpOnly, int attackOnly);
 
-int Ov020_CanActivateMakiu(Ov020Effect *effect) {
+int Ov020_CanActivateMakiu(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (data_ov020_0228204c.phase != 2) {
         return 0;
     }

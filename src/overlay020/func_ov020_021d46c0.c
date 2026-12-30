@@ -1,3 +1,4 @@
+#include "game/ov020_events.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 
@@ -13,7 +14,6 @@ typedef union {
 
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov020_QueueShowHandCard(int player, int copy);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void func_ov020_02220e5c(int event, u32 details);
 
 int func_ov020_021d46c0(int player, Ov020CardWord *card) {

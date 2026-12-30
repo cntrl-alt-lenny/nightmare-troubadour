@@ -1,3 +1,5 @@
+#include "game/scene2d.h"
+
 typedef int BOOL;
 typedef unsigned short u16;
 
@@ -10,7 +12,6 @@ struct SoundEntry;
 
 extern BOOL Wireless_HasActivity(void);
 extern BOOL Wireless_Send(int channel, void *buffer, int size);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 void func_ov021_022604c0(int arg0, int arg1) {
     if (arg1 == 0) {

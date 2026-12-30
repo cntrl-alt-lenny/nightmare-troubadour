@@ -1,9 +1,10 @@
 #include <nitro/mi.h>
 #include "game/angle_tables.h"
 #include "game/ov021_shared.h"
+#include "game/sprite_cell.h"
 
 extern Sprite *SpriteList_SetAffine(int engine, int index, int scaleX, int scaleY, int angle, int *matrix);
-extern void *func_020060f0(int arg0, int arg1);
+extern Sprite *func_020060f0(int engine, int order);
 
 void func_ov021_02260754(void) {
     Ov021SceneState *work = &data_ov021_022622e0;
@@ -40,7 +41,7 @@ void func_ov021_02260754(void) {
     }
     frame = 0;
     if (((angle + 0x40) & 0xff) < 0x80) {
-        frame = work->unk4c + 1;
+        frame = work->unk4c[0] + 1;
     }
     if (y < -0x20) {
         return;

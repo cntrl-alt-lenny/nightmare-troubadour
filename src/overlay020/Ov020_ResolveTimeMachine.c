@@ -1,20 +1,12 @@
+#include "game/ov020_summon.h"
+#include "game/ov020_card_word.h"
 #include "game/ov020_effect.h"
-
-typedef struct {
-    u32 id : 13;
-    u32 copyLow : 1;
-    u32 unk0_14 : 8;
-    u32 copyHigh : 7;
-    u32 unk0_29 : 3;
-} Ov020CardWord;
 
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
 extern u32 Ov020_FindCard(u32 copy);
-extern Ov020CardWord *Ov020_GetCardWord(int player, int area, int index);
-extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
 
-int Ov020_ResolveTimeMachine(Ov020Effect *effect) {
+int Ov020_ResolveTimeMachine(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     SlotDepartureEvent *event;
     int packed;
     int player, area, index;

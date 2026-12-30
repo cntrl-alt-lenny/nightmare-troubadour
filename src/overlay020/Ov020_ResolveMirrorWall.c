@@ -3,7 +3,7 @@
 
 extern int Ov020_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
 
-int Ov020_ResolveMirrorWall(Ov020Effect *effect) {
+int Ov020_ResolveMirrorWall(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int attacker = gOv020_Battle.player;
     int attackerSlot = gOv020_Battle.slot;
 

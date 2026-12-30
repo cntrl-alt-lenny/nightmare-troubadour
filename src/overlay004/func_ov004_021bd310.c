@@ -1,6 +1,5 @@
 #include "game/ov004_shared.h"
-
-#define REG_BG3OFS (*(volatile u32 *)0x400001c)
+#include "game/scene2d.h"
 
 int func_ov004_021bd310(Ov004_021bd310 *self) {
     if (self->unk18 >= 60 && self->unk20 != 0) {

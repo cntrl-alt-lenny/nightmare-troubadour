@@ -2,12 +2,12 @@
 #include "game/ov020_player.h"
 
 extern int Ov020_ReturnSlotToHand(Ov020Effect *effect, int player, int slot);
-extern int Ov020_ResolveApplyOpposingPlayerEffectByTurn(Ov020Effect *effect);
-extern int Ov020_ResolveDrawCards(Ov020Effect *effect, Ov020Effect *unusedPrevious);
-extern int Ov020_ResolveChangeFittingTargetPosition(Ov020Effect *effect);
-extern int Ov020_ResolveLifePointChanges(Ov020Effect *effect, Ov020Effect *unusedPrevious);
-extern int Ov020_ResolveDestroyFittingSlots(Ov020Effect *effect, Ov020Effect *unusedPrevious);
-extern int Ov020_ResolveSetTargetFaceDownDefence(Ov020Effect *effect, Ov020Effect *unusedPrevious);
+extern int Ov020_ResolveApplyOpposingPlayerEffectByTurn(Ov020Effect *effect, Ov020Effect *previous);
+extern int Ov020_ResolveDrawCards(Ov020Effect *effect, Ov020Effect *previous);
+extern int Ov020_ResolveChangeFittingTargetPosition(Ov020Effect *effect, Ov020Effect *previous);
+extern int Ov020_ResolveLifePointChanges(Ov020Effect *effect, Ov020Effect *previous);
+extern int Ov020_ResolveDestroyFittingSlots(Ov020Effect *effect, Ov020Effect *previous);
+extern int Ov020_ResolveSetTargetFaceDownDefence(Ov020Effect *effect, Ov020Effect *previous);
 
 int Ov020_ResolveSpiritReturnOrEffect(Ov020Effect *effect, Ov020Effect *previous) {
     if (effect->category == 1 && effect->event == 5) {
@@ -20,11 +20,11 @@ int Ov020_ResolveSpiritReturnOrEffect(Ov020Effect *effect, Ov020Effect *previous
     }
     switch (effect->id) {
     case 0x14ff:
-        return Ov020_ResolveApplyOpposingPlayerEffectByTurn(effect);
+        return Ov020_ResolveApplyOpposingPlayerEffectByTurn(effect, previous);
     case 0x1501:
         return Ov020_ResolveDrawCards(effect, previous);
     case 0x1503:
-        return Ov020_ResolveChangeFittingTargetPosition(effect);
+        return Ov020_ResolveChangeFittingTargetPosition(effect, previous);
     case 0x1506:
         return Ov020_ResolveLifePointChanges(effect, previous);
     case 0x1526:

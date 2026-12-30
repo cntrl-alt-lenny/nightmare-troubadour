@@ -5,7 +5,7 @@
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov020_SendSlotToGrave(Ov020Effect *effect, int player, int slot);
 
-int Ov020_ResolveSendMarkedMonstersToGrave(Ov020Effect *effect) {
+int Ov020_ResolveSendMarkedMonstersToGrave(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
     int side;
     int slot;

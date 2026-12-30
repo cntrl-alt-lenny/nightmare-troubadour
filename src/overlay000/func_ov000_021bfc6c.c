@@ -1,9 +1,6 @@
 #include "game/background_load.h"
 #include "game/ov000_shared.h"
-
-typedef struct {
-    const char *paths[6];
-} WipeFiles;
+#include "game/ov000_story.h"
 
 extern const WipeFiles data_ov000_02257fe4;
 extern void func_ov000_021b7c9c(int screen, int first, int second);

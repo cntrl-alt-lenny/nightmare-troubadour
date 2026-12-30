@@ -1,3 +1,4 @@
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_player.h"
@@ -11,9 +12,8 @@ extern int func_ov020_021c27a8(int player, int slot);
 extern int func_ov020_021c26cc(int player, int slot);
 extern int func_ov020_021c23cc(int player, int slot);
 extern int func_ov020_021c2248(int player, int slot, int mode);
-extern int Ov020_HasPlayerStartedEffect(u16 id);
 
-int Ov020_GetMonsterActionMask(u16 card, int player, int slot) {
+int Ov020_GetMonsterActionMask(int card, int player, int slot) {
     Ov020Slot *entry = Ov020_GetSlot(player, slot);
     int actions = 0;
 

@@ -1,3 +1,4 @@
+#include "game/script_player.h"
 #include "game/script_objects.h"
 
 extern int func_02024138(ScriptBackground *background, ScriptBackgroundData *data);
@@ -5,7 +6,6 @@ extern int func_020240d8(ScriptBackground *background);
 extern int func_02023ef4(ScriptBackground *background);
 extern int func_0201fbf8(ScriptObjectState *object, ScriptMotion *motion, ScriptVec *value);
 extern int func_02023ddc(ScriptBackground *background);
-extern int func_020202a8(int index);
 extern int func_02024044(ScriptBackground *background);
 extern int func_02020324(ScriptObjectState *object);
 extern int func_0201fa80(ScriptObjectState *object, ScriptMotion *motion, ScriptVec *value);
@@ -86,7 +86,7 @@ int func_020247ec(ScriptBackground *background) {
                 break;
             case 2:
                 idx = ScriptObject_ReadOperand(object, (cmd >> 20) & 15, cmd & 0xffff);
-                background->data.file = (char *)func_020202a8(idx);
+                background->data.file = func_020202a8(idx);
                 object->pc++;
                 break;
             }

@@ -1,16 +1,14 @@
 #include <nitro/mi.h>
 #include "game/ov021_shared.h"
 #include "game/scene2d.h"
+#include "game/sprite_cell.h"
 
 typedef struct {
     u32 attr;
     u16 tile;
 } SpriteView;
 
-#define REG_MOSAIC_OBJ (*(volatile u8 *)0x0400004d)
-
-extern void *func_020060f0(int arg0, int arg1);
-extern void func_ov021_02261ebc(Ov021_02261ebc *arg0, void *arg1, int x, int y, int arg4, int arg5);
+extern Sprite *func_020060f0(int engine, int order);
 
 static inline void SetObjMosaic(int size) {
     REG_MOSAIC_OBJ = size | (size << 4);
@@ -53,5 +51,5 @@ void func_ov021_02260fb0(void) {
     default:
         return;
     }
-    func_ov021_02261ebc(&work->unk194[0], (void *)1, 0x60, 0x40, 3, lit);
+    func_ov021_02261ebc(&work->unk194[0], 1, 0x60, 0x40, 3, lit);
 }

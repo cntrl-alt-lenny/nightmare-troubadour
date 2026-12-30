@@ -1,11 +1,11 @@
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_player.h"
 
 extern int Ov020_TryChangePosition(Ov020Effect *effect, int player, int slot, int toggleFace, int minFlipKind);
 extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
-int Ov020_ResolveCurseOfFiend(Ov020Effect *effect) {
+int Ov020_ResolveCurseOfFiend(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player, side, slot;
 
     if (effect->effectNegated) {

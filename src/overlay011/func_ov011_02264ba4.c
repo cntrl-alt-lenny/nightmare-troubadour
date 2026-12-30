@@ -1,4 +1,5 @@
 #include "game/ov011_shared.h"
+#include "game/ov000_curve.h"
 
 extern int func_ov011_02264ca0(void);
 extern unsigned short func_ov000_021bb784(int arg0, int index);
@@ -9,7 +10,6 @@ extern int func_ov000_021bc7e0(int arg0, int arg1);
 extern void func_ov011_022630a0(void);
 extern void func_ov011_0226314c(int value);
 extern int func_ov011_022658f0(void);
-extern int func_ov000_021b6bc8(void *);
 extern void func_ov011_02262fac(int value);
 
 int func_ov011_02264ba4(int from, int index, int to)
@@ -36,7 +36,7 @@ int func_ov011_02264ba4(int from, int index, int to)
                 func_ov011_0226314c(value);
             }
             func_ov011_022658f0();
-            func_ov011_02262fac(func_ov000_021b6bc8(work->unkC2B8));
+            func_ov011_02262fac(func_ov000_021b6bc8(&work->scroll));
             return 1;
         }
     }

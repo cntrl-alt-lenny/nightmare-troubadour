@@ -2,7 +2,7 @@
 #include "game/ov020_leave_field.h"
 
 /* Needs exactly three targets, and destroys them only if all three are still there. */
-int Ov020_ResolveTwoProngedAttack(Ov020Effect *effect) {
+int Ov020_ResolveTwoProngedAttack(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
     int location;
     int mask;

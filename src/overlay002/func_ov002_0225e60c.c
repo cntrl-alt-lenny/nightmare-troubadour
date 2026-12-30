@@ -1,20 +1,15 @@
 #include "game/shared_scene.h"
+#include "game/scene2d.h"
+#include "game/animation_bank.h"
+#include "game/ov000_shared.h"
+#include "game/ov002_shared.h"
 
 typedef short s16;
-
-#define REG_DISPCNT_SUB (*(volatile u32 *)0x04001000)
-
-typedef struct {
-    u32 signature;
-    u32 unk04, unk08;
-    u16 headerSize;
-    u16 blockCount;
-} G3dResFile;
 
 typedef struct {
     u16 sizeUnit;
     u16 ofsName;
-    u8 data[4];
+    u8 data[4]; /* First entry. The dictionary stores sizeUnit bytes per entry. */
 } G3dDictEntryHeader;
 
 typedef struct {
@@ -30,50 +25,6 @@ typedef struct {
     u32 size;
     G3dDict dict;
 } G3dMdlSet;
-
-typedef struct {
-    char pad0[0x54];
-} RenderObj;
-
-typedef struct {
-    void *unk0;
-    char pad4[8];
-} Unk021b8dec;
-
-typedef struct {
-    void *unk0;
-    void *unk4;
-} Unk021b8f88;
-
-typedef struct {
-    const char *unk0;
-    G3dResFile **unk4;
-    void **unk8;
-    Unk021b8dec **unkc;
-    RenderObj *unk10;
-    int unk14;
-    int *unk18;
-    u32 unk1c_0 : 1;
-    Unk021b8f88 *unk20;
-} Unk021b8e24;
-
-typedef struct {
-    RenderObj unk0[1];
-    void *unk54[1];
-    Unk021b8dec *unk58[2];
-    G3dResFile *unk60[3];
-    char pad6c[0x14];
-    int unk80[1];
-    int unk84[1];
-    void *unk88[1];
-    void *unk8c[1];
-    char pad90[0x10];
-    u32 unka0_0 : 4;
-    u32 unka0_4 : 8;
-    u32 unka0_12 : 8;
-    u32 unka0_20 : 12;
-    u8 unka4;
-} Struct_ov002_02261ca4;
 
 typedef struct {
     const char *unk0[1];
@@ -94,10 +45,9 @@ typedef struct {
 } LightVectors;
 
 typedef struct {
-    char *unk0[1][4];
+    SpriteFiles unk0[1];
 } FileNames;
 
-extern Struct_ov002_02261ca4 data_ov002_02261ca4;
 extern Struct_ov002_0225edb4 data_ov002_0225edb4[];
 extern LightVectors data_ov002_02261ba0;
 extern FileNames data_ov002_02261b90;
@@ -106,17 +56,17 @@ extern const int data_ov002_0225ed94[1][2];
 extern void *func_ov000_021b8ff8(const char *path);
 extern unsigned char func_ov000_021b8f6c(G3dResFile *file);
 extern void *NNS_G3dGetMdlSet(G3dResFile *file);
-extern void func_020373f4(RenderObj *obj, void *model);
-extern void func_ov000_021b9c68(void *dest);
-extern int func_ov000_021b8e24(Unk021b8e24 *arg0);
+extern void func_020373f4(G3dRenderObj *object, G3dModel *model);
 extern void NNS_G3dGlbLightVector(unsigned int a, int x, int y, int z);
 extern void NNS_G3dGlbLightColor(unsigned int a, unsigned int b);
 extern void Layer_SetSpriteMapping(int layer, int mapping);
 extern void func_0201c2f8(void);
-extern void func_0201bb2c(int *arg0, int *arg1, void *arg2, int arg3, int arg4, int arg5, char **arg6, int arg7, int arg8, void **arg9);
+extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
+    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
+    int paletteSize, void **loaded);
 extern void func_ov002_0225eb94(void);
 extern void GX_DispOn(void);
-extern void func_0202d7fc(int a, int b, int c, int d);
+extern void *func_0202d7fc(int a, int b, int c, int d);
 extern void func_ov000_021b86fc(int arg0);
 
 static inline void *GetDictData(const G3dDict *dict, u32 index) {
@@ -130,7 +80,7 @@ static inline void *GetModel(G3dMdlSet *set, u32 index) {
 }
 
 int func_ov002_0225e60c(void) {
-    Struct_ov002_02261ca4 *work;
+    Ov002_02261ca4 *work;
     Struct_ov002_0225edb4 *entry;
     int total;
     int i;
@@ -143,7 +93,7 @@ int func_ov002_0225e60c(void) {
     entry = &data_ov002_0225edb4[work->unka0_0];
     total = 0;
     for (i = 0; i < sizeof(entry->unk0) / sizeof(entry->unk0[0]); i++) {
-        file =func_ov000_021b8ff8(entry->unk0[i]);
+        file = func_ov000_021b8ff8(entry->unk0[i]);
         count = func_ov000_021b8f6c(file);
         work->unk60[i] = file;
         for (j = total; j < count + total; j++) {
@@ -158,13 +108,13 @@ int func_ov002_0225e60c(void) {
     objCount = 0;
     total = 0;
     for (i = 0; i < sizeof(entry->unk4) / sizeof(entry->unk4[0]); i++) {
-        Unk021b8e24 params;
+        Ov000_021b8e24 params;
 
         func_ov000_021b9c68(&params);
         params.unk0 = entry->unk4[i];
         params.unk4 = &work->unk60[i + 1];
         params.unk8 = work->unk54;
-        params.unkc = &work->unk58[objCount];
+        params.unkC = &work->unk58[objCount];
         params.unk10 = work->unk0;
         params.unk18 = &entry->unk10[total];
         count = func_ov000_021b8e24(&params);
@@ -173,13 +123,13 @@ int func_ov002_0225e60c(void) {
     }
     total = 0;
     for (i = 0; i < sizeof(entry->unk8) / sizeof(entry->unk8[0]); i++) {
-        Unk021b8e24 params;
+        Ov000_021b8e24 params;
 
         func_ov000_021b9c68(&params);
         params.unk0 = entry->unk8[i];
         params.unk4 = &work->unk60[i + 2];
         params.unk8 = work->unk54;
-        params.unkc = &work->unk58[objCount];
+        params.unkC = &work->unk58[objCount];
         params.unk10 = work->unk0;
         params.unk18 = &entry->unk1c[total];
         count = func_ov000_021b8e24(&params);
@@ -198,19 +148,19 @@ int func_ov002_0225e60c(void) {
     NNS_G3dGlbLightColor(1, 0x494e);
     NNS_G3dGlbLightColor(2, 0x7fff);
     NNS_G3dGlbLightColor(3, 0x7fff);
-    REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x300010) | 0x200010;
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x300010) | 0x200010;
     Layer_SetSpriteMapping(9, 2);
     {
         FileNames files = data_ov002_02261b90;
 
         for (i = 0; i < 1; i++) {
             func_0201c2f8();
-            func_0201bb2c(&work->unk80[i], &work->unk84[i], &work->unk88[i], data_ov002_0225ed94[i][0], data_ov002_0225ed94[i][1], 2, files.unk0[i], 1, 0x200, &work->unk8c[i]);
+            func_0201bb2c(&work->unk80[i], &work->unk84[i], &work->unk88[i], data_ov002_0225ed94[i][0], data_ov002_0225ed94[i][1], 2, files.unk0[i].paths, 1, 0x200, &work->unk8c[i]);
         }
     }
     func_ov002_0225eb94();
     GX_DispOn();
-    REG_DISPCNT_SUB |= 0x10000;
+    REG_DB_DISPCNT |= 0x10000;
     gSharedState.lastMusic = gSharedState.music;
     gSharedState.music = 0x2d;
     func_0202d7fc(0x2d, 1, 0, -1);

@@ -7,6 +7,8 @@
 #include "game/ov000_core.h"
 #include "game/ov000_object.h"
 #include "game/ov000_shared.h"
+#include "game/ov000_curve.h"
+#include "game/named_deck.h"
 
 /* data_ov011_0227906c */
 typedef struct Ov011_0227906c {
@@ -101,7 +103,8 @@ typedef struct Ov011_0226d06c {
     u8 padC2B0[8];
     union {
         struct {
-            u8 unkc2b8[0x720];
+            Ov000Curve scroll;
+            u8 unkc2b8Tail[0x70c];
             int unkc9d8;
             int unkc9dc;
             int unkc9e0;
@@ -156,7 +159,10 @@ typedef struct Ov011_0227b6c8Part12E8 {
 typedef struct Ov011_0227b6c8Part1840 {
     Ov000Object unk0;
     Ov000Object unkdc;
-    u8 pad1B8[8];
+    Ov000Texture *unk1b8;
+    u32 unk1bc_0 : 8;
+    u32 unk1bc_8 : 1;
+    u32 unk1bc_9 : 23;
 } Ov011_0227b6c8Part1840;           /* 0x1c0 bytes */
 
 typedef struct Ov011_0226a278 {
@@ -200,7 +206,7 @@ typedef struct Ov011_0227b6c8 {
         };
     };
     void *unk22b0[1];
-    u8 pad22B4[0x78];
+    Ov000Button unk22b4[6];
     int unk232c_0 : 9;
     int unk232c_9 : 9;
     u32 : 1;
@@ -219,8 +225,14 @@ typedef struct Ov011_0227b6c8 {
         u8 unk2330;
         u32 unk2330_;
     };
-    u32 unk2334_0 : 8;
-    u32 unk2334_8 : 1;
+    union {
+        struct {
+            u32 unk2334_0 : 8;
+            u32 unk2334_8 : 1;
+            u32 unk2334_9 : 8;
+        };
+        u8 unk2334;
+    };
 } Ov011_0227b6c8;                   /* 0x2338 bytes */
 
 typedef struct Ov011_0227da00Part6AC {
@@ -234,7 +246,6 @@ typedef struct Ov011_0227da00 {
     Ov000Texture *unkdc;
     Ov000Object unke0;
     Ov000_021bafcc unk1bc;
-    u8 pad1C8[0xc];
     Ov000_021bb0d0 unk1d4[5];
     Ov000Button unk648[5];
     Ov011_0227da00Part6AC unk6ac[5];
@@ -297,9 +308,9 @@ typedef struct Ov011_02279a78 {
     Ov000Object unk1080[2];
     Ov000Object unk1238[7];
     Ov000Object unk183c;
-    u8 pad1918[0x50];
+    Ov000Button unk1918[4];
     Ov000_021bafcc unk1968;
-    u8 pad1974[0x10];
+    Ov000Texture *unk1980;
     Ov000_021bb0d0 unk1984[3];
     int unk1c30;
 } Ov011_02279a78;                   /* 0x1c34 bytes */
@@ -348,5 +359,10 @@ extern Ov011_0227b6c8 data_ov011_0227b6c8;
 extern Ov011_0227c6c8 data_ov011_0227c6c8;
 extern Ov011_0227d6c8 data_ov011_0227d6c8;
 extern Ov011_0227da00 data_ov011_0227da00;
+extern void func_ov011_022654d0(NamedDeck *dst);
+
+extern Ov011_0227b6c8Part1840 data_ov011_0227cf08[1];
+extern void func_ov011_02269244(Ov011_0226a278 *self);
+extern void func_ov011_02269ea0(Ov011_0226a278 *self);
 
 #endif /* GAME_OV011_SHARED_H_ */

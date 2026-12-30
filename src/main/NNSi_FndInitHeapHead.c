@@ -1,7 +1,7 @@
+#include <nnsys/fnd.h>
 #include "game/library_objects.h"
 
 extern int data_021ad8c4;
-extern void NNS_FndInitList(FndList *p, unsigned short v);
 extern FndList *FindListContainHeap(void *key);
 extern void NNS_FndAppendListObject(void *list, void *object);
 

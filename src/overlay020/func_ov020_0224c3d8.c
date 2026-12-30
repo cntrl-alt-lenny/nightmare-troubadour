@@ -2,7 +2,7 @@
 #include "game/ov020_player_fields.h"
 #include "game/ov020_duel.h"
 
-int func_ov020_0224c3d8(Ov020Effect *effect) {
+int func_ov020_0224c3d8(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int opponent = 1 - effect->player;
     int count = gOv020_Duel_GraveCount[opponent & 1].value;
 

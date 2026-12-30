@@ -1,3 +1,13 @@
+/*
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunSoft, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ *
+ * Adapted from fdlibm s_frexp.c to match the game.
+ */
 extern double func_0205df84(double a, double b);
 
 double func_0205beac(double x, int *exponent) {

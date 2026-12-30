@@ -1,21 +1,21 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_turn_view.h"
 
 extern int Ov020_GetSpellCounterCost(Ov020Effect *effect);
 extern void Ov020_FormatDialogNumber(char *destination, const char *format, int value);
-extern void Ov020_ShowPrompt(int player, const char *text);
 extern int func_ov020_021e9b68(Ov020Effect *effect, int player, int slot);
-extern void func_ov020_0222c508(int (*test)(Ov020Effect *effect, int player, int slot));
 extern void Ov020_QueueChangeCappedCounters(int player, int slot, int change);
 
-int Ov020_StartChooseSpellCountersToSpend(Ov020Effect *effect) {
+int Ov020_StartChooseSpellCountersToSpend(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     char buf[256];
 
     switch (gOv020_Chain.startState) {
     case 0:
         /* A small number in place of the format is a message number. */
         Ov020_FormatDialogNumber(buf, (const char *)0x11c, Ov020_GetSpellCounterCost(effect));
-        Ov020_ShowPrompt(effect->player, buf);
+        Ov020_ShowPrompt(effect->player, Ov020_TextMessage(buf));
         effect->targets[2] = Ov020_GetSpellCounterCost(effect);
         gOv020_Chain.startState++;
         return 0;

@@ -1,17 +1,7 @@
 #include "game/ov010_shared.h"
 #include "game/script_player.h"
 
-typedef struct {
-    Script *script;
-    char pad4[0x20];
-    int unk24;
-    char pad28[0x1c];
-    int unk44;
-    char pad48[0x270];
-    int unk2b8;
-} Unk021bb7cc;
-
-int func_ov010_021bb7cc(Unk021bb7cc *arg0) {
+int func_ov010_021bb7cc(Ov010_021bbeb0 *arg0) {
     int value;
     void *object;
     int i;

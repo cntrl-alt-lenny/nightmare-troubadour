@@ -1,58 +1,29 @@
+#include "game/ov020_slot_effects.h"
+#include "game/scene2d.h"
+#include "game/main_shared.h"
+#include "game/ov020_view.h"
+#include "game/ov020_banner.h"
+#include "game/ov020_display_commands.h"
+#include "game/ov020_board.h"
+#include "game/ov020_shared.h"
 #include "game/ov020_dialog.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_status.h"
 #include "game/shared_scene.h"
 #include <nnsys/fnd_heap.h>
 
-#define REG_BLDCNT (*(volatile u16 *)0x04000050)
-#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
-
-typedef struct {
-    char pad0[0xa4];
-    int unkA4;
-    int unkA8;
-    int unkAC;
-} Unk_02282ac8;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-} Ov020Banner;
-
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
-
-typedef struct Unk_022835c4 Unk_022835c4;
-typedef struct Unk_022835d4 Unk_022835d4;
-typedef struct Unk_02284280 Unk_02284280;
-typedef struct Unk_02282b80 Unk_02282b80;
-typedef struct Unk_02282ec4 Unk_02282ec4;
-typedef struct Unk_022834ac Unk_022834ac;
-
 extern char data_02094d6c[];
-extern Unk_02282ac8 data_ov020_02282ac8;
-extern Unk_022835c4 data_ov020_022835c4;
-extern Unk_022835d4 data_ov020_022835d4;
-extern Unk_02284280 data_ov020_02284280;
-extern Unk_02282b80 data_ov020_02282b80;
-extern Ov020Banner data_ov020_02282eb4;
-extern Unk_02282ec4 data_ov020_02282ec4;
-extern Unk_022834ac data_ov020_022834ac;
-extern HeapInfo data_02096f64;
+extern Ov020SmallCardCache data_ov020_02282b80;
 
 extern void Copy32(const void *src, void *dst, unsigned int size);
-extern void func_ov020_0226ec84(Unk_022835c4 *arg0);
+extern void func_ov020_0226ec84(Ov020CardText *arg0);
 extern void func_ov020_02275e90(Unk_022835d4 *arg0);
-extern void Ov020_InitSpriteEffects(Unk_02284280 *arg0);
 extern void func_ov020_0226e964(Ov020DuelStatus *arg0);
-extern void func_ov020_02259440(Unk_02282b80 *arg0);
+extern int func_ov020_02259440(void *cache);
 extern void func_ov020_022656a4(Ov020Banner *banner);
-extern void func_ov020_02269c58(Unk_02282ec4 *arg0);
+extern void func_ov020_02269c58(Ov020BoardMarkers *arg0);
 extern void func_ov020_0226bc6c(Ov020CardInfo *arg0);
-extern void func_ov020_0226aa28(Unk_022834ac *arg0);
+extern void func_ov020_0226aa28(Ov020_022834ac *arg0);
 extern void func_ov020_022622d4(Ov020Dialog *arg0);
 extern void Ov020_SetCardTextView(int view);
 extern void *func_02012c0c(int index);
@@ -60,13 +31,10 @@ extern void *func_02006d98(const char *path, int mode);
 extern int func_ov020_021b96fc(char *script);
 extern void func_02007320(void *p);
 extern int func_ov020_021b975c(void);
-extern void Ov020_QueueShowCardEffect(int player, int cardId);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness);
 extern void func_ov020_022658b8(void *arg0);
 extern void func_ov020_022641dc(Ov020Banner *banner, int mode, int arg2);
 extern int func_ov020_02256dcc(void);
-extern void func_0202d7fc(int a, int b, int c, int d);
+extern void *func_0202d7fc(int a, int b, int c, int d);
 
 int func_ov020_022568dc(void) {
     void *script;
@@ -80,7 +48,7 @@ int func_ov020_022568dc(void) {
     func_ov020_0226e964(&data_ov020_02283560);
     func_ov020_02259440(&data_ov020_02282b80);
     func_ov020_022656a4(&data_ov020_02282eb4);
-    func_ov020_02269c58(&data_ov020_02282ec4);
+    func_ov020_02269c58(&data_ov020_02282ec4.markers);
     func_ov020_0226bc6c(&data_ov020_02283540);
     func_ov020_0226aa28(&data_ov020_022834ac);
     func_ov020_022622d4(&data_ov020_02282c80);

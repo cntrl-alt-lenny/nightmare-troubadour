@@ -7,7 +7,7 @@ extern u32 Ov020_FindCard(u32 copy);
 extern int Ov020_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
 
-int Ov020_ResolveSilentFiend(Ov020Effect *effect) {
+int Ov020_ResolveSilentFiend(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (Ov020_CountFreeMonsterZones(effect->player) == 0) {
         return 0;
     }

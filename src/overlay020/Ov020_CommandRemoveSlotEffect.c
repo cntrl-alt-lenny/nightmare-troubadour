@@ -1,7 +1,7 @@
 #include "game/ov020_command.h"
 
-extern void func_ov020_021bd6a4(int player, int slot, u16 effect, int all);
-extern void func_ov020_021bd620(int player, int slot, u16 effect, int all);
+extern void func_ov020_021bd6a4(int player, int slot, u16 source, int removeAll);
+extern void func_ov020_021bd620(int player, int slot, int effectId, int removeAll);
 
 void Ov020_CommandRemoveSlotEffect(void) {
     int player = (gOv020_CommandQueue.current.p & 0x8000) ? 1 : 0;
@@ -14,7 +14,7 @@ void Ov020_CommandRemoveSlotEffect(void) {
     if (kind >= 6) {
         func_ov020_021bd6a4(player, slot, effect, all);
     } else {
-        func_ov020_021bd620(player, slot, effect, all);
+        func_ov020_021bd620(player, slot, (u16)effect, all);
     }
     gOv020_CommandQueue.active = 0;
 }

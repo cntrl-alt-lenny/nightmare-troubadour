@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_field.h"
@@ -9,13 +10,17 @@
 void Ov020_ListCardsForDeckRitualMonsters(int player, int unusedEffectId, int unusedFilter) {
     u32 i;
 
-    for (i = 0; i < DUEL.players[player & 1].deckCount; i++) {
-        int id = DUEL.players[player & 1].deck[i].id;
+    i = 0;
+    if (i < gOv020_Duel_DeckCount[player & 1].value) {
+        do {
+            int id = DUEL.players[player & 1].deck[i].id;
 
-        if (Card_IsMonster(id) != 0) {
-            if (Card_GetFrame(id) == 3) {
-                Ov020_AddToCardList(player, DECK, i);
+            if (Card_IsMonster(id) != 0) {
+                if (Card_GetFrame(id) == 3) {
+                    Ov020_AddToCardList(player, DECK, i);
+                }
             }
-        }
+            i++;
+        } while (i < gOv020_Duel.players[player & 1].deckCount);
     }
 }

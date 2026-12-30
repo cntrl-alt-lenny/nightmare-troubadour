@@ -1,3 +1,4 @@
+#include <nitro/io.h>
 #include "game/alarm.h"
 #include "game/irq_callback.h"
 #include <nitro/os_irq.h>
@@ -11,7 +12,7 @@ void OSi_SetTimer(Alarm *alarm) {
     s64 delta;
     unsigned short count;
     u64 now = OS_GetTick();
-    *(volatile unsigned short *)0x04000106 = 0;
+    REG_TM1CNT_H = 0;
     delta = alarm->time - now;
     OSi_EnterTimerCallback(1, OSi_AlarmHandler, 0);
     count = 0;
@@ -20,7 +21,7 @@ void OSi_SetTimer(Alarm *alarm) {
     } else if (delta < 0x10000) {
         count = ~delta;
     }
-    *(volatile unsigned short *)0x04000104 = count;
-    *(volatile unsigned short *)0x04000106 = 0xc1;
+    REG_TM1CNT_L = count;
+    REG_TM1CNT_H = 0xc1;
     OS_EnableIrqMask(0x10);
 }

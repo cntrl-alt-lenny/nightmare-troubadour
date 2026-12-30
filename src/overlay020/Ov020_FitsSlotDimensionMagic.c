@@ -5,7 +5,7 @@
 
 /* A monster that the effect's player can Tribute. With no free zone left, the Tribute must also
  * make room on that player's own side. */
-int Ov020_FitsSlotMagicalDimension(Ov020Effect *effect, int player, int slot) {
+int Ov020_FitsSlotDimensionMagic(Ov020Effect *effect, int player, int slot) {
     if (Ov020_CanTribute(effect->player, player, slot) == 0) {
         return 0;
     }

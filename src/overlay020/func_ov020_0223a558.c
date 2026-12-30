@@ -1,3 +1,5 @@
+#include "game/ov020_field_selection.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_player_types.h"
@@ -7,11 +9,9 @@
 extern int Ov020_FilterOtherHandCard(int player, int slot, int index);
 extern int Ov020_FilterOtherHandMonster(int player, int slot, int index);
 extern int Ov020_FilterFengshengMirrorSpirit(int player, int slot, int index);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_QueueSetHandOpen(int player, int open);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int func_ov020_022448b4(int player, int (*accepts)(int player, int slot, int index));
-extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
 extern int Ov020_IsTargetPicked(void);
 extern void Ov020_QueueShowTargetCopy(int player, int area, int value);
 

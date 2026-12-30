@@ -1,8 +1,8 @@
+#include "game/ov020_events.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 
 int func_ov020_02237bac(int player) {
     u32 i;
@@ -15,7 +15,7 @@ int func_ov020_02237bac(int player) {
         if (gOv020_Duel_GraveCount[player & 1].value > i) {
             row = &gOv020_Duel.players[player & 1];
             card = row->grave;
-            packed = ((player << 31) & 0x80000000) | 0x44e0000;
+            packed = (((unsigned int)player << 31) & 0x80000000) | 0x44e0000;
             do {
                 if (card->id == 0x1181 && card->used == 0) {
                     if (func_ov020_021e04ec(packed | (card->id & 0xffff),

@@ -1,8 +1,8 @@
+#include "game/ov020_slot_stats.h"
 #include "game/ov020_duel.h"
 
 extern int func_ov020_021c0448(int player, int slot);
 extern u32 Card_GetType(int id);
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
 
 int func_ov020_021c6828(int player, int slot, int exclude) {

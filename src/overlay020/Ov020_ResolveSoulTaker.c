@@ -3,7 +3,7 @@
 #include "game/ov020_leave_field.h"
 #include "game/ov020_queue.h"
 
-int Ov020_ResolveSoulTaker(Ov020Effect *effect) {
+int Ov020_ResolveSoulTaker(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int location;
 
     if (Ov020_IsTargetStillThere(effect, 0, &location) != 0) {

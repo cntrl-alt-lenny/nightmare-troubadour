@@ -3,7 +3,7 @@
 extern int Ov020_CountActiveCards(int id);
 extern int Ov020_CanSpecialSummon(int player);
 
-int Ov020_CanActivateSpecialSummonByTribute(Ov020Effect *effect) {
+int Ov020_CanActivateSpecialSummonByTribute(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (Ov020_CountActiveCards(0x13f2) > 0) {
         return 0;
     }

@@ -4,7 +4,7 @@
 extern int Ov020_RemoveSlotFromPlay(Ov020Effect *effect, int player, int slot, int flags);
 extern void Ov020_QueueSetSlotCounter(int player, int slot, int value);
 
-int Ov020_ResolveTheWingedDragonOfRa(Ov020Effect *effect) {
+int Ov020_ResolveTheWingedDragonOfRa(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (effect->targets[2]) {
     case 1:
         if (Ov020_IsTargetStillThere(effect, 0, 0)) {

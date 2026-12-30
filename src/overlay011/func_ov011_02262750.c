@@ -1,5 +1,7 @@
 #include "game/ov000_object.h"
 #include "game/ov011_shared.h"
+#include "game/object3d.h"
+#include "game/ov000_shared.h"
 
 typedef struct {
     Ov000Object unk0;
@@ -16,14 +18,12 @@ typedef struct {
 
 extern int func_ov000_021bdad8(int id, Ov000Texture **out);
 extern void func_ov000_021bda5c(int id);
-extern void func_ov000_021bb6b4(Ov000Object *model, int value);
 extern void func_ov000_021bb5c0(Ov000Object *model, int width, int height);
-extern void func_ov000_021bb5d8(Ov000Object *model, int value);
 extern void func_ov000_021ba074(Ov000Object *model, Ov000Texture *texture);
 /* Its definition names only the first parameter; r1 and r2 are set for it here. */
 extern void func_ov000_021bb670(Ov000Object *model, int x, int y);
 extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int height);
-extern void func_0203abf4(void *obj, int value);
+extern void func_0203abf4(Model *model, int value);
 extern void func_ov000_021bb68c(Ov000Object *model, u32 value);
 /* Its definition names only the first parameter; r1 is set for it here. */
 extern void func_ov000_021bb710(Ov000Object *model, int value);

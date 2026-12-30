@@ -1,23 +1,9 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/save.h"
-
-typedef struct {
-    char pad0[0x40];
-    int unk40;
-    char pad44[4];
-    int unk48;
-    char pad4c[0x2c];
-    int unk78;
-    char pad7c[0x1150];
-    int unk11cc[2][7];
-    int unk1204[2];
-    char pad120c[0x39c];
-    u16 unk15a8[0xe0];
-} UnkOv022_02267e44;
+#include "game/ov022_shared.h"
 
 typedef struct TextState TextState;
 
-extern UnkOv022_02267e44 data_ov022_02267e44;
 extern TextState data_02093df0;
 
 extern void Text_SetWidthModeForLanguage(int language);
@@ -28,7 +14,7 @@ extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int
 extern unsigned short *G2S_GetBG1ScrPtr(void);
 
 void func_ov022_02266a28(int mode) {
-    UnkOv022_02267e44 *scene = &data_ov022_02267e44;
+    Ov022_02267e44 *scene = &data_ov022_02267e44;
     int i;
     int firstTile;
 
@@ -39,10 +25,10 @@ void func_ov022_02266a28(int mode) {
         u16 *map;
 
         if (mode == 1) {
-            card = scene->unk11cc[i][scene->unk1204[i]];
+            card = scene->unk11CC[i][scene->unk1204[i]].id;
         }
         if (mode == 2) {
-            card = scene->unk11cc[1 - i][scene->unk1204[1 - i]];
+            card = scene->unk11CC[1 - i][scene->unk1204[1 - i]].id;
         }
         firstTile = 0x101 + i * 0x60;
         Text_InitArea(&data_02093df0, 0x20, 3);

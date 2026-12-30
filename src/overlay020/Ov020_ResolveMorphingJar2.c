@@ -3,19 +3,6 @@
 #include "game/ov020_player_fields.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 unk2_12 : 4;
-    u16 unk4_0 : 2;
-    u16 effectNegated : 1;
-    u16 unk4_3 : 13;
-    u16 unk6;
-    u16 targets[4];
-} Ov020EffectView;
-
 extern Ov020CardWord data_ov020_0228072c[];
 extern int Card_IsMonster(int id);
 extern int Card_IsToken(int id);
@@ -38,7 +25,7 @@ extern void Ov020_SendDeckTopToGrave(int player, int count, int opposingEffect);
 extern void func_ov020_021d4470(int player, u32 mask);
 extern void Ov020_EndEventGroup(void);
 
-int Ov020_ResolveMorphingJar2(Ov020EffectView *effect) {
+int Ov020_ResolveMorphingJar2(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     Ov020CardWord *card;
     int i;
     int j;
@@ -62,7 +49,7 @@ int Ov020_ResolveMorphingJar2(Ov020EffectView *effect) {
                 }
             }
         }
-        Ov020_ReturnSlotsToDeck((Ov020Effect *)effect, 0x1f001f);
+        Ov020_ReturnSlotsToDeck(effect, 0x1f001f);
         for (i = 0; i < 2; i++) {
             side = data_ov020_0228204c.turnPlayer ^ i;
             if (effect->targets[side] != 0) {

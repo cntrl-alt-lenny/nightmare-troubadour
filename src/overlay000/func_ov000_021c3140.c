@@ -1,15 +1,7 @@
 #include "game/save.h"
+#include "game/main_shared.h"
 
-typedef struct {
-    char pad0[0x10];
-    u32 unk10_0 : 24;
-    u32 unk10_24 : 6;
-    u32 unk10_30 : 2;
-    u16 unk14;
-    u16 unk16;
-} Struct_020192dc;
-
-extern Struct_020192dc *func_020192dc(void);
+extern Main_020192dc *func_020192dc(void);
 extern void func_02027d90(int arg0);
 extern void func_020274ec(int arg0, int arg1);
 extern void func_02027538(int arg0, int arg1);

@@ -1,12 +1,5 @@
 #include "game/main_shared.h"
 
-typedef struct {
-    void *unk0;
-    void *unk4;
-    void *unk8;
-} UnkStruct_021ab294;
-
-extern UnkStruct_021ab294 *data_021ab294;
 
 extern void func_02007320(void *p);
 extern void NNS_FndFreeToExpHeap(void *heap, void *block);

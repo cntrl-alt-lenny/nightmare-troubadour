@@ -8,9 +8,16 @@ enum { REQUEST_CLOSE = 1, REQUEST_PAUSE = 2, REQUEST_START = 4, REQUEST_REPLACED
 enum { OPERAND_NUMBER, OPERAND_VALUE };
 enum { SCRIPT_EVENTS = 4, SCRIPT_CALLS = 4, SCRIPT_ITEMS = 256 };
 
+typedef struct ScriptMotionCommand {
+    u32 durationAndMode;
+    u32 xy;
+    u32 z;
+} ScriptMotionCommand;
+
 typedef struct ScriptObjectState {
     union {
         u32 *pc;
+        ScriptMotionCommand *motionCommand;
         const void *commands;       /* initial address from the script entry */
     };
     int timer;

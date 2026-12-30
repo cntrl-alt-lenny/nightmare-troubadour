@@ -1,3 +1,4 @@
+#include "game/ov020_field_selection.h"
 #include "game/ov020_ai_filter.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_turn_view.h"

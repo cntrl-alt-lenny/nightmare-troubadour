@@ -1,14 +1,13 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
 extern int func_ov020_021eea6c(Ov020Effect *effect);
-extern void Ov020_ShowPrompt(int player, int text);
 extern int Ov020_CountMonsters(int player);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern int Ov020_AskYesNo(const char *text);
 extern void Ov020_RequestCardPrompt(int player, int id);
 
 int Ov020_StartOptionalActivation(Ov020Effect *effect, Ov020Effect *previous) {
@@ -79,7 +78,7 @@ int Ov020_StartOptionalActivation(Ov020Effect *effect, Ov020Effect *previous) {
                 break;
             }
             Ov020_FormatText(text, format, Card_GetName(id));
-            Ov020_AskYesNo(text);
+            Ov020_AskYesNo(Ov020_TextMessage(text));
         }
         gOv020_Chain.startState++;
         return 0;

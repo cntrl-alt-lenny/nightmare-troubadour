@@ -8,8 +8,8 @@ extern int func_ov000_021b9630(G3dTex **p);
 extern int func_ov000_021b9620(G3dTex **p);
 extern void func_02007320(void *p);
 
-int func_ov000_021b952c(Ov000Texture *arg0)
-{
+int func_ov000_021b952c(void *context) {
+    Ov000Texture *arg0 = context;
     if (arg0->unk4 != 0 && (func_ov000_021b9640(&arg0->unk0) != 0 || func_ov000_021b9630(&arg0->unk0) != 0)) {
         void *old = arg0->unk4;
         func_02007320(old);

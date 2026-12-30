@@ -1,20 +1,6 @@
-typedef struct {
-    int unk0;
-    int state;
-    int unk8;
-    int timer;
-    char pad10[0x14];
-    int *unk24;
-    int unk28;
-    int unk2C[5];
-    int unk40[10];
-} UnkStruct;
+#include "game/ov007_shared.h"
 
-extern int func_ov007_021b7860(UnkStruct *self);
-extern int func_ov007_021b7560(UnkStruct *self);
-extern int func_ov007_021b7204(UnkStruct *self);
-
-int func_ov007_021b7b78(UnkStruct *self) {
+int func_ov007_021b7b78(Ov007_021b8ecc *self) {
     switch (self->state) {
     case 0:
         if (self->timer == 3) {

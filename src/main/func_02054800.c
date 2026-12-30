@@ -1,48 +1,14 @@
+#include "game/wireless_library.h"
+#include "game/wm_sharing.h"
 typedef unsigned short u16;
-
-typedef struct {
-    u16 aids;
-    u16 receivedAids;
-    unsigned char data[0x1fc];
-} WmSharedSet;
-
-typedef struct {
-    WmSharedSet sets[4];
-    u16 sequences[4];
-    u16 fillIndex;
-    u16 sentIndex;
-    u16 readIndex;
-    u16 aids;
-    u16 stride;
-    u16 count;
-    u16 setSize;
-    u16 port;
-    u16 isDouble;
-    u16 readSequence;
-    u16 status;
-    u16 unk81e;
-} WmDataSharing;
-
-typedef struct {
-    u16 unk0;
-    u16 error;
-    u16 state;
-    u16 unk6;
-    void *unk8;
-    u16 *data;
-    u16 length;
-    u16 aid;
-    unsigned char pad14[6];
-    u16 sequence;
-    void *arg;
-} WmPortEvent;
 
 extern int OS_DisableIrq(void);
 extern int OS_RestoreIrq(int state);
 extern void func_020545c4(WmDataSharing *sharing, int aid, void *src);
 extern void func_02054438(WmDataSharing *sharing, int leaveOut);
 
-void func_02054800(WmPortEvent *event) {
+void func_02054800(WmEvent *message) {
+    WmPortEvent *event = &message->port;
     WmDataSharing *sharing = event->arg;
 
     if (sharing == 0) {

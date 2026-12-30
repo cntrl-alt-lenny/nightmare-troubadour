@@ -1,43 +1,4 @@
-typedef struct {
-    unsigned short step;
-    unsigned short period;
-    unsigned short start;
-} TrackChannel;
-
-typedef struct {
-    unsigned short unk0;
-    TrackChannel scale[3];
-    TrackChannel rotation[3];
-    TrackChannel translation[3];
-} NodeTrack;
-
-typedef struct {
-    int unk0;
-    int *scales;
-    int *rotations;
-    int *translations;
-    int unk10;
-    NodeTrack *tracks;
-} NodeAnimation;
-
-typedef struct {
-    char pad0[0x84];
-    NodeAnimation *nodeAnimation;
-} Object3d;
-
-typedef struct {
-    char pad0[0x4c];
-    int scaleX;
-    int scaleY;
-    int scaleZ;
-    short rotationX;
-    short rotationY;
-    short rotationZ;
-    int x;
-    int y;
-    int z;
-} ModelNode;
-
+#include "game/object3d.h"
 void func_0200da08(Object3d *object, int index, int frame, ModelNode *out) {
     NodeTrack *track;
     NodeAnimation *data = object->nodeAnimation;

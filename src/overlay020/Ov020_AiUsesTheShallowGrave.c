@@ -6,7 +6,7 @@ extern int Card_GetDefence(int id);
 extern void Ov020_AiGetHighestAttackAndDefense(int player, int *attack, int *defence, int faceUpOnly);
 extern int Card_GetFrame(int id);
 
-int Ov020_AiUsesTheShallowGrave(Ov020Effect *effect) {
+int Ov020_AiUsesTheShallowGrave(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int threshold = 0;
     int attack, defence;
 

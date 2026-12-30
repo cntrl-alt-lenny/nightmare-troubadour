@@ -1,12 +1,10 @@
 #include "game/ov006_shared.h"
+#include "game/scene2d.h"
 
 typedef unsigned int u32;
 
 struct SoundEntry;
 
-#define REG_BG3OFS (*(volatile u32 *)0x0400001c)
-
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_ov006_021be8b4(Ov006_021c03f4 *self, int arg1);
 
 int func_ov006_021bebf8(Ov006_021c03f4 *self) {

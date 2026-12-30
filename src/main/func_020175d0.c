@@ -1,55 +1,15 @@
-typedef unsigned int u32;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    u32 unk8_0 : 4;
-    u32 unk8_4 : 28;
-    int unkc;
-    u32 unk10_0 : 8;
-    u32 unk10_8 : 16;
-    u32 unk10_24 : 8;
-} UnkStruct_020180a8;
-
-typedef struct {
-    char pad0[0x480];
-    u32 unk480_0 : 16;
-    u32 unk480_16 : 8;
-    u32 unk480_24 : 1;
-    u32 unk480_25 : 7;
-    u32 unk484;
-    u32 unk488_0 : 1;
-    u32 unk488_1 : 31;
-    int unk48c;
-    u32 unk490_0 : 1;
-    u32 unk490_1 : 1;
-    u32 unk490_2 : 30;
-    u32 unk494_0 : 8;
-    u32 unk494_8 : 1;
-    u32 unk494_9 : 1;
-    u32 unk494_10 : 1;
-    u32 unk494_11 : 1;
-    u32 unk494_12 : 2;
-    u32 unk494_14 : 2;
-    u32 unk494_16 : 16;
-    char pad498[0x14];
-    int unk4ac;
-    int unk4b0;
-    u32 unk4b4;
-    int unk4b8;
-} UnkStruct_02019a88;
-
-extern UnkStruct_02019a88 *func_02019a88(void);
+#include "game/main_shared.h"
+extern Main_02019a88 *func_02019a88(void);
 extern int func_02019af8(void);
 extern unsigned int func_020189e0(void);
 extern void func_02019208(int id);
 extern void func_020180c8(void);
 extern unsigned int func_02018b18(void);
-extern unsigned int func_020180a8(UnkStruct_020180a8 *arg0);
+extern unsigned int func_020180a8(Main_020192dc *arg0);
 extern int func_02012ff4(void);
 
-void func_020175d0(UnkStruct_020180a8 *arg0) {
-    UnkStruct_02019a88 *work = func_02019a88();
+void func_020175d0(Main_020192dc *arg0) {
+    Main_02019a88 *work = func_02019a88();
 
     if (work->unk4b4 == 0 && work->unk480_24) {
         if (work->unk4b8 == 0) {

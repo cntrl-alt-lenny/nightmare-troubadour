@@ -5,7 +5,7 @@ extern void Ov020_BeginEventGroup(void);
 extern void Ov020_EndEventGroup(void);
 extern int Ov020_TryChangePosition(Ov020Effect *effect, int player, int slot, int toggleFace, int minFlipKind);
 
-int Ov020_ResolveDesertSunlight(Ov020Effect *effect) {
+int Ov020_ResolveDesertSunlight(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
 
     switch (gOv020_Chain.resolveResult) {

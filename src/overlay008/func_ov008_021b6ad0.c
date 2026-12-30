@@ -1,7 +1,7 @@
 #include "game/main_shared.h"
 #include "game/ov008_shared.h"
 
-extern BOOL func_02006590(void);
+extern u32 func_02006590(void);
 extern int func_020202fc(int, int);
 extern int func_ov008_021b69e8(Ov008_021b6980 *arg0);
 

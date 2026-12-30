@@ -1,8 +1,9 @@
+#include <nitro/shared_work.h>
 #include "game/system_start.h"
 
 struct OSLockWord;
 
 int OS_TryLockCartridge(int lockId) {
-    return OSi_DoTryLockByWord(lockId, (struct OSLockWord *)0x27fffe8, OSi_AllocateCartridgeBus,
+    return OSi_DoTryLockByWord(lockId, CARTRIDGE_BUS_LOCK, OSi_AllocateCartridgeBus,
                                1);
 }

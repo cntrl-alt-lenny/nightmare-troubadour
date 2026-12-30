@@ -4,7 +4,7 @@
 
 extern void Ov020_OpenCardList(int player, int mode, int card, int filter);
 
-int Ov020_ResolveAncientTelescope(Ov020Effect *effect) {
+int Ov020_ResolveAncientTelescope(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player = effect->player;
 
     if (gOv020_Duel_DeckCount[(1 - player) & 1].value != 0 && gOv020_PlayerTypes[player] != 1) {

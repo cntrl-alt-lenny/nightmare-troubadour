@@ -1,12 +1,11 @@
+#include "game/ov020_chain.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-typedef int (*TargetFilter)(Ov020Effect *effect, int player, int slot);
 extern int func_ov020_0224e4dc(Ov020Effect *effect, Ov020Effect *previous, int card);
 extern void func_ov020_0221e32c(Ov020Effect *effect, Ov020Effect *previous);
-extern void func_ov020_0222c53c(TargetFilter filter);
 
 int Ov020_ChooseDarkSpiritOfTheSilent(Ov020Effect *effect, Ov020Effect *previous) {
     switch (gOv020_Chain.choiceState) {

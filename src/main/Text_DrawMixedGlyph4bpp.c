@@ -1,15 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct {
-    int unk0;
-} TextState;
-
-extern char *data_02093dc8[9][2];
-
-extern void func_02003570(TextState *text, int code, void *tiles, int x, int y, int size);
-extern void func_02005618(void *glyph, int x, int y, int size, int width, void *tiles, int rowBytes);
-
+#include "game/glyph_tiles.h"
+#include "game/text.h"
 static inline int GetLevel1Index(u8 lead, u8 trail) {
     return (lead - 0x88 - (lead >= 0xe0 ? 0x40 : 0)) * 188 + (trail + 0x170) - (trail >> 7);
 }
@@ -18,7 +8,7 @@ static inline int GetSymbolIndex(u8 lead, u8 trail) {
     return (lead - 0x81) * 188 + (trail - 0x40) - (trail >> 7);
 }
 
-void Text_DrawMixedGlyph4bpp(TextState *text, int code, void *tiles, int x, int y, int size) {
+void Text_DrawMixedGlyph4bpp(TextState *text, int code, char *tiles, int x, int y, int size) {
     int glyphBytes;
     int rowBytes;
     char *base;
@@ -60,5 +50,5 @@ void Text_DrawMixedGlyph4bpp(TextState *text, int code, void *tiles, int x, int 
         break;
     }
     base += glyphBytes * code;
-    func_02005618(base, x, y, size, text->unk0, tiles, rowBytes);
+    func_02005618((const u8 *)base, x, y, size, text->width, (u32 *)tiles, rowBytes);
 }

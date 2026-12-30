@@ -3,7 +3,7 @@
 extern void func_ov000_021bb5b4(Ov000Object *obj, int *x, int *y);
 extern void func_ov000_021bb648(Ov000Object *obj, int *x, int *y);
 extern u32 Touch_IsHeld(void);
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern void Touch_GetPoint(int *x, int *y);
 extern u32 Touch_IsPressed(void);
 extern Ov000Object *func_ov000_021bb730(void);

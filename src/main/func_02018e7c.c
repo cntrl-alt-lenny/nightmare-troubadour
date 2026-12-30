@@ -1,6 +1,7 @@
-typedef struct UnkStruct_02019a88 UnkStruct_02019a88;
+#include "game/main_shared.h"
+typedef struct Main_02019a88 Main_02019a88;
 
-extern UnkStruct_02019a88 *func_02019a88(void);
+extern Main_02019a88 *func_02019a88(void);
 extern unsigned int func_02018b28(int index);
 
 int func_02018e7c(int index) {

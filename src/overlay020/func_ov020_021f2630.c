@@ -2,7 +2,7 @@
 
 extern int func_ov020_021c0274(int player, int slot);
 
-int func_ov020_021f2630(Ov020Effect *effect) {
+int func_ov020_021f2630(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (effect->event != 0x12) {
         return 0;
     }

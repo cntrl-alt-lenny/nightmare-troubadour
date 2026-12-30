@@ -15,7 +15,7 @@ int func_ov020_021c006c(int player, int slot, int cardId, int sourceSlot, int ch
             notMonster = 0;
         }
     }
-    if (Ov020_GetSlot(player, slot)->active) {
+    if (Ov020_GetSlot(player, slot)->faceUp) {
         switch (Ov020_GetSlot(player, slot)->card.id) {
         case 0x150c:
             if (!((Ov020_GetSlot(player, slot)->flags >> 5) & 1) && slot >= 5 && cardId != 0

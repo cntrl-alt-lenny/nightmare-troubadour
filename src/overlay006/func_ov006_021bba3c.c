@@ -1,41 +1,9 @@
-#include "game/memory_clear.h"
+#include "game/ov006_shared.h"
+#include <nitro/mi.h>
 #include "game/save.h"
 #include "game/text.h"
 
 typedef struct Script Script;
-
-typedef struct {
-    char pad0[8];
-    int unk8;
-} UnkInfo;
-
-typedef struct {
-    char pad0[0x10];
-    UnkInfo *unk10;
-    short id;
-    u16 unk16_0 : 1;
-    u16 unk16_1 : 1;
-} Node;
-
-typedef struct {
-    Node *node;
-    int depth;
-} UnkRow;
-
-typedef struct {
-    Script *script;
-    char pad4[0x20];
-    int unk24;
-    int unk28;
-    int unk2C;
-    int unk30;
-    int unk34;
-    char pad38[0xc];
-    int unk44;
-    char pad48[0x24];
-    UnkRow *unk6C;
-    int unk70;
-} UnkStruct;
 
 extern int data_ov006_021bf194[];
 extern int data_ov006_021bf17c[];
@@ -46,7 +14,7 @@ extern void ScriptObject_SetValue(void *object, int index, int value);
 extern int func_02000d5c(const char *string, int size);
 extern int Text_GetWidthWithSpaces(char *string, int size, int spaceWidth);
 
-int func_ov006_021bba3c(UnkStruct *self) {
+int func_ov006_021bba3c(Ov006_021bb7dc *self) {
     int limit;
     int flags;
     int i;
@@ -58,7 +26,7 @@ int func_ov006_021bba3c(UnkStruct *self) {
     MI_CpuClearFast(tiles + 0xae0, 0x3a00);
     for (i = 0; i < 8; i++) {
         int row = i + ((self->unk24 == 0 ? self->unk30 : self->unk34) + 1);
-        UnkRow *entry;
+        Ov006NodeEntry *entry;
         int y = i * 16 + 0x30;
         void *object;
         char *string;

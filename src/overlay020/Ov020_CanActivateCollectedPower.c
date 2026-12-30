@@ -1,8 +1,9 @@
+#include "game/ov020_effect.h"
 #include "game/ov020_player.h"
 
 extern int func_ov020_021bfe00(int player, int slot, int cardId);
 
-int Ov020_CanActivateCollectedPower(void) {
+int Ov020_CanActivateCollectedPower(Ov020Effect *unusedEffect, Ov020Effect *unusedContext) {
     int player;
     int slot;
 

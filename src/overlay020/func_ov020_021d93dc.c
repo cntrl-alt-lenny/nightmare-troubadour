@@ -1,51 +1,35 @@
+#include "game/ov020_events.h"
+#include "game/ov020_slot_effects.h"
+#include "game/ov020_effect.h"
+#include "game/ov020_slot_stats.h"
+#include "game/ov020_effects.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_turn_view.h"
 
-typedef union {
-    u32 raw;
-    struct {
-        u32 copy : 8;
-        u32 controller : 1;
-        u32 slot : 4;
-        u32 unk0_13 : 1;
-        u32 unk0_14 : 1;
-        u32 unk0_15 : 1;
-        u32 unk0_16 : 1;
-        u32 sourcePlayer : 1;
-        u32 destination : 4;
-        u32 unk0_22 : 1;
-        u32 unk0_23 : 9;
-    } bits;
-} UnkEvent;
-
 extern int Ov020_GetEquippedSlot(int player, int slot);
 extern u16 func_ov020_021bc960(int sourcePlayer, int sourceSlot);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern int Card_IsMonster(int id);
 extern int Card_IsArchfiend(int id);
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 extern int Card_IsFusion(int id);
 extern int func_ov020_021c45c8(int player, int cardId);
-extern int func_ov020_021da624(Ov020Node *node, UnkEvent *event);
-extern int Ov020_FindNodeWhereFromSlot(Ov020Slot *card, int (*callback)(Ov020Node *node, UnkEvent *event), UnkEvent *event);
+extern int func_ov020_021da624(Ov020Node *node, void *context);
 extern int Ov020_IsCardProhibited(int cardId, int copy);
 extern void func_ov020_021ddbbc(int player, int area, u16 cardId, int index);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov020_QueueLoseLifePointsByEffect(int player, int amount, int byOpponent, u16 cardId);
 extern int Ov020_SlotHasEffectKind(int player, int slot, int effectId, int value);
 extern int Ov020_CountFaceUpCardsOf(int player, int id);
 extern int func_ov020_021c6c50(int player, int slot);
 extern u32 Card_GetType(int id);
 
-void func_ov020_021d93dc(UnkEvent event, Ov020Slot *card, int flags) {
-    int controller = event.bits.controller;
-    int slot = event.bits.slot;
+void func_ov020_021d93dc(SlotDepartureEvent event, Ov020Slot *card, int flags) {
+    int controller = event.controller;
+    int slot = event.slot;
     int id = card->card.id;
-    int opposing = event.bits.sourcePlayer != controller;
-    int unk22Clear = event.bits.unk0_22 == 0;
-    int toGrave = event.bits.destination == 0xe;
-    int unk14 = event.bits.unk0_14;
-    int unk15 = event.bits.unk0_15;
+    int opposing = event.sourcePlayer != controller;
+    int unk22Clear = event.skipCheck == 0;
+    int toGrave = event.destination == 0xe;
+    int unk14 = event.countsAsDestroyed;
+    int unk15 = event.battleLoss;
     int flag18 = (flags & 0x40000) != 0;
     int flag19 = (flags & 0x80000) != 0;
     int flag20 = (flags & 0x100000) != 0;
@@ -168,7 +152,7 @@ void func_ov020_021d93dc(UnkEvent event, Ov020Slot *card, int flags) {
         result = flag19 && toGrave;
         break;
     case 0x13a1:
-        if (card->faceUp != 0 && event.bits.destination == 0xd) {
+        if (card->faceUp != 0 && event.destination == 0xd) {
             int player = card->card.player;
 
             func_ov020_021e04ec((((u32)player << 31) & 0x80000000) | 0x364d0000 | (id & 0xffff),
@@ -287,19 +271,19 @@ void func_ov020_021d93dc(UnkEvent event, Ov020Slot *card, int flags) {
     switch (result) {
     case 1:
         func_ov020_021e04ec((((u32)card->card.player << 31) & 0x80000000) |
-                                (((event.bits.unk0_15 ? 0x16 : 0x1b) << 25) & 0x7e000000) | 0x4e0000 |
+                                (((event.battleLoss ? 0x16 : 0x1b) << 25) & 0x7e000000) | 0x4e0000 |
                                 (id & 0xffff),
                             (u16)(card->card.player + card->card.index * 2), event.raw);
         return;
     case 2:
         func_ov020_021e04ec((((u32)controller << 31) & 0x80000000) |
-                                (((event.bits.unk0_15 ? 0x16 : 0x1b) << 25) & 0x7e000000) | 0x500000 |
+                                (((event.battleLoss ? 0x16 : 0x1b) << 25) & 0x7e000000) | 0x500000 |
                                 (id & 0xffff),
                             (u16)(card->card.player + card->card.index * 2), event.raw);
         return;
     case 3:
         func_ov020_021e04ec((((u32)controller << 31) & 0x80000000) |
-                                (((event.bits.unk0_15 ? 0x16 : 0x1b) << 25) & 0x7e000000) | 0x200000 |
+                                (((event.battleLoss ? 0x16 : 0x1b) << 25) & 0x7e000000) | 0x200000 |
                                 (((u32)slot << 16) & 0x1f0000) | (id & 0xffff),
                             (u16)(card->card.player + card->card.index * 2), event.raw);
         return;

@@ -1,14 +1,14 @@
-#include "game/memory_clear.h"
+#include "nnsys/fnd_heap.h"
+#include "nitro/gx_load.h"
+#include <nitro/mi.h>
 #include "game/ov000_object.h"
 #include "game/text.h"
 
 extern void *data_02096f90;
 extern TextState data_02093df0;
-extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
 extern void func_02007564(void *block, int group);
 extern void DC_FlushRange(const void *start, u32 size);
-extern void GXS_LoadOBJ(void *src, int off, u32 len);
-extern void func_02007320(Ov000TextureNode *p);
+extern void func_02007320(void *buffer);
 extern void NNS_FndFreeToExpHeap(void *heap, void *block);
 
 int func_ov020_02261fcc(char *string, int tileOffset) {

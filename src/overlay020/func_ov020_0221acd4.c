@@ -3,7 +3,7 @@
 extern int Ov020_GetSlotEffectValue(int player, int slot, int effectId);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);
 
-int func_ov020_0221acd4(Ov020Effect *effect) {
+int func_ov020_0221acd4(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int value;
 
     if (effect->category != 2) {

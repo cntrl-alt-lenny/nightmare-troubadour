@@ -1,13 +1,7 @@
-#include "game/memory_clear.h"
+#include "game/ov020_dialog.h"
+#include <nitro/mi.h>
 #include "game/text.h"
 #include <nitro/g2.h>
-
-typedef struct Dialog {
-    int unk0;
-    int unk4;
-    char pad8[0x20];
-    int row;
-} Dialog;
 
 extern TextState data_02093df0;
 
@@ -15,7 +9,7 @@ extern char *DialogText_Get(int index);
 extern void func_02001364(TextState *text, const char *string, char *tiles, int x, int y, int size);
 
 /* text is an address, or the number of a text when its upper half is 0. */
-void func_ov020_0226023c(Dialog *dialog, char *text) {
+void func_ov020_0226023c(Ov020Dialog *dialog, char *text) {
     char *tiles = (char *)G2S_GetBG2CharPtr() + 0x40;
 
     data_02093df0.y = 0;
@@ -23,7 +17,7 @@ void func_ov020_0226023c(Dialog *dialog, char *text) {
         if ((u16)((u32)text >> 16) == 0) {
             text = DialogText_Get((int)text);
         }
-        if (dialog->unk4 < 0) {
+        if (dialog->mode < 0) {
             Text_InitArea(&data_02093df0, 0x1a, 2);
             MI_CpuClearFast(tiles, 0x680);
             Text_DrawWithOutline(&data_02093df0, text, tiles, 4, 1, 0xc);

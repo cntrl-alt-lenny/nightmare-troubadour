@@ -7,7 +7,7 @@ extern void Ov020_QueueSetDuelFlag(int a, int b);
 extern int Ov020_TryChangePosition(Ov020Effect *effect, int player, int slot, int toggleFace, int minFlipKind);
 extern void Ov020_RequestDamageStep(int a);
 
-int Ov020_ResolveDarkSpiritOfTheSilent(Ov020Effect *effect) {
+int Ov020_ResolveDarkSpiritOfTheSilent(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (effect->effectNegated) return 0;

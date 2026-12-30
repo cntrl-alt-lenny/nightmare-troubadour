@@ -1,53 +1,29 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
+#include <nnsys/fnd_heap.h>
+#include "game/ov000_object.h"
+#include "game/main_shared.h"
 
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
-
-extern HeapInfo data_02096f64;
-extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
 extern void func_02007564(void *block, int group);
 
-typedef struct Node {
-    void *unk0;
-    unsigned short unk4;
-    unsigned char unk6;
-    unsigned char pad7;
-    struct Node *unk8;
-    struct Node *unkC;
-} Node;
+extern Ov000TextureNode *func_ov000_021bdd38(void);
 
-typedef struct {
-    int unk0;
-    Node *unk4;
-} List;
-
-typedef struct {
-    void *unk0;
-    unsigned short unk4;
-} BlockSource;
-
-extern List data_ov000_0225a850;
-extern Node *func_ov000_021bdd38(void);
-
-Node *func_ov000_021bdc9c(BlockSource *source)
+Ov000TextureNode *func_ov000_021bdc9c(Ov000TextureNode *source)
 {
-    List *list = &data_ov000_0225a850;
-    Node *last;
-    Node *node;
+    Ov000TextureList *list = &data_ov000_0225a850;
+    Ov000TextureNode *last;
+    Ov000TextureNode *node;
 
-    node = NNS_FndAllocFromExpHeapEx(data_02096f64.unk2c, sizeof(Node), 4);
+    node = NNS_FndAllocFromExpHeapEx(data_02096f64.unk2c, sizeof(Ov000TextureNode), 4);
     if (node != 0)
         func_02007564(node, 0);
     last = func_ov000_021bdd38();
-    MI_CpuClear32(node, sizeof(Node));
+    MI_CpuClear32(node, sizeof(Ov000TextureNode));
     if (last != 0) {
-        last->unkC = node;
-        node->unk8 = last;
+        last->next = node;
+        node->prev = last;
     } else {
         list->unk4 = node;
-        node->unk8 = 0;
+        node->prev = 0;
     }
     node->unk0 = source->unk0;
     node->unk4 = source->unk4;

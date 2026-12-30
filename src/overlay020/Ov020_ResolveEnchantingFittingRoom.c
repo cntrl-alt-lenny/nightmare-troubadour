@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_slot_stats.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_command_ids.h"
@@ -22,7 +23,7 @@ extern unsigned int Card_GetLevel(int id);
 /* Goes through the top four cards of the deck: a card of frame 0 and level 3 or less is summoned, or
  * sent to the Graveyard if that is not possible. targets[0..3] keep the four copies, targets[4] whether
  * the player could Special Summon at the start, EFFECTS.targetIndex the number done. */
-int Ov020_ResolveEnchantingFittingRoom(Ov020Effect *effect) {
+int Ov020_ResolveEnchantingFittingRoom(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
 
     switch (EFFECTS.resolveResult) {
@@ -43,7 +44,7 @@ int Ov020_ResolveEnchantingFittingRoom(Ov020Effect *effect) {
         if (i == 4) {
             return 0x64;
         }
-        if (DUEL.players[effect->player & 1].deckCount == 0) {
+        if (gOv020_Duel_DeckCount[effect->player & 1].value == 0) {
             return 0x64;
         }
         Ov020_QueueCommand((u16)((effect->player ? DUEL_CMD_PLAYER_BIT : 0) |

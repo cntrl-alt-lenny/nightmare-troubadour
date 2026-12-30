@@ -1,18 +1,10 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_chain_state.h"
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Ov020CardWord;
 
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int func_ov020_021c9d34(int player);
 extern int Ov020_RemoveSlotFromPlay(Ov020Effect *effect, int player, int slot, int flags);
 extern u32 Ov020_FindCard(u32 copy);
-extern Ov020CardWord *Ov020_GetCardWord(int player, int area, int index);
 extern void func_ov020_021d4874(int player, Ov020CardWord *card, int opposing);
 
 int Ov020_ResolveRemoveGraveTargets(Ov020Effect *effect, Ov020Effect *unusedPrevious) {

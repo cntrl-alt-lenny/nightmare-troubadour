@@ -1,3 +1,4 @@
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
@@ -9,10 +10,9 @@ extern void Ov020_RequestChooseOtherHandCard(int player, int effectId, int value
 extern int Card_IsMonster(int id);
 extern int Card_IsSpecialSummonOnly(int card);
 extern int func_0202ab44(int id);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int faceUp, u32 sourceAndFlags);
 extern void Ov020_DiscardHandCard(int player, int handIndex, int opposing);
 
-int Ov020_ResolveAHeroEmerges(Ov020Effect *effect) {
+int Ov020_ResolveAHeroEmerges(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int cardId;
     int handIndex;
 

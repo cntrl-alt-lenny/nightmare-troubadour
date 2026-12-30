@@ -3,22 +3,15 @@
 #include "game/library_objects.h"
 #include "game/main_shared.h"
 #include "game/scene2d.h"
+#include "game/ov000_shared.h"
 
-typedef struct {
-    AnimationBank *unk0;
-    G2dCellBank *unk4;
-    CellAnimation **unk8;
-    int unkC;
-    int unk10;
-} Unk021bb00c;
-
-extern int func_0201bf60(G2dCellBank **arg0, const char *arg1);
-extern int func_0201befc(AnimationBank **arg0, const char *arg1);
+extern void *func_0201bf60(G2dCellBank **out, const char *path);
+extern void *func_0201befc(AnimationBank **out, const char *path);
 extern CellAnimation *func_0201bfd4(int arg0);
 extern void DC_StoreAll(void);
 extern void func_02007564(void *arg0, int arg1);
 
-void func_ov000_021bb00c(Unk021bb00c *arg0, const char *arg1, const char *arg2)
+void func_ov000_021bb00c(Ov000_021bafcc *arg0, const char *arg1, const char *arg2)
 {
     int i;
     int count;

@@ -4,7 +4,7 @@
 extern int RTC_GetTimeAsync(void *time, void (*callback)(int result, int arg), int arg);
 extern int RTCi_ReadRawTimeAsync(void);
 extern int RtcBCD2HEX(unsigned int bcd);
-extern void RtcCommonCallback(int unused, unsigned int message, int error);
+extern void RtcCommonCallback(int unused, void *payload, int error);
 extern void RtcGetResultCallback(int result, int unused);
 extern int RtcSendPxiCommand(int command);
 extern void RtcWaitBusy(void);

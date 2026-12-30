@@ -2,7 +2,7 @@
 #include "game/ov020_slot_stats.h"
 
 /* A monster was summoned to the other side, is face up and has at most 2000 DEF. */
-int Ov020_CanActivateSliferTheSkyDragon(Ov020Effect *effect) {
+int Ov020_CanActivateSliferTheSkyDragon(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int player = effect->player;
     Ov020SummonEvent *summon = &effect->detail.summon;
 

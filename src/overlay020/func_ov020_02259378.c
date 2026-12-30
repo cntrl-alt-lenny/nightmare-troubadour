@@ -1,7 +1,4 @@
-typedef struct {
-    int cardIds[32];
-    int ages[32];
-} Ov020SmallCardCache;
+#include "game/ov020_board.h"
 
 extern int func_ov020_02259454(void *cache, int tileSlot, int cardId);
 
@@ -12,13 +9,13 @@ int func_ov020_02259378(Ov020SmallCardCache *cache, int cardId) {
     if (cardId == 0) {
         return 0x10000;
     }
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < SMALL_CARD_SLOTS; i++) {
         if (cardId == cache->cardIds[i]) {
             cache->ages[i] = 0;
             return ((i + 1) << 10) + 0x10000;
         }
     }
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < SMALL_CARD_SLOTS; i++) {
         if (cache->cardIds[i] == 0) {
             break;
         }

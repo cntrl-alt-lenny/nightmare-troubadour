@@ -1,20 +1,9 @@
+#include "game/object3d.h"
+#include <nnsys/fnd_heap.h>
 #include "game/main_shared.h"
 #include "game/ov000_object.h"
 
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    void **curves;
-} ColourTrack;
-
-typedef struct {
-    int count;
-    ColourTrack **tracks;
-} ColourTracks;
-
-extern void func_02007320(Ov000TextureNode *p);
-extern void NNS_FndFreeToExpHeap(void *heap, void *block);
+extern void func_02007320(void *block);
 
 static inline void FreeBlock(void *block) {
     func_02007320(block);

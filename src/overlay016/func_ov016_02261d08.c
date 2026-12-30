@@ -1,7 +1,9 @@
 #include "game/animation_bank.h"
 #include "game/background_load.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov000_shared.h"
+#include <nitro/g2.h>
+#include "game/scene2d.h"
 
 extern const SpriteFiles data_ov016_0226860c;
 extern const char data_ov016_02269024[];
@@ -17,12 +19,10 @@ extern void DC_StoreAll(void);
 extern void *func_02006d98(const char *name, int align);
 extern void func_02006d70(void *arg0);
 extern void *G2_GetBG3CharPtr(void);
-extern void *G2_GetBG3ScrPtr(void);
-extern void *G2_GetBG2ScrPtr(void);
-extern void func_0201bc9c(AnimationBank *animations, void **sprites, void **loaded);
+extern void func_0201bc9c(AnimationBank *animations, CellAnimation **sprites, void **loaded);
 extern void func_0201c2f8(void);
 extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, const SpriteFiles *files, int extended,
+    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
     int paletteSize, void **loaded);
 extern int func_ov016_02260300(void);
 extern void func_0201345c(int arg0);
@@ -30,9 +30,6 @@ extern int func_02013968(void);
 extern int func_02013834(void);
 extern void func_ov000_021c006c(void);
 extern void func_ov000_021c10fc(u32 open);
-
-#define REG16(addr) (*(volatile u16 *)(addr))
-#define REG32(addr) (*(volatile u32 *)(addr))
 
 int func_ov016_02261d08(void) {
     Ov000_0225cf5c *story = &data_ov000_0225cf5c;
@@ -42,8 +39,8 @@ int func_ov016_02261d08(void) {
     Ov000_HidePlanes(1, 0xc);
     Ov000_UpdateScreens();
     GXS_SetGraphicsMode(0);
-    REG16(0x400100c) = (REG16(0x400100c) & 0x43) | 0x104;
-    REG16(0x400100e) = (REG16(0x400100e) & 0x43) | 0x310;
+    REG_DB_BG2CNT = (REG_DB_BG2CNT & 0x43) | 0x104;
+    REG_DB_BG3CNT = (REG_DB_BG3CNT & 0x43) | 0x310;
     MI_CpuClearFast(Layer_GetMap(7), 0x800);
     MI_CpuClearFast(Layer_GetMap(8), 0x800);
     DC_StoreAll();
@@ -73,8 +70,8 @@ int func_ov016_02261d08(void) {
     GraphicsLoad_Run(&b);
     func_02006d70(b.file);
 
-    REG16(0x400000c) = (REG16(0x400000c) & 0x43) | 0x600;
-    REG16(0x400000e) = (REG16(0x400000e) & 0x43) | 0x700;
+    REG_BG2CNT = (REG_BG2CNT & 0x43) | 0x600;
+    REG_BG3CNT = (REG_BG3CNT & 0x43) | 0x700;
     MI_CpuClearFast(G2_GetBG3CharPtr(), 0x40);
     MI_CpuClearFast(G2_GetBG3ScrPtr(), 0x800);
     MI_CpuClearFast(G2_GetBG2ScrPtr(), 0x800);
@@ -91,14 +88,14 @@ int func_ov016_02261d08(void) {
     GraphicsLoad_Run(&c);
     data_ov000_0225cf5c.unk110 = c.file;
     MI_CpuClearFast(Layer_GetMap(2), 0x800);
-    REG16(0x400000c) = (REG16(0x400000c) & ~3) | 1;
-    REG16(0x400000e) &= ~3;
+    REG_BG2CNT = (REG_BG2CNT & ~3) | 1;
+    REG_BG3CNT &= ~3;
     if (data_ov000_0225cf5c.iconAnimations) {
-        func_0201bc9c(story->iconAnimations, (void **)story->icons, story->iconsLoaded);
+        func_0201bc9c(story->iconAnimations, story->icons, story->iconsLoaded);
     }
     files = data_ov016_0226860c;
     func_0201c2f8();
-    func_0201bb2c(&story->iconAnimations, &story->iconCells, story->icons, 0x1f800, 0x40, 2, &files, 0, 0x20, story->iconsLoaded);
+    func_0201bb2c(&story->iconAnimations, &story->iconCells, story->icons, 0x1f800, 0x40, 2, files.paths, 0, 0x20, story->iconsLoaded);
     MI_CpuClearFast(Layer_GetMap(8), 0x800);
     MI_CpuClearFast(Layer_GetTiles(8), 0x20);
     func_0201345c(func_ov016_02260300());
@@ -107,15 +104,15 @@ int func_ov016_02261d08(void) {
     } else {
         func_ov000_021c10fc(0);
     }
-    REG32(0x4001018) = 0x1c00000;
-    REG32(0x400101c) = 0x1c00000;
-    REG16(0x400100a) = (REG16(0x400100a) & ~3) | 2;
-    REG16(0x400100c) = (REG16(0x400100c) & ~3) | 1;
-    REG16(0x400100e) &= ~3;
-    REG16(0x4000008) = (REG16(0x4000008) & ~3) | 3;
-    REG16(0x400000a) &= ~3;
-    REG16(0x400000c) = (REG16(0x400000c) & ~3) | 1;
-    REG16(0x400000e) &= ~3;
+    REG_DB_BG2OFS = 0x1c00000;
+    REG_DB_BG3OFS = 0x1c00000;
+    REG_DB_BG1CNT = (REG_DB_BG1CNT & ~3) | 2;
+    REG_DB_BG2CNT = (REG_DB_BG2CNT & ~3) | 1;
+    REG_DB_BG3CNT &= ~3;
+    REG_BG0CNT = (REG_BG0CNT & ~3) | 3;
+    REG_BG1CNT &= ~3;
+    REG_BG2CNT = (REG_BG2CNT & ~3) | 1;
+    REG_BG3CNT &= ~3;
     Ov000_HidePlanes(1, 4);
     return 1;
 }

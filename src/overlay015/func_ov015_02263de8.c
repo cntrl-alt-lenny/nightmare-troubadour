@@ -1,31 +1,6 @@
 #include "nitro/vec.h"
 #include "game/ov015_shared.h"
 
-typedef struct {
-    void *unk0;
-    int unk4;
-    int unk8;
-    Vec3 unkC;
-    u32 unk18_0 : 1;
-    u32 unk18_1 : 1;
-    u32 unk18_2 : 1;
-    u32 unk18_3 : 8;
-    u32 unk18_11 : 8;
-    u32 unk18_19 : 13;
-    u32 unk1C_0 : 8;
-    u32 unk1C_8 : 4;
-    u32 unk1C_12 : 1;
-    u32 unk1C_13 : 8;
-    u32 unk1C_21 : 1;
-    u32 unk1C_22 : 1;
-    u32 unk1C_23 : 8;
-    u32 unk1C_31 : 1;
-    u8 unk20;
-    u8 unk21;
-    u8 unk22;
-    u8 unk23;
-} Unk02263ca4;
-
 struct SoundEntry;
 
 extern const Vec3 data_ov015_02269cd0;
@@ -34,7 +9,7 @@ extern int VEC_Distance(Vec3 *a, Vec3 *b);
 extern void func_ov015_022648d4(int x, int y, int width, int height, Vec3 *out, int noMargin);
 struct MtxFx33;
 extern void func_ov000_021b9c94(struct MtxFx33 *m, int *v);
-extern int func_02019968(void);
+extern u32 func_02019968(void);
 extern int func_020190d8(int id);
 extern void func_ov015_0226433c(int index, int resource, int value, Vec3 *scale, Vec3 *pos, const struct MtxFx33 *rotation);
 extern void func_ov015_022642d8(int index, Vec3 *scale, Vec3 *pos, const struct MtxFx33 *rotation);
@@ -47,7 +22,7 @@ static inline void Vec3_Set(Vec3 *vec, int x, int y, int z) {
     vec->z = z;
 }
 
-void func_ov015_02263de8(Unk02263ca4 *obj, Vec3 *src, int hidden) {
+void func_ov015_02263de8(Ov015Entry *obj, Vec3 *src, int hidden) {
     Ov015Work *work;
     Vec3 scale = data_ov015_02269cd0;
     Vec3 angle = {0, 0, 0};

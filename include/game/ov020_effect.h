@@ -5,7 +5,6 @@
 
 #include "types.h"
 
-/* Ov020_FindEffectRecord redirects category 2 to the Spell/Trap table for event 35. */
 enum { EVENT_CARD_DRAWN = 25, EVENT_SLOT_DEPARTURE = 27, EVENT_USE_SPELL_TRAP_TABLE = 35 };
 
 typedef union {
@@ -38,17 +37,21 @@ typedef union {
     struct { u32 : 8, player : 1, : 23; };
 } Ov020PileDeparture;
 
+/* The high half is unspecified on summon. Only bits 0 to 15 describe the card. */
 typedef struct {
     u32 copy : 8;
     u32 player : 1;
     u32 slot : 4;
     u32 position : 1;
     u32 faceUp : 1;
-    u32 : 1;
-    u32 : 1;
-    u32 : 2;
-    u32 : 13;
+    u32 bit15 : 1;
+    u32 unused : 16;
 } Ov020SummonEvent;
+
+typedef union {
+    Ov020SummonEvent bits;
+    u32 raw;
+} Ov020SummonWord;
 
 /* The pre-damage event leaves the direct bit unwritten. */
 typedef struct {
@@ -85,8 +88,11 @@ typedef union {
     struct { u32 copy : 8, player : 1, hasReason : 1, : 22; } draw;
 } Ov020EventDetail;
 
-typedef struct {
-    u16 player : 1, slot : 4, copy : 8, state : 2;
+typedef union {
+    u16 raw;
+    struct {
+        u16 player : 1, slot : 4, copy : 8, state : 2;
+    };
 } Ov020PackedTarget;
 
 typedef struct Ov020Effect {
@@ -170,5 +176,8 @@ u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
 int Ov020_IsTargetPicked(void);
 int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
 int Ov020_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
+
+/* The link copies two effects together. The second also has its own label at +0x18. */
+extern Ov020Effect data_ov020_02280234[2];
 
 #endif /* GAME_OV020_EFFECT_H_ */

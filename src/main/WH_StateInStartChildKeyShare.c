@@ -1,17 +1,13 @@
+#include "game/wm_records.h"
 typedef int BOOL;
 typedef unsigned short u16;
-
-typedef struct {
-    u16 unk0;
-    u16 error;
-} WmEventHeader;
 
 extern int gWhState;
 extern char data_021885e0[];
 
 extern void Wh_SetState(int state);
 extern void Wh_SetError(int code);
-extern int func_02054e20(void (*callback)(WmEventHeader *event), void *buffer);
+extern int func_02054e20(void (*callback)(WmEventHeader *), void *buffer);
 extern void func_0201d284(WmEventHeader *event);
 
 BOOL WH_StateInStartChildKeyShare(void) {

@@ -1,71 +1,19 @@
-#include "game/memory_clear.h"
+#include "game/ov020_view.h"
+#include "game/script_player.h"
+#include "game/scene2d.h"
+#include "game/ov020_board.h"
+#include <nitro/mi.h>
 #include "game/save.h"
 #include "game/shared_scene.h"
 
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
-
-typedef struct Script Script;
-
-typedef struct {
-    char path[0x20];
-    int unk20;
-    int unk24;
-} Ov020Picture;
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 unk0_6 : 10;
-} Ov020BoardLocation;
-
-typedef struct {
-    Script *unk0;
-    Script *unk4;
-    int unk8;
-    int unkc;
-    int unk10;
-    Ov020Picture unk14[46];
-    Ov020Picture unk744[10];
-    Ov020Picture unk8d4[2];
-    Ov020Picture unk924[6];
-    Ov020Picture unka14[2];
-    char unka64[10][0x20];
-    int unkba4;
-    int unkba8;
-    int unkbac;
-    char padbb0[4];
-    int unkbb4;
-    int unkbb8;
-    int mode;
-    int unkbc0;
-    int unkbc4;
-    int unkbc8;
-    int unkbcc;
-    char padbd0[8];
-    Ov020BoardLocation unkbd8;
-    Ov020BoardLocation unkbda[2];
-    Ov020BoardLocation unkbde[2];
-    char padbe2[0x26];
-    int unkc08;
-    int unkc0c;
-    int unkc10;
-    int unkc14[3];
-    int unkc20;
-    char padc24[0x34];
-    int unkc58;
-    char padc5c[0x44];
-} Unk_022835d4;
-
-extern Unk_022835d4 data_ov020_022835d4;
-extern char data_02077f10[];
-extern char data_0207b3d0[];
+extern const u32 data_02077f10[];
+extern const u32 data_0207b3d0[];
 extern short data_ov020_0227f5a4[][2];
 extern short data_ov020_0227f5a6[][2];
 
-extern Script *func_0201f130(void *entry);
 extern int Script_Start(Script *script);
 extern int func_020202fc(int index, int value);
-extern int func_020202b8(int option, int value);
+extern int func_020202b8(int option, char *value);
 
 void func_ov020_02275e90(Unk_022835d4 *self) {
     int i, set, key;
@@ -105,32 +53,32 @@ void func_ov020_02275e90(Unk_022835d4 *self) {
         picture->path[0] = 0;
         picture->unk20 = -1;
         picture->unk24 = 0;
-        func_020202b8(i, (int)picture->path);
+        func_020202b8(i, picture->path);
     }
     for (j = 0, stat = self->unk744; j < 10; j++, stat++) {
         stat->path[0] = 0;
         stat->unk20 = -1;
         stat->unk24 = 0;
-        func_020202b8(j + 46, (int)stat->path);
+        func_020202b8(j + 46, stat->path);
         self->unka64[j][0] = 0;
     }
     for (i = 0, picture = self->unk8d4; i < 2; i++, picture++) {
         picture->path[0] = 0;
         picture->unk20 = -1;
         picture->unk24 = 0;
-        func_020202b8(i + 56, (int)picture->path);
+        func_020202b8(i + 56, picture->path);
     }
     for (k = 0, effect = self->unk924; k < 6; k++, effect++) {
         effect->path[0] = 0;
         effect->unk20 = -1;
         effect->unk24 = 0;
-        func_020202b8(k + 58, (int)effect->path);
+        func_020202b8(k + 58, effect->path);
     }
     for (n = 0, extra = self->unka14; n < 2; n++, extra++) {
         extra->path[0] = 0;
         extra->unk20 = -1;
         extra->unk24 = 0;
-        func_020202b8(n + 64, (int)extra->path);
+        func_020202b8(n + 64, extra->path);
     }
     self->unkba4 = -1;
     self->unkba8 = -1;

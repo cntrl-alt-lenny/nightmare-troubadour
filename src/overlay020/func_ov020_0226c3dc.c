@@ -1,21 +1,16 @@
+#include "game/sprite_cell.h"
+#include "game/scene2d.h"
+#include "nnsys/g2d.h"
 #include "game/ov020_status.h"
 #include "game/shared_scene.h"
 
 typedef struct OamManager OamManager;
 
-typedef struct {
-    u32 attr;
-    u16 tile;
-} Sprite;
-
 extern OamManager data_ov020_02282b14;
 extern void func_020420c8(int *matrix, int x, int y);
-extern int NNS_G2dEntryOamManagerAffine(OamManager *s, int *values);
-extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
 extern void func_ov020_0226e2c0(void *unused, int kind, int number);
 extern void Blend_SetWeightsAndBrightness(volatile u16 *reg, int topPlanes, int bottomPlanes,
         int topWeight, int bottomWeight, int brightness);
-extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness);
 
 static inline void set_window_planes(volatile u16 *reg, int planes, int effect) {
     u32 value = (*reg & ~0x3f) | planes;
@@ -27,7 +22,7 @@ static inline void set_window_planes(volatile u16 *reg, int planes, int effect) 
 }
 
 static inline void set_position(Sprite *sprite, int x, int y) {
-    sprite->attr = (sprite->attr & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
+    sprite->attr01 = (sprite->attr01 & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
 }
 
 void func_ov020_0226c3dc(Ov020DuelStatus *self) {
@@ -49,14 +44,14 @@ void func_ov020_0226c3dc(Ov020DuelStatus *self) {
         amount = 16;
     }
     func_020420c8(matrix, 0x1000, 0x10000 / (amount > 1 ? amount : 1));
-    sprite.attr = 0xc0006100 | (NNS_G2dEntryOamManagerAffine(&data_ov020_02282b14, matrix) << 25);
-    sprite.tile = 0;
+    sprite.attr01 = 0xc0006100 | (NNS_G2dEntryOamManagerAffine(&data_ov020_02282b14, matrix) << 25);
+    sprite.attr2 = 0;
     if (self->resultBanner <= 48) {
         int offset = (16 - self->resultBanner % 16) * 256 / 16;
         int i;
 
         for (i = 0; i < 3; i++) {
-            sprite.tile = (sprite.tile & ~0x3ff) | ((0x5080 + i * 0x800) / 32);
+            sprite.attr2 = (sprite.attr2 & ~0x3ff) | ((0x5080 + i * 0x800) / 32);
             if (self->resultBanner >= 16) {
                 set_position(&sprite, 32 + i * 64, 0x50);
                 NNS_G2dEntryOamManagerOam(&data_ov020_02282b14, &sprite, 1);
@@ -73,30 +68,30 @@ void func_ov020_0226c3dc(Ov020DuelStatus *self) {
             func_ov020_0226e2c0(self, gSharedState.duelResult, 1);
         }
         if (self->resultBanner < 64) {
-            sprite.attr = (sprite.attr & ~0xc00) | 0x400;
-            sprite.tile &= ~0xf000;
+            sprite.attr01 = (sprite.attr01 & ~0xc00) | 0x400;
+            sprite.attr2 &= ~0xf000;
         }
         for (i = 0; i < 3; i++) {
             set_position(&sprite, 32 + i * 64, 0x50);
-            sprite.tile = (sprite.tile & ~0x3ff) | ((0x5080 + i * 0x800) / 32);
+            sprite.attr2 = (sprite.attr2 & ~0x3ff) | ((0x5080 + i * 0x800) / 32);
             NNS_G2dEntryOamManagerOam(&data_ov020_02282b14, &sprite, 1);
         }
     }
     if (amount != 0) {
-        set_window_planes((volatile u16 *)0x04000048, 0x1f, 1);
-        set_window_planes((volatile u16 *)0x0400004a, 0x1f, 0);
-        *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0xe000) | 0x2000;
-        *(volatile u16 *)0x04000040 = 0x1ff;
-        *(volatile u16 *)0x04000044 = (((96 - amount) << 8) & 0xff00) | ((96 + amount) & 0xff);
+        set_window_planes(&REG_WININ, 0x1f, 1);
+        set_window_planes(&REG_WINOUT, 0x1f, 0);
+        REG_DISPCNT = (REG_DISPCNT & ~0xe000) | 0x2000;
+        REG_WIN0H = 0x1ff;
+        REG_WIN0V = (((96 - amount) << 8) & 0xff00) | ((96 + amount) & 0xff);
         if (self->resultBanner > 48 && self->resultBanner < 64) {
-            Blend_SetWeightsAndBrightness((volatile u16 *)0x04000050, 0x2f, 1, 16,
+            Blend_SetWeightsAndBrightness(&REG_BLDCNT, 0x2f, 1, 16,
                     64 - self->resultBanner, -12);
         } else {
-            G2x_SetPlaneBrightness((volatile u16 *)0x04000050, 0x2f, -12);
+            G2x_SetPlaneBrightness(&REG_BLDCNT, 0x2f, -12);
         }
     } else {
-        *(volatile u32 *)0x04000000 &= ~0xe000;
-        *(volatile u16 *)0x04000050 = 0;
+        REG_DISPCNT &= ~0xe000;
+        REG_BLDCNT = 0;
     }
     self->resultBanner += 2;
 }

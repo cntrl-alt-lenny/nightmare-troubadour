@@ -1,35 +1,13 @@
+#include "game/sprite_cell.h"
 #include <nnsys/fnd_heap.h>
 #include "game/main_shared.h"
 #include "game/ov015_shared.h"
 
-typedef union {
-    struct {
-        u32 attr01;
-        u16 attr2;
-        u16 unk6;
-    } raw;
-    struct {
-        u32 y : 8;
-        u32 rsMode : 2;
-        u32 objMode : 2;
-        u32 mosaic : 1;
-        u32 colorMode : 1;
-        u32 shape : 2;
-        u32 x : 9;
-        u32 rsParam : 5;
-        u32 size : 2;
-        u32 charNo : 10;
-        u32 priority : 2;
-        u32 palette : 4;
-        u32 unk6 : 16;
-    } bits;
-} OamAttr;
-
 extern void func_02007320(void *p);
 extern char *func_ov000_021c2c00(char *text);
-extern void func_ov015_02265784(char *text);
-extern int func_02000b40(void *arg0);
-extern void *func_020060f0(int arg0, int arg1);
+extern void func_ov015_02265784(const char *text);
+extern int func_02000b40(TextState *arg0);
+extern Sprite *func_020060f0(int arg0, int arg1);
 
 static inline void Free(void *p) {
     func_02007320(p);
@@ -68,18 +46,18 @@ void func_ov015_02265534(void) {
     work->unk64 = timer;
     y = 0xcc - work->unk68_9 * 8;
     x = 0x102 - (work->unk64 & 0x1ff);
-    func_02000b40(work->unk24);
+    func_02000b40(&work->unk24);
     for (i = 0; i < 16; i++) {
-        OamAttr *oam = func_020060f0(2, 0x11);
+        Sprite *oam = func_020060f0(2, 0x11);
 
-        oam->raw.attr01 = 0;
-        oam->raw.attr2 = 0;
-        oam->bits.shape = 1;
-        oam->bits.size = 1;
-        oam->bits.charNo = (0x80 + i * 4) >> 2;
-        oam->bits.palette = 1;
-        oam->bits.priority = 0;
-        oam->bits.x = x + i * 32 % 256;
-        oam->bits.y = y + i / 8 * 8;
+        oam->attr01 = 0;
+        oam->attr2 = 0;
+        oam->shape = 1;
+        oam->size = 1;
+        oam->tile = (0x80 + i * 4) >> 2;
+        oam->palette = 1;
+        oam->priority = 0;
+        oam->x = x + i * 32 % 256;
+        oam->y = y + i / 8 * 8;
     }
 }

@@ -1,6 +1,7 @@
 #include "game/ov008_shared.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/shared_scene.h"
+#include "game/scene2d.h"
 
 typedef struct TextState TextState;
 
@@ -12,8 +13,6 @@ typedef struct {
     int unk8;
 } Unk021b6e30;
 
-#define REG_DB_BG0OFS (*(volatile u32 *)0x04001010)
-
 extern char data_ov008_021b6f14[];
 extern Unk021b6e30 data_ov008_021b6e30[];
 extern TextState data_02093df0;
@@ -21,7 +20,7 @@ extern TextState data_02093df0;
 extern void *Vram_GetSubBg0TileBase(void);
 extern int func_02018ce0(void);
 extern char *GameText_Get(int id);
-extern int Runtime_GetStringLength(const unsigned char *s);
+extern int Runtime_GetStringLength(const char *s);
 extern void Text_InitArea(TextState *text, int width, int height);
 extern void Text_SetSpacing(TextState *text, int advance, int lineHeight);
 extern void Text_SetSpaceWidth(TextState *text, int width);
@@ -79,7 +78,7 @@ int func_ov008_021b670c(Ov008_021b6980 *unusedState) {
                 maxWidth = width;
         }
     }
-    length = (u32)Runtime_GetStringLength((const unsigned char *)string) * 12 / 2;
+    length = (u32)Runtime_GetStringLength(string) * 12 / 2;
     if (length > 176)
         y = -84;
     else

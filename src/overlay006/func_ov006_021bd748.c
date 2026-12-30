@@ -3,12 +3,12 @@
 
 extern u32 data_02097c0c[];
 
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern int func_ov006_021bcc84(Ov006_021bb7dc *self);
 extern int func_ov006_021bc138(Ov006_021bb7dc *self);
 
 static inline int IsBusy(Ov006_021c03f4 *state) {
-    if (state->unk40.id != 0 && *state->unk40.data != 0) {
+    if (state->text.rest != 0 && *state->text.rest != 0) {
         return 1;
     }
     return 0;

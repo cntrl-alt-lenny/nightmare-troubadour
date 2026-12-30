@@ -1,7 +1,7 @@
 #include "game/ov020_effect.h"
 #include "game/ov020_player.h"
 
-int Ov020_AiHasFittingBorrowedMonster(Ov020Effect *effect) {
+int Ov020_AiHasFittingBorrowedMonster(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
 
     for (i = 0; i <= 4; i++) {

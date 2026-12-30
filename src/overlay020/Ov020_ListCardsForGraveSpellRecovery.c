@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_chain.h"
@@ -10,7 +11,7 @@ extern unsigned int Card_GetType(int id);
 void Ov020_ListCardsForGraveSpellRecovery(int player, int unusedCard, int unusedFilter) {
     int side = player & 1;
     unsigned int index = 0;
-    unsigned int count = DUEL.players[side].graveCount;
+    unsigned int count = gOv020_Duel_GraveCount[side].value;
 
     if (count > index) {
         Ov020CardWord *card = DUEL.players[side].grave;

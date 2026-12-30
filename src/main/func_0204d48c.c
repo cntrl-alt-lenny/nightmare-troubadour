@@ -1,25 +1,10 @@
-typedef unsigned short u16;
+#include <nitro/os_irq.h>
+#include "game/file_system.h"
+#include <nitro/os_sync.h>
 
-typedef struct Archive Archive;
-struct Archive {
-    char pad0[0xc];
-    u16 syncQueue;
-    u16 waitQueue;
-    unsigned int flags;
-    char pad14[0x30];
-    int (*read)(Archive *archive, void *dest, char *pos, int size);
-};
+typedef int TableRead(FSArchive *archive, void *dest, const void *pos, int size);
 
-typedef struct TableCursor {
-    Archive *archive;
-    char *pos;
-} TableCursor;
-
-extern int OS_DisableIrq(void);
-extern void OS_SleepThread(u16 *queue);
-extern int OS_RestoreIrq(int state);
-
-static inline int is_waiting(Archive *archive) {
+static inline int is_waiting(FSArchive *archive) {
     if (archive->flags & 0x200) {
         return 1;
     } else {
@@ -28,10 +13,10 @@ static inline int is_waiting(Archive *archive) {
 }
 
 void func_0204d48c(TableCursor *cursor, void *dest, int size) {
-    Archive *archive = cursor->archive;
+    FSArchive *archive = cursor->archive;
 
     archive->flags |= 0x200;
-    switch (archive->read(archive, dest, cursor->pos, size)) {
+    switch (((TableRead *)archive->callbackC)(archive, dest, cursor->pos, size)) {
     case 0:
     case 1:
         archive->flags &= ~0x200;
@@ -40,7 +25,7 @@ void func_0204d48c(TableCursor *cursor, void *dest, int size) {
         int irq = OS_DisableIrq();
 
         while (is_waiting(archive) != 0U) {
-            OS_SleepThread(&archive->syncQueue);
+            OS_SleepThread(&archive->syncQueue.waiting);
         }
         OS_RestoreIrq(irq);
         break;

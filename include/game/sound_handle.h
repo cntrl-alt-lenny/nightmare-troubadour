@@ -7,7 +7,7 @@ typedef struct SndHandle {
 } SndHandle;
 
 typedef struct WaveChannel {
-    int channel;
+    unsigned int channel;
     int unk4;
     int active;
     int commandFinished;

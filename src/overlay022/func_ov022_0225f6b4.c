@@ -1,14 +1,9 @@
 #include "game/background_load.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/save.h"
 #include "game/shared_scene.h"
-
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
-#define REG_BG1CNT (*(volatile u16 *)0x0400000a)
-#define REG_BG2CNT (*(volatile u16 *)0x0400000c)
-#define REG_BG1OFS (*(volatile u32 *)0x04000014)
-#define REG_BG2OFS (*(volatile u32 *)0x04000018)
-#define BG_PALETTE ((u16 *)0x05000000)
+#include <nitro/g2.h>
+#include "game/scene2d.h"
 
 typedef struct TextState TextState;
 
@@ -19,9 +14,7 @@ extern TextState data_02093df0;
 extern char data_02094d08[];
 extern char data_02094d0a[];
 
-extern void *G2_GetBG2ScrPtr(void);
 extern void *G2_GetBG1CharPtr(void);
-extern void *G2_GetBG1ScrPtr(void);
 extern void *func_02006d98(const char *path, int mode);
 extern void func_02006d70(void *arg0);
 extern void Palette_MakeGradient(u16 *palette, u16 to, u16 from);
@@ -63,8 +56,8 @@ void func_ov022_0225f6b4(void) {
     func_02006d70(file);
 
     Palette_MakeGradient(palette, 0x7fff, 0x3128);
-    MIi_CpuCopyFast(palette, BG_PALETTE, 0x20);
-    MIi_CpuCopyFast(data_02060934, BG_PALETTE + 0x10, 0x20);
+    MIi_CpuCopyFast(palette, BG_PALETTE(0), 0x20);
+    MIi_CpuCopyFast(data_02060934, BG_PALETTE(0) + 0x10, 0x20);
 
     REG_BG1CNT = (REG_BG1CNT & ~3) | 1;
     REG_BG1OFS = 0x20000;

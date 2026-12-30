@@ -1,3 +1,5 @@
+#include "game/ov020_prompt.h"
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
@@ -13,14 +15,12 @@ extern int Card_IsSpecialSummonOnly(int card);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
 extern int func_0202ab44(int id);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int faceUp, u32 sourceAndFlags);
 extern void Ov020_SendDeckTopToGrave(int player, int count, int opposingEffect);
 extern void Ov020_EndEventGroup(void);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_RequestShowOtherDeck(int player);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveMonsterGate(Ov020Effect *effect) {
+int Ov020_ResolveMonsterGate(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (gOv020_Duel_DeckCount[effect->player & 1].value == 0) {

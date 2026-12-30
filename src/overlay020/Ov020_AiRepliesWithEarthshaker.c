@@ -3,7 +3,7 @@
 
 extern u32 Card_GetAttribute(int id);
 
-int Ov020_AiRepliesWithEarthshaker(Ov020Effect *effect) {
+int Ov020_AiRepliesWithEarthshaker(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int slot;
     int previous = 0;
     int id;

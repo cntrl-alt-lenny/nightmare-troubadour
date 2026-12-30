@@ -1,37 +1,8 @@
 #include "game/save.h"
-
-typedef struct {
-    char pad0[0x48];
-    int unk48;
-    int unk4c;
-    int unk50;
-    char pad54[0x80 - 0x54];
-    int unk80;
-    int unk84;
-    char pad88[0x11c4 - 0x88];
-    int unk11c4;
-    int unk11c8;
-    char pad11cc[0x1208 - 0x11cc];
-    int unk1208;
-    int unk120c;
-    char pad1210[4];
-    int unk1214;
-    int unk1218;
-    char pad121c[4];
-    int unk1220;
-    int unk1224;
-} UnkOv022_02267e44;
-
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-} Unk02094c60;
-
-extern UnkOv022_02267e44 data_ov022_02267e44;
-extern Unk02094c60 data_02094c60;
+#include "game/ov022_shared.h"
 
 extern unsigned int Touch_IsHeld(void);
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern void Touch_GetPoint(int *x, int *y);
 extern void func_ov022_022668a4(void);
 extern void func_ov022_022667f4(int value);
@@ -46,7 +17,7 @@ extern void func_ov022_022674e0(void);
 extern int Script_CountFrame(void);
 
 void func_ov022_0226623c(void) {
-    UnkOv022_02267e44 *work = &data_ov022_02267e44;
+    Ov022_02267e44 *work = &data_ov022_02267e44;
 
     if (work->unk4c != 0) {
         return;
@@ -63,11 +34,11 @@ void func_ov022_0226623c(void) {
                     func_ov022_022668a4();
                 }
             }
-            if (work->unk11c8 != 0 && work->unk120c == 0) {
+            if (work->unk11c4[1] != 0 && work->unk120c[0] == 0) {
                 if (y >= 0x2a && y < 0x41 && x >= 0x45 &&
-                    x < (work->unk11c8 - 1) * 25 + 0x56) {
+                    x < (work->unk11c4[1] - 1) * 25 + 0x56) {
                     if ((x - 0x45) % 25 < 17) {
-                        if (work->unk1208 != (x - 0x45) / 25) {
+                        if (work->unk1204[1] != (x - 0x45) / 25) {
                             func_ov022_022667f4((x - 0x45) / 25);
                         }
                     } else {
@@ -81,7 +52,7 @@ void func_ov022_0226623c(void) {
                     }
                 }
             }
-            if (work->unk11c4 != 0) {
+            if (work->unk11c4[0] != 0) {
                 if (y >= 0x67 && y < 0x74 && x >= 0x3b && x < 0x7a) {
                     work->unk80 = 1;
                     if (func_02006590()) {
@@ -89,7 +60,7 @@ void func_ov022_0226623c(void) {
                     }
                 }
                 if (y >= 0x76 && y < 0x8d && x >= 0x45 &&
-                    x < (work->unk11c4 - 1) * 25 + 0x56) {
+                    x < (work->unk11c4[0] - 1) * 25 + 0x56) {
                     if ((x - 0x45) % 25 < 17) {
                         work->unk1220 = (x - 0x45) / 25;
                     }
@@ -106,23 +77,23 @@ void func_ov022_0226623c(void) {
         } else if (data_02094c60.unk44 & 0x800) {
             work->unk80 = 1;
             func_ov022_02266844();
-        } else if (work->unk120c == 0) {
+        } else if (work->unk120c[0] == 0) {
             if (data_02094c60.unk44 & 1) {
-                if (work->unk11c8 != 0) {
+                if (work->unk11c4[1] != 0) {
                     work->unk1224 = 1;
                     func_ov022_0226679c();
                 }
             } else if (data_02094c60.unk44 & 0x10) {
-                if (work->unk1208 < work->unk11c8 - 1) {
-                    func_ov022_022667f4(work->unk1208 + 1);
+                if (work->unk1204[1] < work->unk11c4[1] - 1) {
+                    func_ov022_022667f4(work->unk1204[1] + 1);
                 }
             } else if (data_02094c60.unk44 & 0x20) {
-                if (work->unk1208 > 0) {
-                    func_ov022_022667f4(work->unk1208 - 1);
+                if (work->unk1204[1] > 0) {
+                    func_ov022_022667f4(work->unk1204[1] - 1);
                 }
             }
         }
-    } else if (work->unk1214 == 0) {
+    } else if (work->unk1214[0] == 0) {
         if (Touch_IsHeld() || func_02006590()) {
             int x;
             int y;
@@ -150,10 +121,10 @@ void func_ov022_0226623c(void) {
             func_ov022_022666e4();
         }
     } else {
-        int frame = work->unk1218;
+        int frame = work->unk1214[1];
 
-        if (work->unk1214 <= frame) {
-            frame = work->unk1214;
+        if (work->unk1214[0] <= frame) {
+            frame = work->unk1214[0];
         }
         if (frame == 0x40) {
             func_ov022_02266a28(2);

@@ -3,7 +3,7 @@
 
 extern int Ov020_GetSlotAttack(int player, int slot);
 
-int Ov020_AiUsesControlEquip(Ov020Effect *effect) {
+int Ov020_AiUsesControlEquip(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
 
     for (i = 0; i < 5; i++) {

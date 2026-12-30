@@ -1,6 +1,6 @@
 #include "game/ov020_battle.h"
 
-int Ov020_CanActivateCoveringFire(Ov020Effect *effect) {
+int Ov020_CanActivateCoveringFire(Ov020Effect *effect, Ov020Effect *unusedContext) {
     switch (effect->event) {
     case 0xd:
     case 0x12:

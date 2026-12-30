@@ -1,6 +1,8 @@
+#include "game/save_io.h"
 typedef unsigned int u32;
 
-u32 func_02009154(const u32 *data, int size) {
+u32 func_02009154(const void *source, int size) {
+    const u32 *data = source;
     int i;
     u32 checksum = 0x12345678;
     int count = size / 4;

@@ -3,7 +3,7 @@
 
 extern int func_ov020_021bfe00(int player, int slot, int cardId);
 
-int Ov020_AiRepliesWithCollectedPower(Ov020Effect *effect) {
+int Ov020_AiRepliesWithCollectedPower(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
 
     if (Ov020_CountFittingSlotsOf(effect, effect->player) == 0) {

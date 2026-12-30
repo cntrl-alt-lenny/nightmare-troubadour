@@ -1,12 +1,9 @@
 #include "game/ov000_core.h"
 #include <nitro/g2.h>
 #include "game/ov000_story.h"
+#include "game/scene2d.h"
 
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
-#define REG_BLDCNT (*(volatile u16 *)0x04000050)
 #define REG_BLDALPHA (*(volatile u16 *)0x04000052)
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
-#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
 #define REG_DB_BLDALPHA (*(volatile u16 *)0x04001052)
 
 #define PLANES_MASK 0x1f00

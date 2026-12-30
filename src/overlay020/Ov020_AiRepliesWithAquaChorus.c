@@ -4,7 +4,7 @@
 #include "game/ov020_field_counts.h"
 
 /* A face-up own monster shares its name with another face-up monster, on either side. */
-int Ov020_AiRepliesWithAquaChorus(Ov020Effect *effect) {
+int Ov020_AiRepliesWithAquaChorus(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int slot;
 
     for (slot = 0; slot < MONSTER_SLOTS; slot++) {

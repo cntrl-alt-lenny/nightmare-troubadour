@@ -3,7 +3,7 @@
 extern void func_ov020_021d595c(int player, int slot, u16 id, int opposing);
 extern void func_ov020_021d4470(int player, u32 mask);
 
-int Ov020_ResolveSetSelfAndShuffleMonsters(Ov020Effect *effect) {
+int Ov020_ResolveSetSelfAndShuffleMonsters(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         func_ov020_021d595c(effect->player, effect->slot, effect->id, 0);

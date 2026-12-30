@@ -22,7 +22,7 @@ typedef struct {
     unsigned short aid;         /* 0x12: whom it is about */
     unsigned char mac[6];       /* 0x14 */
     unsigned short sequence;    /* 0x1a: 0xffff when nothing was received */
-    int arg;                    /* 0x1c: from func_020539a0 */
+    void *arg;                  /* 0x1c: from func_020539a0 */
     unsigned short ownAid;      /* 0x20 */
     unsigned short unk22;
     unsigned char ssid[0x18];   /* 0x24 (guess) */
@@ -188,7 +188,13 @@ typedef struct WmScanParameter {
     void *foundParent;          /* 0x00: 0xc0 bytes for the parent found */
     unsigned short channel;     /* 0x04 */
     unsigned short time;        /* 0x06 */
-    char unk08[0x8];
+    union { unsigned char mac[6]; unsigned short macWords[3]; };
+    char pad0e[2];
 } WmScanParameter;
+
+typedef struct {
+    WmScanParameter request;
+    unsigned char tail[0x20 - sizeof(WmScanParameter)];
+} ScanParam;
 
 #endif

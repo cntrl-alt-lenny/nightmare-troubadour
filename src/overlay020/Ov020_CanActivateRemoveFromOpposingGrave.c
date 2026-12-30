@@ -5,7 +5,7 @@ extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov020_CountMonsters(int player);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 
-int Ov020_CanActivateRemoveFromOpposingGrave(Ov020Effect *effect) {
+int Ov020_CanActivateRemoveFromOpposingGrave(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int count;
 
     if (func_ov020_021c9d34(effect->player) == 0) {

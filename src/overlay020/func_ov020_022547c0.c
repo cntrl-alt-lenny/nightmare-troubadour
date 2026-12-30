@@ -2,6 +2,6 @@
 
 extern int Ov020_CountListableCards(int player, int card, int filter);
 
-int func_ov020_022547c0(Ov020Effect *effect) {
+int func_ov020_022547c0(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     return Ov020_CountListableCards(effect->player, effect->id, 0) > 0;
 }

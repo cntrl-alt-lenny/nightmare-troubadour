@@ -1,8 +1,7 @@
 #include "game/ov006_shared.h"
+#include "game/scene2d.h"
 
 typedef unsigned int u32;
-
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
 
 int func_ov006_021beb94(Ov006_021c03f4 *self, int show) {
     self->unkc = show;

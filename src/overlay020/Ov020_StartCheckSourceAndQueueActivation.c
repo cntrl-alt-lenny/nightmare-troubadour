@@ -3,7 +3,7 @@
 extern u32 Ov020_FindCard(u32 copy);
 extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
-int Ov020_StartCheckSourceAndQueueActivation(Ov020Effect *effect) {
+int Ov020_StartCheckSourceAndQueueActivation(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     u32 location = Ov020_FindCard(effect->eventCopy);
 
     if (effect->player == (u8)location && effect->slot == (u8)((u16)location >> 8)) {

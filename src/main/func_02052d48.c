@@ -1,10 +1,6 @@
+#include <nitro/mi.h>
 #include "game/types.h"
 #include "game/wireless_library.h"
-
-typedef union {
-    short s;
-    u16 u;
-} FillValue;
 
 extern WmEvent data_021b584c;
 extern u8 data_021b5860[6];
@@ -14,11 +10,11 @@ extern void DC_InvalidateRange(void *p, unsigned int size);
 extern void OS_HaltForever(void);
 extern int func_02053384(void);
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
-extern void MIi_CpuCopy16(const void *src, void *dst, int size);
-extern void MIi_CpuClear16(unsigned short value, void *dst, int size);
 extern void DC_StoreRange(const void *start, u32 size);
 
-void func_02052d48(int tag, WmEvent *event, int flag) {
+/* The FIFO word for tag 10 is the address of a wireless event. */
+void func_02052d48(int tag, void *payload, int flag) {
+    WmEvent *event = payload;
     u16 state;
     u16 aid;
     u16 ownAid;
@@ -106,10 +102,8 @@ void func_02052d48(int tag, WmEvent *event, int flag) {
                 if (ssid) {
                     MIi_CpuCopy16(ssid, data_021b5870, 0x18);
                 } else {
-                    FillValue fill;
 
-                    fill.s = 0;
-                    MIi_CpuClear16(fill.u, data_021b5870, 0x18);
+                    MI_CpuClear16(data_021b5870, 0x18);
                 }
                 for (i = 0; i < 16; i++) {
                     data_021b584c.port.port = i;

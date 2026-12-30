@@ -6,7 +6,7 @@ extern int Card_IsSpecialSummonOnly(int card);
 extern int func_0202ab44(int card);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForHiddenSoldiers(int player, int unusedCard, int handIndex) {
+void Ov020_ListCardsForHiddenSoldier(int player, int unusedCard, int handIndex) {
     int id = gOv020_Duel.players[player & 1].hand[handIndex].id;
 
     if (Ov020_CardHasAttribute(id, 2) == 0) {

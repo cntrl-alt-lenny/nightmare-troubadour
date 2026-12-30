@@ -1,5 +1,8 @@
+#include "game/pxi_callbacks.h"
+#include "game/power.h"
 #include <nitro/shared_work.h>
 #include "game/types.h"
+#include "game/power_state.h"
 #include <nitro/os_sync.h>
 
 typedef struct {
@@ -8,28 +11,12 @@ typedef struct {
     int unk8;
 } UnkStruct_020490a0;
 
-typedef struct {
-    u16 ready;
-    u16 *value;
-} PMiRegisterReadRequest;
-
-typedef struct {
-    int busy;
-    void *callback;
-    int unk8;
-    int *ledPattern;
-} PMiWork;
-
 extern u16 data_021b4da4;
-extern PMiWork gPmiWork;
-extern PMiRegisterReadRequest gPMi_RegisterReadRequests[];
 extern UnkStruct_020490a0 data_021b4dcc;
-extern int gPmLcdOffFrame;
 
 extern void PXI_Init(void);
 extern int PXI_IsCallbackReady(int tag, int processor);
-extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
-extern void func_02050ebc(int unused, unsigned int word, int error);
+extern void func_02050ebc(int unused, void *payload, int error);
 
 void func_02050fa8(void) {
     int i;

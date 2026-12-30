@@ -17,8 +17,8 @@ enum {
     ACTION_POSITION_9,
     ACTION_SURRENDER
 };
-extern void func_ov020_0222d6bc(Ov020Effect *previous);
-extern void Ov020_ActivateSelectedHandMonster(Ov020Effect *previous);
+extern void func_ov020_0222d6bc(void *previous);
+extern void Ov020_ActivateSelectedHandMonster(void *previous);
 
 void Ov020_DispatchSelectedAction(void) {
     int action = TURN.selectedAction;

@@ -12,9 +12,9 @@ that also match here, with their names; then match the rest in rounds, until the
 
 ## 29 December 2026: the start
 
-- **Original pieces first.** All three games rebuild byte for byte with no C at all: every function
-  that has no source file yet is taken out of the owner's own ROM at build time. No assembly is
-  committed. So the games keep rebuilding while C files replace the pieces one by one.
+- **Original pieces first.** The first builds used no C. The build still takes each unmatched
+  function from the owner's copy of the game. The assembly example in `docs/compiler-probes/`
+  is a compiler test outside the build.
 - **An older compiler.** Functions return with `pop {.., lr}` and `bx lr`. Of the 25 versions tried
   on one small function that calls another, with this project's flags, four did that: `1.2/base`,
   `1.2/b56`, `1.2/sp2` and `1.2/sp2p3`. `1.2/base` is the default; what else was compared, and what
@@ -27,7 +27,11 @@ that also match here, with their names; then match the rest in rounds, until the
   exceptions started empty.
 - **One gate.** `tools/gate3.py` builds the three games at the same time, then runs the checks and
   the tests at the same time. Nothing else counts as proof.
-- **The repository is private**, so GitHub minutes are limited: one Linux job checks every pull
-  request, a second compiles changed C, and nothing runs twice for one change.
 - **Merging and models.** Brain merges under the rule in `AGENTS.md`. No model reviews its own work.
   The owner chooses the models for each round; no document names them.
+
+## 30 December 2026
+
+- The repository has been public since 30 December 2026.
+- The names in [port-names.tsv](ledger/port-names.tsv) came from matching code and references in GX Spirit Caller.
+  Fifteen were changed since, to the card titles of this game.

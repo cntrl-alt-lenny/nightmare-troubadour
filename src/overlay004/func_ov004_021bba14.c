@@ -1,39 +1,18 @@
 #include "game/ov004_shared.h"
-
-typedef struct {
-    Script *script;
-    char pad4[0x10];
-    int unk14;
-    int unk18;
-    char pad1C[0x18];
-    int unk34;
-    char pad38[0x24];
-    int unk5C;
-    int unk60;
-    int unk64;
-} Unk021bb7d0;
-
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-    u16 unk46;
-} Unk02094c60;
+#include "game/main_shared.h"
 
 /* Cells of the 5 x 4 grid that the cursor can stop on. */
 #define IS_BUTTON(col, row) \
     (((col) >= 1 && (col) <= 3 && (row) == 2) || ((col) == 2 && (row) == 3) || \
      ((col) == 4 && ((row) == 2 || (row) == 3)))
 
-extern Unk02094c60 data_02094c60;
-
 extern unsigned int Touch_IsHeld(void);
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern void Touch_GetPoint(int *x, int *y);
-extern int func_ov004_021bb840(Unk021bb7d0 *self);
 extern int func_0202d420(void);
-extern void func_0202d7fc(int a, int b, int c, int d);
+extern void *func_0202d7fc(int a, int b, int c, int d);
 
-int func_ov004_021bba14(Unk021bb7d0 *self) {
+int func_ov004_021bba14(Ov004_021bb7d0 *self) {
     int pressed = data_02094c60.unk44;
     int repeated = data_02094c60.unk46;
     void *object;

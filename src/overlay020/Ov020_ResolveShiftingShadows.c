@@ -3,7 +3,7 @@
 
 /* Shuffles the five monster zones of the player; 31 is one bit for each zone. */
 
-int Ov020_ResolveShiftingShadows(Ov020Effect *self) {
+int Ov020_ResolveShiftingShadows(Ov020Effect *self, Ov020Effect *unusedPrevious) {
     func_ov020_021d4470(self->player, 31);
     return 0;
 }

@@ -1,18 +1,13 @@
+#include "game/ov020_summon.h"
+#include "game/ov020_card_word.h"
 #include "game/ov020_chain_state.h"
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 18;
-} Ov020CardWord;
 
 extern int Ov020_CanSpecialSummon(int player);
 extern void Ov020_BeginEventGroup(void);
 extern int Ov020_CountFreeMonsterZones(int player);
-extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
 extern void Ov020_EndEventGroup(void);
 
-int Ov020_ResolveMultiply(Ov020Effect *effect) {
+int Ov020_ResolveMultiply(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }

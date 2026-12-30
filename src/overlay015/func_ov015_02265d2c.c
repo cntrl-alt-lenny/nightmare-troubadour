@@ -1,78 +1,30 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov000_shared.h"
-
-typedef struct {
-    u8 pad0[0x58];
-    int unk58;
-    void *unk5C;
-    u32 unk60_0 : 4;
-    u32 unk60_4 : 4;
-    u32 unk60_8 : 3;
-    u32 unk60_11 : 8;
-    u32 unk60_19 : 8;
-    int unk64;
-    u32 unk68_0 : 9;
-    u32 unk68_9 : 2;
-    u32 unk68_11 : 8;
-    u32 unk68_19 : 8;
-} UnkStruct;
-
-extern UnkStruct data_ov015_0226b9c4;
-
-typedef struct GraphicsLoadRequest {
-    GraphicsFile *file;
-    int unk4;
-    int map;
-    int tileOffset;
-    short paletteOffset;
-    unsigned short spriteCount;
-    unsigned short layer : 4;
-    unsigned short unk14_4 : 1;
-    unsigned short unk14_5 : 11;
-    unsigned short unk16_0 : 14;
-    unsigned short unk16_14 : 1;
-    unsigned short unk16_15 : 1;
-    unsigned int x : 7;
-    unsigned int y : 7;
-    unsigned int extendedSlot : 3;
-    unsigned int unk18_17 : 15;
-    int unk1c;
-    u8 unk20;
-    u8 unk21;
-    u8 unk22;
-    u8 unk23;
-} GraphicsLoadRequest;
-
-typedef struct {
-    short sine;
-    short cosine;
-} SinCosPair;
+#include "game/background_load.h"
+#include "game/angle_tables.h"
+#include "game/ov015_shared.h"
+#include "game/ov000_core.h"
 
 struct Mtx22 {
     int m[4];
 };
 
-#define REG_DB_BG3PA 0x04001030
-
 extern const char data_ov015_0226a060[];
 extern const char data_ov015_0226a07c[];
-extern const SinCosPair gSinCosTable_QuarterTurn[1476];
-extern const SinCosPair gSinCosTable_Deg270[1024];
 
 extern void GXS_SetGraphicsMode(unsigned int mode);
 extern void SpriteList_MakeMatrix(int scaleX, int scaleY, int angle, int *matrix);
-extern void G2x_SetBGyAffine_(void *reg, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
+extern void G2x_SetBGyAffine_(volatile unsigned int *reg, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
                               s32 scrollX, s32 scrollY);
 extern void *Layer_GetTiles(int layer);
 extern u16 *Layer_GetMap(int layer);
-extern int func_0201bafc(void *dest);
 extern void *func_02006d98(const char *path, int mode);
 extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern int func_0201b798(GraphicsFile *file);
 extern void func_02006d70(void *arg0);
 
 void func_ov015_02265d2c(void) {
-    UnkStruct *work = &data_ov015_0226b9c4;
+    Ov015_0226b9c4 *work = &data_ov015_0226b9c4;
     GraphicsLoadRequest load;
     GraphicsLoadRequest load2;
     struct Mtx22 matrix;
@@ -84,7 +36,7 @@ void func_ov015_02265d2c(void) {
     REG_DB_BG2CNT = (REG_DB_BG2CNT & 0x43) | 0x208;
     REG_DB_BG3CNT = (REG_DB_BG3CNT & 0x43) | 0x430c;
     SpriteList_MakeMatrix(0x1000, 0x1000, 0, matrix.m);
-    G2x_SetBGyAffine_((void *)REG_DB_BG3PA, &matrix, 0x80, 0x60, 0, 0);
+    G2x_SetBGyAffine_(REG_DB_BG3PA, &matrix, 0x80, 0x60, 0, 0);
     MI_CpuClearFast(Layer_GetTiles(8), 0x40);
     MI_CpuClearFast(Layer_GetMap(8), 0x800);
     func_0201bafc(&load);
@@ -92,14 +44,14 @@ void func_ov015_02265d2c(void) {
     load.layer = 8;
     load.x = 0;
     load.y = 8;
-    load.unk20 = 0;
-    load.unk21 = 8;
-    load.unk22 = 0x20;
-    load.unk23 = 0xf;
-    load.unk16_14 = 1;
+    load.left = 0;
+    load.top = 8;
+    load.right = 0x20;
+    load.bottom = 0xf;
+    load.useArea = 1;
     load.map = 0;
     load.tileOffset = 0x80;
-    load.unk14_4 = 1;
+    load.useExtendedPalette = 1;
     load.extendedSlot = 3;
     load.paletteOffset = 0;
     work->unk58 = 0x80;
@@ -115,12 +67,12 @@ void func_ov015_02265d2c(void) {
     load2.map = 0;
     load2.tileOffset = 0;
     load2.paletteOffset = 0xa0;
-    load2.unk14_4 = 0;
+    load2.useExtendedPalette = 0;
     GraphicsLoad_Run(&load2);
     func_0201b798(load2.file);
     func_02006d70(load2.file);
 
     SpriteList_MakeMatrix(((gSinCosTable_Deg270[0].sine << 12) >> 12) + 0x1040,
                           0x1040 - ((gSinCosTable_QuarterTurn[0].sine << 12) >> 12), 0, scaled.m);
-    G2x_SetBGyAffine_((void *)REG_DB_BG3PA, &scaled, 0x80, 0x60, 0, 0);
+    G2x_SetBGyAffine_(REG_DB_BG3PA, &scaled, 0x80, 0x60, 0, 0);
 }

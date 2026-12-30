@@ -7,7 +7,7 @@ extern int Card_HasSameName(int first, int second);
 extern int func_ov020_021d46c0(int player, Ov020CardWord *card);
 extern void Ov020_SendDeckTopToGrave(int player, int count, int opposingEffect);
 
-int Ov020_ResolveArchfiendsOath(Ov020Effect *effect) {
+int Ov020_ResolveArchfiendsOath(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         Ov020_QueueFlipDeckTopDisplay(effect->player);

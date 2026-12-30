@@ -36,7 +36,7 @@ void G3d_ApplyMaterial(G3dRenderState *state, int mode, G3dMaterial *material, u
         if (recorded != 0 && !(state->flags & G3D_STATE_RECORD)) {
             result = &recorded[materialIndex];
         } else if ((mode == 0x20 || mode == 0x40) &&
-            (state->matCached[materialIndex >> 5] & (1 << (materialIndex & 31)))) {
+            (state->matCached[materialIndex >> 5] & (1u << (materialIndex & 31)))) {
             if (recorded != 0) {
                 result = &recorded[materialIndex];
             } else {
@@ -44,10 +44,10 @@ void G3d_ApplyMaterial(G3dRenderState *state, int mode, G3dMaterial *material, u
             }
         } else {
             if (recorded != 0) {
-                state->matCached[materialIndex >> 5] |= 1 << (materialIndex & 31);
+                state->matCached[materialIndex >> 5] |= 1u << (materialIndex & 31);
                 result = &state->renderObj->recordedMaterials[materialIndex];
             } else if (mode == 0x40) {
-                state->matCached[materialIndex >> 5] |= 1 << (materialIndex & 31);
+                state->matCached[materialIndex >> 5] |= 1u << (materialIndex & 31);
                 result = &gG3dMaterialResults[materialIndex];
             } else {
                 result = &state->tmpMatResult;
@@ -105,7 +105,7 @@ void G3d_ApplyMaterial(G3dRenderState *state, int mode, G3dMaterial *material, u
             {
                 G3dRenderObj *obj = state->renderObj;
 
-                if (obj->matAnm != 0 && (obj->matHints[materialIndex >> 5] & (1 << (materialIndex & 31)))) {
+                if (obj->matAnm != 0 && (obj->matHints[materialIndex >> 5] & (1u << (materialIndex & 31)))) {
                     obj->matAnmFunc(result, obj->matAnm, materialIndex);
                 }
             }

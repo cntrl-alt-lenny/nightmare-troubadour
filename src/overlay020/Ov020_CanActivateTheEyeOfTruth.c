@@ -7,6 +7,6 @@
  * recipe + arg variant.
  */
 
-int Ov020_CanActivateTheEyeOfTruth(Ov020Effect *self) {
+int Ov020_CanActivateTheEyeOfTruth(Ov020Effect *self, Ov020Effect *unusedContext) {
     return Ov020_FindSpellInHand(1 - self->player) >= 0;
 }

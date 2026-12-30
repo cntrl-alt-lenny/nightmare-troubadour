@@ -5,7 +5,7 @@ extern int func_ov020_021c9d34(int player);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov020_CountMonsters(int player);
 
-int Ov020_CanActivateSoulRelease(Ov020Effect *effect) {
+int Ov020_CanActivateSoulRelease(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (func_ov020_021c9d34(effect->player) == 0) {
         return 0;
     }

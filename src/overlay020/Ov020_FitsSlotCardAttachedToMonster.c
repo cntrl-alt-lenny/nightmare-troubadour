@@ -3,7 +3,7 @@
 
 extern int Ov020_HasAttachmentFromSlot(int sourcePlayer, int sourceSlot, int player, int targetSlot);
 
-int Ov020_FitsSlotCardAttachedToMonster(Ov020Effect *effect, int player, int slot) {
+int Ov020_FitsSlotCardAttachedToMonster(Ov020Effect *unusedEffect, int player, int slot) {
     int side;
     int monsterSlot;
 

@@ -1,3 +1,4 @@
+#include "game/ov020_turn_view.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_field.h"
 #include "game/ov020_turn.h"
@@ -22,7 +23,7 @@ int Ov020_CanUseFaceUpEffect(Ov020Effect *effect, Ov020Effect *previous) {
     int actingPlayer = effect->player ^ effect->swapPlayer;
 
     if (actingPlayer == DUEL_INFO.localPlayer) {
-        DUEL.actionBlockReason = 4;
+        data_ov020_0228204c.actionBlockReason = 4;
     }
     if (effect->id == 0) {
         return 0;

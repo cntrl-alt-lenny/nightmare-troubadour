@@ -2,23 +2,17 @@
 #include "game/script_player.h"
 #include "game/ov003_shared.h"
 
-extern char data_0208f900[];
+extern const u32 data_0208f900[];
 
-extern int func_0201efbc(void *ptr);
-extern Script *func_0201f130(void *entry);
 extern int func_0201eda0(void);
 extern int func_ov010_021bf204(Ov010_021bf204 *self, int show);
 extern int func_ov010_021bf334(Ov010_021bf204 *self, int value);
 extern int func_ov010_021bf368(Ov010_021bf204 *self);
 extern int func_ov010_021bf370(Ov010_021bf204 *self, int value);
 extern int func_ov003_021b7a04(void *self, int value);
-extern int func_ov003_021b7a10(Ov003_021bb224 *self, int show);
-extern int func_ov003_021b7a7c(Ov003_021bb224 *self, int arg1);
 extern int func_ov003_021b7af0(Ov003_021bb224 *self, int value);
-extern int func_ov003_021b7b0c(Ov003_021bb224 *self, int card);
 extern int func_ov003_021b7c5c(Ov003_021bb224 *self);
 extern int func_ov003_021b7e18(Ov003_021bb224 *self);
-extern int func_ov003_021b7e5c(Ov003_021bb224 *self, int value);
 
 int func_ov010_021bf514(Ov010_021bf204 *self) {
     void *window = &data_ov003_021bb224;

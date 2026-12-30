@@ -1,39 +1,9 @@
+#include "game/main_shared.h"
 #include "game/save.h"
 
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-} UnkStruct_0206176c_14;
-
-typedef struct {
-    u16 unk0[5];
-    u16 unka[5];
-    UnkStruct_0206176c_14 unk14[3];
-} UnkStruct_0206176c;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkc;
-    u32 unk10_0 : 8;
-    u32 unk10_8 : 16;
-    u32 unk10_24 : 6;
-    u32 unk10_30 : 2;
-    u16 unk14;
-    u16 unk16;
-    int unk18;
-} UnkStruct_020138e4;
-
-typedef struct {
-    char pad0[0x3c0];
-    UnkStruct_020138e4 unk3c0;
-} UnkStruct_02019a88;
-
-extern UnkStruct_02019a88 *func_02019a88(void);
-extern UnkStruct_0206176c *func_02019aac(int id);
+extern Main_02019a88 *func_02019a88(void);
 extern void func_02027d90(int language);
-extern u8 func_020275d8(int id);
+extern int func_020275d8(int id);
 extern int func_02013c44(int id);
 extern int func_02018ce0(void);
 extern unsigned char func_02007704(int id);
@@ -44,7 +14,7 @@ int func_02013984(int id) {
     int first[5];
     int pairs[5];
     int second[5];
-    UnkStruct_020138e4 *a = &func_02019a88()->unk3c0;
+    Main_020192dc *a = &func_02019a88()->unk3c0;
     UnkStruct_0206176c *entry = func_02019aac(id);
     int firstCount = 0;
     int pairCount = 0;

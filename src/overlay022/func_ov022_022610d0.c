@@ -24,9 +24,9 @@ void func_ov022_022610d0(void) {
     scene->unk98 = 0;
     row = &scene->unk9c[0];
     row->unk0 = 5;
-    row->unk4 = gSave.unk5cc_3;
-    strcpy(row->unk6, data_02097575);
-    row->unk17 = data_ov022_02267b90[0];
+    row->languages.unk0 = gSave.unk5cc_3;
+    strcpy(row->names.unk0, data_02097575);
+    row->names.unk11[0] = data_ov022_02267b90[0];
     for (i = 1; i < 4; i++) {
         scene->unk9c[i].unk0 = 0;
     }

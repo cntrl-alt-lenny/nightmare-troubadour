@@ -1,7 +1,6 @@
 #include "game/ov011_shared.h"
 #include "game/ov000_shared.h"
-
-extern int func_ov000_021b6bc8(void *);
+#include "game/ov000_curve.h"
 
 int func_ov011_02261bb8(void)
 {

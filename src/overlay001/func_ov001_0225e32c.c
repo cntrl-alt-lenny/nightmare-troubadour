@@ -1,6 +1,9 @@
 #include "game/main_shared.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/named_deck.h"
+#include "game/shared_scene.h"
+#include "game/ov001_shared.h"
+#include "game/scene2d.h"
 
 typedef struct TextState TextState;
 
@@ -13,44 +16,6 @@ extern char *GameText_Get(int id);
 extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 extern char *strcpy(char *dst, const char *src);
 
-typedef struct {
-    int unk0;
-    NamedDeck unk4;
-} UnkEntry;
-
-typedef struct {
-    char pad0[0xa370];
-    int unka370;
-    char pada374[0x1b10];
-    int unkbe84;
-} UnkOv001;
-
-typedef struct {
-    char pad0[0x370];
-    int unk370;
-    char pad374[0xb10];
-    int unke84;
-} UnkOv001Sub;
-
-typedef struct {
-    char pad0[0x30];
-    int unk30;
-    char pad34[0xb20];
-    int unkb54;
-    int unkb58;
-    char padb5c[0x7f];
-    char unkbdb;
-} Struct_02094160;
-
-#define REG_DB_DISPCNT (*(volatile u32 *)0x4001000)
-#define REG_DB_BG2CNT (*(volatile u16 *)0x400100c)
-#define REG_DB_BLDCNT ((volatile u16 *)0x4001050)
-
-extern UnkOv001Sub data_ov001_0226d1e8;
-extern UnkOv001Sub data_ov001_0226e1e8;
-extern UnkEntry data_ov001_02263384[][30];
-extern UnkOv001 data_ov001_022631e8;
-extern Struct_02094160 gSharedState;
 extern char data_02094d54[];
 extern u16 data_02060934[];
 
@@ -64,28 +29,28 @@ extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness
 extern u32 func_02006590(void);
 
 int func_ov001_0225e32c(void) {
-    UnkOv001 *work = &data_ov001_022631e8;
-    UnkEntry *entry;
+    Ov001_022631e8 *work = &data_ov001_022631e8;
+    Ov001DeckSlot *entry;
     int group = data_ov001_0226d1e8.unk370;
     int slot = data_ov001_0226e1e8.unke84;
 
     entry = &data_ov001_02263384[group - 1][slot];
-    switch (gSharedState.unkb58) {
+    switch (gSharedState.part) {
     case 0:
-        gSharedState.unk30 = 0;
+        gSharedState.result = 0;
         func_ov001_022620dc();
-        entry->unk4.language = gSharedState.unkbdb;
-        strcpy(entry->unk4.name, data_02094d54);
+        entry->recipe.language = gSharedState.deckNameLanguages[1];
+        strcpy(entry->recipe.name, data_02094d54);
         work->unka370 = group;
         work->unkbe84 = slot;
-        if (!Recipe_Save(work->unka370 - 1, work->unkbe84, (const NamedDeck *)&entry->unk4)) {
+        if (!Recipe_Save(work->unka370 - 1, work->unkbe84, &entry->recipe)) {
             u16 palette[16];
             char *tiles;
             u16 *map;
 
             GXS_LoadBGPltt(data_02060934, 0, 0x20);
             Palette_MakeGradient(palette, 0x24e6, 0x6b5b);
-            MIi_CpuCopyFast(palette, (void *)0x50005e0, sizeof(palette));
+            MIi_CpuCopyFast(palette, DB_BG_PALETTE(15), sizeof(palette));
             REG_DB_BG2CNT = (REG_DB_BG2CNT & 0x43) | 0x418;
             MI_CpuClearFast(Layer_GetMap(7), 0x800);
             MI_CpuClearFast(Layer_GetTiles(7), 0xd20);
@@ -96,18 +61,18 @@ int func_ov001_0225e32c(void) {
             Text_Draw(&data_02093df0, GameText_Get(0x168), tiles, 1, 1, 0xc);
             Text_WriteMap(&data_02093df0, map, 1, 0);
             REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | 0x400;
-            G2x_SetPlaneBrightness(REG_DB_BLDCNT, 0x3b, -16);
-            gSharedState.unkb58++;
+            G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3b, -16);
+            gSharedState.part++;
         } else {
-            gSharedState.unkb54 = 0;
+            gSharedState.step = 0;
             return 1;
         }
         break;
     case 1:
         if (func_02006590() || (data_02094c60.unk42 & 1)) {
-            G2x_SetPlaneBrightness(REG_DB_BLDCNT, 0x3f, -16);
+            G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
             REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | 0x1300;
-            gSharedState.unkb54 = 0;
+            gSharedState.step = 0;
             return 1;
         }
         break;

@@ -14,7 +14,7 @@ extern void G3X_SetOneDotDepth(int arg);
 extern void G3_MultMtx33(const void *matrix);
 extern void G3_MultMtx43(const void *matrix);
 extern void G3i_LookAt_(Vec3 *eye, Vec3 *up, Vec3 *target, int load, int *out);
-extern void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, int scale,
+extern void G3i_OrthoW_(int top, int bottom, int left, int right, int nearz, int farz, int scale,
     int load, int *out);
 extern void G3i_PerspectiveW_(int a, int b, int aspect, int nearz, int farz, int scale, int load,
     int *out);

@@ -1,68 +1,26 @@
+#include "game/scene2d.h"
+#include "game/ov020_dialog.h"
 #include "game/main_shared.h"
 #include "game/ov000_object.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_turn_view.h"
 
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
-#define REG_DB_WINOUT (*(volatile u16 *)0x0400104a)
-
-typedef struct DialogButton {
-    int active;
-    int unk4;
-    int label;
-    int x;
-    int y;
-    int tiles;
-    int unk18;
-    int unk1c;
-} DialogButton;
-
-typedef struct Dialog {
-    int unk0;
-    int mode;
-    int unk8;
-    char padc[4];
-    int selection;
-    int unk14;
-    char pad18[4];
-    int index;
-    int count;
-    char pad24[0xc];
-    int unk30;
-    char pad34[4];
-    int unk38;
-    int unk3c;
-    char pad40[0x10];
-    int unk50;
-    char pad54[4];
-    int *unk58;
-    char pad5c[4];
-    int *unk60;
-    char pad64[0x20];
-    u16 unk84[128];
-    int options;
-    DialogButton buttons[3];
-} Dialog;
-
-extern void func_02007320(Ov000TextureNode *p);
+extern void func_02007320(void *buffer);
 extern void NNS_FndFreeToExpHeap(void *heap, void *block);
-extern void func_ov020_02261258(void *dialog, int mode, const char *text, int arg3);
 extern void func_ov020_02263d5c(int bonus);
-extern void func_ov020_02262758(DialogButton *button);
-extern int func_ov020_0225ec2c(Dialog *dialog);
-extern int func_ov020_0225ec08(Dialog *dialog);
+extern void func_ov020_02262758(Ov020DialogButton *button);
+extern int func_ov020_0225ec2c(Ov020Dialog *dialog);
+extern int func_ov020_0225ec08(Ov020Dialog *dialog);
 extern u16 func_ov020_0223aeb8(void);
-extern void func_ov020_02262278(Dialog *dialog);
 extern int func_ov020_02221924(void);
-extern int func_ov020_0225ecec(Dialog *dialog);
+extern int func_ov020_0225ecec(Ov020Dialog *dialog);
 extern u32 Touch_IsHeld(void);
 extern u32 func_02006590(void);
-extern void func_ov020_0225ddd4(Dialog *dialog);
-extern void func_ov020_0225da98(Dialog *dialog);
-extern void func_ov020_0225f8ec(Dialog *dialog);
-extern void func_ov020_0225f06c(void *dialog, int index);
-extern void func_ov020_0225cd10(Dialog *dialog);
-extern int func_ov020_022624c0(Dialog *dialog, int index);
+extern void func_ov020_0225ddd4(Ov020Dialog *dialog);
+extern void func_ov020_0225da98(Ov020Dialog *dialog);
+extern void func_ov020_0225f8ec(Ov020Rewards *rewards);
+extern void func_ov020_0225cd10(Ov020Dialog *dialog);
+extern int func_ov020_022624c0(Ov020Dialog *dialog, int index);
 extern void Ov020_RemoveListSelection(int removedOrder);
 extern int func_ov020_021b9e9c(void);
 extern void Ov020_SetListSelectionOrder(int index, int order);
@@ -101,44 +59,44 @@ static inline int IsActive(void) {
     return data_ov020_02282ac8.unkAC > 0;
 }
 
-static inline int IsButtonChosen(Dialog *dialog, int i) {
+static inline int IsButtonChosen(Ov020Dialog *dialog, int i) {
     int chosen = 0;
 
-    if (dialog->buttons[i].active && dialog->buttons[i].unk18) {
+    if (dialog->buttons[i].active && dialog->buttons[i].pressTicks) {
         chosen = 1;
     }
     return chosen;
 }
 
-static inline int IsButtonBusy(Dialog *dialog, int i) {
-    if (dialog->buttons[i].active && dialog->buttons[i].unk18 && dialog->buttons[i].unk18 < 16) {
+static inline int IsButtonBusy(Ov020Dialog *dialog, int i) {
+    if (dialog->buttons[i].active && dialog->buttons[i].pressTicks && dialog->buttons[i].pressTicks < 16) {
         return 1;
     }
     return 0;
 }
 
-void func_ov020_0225cf54(Dialog *dialog) {
+void func_ov020_0225cf54(Ov020Dialog *dialog) {
     int j;
     int i;
     int order;
 
-    if (dialog->unk0 == 0) {
+    if (dialog->active == 0) {
         return;
     }
-    dialog->unk14 = 0;
-    if (dialog->unk38 != 0 && dialog->unk30 == 0) {
+    dialog->invalid = 0;
+    if (dialog->unk38 != 0 && dialog->fade == 0) {
         SetVisiblePlanes(GetVisiblePlanes() & ~0xc);
         SetWindowOutside(0x1f, 1);
         SetVisibleWindows(GetVisibleWindows() & ~2);
         data_ov020_02282ac8.unkA8 = 0;
-        dialog->unk0 = 0;
+        dialog->active = 0;
         if (dialog->unk60) {
             FreeBlock(dialog->unk60);
             dialog->unk60 = 0;
         }
-        if (dialog->unk58) {
-            FreeBlock(dialog->unk58);
-            dialog->unk58 = 0;
+        if (dialog->entries) {
+            FreeBlock(dialog->entries);
+            dialog->entries = 0;
         }
         if (dialog->mode == 13) {
             func_ov020_02261258(dialog, 0x20, 0, dialog->unk8);
@@ -155,18 +113,18 @@ void func_ov020_0225cf54(Dialog *dialog) {
         func_ov020_02262758(&dialog->buttons[j]);
     }
     if (dialog->unk38 != 0) {
-        dialog->unk30 -= dialog->unk30 > 0 ? 1 : 0;
+        dialog->fade -= dialog->fade > 0 ? 1 : 0;
     } else if (func_ov020_0225ec2c(dialog)) {
         if (dialog->mode == 11) {
-            dialog->unk30 += dialog->unk30 < 12 ? 1 : 0;
+            dialog->fade += dialog->fade < 12 ? 1 : 0;
         } else {
-            dialog->unk30 += dialog->unk30 < 16 ? 1 : 0;
+            dialog->fade += dialog->fade < 16 ? 1 : 0;
         }
         if (func_ov020_0225ec08(dialog)) {
             data_ov020_02282ac8.unkA8 = 2;
         }
     } else {
-        dialog->unk30 -= dialog->unk30 > 4 ? 1 : 0;
+        dialog->fade -= dialog->fade > 4 ? 1 : 0;
         data_ov020_02282ac8.unkA8 = 0;
     }
     switch (dialog->mode) {
@@ -195,7 +153,7 @@ void func_ov020_0225cf54(Dialog *dialog) {
     }
     switch (dialog->mode) {
     case 11:
-        func_ov020_0225f8ec(dialog);
+        func_ov020_0225f8ec(&dialog->rewards);
     case 0:
     case 1:
     case 2:
@@ -257,18 +215,18 @@ void func_ov020_0225cf54(Dialog *dialog) {
             case 1:
             case 2:
                 order = func_ov020_022624c0(dialog, dialog->index);
-                dialog->unk50 = 0;
+                dialog->cursor = 0;
                 if (order != 0) {
                     Ov020_RemoveListSelection(order);
-                    dialog->unk3c--;
-                } else if (dialog->unk3c < func_ov020_021b9e9c()) {
-                    int entry = dialog->unk58[dialog->index];
+                    dialog->total--;
+                } else if (dialog->total < func_ov020_021b9e9c()) {
+                    int entry = dialog->entries[dialog->index];
 
-                    dialog->unk3c++;
-                    Ov020_SetListSelectionOrder(entry, dialog->unk3c);
-                    if (dialog->unk3c == func_ov020_021b9e9c()) {
+                    dialog->total++;
+                    Ov020_SetListSelectionOrder(entry, dialog->total);
+                    if (dialog->total == func_ov020_021b9e9c()) {
                         dialog->selection = 0;
-                        dialog->unk50 = 1;
+                        dialog->cursor = 1;
                     }
                 }
                 func_ov020_0225f06c(dialog, dialog->index);

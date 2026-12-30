@@ -1,16 +1,5 @@
-typedef struct {
-    unsigned char unk0;
-    unsigned char unk1;
-    char pad2[5];
-    unsigned char unk7;
-} Unk021ab734;
+#include "game/sound_entry.h"
 
-typedef struct {
-    char pad0[0x34];
-    unsigned int unk34;
-} Unk0202f68c;
-
-extern Unk021ab734 *data_021ab734;
 extern unsigned short data_021ab710;
 extern unsigned short data_021ab704;
 
@@ -22,7 +11,7 @@ unsigned int func_0202f68c(unsigned int id) {
         return id;
     }
     if (id > 0xffff) {
-        return ((Unk0202f68c *)id)->unk34;
+        return ((SoundEntry *)id)->id;
     }
     kind = data_021ab734[id].unk1 & 0xf;
     if (id < data_021ab710 && id >= data_021ab704) {

@@ -7,7 +7,7 @@ extern void Ov020_QueueEquipLink(int player, u16 equip, u16 target);
 extern int Ov020_DestroySlotBySourceId(int player, int slot, int opposing, int sourceCardId);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 
-int func_ov020_02204590(Ov020Effect *effect) {
+int func_ov020_02204590(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int zone = Ov020_FindFreeSpellZone(effect->player);
 
     if (zone >= 0) {

@@ -5,7 +5,7 @@ extern int Card_HasSameName(int first, int second);
 extern int Ov020_CountActiveCards(int id);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForEmblemOfDragonDestroyer(int player, int card) {
+void Ov020_ListCardsForEmblemOfDragonDestroyer(int player, int card, int unusedFilter) {
     u32 i;
     int wantedId; /* Not set for any other card. */
 

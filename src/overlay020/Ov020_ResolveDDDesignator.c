@@ -1,3 +1,5 @@
+#include "game/ov020_request_values.h"
+#include "game/ov020_player_fields.h"
 #include "game/ov020_choice_ids.h"
 #include "game/ov020_prompt.h"
 #include "game/ov020_field.h"
@@ -34,14 +36,14 @@ int Ov020_ResolveDDDesignator(Ov020Effect *effect, Ov020Effect *context) {
         }
         if (count == 1) {
             i = 0;
-            if (i < DUEL.players[(1 - effect->player) & 1].handCount) {
+            if (i < gOv020_HandCounts[(1 - effect->player) & 1].value) {
                 do {
                     if (Card_HasSameName(DUEL.players[(1 - effect->player) & 1].hand[i].id,
                             declaredId) != 0) {
-                        DUEL.replyValues[0] = i;
+                        data_ov020_02282a4c.replyValues[0] = i;
                     }
                     i++;
-                } while (i < DUEL.players[(1 - effect->player) & 1].handCount);
+                } while (i < gOv020_Duel.players[(1 - effect->player) & 1].handCount);
             }
             return 0x7e;
         }
@@ -52,7 +54,7 @@ int Ov020_ResolveDDDesignator(Ov020Effect *effect, Ov020Effect *context) {
         return 0x7e;
     case 0x7e:
         Ov020_QueueRemoveFromPlayByHandCopy(1 - effect->player,
-                &DUEL.players[(1 - effect->player) & 1].hand[DUEL.replyValues[0]], 1);
+                &DUEL.players[(1 - effect->player) & 1].hand[data_ov020_02282a4c.replyValues[0]], 1);
         return 0x64;
     case 0x78:
         Ov020_ShowPrompt(effect->player, MSG_NO_HAND_TARGET);

@@ -1,18 +1,12 @@
 #include "game/ov022_shared.h"
 #include "game/shared_scene.h"
-
-#define REG_DB_BG2OFS (*(volatile u32 *)0x04001018)
-#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
-#define REG_MASTER_BRIGHT ((u16 *)0x0400006c)
-#define REG_DB_MASTER_BRIGHT ((u16 *)0x0400106c)
-#define REG_BLDCNT (*(volatile u16 *)0x04000050)
+#include "game/scene2d.h"
 
 extern void G2x_SetBlendAlpha_(volatile unsigned short *reg, int planes1, int planes2, int weight1, int weight2);
 extern void GXx_SetMasterBrightness_(unsigned short *reg, int brightness);
 extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness);
 extern int func_02007ef8(void);
 extern int func_02020990(void);
-extern void func_ov022_0225f554(Ov022_02267e44Part2B40 *arg0);
 extern void func_ov022_0225f320(Ov022_0225f320 *arg0);
 extern void func_020062a8(int);
 extern void func_02005be4(void);
@@ -41,7 +35,7 @@ int func_ov022_02264cc0(void) {
         func_02007ef8();
     }
     func_02020990();
-    func_ov022_0225f554(&scene->unk2b40);
+    func_ov022_0225f554(&scene->unk2B40);
     func_ov022_0225f320(&scene->unk2c4c);
     func_020062a8(1);
     func_020062a8(2);

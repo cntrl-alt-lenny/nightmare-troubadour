@@ -3,7 +3,7 @@
 
 extern int Ov020_AiCompareBoards(int player);
 
-int func_ov020_0224cb98(Ov020Effect *effect) {
+int func_ov020_0224cb98(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     u32 i;
 
     for (i = 0; i < gOv020_Chain.eventCount; i++) {

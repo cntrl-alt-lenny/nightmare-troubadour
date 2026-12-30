@@ -1,68 +1,56 @@
 #include "game/ov000_object.h"
 #include "game/ov000_shared.h"
 #include "game/ov011_shared.h"
-
-typedef struct {
-    u32 unk0_0 : 3;
-    u32 unk0_3 : 4;
-    u32 unk0_7 : 9;
-    u32 unk0_16 : 9;
-    u32 unk0_25 : 7;
-    u8 pad4[2];
-    u8 unk6;
-    u8 unk7;
-    u8 unk8;
-} Work;
+#include "game/ov000_core.h"
 
 extern int func_ov011_0225ea50(void);
 extern void func_ov000_021bb654(Ov000Object *obj, int x, int y);
 extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
 extern int func_ov000_021bb228(Ov000Object *obj);
 extern void func_ov000_021baff0(Ov000_021bafcc *obj, int index, int frame);
-extern void func_ov000_021bafcc(Ov000_021bafcc *obj, int index, int active);
 
-int func_ov011_02266150(Work *work) {
+int func_ov011_02266150(Ov000Button *work) {
     Ov011_02279a78 *data = &data_ov011_02279a78;
     int selected = 0;
     Ov000_021bafcc *list;
     Ov000_021bb0d0 *entry;
     Ov000Object *obj;
-    int x = work->unk0_7 << 12;
-    int y = work->unk0_16 << 12;
+    int x = work->x << 12;
+    int y = work->y << 12;
 
-    if (work->unk0_3 == 1 || work->unk8 == func_ov011_0225ea50()) {
+    if (work->state == 1 || work->id == func_ov011_0225ea50()) {
         selected = 1;
     }
-    if (work->unk8 == 3) {
+    if (work->id == 3) {
         if (selected) {
             y += 0x1000;
         }
         obj = &data->unk183c;
         func_ov000_021bb654(obj, x, y);
-        if (work->unk6 != selected) {
-            work->unk6 = selected;
+        if (work->animation != selected) {
+            work->animation = selected;
             func_ov011_0225f2c4(obj, 0, selected + 0x13, 0);
         }
         func_ov000_021bb228(obj);
     } else {
         list = &data->unk1968;
-        entry = &data->unk1984[work->unk8];
+        entry = &data->unk1984[work->id];
 
         if (selected) {
             y += 0x1000;
         } else {
-            func_ov000_021baff0(list, work->unk6, 0);
+            func_ov000_021baff0(list, work->animation, 0);
         }
         func_ov000_021bb654(&entry->unk4, x - 1, y);
-        if (work->unk7 != 0xff) {
-            func_ov000_021baff0(list, work->unk6, work->unk7);
+        if (work->frame != 0xff) {
+            func_ov000_021baff0(list, work->animation, work->frame);
         } else {
             int active = 0;
 
             if (selected) {
                 active = 1;
             }
-            func_ov000_021bafcc(list, work->unk6, active);
+            func_ov000_021bafcc(list, work->animation, active);
         }
     }
     return 0;

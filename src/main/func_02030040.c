@@ -1,12 +1,5 @@
-typedef struct {
-    unsigned char unk0;
-    unsigned char unk1;
-    unsigned short unk2;
-    unsigned short unk4;
-    unsigned char unk6;
-    unsigned char unk7;
-} Unk021ab734;
-
+#include "game/sound_load.h"
+#include <nnsys/snd_arc_info.h>
 typedef struct {
     unsigned int unk0;
     unsigned short unk4[4];
@@ -27,35 +20,17 @@ typedef struct {
     SndWaveArcLink unk18[4];
 } SndBank;
 
-typedef struct {
-    char pad0[0x18];
-    unsigned char unk18;
-    char pad19[7];
-} Unk0202f9cc;
-
-typedef struct {
-    char pad0[4];
-    unsigned int unk4;
-    char pad8[0x10];
-    unsigned int unk18[8];
-    Unk0202f9cc *unk38[8];
-} Unk0202f798;
-
-extern Unk021ab734 *data_021ab734;
 extern int data_021ac2a0;
 extern char data_021ab790[];
 extern void *NNS_SndArcGetSeqInfo(int seqNo);
-extern SndArcBankInfo *NNS_SndArcGetBankInfo(int bankNo);
 extern void *NNS_SndArcGetFileAddress(unsigned int id);
-extern SndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(int waveArcNo);
 extern void OS_LockMutex(void *mutex);
 extern void OS_UnlockMutex(void *mutex);
-extern void func_0202f898(Unk0202f798 *request);
-extern void func_0202fa40(void *block);
-extern Unk0202f9cc *func_0202fa88(unsigned int id);
-extern int Sound_LoadBankWaveArchives(Unk0202f798 *request, int bankNo, int flags);
+extern void func_0202f898(SoundLoadRequest *request);
+extern void func_0202fa40(SoundBlock *block);
+extern int Sound_LoadBankWaveArchives(SoundLoadRequest *request, int bankNo, int flags);
 
-int func_02030040(Unk0202f798 *request, int flags, int release) {
+int func_02030040(SoundLoadRequest *request, int flags, int release) {
     Unk021ab734 *def;
     int bankNo;
     SndArcBankInfo *bankInfo;
@@ -63,13 +38,13 @@ int func_02030040(Unk0202f798 *request, int flags, int release) {
     unsigned int i;
     int j;
     SndArcWaveArcInfo *waveArcInfo;
-    Unk0202f9cc *block;
+    SoundBlock *block;
     unsigned int fileId;
 
     if (request == 0) {
         return 0;
     }
-    def = &data_021ab734[request->unk4 & 0xffff];
+    def = &data_021ab734[request->id & 0xffff];
     if (NNS_SndArcGetSeqInfo(def->unk2) == 0) {
         return 0;
     }

@@ -5,7 +5,7 @@ extern int Ov020_CountMonsters(int player);
 /* Empty parameter list: the definition has two parameters, but this caller also passes a 0 in r2. */
 extern int Ov020_AiCountPriorityMonsterTargets(Ov020Effect *effect, int player, int unused);
 
-int Ov020_AiUsesObeliskTheTormentor(Ov020Effect *effect) {
+int Ov020_AiUsesObeliskTheTormentor(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
     int count = 0;
 

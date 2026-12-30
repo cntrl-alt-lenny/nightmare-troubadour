@@ -80,11 +80,11 @@ int func_ov020_021df8fc(Ov020Effect *effect, int player) {
     case 20:
         Ov020_SendShortLinkMessage(15, data_ov020_02280674.count, 0, 0);
         gOv020_Chain.hasReply = 0;
-        data_ov020_0227ff30.unk300_10 = 0;
+        data_ov020_0227ff30.reply.unk300_10 = 0;
         gOv020_Chain.chainReplyState++;
         return 0;
     case 21:
-        if (data_ov020_0227ff30.unk300_10 == 0) {
+        if (data_ov020_0227ff30.reply.unk300_10 == 0) {
             return 0;
         }
         if (gOv020_Chain.hasReply == 0) {

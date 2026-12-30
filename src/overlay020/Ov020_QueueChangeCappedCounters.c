@@ -1,3 +1,4 @@
+#include "game/ov020_events.h"
 #include "game/ov020_slot_stats.h"
 #include "game/ov020_effect_steps.h"
 #include "game/ov020_player.h"
@@ -6,7 +7,6 @@
 extern int Ov020_GetSlotSpellCounterCount(int player, int slot);
 extern int Card_GetSpellCounterLimit(int id);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 
 void Ov020_QueueChangeCappedCounters(int player, int slot, int change) {
     int count = Ov020_GetSlotSpellCounterCount(player, slot);

@@ -1,10 +1,10 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_QueueShowTargetCopy(int player, int area, int value);
 
-int Ov020_ChooseBookOfLife(Ov020Effect *effect) {
+int Ov020_ChooseBookOfLife(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     Ov020CardWord *chosen;
     Ov020CardWord *low;
 

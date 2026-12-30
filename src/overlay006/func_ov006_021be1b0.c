@@ -1,8 +1,7 @@
 #include "game/ov006_shared.h"
+#include "game/scene2d.h"
 
 typedef unsigned int u32;
-
-#define REG_DB_BG3OFS (*(volatile u32 *)0x0400101c)
 
 extern int func_ov006_021bc970(Ov006_021bb7dc *self, int show);
 extern int func_ov006_021bc8c0(Ov006_021bb7dc *self);

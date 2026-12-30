@@ -6620,7 +6620,7 @@ gObject3dViews kind:bss addr:0x02186270
 data_021863e0 kind:bss addr:0x021863e0
 data_0218641c kind:bss addr:0x0218641c
 data_02186458 kind:bss addr:0x02186458
-gWirelessTimer kind:bss addr:0x0218645c
+gWirelessActivity kind:bss addr:0x0218645c
 gWirelessMode kind:bss addr:0x02186460
 data_02186464 kind:bss addr:0x02186464
 gWirelessSendCount kind:bss addr:0x02186468

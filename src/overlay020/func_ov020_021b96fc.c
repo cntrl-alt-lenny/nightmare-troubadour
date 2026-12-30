@@ -2,7 +2,7 @@
 #include "game/ov020_turn_view.h"
 
 extern void func_ov020_021b9914(void);
-extern void func_ov020_021b8a44(char *script);
+extern void func_ov020_021b8a44(char *script, ...);
 
 int func_ov020_021b96fc(char *script) {
     func_ov020_021b9914();

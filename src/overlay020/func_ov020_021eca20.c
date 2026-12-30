@@ -3,7 +3,7 @@
 extern int Ov020_GetEquippedSlot(int player, int slot);
 extern int Ov020_TributeOwnSlot(int player, int slot);
 
-int func_ov020_021eca20(Ov020Effect *effect) {
+int func_ov020_021eca20(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int packed = Ov020_GetEquippedSlot(effect->player, effect->slot);
 
     Ov020_TributeOwnSlot(effect->player, effect->slot);

@@ -19,7 +19,7 @@ int func_ov020_021bfe00(int player, int slot, int cardId) {
         if (slot > 10) {
             return 1;
         }
-        return Ov020_GetSlot(player, slot)->active != 0;
+        return Ov020_GetSlot(player, slot)->faceUp != 0;
     }
     switch (cardId) {
     case 0x1231:
@@ -27,7 +27,7 @@ int func_ov020_021bfe00(int player, int slot, int cardId) {
     case 0x13ea:
     case 0x1514:
         if (slot >= 5 && slot < 10) {
-            if (Ov020_GetSlot(player, slot)->active) {
+            if (Ov020_GetSlot(player, slot)->faceUp) {
                 if (!((Ov020_GetSlot(player, slot)->flags >> 1) & 1)) {
                     return 1;
                 }

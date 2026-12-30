@@ -28,14 +28,14 @@
 #define CONSOLE_TYPE_BITS (*(const unsigned short *)0x027ffffa)
 
 /* func_020494e8 and Fs_InitRomArchive distinguish boot source 2. */
-#define BOOT_SOURCE (*(const unsigned short *)0x027ffc40)
+#define BOOT_SOURCE (*(const volatile unsigned short *)0x027ffc40)
 
 /* func_02050fa8 and PMi_SetLCDPower use this count to time the LCD restart. */
 #define SHARED_FRAME_COUNT (*(const volatile int *)0x027ffc3c)
 
 /* func_020526d0 and OSi_ReadCardRom32 derive card control from the ROM header.
  * func_020526d0 also checks whether the destination overlaps instruction memory. */
-#define ROM_HEADER_CARD_CNT (*(const unsigned int *)0x027ffe60)
+#define ROM_HEADER_CARD_CNT (*(const volatile unsigned int *)0x027ffe60)
 #define MAIN_RAM_START ((char *)0x02000000)
 
 /* func_02049864 checks the previous handler and installs the new one in both slots. */
@@ -63,22 +63,22 @@ typedef struct {
 } RtcDateBits;
 
 typedef struct {
-    unsigned second : 6;
+    unsigned hour : 6;
     unsigned pad0 : 2;
     unsigned minute : 7;
     unsigned pad1 : 1;
-    unsigned hour : 7;
+    unsigned second : 7;
     unsigned rest : 9;
 } RtcTimeBits;
 
 typedef struct {
-    unsigned mode : 3;
+    unsigned weekday : 3;
     unsigned pad0 : 4;
     unsigned flag0 : 1;
-    unsigned minute : 6;
+    unsigned hour : 6;
     unsigned pad1 : 1;
     unsigned flag1 : 1;
-    unsigned hour : 7;
+    unsigned minute : 7;
     unsigned flag2 : 1;
     unsigned rest : 8;
 } RtcAlarmBits;
@@ -107,5 +107,24 @@ typedef struct {
 } RtcTransfer;
 
 #define RTC_TRANSFER ((volatile RtcTransfer *)0x027ffde8)
+
+#define SHARED_WORK_ADDRESS 0x027ffc00
+#define RESET_PARAMETER (*(unsigned int *)0x027ffc20)
+#define ROM_BASE_OFFSET (*(unsigned int *)0x027ffc2c)
+#define CONSOLE_SETTINGS_ADDRESS 0x027ffc80
+#define ALLOWED_CHANNELS (*(unsigned short *)0x027ffcfa)
+#define ARENA_LO ((volatile unsigned int *)0x027ffda0)
+#define ARENA_HI ((volatile unsigned int *)0x027ffdc4)
+#define ROM_HEADER_ADDRESS 0x027ffe00
+#define ROM_ARM9_SOURCE (*(unsigned int *)0x027ffe20)
+#define ROM_ARM9_DEST (*(unsigned int *)0x027ffe28)
+#define ROM_ARM9_SIZE (*(unsigned int *)0x027ffe2c)
+#define ROM_ARM7_SOURCE (*(unsigned int *)0x027ffe30)
+#define ROM_ARM7_DEST (*(unsigned int *)0x027ffe38)
+#define ROM_ARM7_SIZE (*(unsigned int *)0x027ffe3c)
+#define ROM_FILE_NAMES 0x027ffe40
+#define ROM_FILE_TABLE 0x027ffe48
+#define WM_FIFO_FLAGS ((unsigned short *)0x027fff96)
+#define TOUCH_RAW ((unsigned short *)0x027fffaa)
 
 #endif

@@ -11,7 +11,7 @@ extern int Ov020_TryDestroySlot(Ov020Effect *effect, int player, int slot);
 extern int Ov020_ReturnSlotToDeck(Ov020Effect *effect, int player, int slot);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveBaitDoll(Ov020Effect *effect) {
+int Ov020_ResolveBaitDoll(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player, slot;
     int id;
     int owner;

@@ -1,31 +1,7 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov000_object.h"
-
-typedef struct {
-    u32 active : 1;
-    u32 shown : 1;
-    u32 unk0_2 : 5;
-    u32 x : 9;
-    u32 y : 9;
-    u8 width, height, animation, frame;
-    u8 unk8;
-    u8 pad9[0xb];
-} Ov000Button;
-
-typedef struct {
-    Ov000Object unk0;
-    u8 paddc[8];
-} UnkE4;
-
-typedef struct {
-    Ov000Object unk0, unkdc;
-    u8 pad1b8[8];
-} Unk1c0;
-
-typedef struct {
-    Ov000Object unk0[4];
-    u8 pad370[0x14];
-} Work;
+#include "game/ov000_core.h"
+#include "game/ov011_shared.h"
 
 typedef struct {
     u8 unk0, unk1, unk2, unk3;
@@ -35,44 +11,23 @@ typedef struct {
     UnkRect unk0[6];
 } UnkStruct_0226c0a4;
 
-typedef struct {
-    Ov000Object unk0;
-    u8 paddc[0x6e0];
-    Ov000Object unk7bc[4];
-    Ov000Object unkb2c[6];
-    Ov000Object unk1054[3];
-    UnkE4 unk12e8[6];
-    Unk1c0 unk1840[1];
-    u8 pad1a00[4];
-    Work unk1a04;
-    Ov000Object unk1d88[6];
-    int *unk22b0;
-    Ov000Button unk22b4[6];
-    u8 pad232c[4];
-    u32 unk2330_0 : 9;
-    u32 unk2330_9 : 4;
-    u32 unk2334;
-} UnkStruct_0227b6c8;
-
-extern UnkStruct_0227b6c8 data_ov011_0227b6c8;
 extern Ov000Object data_ov011_0227b7a4[8];
 extern UnkStruct_0226c0a4 data_ov011_0226c0a4;
 extern void func_ov000_021bb318(Ov000Object *obj, Ov000Texture *texture);
 extern void func_ov000_021bb6cc(Ov000Object *self, u32 value);
-extern void func_ov000_021b6678(Ov000Button *button, u32 x, u32 y, int width, int height);
 extern void func_ov000_021bb1e4(Ov000Object *obj, void (*callback)(Ov000Object *));
 extern void func_ov011_0226a7d4(Ov000Object *self);
-extern void func_ov011_0226a5bc(Work *work);
+extern void func_ov011_0226a5bc(Ov011_0226a278 *work);
 
 void func_ov011_02268d74(void) {
-    UnkStruct_0227b6c8 *work = &data_ov011_0227b6c8;
+    Ov011_0227b6c8 *work = &data_ov011_0227b6c8;
     Ov000Object *obj;
     u32 i;
     u32 j;
-    UnkE4 *entry;
+    Ov011_0227b6c8Part12E8 *entry;
     int k;
     Ov000Object *second;
-    Unk1c0 *pair;
+    Ov011_0227b6c8Part1840 *pair;
 
     MI_CpuClear32(work, sizeof(*work));
     func_ov000_021bb318(&work->unk0, 0);

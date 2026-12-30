@@ -1,3 +1,4 @@
+#include "game/scene2d.h"
 typedef unsigned short u16;
 
 typedef struct {
@@ -12,28 +13,28 @@ int func_02023ddc(ScriptBackground *background) {
 
     switch (index) {
     case 0:
-        *(volatile u16 *)0x04000008 = (*(volatile u16 *)0x04000008 & ~3) | value;
+        REG_BG0CNT = (REG_BG0CNT & ~3) | value;
         break;
     case 1:
-        *(volatile u16 *)0x0400000a = (*(volatile u16 *)0x0400000a & ~3) | value;
+        REG_BG1CNT = (REG_BG1CNT & ~3) | value;
         break;
     case 2:
-        *(volatile u16 *)0x0400000c = (*(volatile u16 *)0x0400000c & ~3) | value;
+        REG_BG2CNT = (REG_BG2CNT & ~3) | value;
         break;
     case 3:
-        *(volatile u16 *)0x0400000e = (*(volatile u16 *)0x0400000e & ~3) | value;
+        REG_BG3CNT = (REG_BG3CNT & ~3) | value;
         break;
     case 4:
-        *(volatile u16 *)0x04001008 = (*(volatile u16 *)0x04001008 & ~3) | value;
+        REG_DB_BG0CNT = (REG_DB_BG0CNT & ~3) | value;
         break;
     case 5:
-        *(volatile u16 *)0x0400100a = (*(volatile u16 *)0x0400100a & ~3) | value;
+        REG_DB_BG1CNT = (REG_DB_BG1CNT & ~3) | value;
         break;
     case 6:
-        *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & ~3) | value;
+        REG_DB_BG2CNT = (REG_DB_BG2CNT & ~3) | value;
         break;
     case 7:
-        *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & ~3) | value;
+        REG_DB_BG3CNT = (REG_DB_BG3CNT & ~3) | value;
         break;
     }
     return 1;

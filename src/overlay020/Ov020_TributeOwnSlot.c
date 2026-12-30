@@ -1,8 +1,8 @@
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_effect.h"
 
 extern u32 Ov020_MoveSlotsByEffect(Ov020Effect *effect, u32 mask, int kind, int flags);
 extern int func_ov020_021c6c50(int player, int slot);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 int Ov020_TributeOwnSlot(int player, int slot) {
     Ov020Effect effect = {0};

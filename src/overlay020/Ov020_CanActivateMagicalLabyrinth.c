@@ -7,7 +7,7 @@ extern int Ov020_IsZoneUsable(int player, int slot);
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountInDeck(int player, int cardId);
 
-int Ov020_CanActivateMagicalLabyrinth(Ov020Effect *effect) {
+int Ov020_CanActivateMagicalLabyrinth(Ov020Effect *effect, Ov020Effect *context) {
     int player = effect->player ^ effect->swapPlayer;
     int equipped = Ov020_GetEquippedSlot(effect->player, effect->slot);
 

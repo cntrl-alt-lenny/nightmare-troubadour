@@ -1,50 +1,6 @@
+#include "game/ov020_board.h"
 #include "game/ov020_duel_info.h"
 #include "game/shared_scene.h"
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
-
-typedef struct {
-    s8 active;
-    s8 extraRotation;
-    s8 angle;
-    s8 flip;
-    short moveTicks;
-    short x, y;
-    Ov020BoardLocation location;
-    int cardId;
-    int flashTicks;
-} Ov020BoardCard;
-
-typedef struct {
-    Ov020BoardCard cards[8];
-    int player;
-    int count;
-    int first;
-    int arrowHold;
-    int previousHold;
-    int shuffleTicks;
-    int highlightedArrow;
-    u32 revealed[4];
-} Ov020HandView;
-
-typedef struct {
-    Ov020BoardCard top, second;
-    Ov020BoardLocation location;
-    short count;
-} Ov020PileView;
-
-typedef struct {
-    Ov020BoardCard field[2][11];
-    Ov020BoardCard extra[2][5];
-    Ov020PileView piles[2][4];
-    Ov020HandView hands[2];
-} Ov020BoardEntries;
 
 extern void func_ov020_022594d4(Ov020HandView *hand);
 extern void func_ov020_0225a8d8(Ov020PileView *pile);

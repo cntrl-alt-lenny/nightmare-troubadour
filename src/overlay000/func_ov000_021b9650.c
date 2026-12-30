@@ -1,23 +1,16 @@
 #include <nnsys/fnd_heap.h>
 #include "game/main_shared.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
+#include "game/ov000_object.h"
 
 extern void func_02007564(void *block, int group);
 
-typedef struct Texture Texture;
+extern G3dTex *func_ov000_021b9928(void *file);
+extern G3dTex *func_ov000_021b96f4(Ov000TextureInfo *source);
 
-typedef struct {
-    Texture *unk0;
-    void *unk4;
-    void *unk8;
-} Unk021b92ac;
-
-extern Texture *func_ov000_021b9928(void *file);
-extern void *func_ov000_021b96f4(void *source);
-
-Unk021b92ac *func_ov000_021b9650(int kind, void *source) {
-    Unk021b92ac *result;
-    Unk021b92ac *other = source;
+Ov000Texture *func_ov000_021b9650(int kind, void *source) {
+    Ov000Texture *result;
+    Ov000TextureInfo *other = source;
     result = NNS_FndAllocFromExpHeapEx(data_02096f64.unk2c, sizeof(*result), 4);
     if (result)
         func_02007564(result, 0);

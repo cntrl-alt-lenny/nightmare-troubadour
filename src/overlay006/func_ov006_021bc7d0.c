@@ -1,4 +1,5 @@
-#include "game/memory_clear.h"
+#include "game/ov006_shared.h"
+#include <nitro/mi.h>
 
 typedef struct TextState TextState;
 typedef struct {
@@ -15,7 +16,7 @@ extern char *GameText_Get(int id);
 extern int func_02000d5c(const char *string, int size);
 extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
 
-int func_ov006_021bc7d0(void *self) {
+int func_ov006_021bc7d0(Ov006_021bb7dc *self) {
     char *tiles = (char *)G2S_GetBG3CharPtr() + 0xa0;
     int i;
     IntPair ids, centers;

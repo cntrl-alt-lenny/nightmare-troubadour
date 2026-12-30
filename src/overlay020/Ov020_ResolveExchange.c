@@ -6,7 +6,7 @@
 extern void Ov020_RequestChooseOtherHandCard(int player, int effectId, int value);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 
-int Ov020_ResolveExchange(Ov020Effect *effect) {
+int Ov020_ResolveExchange(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     Ov020CardWord *card;
 
     if (effect->effectNegated) {

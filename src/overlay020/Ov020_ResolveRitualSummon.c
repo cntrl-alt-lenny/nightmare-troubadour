@@ -1,3 +1,5 @@
+#include "game/ov020_prompt.h"
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_duel_info.h"
@@ -6,23 +8,21 @@
 #include "game/ov020_shared.h"
 #include "game/ov020_turn_view.h"
 
-extern Ov020CardWord data_ov020_0228072c;
+extern Ov020CardWord data_ov020_0228072c[];
 
-extern int Ov020_CanActivateRitualSummon(Ov020Effect *effect);
+extern int Ov020_CanActivateRitualSummon(Ov020Effect *effect, Ov020Effect *unusedContext);
 extern int func_ov020_02221970(int player, int area, int index);
 extern int func_ov020_02221934(int player, int area, int index);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void func_ov020_0222c570(int (*filter)(int player, int area, int index));
 extern int Ov020_ShowRitualTributePrompt(int text, int level);
 extern int func_ov020_021c6078(int player, int copy);
 extern void func_ov020_021d519c(int player, int index);
 extern int func_ov020_021c6c60(int player, int slot);
 extern int Ov020_TributeOwnSlot(int player, int slot);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 extern void Ov020_AddToDuelRecord(int id, int amount);
 extern int func_ov020_02221abc(Ov020Effect *effect, int player, int area, int index);
 
-int Ov020_ResolveRitualSummon(Ov020Effect *effect) {
+int Ov020_ResolveRitualSummon(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     u32 i;
 
     if (effect->effectNegated) {
@@ -34,7 +34,7 @@ int Ov020_ResolveRitualSummon(Ov020Effect *effect) {
         int j;
 
         gOv020_Chain.resolveValue = 0;
-        if (!Ov020_CanActivateRitualSummon(effect)) {
+        if (!Ov020_CanActivateRitualSummon(effect, 0)) {
             return 0;
         }
         ritualId = effect->id;
@@ -122,13 +122,13 @@ int Ov020_ResolveRitualSummon(Ov020Effect *effect) {
     case 0x64:
         for (i = 0; i < gOv020_HandCounts[effect->player & 1].value; i++) {
             if (data_ov020_0227e068[effect->targets[0]].unk0_0 == gOv020_Duel.players[effect->player & 1].hand[i].id) {
-                Ov020_CopyCardWord(&data_ov020_0228072c, &gOv020_Duel.players[effect->player & 1].hand[i]);
+                Ov020_CopyCardWord(data_ov020_0228072c, &gOv020_Duel.players[effect->player & 1].hand[i]);
                 return 0x63;
             }
         }
         return 0;
     case 0x63:
-        Ov020_StartSpecialSummonAskPosition(effect->player, &data_ov020_0228072c, 1, 1);
+        Ov020_StartSpecialSummonAskPosition(effect->player, data_ov020_0228072c, 1, 1);
         if (effect->player == gOv020_DuelInfo.localPlayer) {
             Ov020_AddToDuelRecord(0xe, 1);
         }

@@ -6,6 +6,6 @@
 typedef unsigned short u16;
 
 /* Checks for the card's current-turn effect in player effect slot 11. */
-int Ov020_CanActivateLifeAbsorbingMachine(Ov020Effect *self) {
+int Ov020_CanActivateLifeAbsorbingMachine(Ov020Effect *self, Ov020Effect *unusedContext) {
     return Ov020_SlotHasCurrentTurnEffect(self->player, PLAYER_EFFECTS, LIFE_ABSORBING_MACHINE);
 }

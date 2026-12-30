@@ -1,12 +1,12 @@
+#include "game/ov020_piles.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_021dbd6c(int player, u16 card, int arg2, int arg3);
 extern void Ov020_RequestShowOtherDeck(int player);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveFoolishBurial(Ov020Effect *effect) {
+int Ov020_ResolveFoolishBurial(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (Ov020_CountListableCards(effect->player, effect->id, 0) == 0) {

@@ -1,9 +1,10 @@
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_turn_view.h"
 
-extern Ov020CardWord data_ov020_0228072c;
+extern Ov020CardWord data_ov020_0228072c[];
 
 extern int Ov020_DestroySlots(Ov020Effect *effect, int mask);
 extern int func_ov020_021d7084(Ov020Effect *effect, int battleSide);
@@ -20,14 +21,13 @@ extern int Card_IsSpecialSummonOnly(int card);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int func_0202ab44(int id);
 extern void Ov020_SendDeckTopToGrave(int player, int count, int opposingEffect);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int faceUp, u32 sourceAndFlags);
 extern int Ov020_FindFreeMonsterZone(int player);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void func_ov020_021d4470(int player, u32 mask);
 extern void Ov020_QueueHandShuffle(int player);
 extern void Ov020_EndEventGroup(void);
 
-int Ov020_ResolveCyberJar(Ov020Effect *effect) {
+int Ov020_ResolveCyberJar(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
     int side;
     u16 id;
@@ -68,7 +68,7 @@ int Ov020_ResolveCyberJar(Ov020Effect *effect) {
             if (Card_IsMonster(id) && (int)Card_GetLevel(id) < 5 && !Card_IsSpecialSummonOnly(id)) {
                 if (Ov020_CountFreeMonsterZones(side) > 0 && func_0202ab44(id) &&
                     effect->targets[side + 2] != 0) {
-                    Ov020_CopyCardWord(&data_ov020_0228072c, card);
+                    Ov020_CopyCardWord(data_ov020_0228072c, card);
                     return 0x7d;
                 }
                 Ov020_SendDeckTopToGrave(player, 1, 0);
@@ -78,8 +78,8 @@ int Ov020_ResolveCyberJar(Ov020Effect *effect) {
         }
         return 0x7a;
     case 0x7d:
-        side = data_ov020_0228072c.player;
-        Ov020_StartSpecialSummonAskPosition(side, &data_ov020_0228072c, 0, 0);
+        side = data_ov020_0228072c[0].player;
+        Ov020_StartSpecialSummonAskPosition(side, data_ov020_0228072c, 0, 0);
         effect->targets[side] |= 1 << Ov020_FindFreeMonsterZone(side);
         return 0x7a;
     case 0x7c:

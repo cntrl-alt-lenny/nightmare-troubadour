@@ -1,8 +1,9 @@
-#include "game/memory_clear.h"
+#include "game/scene2d.h"
+#include <nitro/mi.h>
 #include "game/script_objects.h"
 
 extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, const SpriteFiles *files, int extended,
+    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
     int paletteSize, void **loaded);
 extern int func_02024c6c(ScriptSprite *sprite, int index, int on);
 
@@ -26,11 +27,11 @@ int func_0202502c(ScriptSprite *sprite, ScriptAnimationData *data) {
     sprite->motion.slot = -1;
     sprite->motion.active = 0;
     if (sprite->screen == 0) {
-        planes = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
-        *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((planes | 0x10) << 8);
+        planes = (REG_DISPCNT & 0x1f00) >> 8;
+        REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | ((planes | 0x10) << 8);
     } else {
-        planes = (*(volatile u32 *)0x04001000 & 0x1f00) >> 8;
-        *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((planes | 0x10) << 8);
+        planes = (REG_DB_DISPCNT & 0x1f00) >> 8;
+        REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | ((planes | 0x10) << 8);
     }
     files.cells = data->cells;
     files.animations = data->animations;
@@ -43,7 +44,7 @@ int func_0202502c(ScriptSprite *sprite, ScriptAnimationData *data) {
     }
     set = &sprite->animated.set;
     func_0201bb2c(&set->animations, &set->cells, set->cellAnimations, data->pictureOffset,
-        data->paletteOffset, sprite->screen == 0 ? 1 : 2, &files, data->flags & 1,
+        data->paletteOffset, sprite->screen == 0 ? 1 : 2, files.paths, data->flags & 1,
         data->colourMode == 1 ? 0x200 : 0x20, set->loaded);
     func_02024c6c(sprite, -1, 1);
     return 1;

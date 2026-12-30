@@ -1,14 +1,13 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
 extern void Ov020_FormatDialogNumber(char *destination, const char *format, int value);
-extern void Ov020_ShowPrompt(int player, int text);
 extern int Ov020_FitsUnchosenSlot(Ov020Effect *effect, int player, int slot);
-extern void func_ov020_0224e1c8(int player, int id, int (*fits)(Ov020Effect *effect, int player, int slot));
-extern void func_ov020_0222c508(int (*test)(Ov020Effect *effect, int player, int slot));
 
-int func_ov020_0221d84c(Ov020Effect *effect) {
+int func_ov020_0221d84c(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     char text[256];
 
     switch (gOv020_Chain.choiceState) {
@@ -24,7 +23,7 @@ int func_ov020_0221d84c(Ov020Effect *effect) {
             Ov020_FormatDialogNumber(text, (const char *)0x116, 2);
             break;
         }
-        Ov020_ShowPrompt(effect->player, (int)text);
+        Ov020_ShowPrompt(effect->player, Ov020_TextMessage(text));
         /* fall through */
     case 2:
         if (gOv020_PlayerTypes[effect->player] == 1) {

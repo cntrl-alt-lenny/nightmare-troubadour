@@ -1,15 +1,15 @@
+#include "game/ov020_ai_filter.h"
+#include "game/ov020_field_selection.h"
+#include "game/ov020_prompt.h"
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
 extern int func_ov020_021fbca4(int player, int slot, int index);
-extern void func_ov020_0224dcf4(int player, int id, int (*filter)(int player, int slot, int index));
 extern char *Card_GetAttributeName(int attribute);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 
 int func_ov020_022068e0(Ov020Effect *effect, Ov020Effect *previous) {
     char text[0x100];
@@ -21,7 +21,7 @@ int func_ov020_022068e0(Ov020Effect *effect, Ov020Effect *previous) {
                 func_ov020_0224dcf4(effect->player, effect->id, func_ov020_021fbca4);
             } else {
                 Ov020_FormatText(text, 0x24, Card_GetAttributeName(2));
-                Ov020_ShowPrompt(effect->player, (int)text);
+                Ov020_ShowPrompt(effect->player, Ov020_TextMessage(text));
                 func_ov020_0222c5a4(func_ov020_021fbca4);
                 return 0x7f;
             }

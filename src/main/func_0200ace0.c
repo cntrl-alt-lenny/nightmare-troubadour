@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/object3d.h"
 
 extern Object3d *func_0200ae48(void);
@@ -14,7 +14,7 @@ Object3d *func_0200ace0(Model *model) {
     if (model == 0) {
         return 0;
     }
-    MI_CpuFill32(object, (const u32)0, sizeof(*object));
+    MI_CpuClear32(object, sizeof(*object));
     Copy32(model, object, sizeof(*model));
     return func_0200ad58(object);
 }

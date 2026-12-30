@@ -1,15 +1,14 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-typedef int (*TargetFilter)(Ov020Effect *effect, int player, int slot);
 extern int func_ov020_02245108(int player, int target, int slot, int a, int b);
 extern int Ov020_FitsUnchosenSlot(Ov020Effect *effect, int player, int slot);
-extern int Ov020_AskYesNo(int text);
-extern void func_ov020_0222c53c(TargetFilter filter);
 
-int Ov020_ChoosePenguinSoldier(Ov020Effect *effect) {
+int Ov020_ChoosePenguinSoldier(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (gOv020_PlayerTypes[effect->player] == 1) {
         int count = 0;
         int previous = -1;

@@ -1,3 +1,5 @@
+#include "game/ov020_prompt.h"
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_entries.h"
 #include "game/ov020_player.h"
@@ -5,13 +7,11 @@
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CountListableCards(int player, int card, int filter);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 extern void Ov020_RequestShowOtherDeck(int player);
 extern void Ov020_QueueDeckShuffle(int player);
 extern void Ov020_QueueSetPlayerFlag(int player, int bit, int enabled);
 
-int Ov020_ResolveDarkMagicCurtain(Ov020Effect *effect) {
+int Ov020_ResolveDarkMagicCurtain(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (!effect->effectNegated) {
         switch (gOv020_Chain.resolveResult) {
         case 0x80:

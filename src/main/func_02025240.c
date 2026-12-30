@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/script_objects.h"
 
 extern char *strcpy(char *dst, const char *src);

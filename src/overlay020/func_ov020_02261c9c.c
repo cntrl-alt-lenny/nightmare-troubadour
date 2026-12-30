@@ -1,3 +1,4 @@
+#include "game/ov020_dialog.h"
 #include "game/background_load.h"
 
 typedef struct {
@@ -9,7 +10,7 @@ extern void *func_02006d98(const char *path, int mode);
 extern void func_02006d70(void *arg0);
 extern SpriteFile data_ov020_0227ea78[];
 
-void func_ov020_02261c9c(int unused) {
+void func_ov020_02261c9c(Ov020Dialog *unused) {
     GraphicsLoadRequest load;
     unsigned int i;
 

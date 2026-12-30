@@ -1,3 +1,4 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
@@ -7,7 +8,6 @@ extern int Ov020_CountInHand(int player, int cardId);
 extern int Card_HasSameName(int first, int second);
 extern void Ov020_DiscardHandCard(int player, int handIndex, int opposing);
 extern void Ov020_QueueSetHandOpen(int player, int open);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_RequestRandomDiscard(int player, int opposingEffect, int count);
 
 int Ov020_ResolveDiscardDeclaredNameOrRandom(Ov020Effect *effect, Ov020Effect *previous) {

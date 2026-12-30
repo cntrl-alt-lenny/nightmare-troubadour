@@ -1,15 +1,14 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_turn_view.h"
 
-typedef int (*TargetFilter)(Ov020Effect *effect, int player, int slot);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov020_StartMarkOncePerTurn(Ov020Effect *effect, Ov020Effect *previous);
+extern int Ov020_StartMarkOncePerTurn(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 extern int func_ov020_021c9d34(int player);
 extern void Ov020_QueueShowCardEffect(int player, u16 cardId);
-extern void Ov020_ShowPrompt(int player, int text);
 extern int Ov020_CountMonsters(int player);
-extern void func_ov020_0222c53c(TargetFilter filter);
 extern int Ov020_RemoveSlotFromPlay(Ov020Effect *effect, int player, int slot, int flags);
 extern void func_ov020_021d4874(int player, Ov020CardWord *card, int opposing);
 extern int Ov020_IsOwnOccupiedMonsterSlot(Ov020Effect *effect, int player, int slot);

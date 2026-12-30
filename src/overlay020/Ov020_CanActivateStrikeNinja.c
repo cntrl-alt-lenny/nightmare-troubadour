@@ -4,7 +4,7 @@ extern int func_ov020_021c9d34(int player);
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 
-int Ov020_CanActivateStrikeNinja(Ov020Effect *effect) {
+int Ov020_CanActivateStrikeNinja(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (func_ov020_021c9d34(effect->player) == 0) {
         return 0;
     }

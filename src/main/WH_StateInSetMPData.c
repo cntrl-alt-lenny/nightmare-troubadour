@@ -1,3 +1,5 @@
+#include "game/wireless_library.h"
+#include <nitro/os_cache.h>
 #include "game/wh_messages.h"
 
 #include "game/wm_records.h"
@@ -10,30 +12,9 @@ typedef int BOOL;
 #define TRUE 1
 #define ALIGNED(n) __attribute__((aligned(n)))
 
-enum {
-    WM_ERRCODE_SUCCESS,
-    WM_ERRCODE_FAILED,
-    WM_ERRCODE_OPERATING,
-    WM_ERRCODE_ILLEGAL_STATE,
-    WM_ERRCODE_FIFO_ERROR = 8,
-    WM_ERRCODE_TIMEOUT,
-    WM_ERRCODE_NO_ENTRY = 11,
-    WM_ERRCODE_OVER_MAX_ENTRY,
-    WM_ERRCODE_INVALID_POLLBITMAP,
-    WM_ERRCODE_SEND_FAILED = 15,
-    WH_ERRCODE_DISCONNECTED = 20,
-    WH_ERRCODE_PARENT_NOT_FOUND,
-    WH_ERRCODE_NO_RADIO,
-    ERROR_COUNT
-};
-
 #define PACKET_PORT 14
 
 typedef void (*TraceFunc)(const char *format, ...);
-
-extern void DC_FlushRange(const void *start, u32 size);
-extern int WM_SetMPDataToPortEx(WmCallback callback, void *arg, void *data, unsigned int size,
-    unsigned short aids, unsigned short port, unsigned short priority);
 
 extern int gWhSendBytes;
 extern TraceFunc gWhLog;

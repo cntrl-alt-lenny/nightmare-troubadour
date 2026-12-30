@@ -9,7 +9,7 @@ extern void Ov020_RequestGraveCardChoice(int player, int card, int filter);
 extern int Ov020_FindInGrave(int player, int idx);
 extern void Ov020_QueueShowTargetCopy(int player, int area, int value);
 
-int Ov020_ChooseGraveTargetsForBothPlayers(Ov020Effect *effect) {
+int Ov020_ChooseGraveTargetsForBothPlayers(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player = effect->player ^ gOv020_Chain.handlerState;
 
     switch (gOv020_Chain.choiceState) {

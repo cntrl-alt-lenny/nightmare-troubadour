@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 
 extern void func_02007418(int group);
 extern char *data_02093dc8[9][2];

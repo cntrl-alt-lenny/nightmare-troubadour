@@ -7,7 +7,7 @@
 extern void func_ov020_021dbb04(int player, int copy, int flags);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveDifferentDimensionCapsule(Ov020Effect *effect) {
+int Ov020_ResolveDifferentDimensionCapsule(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int copy;
 
     switch (gOv020_Chain.resolveResult) {

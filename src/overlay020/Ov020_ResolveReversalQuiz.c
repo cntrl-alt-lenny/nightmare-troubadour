@@ -13,7 +13,7 @@ extern int Card_IsMonster(int id);
 extern u32 Card_GetType(int id);
 extern void Ov020_QueueSetLifePoints(int player, int lifePoints);
 
-int Ov020_ResolveReversalQuiz(Ov020Effect *self) {
+int Ov020_ResolveReversalQuiz(Ov020Effect *self, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (gOv020_Duel_DeckCount[self->player & 1].value == 0) return 0;

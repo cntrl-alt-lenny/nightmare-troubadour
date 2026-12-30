@@ -11,11 +11,6 @@
 #include "game/ov000_shared.h"
 #include "game/scene2d.h"
 
-typedef struct Ov001_022631e8Part188 {
-    u32 unk0_0 : 1;
-    u32 unk0_1 : 31;
-} Ov001_022631e8Part188;            /* 0x4 bytes */
-
 typedef struct Ov001_02261968_2 {
     u8 language;
     char string[0xff];
@@ -53,10 +48,7 @@ typedef struct Ov001DeckSlot {
 } Ov001DeckSlot;                    /* 0x104 bytes */
 
 typedef struct Ov001_02260174 {
-    int unk0;
-    u8 pad4[0x1b4];
-    int unk1b8;
-    u8 pad1BC[0x290];
+    Ov000Object objects[5];
     union { u8 unk44c; u8 counts[2]; };
 } Ov001_02260174;                   /* 0x450 bytes */
 
@@ -76,6 +68,12 @@ typedef struct Ov001CardPicture {
     u32 unke7_1 : 1;
 } Ov001CardPicture;                 /* 0xe8 bytes */
 
+typedef struct Ov001_022613a4 {
+    int unk0;
+    unsigned int unk4;
+    unsigned int unk8;
+} Ov001_022613a4;                   /* 0xc bytes */
+
 /* data_ov001_022631e8 */
 typedef struct Ov001_022631e8 {
     int unk0;
@@ -93,11 +91,7 @@ typedef struct Ov001_022631e8 {
     u8 pad78[8];
     Ov000Button unk80[6];
     u8 padF8[0x90];
-    union {
-        Ov000_02279324 unk188;
-        Ov000Curve scroll;
-        Ov001_022631e8Part188 unk188_;
-    };
+    Ov000Curve scroll;
     union {
         Ov001_022631e8Part19C unk19c[2];
         Ov001DeckSlot unk19C[2][0x1e];
@@ -106,10 +100,9 @@ typedef struct Ov001_022631e8 {
     u8 pad3E98[0xb8];
     Ov001CardPicture unk3f50[0x6e];
     u8 padA300[0x3c];
-    int unka33c;
-    u8 padA340[8];
-    int unka348;
-    u8 padA34C[0x10];
+    Ov001_022613a4 unka33c;
+    Ov001_022613a4 unka348;
+    u8 padA354[8];
     u8 unka35c[2];
     u8 padA35E[6];
     int unka364;
@@ -146,13 +139,9 @@ typedef struct Ov001_02261428 {
 typedef struct Ov001_022661e8 {
     u8 pad0[0xe8c];
     int unke8c;
-} Ov001_022661e8;                   /* 0xe90 bytes */
-
-typedef struct Ov001_022613a4 {
-    int unk0;
-    unsigned int unk4;
-    unsigned int unk8;
-} Ov001_022613a4;                   /* 0xc bytes */
+    int unke90;
+    int unke94;
+} Ov001_022661e8;                   /* 0xe98 bytes */
 
 typedef struct Ov001_02261428_2 {
     u16 unk0;
@@ -166,10 +155,26 @@ typedef struct Ov001_0226d1e8 {
     u8 pad368[8];
     int unk370;
     int unk374;
-} Ov001_0226d1e8;                   /* 0x378 bytes */
+    u8 pad378[0xb0c];
+    int unke84;
+} Ov001_0226d1e8;                   /* 0xe88 bytes */
 
+typedef struct {
+    u8 pad0[0xe84];
+    int unke84;
+    int unke88;
+    int unke8c;
+} Ov001_0226e1e8;
+
+extern Ov001_0226e1e8 data_ov001_0226e1e8;
+extern Ov001DeckSlot data_ov001_02263384[][30];
 extern Ov001_022631e8 data_ov001_022631e8;
 extern Ov001_022661e8 data_ov001_022661e8;
 extern Ov001_0226d1e8 data_ov001_0226d1e8;
+extern void func_ov001_0225fe48(int engine, CellAnimation *sprite, int firstFrame, int value, int x, unsigned int y, int width, int digits, int showZeros, int arg9, int arg10);
+extern void func_ov001_02260314(Ov000Object *unused, int row, int x, int y, int width);
+extern void func_ov001_02260390(Ov001_02260174 *unused0, int unused1, int value, int x, int y, int width, int digits, int pad);
+
+extern CellAnimation *data_ov001_02263220[];
 
 #endif /* GAME_OV001_SHARED_H_ */

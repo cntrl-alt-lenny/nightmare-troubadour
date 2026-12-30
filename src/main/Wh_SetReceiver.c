@@ -27,7 +27,7 @@ enum {
 typedef void (*TraceFunc)(const char *format, ...);
 typedef void (*ReceiveFunc)(u16 aid, void *data, u16 length);
 
-extern int func_020539a0(int port, WmCallback callback, int arg);
+extern int func_020539a0(int port, WmCallback callback, void *arg);
 
 extern TraceFunc gWhLog;
 extern ReceiveFunc gWhOnReceive;

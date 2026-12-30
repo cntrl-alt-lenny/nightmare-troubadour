@@ -1,66 +1,41 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/library_objects.h"
+#include "game/types.h"
 
-typedef struct {
-    u32 val[4];
-} ResName;
-
-typedef struct {
-    u8 refBit;
-    u8 next[2];
-    u8 entry;
-} TreeNode;
-
-typedef struct {
-    u8 unk0;
-    u8 count;
-    u16 unk2;
-    u16 unk4;
-    u16 entryOffset;
-    TreeNode nodes[];
-} ResDict;
-
-typedef struct {
-    u16 unk0;
-    u16 nameOffset;
-} EntryHeader;
-
-int func_0203ae08(const ResDict *dict, const ResName *name) {
-    const EntryHeader *header;
-    const ResName *entry;
-    if (dict->count < 16) {
+int func_0203ae08(const G3dDictionary *dict, const G3dResName *name) {
+    const G3dDictEntries *header;
+    const G3dResName *entry;
+    if (dict->entryCount < 16) {
         u32 i;
-        u32 val0 = name->val[0];
-        u32 val1 = name->val[1];
-        u32 val2 = name->val[2];
-        u32 val3 = name->val[3];
+        u32 val0 = name->words[0];
+        u32 val1 = name->words[1];
+        u32 val2 = name->words[2];
+        u32 val3 = name->words[3];
 
-        for (i = 0; i < dict->count; i++) {
-            header = (const EntryHeader *)((const u8 *)dict + dict->entryOffset);
-            entry = (const ResName *)((const u8 *)header + header->nameOffset) + i;
-            if (entry->val[0] == val0 && entry->val[1] == val1 &&
-                entry->val[2] == val2 && entry->val[3] == val3) {
+        for (i = 0; i < dict->entryCount; i++) {
+            header = (const G3dDictEntries *)((const u8 *)dict + dict->entriesOffset);
+            entry = (const G3dResName *)((const u8 *)header + header->namesOffset) + i;
+            if (entry->words[0] == val0 && entry->words[1] == val1 &&
+                entry->words[2] == val2 && entry->words[3] == val3) {
                 return i;
             }
         }
     } else {
-        const TreeNode *nodes = dict->nodes;
-        const TreeNode *parent = nodes;
-        const TreeNode *node;
+        const G3dDictNode *nodes = dict->nodes;
+        const G3dDictNode *parent = nodes;
+        const G3dDictNode *node;
         u32 index;
 
-        if (parent->next[0] != 0) {
-            node = &nodes[parent->next[0]];
-            while (parent->refBit > node->refBit) {
+        if (parent->child[0] != 0) {
+            node = &nodes[parent->child[0]];
+            while (parent->testBit > node->testBit) {
                 parent = node;
-                node = &nodes[parent->next[(name->val[parent->refBit >> 5] >> (parent->refBit & 31)) & 1]];
+                node = &nodes[parent->child[(name->words[parent->testBit >> 5] >> (parent->testBit & 31)) & 1]];
             }
-            header = (const EntryHeader *)((const u8 *)dict + dict->entryOffset);
-            index = node->entry;
-            entry = (const ResName *)((const u8 *)header + header->nameOffset) + index;
-            if (entry->val[0] == name->val[0] && entry->val[1] == name->val[1] &&
-                entry->val[2] == name->val[2] && entry->val[3] == name->val[3]) {
+            header = (const G3dDictEntries *)((const u8 *)dict + dict->entriesOffset);
+            index = node->entryIndex;
+            entry = (const G3dResName *)((const u8 *)header + header->namesOffset) + index;
+            if (entry->words[0] == name->words[0] && entry->words[1] == name->words[1] &&
+                entry->words[2] == name->words[2] && entry->words[3] == name->words[3]) {
                 return index;
             }
         }

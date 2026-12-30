@@ -1,3 +1,5 @@
+#include "game/ov020_turn_view.h"
+#include "game/ov020_player_fields.h"
 #include "game/ov020_prompt.h"
 #include "game/ov020_field.h"
 #include "game/ov020_effect_choices.h"
@@ -10,7 +12,7 @@
 
 /* Offers to return a hand card to the Deck, again and again until the player says no or the hand is
  * empty. The computer returns none. */
-int Ov020_ResolveReturnHandChoicesToDeck(Ov020Effect *effect) {
+int Ov020_ResolveReturnHandChoicesToDeck(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }
@@ -19,20 +21,20 @@ int Ov020_ResolveReturnHandChoicesToDeck(Ov020Effect *effect) {
     }
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
-        if (DUEL.players[effect->player & 1].handCount == 0) {
+        if (gOv020_HandCounts[effect->player & 1].value == 0) {
             return 0;
         }
         Ov020_AskYesNo(0x1e);
         return 0x7f;
     case 0x7f:
-        if (DUEL.dialogResult == 0) {
+        if (data_ov020_0228204c.dialogResult == 0) {
             return 0;
         }
         func_ov020_0222c5a4(Ov020_GetOwnHandAction);
         return 0x7e;
     case 0x7e:
         if (Ov020_IsTargetPicked() != 0) {
-            Ov020_QueueMoveCopyHandToDeck(effect->player, DUEL.selectedIndex, 0);
+            Ov020_QueueMoveCopyHandToDeck(effect->player, data_ov020_0228204c.selectedIndex, 0);
         }
         return RESOLVE_BEGIN;
     }

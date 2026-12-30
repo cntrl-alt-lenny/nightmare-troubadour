@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_field.h"
 #include "game/ov020_effect_choices.h"
 #include "game/ov020_chain.h"
@@ -7,12 +8,12 @@
 
 /* Discard the player's hand and then the opponent's, one card a call. Then request destruction of
  * all slots that do not fit Ov020_FitsSlotTheLawOfTheNormal, except this card's own slot. */
-int Ov020_ResolveTheLawOfTheNormal(Ov020Effect *effect) {
+int Ov020_ResolveTheLawOfTheNormal(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN: {
         int player = effect->player;
 
-        if (DUEL.players[player & 1].handCount == 0) {
+        if (gOv020_HandCounts[player & 1].value == 0) {
             return 0x7f;
         }
         Ov020_DiscardHandCard(player, 0, 0);
@@ -21,7 +22,7 @@ int Ov020_ResolveTheLawOfTheNormal(Ov020Effect *effect) {
     case 0x7f: {
         int opponent = 1 - effect->player;
 
-        if (DUEL.players[opponent & 1].handCount == 0) {
+        if (gOv020_HandCounts[opponent & 1].value == 0) {
             return 0x7e;
         }
         Ov020_DiscardHandCard(opponent, 0, 1);

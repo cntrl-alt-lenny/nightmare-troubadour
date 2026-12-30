@@ -6,7 +6,6 @@ extern int func_ov000_021bc994(int id);
 extern void func_ov000_021bdd6c(Ov000_021bb7a0 *items, int count);
 extern void func_ov000_021bc8dc(int id, int count);
 extern void func_ov000_021bd0a8(void);
-extern Ov000_021be924 *func_ov000_021be924(int index);
 extern void func_ov000_021be8c4(int index);
 
 /* The callers pass a value that is never read here. */

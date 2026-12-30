@@ -6,7 +6,7 @@ extern int func_ov020_021d74d4(Ov020Effect *effect, int player, int slot, int to
 extern void Ov020_QueueLinkSlots(int player, u16 source, u16 target, int kind);
 extern int Ov020_SendSlotToGrave(Ov020Effect *effect, int player, int slot);
 
-int Ov020_ResolveEquipTargetToSelf(Ov020Effect *effect) {
+int Ov020_ResolveEquipTargetToSelf(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int location;
 
     if (effect->effectNegated) {

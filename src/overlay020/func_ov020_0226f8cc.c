@@ -1,14 +1,6 @@
+#include "game/scene2d.h"
+#include "game/ov020_board.h"
 #include "game/ov020_status.h"
-typedef unsigned int u32;
-
-typedef struct {
-    int x, y, z;
-} Ov020EffectPoint;
-
-typedef struct {
-    int script;
-    int effectId;
-} Ov020SpriteEffect;
 
 typedef struct {
     char pad0[0xbbc];
@@ -20,13 +12,6 @@ typedef struct {
     char padbd0[0xc24 - 0xbd0];
     int recovery;
 } Ov020Animation;
-
-typedef struct SoundEntry SoundEntry;
-
-extern Ov020SpriteEffect data_ov020_02284280[16];
-
-extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *position, int arg4);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 
 static inline int contains(Ov020SpriteEffect *p, int id) {
     int i;
@@ -48,7 +33,7 @@ int func_ov020_0226f8cc(Ov020Animation *self) {
         break;
     case 1:
         if (self->timer >= 45) {
-            func_ov020_022761e8(data_ov020_02284280, 0x1a, self->argument, 0, 0);
+            func_ov020_022761e8(data_ov020_02284280.slots, 0x1a, self->argument, 0, 0);
             self->step = 2;
             self->timer = 0;
         }
@@ -58,7 +43,7 @@ int func_ov020_0226f8cc(Ov020Animation *self) {
         int elapsed = self->timer - 30;
         int turnIndex = elapsed / 9;
 
-        array = data_ov020_02284280;
+        array = data_ov020_02284280.slots;
         if (elapsed % 9 == 0 && turnIndex >= 0 && turnIndex < 20) {
             Sound_PlayEffect(0x64, -1, 0, 1);
         }

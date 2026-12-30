@@ -4,7 +4,7 @@
 extern u32 Card_GetType(int id);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForSameTypeGraveCards(int player) {
+void Ov020_ListCardsForSameTypeGraveCards(int player, int unusedCard, int unusedFilter) {
     u32 i = 0;
 
     if (gOv020_Duel_GraveCount[player & 1].value > i) {

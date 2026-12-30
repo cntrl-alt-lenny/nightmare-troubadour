@@ -1,9 +1,8 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
-
-extern void Ov020_ShowPrompt(int player, int text);
 
 int func_ov020_0223b160(int player, int card) {
     u32 count;

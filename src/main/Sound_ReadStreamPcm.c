@@ -1,3 +1,5 @@
+#include <nitro/io.h>
+#include <nitro/mi.h>
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -43,7 +45,6 @@ typedef struct {
 
 extern void DC_InvalidateRange(void *p, unsigned int size);
 extern int func_0202f708(int *pos, int offset, void *buf, int count);
-extern void MI_CpuFill8(void *dst, u8 value, u32 size);
 
 int Sound_ReadStreamPcm(SoundStreamPlayer *player, void **buffers, int index) {
     int i = 0;
@@ -79,7 +80,7 @@ int Sound_ReadStreamPcm(SoundStreamPlayer *player, void **buffers, int index) {
                 source += player->channelOffset;
             }
             if (index == 0) {
-                int lines = 0xc0 - *(volatile u16 *)0x04000006;
+                int lines = 0xc0 - REG_VCOUNT;
 
                 if (lines > 0 && lines <= 10) {
                     return 0;

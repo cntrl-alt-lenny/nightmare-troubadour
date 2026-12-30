@@ -1,14 +1,14 @@
+#include "game/ov020_core.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_request_values.h"
 
 extern int Ov020_ChooseFieldTarget(Ov020Effect *effect, Ov020Effect *previous);
-extern void Ov020_ComputeCardStats(int player, int slot, int *stats);
 extern void Ov020_RequestNumber(int player, int effectId, int selection);
 extern void Ov020_QueueLoseLifePointsAsCost(int player, int amount);
 
 int Ov020_ChooseBarkOfDarkRuler(Ov020Effect *effect, Ov020Effect *previous) {
-    int stats[6];
+    Ov020CardStats stats;
     int location, amount, player, limit, hundreds;
 
     switch (gOv020_Chain.choiceState) {
@@ -20,8 +20,8 @@ int Ov020_ChooseBarkOfDarkRuler(Ov020Effect *effect, Ov020Effect *previous) {
     case 10:
         location = Ov020_GetTargetSlot(effect, 0);
         location = (u16)location;
-        Ov020_ComputeCardStats((u8)location, (u8)(location >> 8), stats);
-        amount = stats[4] > stats[5] ? stats[4] : stats[5];
+        Ov020_ComputeCardStats((u8)location, (u8)(location >> 8), &stats);
+        amount = stats.attack > stats.defense ? stats.attack : stats.defense;
         player = effect->player;
         limit = gOv020_Duel.players[player & 1].lifePoints - 1;
         if (amount >= limit) {

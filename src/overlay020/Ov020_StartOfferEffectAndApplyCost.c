@@ -1,8 +1,8 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-extern int Ov020_AskYesNo(int text);
 extern int Ov020_RunCanActivateTest(Ov020Effect *effect, Ov020Effect *context);
 extern int Ov020_StartPayLifePoints(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 extern int Ov020_StartDiscardCost(Ov020Effect *effect, Ov020Effect *unusedPrevious);

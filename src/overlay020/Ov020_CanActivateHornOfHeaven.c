@@ -3,7 +3,7 @@
 
 extern int Ov020_CountTributableMonstersExcept(int tributingPlayer, int excludeKey);
 
-int Ov020_CanActivateHornOfHeaven(Ov020Effect *effect) {
+int Ov020_CanActivateHornOfHeaven(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int player = effect->eventPlayer;
     int slot = effect->eventSlot;
 

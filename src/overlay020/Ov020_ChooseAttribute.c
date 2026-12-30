@@ -5,7 +5,7 @@ extern void func_ov020_02238d44(int player, int low, int high);
 extern void Ov020_QueueSetSlotCounter(int player, int slot, int value);
 extern void Ov020_RequestCardPromptWithValue(int player, int effectId, int value);
 
-int Ov020_ChooseAttribute(Ov020Effect *effect) {
+int Ov020_ChooseAttribute(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int value;
 
     switch (gOv020_Chain.choiceState) {

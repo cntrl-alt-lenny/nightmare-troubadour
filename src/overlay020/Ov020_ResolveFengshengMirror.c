@@ -1,3 +1,4 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
@@ -7,9 +8,8 @@ extern int Card_IsSpirit(int id);
 extern void Ov020_RequestChooseOtherHandCard(int player, int effectId, int value);
 extern void Ov020_DiscardHandCard(int player, int handIndex, int opposing);
 extern void Ov020_QueueSetHandOpen(int player, int open);
-extern void Ov020_ShowPrompt(int player, int text);
 
-int Ov020_ResolveFengshengMirror(Ov020Effect *effect) {
+int Ov020_ResolveFengshengMirror(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     u32 i;
     u32 count;
 

@@ -4,7 +4,7 @@
 
 extern int func_ov020_021c6c50(int player, int slot);
 
-int Ov020_CanActivateMagiciansUnite(Ov020Effect *effect) {
+int Ov020_CanActivateMagiciansUnite(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int i;
     int count = 0;
 

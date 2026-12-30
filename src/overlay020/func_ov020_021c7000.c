@@ -1,7 +1,7 @@
 #include "game/ov020_duel.h"
 
 extern u32 Card_GetIcon(int id);
-extern int func_ov020_021c98ec(int player, int slot, int otherPlayer, int otherSlot);
+extern u32 func_ov020_021c98ec(int side, int index, int other, int slot);
 extern int func_ov020_021c7238(int player, int slot, int otherPlayer, int otherSlot);
 
 int func_ov020_021c7000(int player, int slot, int otherPlayer, int otherSlot) {

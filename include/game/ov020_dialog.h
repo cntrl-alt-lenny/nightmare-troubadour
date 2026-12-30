@@ -60,4 +60,12 @@ typedef struct Ov020Dialog {
 
 extern Ov020Dialog data_ov020_02282c80;
 
+void func_ov020_0225f06c(Ov020Dialog *dialog, int index);
+
+void func_ov020_02262278(Ov020Dialog *dialog);
+
+void func_ov020_02261258(Ov020Dialog *d, int mode, char *text, u32 arg);
+
+void func_ov020_0225ed9c(Ov020Dialog *dialog);
+
 #endif /* GAME_OV020_DIALOG_H_ */

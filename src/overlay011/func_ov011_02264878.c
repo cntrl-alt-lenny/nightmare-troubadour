@@ -1,25 +1,16 @@
+#include "game/ov000_core.h"
 #include "game/ov000_object.h"
-
-typedef struct {
-    u32 unk0_0 : 3;
-    u32 unk0_3 : 4;
-    u32 unk0_7 : 9;
-    u32 unk0_16 : 9;
-    u32 unk0_25 : 7;
-    u8 pad4[2];
-    u8 unk6;
-} UnkParam;
 
 extern Ov000Object data_ov011_02279360[];
 extern void func_ov000_021bb654(Ov000Object *self, int x, int y);
 
-int func_ov011_02264878(UnkParam *param) {
-    Ov000Object *obj = &data_ov011_02279360[param->unk6];
-    int x = param->unk0_7 << 12;
-    int y = param->unk0_16 << 12;
+int func_ov011_02264878(Ov000Button *param) {
+    Ov000Object *obj = &data_ov011_02279360[param->animation];
+    int x = param->x << 12;
+    int y = param->y << 12;
     int isOne = 0;
 
-    if (param->unk0_3 == 1) {
+    if (param->state == 1) {
         isOne = 1;
     }
     if (isOne) {

@@ -1,12 +1,11 @@
+#include "game/ov020_slot_effects.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_piles.h"
 #include "game/ov020_turn_view.h"
 
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov020_ShowPrompt(int player, int text);
-
-int Ov020_ResolveReturnOfTheDoomed(Ov020Effect *effect) {
+int Ov020_ResolveReturnOfTheDoomed(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (data_ov020_0228204c.phase != 5) {
         if (effect->effectNegated) {
             return 0;

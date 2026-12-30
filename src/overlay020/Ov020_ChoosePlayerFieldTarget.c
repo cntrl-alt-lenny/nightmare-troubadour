@@ -1,9 +1,8 @@
+#include "game/ov020_chain.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_turn_view.h"
 
-typedef int (*TargetFilter)(Ov020Effect *effect, int player, int slot);
 extern void func_ov020_0221e32c(Ov020Effect *effect, Ov020Effect *previous);
-extern void func_ov020_0222c53c(TargetFilter filter);
 
 int Ov020_ChoosePlayerFieldTarget(Ov020Effect *effect, Ov020Effect *previous) {
     switch (gOv020_Chain.choiceState) {

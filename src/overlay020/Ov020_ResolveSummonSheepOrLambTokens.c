@@ -10,7 +10,7 @@ extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int
 extern void Ov020_EndEventGroup(void);
 extern void Ov020_QueueSetPlayerFlag(int player, int bit, int enabled);
 
-int Ov020_ResolveSummonSheepOrLambTokens(Ov020Effect *effect) {
+int Ov020_ResolveSummonSheepOrLambTokens(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int count = 0;
     const int *cards = 0;
 

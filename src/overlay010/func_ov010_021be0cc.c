@@ -8,27 +8,20 @@ typedef struct {
     Ov003ScrollBarPart14 rects[5];
 } RectTable;
 
-extern char data_0208edc0[];
-extern char data_ov010_021c0844[];
+extern const u32 data_0208edc0[];
 extern RectTable data_ov010_021bfa60;
 
 extern void func_02007320(void *p);
-extern int func_0201efbc(void *ptr);
-extern Script *func_0201f130(void *entry);
 extern int func_ov010_021bc54c(Ov010_021bbeb0 *arg0, int show);
 extern int func_ov010_021bc4b0(Ov010_021bbeb0 *arg0);
-extern int func_ov010_021bc47c(Ov010_021bbeb0 *arg0);
-extern int func_ov010_021bc170(Ov010_021bbeb0 *arg0);
 extern int func_ov010_021bbeb0(Ov010_021bbeb0 *arg0);
 extern int func_ov010_021bb96c(Ov010_021bbeb0 *arg0);
-extern int func_020202b8(int index, char *text);
+extern int func_020202b8(int option, char *value);
 extern int func_ov010_021bf28c(void *self, int value);
 extern int func_ov010_021bf280(void *self, int value);
 extern int func_ov010_021bf274(void *self, int value);
-extern int func_ov010_021bf2dc(void *self, int value);
 extern int func_ov010_021bf370(Ov010_021bf204 *self, int value);
 extern int func_ov010_021bf35c(void *self, int value);
-extern int func_ov010_021beb20(void *self, int value);
 extern int func_ov003_021b8ab4(Ov003ScrollBar *bar);
 
 int func_ov010_021be0cc(Ov010_021bbeb0 *self) {
@@ -79,7 +72,7 @@ int func_ov010_021be0cc(Ov010_021bbeb0 *self) {
     func_ov010_021bf2dc(&data_ov010_021c0870, self->unk50[index] > 0 ? 1 : 0);
     func_ov010_021bf370((Ov010_021bf204 *)&data_ov010_021c0870, self->unk50[index]);
     func_ov010_021bf35c(&data_ov010_021c0870, 0);
-    func_ov010_021beb20(data_ov010_021c0844, 0);
+    func_ov010_021beb20(&data_ov010_021c0844, 0);
     self->unk3c = 1;
     if (self->unk40 != 0) {
         Ov003ScrollBar *bar = &data_ov003_021bb310;

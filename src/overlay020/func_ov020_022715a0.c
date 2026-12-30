@@ -1,29 +1,8 @@
-typedef signed char s8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
-
-typedef struct Ov020BoardCard {
-    s8 active;
-    s8 extraRotation;
-    s8 angle;
-    s8 flip;
-    short moveTicks;
-    short x, y;
-    Ov020BoardLocation location;
-    int cardId;
-    int flashTicks;
-} Ov020BoardCard;
+#include "game/scene2d.h"
+#include "game/ov020_view.h"
+#include "game/ov020_board.h"
 
 typedef struct Script Script;
-typedef struct SoundEntry SoundEntry;
 
 typedef struct {
     int unk0;
@@ -62,16 +41,11 @@ typedef struct {
     int taskIndex;
 } Ov020Animation;
 
-typedef struct Ov020BoardEntries Ov020BoardEntries;
-
-extern Ov020BoardEntries data_ov020_02282ec4;
 extern const char data_ov020_0227f66c[];
 
-extern Ov020BoardCard *Ov020_FetchBoardCardEntry(Ov020BoardEntries *board, int player, int area, int index);
 extern int Script_GetSharedValue(int index);
 extern int func_020202fc(int index, int value);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 extern int Script_IsOpen(Script *script);
 extern int func_ov020_02272c94(Ov020Entries *view);
 
@@ -93,7 +67,7 @@ int func_ov020_022715a0(Ov020Animation *self) {
             Ov020BoardCard *card;
 
             func_020202fc(0x12, mask | Script_GetSharedValue(0x12));
-            card = Ov020_FetchBoardCardEntry(&data_ov020_02282ec4, selection.player, selection.area, 0x100);
+            card = Ov020_FetchBoardCardEntry(&data_ov020_02282ec4.entries, selection.player, selection.area, 0x100);
             sprintf(self->paths[i], data_ov020_0227f66c, card->cardId);
             self->taskIndex = i;
             self->battleActive = 1;

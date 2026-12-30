@@ -1,7 +1,7 @@
 #include "game/ov020_field.h"
 #include "game/ov020_field_counts.h"
 
-int Ov020_AiRepliesWithDestructionRing(Ov020Effect *effect) {
+int Ov020_AiRepliesWithDestructionRing(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int ownLife = DUEL.players[effect->player & 1].lifePoints;
     int opponentLife;
 

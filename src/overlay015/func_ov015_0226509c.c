@@ -6,10 +6,6 @@ typedef struct {
 } Indices;
 
 extern const Indices data_ov015_02269d10;
-extern void func_ov000_021b8c74(Ov000Unk *obj, int value);
-extern void func_ov000_021b8c80(Ov000Unk *obj, u32 value);
-extern void func_ov000_021b8c98(Ov000Unk *obj, unsigned int value);
-extern void func_ov000_021b8cec(Ov000Unk *obj);
 
 int func_ov015_0226509c(int frame, int arg1, int arg2) {
     Indices indices = data_ov015_02269d10;

@@ -128,7 +128,7 @@ int func_ov020_0223daf8(void) {
                 && Ov020_CanSpecialSummon(1 - data_ov020_0227f840.player)) {
             int freeSlot = Ov020_FindFreeMonsterZone(data_ov020_0227f840.player);
 
-            func_ov020_021dff9c(((data_ov020_0227f840.player << 31) & 0x80000000) | 0x200000
+            func_ov020_021dff9c((((unsigned int)data_ov020_0227f840.player << 31) & 0x80000000) | 0x200000
                     | ((freeSlot << 16) & 0x1f0000) | (data_ov020_0227f840.card & 0xffff),
                     data_ov020_0227f840.copy);
         }

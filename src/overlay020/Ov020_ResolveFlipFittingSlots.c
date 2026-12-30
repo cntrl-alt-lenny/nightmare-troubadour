@@ -1,7 +1,7 @@
 #include "game/ov020_effect.h"
 #include "game/ov020_turn.h"
 
-int Ov020_ResolveFlipFittingSlots(Ov020Effect *effect) {
+int Ov020_ResolveFlipFittingSlots(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
     int player;
     int slot;

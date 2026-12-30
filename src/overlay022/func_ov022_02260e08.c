@@ -1,42 +1,24 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
+#include "game/scene2d.h"
+#include "game/ov022_shared.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct {
-    char pad0[0x40];
-    int unk40;
-    char pad44[4];
-    int unk48;
-    char pad4c[0x2c];
-    int unk78;
-    char pad7c[0x152c];
-    u16 unk15a8[0xe0];
-} UnkOv022_02267e44;
-
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-} Unk02094c60;
-
 typedef struct SoundEntry SoundEntry;
-
-extern UnkOv022_02267e44 data_ov022_02267e44;
-extern Unk02094c60 data_02094c60;
 
 extern int func_ov022_02261378(void);
 extern void Wireless_Search(void);
 extern void Wireless_SetActivity(int value);
 extern void Touch_GetPoint(int *x, int *y);
 extern u32 func_02006590(void);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 extern void func_ov022_0226170c(int arg0, int arg1);
 extern u16 *G2S_GetBG2ScrPtr(void);
 extern void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 extern unsigned short *G2S_GetBG1ScrPtr(void);
 
 void func_ov022_02260e08(void) {
-    UnkOv022_02267e44 *scene = &data_ov022_02267e44;
+    Ov022_02267e44 *scene = &data_ov022_02267e44;
     int pressed;
     int x, y;
 

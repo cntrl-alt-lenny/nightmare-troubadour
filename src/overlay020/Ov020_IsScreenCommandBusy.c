@@ -1,45 +1,11 @@
+#include "game/ov020_view.h"
+#include "game/ov020_dialog.h"
+#include "game/ov020_banner.h"
 #include "game/ov020_status.h"
 #include "game/ov020_board.h"
 #include "game/ov020_shared.h"
 
-typedef struct {
-    char pad0[0x578];
-} Ov020BoardEntriesView;
-
-typedef struct {
-    Ov020BoardEntriesView entries;
-    int unk578;
-    char pad57C[0x28];
-    int unk5A4;
-    char pad5A8[0x20];
-    int linkCount;
-    int linkTimer;
-    int unk5D0;
-    int unk5D4;
-} Ov020BoardView;
-
-typedef struct {
-    char pad0[0xbbc];
-    int mode;
-} Unk_022835d4;
-
-typedef struct {
-    int unk0;
-    int unk4;
-} Dialog;
-
-typedef struct {
-    int mode;
-    int unk4;
-    int step;
-} Ov020Banner;
-
-extern Ov020BoardView data_ov020_02282ec4;
-extern Unk_022835d4 data_ov020_022835d4;
-extern Dialog data_ov020_02282c80;
-extern Ov020Banner data_ov020_02282eb4;
-
-extern int func_ov020_0225ec08(Dialog *dialog);
+extern int func_ov020_0225ec08(Ov020Dialog *dialog);
 extern int func_ov020_0226e01c(Ov020DuelStatus *status);
 extern int func_ov020_02265690(Ov020Banner *banner);
 extern int func_ov020_02268fa8(Ov020BoardView *board);
@@ -51,9 +17,9 @@ int Ov020_IsScreenCommandBusy(int screen) {
     case 21:
     case 25:
     case 26:
-        return Ov020_AreBoardCardsAnimating((Ov020BoardEntries *)&data_ov020_02282ec4.entries);
+        return Ov020_AreBoardCardsAnimating(&data_ov020_02282ec4.entries);
     case 16:
-        if (Ov020_AreBoardCardsAnimating((Ov020BoardEntries *)&data_ov020_02282ec4.entries) || data_ov020_022835d4.mode == 0x15) {
+        if (Ov020_AreBoardCardsAnimating(&data_ov020_02282ec4.entries) || data_ov020_022835d4.mode == 0x15) {
             return 1;
         }
         return 0;
@@ -99,12 +65,12 @@ int Ov020_IsScreenCommandBusy(int screen) {
     case 32:
         return data_ov020_022835d4.mode == 9;
     case 27:
-        if (Ov020_AreBoardCardsAnimating((Ov020BoardEntries *)&data_ov020_02282ec4.entries) || data_ov020_022835d4.mode == 0xb) {
+        if (Ov020_AreBoardCardsAnimating(&data_ov020_02282ec4.entries) || data_ov020_022835d4.mode == 0xb) {
             return 1;
         }
         return 0;
     case 24:
-        if (Ov020_AreBoardCardsAnimating((Ov020BoardEntries *)&data_ov020_02282ec4.entries) || data_ov020_022835d4.mode == 0xc) {
+        if (Ov020_AreBoardCardsAnimating(&data_ov020_02282ec4.entries) || data_ov020_022835d4.mode == 0xc) {
             return 1;
         }
         return 0;

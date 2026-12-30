@@ -1,10 +1,11 @@
+#include "game/scene2d.h"
 /* G2_GetBG1ScrPtr: BG screen base address from DISPCNT and BGxCNT. */
 
-#define DISPCNT (*(volatile unsigned long *)0x04000000)
-#define BG1CNT (*(volatile unsigned short *)0x0400000a)
+#define DISPCNT (REG_DISPCNT)
+#define BG1CNT (REG_BG1CNT)
 
 unsigned short *G2_GetBG1ScrPtr(void) {
     int sz = (BG1CNT & 0x1f00) >> 8;
     int base = (DISPCNT & 0x38000000) >> 27;
-    return (unsigned short *)(0x06000000 + (base << 16) + (sz << 11));
+    return (unsigned short *)(BG_VRAM + (base << 16) + (sz << 11));
 }

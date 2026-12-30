@@ -1,6 +1,6 @@
+#include "game/script_player.h"
 #include "game/ov003_shared.h"
 
-extern int func_0201efbc(void *ptr);
 extern int func_ov003_021b8f94(void *unused);
 
 int func_ov005_021bdefc(void **handle) {

@@ -8,7 +8,7 @@ extern void Ov020_QueueShowTargetCopy(int player, int area, int value);
 extern void func_ov020_021ddb08(int player, u16 card);
 extern void Ov020_QueueShowHandCard(int player, int copy);
 
-int Ov020_ResolveInspection(Ov020Effect *effect) {
+int Ov020_ResolveInspection(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int handIndex;
     int id;
 

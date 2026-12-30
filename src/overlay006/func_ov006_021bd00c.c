@@ -1,75 +1,41 @@
 #include "game/save.h"
+#include "game/ov006_shared.h"
+#include "game/main_shared.h"
 
 typedef signed short s16;
 
-typedef struct Item {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    int unk8;
-    int unkC;
-} Item;
-
-typedef struct Node {
-    struct Node *parent;
-    struct Node *child;
-    struct Node *prev;
-    struct Node *next;
-    Item *unk10;
-    s16 unk14;
-    u16 unk16_0 : 1;
-    u16 unk16_1 : 15;
-} Node;
-
-typedef struct Menu {
-    char pad0[0x50];
-    int unk50;
-    Node *unk54;
-    Node *unk58;
-    int unk5C;
-    int unk60;
-} Menu;
-
-typedef struct Unk_020974a8 {
-    char pad0[0xf4];
-    u16 unkF4;
-} Unk_020974a8;
-
 extern int data_ov006_021bf170[3];
-extern Item data_ov006_021bf1d4[3];
-extern Item data_ov006_021bf204[3];
-extern Item data_ov006_021bf284[36];
-extern Item data_ov006_021bf4c4[3][12];
-extern Item data_ov006_021bf704[192];
-extern Unk_020974a8 data_020974a8;
+extern Ov006_021bf234 data_ov006_021bf1d4[3];
+extern Ov006_021bf234 data_ov006_021bf204[3];
+extern Ov006_021bf234 data_ov006_021bf284[36];
+extern Ov006_021bf234 data_ov006_021bf4c4[3][12];
+extern Ov006_021bf234 data_ov006_021bf704[192];
+extern Main_020974a8 data_020974a8;
 
-extern Node *func_ov006_021bcfac(Menu *self);
-extern int func_ov006_021bcf20(void *self, Node *node, Node *added, int depth);
 extern int func_02018ce0(void);
-extern int func_020274c8(int arg0);
+extern int func_020274c8(int cardId);
 
-int func_ov006_021bd00c(Menu *self) {
-    Node *added;
-    Node *node;
+int func_ov006_021bd00c(Ov006_021bb7dc *self) {
+    Ov006_021bd748 *added;
+    Ov006_021bd748 *node;
     int ok;
-    Item *item;
+    Ov006_021bf234 *item;
     int i;
     int j;
 
     if (self->unk50 == 0) {
         self->unk54 = func_ov006_021bcfac(self);
-        self->unk54->unk14 = -1;
+        self->unk54->id = -1;
         self->unk54->unk10 = 0;
         self->unk54->unk16_0 = 1;
         for (i = 0; i < 3; i++) {
             node = func_ov006_021bcfac(self);
-            node->unk14 = -1;
+            node->id = -1;
             node->unk10 = &data_ov006_021bf204[i];
             func_ov006_021bcf20(self, self->unk54, node, 0);
             for (j = 0; j < data_ov006_021bf170[i]; j++) {
                 added = func_ov006_021bcfac(self);
-                added->unk14 = -1;
+                added->id = -1;
                 added->unk10 = &data_ov006_021bf4c4[i][j];
                 func_ov006_021bcf20(self, node, added, 0);
             }
@@ -102,7 +68,7 @@ int func_ov006_021bd00c(Menu *self) {
             }
             if (ok) {
                 added = func_ov006_021bcfac(self);
-                added->unk14 = i;
+                added->id = i;
                 added->unk10 = item;
                 node = self->unk54->child;
                 for (j = 0; j < item->unk0; j++) {
@@ -113,19 +79,19 @@ int func_ov006_021bd00c(Menu *self) {
                     node = node->next;
                 }
                 func_ov006_021bcf20(self, node, added, 0);
-                if (((1 << (i % 32)) & gSave.unkc64[i / 32]) == 0) {
+                if (((1u << (i % 32)) & gSave.unkc64[i / 32]) == 0) {
                     self->unk5C = 1;
                 }
             }
         }
     } else {
         self->unk58 = func_ov006_021bcfac(self);
-        self->unk58->unk14 = -1;
+        self->unk58->id = -1;
         self->unk58->unk10 = 0;
         self->unk58->unk16_0 = 1;
         for (i = 0; i < 3; i++) {
             added = func_ov006_021bcfac(self);
-            added->unk14 = -1;
+            added->id = -1;
             added->unk10 = &data_ov006_021bf1d4[i];
             func_ov006_021bcf20(self, self->unk58, added, 0);
         }
@@ -134,20 +100,20 @@ int func_ov006_021bd00c(Menu *self) {
             item = &data_ov006_021bf284[i];
             ok = 1;
             if (item->unk4 == 5) {
-                if (data_020974a8.unkF4 < item->unk6) {
+                if (data_020974a8.unkf4 < item->unk6) {
                     ok = 0;
                 }
             }
             if (ok) {
                 added = func_ov006_021bcfac(self);
-                added->unk14 = i;
+                added->id = i;
                 added->unk10 = item;
                 node = self->unk58->child;
                 for (j = 0; j < item->unk0; j++) {
                     node = node->next;
                 }
                 func_ov006_021bcf20(self, node, added, 0);
-                if (((1 << (i % 32)) & gSave.unkc84[i / 32]) == 0) {
+                if (((1u << (i % 32)) & gSave.unkc84[i / 32]) == 0) {
                     self->unk60 = 1;
                 }
             }

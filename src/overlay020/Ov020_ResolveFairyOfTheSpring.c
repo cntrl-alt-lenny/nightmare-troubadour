@@ -1,11 +1,11 @@
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_piles.h"
 
 extern int Ov020_FindInGrave(int player, int idx);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
-int Ov020_ResolveFairyOfTheSpring(Ov020Effect *effect) {
+int Ov020_ResolveFairyOfTheSpring(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int index;
 
     switch (gOv020_Chain.resolveResult) {

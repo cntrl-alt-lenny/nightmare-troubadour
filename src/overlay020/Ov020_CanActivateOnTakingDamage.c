@@ -1,6 +1,6 @@
 #include "game/ov020_battle.h"
 
-int Ov020_CanActivateOnTakingDamage(Ov020Effect *effect) {
+int Ov020_CanActivateOnTakingDamage(Ov020Effect *effect, Ov020Effect *unusedContext) {
     switch (effect->event) {
     case EVENT_DAMAGE:
         if (((effect->value << 10) >> 31) == effect->player) {

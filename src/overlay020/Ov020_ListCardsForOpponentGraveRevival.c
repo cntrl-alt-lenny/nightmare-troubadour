@@ -5,7 +5,7 @@ extern int Card_IsMonster(int id);
 extern int Ov020_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForOpponentGraveRevival(int player) {
+void Ov020_ListCardsForOpponentGraveRevival(int player, int unusedCard, int unusedFilter) {
     u32 i;
     Ov020CardWord *card;
     int opponent = 1 - player;

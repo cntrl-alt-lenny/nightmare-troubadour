@@ -1,50 +1,18 @@
-typedef struct {
-    int unk0;
-    void *unk4;
-} Unk0202f9ccSlot;
-
-typedef struct {
-    char pad0[8];
-    Unk0202f9ccSlot *unk8;
-    int unkc;
-    unsigned int unk10;
-    char pad14[4];
-    unsigned char unk18;
-    char pad19[7];
-} Unk0202f9cc;
-
-typedef struct {
-    char pad0[0xe];
-    unsigned short unke;
-    short unk10;
-    char pad12[2];
-    Unk0202f9cc *unk14[1];
-} BankWork;
-
-typedef struct {
-    char pad0[0x14];
-    Unk0202f9cc *unk14;
-    unsigned int unk18[8];
-    Unk0202f9cc *unk38[8];
-    unsigned char unk58;
-    unsigned char unk59;
-    char unk5a;
-} Unk0202f798;
-
+#include "game/sound_load.h"
+#include "game/library_objects.h"
 typedef struct SndWaveArc SndWaveArc;
 
 extern void *data_021ab74c;
-extern char data_021ac2b0[];
-extern Unk0202f9cc *func_0202fa88(unsigned int id);
+extern FndList data_021ac2b0;
 extern void NNS_FndRemoveListObject(void *list, void *object);
 extern void NNS_FndFreeToExpHeap(void *heap, void *block);
 extern void SND_SetWaveDataAddress(SndWaveArc *waveArc, int index, int address);
 
-void func_0202f898(Unk0202f798 *request) {
+void func_0202f898(SoundLoadRequest *request) {
     BankWork *work;
-    Unk0202f9cc **wave;
-    Unk0202f9cc *block;
-    Unk0202f9cc *arcBlock;
+    SoundBlock **wave;
+    SoundBlock *block;
+    SoundBlock *arcBlock;
     SndWaveArc *waveArc;
     int i;
 
@@ -71,7 +39,7 @@ void func_0202f898(Unk0202f798 *request) {
                             block->unk8->unk4 = 0;
                             block->unk8 = 0;
                         }
-                        NNS_FndRemoveListObject(data_021ac2b0, block);
+                        NNS_FndRemoveListObject(&data_021ac2b0, block);
                         NNS_FndFreeToExpHeap(data_021ab74c, block);
                         SND_SetWaveDataAddress(waveArc, i, 0);
                     }
@@ -80,7 +48,7 @@ void func_0202f898(Unk0202f798 *request) {
             }
         }
     }
-    NNS_FndRemoveListObject(data_021ac2b0, request->unk14);
+    NNS_FndRemoveListObject(&data_021ac2b0, request->unk14);
     NNS_FndFreeToExpHeap(data_021ab74c, request->unk14);
     request->unk14 = 0;
 }

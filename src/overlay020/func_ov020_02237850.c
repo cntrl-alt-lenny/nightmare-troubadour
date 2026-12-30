@@ -1,9 +1,9 @@
+#include "game/ov020_display_commands.h"
 #include "game/ov020_duel.h"
 
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern u32 Ov020_FindCard(u32 copy);
-extern void Ov020_QueueShowCardEffect(int player, int cardId);
 
 int func_ov020_02237850(int player) {
     if (Ov020_SlotHasEffect(player, 0xb, 0x12c8) != 0) {

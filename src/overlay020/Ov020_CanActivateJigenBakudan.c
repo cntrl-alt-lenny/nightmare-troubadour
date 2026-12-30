@@ -3,7 +3,7 @@
 
 extern int Ov020_CanTribute(int player, int a, int b);
 
-int Ov020_CanActivateJigenBakudan(Ov020Effect *effect) {
+int Ov020_CanActivateJigenBakudan(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (effect->event == 2) {
         if (((Ov020_GetSlot(effect->player, effect->slot)->flags >> 4) & 1) == 0) {
             return 0;

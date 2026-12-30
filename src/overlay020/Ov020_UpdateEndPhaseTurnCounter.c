@@ -12,7 +12,7 @@ int Ov020_UpdateEndPhaseTurnCounter(int player, int effectId, int duration) {
     if (Ov020_SlotHasEffect(player, PLAYER_EFFECTS, effectId) != 0) {
         index = Ov020_GetSlot(player, PLAYER_EFFECTS)->chain;
         while (index != 0) {
-            Ov020Node *entry = &DUEL.nodes[index];
+            Ov020Node *entry = &data_ov020_022821f4[index];
             index = entry->next;
             if (entry->kind == 1 && entry->effectId == effectId) {
                 Ov020_QueueCommand((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_UPDATE_COUNTER,

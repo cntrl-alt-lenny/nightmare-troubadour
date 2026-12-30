@@ -1,7 +1,7 @@
 /* A negative action leaves the button as it is. */
 #include "game/ov020_shared.h"
 
-void func_ov020_0226acb4(Ov020_0226a7bc *menu, int button, int action) {
+void func_ov020_0226acb4(Ov020_022834ac *menu, int button, int action) {
     if (action < 0) {
         return;
     }

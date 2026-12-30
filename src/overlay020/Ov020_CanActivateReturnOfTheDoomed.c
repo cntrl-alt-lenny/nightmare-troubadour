@@ -3,7 +3,7 @@
 extern int Ov020_CountActiveCards(int id);
 extern int Ov020_HasDiscardCostCards(int player, int a, int copy, int c, int d);
 
-int Ov020_CanActivateReturnOfTheDoomed(Ov020Effect *effect) {
+int Ov020_CanActivateReturnOfTheDoomed(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (Ov020_CountActiveCards(0x1332) > 0) {
         return 0;
     }

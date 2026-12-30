@@ -3,7 +3,7 @@
 
 extern int func_ov020_021c0274(int player, int slot);
 
-int Ov020_CanActivateShadowOfEyes(Ov020Effect *effect) {
+int Ov020_CanActivateShadowOfEyes(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (effect->event == 8 || effect->event == 9) {
         Ov020SummonEvent *summon = &effect->detail.summon;
         int player = summon->player;

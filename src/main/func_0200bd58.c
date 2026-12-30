@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/object3d.h"
 
 extern int func_0200f0d4(Object3d *object);

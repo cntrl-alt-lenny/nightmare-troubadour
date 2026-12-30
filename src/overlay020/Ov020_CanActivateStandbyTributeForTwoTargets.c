@@ -4,7 +4,7 @@
 
 extern int Ov020_CanTribute(int tributingPlayer, int player, int slot);
 
-int Ov020_CanActivateStandbyTributeForTwoTargets(Ov020Effect *effect) {
+int Ov020_CanActivateStandbyTributeForTwoTargets(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (effect->player != data_ov020_0228204c.turnPlayer) {
         return 0;
     }

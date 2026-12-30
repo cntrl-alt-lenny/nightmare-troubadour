@@ -1,3 +1,4 @@
+#include "game/ov020_events.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player.h"
 #include "game/ov020_request_values.h"
@@ -18,7 +19,6 @@ extern u16 data_ov020_0227c788[];
 extern int Ov020_CanPlayHandOrSetCard(Ov020Effect *effect, Ov020Effect *other);
 extern void Ov020_RequestCardPrompt(int player, int id);
 extern void func_ov020_021d5e10(int player, int slot);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern int func_ov020_021ddc38(void);
 
 int func_ov020_022441e8(int event) {

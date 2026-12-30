@@ -5,7 +5,7 @@
 extern void func_ov020_021d520c(int player, int handIndex);
 extern int func_ov020_021b9e2c(void);
 
-int Ov020_StartRopeOfLife(Ov020Effect *effect) {
+int Ov020_StartRopeOfLife(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
 
     switch (gOv020_Chain.startState) {

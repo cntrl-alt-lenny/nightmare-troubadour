@@ -4,11 +4,17 @@
 /* Result mode reuses the dialogue. The last 16 entries cache the rows in BG2. */
 typedef struct Ov020Rewards {
     int active, mode;
-    char unk08[0x30];
+    int unk8;
+    char padC[0x10];
+    int unk1c, unk20, unk24;
+    char pad28[8];
+    int unk30, unk34;
     int fade, unk3c;
-    char unk40[12];
+    int unk40, unk44, unk48;
     int unk4c, unk50, unk54, total, unk5c;
-    char unk60[0x114];
+    char pad60[0x24];
+    unsigned short unk84[0x70];
+    char pad164[0x10];
 } Ov020Rewards;
 
 #endif /* GAME_OV020_REWARDS_H_ */

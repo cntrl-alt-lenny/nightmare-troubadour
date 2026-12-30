@@ -1,3 +1,4 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_player_types.h"
@@ -7,8 +8,6 @@
 extern int Ov020_CountMonsters(int player);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern int Ov020_AskYesNo(int text);
-extern void Ov020_ShowPrompt(int player, int text);
 extern char *Card_GetTypeName(int type);
 extern int func_ov020_021ed0c0(int id, int index);
 extern void func_ov020_021b88fc(int text, int first, int second, int third, int fourth, u32 flags);
@@ -62,11 +61,11 @@ int func_ov020_022397ac(int player, int effectId, int value) {
         switch (effectId) {
         case 0xfe0:
             Ov020_FormatText(message, 0xe3, Card_GetName(effectId));
-            Ov020_AskYesNo((int)message);
+            Ov020_AskYesNo(Ov020_TextMessage(message));
             break;
         case 0x10d6:
             Ov020_FormatText(message, 0x108, (const char *)0x1ac);
-            Ov020_ShowPrompt(player, (int)message);
+            Ov020_ShowPrompt(player, Ov020_TextMessage(message));
             break;
         case 0x12f3:
             Ov020_ShowPrompt(player, 0x11);
@@ -80,7 +79,7 @@ int func_ov020_022397ac(int player, int effectId, int value) {
             break;
         case 0x1357:
             Ov020_FormatText(message, 0x108, Card_GetTypeName(value));
-            Ov020_ShowPrompt(player, (int)message);
+            Ov020_ShowPrompt(player, Ov020_TextMessage(message));
             break;
         case 0x139c:
             Ov020_AskYesNo(0xe1);
@@ -90,7 +89,7 @@ int func_ov020_022397ac(int player, int effectId, int value) {
             break;
         case 0x1488:
             Ov020_FormatText(message, 0xe, Card_GetName(effectId));
-            Ov020_AskYesNo((int)message);
+            Ov020_AskYesNo(Ov020_TextMessage(message));
             break;
         case 0x10f8:
         case 0x1298:
@@ -117,7 +116,7 @@ int func_ov020_022397ac(int player, int effectId, int value) {
         case 0x1841:
         case 0x184e:
             Ov020_FormatText(message, 0x108, (const char *)func_ov020_021ed0c0(effectId, value));
-            Ov020_ShowPrompt(player, (int)message);
+            Ov020_ShowPrompt(player, Ov020_TextMessage(message));
             break;
         case 0x153f: {
             int first = func_ov020_021ed0c0(effectId, 0);
@@ -149,7 +148,7 @@ int func_ov020_022397ac(int player, int effectId, int value) {
         case 0x16d3:
         case 0x1803:
             Ov020_FormatText(message, 0x108, Card_GetName(value));
-            Ov020_ShowPrompt(player, (int)message);
+            Ov020_ShowPrompt(player, Ov020_TextMessage(message));
             break;
         case 0x15f3:
             Ov020_ShowPrompt(player, 0x7b);
@@ -165,9 +164,10 @@ int func_ov020_022397ac(int player, int effectId, int value) {
             break;
         case 0x171f:
             Ov020_FormatText(message, 0x108, Card_GetAttributeName(value));
-            Ov020_ShowPrompt(player, (int)message);
+            Ov020_ShowPrompt(player, Ov020_TextMessage(message));
             break;
         case 0x1739:
+            /* This prompt requires exactly two selected die faces in bits 1 to 6. */
             count = 0;
             for (i = 1; i <= 6; i++) {
                 if (value & (1 << i)) {
@@ -176,11 +176,11 @@ int func_ov020_022397ac(int player, int effectId, int value) {
             }
             Ov020_FormatDialogNumber(format, (const char *)0x129, numbers[0]);
             Ov020_FormatDialogNumber(message, format, numbers[1]);
-            Ov020_ShowPrompt(player, (int)message);
+            Ov020_ShowPrompt(player, Ov020_TextMessage(message));
             break;
         default:
             Ov020_FormatText(message, 0xfa, Card_GetName(effectId));
-            Ov020_AskYesNo((int)message);
+            Ov020_AskYesNo(Ov020_TextMessage(message));
             break;
         }
         data_ov020_0228204c.requestState++;

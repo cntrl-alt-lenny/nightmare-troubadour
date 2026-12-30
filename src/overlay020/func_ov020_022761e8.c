@@ -1,9 +1,5 @@
-typedef struct Script Script;
-
-typedef struct {
-    Script *script;
-    int effectId;
-} Ov020SpriteEffect;
+#include "game/ov020_board.h"
+#include "game/script_player.h"
 
 typedef struct {
     void *resource;
@@ -12,15 +8,10 @@ typedef struct {
 
 extern Ov020SpriteEffectDefinition data_ov020_0227f6e8[];
 
-extern Script *func_0201f130(void *entry);
-extern int Script_Start(Script *script);
-extern int Script_SetCloseCallback(Script *script, void (*callback)(), void *arg);
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
-extern void func_ov020_022761d8(Ov020SpriteEffect *slot);
+extern void func_ov020_022761d8(void *context);
 
 Script *func_ov020_022761e8(Ov020SpriteEffect *slots, int effectId, int value,
-        const int *firstPosition, const int *secondPosition) {
+        const Ov020EffectPoint *firstPosition, const Ov020EffectPoint *secondPosition) {
     Ov020SpriteEffectDefinition *def = &data_ov020_0227f6e8[effectId];
     Ov020SpriteEffect *slot;
     int i;
@@ -48,18 +39,18 @@ Script *func_ov020_022761e8(Ov020SpriteEffect *slots, int effectId, int value,
             ScriptObject_SetValue(object, 4, 0);
             ScriptObject_SetValue(object, 5, 0);
         } else {
-            ScriptObject_SetValue(object, 3, firstPosition[0]);
-            ScriptObject_SetValue(object, 4, firstPosition[1]);
-            ScriptObject_SetValue(object, 5, firstPosition[2]);
+            ScriptObject_SetValue(object, 3, firstPosition->x);
+            ScriptObject_SetValue(object, 4, firstPosition->y);
+            ScriptObject_SetValue(object, 5, firstPosition->z);
         }
         if (secondPosition == 0) {
             ScriptObject_SetValue(object, 6, 0);
             ScriptObject_SetValue(object, 7, 0);
             ScriptObject_SetValue(object, 8, 0);
         } else {
-            ScriptObject_SetValue(object, 6, secondPosition[0]);
-            ScriptObject_SetValue(object, 7, secondPosition[1]);
-            ScriptObject_SetValue(object, 8, secondPosition[2]);
+            ScriptObject_SetValue(object, 6, secondPosition->x);
+            ScriptObject_SetValue(object, 7, secondPosition->y);
+            ScriptObject_SetValue(object, 8, secondPosition->z);
         }
     }
     return slot->script;

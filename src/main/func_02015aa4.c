@@ -1,50 +1,7 @@
-typedef unsigned int u32;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    u32 unk8_0 : 4;
-    u32 unk8_4 : 28;
-    int unkc;
-    u32 unk10_0 : 8;
-    u32 unk10_8 : 16;
-    u32 unk10_24 : 8;
-} UnkStruct_020180a8;
-
-typedef struct {
-    char pad0[0x480];
-    u32 unk480_0 : 16;
-    u32 unk480_16 : 8;
-    u32 unk480_24 : 1;
-    u32 unk480_25 : 7;
-    u32 unk484;
-    char pad488[0x8];
-    u32 unk490_0 : 2;
-    u32 unk490_2 : 1;
-    u32 unk490_3 : 1;
-    u32 unk490_4 : 1;
-    u32 unk490_5 : 1;
-    u32 unk490_6 : 26;
-    u32 unk494_0 : 6;
-    u32 unk494_6 : 1;
-    u32 unk494_7 : 1;
-    u32 unk494_8 : 1;
-    u32 unk494_9 : 5;
-    u32 unk494_14 : 2;
-    u32 unk494_16 : 3;
-    u32 unk494_19 : 1;
-    u32 unk494_20 : 2;
-    u32 unk494_22 : 10;
-    char pad498[0x14];
-    int unk4ac;
-    int unk4b0;
-    int unk4b4;
-    int unk4b8;
-} UnkStruct_02019a88;
-
-extern UnkStruct_02019a88 *func_02019a88(void);
+#include "game/main_shared.h"
+extern Main_02019a88 *func_02019a88(void);
 extern unsigned int func_02018b18(void);
-extern unsigned int func_020180a8(UnkStruct_020180a8 *arg0);
+extern unsigned int func_020180a8(Main_020192dc *arg0);
 extern void func_020180c8(void);
 extern void func_02019840(int a, u32 b);
 extern int func_02013010(void);
@@ -52,8 +9,8 @@ extern unsigned int func_02018b28(int index);
 extern int func_02019af8(void);
 extern unsigned int func_020189e0(void);
 
-void func_02015aa4(UnkStruct_020180a8 *arg0) {
-    UnkStruct_02019a88 *work = func_02019a88();
+void func_02015aa4(Main_020192dc *arg0) {
+    Main_02019a88 *work = func_02019a88();
 
     if (work->unk4b4 == 0 && work->unk480_24 && work->unk484 < work->unk480_0 &&
         (int)func_02018b18() >= 12 && func_020180a8(arg0) == 4) {

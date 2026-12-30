@@ -1,3 +1,6 @@
+#include "game/sprite_cell.h"
+#include "game/ov022_shared.h"
+
 typedef unsigned short u16;
 
 typedef struct {
@@ -5,26 +8,14 @@ typedef struct {
     int y;
 } Vec2;
 
-typedef struct {
-    char pad0[0x2c];
-    void *unk2c;
-} CellAnimation;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    char pad8[8];
-    CellAnimation *unk10;
-} Unk_021c7a10;
-
 extern void CellAnimation_SetFrame(CellAnimation *sprite, u16 frame);
-extern int func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, unsigned short affine, int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode, int mosaic);
 
-void func_ov022_0225f3e4(Unk_021c7a10 *arg0, void *arg1, int x, int y, int arg4, int frame) {
-    Vec2 pos;
+void func_ov022_0225f3e4(Ov022_02267e44Part2B40 *arg0, int engine, int x, int y, int arg4, int frame) {
+    int pos[2];
 
-    pos.x = x << 12;
-    pos.y = y << 12;
-    CellAnimation_SetFrame(arg0->unk10, frame);
-    func_0201c010(arg1, arg0->unk10->unk2c, &pos, 0, 0, 0, arg4 + 8, arg4, arg0->unk4, arg0->unk0 << 9, 0, 0);
+    pos[0] = x << 12;
+    pos[1] = y << 12;
+    CellAnimation_SetFrame(arg0->unk10[0], frame);
+    func_0201c010(engine, arg0->unk10[0]->currentCell, pos, 0, 0, 0, arg4 + 8, arg4, arg0->unk4, arg0->unk0 << 9, 0, 0);
 }

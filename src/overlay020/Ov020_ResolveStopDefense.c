@@ -3,7 +3,7 @@
 #include "game/ov020_summon.h"
 
 /* Turns a monster in defence position to attack position, face up if it was face down. */
-int Ov020_ResolveStopDefense(Ov020Effect *effect) {
+int Ov020_ResolveStopDefense(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int target;
 
     if (effect->effectNegated) {

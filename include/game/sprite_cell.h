@@ -6,8 +6,8 @@ typedef struct Sprite {
         unsigned int attr01;
         struct { unsigned short attr0, attr1; };
         struct {
-            unsigned int y : 8, affineMode : 2, mode : 2, mosaic : 1, : 1, : 2;
-            unsigned int x : 9, : 7;
+            unsigned int y : 8, affineMode : 2, mode : 2, mosaic : 1, largePalette : 1, shape : 2;
+            unsigned int x : 9, : 3, flipX : 1, flipY : 1, size : 2;
         };
     };
     union {

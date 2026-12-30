@@ -21,15 +21,7 @@ typedef struct {
     int data[3];
 } NodeData;
 
-typedef struct {
-    u32 flags;
-    char pad4[0x48];
-    int unk4c;
-    int unk50;
-    int unk54;
-} JointResult;
-
-void func_0203c808(JointResult *result) {
+void func_0203c808(G3dJointResult *result) {
     Dict *dict = gG3dRenderState->nodeDictionary;
     DictEntries *entries = (DictEntries *)((u8 *)dict + dict->entriesOffset);
     NodeData *node = (NodeData *)((u8 *)dict + *(u32 *)&entries->data[entries->entrySize * gG3dRenderState->pc[1]]);
@@ -37,9 +29,9 @@ void func_0203c808(JointResult *result) {
     if (!(node->flags & 1)) {
         int *data = node->data;
 
-        result->unk4c = data[0];
-        result->unk50 = data[1];
-        result->unk54 = data[2];
+        result->translation[0] = data[0];
+        result->translation[1] = data[1];
+        result->translation[2] = data[2];
     } else {
         result->flags |= 4;
     }

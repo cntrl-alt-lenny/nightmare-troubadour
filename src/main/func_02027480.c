@@ -1,5 +1,5 @@
-extern void *func_02027400(const char *path, int mode);
+extern int func_02027400(int cardId, int bit);
 
-void *func_02027480(const char *path) {
-    return func_02027400(path, 2);
+int func_02027480(int cardId) {
+    return func_02027400(cardId, 2);
 }

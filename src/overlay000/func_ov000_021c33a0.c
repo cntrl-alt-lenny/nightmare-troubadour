@@ -1,6 +1,5 @@
 #include "game/ov000_shared.h"
-
-extern const short gSinCosTable[];
+#include "game/angle_tables.h"
 
 extern void Ov000_SetBrightness(int screen, int brightness);
 extern void Ov000_SetBlendWeights(int screen, int first, int second);

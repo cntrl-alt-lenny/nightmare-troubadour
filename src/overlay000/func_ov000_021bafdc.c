@@ -7,6 +7,6 @@ typedef struct {
 
 extern unsigned int NNS_G2dGetAnimCtrlCurrentFrame(AnimationControl *control);
 
-unsigned int func_ov000_021bafdc(Ov000_021bad70 *obj, int index) {
+unsigned int func_ov000_021bafdc(Ov000_021bafcc *obj, int index) {
     return NNS_G2dGetAnimCtrlCurrentFrame(&obj->unk8[index]->control);
 }

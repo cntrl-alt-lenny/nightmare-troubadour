@@ -1,5 +1,7 @@
+#include "game/types.h"
+
 extern void Touch_GetPoint(int *x, int *y);
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 
 int func_ov015_022673dc(void) {
     int x;

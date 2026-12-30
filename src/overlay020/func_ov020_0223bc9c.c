@@ -1,11 +1,11 @@
+#include "game/ov020_ai_filter.h"
+#include "game/ov020_field_selection.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0224dcf4(int player, int id, int (*filter)(int player, int slot, int index));
-extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int func_ov020_0223c18c(int player, int area, int index);
 extern int func_ov020_0223bf5c(int player, int area, int index);

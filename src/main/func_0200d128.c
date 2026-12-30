@@ -1,10 +1,7 @@
-typedef struct {
-    char pad0[0x7c];
-    unsigned int unk7c;
-} Object;
+#include "game/object3d.h"
 
 /* A negative index changes all bits at once. */
-int func_0200d128(Object *object, int bit, int enabled) {
+int func_0200d128(Object3d *object, int bit, int enabled) {
     if (bit < 0) {
         object->unk7c = enabled ? (unsigned int)-1 : 0u;
     } else if (enabled) {

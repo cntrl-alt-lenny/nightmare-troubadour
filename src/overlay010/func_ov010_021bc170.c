@@ -1,16 +1,13 @@
 #include "game/save.h"
+#include "game/ov010_shared.h"
 
 typedef struct Script Script;
-
-typedef struct {
-    Script *script;
-} Unk021bc170;
 
 extern int data_ov010_021bfa20[];
 extern void *Script_FindObject(Script *script, int type, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);
 
-int func_ov010_021bc170(Unk021bc170 *arg0) {
+int func_ov010_021bc170(Ov010_021bbeb0 *arg0) {
     void *object;
     int value;
     int language = gSave.language;

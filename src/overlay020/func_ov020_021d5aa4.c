@@ -1,3 +1,4 @@
+#include "game/ov020_events.h"
 #include "game/ov020_player.h"
 
 typedef union {
@@ -16,7 +17,6 @@ typedef union {
 extern int Card_GetFlipKind(int id);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void func_ov020_02220e5c(int event, u32 details);
 
 int func_ov020_021d5aa4(int player, int slot, int toggleFace, int minFlipKind, int e) {
@@ -47,18 +47,18 @@ int func_ov020_021d5aa4(int player, int slot, int toggleFace, int minFlipKind, i
         if ((toggleFace == 0 && wasFaceUp != 0) || (toggleFace != 0 && wasFaceUp == 0)) {
             if (!wasInAttackPosition) {
                 if (id == 0x1005) {
-                    func_ov020_021e04ec(((player << 31) & 0x80000000) | 0x16200000 |
+                    func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | 0x16200000 |
                             ((slot << 16) & 0x1f0000) | (id & 0xffff),payload.b.copy, payload.bits);
                 }
             } else {
                 if (id == 0x101e || id == 0x1048 || id == 0x1197) {
-                    func_ov020_021e04ec(((player << 31) & 0x80000000) | 0x16200000 |
+                    func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | 0x16200000 |
                             ((slot << 16) & 0x1f0000) | (id & 0xffff),payload.b.copy, payload.bits);
                 }
             }
         }
         if (minFlipKind != 0 && toggleFace != 0 && wasFaceUp == 0 && Card_GetFlipKind(id) != 0) {
-            func_ov020_021e04ec(((player << 31) & 0x80000000) | 0x16200000 |
+            func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | 0x16200000 |
                     ((slot << 16) & 0x1f0000) | (id & 0xffff),payload.b.copy, payload.bits);
         }
         if (toggleFace != 0 && wasFaceUp != 0) {

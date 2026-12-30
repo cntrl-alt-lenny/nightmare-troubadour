@@ -3,7 +3,7 @@
 
 extern void Ov020_QueueSetSlotCounter(int player, int slot, int value);
 
-int Ov020_ResolveCopycat(Ov020Effect *effect) {
+int Ov020_ResolveCopycat(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int location;
 
     if (effect->copy != Ov020_GetSlot(effect->player, effect->slot)->card.player

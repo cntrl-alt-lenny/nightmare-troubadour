@@ -3,7 +3,7 @@
 #include "game/ov020_summon_rules.h"
 
 struct Ov020Effect;
-int Ov020_CanActivateDimensionFusion(struct Ov020Effect *a) {
+int Ov020_CanActivateDimensionFusion(Ov020Effect *a, Ov020Effect *unusedContext) {
     int i;
     for (i = 0; i < 2; i++) {
         if (Ov020_CountFreeMonsterZonesFor(a, i) == 0) {

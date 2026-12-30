@@ -1,27 +1,7 @@
-#include "game/memory_clear.h"
+#include "game/script_objects.h"
+#include <nitro/mi.h>
 
 typedef unsigned char u8;
-
-typedef struct {
-    const void *commands;
-    int timer;
-    char pad8[0x60];
-} ScriptObjectState;
-
-typedef struct {
-    char pad0[0xc];
-    short slot;
-    u8 unkE;
-    u8 flags;
-} ScriptMotion;
-
-typedef struct {
-    ScriptObjectState state;
-    char pad68[0x30];
-    ScriptMotion motions[4];
-    char padd8[0x12];
-    unsigned short active : 1;
-} ScriptEffect;
 
 typedef unsigned int u32;
 

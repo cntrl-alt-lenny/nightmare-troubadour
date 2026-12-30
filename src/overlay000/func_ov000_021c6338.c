@@ -1,10 +1,10 @@
 #include <nitro/mi.h>
 #include "game/ov000_shared.h"
 #include "game/save.h"
+#include "game/sprite_cell.h"
 
 extern int func_ov000_021c6628(int arg0);
-extern void *func_020060f0(int arg0, int arg1);
-extern void func_ov000_021c7a10(Ov000_021c7a10 *arg0, void *arg1, int x, int y, int arg4, int frame);
+extern Sprite *func_020060f0(int engine, int order);
 
 void func_ov000_021c6338(void) {
     Ov000_0225dcc4 *state = &data_ov000_0225dcc4;
@@ -23,18 +23,18 @@ void func_ov000_021c6338(void) {
                 sprite.attr2 = i * 128 / 128;
                 MIi_CpuCopy16(&sprite, func_020060f0(2, 0), 6);
             } else {
-                func_ov000_021c7a10(&state->unk4cc, (void *)2, func_ov000_021c6628(i) + 2, 11, 1, 0x17);
+                func_ov000_021c7a10(&state->unk4cc, 2, func_ov000_021c6628(i) + 2, 11, 1, 0x17);
             }
         }
         if ((state->unk4c & 0x10) == 0) {
             return;
         }
-        func_ov000_021c7a10(&state->unk4cc, (void *)2, func_ov000_021c6628(state->unk60) + 2, 0x16, 1, 9);
+        func_ov000_021c7a10(&state->unk4cc, 2, func_ov000_021c6628(state->unk60) + 2, 0x16, 1, 9);
         return;
     }
     x = func_ov000_021c6628(0);
     if (state->unk4c & 0x10) {
-        func_ov000_021c7a10(&state->unk4cc, (void *)2, func_ov000_021c6628(state->unk60) + 2, 10, 0, 9);
+        func_ov000_021c7a10(&state->unk4cc, 2, func_ov000_021c6628(state->unk60) + 2, 10, 0, 9);
     }
     for (column = 0; column < state->unk68; column++) {
         if (state->unkc8[column] != 0) {
@@ -47,6 +47,6 @@ void func_ov000_021c6338(void) {
         x += state->unk70[column];
     }
     for (cell = 0; cell < state->unk68 / 2; cell++) {
-        func_ov000_021c7a10(&state->unk4cc, (void *)2, func_ov000_021c6628(0) + cell * 12, 12, 1, 0x17);
+        func_ov000_021c7a10(&state->unk4cc, 2, func_ov000_021c6628(0) + cell * 12, 12, 1, 0x17);
     }
 }

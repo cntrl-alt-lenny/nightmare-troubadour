@@ -2,14 +2,15 @@
 #include "game/ov021_shared.h"
 #include "game/shared_scene.h"
 #include "game/sprite_cell.h"
+#include <nitro/mi.h>
+#include "game/ov000_core.h"
+#include "game/scene2d.h"
 
 extern int data_ov021_02262064[2];
 
 extern Point func_ov021_02260574(int arg0);
 extern void CellAnimation_SetFrame(CellAnimation *sprite, u16 frame);
-extern void func_ov021_02261ebc(Ov021_02261ebc *arg0, void *arg1, int x, int y, int arg4, int arg5);
 extern Sprite *func_020060f0(int engine, int order);
-extern void MIi_CpuCopy16(const void *src, void *dst, int size);
 extern void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 
 void func_ov021_0225fe5c(void) {
@@ -81,7 +82,7 @@ void func_ov021_0225fe5c(void) {
 
         for (side = 0; side < 2; side++) {
             CellAnimation_SetFrame(work->unk194[2].unk10[0], side);
-            func_ov021_02261ebc(&work->unk194[2], (void *)plane, pos[side].x, pos[side].y, 1, 0);
+            func_ov021_02261ebc(&work->unk194[2], plane, pos[side].x, pos[side].y, 1, 0);
             for (j = 0; j < 4; j++) {
                 int sx;
                 sprite.attr2 = (sprite.attr2 & ~0x3ff) | ((0x16400 + side * 0x400 + j * 0x100) / 128);
@@ -105,7 +106,7 @@ void func_ov021_0225fe5c(void) {
     }
     index = work->unk54 ^ (work->unk58 < 0 ? 1 : 0);
     CellAnimation_SetFrame(work->unk194[3].unk10[0], 0);
-    func_ov021_02261ebc(&work->unk194[3], (void *)plane, pos[index].x, pos[index].y, 1, 0);
+    func_ov021_02261ebc(&work->unk194[3], plane, pos[index].x, pos[index].y, 1, 0);
 
     level = (gSharedState.frame & 0x1f) - 0x10;
     if (level < 0) {
@@ -123,6 +124,6 @@ void func_ov021_0225fe5c(void) {
         b = ((b - 0x1f) * level >> 8) + 0x1f;
         palette[i] = r | (g << 5) | (b << 10);
     }
-    MIi_CpuCopyFast(palette, (void *)0x5000240, 0x20);
-    MIi_CpuCopyFast(palette, (void *)0x5000640, 0x20);
+    MIi_CpuCopyFast(palette, OBJ_PALETTE(2), 0x20);
+    MIi_CpuCopyFast(palette, DB_OBJ_PALETTE(2), 0x20);
 }

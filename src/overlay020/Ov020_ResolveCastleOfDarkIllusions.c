@@ -5,7 +5,7 @@
 extern int func_ov020_021c6c50(int player, int slot);
 extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
-int Ov020_ResolveCastleOfDarkIllusions(Ov020Effect *effect) {
+int Ov020_ResolveCastleOfDarkIllusions(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player, slot;
 
     if (effect->effectNegated) {

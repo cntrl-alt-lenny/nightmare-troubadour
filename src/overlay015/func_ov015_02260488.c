@@ -1,7 +1,7 @@
 #include "game/ov000_shared.h"
 #include "game/ov015_shared.h"
 
-extern int func_02018ba4(void);
+extern unsigned char func_02018ba4(void);
 extern int func_02018bf4(void);
 
 void func_ov015_02260488(void) {

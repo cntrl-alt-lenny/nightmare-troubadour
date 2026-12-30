@@ -1,7 +1,7 @@
 #include "game/ov020_effect.h"
 #include "game/ov020_effect_steps.h"
 
-void Ov020_ChooseMarkFittingSummonSlots(Ov020Effect *effect) {
+int Ov020_ChooseMarkFittingSummonSlots(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player;
     int slot;
 
@@ -13,4 +13,5 @@ void Ov020_ChooseMarkFittingSummonSlots(Ov020Effect *effect) {
         }
     }
     effect->targets[0] = 1;
+    return 1;
 }

@@ -1,9 +1,10 @@
 #include "game/animation_bank.h"
 #include "game/background_load.h"
 #include "game/main_shared.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov000_object.h"
 #include "game/ov000_shared.h"
+#include <nnsys/fnd_heap.h>
 
 extern const char data_ov000_02258068[];
 extern const char data_ov000_02258080[];
@@ -17,12 +18,11 @@ extern u16 *Layer_GetMap(int layer);
 extern void *Layer_GetTiles(int layer);
 extern void *func_02006d98(const char *name, int align);
 extern void func_02006d70(void *arg0);
-extern void func_02007320(Ov000TextureNode *p);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
-extern void func_0201bc9c(AnimationBank *animations, void *sprites, void *loaded);
+extern void func_02007320(void *block);
+extern void func_0201bc9c(AnimationBank *animations, CellAnimation **sprites, void **loaded);
 extern void func_0201c2f8(void);
 extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, const SpriteFiles *files,
+    int pictureOffset, int paletteOffset, int engine, const char *const *paths,
     int extended, int paletteSize, void **loaded);
 extern void func_ov000_021c006c(void);
 
@@ -96,7 +96,7 @@ int func_ov000_021c11a8(void) {
     files = data_ov000_02257f74;
     func_0201c2f8();
     func_0201bb2c(&story->iconAnimations, &story->iconCells, story->icons,
-        0x1f800, 0x40, 2, &files, 0, 0x20, story->iconsLoaded);
+        0x1f800, 0x40, 2, files.paths, 0, 0x20, story->iconsLoaded);
 
     MI_CpuClearFast(Layer_GetMap(8), 0x800);
     MI_CpuClearFast(Layer_GetTiles(8), 0x20);

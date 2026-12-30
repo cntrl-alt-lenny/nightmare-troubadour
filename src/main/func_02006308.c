@@ -2,8 +2,6 @@
 #include "game/sprite_list.h"
 #include <nnsys/fnd_heap.h>
 
-extern SpriteQueue *data_02093e24;
-extern SpriteQueue *data_02093e28;
 
 extern void func_02007564(void *block, int group);
 extern void func_020063b0(int engine);

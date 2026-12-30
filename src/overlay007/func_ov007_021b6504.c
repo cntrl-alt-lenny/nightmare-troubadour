@@ -1,16 +1,13 @@
-#include "game/memory_clear.h"
+#include "game/card_files.h"
+#include <nitro/mi.h>
 #include "game/ov007_shared.h"
 #include "game/save.h"
-
-typedef struct CardData CardData;
-
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
-#define REG_POWCNT1 (*(volatile u16 *)0x04000304)
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
+#include "game/ov000_core.h"
+#include "game/scene2d.h"
 
 extern u32 data_02093e54;
 extern u32 data_02067c84;
-extern CardData data_ov007_021b8e48;
+extern CardFiles data_ov007_021b8e48;
 
 extern void Screen_Reset(void);
 extern void GX_SetBankForLCDC(int banks);
@@ -26,7 +23,7 @@ extern void GXS_SetGraphicsMode(unsigned int v);
 extern void GX_DispOn(void);
 extern void func_02005c1c(int mask);
 extern void Text_SetWidthModeForLanguage(int language);
-extern void func_02027eb8(CardData *files);
+extern void func_02027eb8(CardFiles *files);
 extern void func_02027d90(int language);
 extern void func_02026fd4(int unusedLanguage);
 extern int func_0201f308(void);
@@ -37,13 +34,13 @@ extern int func_ov007_021b6d3c(Ov007_021b8e90 *self);
 extern int func_ov007_021b7c70(Ov007_021b8ecc *self);
 
 int func_ov007_021b6504(void) {
-    MI_CpuFillFast((void *)0x07000000, 0xc0, 0x400);
-    MI_CpuFillFast((void *)0x07000400, 0xc0, 0x400);
-    MI_CpuClearFast((void *)0x05000000, 0x400);
-    MI_CpuClearFast((void *)0x05000400, 0x400);
+    MI_CpuFillFast(MAIN_OAM, 0xc0, 0x400);
+    MI_CpuFillFast(SUB_OAM, 0xc0, 0x400);
+    MI_CpuClearFast(BG_PALETTE(0), 0x400);
+    MI_CpuClearFast(DB_BG_PALETTE(0), 0x400);
     Screen_Reset();
     GX_SetBankForLCDC(0x1ff);
-    MI_CpuClearFast((void *)0x06800000, 0xa4000);
+    MI_CpuClearFast(VRAM_LCDC, 0xa4000);
     func_02043820();
 
     GX_SetBankForBG(0x60);

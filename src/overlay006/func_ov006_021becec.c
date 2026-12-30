@@ -1,9 +1,7 @@
 #include "game/ov006_shared.h"
 #include "game/script_player.h"
 
-extern char data_020933c0[];
-
-extern Script *func_0201f130(void *entry);
+extern const u32 data_020933c0[];
 
 int func_ov006_021becec(Ov006_021c03f4 *self) {
     if (self->script == 0) {

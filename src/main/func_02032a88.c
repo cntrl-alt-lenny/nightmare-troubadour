@@ -1,55 +1,11 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    u16 unk8;
-    u16 unka;
-} SoundStreamChannel;
-
-typedef struct {
-    u32 unk0;
-    u16 unk4;
-    u16 unk6;
-    SoundStreamChannel unk8[2];
-} SoundStreamCursor;
-
-typedef struct {
-    u8 pad0[0x19];
-    u8 unk19;
-    u8 pad1a[6];
-    u32 unk20;
-    u32 unk24;
-    u32 unk28;
-    u32 unk2c;
-    u32 unk30;
-    u32 unk34;
-    u32 unk38;
-    u32 unk3c;
-} SoundStreamHeader;
-
-typedef struct StreamPlayer {
-    u8 pad0[0x60];
-    int unk60[2];
-    u32 unk68;
-    u8 pad6c[8];
-    SoundStreamHeader *unk74;
-    SoundStreamCursor *unk78;
-    u8 pad7c[8];
-    u8 *unk84;
-    u8 pad88[0x28];
-    u16 unkb0;
-    u8 padb2[6];
-    u16 unkb8;
-    u8 padba[10];
-} StreamPlayer;
+#include <nitro/io.h>
+#include "game/sound.h"
+#include "game/types.h"
 
 extern void DC_InvalidateRange(void *p, unsigned int size);
 extern int func_0202f708(int *pos, int offset, void *buf, int count);
 
-int func_02032a88(StreamPlayer *player, int index) {
+int func_02032a88(SoundStreamPlayer *player, int index) {
     u32 i;
     u32 block;
     u32 samples;
@@ -62,29 +18,29 @@ int func_02032a88(StreamPlayer *player, int index) {
     SoundStreamCursor *cursors;
     void *buffers[2];
 
-    cursors = player->unk78;
-    buffers[0] = player->unk84 + (index << 9);
-    buffers[1] = player->unk84 + 0x400 + (index << 9);
-    block = cursors[index].unk0 / 1016;
+    cursors = player->cursors;
+    buffers[0] = (u8 *)player->adpcm + (index << 9);
+    buffers[1] = (u8 *)player->adpcm + 0x400 + (index << 9);
+    block = cursors[index].pos / 1016;
     blockOffset = block * 1016;
     cursor = &cursors[index];
-    romBase = &player->unk60[index];
+    romBase = &player->romBase[index];
     i = 0;
     do {
-        if (block != cursor->unk8[i].unka) {
-            samples = player->unk74->unk34;
-            length = player->unk74->unk30;
+        if (block != cursor->channels[i].unk0a) {
+            samples = player->header->blockSamples;
+            length = player->header->unk30;
             last = 0;
-            if (block + 1 >= player->unk74->unk2c) {
-                samples = player->unk74->unk3c;
-                length = player->unk74->unk38;
+            if (block + 1 >= player->header->blockCount) {
+                samples = player->header->lastBlockSamples;
+                length = player->header->unk38;
                 last = 1;
             }
             DC_InvalidateRange(buffers[i], 0x200);
-            source = player->unk74->unk28 + player->unk68 + player->unkb8 * (block << 9);
+            source = player->header->dataOffset + player->pos + player->channelCount * (block << 9);
             source += i * length;
             if (index == 0) {
-                int lines = 0xc0 - *(volatile u16 *)0x04000006;
+                int lines = 0xc0 - REG_VCOUNT;
 
                 if (lines > 0 && lines <= 10) {
                     return 0;
@@ -93,17 +49,17 @@ int func_02032a88(StreamPlayer *player, int index) {
             if (func_0202f708(romBase, source, buffers[i], length) == 0) {
                 return 0;
             }
-            cursor->unk8[i].unk4 = blockOffset + samples;
-            cursor->unk8[i].unka = block;
+            cursor->channels[i].offset = blockOffset + samples;
+            cursor->channels[i].unk0a = block;
             if (last) {
-                cursor->unk8[i].unk4 = player->unk74->unk20;
-                if (player->unk74->unk19 == 0) {
-                    cursor->unk8[i].unk4 = player->unk74->unk24;
-                    player->unkb0 |= 2;
+                cursor->channels[i].offset = player->header->loopStart;
+                if (player->header->loop == 0) {
+                    cursor->channels[i].offset = player->header->sampleCount;
+                    player->flags |= 2;
                 }
             }
         }
         i++;
-    } while (i < player->unkb8);
+    } while (i < player->channelCount);
     return 1;
 }

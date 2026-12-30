@@ -7,7 +7,7 @@ extern void func_ov020_021d5e88(int player, int slot, int faceUp);
 extern void func_ov020_021ddb08(int player, u16 card);
 extern void Ov020_QueueWait(int threshold);
 
-int Ov020_ResolveRevealAndTestForDestruction(Ov020Effect *effect) {
+int Ov020_ResolveRevealAndTestForDestruction(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int target;
     int wanted = 1;
 

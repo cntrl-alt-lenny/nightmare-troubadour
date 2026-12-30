@@ -1,18 +1,17 @@
+#include "game/ov020_ai_filter.h"
+#include "game/ov020_field_selection.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-typedef int (*TargetFilter)(int player, int area, int index);
-extern void func_ov020_0224dcf4(int player, int cardId, TargetFilter filter);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0222c5a4(TargetFilter filter);
 extern void func_ov020_021d4d9c(int player, Ov020CardWord *card, int a);
 extern int Ov020_SendSlotToGrave(Ov020Effect *effect, int player, int slot);
 extern int Ov020_GetOpponentHandOrSlotAction(int player, int area, int index);
 
-int Ov020_ResolveLightOfJudgment(Ov020Effect *effect) {
+int Ov020_ResolveLightOfJudgment(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (gOv020_HandCounts[(1 - effect->player) & 1].value == 0) {

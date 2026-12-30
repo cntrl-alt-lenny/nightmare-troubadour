@@ -1,13 +1,14 @@
-#include "game/memory_clear.h"
+#include "game/card_files.h"
+#include <nitro/mi.h>
 #include "game/ov006_shared.h"
 #include "game/save.h"
 #include "game/shared_scene.h"
-
-typedef struct CardData CardData;
+#include "game/ov000_core.h"
+#include "game/scene2d.h"
 
 extern u32 data_02093e54;
 extern u32 data_02067c84;
-extern CardData data_ov006_021c0328;
+extern CardFiles data_ov006_021c0328;
 extern const char data_ov006_021bf150[];
 
 extern void Screen_Reset(void);
@@ -26,7 +27,7 @@ extern void GXS_SetGraphicsMode(unsigned int v);
 extern void GX_DispOn(void);
 extern void func_02005c1c(int mask);
 extern void Text_SetWidthModeForLanguage(int language);
-extern void func_02027eb8(CardData *files);
+extern void func_02027eb8(CardFiles *files);
 extern void func_02027d90(int language);
 extern void func_02026fd4(int unusedLanguage);
 extern void func_02026e80(const char *name);
@@ -36,13 +37,13 @@ extern int func_ov006_021be710(Ov006_021bb7dc *self);
 extern int func_ov006_021bf034(Ov006_021c03f4 *self);
 
 int func_ov006_021bb4e8(void) {
-    MI_CpuFillFast((void *)0x7000000, 0xc0, 0x400);
-    MI_CpuFillFast((void *)0x7000400, 0xc0, 0x400);
-    MI_CpuClearFast((void *)0x5000000, 0x400);
-    MI_CpuClearFast((void *)0x5000400, 0x400);
+    MI_CpuFillFast(MAIN_OAM, 0xc0, 0x400);
+    MI_CpuFillFast(SUB_OAM, 0xc0, 0x400);
+    MI_CpuClearFast(BG_PALETTE(0), 0x400);
+    MI_CpuClearFast(DB_BG_PALETTE(0), 0x400);
     Screen_Reset();
     GX_SetBankForLCDC(0x1ff);
-    MI_CpuClearFast((void *)0x6800000, 0xa4000);
+    MI_CpuClearFast(VRAM_LCDC, 0xa4000);
     func_02043820();
     GX_SetBankForBG(1);
     GX_SetBankForOBJ(2);
@@ -52,13 +53,13 @@ int func_ov006_021bb4e8(void) {
     GX_SetBankForOBJExtPltt(0x40);
     GX_SetBankForSubBGExtPltt(0x80);
     GX_SetBankForSubOBJExtPltt(0x100);
-    *(volatile u16 *)0x4000304 |= 0x8000;
+    REG_POWCNT1 |= 0x8000;
     GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);
-    *(volatile u32 *)0x4000000 &= ~0x1f00;
+    REG_DISPCNT &= ~0x1f00;
     GX_DispOn();
-    *(volatile u32 *)0x4001000 &= ~0x1f00;
-    *(volatile u32 *)0x4001000 |= 0x10000;
+    REG_DB_DISPCNT &= ~0x1f00;
+    REG_DB_DISPCNT |= 0x10000;
     data_02093e54 = 0;
     data_02067c84 = 1;
     func_02005c1c(4);

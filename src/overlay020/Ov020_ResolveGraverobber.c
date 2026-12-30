@@ -1,11 +1,11 @@
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_effect.h"
 
 extern int Ov020_FindInGrave(int player, int idx);
 extern int func_ov020_021d48dc(Ov020Effect *effect, int player, Ov020CardWord *card);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
-int Ov020_ResolveGraverobber(Ov020Effect *effect) {
+int Ov020_ResolveGraverobber(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int graveIndex;
     Ov020CardWord *grave;
 

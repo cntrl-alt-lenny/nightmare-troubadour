@@ -1,8 +1,9 @@
 #include "game/main_shared.h"
 #include "game/ov015_shared.h"
 #include "game/scene2d.h"
+#include "game/sprite_cell.h"
 
-extern int func_0201c010(int arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, unsigned short affine, int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode, int mosaic);
 extern u32 CellAnimation_GetFrame(CellAnimation *sprite);
 extern int func_02013010(void);
 
@@ -10,13 +11,13 @@ void func_ov015_02265fd0(int value, int y) {
     Ov015_0226b9c4 *work = &data_ov015_0226b9c4;
     CellAnimation *sprite;
     u8 saved;
-    Main_0201c010 pos;
+    int pos[2];
 
-    pos.x = (value * 86 / 255 + 0x99) << 12;
-    pos.y = (y + 8) << 12;
+    pos[0] = (value * 86 / 255 + 0x99) << 12;
+    pos[1] = (y + 8) << 12;
     saved = work->unk6C;
     sprite = work->unk8;
-    func_0201c010((int)2, sprite->cell, &pos, 0, 0, 0, 0x11, 0, 0x80, 0, 0, 0);
+    func_0201c010(2, sprite->currentCell, pos, 0, 0, 0, 0x11, 0, 0x80, 0, 0, 0);
     if (CellAnimation_GetFrame(sprite) != func_02013010() * 5) {
         CellAnimation_SetActive(sprite, 1);
     } else {

@@ -1,9 +1,5 @@
+#include "game/wm_records.h"
 typedef unsigned short u16;
-
-typedef struct {
-    u16 unk0;
-    u16 error;
-} WmEventHeader;
 
 extern void Wh_SetError(int code);
 extern void Wh_SetState(int state);

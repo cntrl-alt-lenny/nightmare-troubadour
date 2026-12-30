@@ -22,7 +22,7 @@ struct SoundEntry;
 
 extern const CursorTable data_ov011_0226c0dc;
 
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern void func_ov011_0226a278(Ov011_0226a278 *self);
 extern void func_ov011_02268360(void);
 extern void func_ov011_02267758(void);

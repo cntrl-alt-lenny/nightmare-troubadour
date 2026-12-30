@@ -1,17 +1,17 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_request_values.h"
 
 extern int Ov020_CountMonsters(int player);
 extern void Ov020_RequestCardPrompt(int player, int effectId);
-extern const char *func_ov020_021ed0c0(int id, int index);
+extern int func_ov020_021ed0c0(int id, int index);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern void Ov020_ShowPrompt(int player, const char *text);
 extern void Ov020_RequestRandomDiscard(int player, int opposingEffect, int count);
 extern void Ov020_RequestChooseEffectTarget(int player, int effectId, int value);
 extern int Ov020_DestroySlot(Ov020Effect *effect, int player, int slot);
 
-int Ov020_ResolveDarkCoffin(Ov020Effect *effect) {
+int Ov020_ResolveDarkCoffin(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     char text[0x100];
 
     switch (gOv020_Chain.resolveResult) {
@@ -23,8 +23,8 @@ int Ov020_ResolveDarkCoffin(Ov020Effect *effect) {
         }
         return 0;
     case 0x7f:
-        Ov020_FormatText(text, 0x108, func_ov020_021ed0c0(effect->id, data_ov020_02282a4c.replyValues[0]));
-        Ov020_ShowPrompt(effect->player, text);
+        Ov020_FormatText(text, 0x108, (const char *)func_ov020_021ed0c0(effect->id, data_ov020_02282a4c.replyValues[0]));
+        Ov020_ShowPrompt(effect->player, Ov020_TextMessage(text));
         return 0x7e;
     case 0x7e:
         switch (data_ov020_02282a4c.replyValues[0]) {

@@ -1,8 +1,7 @@
+#include "game/ov020_view.h"
 #include "game/ov020_status.h"
 #include "game/ov020_shared.h"
 
-typedef struct Ov020CardText Ov020CardText;
-extern Ov020CardText data_ov020_022835c4;
 extern u32 data_02093e54;
 extern u32 data_02067c84;
 

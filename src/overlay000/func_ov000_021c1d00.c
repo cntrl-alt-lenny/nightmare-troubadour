@@ -1,3 +1,5 @@
+#include "game/ov000_shared.h"
+
 typedef unsigned char u8;
 
 typedef struct {
@@ -10,7 +12,6 @@ typedef struct {
 
 extern const Formats data_ov000_02258188;
 extern const SpecialFormats data_ov000_022580d0;
-extern const u8 data_ov000_021c7c14[][2];
 extern const u8 data_ov000_021c7c15[][2];
 extern const char data_ov000_0225825c[];
 
@@ -25,7 +26,7 @@ void func_ov000_021c1d00(int picture, int variant, int partOfDay, int effect, ch
 
     if (picture >= 100 && picture != 0xff) {
         int index = picture - 100;
-        picture = data_ov000_021c7c14[index][0];
+        picture = data_ov000_021c7c14[index].unk0;
         variant = data_ov000_021c7c15[index][0];
     }
     switch (effect) {

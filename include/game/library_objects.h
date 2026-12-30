@@ -159,7 +159,7 @@ typedef struct {
 typedef struct {
     unsigned short entrySize;
     unsigned short namesOffset; /* to the G3dResNames, from here */
-    unsigned char data[4];      /* the entries, entrySize bytes each */
+    unsigned char data[];       /* the entries, entrySize bytes each */
 } G3dDictEntries;
 
 /* The header of a resource file. */
@@ -177,7 +177,8 @@ typedef struct G3dModel {
     unsigned int sbcOffset;      /* 0x04: the commands */
     unsigned int materialOffset; /* 0x08: to the G3dMaterialSet, from the model */
     unsigned int shapeOffset;
-    char unk10[0x5];
+    unsigned int envelopeOffset;
+    char unk14;
     unsigned char jointMode;
     unsigned char textureMatrixMode;
     unsigned char unk17;
@@ -281,7 +282,10 @@ typedef struct {
 struct G3dAnmObj {
     int unk00, weight;
     struct G3dAnmData {
-        unsigned char header[4];
+        union {
+            unsigned char header[4];
+            struct { unsigned char category, revision; unsigned short subtype; };
+        };
         unsigned short frameCount;
     } *data;                       /* 0x08 */
     union {
@@ -290,7 +294,8 @@ struct G3dAnmObj {
         int (*material)(G3dMatResult *result, G3dAnmObj *object, int index);
     };
     G3dAnmObj *next;                /* 0x10 */
-    unsigned char unk14[5];
+    void *texture;                 /* 0x14 */
+    unsigned char priority;
     unsigned char count;
     unsigned short map[1];         /* 0x1a: count entries */
 };
@@ -548,26 +553,42 @@ typedef struct SndStrm {
 
 typedef struct SndArcStrmPlayer SndArcStrmPlayer;
 
+/* The file starts at +0x5c, overlapping unused channel slots at the end
+ * of the general stream view. The player loop advances 0x15c bytes. */
 struct SndArcStrmPlayer {
-    SndStrm strm;
-    unsigned char unk70[0x78];
-    SndFader fader; /* 0xe8 */
-    unsigned char unkf8[0x18];
-    struct {
-        int active : 1;
-        int playing : 1;
-        int startRequested : 1;
-        int fadingOut : 1;
-    } unk110;          /* 0x110 */
-    int unk114;
-    int prepared;     /* 0x118: a requested start waits for this (guess) */
-    unsigned char unk11c[4];
+    union {
+        SndStrm strm;
+        struct {
+            unsigned char pad0[0x5c];
+            unsigned char file[0x48];
+        };
+    };
+    unsigned char pada4[0x40];
+    SndFader fader; /* 0xe4 */
+    unsigned char padf4[0x18];
+    int active : 1;
+    int playing : 1;
+    int startRequested : 1;
+    int fadingOut : 1;
+    int unk110;
+    int prepared;
+    char pad118[4];
     int channelRefs;
-    char unk124[0x30];
+    char pad120[0x28];
+    int *unk148;
+    char pad14c[4];
     int initialVolume;
-    int decibel;        /* 0x158: the volume last set, in tenths of a decibel */
-    char unk15c[0x14];
-}; /* 0x170 bytes */
+    int decibel;
+    char pad158[4];
+};
+
+typedef struct {
+    char pad0[0x498];
+    unsigned char mutex[0x14];
+    FndList unk4AC;
+} StreamWork;
+
+extern StreamWork *data_021b22d4;
 
 #define SND_CAPTURE_REVERB 0
 #define SND_CAPTURE_EFFECT 1
@@ -603,7 +624,7 @@ typedef struct SndWaveArc {
     struct SndWaveArcLink *firstLink; /* 0x18: the first bank slot that uses this archive */
     unsigned char unk1c[0x1c];
     unsigned int waveCount; /* 0x38 */
-    unsigned int waveOffset[1]; /* 0x3c */
+    unsigned int waveOffset[]; /* 0x3c */
 } SndWaveArc;
 
 /* A bank's use of one wave archive, in the list of those that use the same archive. */

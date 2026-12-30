@@ -2,7 +2,7 @@
 #include "game/ov020_summon.h"
 
 /* Turns the face-down target face up. */
-int Ov020_ResolveBookOfTaiyou(Ov020Effect *effect) {
+int Ov020_ResolveBookOfTaiyou(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }

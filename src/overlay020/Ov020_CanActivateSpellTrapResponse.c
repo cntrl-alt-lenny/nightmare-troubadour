@@ -7,7 +7,7 @@ extern u32 Card_GetType(int id);
 extern u32 Card_GetIcon(int id);
 extern int Card_IsMonster(int id);
 extern int Card_IsResponseTargetFor12DA(int id);
-extern int Ov020_CanActivateWithDiscardCost(Ov020Effect *effect, Ov020Effect *previous);
+extern int Ov020_CanActivateWithDiscardCost(Ov020Effect *record, Ov020Effect *unusedContext);
 extern int func_ov020_021bed84(Ov020Effect *effect);
 extern int Ov020_TargetsOneMonsterSlot(Ov020Effect *effect);
 extern int func_ov020_021c6c50(int player, int slot);

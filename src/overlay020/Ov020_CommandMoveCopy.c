@@ -1,3 +1,4 @@
+#include "game/ov020_card_search.h"
 #include "game/ov020_command.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_player_fields.h"
@@ -6,7 +7,6 @@ extern u32 Ov020_FindCard(u32 copy);
 extern int Ov020_FindInGrave(int player, int idx);
 extern void Ov020_MoveGraveCopyToEnd(int player, int copy);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
-extern int Ov020_FindInRemoved(int player, int idx);
 extern void Ov020_MoveRemovedCopyToEnd(int player, u16 idx);
 extern int Ov020_IsScreenCommandBusy(int kind);
 extern void Ov020_AddToDuelRecord(int id, int amount);

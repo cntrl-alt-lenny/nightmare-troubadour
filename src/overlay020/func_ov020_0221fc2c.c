@@ -95,11 +95,11 @@ int func_ov020_0221fc2c(void) {
     case 20:
         func_ov020_02220d9c(1);
         gOv020_Chain.hasReply = 0;
-        data_ov020_0227ff30.unk300_10 = 0;
+        data_ov020_0227ff30.reply.unk300_10 = 0;
         gOv020_Chain.eventReplyState++;
         return 0;
     case 21:
-        if (!data_ov020_0227ff30.unk300_10) {
+        if (!data_ov020_0227ff30.reply.unk300_10) {
             return 0;
         }
         if (gOv020_Chain.hasReply == 0) {

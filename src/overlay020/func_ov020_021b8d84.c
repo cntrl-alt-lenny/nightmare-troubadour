@@ -5,8 +5,19 @@
 
 /* One player's cards; the rows of the two players are 0x7cc bytes apart. */
 typedef struct {
-    Ov020CardWord cards[0x7cc / 4];
-} UnkPlayerCards;
+    Ov020CardWord cards[80];
+    char pad140[sizeof(Ov020Player) - 80 * sizeof(Ov020CardWord)];
+} Ov020DeckRow;
+
+typedef struct {
+    Ov020CardWord cards[15];
+    char pad3c[sizeof(Ov020Player) - 15 * sizeof(Ov020CardWord)];
+} Ov020ExtraRow;
+
+typedef struct {
+    Ov020CardWord cards[95];
+    char pad17c[sizeof(Ov020Player) - 95 * sizeof(Ov020CardWord)];
+} Ov020GraveOrRemovedRow;
 
 extern const u8 data_ov020_0227dd20[];
 extern const u8 data_ov020_0227dd28[];
@@ -32,10 +43,10 @@ extern const u8 data_ov020_0227dde8[];
 extern const u8 data_ov020_0227ddf4[];
 extern const u8 data_ov020_0227de00[];
 extern const u8 data_ov020_0227de08[];
-extern UnkPlayerCards data_ov020_022812e4[];
-extern UnkPlayerCards data_ov020_02281424[];
-extern UnkPlayerCards data_ov020_02281460[];
-extern UnkPlayerCards data_ov020_022815dc[];
+extern Ov020DeckRow data_ov020_022812e4[];
+extern Ov020ExtraRow data_ov020_02281424[];
+extern Ov020GraveOrRemovedRow data_ov020_02281460[];
+extern Ov020GraveOrRemovedRow data_ov020_022815dc[];
 
 extern int strncmp(const unsigned char *left, const unsigned char *right, unsigned int count);
 extern int sscanf(const char *src, const char *format, ...);

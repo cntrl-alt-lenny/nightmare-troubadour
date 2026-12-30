@@ -1,16 +1,14 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-typedef int (*TargetFilter)(Ov020Effect *effect, int player, int slot);
-
 extern int Ov020_ChooseFieldTarget(Ov020Effect *effect, Ov020Effect *previous);
 extern int func_ov020_0224e4dc(Ov020Effect *effect, Ov020Effect *previous, int card);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern void Ov020_ShowPrompt(int player, const char *text);
-extern void func_ov020_0222c53c(TargetFilter filter);
 
 int Ov020_ChooseFormationUnion(Ov020Effect *effect, Ov020Effect *previous) {
     char text[0x100];
@@ -35,7 +33,7 @@ int Ov020_ChooseFormationUnion(Ov020Effect *effect, Ov020Effect *previous) {
             target = Ov020_GetTargetSlot(effect, 0);
             Ov020_FormatText(text, 0x45,
                     Card_GetName(Ov020_GetSlot((u8)target, (u8)((u16)target >> 8))->card.id));
-            Ov020_ShowPrompt(effect->player, text);
+            Ov020_ShowPrompt(effect->player, Ov020_TextMessage(text));
             func_ov020_0222c53c(Ov020_EffectFitsSlot);
             gOv020_Chain.choiceState++;
             return 0;

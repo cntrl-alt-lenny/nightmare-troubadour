@@ -1,4 +1,5 @@
 #include "game/ov011_shared.h"
+#include "game/ov000_curve.h"
 
 struct SoundEntry;
 
@@ -11,7 +12,6 @@ extern int func_ov011_022658f0(void);
 extern void func_ov011_0226472c(int index, int value);
 extern int func_ov011_0226303c(void);
 extern void func_ov011_02264cec(void);
-extern int func_ov000_021b6bc8(void *);
 extern void func_ov011_0226314c(int value);
 extern void func_ov011_022630a0(void);
 extern void func_ov011_02262fac(int value);
@@ -41,7 +41,7 @@ int func_ov011_02261bec(void)
         func_ov011_0226303c();
         func_ov011_02264cec();
     }
-    list = data->unkc2b8;
+    list = &data->scroll;
     if ((data->unkc9f4_0 != func_ov000_021b6bc8(list) || data->unkc9f4_29) && func_ov011_02262fe0() == 0) {
         switch (data->unkc9ec_16) {
         case 0:

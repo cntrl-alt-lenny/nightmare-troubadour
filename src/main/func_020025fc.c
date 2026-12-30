@@ -2,7 +2,7 @@
 
 extern char *data_02093dc8[9][2];
 
-extern void func_02004180(char *src, int x, int y, int size, int tilesPerRow, char *tiles,
+extern void func_02004180(const void *src, int x, int y, int size, int tilesPerRow, u32 *tiles,
     int rowBytes);
 
 static inline int SecondLevelIndex(u8 high, u8 low) {
@@ -81,5 +81,5 @@ void func_020025fc(TextState *text, int code, char *tiles, int x, int y, int siz
         }
     }
     base += glyphBytes * code;
-    func_02004180(base, x, y, size, text->width, tiles, rowBytes);
+    func_02004180(base, x, y, size, text->width, (u32 *)tiles, rowBytes);
 }

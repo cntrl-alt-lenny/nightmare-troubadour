@@ -7,4 +7,6 @@ typedef struct Ov020Banner {
     int unk0c;
 } Ov020Banner;
 
+extern Ov020Banner data_ov020_02282eb4;
+
 #endif /* GAME_OV020_BANNER_H_ */

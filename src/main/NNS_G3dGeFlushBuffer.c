@@ -1,3 +1,4 @@
+#include "game/dma.h"
 #include "game/geometry_state.h"
 #include "game/model_resources.h"
 #include <nnsys/g3d_ge.h>
@@ -18,6 +19,6 @@ void NNS_G3dGeFlushBuffer(void) {
     if (n == 0) {
         return;
     }
-    MIi_CpuSend32(b->data, (void *)0x04000400, n * 4);
+    MIi_CpuSend32(b->data, (void *)GX_FIFO_ADDRESS, n * 4);
     gG3dGeBuffer->count = 0;
 }

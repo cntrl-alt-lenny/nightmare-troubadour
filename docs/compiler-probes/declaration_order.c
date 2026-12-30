@@ -1,4 +1,4 @@
-/* func_0204033c, NNS_SndStrmAllocChannel. Here 1.2 wants the locals in the opposite order to 2.0: with OTHER, the
+/* main 0x0204033c, NNS_SndStrmAllocChannel. Here 1.2 wants the locals in the opposite order to 2.0: with OTHER, the
  * order of the sister project, 2.0 gives these registers and 1.2 gives others. This is not a general rule, see
  * docs/compiler-map.md. */
 extern int func_0203f270(int mask);

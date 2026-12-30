@@ -1,39 +1,13 @@
-#include "game/memory_clear.h"
+#include "game/background_load.h"
+#include <nitro/mi.h>
 #include "game/ov000_shared.h"
 
 typedef struct {
-    u16 unk0;
-    u16 unk2;
-} MenuArea;
-
-typedef struct {
-    MenuArea areas[2];
+    GraphicsMapArea areas[2];
 } MenuAreas;
-
-typedef struct {
-    GraphicsFile *file;
-    char pad4[4];
-    int map;
-    int tileOffset;
-    short paletteOffset;
-    char pad12[2];
-    u16 layer : 4;
-    u16 unk14_4 : 12;
-    u16 unk16_0 : 14;
-    u16 useArea : 1;
-    u16 keepTiles : 1;
-    u32 x : 7;
-    u32 y : 7;
-    u32 extendedSlot : 3;
-    u32 unk18_17 : 15;
-    char pad1c[4];
-    MenuArea area;
-} GraphicsLoadRequest;
 
 extern const MenuAreas data_ov016_022685bc;
 extern u16 *Layer_GetMap(int layer);
-extern int func_0201bafc(void *dest);
-extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 
 void func_ov016_02262330(int size) {
     GraphicsLoadRequest load;
@@ -50,7 +24,7 @@ void func_ov016_02262330(int size) {
     load.map = 0;
     load.tileOffset = data_ov000_0225cf5c.unk128;
     load.paletteOffset = 0x1c0;
-    load.keepTiles = 1;
+    load.skipTiles = 1;
     load.extendedSlot = 7;
     GraphicsLoad_Run(&load);
     data_ov000_0225cf5c.unk12c_0 = size;

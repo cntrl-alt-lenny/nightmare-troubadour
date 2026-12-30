@@ -1,9 +1,9 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_card_word.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_turn_view.h"
 
 extern void Ov020_FormatDialogNumber(char *destination, const char *format, int value);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_OpenCardList(int player, int mode, int card, int filter);
 extern Ov020CardWord *Ov020_GetListCardByOrder(int index);
 extern void Ov020_SelectListCardByOrder(int index);
@@ -45,7 +45,7 @@ int Ov020_ChooseMultipleListTargets(Ov020Effect *effect, Ov020Effect *previous) 
         }
         /* The format is a message number here. */
         Ov020_FormatDialogNumber(prompt, (const char *)message, listMode - 6);
-        Ov020_ShowPrompt(effect->player, (int)prompt);
+        Ov020_ShowPrompt(effect->player, Ov020_TextMessage(prompt));
         gOv020_Chain.choiceState++;
         return 0;
     case 1:

@@ -1,6 +1,6 @@
 #include "game/ov020_battle.h"
 
-int func_ov020_021f5c1c(Ov020Effect *effect) {
+int func_ov020_021f5c1c(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (effect->copy == Ov020_GetSlot(effect->player, effect->slot)->card.player
             + Ov020_GetSlot(effect->player, effect->slot)->card.index * 2) {
         if (Ov020_GetSlot(effect->player, effect->slot)->faceUp != 0

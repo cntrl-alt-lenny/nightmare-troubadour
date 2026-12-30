@@ -3,14 +3,12 @@
 #ifndef GAME_OBJECT3D_H_
 #define GAME_OBJECT3D_H_
 
+#include <nitro/io.h>
 #include "types.h"
+#include <nitro/vec.h>
 #include "matrix44.h"
 #include "model_palette.h"
 
-/* The matrix stack of the 3D engine. */
-#define REG_MTX_MODE (*(volatile int *)0x04000440)
-#define REG_MTX_STORE (*(volatile int *)0x0400044c)
-#define REG_MTX_IDENTITY (*(volatile int *)0x04000454)
 enum { MTX_MODE_POSITION = 1, MTX_MODE_POSITION_VECTOR = 2, MTX_MODE_TEXTURE = 3 };
 
 #define SCALE_ONE 0x1000
@@ -32,12 +30,12 @@ typedef struct {
     char unk00[0x41];
     s8 child, sibling;              /* index of a node, -1 for none */
     s8 visible;
-    char unk44[0x4];
+    char unk44[0x8];
     int scaleX, scaleY, scaleZ;
-    u16 rotationX, rotationY, rotationZ;    /* 0x54 */
-    short unk5a;
-    int x, y, z;                    /* 0x5c */
-} ModelNode;                        /* 0x68 bytes */
+    u16 rotationX, rotationY, rotationZ;    /* 0x58 */
+    short unk5e;
+    int x, y, z;                    /* 0x60 */
+} ModelNode;                        /* 0x6c bytes */
 
 /* Textures of this format have a second block of data in another part of video memory. */
 #define TEXTURE_FORMAT_COMPRESSED 5
@@ -62,11 +60,14 @@ typedef struct FilePalette {
     char unk00[0x8];
 } FilePalette;                     /* 8 bytes */
 
+typedef struct { char pad0[0x58]; } ModelMaterial;
+
 typedef struct Model {
-    char unk00[0x8];
+    ModelMaterial *materials;
+    DisplayList *displayLists;
     ModelNode *nodes;
     int *matrixNodes;               /* 0x0c: the node whose matrix has this number */
-    char *unk10;
+    unsigned char *drawIndices;
     ModelTexture *textures;         /* 0x14 */
     ModelPalette *palettes;
     int matrixCount;                /* 0x1c */
@@ -92,7 +93,7 @@ typedef struct NodeAnimation {
 } NodeAnimation;                    /* 0x18 bytes */
 
 typedef struct {
-    int unk00;
+    u32 count;
     int unk4;                       /* not set */
     float *values;
     u16 *durations;                 /* frames, one for each key */
@@ -124,10 +125,14 @@ typedef struct ColourTracks {
 } ColourTracks;                     /* 8 bytes */
 
 typedef struct {
+    u16 count, duration;
+    u8 *textures, *palettes;
+    u16 *starts;
+} TextureCurve;
+
+typedef struct {
     int active;
-    u16 unk04, frameCount;
-    u8 *textures, *palettes;        /* indices, one of each for a key */
-    u16 *unk10;
+    TextureCurve curve;
 } TextureTrack;                     /* 0x14 bytes */
 typedef struct TextureTracks {
     int count;
@@ -153,36 +158,100 @@ typedef struct {
 /* The allocator clears 0xd68 bytes. The model is copied into its first 0x30 bytes.
  * The upload queue increments and decrements bits 24 to 29 of the word at 0x68. */
 typedef struct Object3d Object3d;
-struct Object3d {
-    Model model;
-    int x, y, z;                    /* 0x30 */
+typedef struct {
+    int on : 1;
+    int forward : 1;
+    int backward : 1;
+    int stepForward : 1;
+    int stepBackward : 1;
+    int loop : 1;
+    int frame : 16;
+    int done : 1;
+} NodeState;
+
+typedef struct {
+    short tick;
+    short index;
+} StateValue;
+
+typedef struct {
+    NodeState flags;
+    StateValue values[5];
+} MatrixState;
+
+typedef struct {
+    int index : 10;
+    int frame : 10;
+} ColourValue;
+
+typedef struct {
+    int on : 1;
+    int forward : 1;
+    int backward : 1;
+    int stepForward : 1;
+    int stepBackward : 1;
+    int loop : 1;
+    int done : 1;
+} StateFlags;
+
+typedef struct {
+    StateFlags flags;
+    ColourValue values[13];
+} ColourState;
+
+typedef struct {
+    int index : 10;
+    int previous : 10;
+    int tick : 10;
+} FramePosition;
+
+typedef struct {
+    StateFlags flags;
+    FramePosition pos;
+} FrameState;
+
+typedef struct {
+    int x, y, z;
     u16 rotationX, rotationY, rotationZ;
     short unk42;
     int scaleX, scaleY;             /* 0x44 */
+} ObjectTransform;
+
+struct Object3d {
+    Model model;
+    union {
+        ObjectTransform transform; /* 0x30 */
+        struct {
+            int x, y, z;                    /* 0x30 */
+            u16 rotationX, rotationY, rotationZ;
+            short unk42;
+            int scaleX, scaleY;             /* 0x44 */
+        };
+    };
     char unk4c[0x10];
     void (*draw)(Object3d *object, int node);
     int (*free)(Object3d *object);
     Object3d *freeArgument;
     u32 used : 1, uploading : 1, ready : 1;      /* 0x68 */
-    u32 : 3, unk68_6 : 1, : 3;
-    u32 rotateXFirst : 1, : 4;
+    u32 unk68_3 : 1, : 1, scaleAlpha : 1, unk68_6 : 1, : 3;
+    u32 rotateXFirst : 1, ownDiffuse : 1, : 3;
     u32 lightMask : 4;
     u32 removalFrames : 5;
     u32 uploadCount : 6, : 2;
-    char unk6c[8];
+    u16 ownColours[4];
     u32 alphaScaleMask, zeroAlphaMask;
     int unk7c;
-    u32 : 21, view : 4;
+    u32 alpha : 5, : 16, view : 4;
     u32 textureMovePending : 1, paletteMovePending : 1, paletteAdjusted : 1, : 4;
     NodeAnimation *nodeAnimation;   /* 0x84 */
-    s32 nodeAnimationOn : 1, : 5, nodeFrame : 16, : 10;
+    NodeState nodeState;
     MatrixTracks *matrixTracks;     /* 0x8c */
-    char matrixStates[32][0x18];
+    MatrixState matrixStates[32];
     ColourTracks *colourTracks;     /* 0x390 */
-    char colourStates[32][0x38];
+    ColourState colourStates[32];
     TextureTracks *textureTracks;   /* 0xa94 */
     int textureTracksOn;
-    char textureStates[32][8];
+    FrameState textureStates[32];
     int unkb9c, unkba0, unkba4, unkba8;
     TextureOverride textureOverrides[OVERRIDE_COUNT];  /* 0xbac */
     PaletteOverride paletteOverrides[OVERRIDE_COUNT];  /* 0xccc */
@@ -198,9 +267,10 @@ enum { VIEW_CAMERA, VIEW_FLAT, VIEW_COUNT };
 typedef struct Object3dView Object3dView;
 struct Object3dView {
     Matrix43 position, direction;
-    int eyeX, eyeY, eyeZ;           /* 0x60 */
-    int targetX, targetY, targetZ;
-    int upX, upY, upZ;              /* 0x78 */
+    union {
+        struct { int eyeX, eyeY, eyeZ, targetX, targetY, targetZ, upX, upY, upZ; };
+        struct { Vec3 eye, target, up; }; /* 0x60 */
+    };
     int unk84, unk88, unk8c;
     int unk90;
     u16 unk94, unk96, unk98, unk9a;
@@ -259,6 +329,14 @@ typedef struct {
 } TextureVram;                      /* 0x3148 bytes */
 extern TextureVram gTextureVram;
 
+/* The label is 0x1000 bytes into gTextureVram. */
+typedef struct {
+    char pad0[0x910];
+    VramBlock *palettes;
+    u32 rangeCount;
+} TextureVramLists;
+extern TextureVramLists data_02184128;
+
 /* Labels inside gTextureVram. The latter starts 0x40 bytes before the queue indices. */
 extern VramUpload data_02184a68[256];
 typedef struct {
@@ -283,5 +361,31 @@ extern void Object3d_MakeRotationZ(int *matrix, int angle);
 extern VramBlock *TextureVram_InsertByAddress(VramBlock *block, VramBlock *after);
 extern VramBlock *TextureVram_FindTextureBySource(ModelTexture *texture);
 extern VramBlock *TextureVram_FindPaletteBySource(ModelPalette *palette);
+
+typedef struct {
+    int active;
+    int value;
+    short start;
+    short end;
+    short duration;
+    short elapsed;
+} FadeState;
+
+extern FadeState data_02117c7c;
+
+typedef struct TextureTrackFile TextureTrackFile;
+extern TextureTracks *func_0200db78(TextureTrackFile *base);
+
+typedef struct ColourTrackFile ColourTrackFile;
+extern ColourTracks *func_0200dd40(ColourTrackFile *file);
+
+typedef struct MatrixTrackFile MatrixTrackFile;
+extern MatrixTracks *func_0200e024(MatrixTrackFile *file);
+
+typedef struct NodeAnimationFile NodeAnimationFile;
+extern NodeAnimation *func_0200e2e8(NodeAnimationFile *file);
+
+typedef struct ModelFile ModelFile;
+extern Model *func_0200e38c(ModelFile *file);
 
 #endif /* GAME_OBJECT3D_H_ */

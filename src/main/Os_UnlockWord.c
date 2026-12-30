@@ -1,5 +1,3 @@
-/* Os_UnlockWord: thunk — `OSi_DoUnlockByWord` with r3 = mov #0x0. */
-
 #include "game/system_start.h"
 
 struct OSLockWord;

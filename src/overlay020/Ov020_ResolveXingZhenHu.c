@@ -4,7 +4,7 @@
 extern int Ov020_TryAddSlotEffect(Ov020Effect *effect, int player, int slot, u16 keyOrSource,
         u16 kindAndParameter, u16 value);
 
-int Ov020_ResolveXingZhenHu(Ov020Effect *effect) {
+int Ov020_ResolveXingZhenHu(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int location;
     int i;
 

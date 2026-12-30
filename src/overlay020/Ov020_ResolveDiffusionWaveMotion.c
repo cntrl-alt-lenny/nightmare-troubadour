@@ -2,7 +2,7 @@
 #include "game/ov020_effect.h"
 #include "game/ov020_effect_steps.h"
 
-int Ov020_ResolveDiffusionWaveMotion(Ov020Effect *effect) {
+int Ov020_ResolveDiffusionWaveMotion(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int target;
 
     if (Ov020_IsTargetStillThere(effect, 0, &target) != 0) {

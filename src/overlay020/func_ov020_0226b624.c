@@ -1,19 +1,12 @@
+#include "game/ov020_board.h"
 #include "game/ov020_status.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov020_duel_info.h"
 #include "game/text.h"
 
 extern TextState data_02093df0;
 extern void *Vram_GetSubBg0TileBase(void);
 extern unsigned short *G2S_GetBG0ScrPtr(void);
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
 
 extern const char data_ov020_0227f1ec[];
 extern int Ov020_GetPileCount(int player, int area);

@@ -1,3 +1,5 @@
+#include "game/ov020_slot_effects.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_activation.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
@@ -5,11 +7,9 @@
 #include "game/ov020_shared.h"
 #include "game/ov020_turn_view.h"
 
-extern void Ov020_ShowPrompt(int player, int text);
 extern void func_ov020_0224dabc(int player);
 extern void func_ov020_0222c5d8(int kind);
 extern int Ov020_StartSelectedSummon(int a, int b, int c);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov020_QueueSetHandOpen(int player, int open);
 extern void Ov020_RequestCardPrompt(int player, int id);
 

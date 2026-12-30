@@ -1,10 +1,10 @@
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_player.h"
 
 extern void Ov020_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
-int Ov020_ResolveBlockSelectedZones(Ov020Effect *effect) {
+int Ov020_ResolveBlockSelectedZones(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int mask, i;
 
     if (effect->copy != Ov020_GetSlot(effect->player, effect->slot)->card.player +

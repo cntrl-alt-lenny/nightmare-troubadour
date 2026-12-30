@@ -6,7 +6,7 @@ extern void Ov020_QueueGainLifePoints(int player, int amount);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
 
-int Ov020_ResolveUseAttackerAttackForLifePoints(Ov020Effect *effect) {
+int Ov020_ResolveUseAttackerAttackForLifePoints(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int packed;
     int side;
     int index;

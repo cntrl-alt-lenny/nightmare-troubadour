@@ -1,34 +1,14 @@
-#include "game/memory_clear.h"
+#include "game/sound.h"
+#include <nitro/mi.h>
 
 typedef unsigned short u16;
-typedef struct SoundStreamCursor {
-    char pad0[4];
-    u16 blockCount;
-    char pad6[0x1a];
-} SoundStreamCursor;
-
-typedef struct SoundStreamPlayer {
-    char pad0[0x78];
-    SoundStreamCursor *cursors;
-    void *waveBuffer;
-    char *ringBuffer;
-    char pad84[0x2c];
-    u16 flags;
-    char padB2[6];
-    u16 channelCount;
-    char padBA[4];
-    unsigned char sampleBytes;
-    char padBF[5];
-} SoundStreamPlayer;
-
-typedef SoundStreamPlayer StreamPlayer;
 extern char data_021ab768[];
-extern StreamPlayer data_021ad2a4[];
+extern SoundStreamPlayer data_021ad2a4[];
 extern void OS_LockMutex(void *mutex);
 extern void OS_UnlockMutex(void *mutex);
 extern int Sound_FillStreamBuffer(SoundStreamPlayer *player, void **dest, int index);
 
-static inline int GetReserveLevel(StreamPlayer *p) {
+static inline int GetReserveLevel(SoundStreamPlayer *p) {
     int level;
     if (!(p->flags & 0x8000)) return 0;
     if (p->flags & 0x2000) return 32;
@@ -40,10 +20,10 @@ static inline int GetReserveLevel(StreamPlayer *p) {
     return level;
 }
 
-static inline StreamPlayer *FindUrgentStream(void) {
-    StreamPlayer *p;
+static inline SoundStreamPlayer *FindUrgentStream(void) {
+    SoundStreamPlayer *p;
     int i, min;
-    StreamPlayer *candidate;
+    SoundStreamPlayer *candidate;
     candidate = data_021ad2a4;
     min = 16;
     p = 0;
@@ -60,7 +40,7 @@ static inline StreamPlayer *FindUrgentStream(void) {
 }
 
 void func_02032408(int arg) {
-    StreamPlayer *p;
+    SoundStreamPlayer *p;
     int count = 1;
 
     if (!arg) count = 4;

@@ -1,33 +1,13 @@
 #include "game/save.h"
 #include "game/shared_scene.h"
+#include "game/named_deck.h"
+#include "game/ov022_shared.h"
+#include "game/scene2d.h"
 
+/* Packet 6 carries a deck at sp + 6. Packet 0x11 has a shorter header
+ * and its deck at sp + 0x108 is word aligned for the recipe reader. */
 typedef struct {
-    char pad0[0x190];
-    int unk190;
-} UnkOv022_02268e44;
-
-typedef struct {
-    char pad0[0x40];
-    int unk40;
-    char pad44[4];
-    int unk48;
-    char pad4c[0x18];
-    int unk64;
-    char pad68[8];
-    int unk70;
-    char pad74[0x17c];
-    int unk1f0;
-    int unk1f4;
-    int unk1f8;
-    int unk1fc;
-    int unk200;
-    char pad204[0xfc0];
-    int unk11c4;
-    int unk11c8;
-} UnkOv022_02267e44;
-
-typedef struct {
-    char unk0[0x100];
+    char unk0[sizeof(NamedDeck)];
 } UnkRequest;
 
 typedef struct {
@@ -41,11 +21,6 @@ typedef struct {
     UnkRequest unk2;
 } UnkPacket11;
 
-struct SoundEntry;
-
-extern UnkOv022_02268e44 data_ov022_02268e44;
-extern UnkOv022_02267e44 data_ov022_02267e44;
-
 extern BOOL Wireless_IsConnected(void);
 extern int func_ov022_02262718(void);
 extern BOOL Wireless_IsBusy(void);
@@ -53,16 +28,14 @@ extern void Wireless_SetActivity(int value);
 extern void func_ov022_0225f590(int arg0);
 extern void func_ov022_02262938(void);
 extern int func_ov022_02262be4(void);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern BOOL Wireless_IsParent(void);
-extern void func_02012060(int arg0, UnkRequest *request);
 extern BOOL Wireless_Send(int channel, void *buffer, int size);
-extern int func_02007aa4(int group, int index, UnkRequest *request);
+extern int func_02007aa4(int group, int index, NamedDeck *request);
 extern void func_ov022_02262488(void);
 extern void func_ov022_0225effc(void);
 
 int func_ov022_02262158(void) {
-    UnkOv022_02267e44 *scene = &data_ov022_02267e44;
+    Ov022_02267e44 *scene = &data_ov022_02267e44;
 
     data_ov022_02268e44.unk190 = -1;
     if (!Wireless_IsConnected()) {
@@ -103,7 +76,7 @@ int func_ov022_02262158(void) {
                         Wireless_SetActivity(3);
                         scene->unk40 = 3;
                         scene->unk48 = 12;
-                        scene->unk11c4 = scene->unk11c8 = 0;
+                        scene->unk11c4[0] = scene->unk11c4[1] = 0;
                         break;
                     case 3:
                         Wireless_SetActivity(4);
@@ -143,7 +116,7 @@ int func_ov022_02262158(void) {
                 UnkPacket11 packet;
 
                 packet.unk0 = 0x11;
-                func_02007aa4(0, gSharedState.result, &packet.unk2);
+                func_02007aa4(0, gSharedState.result, (NamedDeck *)&packet.unk2);
                 Wireless_Send(3, &packet, sizeof(packet));
             } else {
                 u16 packet = 0x12;

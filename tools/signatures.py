@@ -48,6 +48,7 @@ from __future__ import annotations
 import argparse
 import collections
 import functools
+import re
 import struct
 import sys
 from pathlib import Path
@@ -154,22 +155,56 @@ def short(reasons: list[str]) -> str:
     return "; ".join(first + [x.split("; r0 set")[0].split("; r0 not set")[0] for x in reasons if " is an address: " in x or x.startswith("result: ") and not x.startswith("result: r0") and "a call through" not in x])
 
 
+CONFIDENCE = {"strong", "likely", "unknown"}
+NOTES = {"continuation", "fewer-given", "not-always-set", "runs_on_past_its_end",
+         "code_that_cannot_be_read", "calls_something_without_a_name"}
+
+
 def parse_row(line: str) -> tuple[str, Fact]:
     name, args, returns, sure, note = line.rstrip("\r\n").split("\t")
+    a, r = sure.split()
+    if not name or a not in CONFIDENCE or r not in CONFIDENCE:
+        raise ValueError("invalid name or confidence")
+    if returns not in {"?", "void", "value", "value64"} or (returns == "?" and r != "unknown"):
+        raise ValueError(f"invalid result {returns} ({r})")
+    if (args == "?") != (a == "unknown") or not re.fullmatch(r"\?|[0-9]+(?:\.\.[0-9]+)?", args):
+        raise ValueError(f"invalid argument count {args} ({a})")
     lo, _, hi = args.partition("..")
     low = 0 if lo == "?" else int(lo)
+    high = int(hi) if hi else low
+    if hi and high <= low:
+        raise ValueError(f"invalid argument range {args}")
     words = note.partition(" | ")[0].split()
-    most = next((int(w[4:]) for w in words if w.startswith("max=")), None)
-    a, r = sure.split()
-    return name, Fact(low, int(hi or low), most, returns, a, r, frozenset(int(w[1:]) for w in words if w[0] == "p" and w[1:].isdigit()),
-                      "rp" in words, "dots" in words, " ".join(w for w in words if not (w in ("rp", "dots") or w.startswith("max=") or w[0] == "p" and w[1:].isdigit())))
+    pointers, other, most = set(), [], None
+    for word in words:
+        if re.fullmatch(r"p[1-9][0-9]*", word) and int(word[1:]) <= min(4, high):
+            pointers.add(int(word[1:]))
+        elif re.fullmatch(r"max=[0-3]", word) and most is None:
+            most = int(word[4:])
+        elif word in NOTES:
+            other.append(word)
+        elif word != "dots" and not (word == "rp" and returns == "value"):
+            raise ValueError(f"invalid note {word}")
+    if len(set(words)) != len(words):
+        raise ValueError("repeated note")
+    return name, Fact(low, high, most, returns, a, r, frozenset(pointers),
+                      "rp" in words, "dots" in words, " ".join(other))
 
 
 def read_table(path: Path) -> dict[str, Fact]:
     head, *lines = path.read_text(encoding="utf-8").splitlines()
     if head != HEADER:
         raise ValueError(f"{path.name}: the first line is not the header that signatures.py writes")
-    return dict(parse_row(line) for line in lines if line)
+    facts = {}
+    for number, line in enumerate(lines, 2):
+        try:
+            name, fact = parse_row(line)
+            if name in facts:
+                raise ValueError(f"duplicate function {name}")
+        except ValueError as e:
+            raise ValueError(f"{path.name}:{number}: {e}") from e
+        facts[name] = fact
+    return facts
 
 
 def read_reasons(path: Path) -> dict[str, str]:

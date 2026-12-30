@@ -6,7 +6,6 @@ extern u8 data_ov011_0226bbcc[];
 extern u32 func_ov000_021bd090(void);
 extern void func_ov011_022677e8(int param0, int param1);
 extern u32 func_ov011_02263070(void);
-extern Ov000_021be924 *func_ov000_021be924(int index);
 
 void func_ov011_02266a7c(void) {
     Ov011_0227b6c8 *ptr = &data_ov011_0227b6c8;

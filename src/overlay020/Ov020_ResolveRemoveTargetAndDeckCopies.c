@@ -11,7 +11,7 @@ extern void func_ov020_021dbb48(int player, int cardId, int all, int opposing);
 extern void Ov020_RequestShowOtherDeck(int player);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveRemoveTargetAndDeckCopies(Ov020Effect *effect) {
+int Ov020_ResolveRemoveTargetAndDeckCopies(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int packed;
     int id, side, slot;
 

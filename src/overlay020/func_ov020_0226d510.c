@@ -1,11 +1,9 @@
+#include "game/sprite_cell.h"
+#include "game/scene2d.h"
+#include "nnsys/g2d.h"
 #include "game/ov020_status.h"
 #include "game/angle_tables.h"
 #include "game/ov020_duel_info.h"
-
-typedef struct {
-    u32 attr;
-    u16 tile;
-} Sprite;
 
 typedef struct OamManager OamManager;
 extern OamManager data_ov020_02282b14;
@@ -13,8 +11,6 @@ extern OamManager data_ov020_02282b14;
 extern int rand(void);
 extern void G2x_SetBlendAlpha_(volatile unsigned short *reg, int planes1, int planes2, int weight1, int weight2);
 extern void func_020420c8(int *matrix, int x, int y);
-extern int NNS_G2dEntryOamManagerAffine(OamManager *s, int *values);
-extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
 
 void func_ov020_0226d510(Ov020DuelStatus *self, int side) {
     int digits[7];
@@ -48,9 +44,9 @@ void func_ov020_0226d510(Ov020DuelStatus *self, int side) {
             y -= offset / 2;
             break;
         }
-        G2x_SetBlendAlpha_((volatile unsigned short *)0x04000050, 0, 0x3f, 16 - offset, offset);
+        G2x_SetBlendAlpha_(&REG_BLDCNT, 0, 0x3f, 16 - offset, offset);
     } else if (self->changeTimer == 0x80) {
-        G2x_SetBlendAlpha_((volatile unsigned short *)0x04000050, 0, 0x3f, 16, 0);
+        G2x_SetBlendAlpha_(&REG_BLDCNT, 0, 0x3f, 16, 0);
     } else {
         offset = (0x80 - self->changeTimer) / 8;
         switch (self->changeMode) {
@@ -64,7 +60,7 @@ void func_ov020_0226d510(Ov020DuelStatus *self, int side) {
             y += offset / 2;
             break;
         }
-        G2x_SetBlendAlpha_((volatile unsigned short *)0x04000050, 0, 0x3f, 16 - offset, offset);
+        G2x_SetBlendAlpha_(&REG_BLDCNT, 0, 0x3f, 16 - offset, offset);
     }
     n = 0;
     offset = self->change[side] >= 0 ? self->change[side] : -self->change[side];
@@ -74,8 +70,8 @@ void func_ov020_0226d510(Ov020DuelStatus *self, int side) {
     } while (offset != 0);
     digits[n] = 10 + (self->change[side] > 0 ? 1 : 0);
     digits[n + 1] = -1;
-    sprite.attr = 0x8000a400;
-    sprite.tile = 0;
+    sprite.attr01 = 0x8000a400;
+    sprite.attr2 = 0;
     x += (n + 1) * 16 / 2;
     for (i = 0; i < n + 1; i++) {
         int t = self->changeTimer - 0xc0 + i * 12;
@@ -84,8 +80,8 @@ void func_ov020_0226d510(Ov020DuelStatus *self, int side) {
         if (t <= 0) {
             t = 0;
         }
-        sprite.tile = (sprite.tile & ~0x3ff) | ((0x5080 + (digits[i] << 9)) / 32);
-        sprite.attr &= 0xc1fffcff;
+        sprite.attr2 = (sprite.attr2 & ~0x3ff) | ((0x5080 + (digits[i] << 9)) / 32);
+        sprite.attr01 &= 0xc1fffcff;
         if (scale) {
             int s;
 
@@ -94,18 +90,18 @@ void func_ov020_0226d510(Ov020DuelStatus *self, int side) {
             }
             s = 0x1000 - t * 0x1000 / 128;
             func_020420c8(matrix, s, s);
-            sprite.attr = (sprite.attr & 0xfe00ff00) | ((y - 16) & 0xff) | (((x - 8) & 0x1ff) << 16);
-            sprite.attr = (sprite.attr & 0xc1fffcff) | 0x300 |
+            sprite.attr01 = (sprite.attr01 & 0xfe00ff00) | ((y - 16) & 0xff) | (((x - 8) & 0x1ff) << 16);
+            sprite.attr01 = (sprite.attr01 & 0xc1fffcff) | 0x300 |
                     (NNS_G2dEntryOamManagerAffine(&data_ov020_02282b14, matrix) << 25);
         } else if (wave) {
             if (t > 64) {
                 continue;
             }
-            sprite.attr = (sprite.attr & 0xfe00ff00) |
+            sprite.attr01 = (sprite.attr01 & 0xfe00ff00) |
                     ((y - ((gSinCosTable[((t * 0x8000 / 64) >> 4) * 2] << 4) >> 12)) & 0xff) |
                     ((x & 0x1ff) << 16);
         } else {
-            sprite.attr = (sprite.attr & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
+            sprite.attr01 = (sprite.attr01 & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
         }
         NNS_G2dEntryOamManagerOam(&data_ov020_02282b14, &sprite, 1);
     }

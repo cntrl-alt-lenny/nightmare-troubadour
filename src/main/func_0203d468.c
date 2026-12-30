@@ -12,7 +12,7 @@ typedef struct {
     void *unkC;
     u8 pad10[9];
     u8 unk19;
-    u16 unk1A[1];
+    u16 unk1A[];
 } AnmObj;
 
 extern void *data_02093768;

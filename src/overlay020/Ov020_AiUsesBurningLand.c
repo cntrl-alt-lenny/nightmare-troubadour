@@ -1,6 +1,6 @@
 #include "game/ov020_field.h"
 
-s32 Ov020_AiUsesBurningLand(Ov020Effect *effect) {
+int Ov020_AiUsesBurningLand(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     u32 side = effect->player;
 
     if (DUEL.players[(1 - side) & 1].lifePoints <= 500) {

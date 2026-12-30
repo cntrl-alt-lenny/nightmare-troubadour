@@ -6,7 +6,7 @@ extern int Ov020_DestroySlots(Ov020Effect *effect, int mask);
 extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
 extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
-int Ov020_ResolveJigenBakudan(Ov020Effect *effect) {
+int Ov020_ResolveJigenBakudan(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
     int sum;
 

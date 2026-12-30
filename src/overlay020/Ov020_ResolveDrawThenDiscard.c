@@ -6,7 +6,7 @@ extern int Ov020_QueueEffectDraw(int player, int count);
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
 extern void Ov020_RequestDiscard(s32 player, s32 count, s32 monstersOnly, s32 opposingEffect);
 
-int Ov020_ResolveDrawThenDiscard(Ov020Effect *effect) {
+int Ov020_ResolveDrawThenDiscard(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int side;
     int drawCount = 0;
 

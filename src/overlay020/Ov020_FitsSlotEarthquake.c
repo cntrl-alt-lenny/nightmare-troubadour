@@ -6,7 +6,7 @@
 int Ov020_FitsSlotEarthquake(Ov020Effect *effect, int player, int slot) {
     if (slot >= 5) return 0;
     if (Ov020_GetSlot(player, slot)->card.id == 0) return 0;
-    if (Ov020_GetSlot(player, slot)->active == 0) return 0;
-    if (Ov020_GetSlot(player, slot)->value != 0) return 0;
+    if (Ov020_GetSlot(player, slot)->faceUp == 0) return 0;
+    if (Ov020_GetSlot(player, slot)->battlePosition != 0) return 0;
     return Ov020_IsSlotUnaffectedByEffect(effect, player, slot) == 0;
 }

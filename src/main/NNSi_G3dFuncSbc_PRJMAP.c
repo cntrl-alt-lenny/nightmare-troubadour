@@ -1,3 +1,4 @@
+#include <nitro/io.h>
 #include "game/model_globals.h"
 #include "game/matrix_ops.h"
 #include "game/model_commands.h"
@@ -11,7 +12,7 @@
 #include <nnsys/g3d_ge.h>
 
 static inline unsigned int packTexCoord(int s, int t) {
-    return (unsigned short)(short)(s >> 8) | ((unsigned short)(short)(t >> 8) << 16);
+    return (unsigned short)(short)(s >> 8) | ((unsigned int)(unsigned short)(short)(t >> 8) << 16);
 }
 
 /* Projection mapping: the texture matrix turns vertex positions into texture coordinates, as if the
@@ -49,7 +50,7 @@ void NNSi_G3dFuncSbc_PRJMAP(G3dRenderState *state) {
             width = state->matResult->width;
             height = state->matResult->height;
             gG3dPrjMapTexMtx.m[0] = width << 15;
-            gG3dPrjMapTexMtx.m[5] = (-height) << 15;
+            gG3dPrjMapTexMtx.m[5] = (0u - height) << 15;
             gG3dPrjMapTexMtx.m[12] = width << 15;
             gG3dPrjMapTexMtx.m[13] = height << 15;
             NNS_G3dGeBufferOP_N(0x16, gG3dPrjMapTexMtx.m, 0x10);
@@ -106,13 +107,13 @@ void NNSi_G3dFuncSbc_PRJMAP(G3dRenderState *state) {
             }
             NNS_G3dGeFlushBuffer();
             /* With the projection set to identity, the clip matrix is the position matrix. */
-            *(int *)0x04000440 = 0;
-            *(int *)0x04000444 = 0;
-            *(int *)0x04000454 = 0;
+            REG_MTX_MODE = 0;
+            REG_MTX_PUSH = 0;
+            REG_MTX_IDENTITY = 0;
             while (G3X_GetClipMtx(matrix)) {
             }
-            *(int *)0x04000448 = 1;
-            *(int *)0x04000440 = 3;
+            REG_MTX_POP = 1;
+            REG_MTX_MODE = 3;
             NNS_G3dGeBufferOP_N(0x16, matrix, 0x10);
             origin = packTexCoord(matrix[12] >> 4, matrix[13] >> 4);
             NNS_G3dGeBufferOP_N(0x22, &origin, 1);

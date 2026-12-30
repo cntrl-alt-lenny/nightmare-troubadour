@@ -1,6 +1,8 @@
 #ifndef GAME_RUNTIME_MATH_H_
 #define GAME_RUNTIME_MATH_H_
 
+/* Low word quotient, high word remainder. */
+extern unsigned long long _u32_div_f(unsigned int dividend, unsigned int divisor);
 extern long long FX_GetDivResultFx64c(void);
 extern int FX_GetSqrtResult(void);
 extern void FX_InvAsync(unsigned int x);

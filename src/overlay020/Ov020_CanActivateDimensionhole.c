@@ -1,14 +1,10 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_effect.h"
-
-typedef struct {
-    u16 unk0[0x7cc / 2];
-} Unk_02281758;
 
 extern int Ov020_GetSlotEffectValue(int player, int slot, int effectId);
 extern u32 Ov020_FindCard(u32 copy);
-extern Unk_02281758 data_ov020_02281758[];
 
-int Ov020_CanActivateDimensionhole(Ov020Effect *effect) {
+int Ov020_CanActivateDimensionhole(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int value;
     u32 location;
     int player;
@@ -25,7 +21,7 @@ int Ov020_CanActivateDimensionhole(Ov020Effect *effect) {
         area = (u8)((u16)location >> 8);
         index = location >> 16;
         if (area == 0xf) {
-            if ((u8)data_ov020_02281758[player & 1].unk0[index] == 0x40) {
+            if ((u8)data_ov020_02281758[player & 1].values[index] == 0x40) {
                 return 1;
             }
         }

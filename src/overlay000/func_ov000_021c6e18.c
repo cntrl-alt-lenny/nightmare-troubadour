@@ -1,6 +1,8 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov000_shared.h"
 #include "game/save.h"
+#include "game/ov000_core.h"
+#include "game/scene2d.h"
 
 extern void GXS_LoadOBJPltt(const void *src, unsigned int offset, unsigned int size);
 extern void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
@@ -11,7 +13,7 @@ extern u16 data_02060934[];
 extern int func_02000d5c(const char *string, int size);
 
 static inline void *GetSubObjTiles(void) {
-    return (void *)0x6600000;
+    return (void *)SUB_OBJ_TILES;
 }
 
 void func_ov000_021c6e18(void) {
@@ -22,9 +24,9 @@ void func_ov000_021c6e18(void) {
     Text_InitArea(&data_02093df0, 2, 2);
     GXS_LoadOBJPltt(data_02060934, 0, 0x20);
     Palette_MakeGradient(palette, 0, 0x7fff);
-    MIi_CpuCopyFast(palette, (void *)0x5000620, 0x20);
+    MIi_CpuCopyFast(palette, DB_OBJ_PALETTE(1), 0x20);
     Palette_MakeGradient(palette, 0x3c00, 0x7fff);
-    MIi_CpuCopyFast(palette, (void *)0x5000640, 0x20);
+    MIi_CpuCopyFast(palette, DB_OBJ_PALETTE(2), 0x20);
 
     tiles = GetSubObjTiles();
     if (gSave.language == 0) {

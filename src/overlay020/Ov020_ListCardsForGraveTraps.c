@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_chain.h"
@@ -9,7 +10,7 @@ extern u32 Card_GetType(int id);
 void Ov020_ListCardsForGraveTraps(int player, int unusedEffectId, int unusedFilter) {
     u32 i = 0;
 
-    if (DUEL.players[player & 1].graveCount <= i) {
+    if (gOv020_Duel_GraveCount[player & 1].value <= i) {
         return;
     }
     do {
@@ -17,5 +18,5 @@ void Ov020_ListCardsForGraveTraps(int player, int unusedEffectId, int unusedFilt
             Ov020_AddToCardList(player, GRAVE, i);
         }
         i++;
-    } while (i < DUEL.players[player & 1].graveCount);
+    } while (i < gOv020_Duel.players[player & 1].graveCount);
 }

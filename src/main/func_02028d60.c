@@ -1,23 +1,8 @@
+#include "game/graphics_file.h"
+#include "game/background_load.h"
+#include <nitro/gx_load.h>
+#include <nitro/mi.h>
 #include "game/card_text.h"
-#include "game/memory_clear.h"
-
-typedef struct GraphicsLoadRequest {
-    void *file;
-    int unk4;
-    void *map;
-    int tileOffset;
-    short paletteOffset;
-    unsigned short spriteCount;
-    unsigned short layer : 4;
-    unsigned short useExtendedPalette : 1;
-    unsigned short unk14_5 : 11;
-    unsigned short unk16;
-    unsigned int unk18_0 : 14;
-    unsigned int extendedSlot : 3;
-    unsigned int unk18_17 : 15;
-    int unk1c;
-    int unk20;
-} GraphicsLoadRequest;
 
 extern u16 data_02060934[];
 extern const char data_02069d58[];
@@ -25,10 +10,7 @@ extern const char data_02069d70[];
 extern BOOL Wireless_HasActivity(void);
 extern void Layer_SetScroll(u32 layer, u32 x, u32 y);
 extern void GXS_LoadBGPltt(const void *src, unsigned int offset, unsigned int size);
-extern void GX_LoadBGPltt(void *src, int offset, unsigned int size);
 extern void *func_02006d98(const char *name, int align);
-extern int func_0201bafc(void *dest);
-extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern void func_02006d70(void *arg0);
 
 void func_02028d60(int visible) {
@@ -72,7 +54,7 @@ void func_02028d60(int visible) {
         func_0201bafc(&load);
         load.file = file;
         load.layer = (u16)gCardText.unk5c;
-        load.map = (void *)-1;
+        load.map = -1;
         load.tileOffset = 0x4700;
         load.paletteOffset = 0x1a0;
         GraphicsLoad_Run(&load);
@@ -85,7 +67,7 @@ void func_02028d60(int visible) {
         func_0201bafc(&load);
         load.file = file;
         load.layer = (u16)gCardText.unk5c;
-        load.map = (void *)-1;
+        load.map = -1;
         load.tileOffset = 0x20;
         load.paletteOffset = 0x1c0;
         GraphicsLoad_Run(&load);

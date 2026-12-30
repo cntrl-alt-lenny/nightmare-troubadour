@@ -1,27 +1,8 @@
+#include "game/script_objects.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct ScriptObjectState ScriptObjectState;
-
-typedef struct ScriptVec {
-    int x;
-    int y;
-    int z;
-} ScriptVec;
-
-typedef struct ScriptMotion {
-    ScriptVec from;
-    short slot;
-    char kind;
-    u8 flags;
-} ScriptMotion;
-
-typedef struct ScriptMotionCommand {
-    u32 durationAndMode;
-    u32 xy;
-    u32 z;
-} ScriptMotionCommand;
 
 typedef void (*ScriptMotionFunction)(int time, int duration, ScriptMotion *motion,
     ScriptVec *target, ScriptVec *result);

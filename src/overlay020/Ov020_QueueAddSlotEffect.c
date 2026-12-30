@@ -1,3 +1,5 @@
+#include "game/ov020_effect_steps.h"
+
 typedef unsigned short u16;
 
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);

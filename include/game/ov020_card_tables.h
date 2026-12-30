@@ -3,43 +3,58 @@
 #ifndef GAME_OV020_CARD_TABLES_H_
 #define GAME_OV020_CARD_TABLES_H_
 
-/* The places of one table take functions with different parameters, so none are given here. */
-typedef int CardFunction();
+#include "game/ov020_effect.h"
+
+typedef int CardResolve(Ov020Effect *effect, Ov020Effect *previous);
+typedef int CardFitsSlot(Ov020Effect *effect, int player, int slot);
+typedef int CardCanActivate(Ov020Effect *effect, Ov020Effect *context);
+typedef int CardStart(Ov020Effect *effect, Ov020Effect *previous);
+typedef int CardChoose(Ov020Effect *effect, Ov020Effect *previous);
+typedef int CardAiTest(Ov020Effect *effect, Ov020Effect *previous);
+typedef int AreaActionTest(int player, int card);
+typedef int AreaActionRun(int player, int card);
+typedef void CardListFunction(int player, int card, int filter);
+typedef int CardPlayerAction(int player);
 
 /* What one card does; 0 where it has nothing of its own for that step. */
 typedef struct {
     unsigned int card;
-    CardFunction *resolve;          /* 0x04: carries the effect out */
-    CardFunction *fitsSlot;         /* 0x08: does the effect concern the card in this slot? */
-    CardFunction *canActivate;      /* 0x0c: may it be used now? */
-    CardFunction *start;            /* 0x10: the first step: a question, a cost, a mark */
-    CardFunction *choose;           /* 0x14: the second step, mostly the choice of a target */
+    CardResolve *resolve;           /* 0x04: carries the effect out */
+    CardFitsSlot *fitsSlot;         /* 0x08: does the effect concern the card in this slot? */
+    CardCanActivate *canActivate;   /* 0x0c: may it be used now? */
+    CardStart *start;               /* 0x10: the first step: a question, a cost, a mark */
+    CardChoose *choose;             /* 0x14: the second step, mostly the choice of a target */
 } CardEffect;                       /* 0x18 bytes */
 
 /* The computer's test whether to use a card. */
 typedef struct {
     unsigned int card;
-    CardFunction *function;
+    CardAiTest *function;
 } CardFunctionEntry;                /* 8 bytes */
 
 /* A card that can act from the Extra Deck, the Deck or the Graveyard. */
 typedef struct {
     unsigned int card;
-    char unk04[0x8];
-    CardFunction *run;              /* called with player, card and copy; some ignore the copy */
+    int area;
+    AreaActionTest *test;
+    AreaActionRun *run;
 } AreaAction;                       /* 0x10 bytes */
 
 extern const AreaAction gOv020_AreaActions[];
 
-/* Both list callers pass all three arguments and read the count from gOv020_CardList. */
-typedef void CardListFunction(int player, int card, int arg);
-
 typedef struct {
     unsigned int card;
-    CardListFunction *unk04;
-} CardListEntry;                    /* 8 bytes */
+    CardListFunction *function;
+} CardListEntry;
 
-extern CardListEntry gOv020_CardListHandlers[];
+/* The list dispatchers use the label at the first function, four bytes into the table. */
+typedef struct {
+    CardListFunction *function;
+    unsigned int nextCard;
+} CardListColumn;
+
+extern const CardListEntry gOv020_CardListHandlers[];
+extern const CardListColumn data_ov020_0227e0c8[];
 
 extern const CardFunctionEntry gOv020_AiChainReplyRules[44];
 extern const CardFunctionEntry gOv020_AiEventReplyCards[130];

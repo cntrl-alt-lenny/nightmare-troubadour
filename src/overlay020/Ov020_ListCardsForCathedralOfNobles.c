@@ -7,7 +7,7 @@ extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int valu
 extern int func_0202ab44(int id);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForCathedralOfNobles(int player) {
+void Ov020_ListCardsForCathedralOfNobles(int player, int unusedCard, int unusedFilter) {
     u32 i;
 
     i = 0;

@@ -1,18 +1,12 @@
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 18;
-} UnkCard;
 
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern void Ov020_BeginEventGroup(void);
-extern void Ov020_StartSpecialSummonAskPosition(int player, UnkCard *card, int arg2, u32 arg3);
 extern void Ov020_EndEventGroup(void);
 
-int func_ov020_0220d864(Ov020Effect *effect) {
+int func_ov020_0220d864(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (Ov020_CanSpecialSummon(effect->player) == 0) {
@@ -26,7 +20,7 @@ int func_ov020_0220d864(Ov020Effect *effect) {
         return 0x7f;
     case 0x7f:
         if (gOv020_Chain.resolveValue < 2) {
-            UnkCard card = {0};
+            Ov020CardWord card = {0};
 
             card.id = 0x1422;
             card.player = effect->player;

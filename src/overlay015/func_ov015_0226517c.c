@@ -4,7 +4,7 @@
 extern int func_020192f8(void);
 extern void func_0201345c(int id);
 extern int func_02013834(void);
-extern void func_0202d7fc(int a, int b, int c, int d);
+extern void *func_0202d7fc(int a, int b, int c, int d);
 
 void func_ov015_0226517c(void) {
     int track = data_ov015_0226b4a8.unk494_0 ? 6 : 5;

@@ -1,3 +1,4 @@
+#include "game/library_objects.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -34,17 +35,6 @@ typedef struct {
     Track transT;
 } SrtAnmData;
 
-typedef struct {
-    u32 flags;
-    char pad4[0x14];
-    int scaleS;
-    int scaleT;
-    u16 rotSin;
-    u16 rotCos;
-    int transS;
-    int transT;
-} MaterialResult;
-
 extern int func_0203d09c(void *resource, u32 info, u32 offset, u32 frame);
 extern u32 func_0203cf90(void *resource, u32 info, u32 offset, u32 frame);
 
@@ -53,7 +43,7 @@ static inline void *GetDictData(Dictionary *dict, u32 index) {
     return entry->data + entry->sizeUnit * index;
 }
 
-void func_0203ce90(void *resource, u16 index, int frame, MaterialResult *result) {
+void func_0203ce90(void *resource, u16 index, int frame, G3dMatResult *result) {
     SrtAnmData *anm = GetDictData(&((AnmResource *)resource)->dict, index);
     u32 flags = result->flags;
     int s;

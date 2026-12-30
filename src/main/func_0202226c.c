@@ -1,36 +1,8 @@
+#include "game/script_objects.h"
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
 
-typedef struct Object3d Object3d;
-
-typedef struct {
-    void *file;
-    void *animationFiles[2];
-    char pad0c[0x14];
-    Object3d *object;
-    u16 unk24;
-    u16 borrowed : 1;
-    u16 unk26_1 : 15;
-} ScriptModelResources;
-
-typedef struct {
-    char pad0[0xc];
-    s16 slot;
-    u8 unke;
-    u8 active : 1;
-    u8 unkf_1 : 7;
-} ScriptMotion;
-
-typedef struct {
-    char pad0[0x90];
-    ScriptModelResources resources;
-    char padb8[0x48];
-    ScriptMotion motions[6];
-    char pad160[6];
-    u16 active : 1;
-    u16 unk166_1 : 15;
-} ScriptModel;
 
 extern int func_0200aa7c(Object3d *object);
 extern void func_02006d70(void *arg0);

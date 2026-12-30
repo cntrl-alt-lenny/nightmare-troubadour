@@ -1,3 +1,4 @@
+#include "game/wireless_library.h"
 #include <nitro/wm_state.h>
 
 #include "game/wireless.h"
@@ -11,34 +12,13 @@ typedef int BOOL;
 #define TRUE 1
 #define ALIGNED(n) __attribute__((aligned(n)))
 
-enum {
-    WM_ERRCODE_SUCCESS,
-    WM_ERRCODE_FAILED,
-    WM_ERRCODE_OPERATING,
-    WM_ERRCODE_ILLEGAL_STATE,
-    WM_ERRCODE_FIFO_ERROR = 8,
-    WM_ERRCODE_TIMEOUT,
-    WM_ERRCODE_NO_ENTRY = 11,
-    WM_ERRCODE_OVER_MAX_ENTRY,
-    WM_ERRCODE_INVALID_POLLBITMAP,
-    WM_ERRCODE_SEND_FAILED = 15,
-    WH_ERRCODE_DISCONNECTED = 20,
-    WH_ERRCODE_PARENT_NOT_FOUND,
-    WH_ERRCODE_NO_RADIO,
-    ERROR_COUNT
-};
+enum { WH_ERRCODE_NO_RADIO = 22 };
 
 #define CHANNELS_RADIO_OFF 0x8000
-
-typedef struct {
-    WmScanParameter request;
-    u8 tail[0x20 - sizeof(WmScanParameter)];
-} ScanParam;
 
 #include "game/wm_parent_info.h"
 
 extern void OS_HaltForever(void);
-extern int WM_StartScan(WmCallback callback, struct WmScanParameter *msg);
 
 extern u16 gWhWantedChannel;
 extern int gWhState;

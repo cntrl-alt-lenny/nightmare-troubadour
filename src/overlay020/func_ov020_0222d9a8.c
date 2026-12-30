@@ -1,3 +1,5 @@
+#include "game/ov020_events.h"
+#include "game/ov020_display_commands.h"
 #include "game/ov020_slot_stats.h"
 #include "game/ov020_slot_effects.h"
 #include "game/ov020_duel.h"
@@ -5,18 +7,16 @@
 #include "game/ov020_player_fields.h"
 #include "game/ov020_turn_view.h"
 
-#define PLAYER_BIT(player) (((player) << 31) & 0x80000000)
+#define PLAYER_BIT(player) (((unsigned int)(player) << 31) & 0x80000000)
 
 extern void func_ov020_02220e5c(int event, u32 details);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);
 extern void func_ov020_021ddc08(int player, u16 a, int b);
 extern void func_ov020_021d5df0(int a, int b, int c, int d, int unused);
-extern void Ov020_QueueShowCardEffect(int player, int cardId);
 extern int Ov020_DestroySlotBySourceId(int player, int slot, int opposing, int sourceCardId);
 extern u32 Ov020_FindCard(u32 copy);
 extern void Ov020_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer, int slot, int faceUp, int battlePosition);
 extern void Ov020_QueueLinkSlots(int player, u16 source, u16 target, int kind);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern int Card_IsMonster(int id);
 extern unsigned int Ov020_DestroySlotsBySourceCardId(int player, int sourceCardId, int mask);
 

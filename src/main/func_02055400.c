@@ -2,7 +2,8 @@ extern int (*data_021b632c)(void);
 extern void CTRDG_TerminateForPulledOut(void);
 extern void OS_HaltForever(void);
 
-void func_02055400(int tag, unsigned int data) {
+void func_02055400(int tag, void *payload, int error) {
+    unsigned int data = (unsigned int)payload;
     int terminate;
 
     if ((data & 0x3f) == 0x11) {

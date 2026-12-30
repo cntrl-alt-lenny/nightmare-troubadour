@@ -13,7 +13,7 @@ int func_ov020_021bb1f8(void) {
         } else {
             remoteTurn = 0;
         }
-        if (remoteTurn + data_ov020_0227ff30.unk300_20 > 0) {
+        if (remoteTurn + data_ov020_0227ff30.reply.balance > 0) {
             return 1;
         }
     }

@@ -4,7 +4,7 @@
 extern int Ov020_SendSlotsToGrave(Ov020Effect *effect, int mask);
 extern void func_ov020_021d4cfc(int player, int handIndex);
 
-int Ov020_StartReversalQuiz(Ov020Effect *effect) {
+int Ov020_StartReversalQuiz(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.startState) {
     case 0:
         Ov020_SendSlotsToGrave(effect, 0xffff << (effect->player << 4));

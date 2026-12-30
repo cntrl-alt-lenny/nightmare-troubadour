@@ -1,12 +1,6 @@
 #include "game/background_load.h"
-#include "game/memory_clear.h"
-
-typedef struct {
-    char pad0[0xb0];
-    int unkb0;
-    char padb4[4];
-    int unkb8;
-} UnkStruct;
+#include <nitro/mi.h>
+#include "game/ov005_shared.h"
 
 extern const char *data_ov005_021c0184[];
 extern char data_ov005_021c0790[];
@@ -15,7 +9,7 @@ extern void *func_02006d98(const char *path, int mode);
 extern void func_02006d70(void *arg0);
 extern void *G2S_GetBG3CharPtr(void);
 
-int func_ov005_021be334(UnkStruct *self, int type) {
+int func_ov005_021be334(Ov005_021c0a94 *self, int type) {
     self->unkb8 = type;
     if (type != 0) {
         char path[32];

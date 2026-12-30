@@ -1,7 +1,7 @@
+#include "game/ov020_events.h"
+#include "game/ov020_slot_stats.h"
 #include "game/ov020_player.h"
 
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 extern void func_ov020_021d3e0c(int player, int slot, int amount);
 

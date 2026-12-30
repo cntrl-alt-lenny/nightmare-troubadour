@@ -3,7 +3,7 @@
 
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForDeckSummonByExactId(int player, int id) {
+void Ov020_ListCardsForDeckSummonByExactId(int player, int id, int unusedFilter) {
     u32 i = 0;
 
     if (gOv020_Duel_DeckCount[player & 1].value > i) {

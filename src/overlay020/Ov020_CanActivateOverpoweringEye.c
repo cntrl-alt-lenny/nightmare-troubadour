@@ -3,7 +3,7 @@
 #include "game/card_ids.h"
 #include "game/ov020_field_counts.h"
 
-int Ov020_CanActivateOverpoweringEye(Ov020Effect *effect) {
+int Ov020_CanActivateOverpoweringEye(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (TURN.phase != MAIN_PHASE_1) {
         return 0;
     }

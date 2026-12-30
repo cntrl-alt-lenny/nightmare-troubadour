@@ -2,8 +2,6 @@
 #include "game/ov015_shared.h"
 #include "game/scene2d.h"
 
-#define REG_BG1OFS (*(volatile u32 *)0x04000014)
-
 typedef struct {
     u8 x;
     u8 y;

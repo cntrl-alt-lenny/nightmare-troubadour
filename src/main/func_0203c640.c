@@ -22,19 +22,13 @@ typedef struct {
     u8 data[4];
 } NodeData;
 
-typedef struct {
-    u32 flags;
-    char pad4[0x24];
-    int unk28[9];
-} JointResult;
-
 extern u8 data_02063470[][4];
 extern u8 data_02063471[][4];
 extern u8 data_02063472[][4];
 extern u8 data_02063473[][4];
 extern void MI_Zero36B(void *dest);
 
-void func_0203c640(JointResult *result) {
+void func_0203c640(G3dJointResult *result) {
     int a;
     int b;
     u32 pivot;
@@ -51,30 +45,30 @@ void func_0203c640(JointResult *result) {
             a = ((s16 *)data)[0];
             b = ((s16 *)data)[1];
             pivot = (node->flags & 0xf0) >> 4;
-            MI_Zero36B(result->unk28);
-            result->unk28[pivot] = (node->flags & 0x100) ? -0x1000 : 0x1000;
-            result->unk28[data_02063470[pivot][0]] = a;
-            result->unk28[data_02063471[pivot][0]] = b;
+            MI_Zero36B(result->rotation);
+            result->rotation[pivot] = (node->flags & 0x100) ? -0x1000 : 0x1000;
+            result->rotation[data_02063470[pivot][0]] = a;
+            result->rotation[data_02063471[pivot][0]] = b;
             if (node->flags & 0x200) {
                 b = -b;
             }
-            result->unk28[data_02063472[pivot][0]] = b;
+            result->rotation[data_02063472[pivot][0]] = b;
             if (node->flags & 0x400) {
                 a = -a;
             }
-            result->unk28[data_02063473[pivot][0]] = a;
+            result->rotation[data_02063473[pivot][0]] = a;
         } else {
             s16 *m = (s16 *)data;
 
-            result->unk28[0] = node->unk2;
-            result->unk28[1] = m[0];
-            result->unk28[2] = m[1];
-            result->unk28[3] = m[2];
-            result->unk28[4] = m[3];
-            result->unk28[5] = m[4];
-            result->unk28[6] = m[5];
-            result->unk28[7] = m[6];
-            result->unk28[8] = m[7];
+            result->rotation[0] = node->unk2;
+            result->rotation[1] = m[0];
+            result->rotation[2] = m[1];
+            result->rotation[3] = m[2];
+            result->rotation[4] = m[3];
+            result->rotation[5] = m[4];
+            result->rotation[6] = m[5];
+            result->rotation[7] = m[6];
+            result->rotation[8] = m[7];
         }
     } else {
         result->flags |= 2;

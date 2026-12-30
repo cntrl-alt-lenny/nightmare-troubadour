@@ -50,11 +50,11 @@ void NNSi_G3dFuncSbc_ENVMAP(G3dRenderState *state) {
             height = state->matResult->height;
             width = state->matResult->width;
             scale[0] = width << 15;
-            scale[1] = -height << 15;
+            scale[1] = (0u - height) << 15;
             scale[2] = 0x10000;
             NNS_G3dGeBufferOP_N(0x1b, scale, 3);
             texCoord = (unsigned short)(short)(width << 3) |
-                ((unsigned short)(short)(height << 3) << 16);
+                ((unsigned int)(unsigned short)(short)(height << 3) << 16);
             NNS_G3dGeBufferOP_N(0x22, &texCoord, 1);
         }
         if (timing == 2) {

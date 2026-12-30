@@ -3,7 +3,7 @@
 
 extern void Ov020_QueueSetPlayerFlag(int player, int bit, int enabled);
 
-int Ov020_ResolveSoulExchange(Ov020Effect *effect) {
+int Ov020_ResolveSoulExchange(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     Ov020_QueueSetPlayerFlag(effect->player, 0x12, 1);
     if (effect->effectNegated) {
         return 0;

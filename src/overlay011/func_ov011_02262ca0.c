@@ -1,8 +1,5 @@
 #include "game/ov011_shared.h"
-
-/* Its own source declares no parameters, but it hands r0 and r1 on to
-   func_ov000_021ba2b4(Ov000Object *, unsigned int). */
-extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
+#include "game/ov000_shared.h"
 
 void func_ov011_02262ca0(void) {
     int i;

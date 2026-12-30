@@ -1,18 +1,10 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_effect.h"
 
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Unk_Card;
-
-extern Unk_Card *Ov020_GetCardWord(int player, int loc, int idx);
 extern int func_ov020_021ef4f0(Ov020Effect *effect);
 
 int func_ov020_021bfc48(int player, int slot, int index) {
-    Unk_Card *card;
+    Ov020CardWord *card;
     Ov020Effect effect;
     int *words;
 

@@ -1,9 +1,9 @@
+#include "game/ov020_prompt.h"
+#include "game/ov020_chain.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_types.h"
 
 extern int func_ov020_0224e4dc(Ov020Effect *effect, Ov020Effect *previous, int card);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0222c53c(int value);
 extern int Ov020_ChoosePlayerFieldTarget(Ov020Effect *effect, Ov020Effect *previous);
 
 int Ov020_ChooseFieldTargetAndSaveId(Ov020Effect *effect, Ov020Effect *previous) {
@@ -18,7 +18,7 @@ int Ov020_ChooseFieldTargetAndSaveId(Ov020Effect *effect, Ov020Effect *previous)
         effect->choiceCount = effect->targetCount;
         if (Ov020_CountFittingSlots(effect) > 1) {
             Ov020_ShowPrompt(effect->player, 0x10f);
-            func_ov020_0222c53c((int)Ov020_EffectFitsSlot);
+            func_ov020_0222c53c(Ov020_EffectFitsSlot);
             gOv020_Chain.choiceState++;
         } else {
             for (side = 0; side < 2; side++) {

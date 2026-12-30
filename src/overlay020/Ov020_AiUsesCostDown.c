@@ -13,7 +13,7 @@ extern int func_ov020_021c6078(int player, int copy);
 extern int Ov020_AiFindPreferredTribute(int player, int forSummon);
 extern int func_ov020_02254040(void);
 
-int Ov020_AiUsesCostDown(Ov020Effect *effect) {
+int Ov020_AiUsesCostDown(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int excluded;
     int i;
     int id;

@@ -1,3 +1,4 @@
+#include "game/ov020_summon.h"
 #include "game/ov020_slot_stats.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
@@ -8,9 +9,8 @@ extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
 extern u32 Ov020_FindCard(u32 copy);
 extern int Ov020_CanSpecialSummonFromGrave(int player, int fromPlayer, int idx);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 
-int Ov020_ResolveMonsterReborn(Ov020Effect *effect) {
+int Ov020_ResolveMonsterReborn(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }

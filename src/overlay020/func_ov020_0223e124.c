@@ -1,3 +1,4 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_turn_view.h"
@@ -5,7 +6,6 @@
 extern int Ov020_CountActiveCards(int id);
 extern int func_ov020_021c346c(int player, int cardId, int exceptPosition);
 extern int Ov020_CheckEffectActivation(Ov020Effect *effect, Ov020Effect *other);
-extern int Ov020_AskYesNo(int text);
 extern int func_ov020_0223f928(void);
 
 int func_ov020_0223e124(void) {

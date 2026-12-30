@@ -5,7 +5,7 @@
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);
 extern void Ov020_QueueSwapSlots(int player, u16 first, u16 second);
 
-int Ov020_ResolveSwapControlWithTarget(Ov020Effect *effect) {
+int Ov020_ResolveSwapControlWithTarget(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int target;
 
     if (effect->effectNegated) {

@@ -1,20 +1,12 @@
+#include "game/ov020_effects.h"
 #include "game/ov020_player.h"
 
-typedef struct Ov020Node {
-    u16 unk0;
-    u16 unk2_0 : 4;
-    u16 unk2_4 : 4;
-    u16 unk2_8 : 8;
-    u16 unk4;
-    u16 unk6;
-} Ov020Node;
-
 int func_ov020_021bbe8c(Ov020Node *node, int a) {
-    int source = node->unk0;
+    int source = node->source;
     int player = (u8)source;
     int slot = (u8)((u16)source >> 8);
 
-    switch (node->unk2_0) {
+    switch (node->kind) {
     case 10:
     case 11:
     case 12:

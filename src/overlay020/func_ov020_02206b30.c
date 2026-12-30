@@ -1,11 +1,12 @@
+#include "game/ov020_prompt.h"
+#include "game/ov020_card_word.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 
-extern void Ov020_ShowPrompt(int player, int text);
 extern int func_ov020_021d46c0(int player, Ov020CardWord *card);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int func_ov020_02206b30(Ov020Effect *effect) {
+int func_ov020_02206b30(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player = effect->player ^ effect->swapPlayer;
 
     switch (gOv020_Chain.resolveResult) {

@@ -6,7 +6,7 @@ extern int func_ov020_021c0274(int player, int slot);
 extern int Ov020_GetSlotAttack(int player, int slot);
 extern int Ov020_CountInDeck(int player, int cardId);
 
-int Ov020_AiRepliesWithChainDestruction(Ov020Effect *effect) {
+int Ov020_AiRepliesWithChainDestruction(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     u32 i;
 
     for (i = 0; i < gOv020_Chain.eventCount; i++) {

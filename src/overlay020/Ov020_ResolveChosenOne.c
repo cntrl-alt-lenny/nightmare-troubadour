@@ -1,24 +1,24 @@
+#include "game/ov020_field_selection.h"
+#include "game/ov020_prompt.h"
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-extern int Ov020_CanActivateSummonOneWithTwoNonMonsters(Ov020Effect *effect, void *context);
-extern void Ov020_ShowPrompt(int player, int text);
+extern int Ov020_CanActivateSummonOneWithTwoNonMonsters(Ov020Effect *effect, Ov020Effect *context);
 extern int func_ov020_0220e444(int player, int slot, int index);
-extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
 extern void Ov020_QueueShowTargetCopy(int player, int area, int value);
 extern void Ov020_FormatDialogNumber(char *destination, const char *format, int value);
 extern void func_ov020_0222c570(int (*filter)(int player, int slot, int index));
-extern void func_ov020_02238c94(int player, int id, u16 *choices, int count);
+extern void func_ov020_02238c94(int player, int effectId, const u16 *cards, int count);
 extern int Ov020_GetRawCardIdAt(int player, int slot, int index);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
 extern void func_ov020_021d4d9c(int player, Ov020CardWord *card, int a);
 extern int Card_IsMonster(int id);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 
-int Ov020_ResolveChosenOne(Ov020Effect *effect, void *context) {
+int Ov020_ResolveChosenOne(Ov020Effect *effect, Ov020Effect *context) {
     int i;
     int index;
     u16 swap;
@@ -51,7 +51,7 @@ int Ov020_ResolveChosenOne(Ov020Effect *effect, void *context) {
 
         /* the format is a text number here, not an address */
         Ov020_FormatDialogNumber(text, (const char *)0x4b, 2);
-        Ov020_ShowPrompt(effect->player, (int)text);
+        Ov020_ShowPrompt(effect->player, Ov020_TextMessage(text));
         func_ov020_0222c5a4(func_ov020_0220e444);
         return 0x7d;
     }
@@ -104,7 +104,7 @@ int Ov020_ResolveChosenOne(Ov020Effect *effect, void *context) {
         Ov020_FormatText(text, 0x108,
                 Card_GetName(Ov020_GetRawCardIdAt(effect->player, 0xb,
                         effect->targets[gOv020_Chain.resolveValue])));
-        Ov020_ShowPrompt(effect->player, (int)text);
+        Ov020_ShowPrompt(effect->player, Ov020_TextMessage(text));
         return 0x77;
     }
     case 0x77:

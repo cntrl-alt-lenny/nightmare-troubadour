@@ -4,7 +4,7 @@
 extern int Ov020_GetSlotAttack(int player, int slot);
 extern int Ov020_GetSlotDefense(int player, int slot);
 
-int Ov020_AiRepliesWithTwoProngedAttack(Ov020Effect *effect) {
+int Ov020_AiRepliesWithTwoProngedAttack(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int highest = 0;
     int i;
 

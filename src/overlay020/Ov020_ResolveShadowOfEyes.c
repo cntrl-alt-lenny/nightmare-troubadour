@@ -4,7 +4,7 @@
 extern int Ov020_TryChangePosition(Ov020Effect *effect, int player, int slot, int toggleFace,
         int minFlipKind);
 
-int Ov020_ResolveShadowOfEyes(Ov020Effect *effect) {
+int Ov020_ResolveShadowOfEyes(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }

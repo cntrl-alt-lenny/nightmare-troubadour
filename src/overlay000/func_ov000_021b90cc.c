@@ -1,11 +1,12 @@
 #include <nnsys/fnd_heap.h>
 #include "game/main_shared.h"
 #include "game/ov000_object.h"
+#include "game/library_objects.h"
 
 extern int (*gGfdFreeTexVramFunc)(u32 key);
 extern int (*gGfdFreePlttVram)(u32 key);
-extern void func_02037008(void *tex, u32 *texKey, u32 *tex4x4Key);
-extern u32 func_02036f68(void *tex);
+extern void func_02037008(G3dTex *tex, u32 *texKey, u32 *tex4x4Key);
+extern u32 func_02036f68(G3dTex *tex);
 extern void func_02007320(void *p);
 
 static inline void FreeBlock(void *block) {
@@ -13,7 +14,8 @@ static inline void FreeBlock(void *block) {
     NNS_FndFreeToExpHeap(data_02096f64.unk2c, block);
 }
 
-int func_ov000_021b90cc(Ov000Texture *texture) {
+int func_ov000_021b90cc(void *context) {
+    Ov000Texture *texture = context;
     u32 texKey;
     u32 tex4x4Key;
     u32 plttKey;

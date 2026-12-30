@@ -30,7 +30,7 @@ extern void *NNS_FndGetPrevListObject(FndList *list, void *object);
 extern void NNS_FndInsertListObject(FndList *list, void *before, void *object);
 extern void NNS_FndPrependListObject(FndList *list, void *object);
 extern void NNSi_FndFinalizeHeap(void *heap);
-extern void NNSi_FndInitHeapHead(FndHeapHead *heap, int tag, void *start, void *end,
+extern void NNSi_FndInitHeapHead(FndHeapHead *heap, unsigned int tag, void *start, void *end,
     unsigned short flags);
 extern FndMBlock *RemoveMBlock(FndMBlockList *list, FndMBlock *block);
 extern void SetFirstObject(FndList *list, void *object);

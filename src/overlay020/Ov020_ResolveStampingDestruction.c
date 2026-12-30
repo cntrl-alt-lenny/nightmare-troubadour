@@ -5,7 +5,7 @@ extern int Ov020_TryDestroySlot(Ov020Effect *effect, int player, int slot);
 extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
 extern void Ov020_EndEventGroup(void);
 
-int Ov020_ResolveStampingDestruction(Ov020Effect *effect) {
+int Ov020_ResolveStampingDestruction(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int location;
 
     if (Ov020_IsTargetStillThere(effect, 0, &location) != 0) {

@@ -3,7 +3,7 @@
 extern int func_ov020_0224d9cc(int player);
 extern int Ov020_AiCompareBoards(int player);
 
-int func_ov020_02254328(Ov020Effect *effect) {
+int func_ov020_02254328(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (func_ov020_0224d9cc(effect->player) != 0) {
         return 1;
     }

@@ -1,22 +1,15 @@
 #include "game/background_load.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
+#include <nitro/g2.h>
+#include "game/scene2d.h"
 
 typedef unsigned int u32;
 typedef volatile unsigned short vu16;
 typedef volatile unsigned int vu32;
 
-#define REG_DISPCNT (*(vu32 *)0x4000000)
-#define REG_BG2CNT (*(vu16 *)0x400000c)
-#define REG_BG2OFS (*(vu32 *)0x4000018)
-#define REG_DB_DISPCNT (*(vu32 *)0x4001000)
-#define REG_DB_BG2CNT (*(vu16 *)0x400100c)
-#define REG_DB_BG2OFS (*(vu32 *)0x4001018)
-
 extern const char data_ov021_02262140[];
 extern void *G2_GetBG2CharPtr(void);
-extern void *G2_GetBG2ScrPtr(void);
 extern void *G2S_GetBG2CharPtr(void);
-extern void *G2S_GetBG2ScrPtr(void);
 extern void *func_02006d98(const char *name, int align);
 extern void func_02006d70(void *arg0);
 extern int func_0202e214(u32 id, int frames);

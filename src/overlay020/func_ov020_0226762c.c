@@ -1,4 +1,4 @@
-struct SoundEntry;
+#include "game/scene2d.h"
 
 typedef struct {
     char pad0[0x5d0];
@@ -7,8 +7,6 @@ typedef struct {
     int unk5e0;
     int unk5e4;
 } BoardView;
-
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 void func_ov020_0226762c(BoardView *board, int target, int targetSlot) {
     board->unk5d0 = 4;

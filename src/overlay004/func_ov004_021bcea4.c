@@ -1,15 +1,12 @@
 #include "game/ov004_shared.h"
+#include "game/scene2d.h"
 
 struct SoundEntry;
 
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_020202fc(int index, int value);
-extern int func_ov004_021bccfc(Ov004_021bb7d0 *self);
-extern int func_ov004_021bc80c(Ov004_021bb7d0 *self);
 extern int func_ov004_021bbe64(Ov004_021bb7d0 *self);
 extern int func_ov004_021bc284(Ov004_021bb7d0 *self);
 extern int func_ov004_021bc0e0(Ov004_021bb7d0 *self);
-extern int func_ov004_021bba14(Ov004_021bb7d0 *self);
 extern int func_ov004_021bbf90(Ov004_021bb7d0 *self);
 
 int func_ov004_021bcea4(Ov004_021bb7d0 *self) {

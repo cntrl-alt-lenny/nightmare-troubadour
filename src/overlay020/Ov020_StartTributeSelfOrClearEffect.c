@@ -4,7 +4,7 @@
 #include "game/ov020_queue.h"
 #include "game/ov020_start_effect.h"
 
-int Ov020_StartTributeSelfOrClearEffect(Ov020Effect *effect) {
+int Ov020_StartTributeSelfOrClearEffect(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->category != OFF_FIELD_TRIGGER) {
         Ov020_TributeOwnSlot(effect->player, effect->slot);
     } else {

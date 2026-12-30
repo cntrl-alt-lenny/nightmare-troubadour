@@ -1,7 +1,7 @@
 #include "game/ov020_effect_steps.h"
 #include "game/ov020_resolve.h"
 
-int Ov020_ResolveApplyKindThreeToTarget(Ov020Effect *effect) {
+int Ov020_ResolveApplyKindThreeToTarget(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int target;
     int player, slot;
 

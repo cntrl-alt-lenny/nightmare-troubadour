@@ -1,20 +1,6 @@
+#include "game/sound_entry.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct SoundEntry {
-    char pad0[0x34];
-    u32 unk34;
-    char pad38[0x14];
-    u16 unk4c;
-    signed char unk4e;
-    char pad4f[2];
-    signed char unk51;
-    signed char unk52;
-    signed char unk53;
-    char pad54[4];
-} SoundEntry;
-
-extern SoundEntry data_021ab8f4[26];
 
 void func_0202dcc4(SoundEntry *p, int clear) {
     SoundEntry *entry;
@@ -55,12 +41,12 @@ void func_0202dcc4(SoundEntry *p, int clear) {
     } while (i < end);
     p->unk53 = count;
     old2 = p->unk52;
-    id = p->unk34;
+    id = p->id;
     entry2 = data_021ab8f4;
     if (old2 < 0) old2 = 0xff;
     j = count2 = 0;
     for (; j < 26; j++, entry2++) {
-        if (entry2->unk4e >= 0 && entry2->unk34 == id) {
+        if (entry2->unk4e >= 0 && entry2->id == id) {
             count2++;
             if (entry2->unk52 >= old2) --entry2->unk52;
         }

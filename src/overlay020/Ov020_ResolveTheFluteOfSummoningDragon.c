@@ -1,3 +1,6 @@
+#include "game/ov020_field_selection.h"
+#include "game/ov020_prompt.h"
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
@@ -8,10 +11,6 @@ extern void Ov020_BeginEventGroup(void);
 extern int Ov020_CanActivateTheFluteOfSummoningDragon(Ov020Effect *effect, Ov020Effect *context);
 extern int func_ov020_022036a8(int player, int slot, int index);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern void Ov020_ShowPrompt(int player, int text);
-extern int Ov020_AskYesNo(int text);
-extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 extern void Ov020_EndEventGroup(void);
 
 int Ov020_ResolveTheFluteOfSummoningDragon(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
@@ -45,7 +44,7 @@ int Ov020_ResolveTheFluteOfSummoningDragon(Ov020Effect *effect, Ov020Effect *unu
             } else if (gOv020_Chain.resolveValue == 0) {
                 /* a message number is accepted in place of the replacement text */
                 Ov020_FormatText(text, 0x24, (const char *)0x1f5);
-                Ov020_ShowPrompt(effect->player, (int)text);
+                Ov020_ShowPrompt(effect->player, Ov020_TextMessage(text));
                 data_ov020_0228204c.dialogResult = 1;
             } else {
                 Ov020_AskYesNo(0x23);

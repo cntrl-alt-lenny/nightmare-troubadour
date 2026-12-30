@@ -1,10 +1,5 @@
+#include "game/ov020_banner.h"
 #include "game/background_load.h"
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-} Ov020Banner;
 
 extern const char data_ov020_0227ee74[];
 extern void *func_02006d98(const char *path, int mode);
@@ -14,9 +9,9 @@ void func_ov020_022656a4(Ov020Banner *banner) {
     GraphicsLoadRequest load;
     void *file;
 
-    banner->unk0 = 0;
-    banner->unk4 = 0;
-    banner->unk8 = 0;
+    banner->mode = 0;
+    banner->index = 0;
+    banner->step = 0;
     file = func_02006d98(data_ov020_0227ee74, 4);
     func_0201bafc(&load);
     load.file = file;

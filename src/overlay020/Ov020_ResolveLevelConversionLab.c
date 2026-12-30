@@ -1,3 +1,6 @@
+#include "game/ov020_slot_effects.h"
+#include "game/ov020_field_selection.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_ai_filter.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
@@ -6,13 +9,9 @@
 #include "game/ov020_turn_view.h"
 
 extern int Ov020_RunCanActivateTest(Ov020Effect *effect, Ov020Effect *context);
-extern void func_ov020_0224dcf4(int player, int cardId, Ov020AiFilter filter);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0222c5a4(Ov020AiFilter filter);
 extern void Ov020_QueueShowHandCard(int player, int copy);
 extern void Ov020_RequestDieRoll(int player, int effectId);
 extern void func_ov020_021d4d9c(int player, Ov020CardWord *card, int a);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern int func_ov020_021fbca4(int player, int area, int filter);
 
 int Ov020_ResolveLevelConversionLab(Ov020Effect *effect, Ov020Effect *previous) {

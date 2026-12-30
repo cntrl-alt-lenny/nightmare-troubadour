@@ -1,3 +1,7 @@
+#include "game/ov020_field_selection.h"
+#include "game/ov020_prompt.h"
+#include "game/ov020_summon.h"
+#include "game/ov020_chain.h"
 #include "game/ov020_ai_filter.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
@@ -5,29 +9,15 @@
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020EffectView;
-
-typedef int (*Ov020SlotTest)(Ov020EffectView *effect, int player, int slot);
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountListableCards(int player, int card, int filter);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0222c508(Ov020SlotTest test);
 extern int Ov020_TributeOwnSlot(int player, int slot);
-extern void func_ov020_0224dcf4(int player, int cardId, Ov020AiFilter filter);
-extern void func_ov020_0222c5a4(Ov020AiFilter filter);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int faceUp, u32 sourceAndFlags);
-extern int Ov020_CountSlotsWhere(Ov020EffectView *effect, Ov020SlotTest test);
-extern int Ov020_AskYesNo(int text);
 extern int Ov020_DestroySlot(Ov020Effect *effect, int player, int slot);
-extern int Ov020_FitsSlotMagicalDimension(Ov020EffectView *effect, int player, int slot);
+extern int Ov020_FitsSlotDimensionMagic(Ov020Effect *effect, int player, int slot);
 extern int func_ov020_021fbca4(int player, int area, int filter);
-extern int Ov020_FitsSlotDestroyAllMonsters(Ov020EffectView *effect, int player, int slot);
+extern int Ov020_FitsSlotDestroyAllMonsters(Ov020Effect *effect, int player, int slot);
 
-int Ov020_ResolveMagicalDimension(Ov020EffectView *effect) {
+int Ov020_ResolveDimensionMagic(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     u32 i;
     u32 count;
 
@@ -36,7 +26,7 @@ int Ov020_ResolveMagicalDimension(Ov020EffectView *effect) {
         if (Ov020_CanSpecialSummon(effect->player) == 0) {
             return 0;
         }
-        if (Ov020_CountFittingSlots((Ov020Effect *)effect) == 0) {
+        if (Ov020_CountFittingSlots(effect) == 0) {
             return 0;
         }
         count = gOv020_HandCounts[effect->player & 1].value;
@@ -49,7 +39,7 @@ int Ov020_ResolveMagicalDimension(Ov020EffectView *effect) {
         return 0;
     case 0x7f:
         Ov020_ShowPrompt(effect->player, 0x12);
-        func_ov020_0222c508(Ov020_FitsSlotMagicalDimension);
+        func_ov020_0222c508(Ov020_FitsSlotDimensionMagic);
         return 0x7e;
     case 0x7e:
         if (Ov020_IsTargetPicked() == 0) {
@@ -93,7 +83,7 @@ int Ov020_ResolveMagicalDimension(Ov020EffectView *effect) {
         if (Ov020_IsTargetPicked() == 0) {
             return 0x7a;
         }
-        Ov020_DestroySlot((Ov020Effect *)effect, data_ov020_0228204c.selectedPlayer, data_ov020_0228204c.selectedArea + data_ov020_0228204c.selectedIndex);
+        Ov020_DestroySlot(effect, data_ov020_0228204c.selectedPlayer, data_ov020_0228204c.selectedArea + data_ov020_0228204c.selectedIndex);
         return 0;
     }
     return 0;

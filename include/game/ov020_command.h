@@ -13,12 +13,15 @@ typedef struct {
     u16 : 2;
 } Ov020MoveLocation;
 
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
+typedef union {
+    u16 raw;
+    struct {
+        u16 player : 1;
+        u16 area : 5;
+        u16 index : 8;
+        u16 faceUp : 1;
+        u16 battlePosition : 1;
+    };
 } Ov020CardLocation;
 
 /* P holds the command number and the player in bit 15. A, B and C depend on the handler. */

@@ -1,5 +1,5 @@
+#include <nitro/mi.h>
 #include "game/library_objects.h"
-#include "game/memory_clear.h"
 
 typedef long long s64;
 

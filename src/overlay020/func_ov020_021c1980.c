@@ -1,38 +1,10 @@
+#include "game/ov020_player_fields.h"
+#include "game/ov020_duel.h"
+#include "game/ov020_duel_info.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_player.h"
 #include "game/ov020_core.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u32 id : 13;
-    u32 copyLow : 1;
-    u32 unk0_14 : 8;
-    u32 copyHigh : 7;
-    u32 unk0_29 : 3;
-    u8 pad4[0xc];
-    u16 unk10;
-    u8 pad12[2];
-    u32 unk14;
-} Unk_021ca8b8;
-
-typedef struct {
-    int unk0;
-    int unk4;
-} Ov020DuelInfo;
-
-typedef struct {
-    u32 unk0;
-    u8 pad4[0x7c8];
-} Unk_Player;
-
-typedef struct {
-    int unk0;
-    u8 pad4[0x7c8];
-} UnkPlayer;
-
-extern Ov020DuelInfo gOv020_DuelInfo;
-extern Unk_Player gOv020_Duel_DeckCount[];
-extern UnkPlayer gOv020_Duel[];
 
 extern int Ov020_IsSlotProhibited(int player, int slot);
 extern int func_ov020_021c4294(int player, int cardId, int limit);
@@ -61,15 +33,15 @@ int func_ov020_021c1980(int player, int slot, int declaring) {
     int cost;
     int flags;
 
-    cardId = ((Unk_021ca8b8 *)Ov020_GetSlot(player, slot))->id;
+    cardId = (Ov020_GetSlot(player, slot))->card.id;
     flags = func_ov020_021c0448(player, slot);
-    unkFlag = ((((Unk_021ca8b8 *)Ov020_GetSlot(player, slot))->unk14 >> 5) & 1) == 0;
+    unkFlag = (((Ov020_GetSlot(player, slot))->flags >> 5) & 1) == 0;
 
-    if ((((Unk_021ca8b8 *)Ov020_GetSlot(player, slot))->unk14 >> 23) & 1) {
+    if (((Ov020_GetSlot(player, slot))->flags >> 23) & 1) {
         goto refuse;
     }
     if (Ov020_IsSlotProhibited(player, slot) != 0) {
-        if (player == gOv020_DuelInfo.unk4) {
+        if (player == gOv020_DuelInfo.localPlayer) {
             data_ov020_0228204c.actionBlockReason = 0x10;
         }
         return 0;
@@ -97,10 +69,10 @@ int func_ov020_021c1980(int player, int slot, int declaring) {
         goto refuse;
     }
     if (func_ov020_021c44b4(0x14a1, player, slot) != 0) {
-        if ((((Unk_021ca8b8 *)Ov020_GetSlot(player, slot))->unk14 >> 16) & 1) {
+        if (((Ov020_GetSlot(player, slot))->flags >> 16) & 1) {
             goto refuse;
         }
-        if ((((Unk_021ca8b8 *)Ov020_GetSlot(player, slot))->unk14 >> 17) & 1) {
+        if (((Ov020_GetSlot(player, slot))->flags >> 17) & 1) {
             goto refuse;
         }
     }
@@ -148,8 +120,8 @@ int func_ov020_021c1980(int player, int slot, int declaring) {
     }
     if (Ov020_CountActiveCards(0x1469) != 0) {
         value = Ov020_GetSlotEffectValue(player, 11, 0x1469);
-        if (value >= 0 && value != ((Unk_021ca8b8 *)Ov020_GetSlot(player, slot))->copyLow
-                                       + ((Unk_021ca8b8 *)Ov020_GetSlot(player, slot))->copyHigh * 2) {
+        if (value >= 0 && value != (Ov020_GetSlot(player, slot))->card.player
+                                       + (Ov020_GetSlot(player, slot))->card.index * 2) {
             goto refuse;
         }
     }
@@ -207,12 +179,12 @@ int func_ov020_021c1980(int player, int slot, int declaring) {
             goto refuse;
         }
         if (func_ov020_021c44b4(0x14d1, player, slot) != 0
-            && (((((Unk_021ca8b8 *)Ov020_GetSlot(player, slot))->unk14 >> 16) & 1)
-                || ((((Unk_021ca8b8 *)Ov020_GetSlot(player, slot))->unk14 >> 17) & 1))) {
-            if (type == ((Unk_021ca8b8 *)Ov020_GetSlot(player, 10))->unk10) {
+            && ((((Ov020_GetSlot(player, slot))->flags >> 16) & 1)
+                || (((Ov020_GetSlot(player, slot))->flags >> 17) & 1))) {
+            if (type == (Ov020_GetSlot(player, 10))->counter) {
                 goto refuse;
             }
-            if (type == ((Unk_021ca8b8 *)Ov020_GetSlot(1 - player, 10))->unk10) {
+            if (type == (Ov020_GetSlot(1 - player, 10))->counter) {
                 goto refuse;
             }
         }
@@ -255,18 +227,18 @@ int func_ov020_021c1980(int player, int slot, int declaring) {
             }
         }
         if (flags == 0
-            && gOv020_Duel_DeckCount[player & 1].unk0 < func_ov020_021c45c8(1 - player, 0x131d)) {
+            && gOv020_Duel_DeckCount[player & 1].value < func_ov020_021c45c8(1 - player, 0x131d)) {
             goto refuse;
         }
         cost += func_ov020_021c44b4(0x1320, player, slot) * 500;
-        if (gOv020_Duel[player & 1].unk0 <= cost) {
+        if (gOv020_Duel.players[player & 1].lifePoints <= cost) {
             goto refuse;
         }
     }
     return 1;
 
 refuse: /* Report the common attack refusal once, leaving the special reasons intact. */
-    if (player == gOv020_DuelInfo.unk4) {
+    if (player == gOv020_DuelInfo.localPlayer) {
         data_ov020_0228204c.actionBlockReason = 0x13;
     }
     return 0;

@@ -17,7 +17,7 @@ extern int func_ov020_021ee454(void);
 extern int func_ov020_0222b3e8(void);
 extern int func_ov020_0222ab60(void);
 extern void func_ov020_0222b06c(int standbyPlayer, int skip);
-extern int Ov020_ApplyCrushCardVirus(void);
+extern int Ov020_ApplyCrushCard(void);
 extern int Ov020_ApplyDeckDevastationVirus(void);
 extern int Ov020_RecheckConvulsionOfNature(void);
 extern int func_ov020_02229b08(void);
@@ -61,7 +61,7 @@ int func_ov020_022285e0(void) {
         goto changed;
     }
     func_ov020_0222b06c(-1, 0);
-    if (Ov020_ApplyCrushCardVirus() || Ov020_ApplyDeckDevastationVirus() || Ov020_RecheckConvulsionOfNature() ||
+    if (Ov020_ApplyCrushCard() || Ov020_ApplyDeckDevastationVirus() || Ov020_RecheckConvulsionOfNature() ||
         func_ov020_02229b08() || func_ov020_0222a81c() || func_ov020_0222a1bc() ||
         func_ov020_02229224() || func_ov020_02229940() || func_ov020_02229d08() ||
         func_ov020_0222aa38() || func_ov020_02228ce0() || func_ov020_02229670() ||

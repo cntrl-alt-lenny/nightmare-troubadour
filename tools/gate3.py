@@ -15,8 +15,8 @@ What it does:
      and compares their SHA-1 with the original. The old ROM is deleted first, so it is
      always packed anew; ninja links again only when something changed. --clean deletes the
      whole build/<region>/ first, so that nothing old is left;
-  3. then, again at the same time: check_references.py, check_fake_matches.py and
-     check_call_mismatches.py --check, and the tests, divided over several processes. A
+  3. then, again at the same time: the reference, source, signature and home path checks,
+     and the tests, divided over several processes. A
      test that one plain collection finds and no process ran fails the gate.
 
 A region that already passed at this very commit, in a clean tree and with the ROM it built
@@ -455,6 +455,7 @@ def run_checkers(regions: list[str], *, source_lint: bool) -> dict[str, int]:
     if regions:
         commands["references"] = ["tools/check_references.py", *versions]
     if source_lint:
+        commands["home-paths"] = ["tools/check_home_paths.py"]
         commands["fake-matches"] = ["tools/check_fake_matches.py", *versions]
         commands["call-mismatches"] = ["tools/check_call_mismatches.py", "--check", *versions]
         commands["signatures"] = ["tools/check_signatures.py", "--version", "eur"]

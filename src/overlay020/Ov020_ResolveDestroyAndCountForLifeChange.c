@@ -5,7 +5,7 @@ extern unsigned int Ov020_CountSetBits(unsigned int value);
 extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
 extern void Ov020_QueueGainLifePoints(int player, int amount);
 
-int Ov020_ResolveDestroyAndCountForLifeChange(Ov020Effect *effect) {
+int Ov020_ResolveDestroyAndCountForLifeChange(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int mask;
 
     if (effect->effectNegated) {

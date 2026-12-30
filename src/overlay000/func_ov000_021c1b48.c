@@ -1,20 +1,10 @@
-typedef unsigned int u32;
-
-typedef struct {
-    int unk0_0 : 4;
-    int unk0_4 : 4;
-    u32 unk0_8 : 16;
-    u32 unk0_24 : 1;
-    u32 unk0_25 : 7;
-} Unk0225cf34;
-
-extern Unk0225cf34 data_ov000_0225cf34;
+#include "game/ov000_shared.h"
 
 extern void Ov000_AddBrightPlanes(int screen, int planes);
 extern void Ov000_SetBrightness(int screen, int brightness);
 
 void func_ov000_021c1b48(void) {
-    Unk0225cf34 *fade = &data_ov000_0225cf34;
+    Ov000_0225cf34 *fade = &data_ov000_0225cf34;
     int distance;
 
     if (!fade->unk0_24) {

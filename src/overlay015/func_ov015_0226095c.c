@@ -13,13 +13,9 @@ extern u8 data_ov015_0226a56c[];
 extern void func_ov015_02260bd0(int index);
 extern Ov000Unk *func_ov015_02260ca0(int index);
 extern int func_ov015_02260cd0(void);
-extern void func_ov000_021b8c98(Ov000Unk *obj, unsigned int value);
 extern void func_ov000_021b8c44(void *obj, void **value);
 extern void func_ov000_021b8c34(void *obj, void **value);
-extern void func_ov000_021b8c74(Ov000Unk *obj, int value);
-extern void func_ov000_021b8c1c(Ov000Unk *obj, u32 value);
 extern unsigned int func_ov000_021b8cb0(Ov000Unk *obj);
-extern int func_ov000_021b8c54(Ov000Unk *obj);
 
 int func_ov015_0226095c(void) {
     Indices indices = data_ov015_02269cc0;

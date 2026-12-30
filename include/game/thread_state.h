@@ -12,6 +12,7 @@ typedef struct OSThreadInfo {
     OSThread *current; /* 0x08 */
     OSThread *list;    /* 0x0c: the first that can run is next, OS_SelectThread */
     void (*onSwitch)(OSThread *from, OSThread *to);
+    OSThread *threads[16]; /* 0x14 */
 } OSThreadInfo;
 
 extern OSThreadInfo gOsThreadInfo;

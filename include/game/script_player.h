@@ -35,6 +35,8 @@ extern ScriptPlayer gScriptPlayer;
 extern int ScriptPlayer_Update(void);                     /* updates */
 extern int ScriptPlayer_Draw(void);                     /* draws */
 extern int ScriptPlayer_SetOption(int option, int value);
+extern Script *func_0201f130(const u32 *commands);
+extern int func_0201efbc(Script *script);
 extern int Script_Start(Script *script);           /* starts it */
 extern int Script_SetCloseCallback(Script *script, void (*callback)(void *), void *arg);
 extern int Script_IsOpen(Script *script);           /* is it still open? */
@@ -42,5 +44,11 @@ extern void *Script_FindObject(Script *script, int type, int index);      /* fin
 extern void ScriptObject_SetValue(void *object, int index, int value);     /* sets a value */
 extern int ScriptObject_GetValueThunk(void *object, int index);                  /* gets it */
 extern int Script_GetSharedValue(int index);                /* gets it */
+
+int func_020202b8(int option, char *value);
+
+char *func_020202a8(int index);
+
+extern char *data_0218e908[];
 
 #endif /* GAME_SCRIPT_PLAYER_H_ */

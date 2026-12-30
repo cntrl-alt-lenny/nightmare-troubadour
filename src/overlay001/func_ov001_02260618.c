@@ -1,17 +1,13 @@
 #include "game/main_shared.h"
 #include "game/ov000_shared.h"
 #include "game/ov001_shared.h"
+#include "game/ov000_curve.h"
 
 struct SoundEntry;
 
-extern void func_ov000_021b6b54(Ov000_02279324 *bar);
-extern void func_ov000_021b6b34(Ov000_02279324 *bar);
-extern int func_ov000_021b6bc8(void *list);
-extern void func_ov000_021b6bc0(void *list, int value);
-
 void func_ov001_02260618(void) {
     Ov001_022631e8 *work = &data_ov001_022631e8;
-    Ov000_02279324 *bar = &data_ov001_02263370;
+    Ov000Curve *bar = &data_ov001_02263370;
     unsigned int index;
 
     if (data_ov001_022661e8.unke8c != 0) {
@@ -45,12 +41,12 @@ void func_ov001_02260618(void) {
             Sound_PlayEffect(0x4c, -1, 0, 1);
         }
         index = work->unkbe84;
-        if (index < func_ov000_021b6bc8(&work->unk188)) {
-            func_ov000_021b6bc0(&work->unk188, index);
+        if (index < (int)func_ov000_021b6bc8(&work->scroll)) {
+            func_ov000_021b6bc0(&work->scroll, index);
         }
         index = work->unkbe84;
-        if (index >= func_ov000_021b6bc8(&work->unk188) + 6) {
-            func_ov000_021b6bc0(&work->unk188, index - 5);
+        if (index >= (int)func_ov000_021b6bc8(&work->scroll) + 6) {
+            func_ov000_021b6bc0(&work->scroll, index - 5);
         }
     } else {
         if (work->unk0 != 0 && work->unk0 != 2) {

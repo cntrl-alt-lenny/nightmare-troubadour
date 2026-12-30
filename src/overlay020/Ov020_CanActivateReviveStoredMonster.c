@@ -1,14 +1,9 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_effect.h"
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-} Ov020CardWord;
 
 extern int Ov020_GetSlotEffectValue(int player, int slot, int effectId);
 extern int Ov020_CanActivateSpecialSummonWithFreeZone(Ov020Effect *effect, Ov020Effect *unusedContext);
 extern u32 Ov020_FindCard(u32 copy);
-extern Ov020CardWord *Ov020_GetCardWord(int player, int area, int index);
 extern int Card_IsMonster(int id);
 extern int Ov020_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern int Card_IsToon(int id);

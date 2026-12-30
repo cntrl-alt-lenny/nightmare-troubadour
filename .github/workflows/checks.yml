@@ -1,6 +1,5 @@
-# Everything that can be checked without a ROM, in one job: a private repository pays for
-# every started minute of every job. It must run on every pull request, without a `paths:`
-# filter, because it is the required check (.github/required-checks.txt).
+# Run all checks that need no ROM on every pull request. Keep this job free of path
+# filters because it is the required check (.github/required-checks.txt).
 name: Checks
 
 on:
@@ -62,6 +61,10 @@ jobs:
             python tools/check_match_invariants.py --version "$region" || status=1
           done
           exit $status
+
+      - name: No absolute paths into home folders
+        if: ${{ !cancelled() }}
+        run: python tools/check_home_paths.py
 
       - name: No fake matches
         if: ${{ !cancelled() }}

@@ -1,13 +1,13 @@
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 
 extern u32 Ov020_FindCard(u32 copy);
 extern int Ov020_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int faceUp, u32 sourceAndFlags);
 extern int func_ov020_021c9d34(int player);
 extern void func_ov020_021d4874(int player, Ov020CardWord *card, int opposing);
 
-int Ov020_ResolveBookOfLife(Ov020Effect *effect) {
+int Ov020_ResolveBookOfLife(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80: {
         u32 location = Ov020_FindCard(effect->targets[0]);

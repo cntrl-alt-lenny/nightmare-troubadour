@@ -1,26 +1,13 @@
+#include "game/sprite_cell.h"
+#include <nitro/mi.h>
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    u32 y : 8, affineMode : 2, mode : 2, mosaic : 1, colours256 : 1, shape : 2;
-    u32 x : 9, unk25 : 7;
-    u32 tile : 10, priority : 2, palette : 4, affine : 16;
-} Sprite;
-
-typedef struct SpriteCell SpriteCell;
-
-typedef struct {
-    int a, b, c, d;
-} SpriteMatrix;
 
 extern Sprite data_021883c0[32];
 
 extern int Layer_GetSpriteLayer(int engine);
 extern int func_0201b860(int layer);
-extern u32 NNS_G2dMakeCellToOams(Sprite *out, u32 count, const SpriteCell *cell,
-    const SpriteMatrix *m, const int offset[2], u16 idx, int dbl);
 extern Sprite *func_020060f0(int engine, int order);
-extern void MIi_CpuCopy16(const void *src, void *dst, int size);
 
 Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, u16 affine,
     int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset,

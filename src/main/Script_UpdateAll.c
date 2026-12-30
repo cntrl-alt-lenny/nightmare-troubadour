@@ -1,49 +1,15 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-enum { REQUEST_CLOSE = 1, REQUEST_PAUSE = 2, REQUEST_START = 4, REQUEST_REPLACED = 8 };
-enum { SCRIPT_SLOTS = 8, SCRIPT_EVENTS = 4 };
-
-typedef struct {
-    u32 *pc;
-    int timer;
-    short values[32];
-    u32 *events[SCRIPT_EVENTS];
-} ScriptObjectState;
-
-typedef struct {
-    int type;
-    ScriptObjectState *object;
-    int unk8;
-} ScriptEntry;
-
-typedef struct {
-    u32 paused : 1;
-    u32 checkEvents : 1;
-    void *commands;
-    int requests;
-    char padc[8];
-    int count;
-    ScriptEntry entries[128];
-} Script;
-
-typedef struct {
-    int unk0;
-    int current;
-    char pad8[0xc];
-    Script slots[SCRIPT_SLOTS];
-} ScriptPlayer;
+#include "game/script_player.h"
+#include "game/script_objects.h"
 
 extern int ScriptObject_ReadOperand(ScriptObjectState *object, int mode, int operand);
 extern int ScriptObject_Compare(ScriptObjectState *object, u32 flags, int index, int right);
 extern int func_02020324(ScriptObjectState *object);
-extern int func_02020f20(void *object);
-extern int func_02021850(void *object);
-extern int func_020230d4(void *object);
-extern int func_020247ec(void *object);
-extern int func_0202566c(void *object);
-extern int func_0202658c(void *object);
-extern int func_0201efbc(void *ptr);
+extern int func_02020f20(ScriptCamera *object);
+extern int func_02021850(ScriptLightSet *object);
+extern int func_020230d4(ScriptModel *object);
+extern int func_020247ec(ScriptBackground *object);
+extern int func_0202566c(ScriptSprite *object);
+extern int func_0202658c(ScriptEffect *object);
 extern int Script_Start(Script *script);
 extern int ScriptPlayer_PauseUpdates(Script *slot);
 extern int Script_CountFrame(void);

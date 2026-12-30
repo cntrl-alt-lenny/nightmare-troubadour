@@ -1,4 +1,5 @@
 #include "game/main_shared.h"
+#include "game/ov010_shared.h"
 
 extern int func_02027238(int cardId);
 

@@ -1,3 +1,4 @@
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_turn_view.h"
@@ -6,7 +7,6 @@ extern int func_ov020_02248b28(int player, int card, int faceUp, int count, u16 
 extern void func_ov020_021b886c(int text, int low, int high);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int Ov020_TributeOwnSlot(int player, int slot);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern int func_0202ac9c(int card);
 extern int func_ov020_022441e8(int event);
 extern int func_ov020_02242520(void);

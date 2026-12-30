@@ -5,7 +5,7 @@
 #include "game/types.h"
 #include "ov020_card_word.h"
 
-u32 Ov020_CountCardsInArea(u32 side, int kind);
+int Ov020_CountCardsInArea(int player, int area);
 int Ov020_CountInDeck(int player, int cardId);
 int Ov020_CountInGraveByExactId(int side, u32 id);
 int Ov020_CountInGraveByAttribute(int player, int attribute);

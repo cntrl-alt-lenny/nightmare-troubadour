@@ -4,7 +4,7 @@
 extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 extern void Ov020_RequestDiscard(s32 player, s32 count, s32 monstersOnly, s32 opposingEffect);
 
-int Ov020_ResolveForcedRequisition(Ov020Effect *effect) {
+int Ov020_ResolveForcedRequisition(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         Ov020_QueueSetSlotFlag(effect->player, effect->slot, 4, 0);

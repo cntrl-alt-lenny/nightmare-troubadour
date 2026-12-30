@@ -1,14 +1,14 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list.h"
 
 extern int Ov020_CountListableCards(int player, int card, int filter);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_QueueDeckShuffle(int player);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov020_QueueFlipDeckTopDisplay(int player);
 extern void Ov020_QueueWait(int threshold);
 
-int Ov020_ResolveDrillBug(Ov020Effect *effect) {
+int Ov020_ResolveDrillBug(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }

@@ -1,17 +1,11 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_event_detail.h"
 
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 18;
-} Ov020CardWord;
-
 extern u32 Ov020_FindCard(u32 copy);
-extern Ov020CardWord *Ov020_GetCardWord(int player, int area, int index);
 extern u32 Card_GetLevel(int id);
 
-int Ov020_AiRepliesWithTimeMachine(Ov020Effect *effect) {
+int Ov020_AiRepliesWithTimeMachine(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     u32 i;
 
     for (i = 0; i < gOv020_Chain.eventCount; i++) {

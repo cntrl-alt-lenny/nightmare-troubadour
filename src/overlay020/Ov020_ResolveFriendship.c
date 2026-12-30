@@ -1,3 +1,4 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_request_values.h"
@@ -8,12 +9,10 @@ extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int func_ov020_021c5f0c(int player, u32 cardId);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern int Ov020_AskYesNo(const char *text);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_QueueShowHandCard(int player, int copy);
 extern void Ov020_QueueSetLifePoints(int player, int lifePoints);
 
-int Ov020_ResolveYuJoFriendship(Ov020Effect *effect) {
+int Ov020_ResolveFriendship(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     char text[0x100];
     int handIndex;
     int lifePoints;
@@ -31,7 +30,7 @@ int Ov020_ResolveYuJoFriendship(Ov020Effect *effect) {
     case 0x7e:
         if (func_ov020_021c5f0c(effect->player, 0x167b) >= 0) {
             Ov020_FormatText(text, 0x12b, Card_GetName(0x167b));
-            Ov020_AskYesNo(text);
+            Ov020_AskYesNo(Ov020_TextMessage(text));
             return 0x7d;
         }
         Ov020_ShowPrompt(effect->player, 0x12c);

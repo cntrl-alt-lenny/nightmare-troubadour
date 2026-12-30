@@ -1,5 +1,5 @@
-extern int gWirelessTimer;
+extern int gWirelessActivity;
 
 int Wireless_GetActivity(void) {
-    return gWirelessTimer;
+    return gWirelessActivity;
 }

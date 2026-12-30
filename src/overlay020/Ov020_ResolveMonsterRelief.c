@@ -1,3 +1,4 @@
+#include "game/ov020_request_values.h"
 #include "game/ov020_field.h"
 #include "game/ov020_chain.h"
 #include "game/ov020_effect_steps.h"
@@ -32,7 +33,7 @@ int Ov020_ResolveMonsterRelief(Ov020Effect *effect, Ov020Effect *context) {
         return 0x7e;
     case 0x7e:
         Ov020_StartSpecialSummonAskPosition(EFFECTS.targetIndex,
-                &DUEL.players[EFFECTS.targetIndex & 1].hand[DUEL.replyValues[0]], 1,
+                &DUEL.players[EFFECTS.targetIndex & 1].hand[data_ov020_02282a4c.replyValues[0]], 1,
                 effect->id << 16);
         return 0;
     }

@@ -4,7 +4,7 @@
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForUnmarkedDeckParasite(int player) {
+void Ov020_ListCardsForUnmarkedDeckParasite(int player, int unusedCard, int unusedFilter) {
     u32 i = 0;
 
     if (gOv020_Duel_DeckCount[player & 1].value > i) {

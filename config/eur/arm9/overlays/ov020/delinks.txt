@@ -2473,7 +2473,7 @@ src/overlay020/Ov020_FitsSlotOtherMonster.c:
     complete
     .text start:0x021e22b0 end:0x021e235c
 
-src/overlay020/Ov020_FitsSlotMagicalDimension.c:
+src/overlay020/Ov020_FitsSlotDimensionMagic.c:
     complete
     .text start:0x021e235c end:0x021e2408
 
@@ -2717,7 +2717,7 @@ src/overlay020/Ov020_FitsSlotDarkSpiritOfTheSilent.c:
     complete
     .text start:0x021e5e4c end:0x021e5f38
 
-src/overlay020/Ov020_FitsSlotMagicalArmShield.c:
+src/overlay020/Ov020_FitsSlotMagicArmShield.c:
     complete
     .text start:0x021e5f38 end:0x021e6020
 
@@ -3409,7 +3409,7 @@ src/overlay020/Ov020_CanActivateNormalOrFlipSummonResponse.c:
     complete
     .text start:0x021f222c end:0x021f2254
 
-src/overlay020/Ov020_CanActivateMagicalArmShield.c:
+src/overlay020/Ov020_CanActivateMagicArmShield.c:
     complete
     .text start:0x021f2254 end:0x021f22d8
 
@@ -3881,11 +3881,11 @@ src/overlay020/func_ov020_021f6054.c:
     complete
     .text start:0x021f6054 end:0x021f609c
 
-src/overlay020/Ov020_CanActivateJudgmentOfPharaoh.c:
+src/overlay020/Ov020_CanActivateJudgementOfPharaoh.c:
     complete
     .text start:0x021f609c end:0x021f60f8
 
-src/overlay020/Ov020_CanActivateMagicalDimension.c:
+src/overlay020/Ov020_CanActivateDimensionMagic.c:
     complete
     .text start:0x021f60f8 end:0x021f61e0
 
@@ -4049,7 +4049,7 @@ src/overlay020/Ov020_CanActivateMonsterRelief.c:
     complete
     .text start:0x021f7384 end:0x021f73d0
 
-src/overlay020/Ov020_CanActivateHiddenSoldiers.c:
+src/overlay020/Ov020_CanActivateHiddenSoldier.c:
     complete
     .text start:0x021f73d0 end:0x021f74cc
 
@@ -4789,7 +4789,7 @@ src/overlay020/Ov020_ResolveDestroyByExtremeStat.c:
     complete
     .text start:0x02202368 end:0x02202600
 
-src/overlay020/Ov020_ResolveMagicalArmShield.c:
+src/overlay020/Ov020_ResolveMagicArmShield.c:
     complete
     .text start:0x02202600 end:0x02202808
 
@@ -5153,7 +5153,7 @@ src/overlay020/Ov020_ResolveBlastHeldByATribute.c:
     complete
     .text start:0x02209134 end:0x02209188
 
-src/overlay020/Ov020_ResolveExchangeOfTheSpirit.c:
+src/overlay020/Ov020_ResolveReversalOfGraves.c:
     complete
     .text start:0x02209188 end:0x022091a4
 
@@ -5649,7 +5649,7 @@ src/overlay020/Ov020_ResolveUnity.c:
     complete
     .text start:0x02212244 end:0x02212320
 
-src/overlay020/Ov020_ResolveYuJoFriendship.c:
+src/overlay020/Ov020_ResolveFriendship.c:
     complete
     .text start:0x02212320 end:0x0221258c
 
@@ -5657,7 +5657,7 @@ src/overlay020/Ov020_ResolveApplyOpponentEffectWithValue.c:
     complete
     .text start:0x0221258c end:0x022125c4
 
-src/overlay020/Ov020_ResolveMagicalDimension.c:
+src/overlay020/Ov020_ResolveDimensionMagic.c:
     complete
     .text start:0x022125c4 end:0x022128ec
 
@@ -6565,7 +6565,7 @@ src/overlay020/Ov020_ListCardsForDarkScorpionMeanaeTheThorn.c:
     complete
     .text start:0x022242bc end:0x022243d4
 
-src/overlay020/Ov020_ListCardsForMagicalDimension.c:
+src/overlay020/Ov020_ListCardsForDimensionMagic.c:
     complete
     .text start:0x022243d4 end:0x02224470
 
@@ -6645,7 +6645,7 @@ src/overlay020/Ov020_ListCardsForLevelFourHandSummon.c:
     complete
     .text start:0x022251b0 end:0x02225248
 
-src/overlay020/Ov020_ListCardsForHiddenSoldiers.c:
+src/overlay020/Ov020_ListCardsForHiddenSoldier.c:
     complete
     .text start:0x02225248 end:0x0222531c
 
@@ -6941,7 +6941,7 @@ src/overlay020/Ov020_ApplyDeckDevastationVirus.c:
     complete
     .text start:0x02228e98 end:0x02228fe4
 
-src/overlay020/Ov020_ApplyCrushCardVirus.c:
+src/overlay020/Ov020_ApplyCrushCard.c:
     complete
     .text start:0x02228fe4 end:0x02229130
 
@@ -7405,7 +7405,7 @@ src/overlay020/Ov020_EndPhaseDeckDevastationVirus.c:
     complete
     .text start:0x02234348 end:0x02234360
 
-src/overlay020/Ov020_EndPhaseCrushCardVirus.c:
+src/overlay020/Ov020_EndPhaseCrushCard.c:
     complete
     .text start:0x02234360 end:0x02234378
 
@@ -8553,7 +8553,7 @@ src/overlay020/Ov020_AiRepliesWithFiendComedian.c:
     complete
     .text start:0x0224c6a4 end:0x0224c700
 
-src/overlay020/Ov020_AiRepliesWithExchangeOfTheSpirit.c:
+src/overlay020/Ov020_AiRepliesWithReversalOfGraves.c:
     complete
     .text start:0x0224c700 end:0x0224c7bc
 

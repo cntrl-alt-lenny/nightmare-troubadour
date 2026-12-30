@@ -3,10 +3,9 @@
 
 extern int data_ov005_021c0a30[];
 extern const char data_ov005_021c07d8[];
-extern int func_020274c8(int arg0);
+extern int func_020274c8(int cardId);
 extern int sprintf(char *dst, const char *fmt, ...);
 extern int func_ov005_021be974(Ov005_021c0a94 *arg0);
-extern int func_ov005_021be5d8(Ov005_021c0a94 *arg0);
 
 int func_ov005_021bec60(Ov005_021c0a94 *self) {
     void *object;

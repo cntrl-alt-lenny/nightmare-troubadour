@@ -9,7 +9,7 @@ extern int Card_IsFusion(int id);
 extern void Ov020_QueueWait(int threshold);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveChainDestruction(Ov020Effect *effect) {
+int Ov020_ResolveChainDestruction(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player = (u8)Ov020_GetTargetSlot(effect, 0);
     int cardId = Ov020_GetCopyCardId(effect->packedTargets[0].copy);
     int i;

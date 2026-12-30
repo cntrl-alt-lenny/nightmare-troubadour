@@ -1,21 +1,14 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_duel.h"
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 1;
-    u32 unk0_14 : 8;
-    u32 unk0_22 : 7;
-    u32 unk0_29 : 3;
-} Unk_021bd4e8;
 
 extern void Ov020_DeleteEffectNode(int index);
 
-void func_ov020_021bd4e8(Unk_021bd4e8 *card) {
+void func_ov020_021bd4e8(Ov020CardWord *card) {
     int player;
     int slot;
     int index;
     int next;
-    int copy = card->unk0_22 * 2 + card->unk0_13;
+    int copy = card->index * 2 + card->player;
 
     for (player = 0; player < 2; player++) {
         for (slot = 5; slot <= 10; slot++) {

@@ -1,3 +1,4 @@
+#include "game/ov020_slot_stats.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_player.h"
@@ -7,7 +8,6 @@ extern int Card_IsMonster(int id);
 extern int func_0202a464(int id);
 extern u32 Card_GetType(int id);
 extern u32 Card_GetIcon(int id);
-extern int Ov020_HasSpellZoneForCard(int player, u32 id);
 extern int Ov020_CountActiveCards(int id);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int func_ov020_021c45c8(int player, int cardId);

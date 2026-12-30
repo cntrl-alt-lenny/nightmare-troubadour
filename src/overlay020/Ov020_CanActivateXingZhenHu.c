@@ -1,7 +1,7 @@
 #include "game/ov020_effect.h"
 #include "game/ov020_player.h"
 
-int Ov020_CanActivateXingZhenHu(Ov020Effect *effect) {
+int Ov020_CanActivateXingZhenHu(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int count = 0;
     int player;
     int slot;

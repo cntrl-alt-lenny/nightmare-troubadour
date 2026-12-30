@@ -1,12 +1,12 @@
+#include "game/ov020_slot_stats.h"
+#include "game/ov020_duel.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_player.h"
 
 extern int Ov020_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 extern int func_ov020_021c6474(int player, int slot);
-extern int Ov020_CountSetBits(u32 mask);
 
-int Ov020_CanActivateElementalBurst(Ov020Effect *effect) {
+int Ov020_CanActivateElementalBurst(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int player;
     int slot;
     int mask = 0;
@@ -25,5 +25,5 @@ int Ov020_CanActivateElementalBurst(Ov020Effect *effect) {
             }
         }
     }
-    return count + Ov020_CountSetBits(mask & 0x78) >= 4;
+    return count + (int)Ov020_CountSetBits(mask & 0x78) >= 4;
 }

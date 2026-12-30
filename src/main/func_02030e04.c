@@ -1,42 +1,12 @@
-#include "game/memory_clear.h"
+#include "game/sound_load.h"
+#include <nnsys/snd_arc_info.h>
+#include "game/library_objects.h"
+#include <nnsys/fnd_heap.h>
+#include <nitro/mi.h>
 
-typedef struct {
-    char pad0[8];
-    void *unk8;
-    int unkc;
-    unsigned int unk10;
-    int unk14;
-    unsigned char unk18;
-    char unk19;
-    unsigned char unk1a;
-    unsigned char unk1b;
-    char pad1c[4];
-} Block;
-
-typedef Block Unk0202fa88;
-
-typedef struct {
-    Block *unk0;
-    int unk4;
-    unsigned short unk8;
-    unsigned short unka;
-    unsigned short unkc;
-    unsigned short unke;
-    short unk10;
-    short unk12;
-    Block *unk14[];
-} BankWork;
-
-typedef struct {
-    char pad0[0x10];
-    Block *unk10;
-    Block *unk14;
-    char pad18[0x40];
-    unsigned char unk58;
-} Request;
+typedef SoundBlock SoundBlock;
 
 extern void *data_021ab74c;
-extern Unk0202fa88 *func_0202fa88(unsigned int id);
 
 typedef struct {
     unsigned int unk0;
@@ -54,23 +24,20 @@ typedef struct {
 } WaveArcEntry;
 
 extern WaveArcEntry *data_021ab71c;
-extern char data_021ac2b0[];
+extern FndList data_021ac2b0;
 extern unsigned short *data_021ab748;
 extern unsigned short data_021ac29c;
-extern void *NNS_SndArcGetBankInfo(int bankNo);
-extern void *NNS_SndArcGetWaveArcInfo(int waveArcNo);
-extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
 extern int func_02031418(int *romBase, unsigned int id, char *dst, unsigned int size, int offset, int fileOffset);
 extern void NNS_SndArcSetFileAddress(unsigned int id, void *address);
 extern void NNS_FndAppendListObject(void *list, void *object);
-extern void func_0202fa40(void *block);
-extern void func_0203130c(Block *block);
+extern void func_0202fa40(SoundBlock *block);
+extern void func_0203130c(SoundBlock *block);
 
-Block *func_02030e04(Request *request, int bankNo, int waveArcNo, int flags) {
-    Block *head;
+SoundBlock *func_02030e04(SoundLoadRequest *request, int bankNo, int waveArcNo, int flags) {
+    SoundBlock *head;
     int count;
     unsigned int fileId;
-    Block *work;
+    SoundBlock *work;
     unsigned int id;
     int size;
     int allocSize;
@@ -101,7 +68,8 @@ Block *func_02030e04(Request *request, int bankNo, int waveArcNo, int flags) {
         head->unk1b = 0;
         head->unk1a = 7;
         head->unkc = size;
-        *(int *)((char *)head + allocSize + 0x1c) = 0;
+        /* waveOffset[2 * count] ends the two tables. Indexing by count changes the register allocation. */
+        *(unsigned int *)((char *)head + allocSize + 0x1c) = 0;
         if (flags & 0x8000) {
             if (size != func_02031418(0, fileId, (char *)(head + 1), size, 0, 0)) {
                 return 0;
@@ -111,7 +79,7 @@ Block *func_02030e04(Request *request, int bankNo, int waveArcNo, int flags) {
         } else {
             head->unk19 = 2;
         }
-        NNS_FndAppendListObject(data_021ac2b0, head);
+        NNS_FndAppendListObject(&data_021ac2b0, head);
     }
     id = bankNo | 0x8df0000;
     work = func_0202fa88(id);
@@ -145,7 +113,7 @@ Block *func_02030e04(Request *request, int bankNo, int waveArcNo, int flags) {
         bankWork->unke = fileId;
         bankWork->unk4 = data_021ab748[bankNo] << 5;
         bankWork->unk0 = 0;
-        NNS_FndAppendListObject(data_021ac2b0, work);
+        NNS_FndAppendListObject(&data_021ac2b0, work);
         request->unk58 = 0;
     }
     if (!request->unk14) {

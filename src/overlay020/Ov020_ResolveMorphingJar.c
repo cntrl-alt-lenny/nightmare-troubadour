@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_field.h"
 #include "game/ov020_effect_choices.h"
 #include "game/ov020_chain.h"
@@ -6,7 +7,7 @@
 #include "game/ov020_piles.h"
 
 /* Empties both hands, one card at each call, then each player draws five cards. */
-int Ov020_ResolveMorphingJar(Ov020Effect *effect) {
+int Ov020_ResolveMorphingJar(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player;
 
     if (effect->effectNegated) {
@@ -15,14 +16,14 @@ int Ov020_ResolveMorphingJar(Ov020Effect *effect) {
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
         player = effect->player;
-        if (DUEL.players[player & 1].handCount == 0) {
+        if (gOv020_HandCounts[player & 1].value == 0) {
             return 0x7f;
         }
         Ov020_DiscardHandCard(player, 0, 0);
         return RESOLVE_BEGIN;
     case 0x7f:
         player = 1 - effect->player;
-        if (DUEL.players[player & 1].handCount == 0) {
+        if (gOv020_HandCounts[player & 1].value == 0) {
             return 0x7e;
         }
         Ov020_DiscardHandCard(player, 0, 1);

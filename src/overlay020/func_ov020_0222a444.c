@@ -1,9 +1,9 @@
+#include "game/ov020_events.h"
 #include "game/ov020_player.h"
 
 extern int func_ov020_021c45c8(int player, int cardId);
 extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 extern void Ov020_QueueSetSlotCounter(int player, int slot, int value);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void func_ov020_021d3e0c(int player, int slot, int amount);
 
 void func_ov020_0222a444(int player) {

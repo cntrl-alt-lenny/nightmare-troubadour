@@ -4,18 +4,16 @@
 
 extern int Card_GetDefence(int id);
 
-int Ov020_AiUsesSilentFiend(Ov020Effect *effect) {
+int Ov020_AiUsesSilentFiend(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     Ov020CardWord *chosen;
     int id;
 
-    if (Ov020_AiChooseOneListCard(effect->player, effect->id, 0) < 0) {
-        goto ret0;
+    if (Ov020_AiChooseOneListCard(effect->player, effect->id, 0) >= 0) {
+        chosen = Ov020_GetChosenListCard();
+        id = chosen->id;
+        if (Card_GetDefence(id) > 1800) {
+            return 1;
+        }
     }
-    chosen = Ov020_GetChosenListCard();
-    id = chosen->id;
-    if (Card_GetDefence(id) > 1800) {
-        return 1;
-    }
-ret0:
     return 0;
 }

@@ -1,3 +1,4 @@
+#include "game/scene2d.h"
 #include "game/ov020_board.h"
 #include "game/ov020_status.h"
 #include "game/ov020_shared.h"
@@ -19,13 +20,8 @@ typedef struct {
     int recovery;
 } Ov020Animation;
 
-struct SoundEntry;
-
-extern Ov020SpriteEffect data_ov020_02284280[16];
 extern const char data_ov020_0227f66c[];
-extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *a, int b);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int GetCard(Ov020Animation *self, int index) {
     while (index < 0) {
@@ -63,7 +59,7 @@ int func_ov020_0226fee8(Ov020Animation *self) {
         if (self->timer < 0x2d) {
             break;
         }
-        func_ov020_022761e8(data_ov020_02284280, 0xa, self->argument, 0, 0);
+        func_ov020_022761e8(data_ov020_02284280.slots, 0xa, self->argument, 0, 0);
         count = self->argument;
         sprintf(self->paths, data_ov020_0227f66c, self->cardId);
         for (i = 0; i < count; i++) {
@@ -76,7 +72,7 @@ int func_ov020_0226fee8(Ov020Animation *self) {
         break;
     }
     case 2: {
-        Ov020SpriteEffect *effects = data_ov020_02284280;
+        Ov020SpriteEffect *effects = data_ov020_02284280.slots;
 
         if (self->timer == 0x46) {
             Sound_PlayEffect(0x3d, -1, 0, 1);

@@ -3,7 +3,7 @@
 extern void Ov020_QueueGainLifePoints(int side, int amount);
 extern void Ov020_QueueLoseLifePointsKindThree(int player, int amount);
 
-int Ov020_ResolveGain3000OrLose5000OrBoth(Ov020Effect *effect) {
+int Ov020_ResolveGain3000OrLose5000OrBoth(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }

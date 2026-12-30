@@ -4,21 +4,12 @@
 #include "game/ov020_effect_steps.h"
 #include "game/ov020_player.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-    u16 unk4;
-    u16 unk6;
-    u16 targets[3];
-} Ov020EffectView;
-
-extern int func_ov020_021d74d4(Ov020EffectView *effect, int player, int slot, int otherPlayer, int kind);
+extern int func_ov020_021d74d4(Ov020Effect *effect, int player, int slot, int otherPlayer, int kind);
 extern void Ov020_QueueLinkSlots(int player, u16 source, u16 target, int kind);
 extern int Ov020_CanSpecialSummon(int player);
 extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
 
-int Ov020_ResolveFormationUnion(Ov020EffectView *effect) {
+int Ov020_ResolveFormationUnion(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int target, player, slot, otherPlayer, otherSlot;
 
     switch (gOv020_Chain.resolveResult) {
@@ -26,21 +17,21 @@ int Ov020_ResolveFormationUnion(Ov020EffectView *effect) {
         switch (effect->targets[2]) {
         case 1:
         case 3:
-            if (Ov020_IsTargetStillThere((Ov020Effect *)effect, 0, 0) != 0 &&
-                    Ov020_IsTargetStillThere((Ov020Effect *)effect, 1, 0) != 0) {
-                target = Ov020_GetTargetSlot((Ov020Effect *)effect, 0);
+            if (Ov020_IsTargetStillThere(effect, 0, 0) != 0 &&
+                    Ov020_IsTargetStillThere(effect, 1, 0) != 0) {
+                target = Ov020_GetTargetSlot(effect, 0);
                 player = (u8)target;
                 slot = ((u16)target >> 8) & 0xff;
-                target = Ov020_GetTargetSlot((Ov020Effect *)effect, 1);
+                target = Ov020_GetTargetSlot(effect, 1);
                 otherPlayer = (u8)target;
                 otherSlot = ((u16)target >> 8) & 0xff;
                 /* the slot test reads the option: test each target under its own */
                 effect->targets[2] = 1;
-                if (Ov020_EffectStillFitsSlot((Ov020Effect *)effect, player, slot) == 0) {
+                if (Ov020_EffectStillFitsSlot(effect, player, slot) == 0) {
                     return 0;
                 }
                 effect->targets[2] = 3;
-                if (Ov020_EffectStillFitsSlot((Ov020Effect *)effect, otherPlayer, otherSlot) == 0) {
+                if (Ov020_EffectStillFitsSlot(effect, otherPlayer, otherSlot) == 0) {
                     return 0;
                 }
                 gOv020_Chain.resolveValue2 = Ov020_SlotHasEffect(player, slot, 0xfb6);
@@ -55,11 +46,11 @@ int Ov020_ResolveFormationUnion(Ov020EffectView *effect) {
             }
             break;
         case 2:
-            if (Ov020_IsTargetStillThere((Ov020Effect *)effect, 0, 0) != 0) {
-                target = Ov020_GetTargetSlot((Ov020Effect *)effect, 0);
+            if (Ov020_IsTargetStillThere(effect, 0, 0) != 0) {
+                target = Ov020_GetTargetSlot(effect, 0);
                 player = (u8)target;
                 slot = ((u16)target >> 8) & 0xff;
-                if (Ov020_EffectStillFitsSlot((Ov020Effect *)effect, player, slot) != 0) {
+                if (Ov020_EffectStillFitsSlot(effect, player, slot) != 0) {
                     gOv020_Chain.resolveValue2 = Ov020_SlotHasEffect(player, slot, 0xfb6);
                     gOv020_Chain.resolveValue = Ov020_FindFreeMonsterZone(effect->player);
                     if (gOv020_Chain.resolveValue >= 0 &&

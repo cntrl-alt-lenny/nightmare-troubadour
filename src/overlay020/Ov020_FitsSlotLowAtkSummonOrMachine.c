@@ -5,7 +5,7 @@
 extern int func_ov020_021c0274(int player, int slot);
 extern int Ov020_GetSlotAttack(int player, int slot);
 
-int Ov020_FitsSlotLowAtkSummonOrMachine(Ov020Effect *effect, int player, int slot) {
+int Ov020_FitsSlotLowAtkSummonOrMachine(Ov020Effect *unusedEffect, int player, int slot) {
     u32 i;
 
     if (Ov020_GetSlot(player, slot)->card.id == 0) {

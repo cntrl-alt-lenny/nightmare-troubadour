@@ -1,35 +1,26 @@
+#include "game/ov020_prompt.h"
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-    u16 unk4;
-    u16 unk6;
-    u16 targets[5];
-} Ov020EffectView;
-
 extern int func_ov020_021bc3bc(int player, int slot, int effectId);
 extern int Ov020_CanActivateSpecialSummonWithFreeZone(Ov020Effect *effect, Ov020Effect *unusedContext);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_BeginEventGroup(void);
 extern void Ov020_EndEventGroup(void);
 extern int Ov020_CountFreeMonsterZones(int player);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int faceUp, u32 sourceAndFlags);
 extern int func_ov020_021bde6c(int player, int copy);
 extern void Ov020_DestroyDeckCard(int player, int index, int opposing);
 extern void Ov020_RequestShowOtherDeck(int player);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveHumanWaveTactics(Ov020EffectView *effect, Ov020EffectView *context) {
+int Ov020_ResolveHumanWaveTactics(Ov020Effect *effect, Ov020Effect *context) {
     int count = func_ov020_021bc3bc(effect->player, 0xb, effect->id);
     Ov020CardWord *card;
 
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
-        if (Ov020_CanActivateSpecialSummonWithFreeZone((Ov020Effect *)effect, (Ov020Effect *)context) == 0) {
+        if (Ov020_CanActivateSpecialSummonWithFreeZone(effect, context) == 0) {
             return 0;
         }
         if (Ov020_CountListableCards(effect->player, effect->id, 0) == 0) {

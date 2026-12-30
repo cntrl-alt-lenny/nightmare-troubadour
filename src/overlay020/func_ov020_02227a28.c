@@ -4,7 +4,7 @@
 extern int Card_IsMonster(int id);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void func_ov020_02227a28(int player) {
+void func_ov020_02227a28(int player, int unusedCard, int unusedFilter) {
     u32 i = 0;
     Ov020CardWord *card;
     int opponent = 1 - player;

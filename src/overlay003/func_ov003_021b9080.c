@@ -1,10 +1,12 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/save.h"
+#include "game/ov003_shared.h"
+#include "game/ov000_core.h"
+#include "game/scene2d.h"
 
 typedef struct TextState TextState;
 
-typedef struct ScriptHolder ScriptHolder;
-typedef ScriptHolder Struct_ov003_021b97a0;
+typedef Ov003_021bb3a8 Struct_ov003_021b97a0;
 
 extern void Screen_Reset(void);
 extern void GX_SetBankForLCDC(int banks);
@@ -29,16 +31,15 @@ extern int func_ov003_021b97a0(Struct_ov003_021b97a0 *self);
 extern u32 data_02093e54;
 extern u32 data_02067c84;
 extern TextState data_02093df0;
-extern ScriptHolder data_ov003_021bb3a8;
 
 int func_ov003_021b9080(void) {
-    MI_CpuFillFast((void *)0x07000000, 0xc0, 0x400);
-    MI_CpuFillFast((void *)0x07000400, 0xc0, 0x400);
-    MI_CpuClearFast((void *)0x05000000, 0x400);
-    MI_CpuClearFast((void *)0x05000400, 0x400);
+    MI_CpuFillFast(MAIN_OAM, 0xc0, 0x400);
+    MI_CpuFillFast(SUB_OAM, 0xc0, 0x400);
+    MI_CpuClearFast(BG_PALETTE(0), 0x400);
+    MI_CpuClearFast(DB_BG_PALETTE(0), 0x400);
     Screen_Reset();
     GX_SetBankForLCDC(0x1ff);
-    MI_CpuClearFast((void *)0x06800000, 0xa4000);
+    MI_CpuClearFast(VRAM_LCDC, 0xa4000);
     func_02043820();
     GX_SetBankForBG(1);
     GX_SetBankForOBJ(2);
@@ -48,13 +49,13 @@ int func_ov003_021b9080(void) {
     GX_SetBankForSubOBJ(8);
     GX_SetBankForSubBGExtPltt(0x80);
     GX_SetBankForSubOBJExtPltt(0x100);
-    *(volatile u16 *)0x04000304 |= 0x8000;
+    REG_POWCNT1 |= 0x8000;
     GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(0);
-    *(volatile u32 *)0x04000000 &= ~0x1f00;
+    REG_DISPCNT &= ~0x1f00;
     GX_DispOn();
-    *(volatile u32 *)0x04001000 &= ~0x1f00;
-    *(volatile u32 *)0x04001000 |= 0x10000;
+    REG_DB_DISPCNT &= ~0x1f00;
+    REG_DB_DISPCNT |= 0x10000;
     data_02093e54 = 0;
     data_02067c84 = 1;
     Text_InitArea(&data_02093df0, 0x20, 0x18);

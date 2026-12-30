@@ -5,7 +5,7 @@ extern u32 Card_GetLevel(int id);
 extern int func_0202ab44(int card);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForMagicalScientist(int player) {
+void Ov020_ListCardsForMagicalScientist(int player, int unusedCard, int unusedFilter) {
     u32 i = 0;
 
     if (gOv020_ExtraCounts[player & 1].value > i) {

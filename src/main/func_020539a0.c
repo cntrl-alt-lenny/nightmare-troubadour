@@ -5,7 +5,7 @@ extern int OS_RestoreIrq(int state);
 extern int WMi_CheckInitialized(void);
 extern void *WMi_GetSystemWork(void);
 
-int func_020539a0(int port, WmCallback callback, int arg) {
+int func_020539a0(int port, WmCallback callback, void *arg) {
     int irq = OS_DisableIrq();
     int result = WMi_CheckInitialized();
     WmWork *work;

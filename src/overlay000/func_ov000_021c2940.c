@@ -1,6 +1,4 @@
-typedef struct {
-    char pad0[0xa0];
-} Portrait;
+#include "game/ov000_story.h"
 
 typedef struct {
     char pad0[4];
@@ -8,7 +6,6 @@ typedef struct {
     int unk8;
 } Ov000Unk;
 
-extern Portrait data_ov000_0225d094[];
 extern void func_ov000_021c1a74(Portrait *portrait, int person, int arg2);
 
 int func_ov000_021c2940(Ov000Unk *self) {

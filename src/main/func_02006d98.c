@@ -1,3 +1,5 @@
+#include "game/library_objects.h"
+#include <nitro/fs.h>
 #include <nnsys/fnd_heap.h>
 #include "game/main_shared.h"
 #include "game/save.h"
@@ -26,15 +28,13 @@ extern const char data_02067d74[];
 
 extern int func_02006c98(const char *text, const char *pattern);
 extern char *strcpy(char *dst, const char *src);
-extern void FS_InitFile(File *file);
 extern int FS_OpenFile(void *file, const char *name);
 extern int FS_CloseFile(void *arg);
 extern int FS_ReadFile(void *file, void *dst, int length);
-extern int FS_SeekFile(File *file, int offset, int origin);
 extern void DC_StoreRange(const void *start, u32 size);
-extern u32 Heap_GetLargestAlignedSpace(void *heap, int alignment);
+extern unsigned int Heap_GetLargestAlignedSpace(FndHeapHead *heap, int alignment);
 extern void func_02007564(void *block, int group);
-extern void func_02007320(void *p);
+extern void func_02007320(void *block);
 extern void func_0204ae18(const void *src, void *dst);
 extern void Compression_InitLzUnpacker(Unpacker *unpacker, void *dst, int *header);
 extern int func_0204af38(Unpacker *unpacker, const void *src, int length);

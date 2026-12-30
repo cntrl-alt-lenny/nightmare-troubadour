@@ -1,5 +1,5 @@
+#include <nitro/mi.h>
 #include "game/library_objects.h"
-#include "game/memory_clear.h"
 
 typedef unsigned int u32;
 extern void DC_FlushRange(const void *start, u32 size);

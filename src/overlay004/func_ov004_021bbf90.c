@@ -1,8 +1,5 @@
 #include "game/ov004_shared.h"
-
-#define OBJ_PALETTE ((u16 *)0x05000600)
-
-#define OBJ_PALETTE_ROW_1 ((u16 *)0x05000620)
+#include "game/ov000_core.h"
 
 extern const u16 data_ov004_021bdd14[];
 
@@ -27,7 +24,7 @@ int func_ov004_021bbf90(Ov004_021bb7d0 *self) {
         colors[i] = (newR & 0x1f) | ((u16)((newB & 0x1f) << 10) | ((newG & 0x1f) << 5));
     }
     for (i = 0; i < 16; i++) {
-        OBJ_PALETTE_ROW_1[i] = colors[i];
+        DB_OBJ_PALETTE(1)[i] = colors[i];
     }
     self->unk1C++;
     if (self->unk1C >= 60) {

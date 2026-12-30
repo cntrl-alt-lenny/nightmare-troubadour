@@ -1,9 +1,10 @@
+#include "game/ov020_events.h"
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 
 extern int func_ov020_021bc178(int player, int slot, int effectId);
 extern void Ov020_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 
 int func_ov020_02237a04(int player, int effectId) {
     int value = func_ov020_021bc178(player, 0xb, effectId);

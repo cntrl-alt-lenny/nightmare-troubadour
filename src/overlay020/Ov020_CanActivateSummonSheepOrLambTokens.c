@@ -4,7 +4,7 @@
 extern int Ov020_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 extern int Ov020_CanSpecialSummon(int player);
 
-int Ov020_CanActivateSummonSheepOrLambTokens(Ov020Effect *effect) {
+int Ov020_CanActivateSummonSheepOrLambTokens(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int need = 0;
 
     switch (effect->id) {

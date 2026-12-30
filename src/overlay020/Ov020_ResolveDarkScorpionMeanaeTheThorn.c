@@ -1,10 +1,9 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_piles.h"
 
-extern void Ov020_ShowPrompt(int player, int text);
-
-int Ov020_ResolveDarkScorpionMeanaeTheThorn(Ov020Effect *effect) {
+int Ov020_ResolveDarkScorpionMeanaeTheThorn(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int option = effect->targets[2];
 
     switch (gOv020_Chain.resolveResult) {

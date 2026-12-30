@@ -1,13 +1,13 @@
+#include "game/ov020_core.h"
 #include "game/ov020_duel.h"
 
 extern int Ov020_CountMonsters(int player);
 extern int Ov020_CountFaceUpCardsOf(int player, int id);
 extern int Card_GetFlipKind(int id);
-extern void Ov020_ComputeCardStats(int player, int slot, int *stats);
 extern int func_ov020_02247f4c(int player, int attack, int defense);
 
 int func_ov020_02247b6c(int player, int slot) {
-    int stats[6];
+    Ov020CardStats stats;
     int id = Ov020_GetSlot(player, slot)->card.id;
     int i;
     int found;
@@ -74,13 +74,13 @@ int func_ov020_02247b6c(int player, int slot) {
         return 1;
     }
     if (Ov020_GetSlot(player, slot)->faceUp != 0) {
-        Ov020_ComputeCardStats(player, slot, stats);
+        Ov020_ComputeCardStats(player, slot, &stats);
     } else {
         Ov020_GetSlot(player, slot)->faceUp = 1;
-        Ov020_ComputeCardStats(player, slot, stats);
+        Ov020_ComputeCardStats(player, slot, &stats);
         Ov020_GetSlot(player, slot)->faceUp = 0;
     }
-    position = func_ov020_02247f4c(player, stats[4], stats[5]);
+    position = func_ov020_02247f4c(player, stats.attack, stats.defense);
     if (position == -1) {
         return -1;
     }

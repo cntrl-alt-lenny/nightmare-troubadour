@@ -1,11 +1,11 @@
+#include "game/ov020_core.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_player.h"
 
 extern int Ov020_GetSlotAttack(int player, int slot);
-extern void Ov020_ComputeCardStats(int player, int slot, int *stats);
 
-int Ov020_AiCanBeatMonsterAfterPositionChange(Ov020Effect *effect) {
-    int stats[6];
+int Ov020_AiCanBeatMonsterAfterPositionChange(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
+    Ov020CardStats stats;
     int limit = 0;
     int i;
 
@@ -19,13 +19,13 @@ int Ov020_AiCanBeatMonsterAfterPositionChange(Ov020Effect *effect) {
     }
     for (i = 0; i < 5; i++) {
         if (Ov020_EffectFitsSlot(effect, 1 - effect->player, i) != 0) {
-            Ov020_ComputeCardStats(1 - effect->player, i, stats);
+            Ov020_ComputeCardStats(1 - effect->player, i, &stats);
             if (Ov020_GetSlot(1 - effect->player, i)->battlePosition == 0) {
-                if (stats[4] >= limit && stats[5] < limit) {
+                if (stats.attack >= limit && stats.defense < limit) {
                     return 1;
                 }
             } else {
-                if (stats[5] >= limit && stats[4] < limit) {
+                if (stats.defense >= limit && stats.attack < limit) {
                     return 1;
                 }
             }

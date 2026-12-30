@@ -1,30 +1,20 @@
-typedef struct {
-    int unk0;
-    int unk4;
-    short unk8;
-    unsigned short unka;
-} SoundRamp;
-
-typedef struct {
-    char pad0[0xa0];
-    SoundRamp unka0;
-} StreamPlayer;
+#include "game/sound.h"
 
 extern int Div(int num, int denom);
 
-void func_020317c0(StreamPlayer *player, int target, int frames) {
-    SoundRamp *ramp = &player->unka0;
+void func_020317c0(SoundStreamPlayer *player, int target, int frames) {
+    SoundRamp *ramp = &player->pan;
     int value = target << 8;
     int step;
 
-    ramp->unk4 = value;
-    ramp->unka = frames;
+    ramp->target = value;
+    ramp->frames = frames;
     if (frames == 0) {
         return;
     }
-    step = Div(value - ramp->unk0, frames);
+    step = Div(value - ramp->current, frames);
     if (step == 0) {
         step = 1;
     }
-    ramp->unk8 = step;
+    ramp->step = step;
 }

@@ -1,9 +1,9 @@
+#include "game/ov000_shared.h"
+#include <nitro/vec.h>
+#include "game/ov015_shared.h"
+
 typedef unsigned char u8;
 typedef unsigned int u32;
-
-typedef struct {
-    int x, y, z;
-} Vec;
 
 struct MtxFx33 {
     int m[9];
@@ -14,49 +14,10 @@ typedef struct {
 } UnkData;
 
 typedef struct {
-    UnkData *unk0;
-} Unk;
-
-typedef struct {
     int unk0[2][2][5];
 } IndexTable;
 
-typedef struct {
-    u8 pad0[0x74];
-    void *unk74;
-    u8 pad78[0xaf8];
-    Unk *unkB70[4];
-    u8 padB80[0x8c0];
-    int unk1440;
-    int unk1444;
-    u8 pad1448[8];
-    int unk1450;
-    int unk1454;
-    u8 pad1458[0x3c];
-    u32 unk1494_0 : 5;
-    u32 unk1494_5 : 13;
-    u32 unk1494_18 : 8;
-    u32 unk1494_26 : 6;
-    u8 pad1498[0x14];
-    u32 unk14AC_0 : 2;
-    u32 unk14AC_2 : 2;
-    u32 unk14AC_4 : 28;
-} Ov015Work;
-
-typedef struct {
-    u8 pad0[0x450];
-    int unk450;
-    int unk454;
-    u8 pad458[0x3c];
-    u32 unk494_0 : 5;
-    u32 unk494_5 : 13;
-    u32 unk494_18 : 8;
-    u32 unk494_26 : 6;
-} Ov015State;
-
-extern const Vec data_ov015_02269cdc;
-extern Ov015State data_ov015_0226b4a8;
-extern Ov015Work data_ov015_0226a4a8;
+extern const Vec3 data_ov015_02269cdc;
 extern IndexTable data_ov015_02269ecc;
 struct G3dModel;
 extern void func_0203aad4(struct G3dModel *model, int value);
@@ -67,24 +28,21 @@ extern int func_ov015_02264538(int *x, int *y);
 extern int func_ov015_02261298(int keys, int speed, int *dx, int *dy);
 extern int func_ov015_02264688(int *x, int *y);
 extern int func_ov015_022654e4(void);
-extern void func_ov000_021b8c74(Unk *obj, int value);
 extern void func_ov015_0226390c(int arg0, int arg1);
-extern int func_ov000_021b8c68(Unk *obj);
-extern int func_ov000_021b8c54(Unk *obj);
-extern void func_ov015_022648d4(int x, int y, int width, int height, Vec *out, int noMargin);
-extern void func_ov000_021b9c94(int *m, int *v);
-extern void func_ov015_022642d8(int index, Vec *scale, Vec *pos, const struct MtxFx33 *rotation);
+extern void func_ov015_022648d4(int x, int y, int width, int height, Vec3 *out, int noMargin);
+extern void func_ov000_021b9c94(struct MtxFx33 *m, int *v);
+extern void func_ov015_022642d8(int index, Vec3 *scale, Vec3 *pos, const struct MtxFx33 *rotation);
 
 void func_ov015_02263454(void) {
     Ov015Work *work = &data_ov015_0226a4a8;
-    Vec scale = data_ov015_02269cdc;
-    Vec angle = {0, 0, 0};
+    Vec3 scale = data_ov015_02269cdc;
+    Vec3 angle = {0, 0, 0};
     int held = 0;
     int next;
     int alpha = data_ov015_0226b4a8.unk494_18;
     int x = data_ov015_0226b4a8.unk450 >> 12;
     int y = data_ov015_0226b4a8.unk454 >> 12;
-    Vec pos;
+    Vec3 pos;
     struct MtxFx33 rotation;
     int touchX;
     int touchY;
@@ -99,7 +57,7 @@ void func_ov015_02263454(void) {
             alpha = 0xff;
         }
         scale.z = scale.x = (0x10 - alpha * 16 / 255) << 12;
-        func_0203aad4(work->unk74, 0x1f - alpha * 31 / 255);
+        func_0203aad4(work->unk70[0].model, 0x1f - alpha * 31 / 255);
     }
 
     if (func_ov015_02261a1c() == 0 && func_ov015_02261280() == 0 && func_ov015_02260418() == 0) {
@@ -150,7 +108,7 @@ void func_ov015_02263454(void) {
                 for (i = 0; i < 2; i++) {
                     IndexTable table = data_ov015_02269ecc;
                     int index = table.unk0[data_ov015_0226b4a8.unk494_0][i][3];
-                    Unk *obj = work->unkB70[index];
+                    Ov000Unk *obj = work->unkB70[index];
 
                     if (index != -1) {
                         func_ov000_021b8c74(obj, 0);
@@ -160,7 +118,7 @@ void func_ov015_02263454(void) {
                 state++;
                 break;
             case 1: {
-                Unk *objs[2];
+                Ov000Unk *objs[2];
                 int i;
 
                 for (i = 0; i < 2; i++) {
@@ -191,7 +149,7 @@ void func_ov015_02263454(void) {
     }
 
     func_ov015_022648d4(x, y, 0x200, 0x200, &pos, 0);
-    func_ov000_021b9c94(rotation.m, &angle.x);
+    func_ov000_021b9c94(&rotation, &angle.x);
     func_ov015_022642d8(0, &scale, &pos, &rotation);
     work->unk1494_18 = (u8)alpha;
 }

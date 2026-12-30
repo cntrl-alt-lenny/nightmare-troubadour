@@ -2,7 +2,7 @@
 #include "game/ov020_queue.h"
 
 /* The other player gains the life points only if the draw worked. */
-int Ov020_ResolveUpstartGoblin(Ov020Effect *effect) {
+int Ov020_ResolveUpstartGoblin(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }

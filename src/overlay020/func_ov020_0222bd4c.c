@@ -2,7 +2,7 @@
 
 /* gOv020_AreaActions[0].run: the original has the address of this member. */
 typedef struct {
-    CardFunction *run;
+    AreaActionRun *run;
     int pad4[3];
 } AreaActionFunction;
 

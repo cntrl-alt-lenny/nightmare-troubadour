@@ -1,4 +1,5 @@
 #include "game/ov015_shared.h"
+#include "game/scene2d.h"
 
 extern void func_ov015_02265928(int arg0);
 extern void func_ov015_02265534(void);
@@ -7,7 +8,7 @@ extern void func_ov015_022660b8(int index);
 
 void func_ov015_022652b4(int arg0) {
     Ov015_0226b9c4 *work = &data_ov015_0226b9c4;
-    u16 *palette = (u16 *)0x05000480;
+    u16 *palette = DB_BG_PALETTE(4);
     int mode = work->unk68_11;
     int next, count, index, step;
     int j;

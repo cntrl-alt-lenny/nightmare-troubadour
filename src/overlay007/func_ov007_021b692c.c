@@ -1,15 +1,11 @@
+#include "game/ov007_shared.h"
+#include "game/scene2d.h"
+
 typedef unsigned int u32;
 
-typedef struct {
-    char pad0[0xc];
-    int unkc;
-} Unk021b692c;
-
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
-
-int func_ov007_021b692c(Unk021b692c *arg0, int show) {
-    arg0->unkc = show;
-    if (arg0->unkc) {
+int func_ov007_021b692c(Ov007_021b8e90 *arg0, int show) {
+    arg0->unkC = show;
+    if (arg0->unkC) {
         u32 planes = (REG_DB_DISPCNT & 0x1f00) >> 8;
         u32 rest = REG_DB_DISPCNT & ~0x1f00;
 

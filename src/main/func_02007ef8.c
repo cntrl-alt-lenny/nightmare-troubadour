@@ -1,22 +1,19 @@
+#include "game/save_io.h"
 #include "game/save.h"
 
 typedef struct {
     u32 unk0;
     u32 unk4;
     u8 unk8[sizeof(Save)];
-} SaveBlock;
+} PackedSave;
 
 extern void Scene_RecordCurrent(void);
 extern void func_02007e48(void);
-extern u32 func_0204b174(const void *src, u32 size, void *dst);
-extern u32 func_02009154(void *data, u32 size);
-extern int CARD_IsEnabled(void);
+extern u32 func_0204b174(const u8 *src, u32 size, u8 *dst);
 extern int OS_GetLockID(void);
-extern void Cartridge_LockBackup(u16 lock_id);
 extern int func_02052128(unsigned int source, void *dest, unsigned int length, void (*callback)(void *argument), void *argument, int async);
 extern int func_02052058(unsigned int dest, const void *source, unsigned int length, void (*callback)(void *argument), void *argument, int async);
 extern void func_02009190(void);
-extern void Cartridge_UnlockBackup(u16 lock_id);
 extern void func_02047544(u16 lockId);
 
 int func_02007ef8(void) {
@@ -24,14 +21,14 @@ int func_02007ef8(void) {
     int result = 0;
     void *data;
     u32 size;
-    SaveBlock block;
+    PackedSave block;
     u32 oldSize;
 
     Scene_RecordCurrent();
     func_02007e48();
     gSave.unk00 = 0x59474454;
     data = block.unk8;
-    size = func_0204b174(&gSave, sizeof(gSave), data);
+    size = func_0204b174(gSave.bytes, sizeof(gSave), data);
     if (size == 0) {
         size = sizeof(gSave);
         data = &gSave;

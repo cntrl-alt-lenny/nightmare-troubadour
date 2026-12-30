@@ -1,11 +1,4 @@
-typedef struct {
-    unsigned char unk0;
-    unsigned char pad1;
-    short unk2;
-    unsigned char unk4;
-    unsigned char unk5[32];
-} BaseTen;
-
+#include "game/base_ten.h"
 void func_02056a98(BaseTen *d, int n) {
     unsigned char *p;
     unsigned char *end;
@@ -14,19 +7,19 @@ void func_02056a98(BaseTen *d, int n) {
 
     if (n < 0) {
     resetToZero: /* Negative precision and rounding away the last digit share this zero result. */
-        d->unk2 = 0;
-        d->unk4 = 1;
-        d->unk5[0] = '0';
+        d->power10 = 0;
+        d->used = 1;
+        d->digitBytes[0] = '0';
         return;
     }
-    if (n >= d->unk4) {
+    if (n >= d->used) {
         return;
     }
-    end = d->unk5;
+    end = d->digitBytes;
     p = end + n + 1;
     digit = *--p - '0';
     if (digit == 5) {
-        end += d->unk4;
+        end += d->used;
         do {
             --end;
             if (end <= p) {
@@ -52,12 +45,12 @@ void func_02056a98(BaseTen *d, int n) {
         }
     }
     if (carry) {
-        ++d->unk2;
-        d->unk4 = 1;
-        d->unk5[0] = '1';
+        ++d->power10;
+        d->used = 1;
+        d->digitBytes[0] = '1';
     } else if (n == 0) {
         goto resetToZero;
     } else {
-        d->unk4 = n;
+        d->used = n;
     }
 }

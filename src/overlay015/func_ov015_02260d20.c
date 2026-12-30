@@ -1,46 +1,24 @@
 #include "game/angle_tables.h"
+#include "game/main_shared.h"
+#include "game/ov000_core.h"
+#include "game/ov015_shared.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct {
-    u8 pad0[0x14];
-} Ov000Item;
-
-typedef struct {
-    u8 pad0[0xeb0];
-    Ov000Item unkEB0[4];
-    Ov000Item unkF00;
-    u8 padF14[0x1450 - 0xf14];
-    int unk1450;
-    int unk1454;
-    u8 pad1458[0x14ac - 0x1458];
-    u32 unk14AC_0 : 4;
-    u32 unk14AC_4 : 8;
-    u32 unk14AC_12 : 20;
-} Ov015Work;
-
-typedef struct {
-    u8 pad0[0x42];
-    u16 unk42;
-} Unk02094c60;
-
-extern Ov015Work data_ov015_0226a4a8;
 extern int data_ov015_0226b8f0;
 extern int data_ov015_0226b8f4;
 extern u8 data_ov015_0226b970[4];
 extern int data_ov015_0226b8e8;
 extern int data_ov015_0226b8ec;
 extern int data_ov015_0226a4a0;
-extern Unk02094c60 data_02094c60;
 
 extern void Touch_GetPoint(int *x, int *y);
 extern unsigned int Touch_IsHeld(void);
 extern int func_ov015_02261298(int keys, int speed, int *dx, int *dy);
 extern void func_ov015_0226171c(int value);
 extern int func_ov015_0226174c(void);
-extern int func_ov000_021b6420(Ov000Item *item);
 extern void func_ov015_02264848(int x, int y, int width, int height);
 extern int func_ov015_02261abc(void);
 
@@ -105,7 +83,7 @@ void func_ov015_02260d20(int arg0) {
             data_ov015_0226a4a0 = 1;
         } else {
             for (j = 0; j < 4; j++) {
-                if (func_ov000_021b6420(&work->unkEB0[j])) {
+                if (func_ov000_021b6420(&work->buttons[j])) {
                     data_ov015_0226a4a0 = 1;
                 }
             }

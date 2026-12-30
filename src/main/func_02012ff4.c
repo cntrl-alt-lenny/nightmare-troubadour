@@ -1,4 +1,4 @@
-extern int func_02018ba4(void);
+extern unsigned char func_02018ba4(void);
 extern int func_0201304c(int arg0);
 
 int func_02012ff4(void) {

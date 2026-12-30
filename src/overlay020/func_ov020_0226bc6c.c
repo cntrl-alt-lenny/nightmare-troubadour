@@ -1,9 +1,7 @@
+#include "game/scene2d.h"
 #include "game/ov020_status.h"
 #include "game/background_load.h"
-#include "game/memory_clear.h"
-
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include <nitro/mi.h>
 
 extern void *func_02006d98(const char *name, int align);
 extern void func_02006d70(void *arg0);
@@ -21,20 +19,20 @@ void func_ov020_0226bc6c(Ov020CardInfo *info) {
     u32 planes;
     u32 window;
 
-    *(volatile u32 *)0x04001010 = 0;
-    *(volatile u16 *)0x04001008 = (*(volatile u16 *)0x04001008 & ~3) | 3;
-    *(volatile u16 *)0x04001008 = (*(volatile u16 *)0x04001008 & 0x43) | 4;
+    REG_DB_BG0OFS = 0;
+    REG_DB_BG0CNT = (REG_DB_BG0CNT & ~3) | 3;
+    REG_DB_BG0CNT = (REG_DB_BG0CNT & 0x43) | 4;
     MI_CpuClearFast(G2S_GetBG0ScrPtr(), 0x800);
 
-    window = (*(volatile u16 *)0x04001048 & ~0x3f) | 0xb;
-    *(volatile u16 *)0x04001048 = window | 0x20;
-    window = (*(volatile u16 *)0x0400104a & ~0x3f) | 0x1f;
-    *(volatile u16 *)0x0400104a = window | 0x20;
-    *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0xe000) | 0x2000;
-    *(volatile u16 *)0x04001040 = 0xff;
-    *(volatile u16 *)0x04001044 = 0xb0c0;
-    planes = (*(volatile u32 *)0x04001000 & 0x1f00) >> 8;
-    *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((planes | 1) << 8);
+    window = (REG_DB_WININ & ~0x3f) | 0xb;
+    REG_DB_WININ = window | 0x20;
+    window = (REG_DB_WINOUT & ~0x3f) | 0x1f;
+    REG_DB_WINOUT = window | 0x20;
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0xe000) | 0x2000;
+    REG_DB_WIN0H = 0xff;
+    REG_DB_WIN0V = 0xb0c0;
+    planes = (REG_DB_DISPCNT & 0x1f00) >> 8;
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | ((planes | 1) << 8);
 
     file = func_02006d98(data_ov020_0227f23c, 4);
     func_0201bafc(&first);

@@ -65,8 +65,8 @@ int func_ov020_021dee48(void) {
                 }
             }
         }
-        data_ov020_0227ff30.unk300_16 = 0;
-        data_ov020_0227ff30.unk300_18 = 0;
+        data_ov020_0227ff30.reply.unk300_16 = 0;
+        data_ov020_0227ff30.reply.unk300_18 = 0;
         gOv020_Chain.startState = 0;
         gOv020_Chain.choiceState = 0;
         gOv020_Chain.buildState++;
@@ -97,10 +97,10 @@ int func_ov020_021dee48(void) {
 
             if (result != 0) {
                 effect->startOK = (u16)(result > 0 ? 1 : 0);
-                data_ov020_0227ff30.unk300_18 = 1;
+                data_ov020_0227ff30.reply.unk300_18 = 1;
             }
         }
-        if (data_ov020_0227ff30.unk300_18) {
+        if (data_ov020_0227ff30.reply.unk300_18) {
             if (effect->startOK) {
                 gOv020_Chain.buildState++;
             } else {
@@ -134,10 +134,10 @@ int func_ov020_021dee48(void) {
 
             if (result != 0) {
                 effect->choiceOK = (u16)(result > 0 ? 1 : 0);
-                data_ov020_0227ff30.unk300_16 = 1;
+                data_ov020_0227ff30.reply.unk300_16 = 1;
             }
         }
-        if (data_ov020_0227ff30.unk300_16) {
+        if (data_ov020_0227ff30.reply.unk300_16) {
             if (effect->choiceOK) {
                 gOv020_Chain.buildState++;
             } else {

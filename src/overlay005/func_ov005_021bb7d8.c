@@ -3,12 +3,12 @@
 extern u32 data_02097b5c[];
 extern u32 data_02097bac[];
 extern int data_ov005_021c03b0[];
-extern int func_02027984(void *arg0, int *out, int max);
+extern int func_02027984(u32 pack, int *out, int capacity);
 extern u32 Card_GetRarity(int id);
-extern int func_020274c8(int arg0);
-extern u32 func_ov005_021bb7a8(Ov005_021bb7a8 *self);
+extern int func_020274c8(int cardId);
+extern u32 func_ov005_021bb7a8(Ov005_021c087c *self);
 
-int func_ov005_021bb7d8(Ov005_021bb7a8 *self) {
+int func_ov005_021bb7d8(Ov005_021c087c *self) {
     int cards[60];
     int rares[60];
     int count;

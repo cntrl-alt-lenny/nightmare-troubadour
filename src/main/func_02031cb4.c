@@ -1,12 +1,7 @@
-#include "game/memory_clear.h"
+#include "game/sound_load.h"
+#include <nitro/mi.h>
 #include "game/sound.h"
 #include "game/sound_capture.h"
-
-typedef struct {
-    char pad0[0x10];
-    unsigned int unk10;
-    char pad14[0xc];
-} Unk0202fa88;
 
 typedef struct {
     unsigned int unk0;
@@ -14,7 +9,6 @@ typedef struct {
 } StreamInfo;
 
 extern void *NNS_SndArcGetStrmInfo(int idx);
-extern Unk0202fa88 *func_0202fa88(unsigned int id);
 extern int Mod(int a, int b);
 extern unsigned int NNS_SndArcGetFileOffset(unsigned int file);
 extern int func_020321c8(SoundStreamPlayer *player);
@@ -28,7 +22,7 @@ int func_02031cb4(SoundStreamPlayer *player) {
     unsigned int start;
     SoundStreamCursor *cursors;
     StreamInfo *info;
-    Unk0202fa88 *block;
+    SoundBlock *block;
     int format;
     SoundRamp *volume;
     SoundRamp *fade;
@@ -69,11 +63,11 @@ int func_02031cb4(SoundStreamPlayer *player) {
     pan->current = pan->target = 0x4000;
     pan->frames = 0;
     for (i = 0; i < 8; i++) {
-        player->state->slots[i].unk0 = 0;
-        player->state->slots[i].unk7 = 0xff;
+        player->state->slots[i].key = 0;
+        player->state->slots[i].adpcm.unk03 = 0xff;
     }
     player->unkc0 = 0;
-    player->unkb4 = 0;
+    player->nextAdpcmSlot = 0;
     player->pos = NNS_SndArcGetFileOffset(info->unk0);
     player->unkbd = info->unk4;
     player->channelCount = player->header->channelCount;
@@ -104,7 +98,7 @@ int func_02031cb4(SoundStreamPlayer *player) {
         header = player->header;
         count = header->blockCount;
         samples = header->blockSamples * (count - 1);
-        player->end = samples + header->unk3c;
+        player->end = samples + header->lastBlockSamples;
         break;
     }
     if (func_020321c8(player) == 0) {

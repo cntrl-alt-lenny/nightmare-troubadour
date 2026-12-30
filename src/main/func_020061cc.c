@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 
 typedef struct SpriteQueue SpriteQueue;
 extern SpriteQueue *data_02093e24;

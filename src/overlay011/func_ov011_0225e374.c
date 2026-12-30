@@ -3,36 +3,22 @@
 #include "game/ov011_work.h"
 #include "game/save.h"
 #include "game/shared_scene.h"
+#include "game/deck_cards.h"
+#include "game/ov000_shared.h"
+#include "game/named_deck.h"
+#include "game/main_shared.h"
+#include "game/scene2d.h"
 
-#define REG_BLDCNT (*(volatile u16 *)0x04000050)
-#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
-
-typedef struct {
-    int unk0;
-    int unk4;
-    char pad8[0xa4];
-    u16 unkAC[1];
-} Object;
-
-typedef struct {
-    char unk0[0x100];
-} UnkRequest;
-
-extern char data_020975a8[];
-extern Object data_02094d80;
+extern NamedDeck data_020975a8;
 extern void Main_SetTransferPoll(int (*poll)(void));
 extern void func_ov000_021ba5b0(void);
 extern void func_ov000_021bda24(void);
 extern void func_02005be4(void);
 extern u32 func_ov011_0226bb24(void);
-extern void func_ov000_021bd22c(char *dst);
-extern void func_ov011_022654d0(char *dst);
-extern void func_020120bc(int arg0, UnkRequest *request);
 extern BOOL Wireless_HasActivity(void);
 extern BOOL Wireless_IsParent(void);
 extern int func_020119d4(void);
 extern void Scene_SetFunction(int (*scene)(void));
-extern void func_ov000_021bd108(Object *obj);
 extern void func_ov011_0225e2c0(void);
 extern void func_02006c74(int first, int second, SceneStep start);
 
@@ -53,18 +39,18 @@ int func_ov011_0225e374(void) {
     switch (data_ov011_0226c2e4.unkd40) {
     case 0:
         if (result != 0) {
-            UnkRequest request;
+            NamedDeck request;
 
-            func_ov000_021bd22c(request.unk0);
-            func_ov011_022654d0(request.unk0);
+            func_ov000_021bd22c(&request);
+            func_ov011_022654d0(&request);
             func_020120bc(0, &request);
         } else {
-            func_ov000_021bd22c(data_020975a8);
-            func_ov011_022654d0(data_020975a8);
+            func_ov000_021bd22c(&data_020975a8);
+            func_ov011_022654d0(&data_020975a8);
         }
         break;
     case 1: {
-        UnkRequest request;
+        NamedDeck request;
         int isChild;
 
         if (Wireless_HasActivity()) {
@@ -72,14 +58,14 @@ int func_ov011_0225e374(void) {
         } else {
             isChild = 0;
         }
-        func_ov000_021bd22c(request.unk0);
-        func_ov011_022654d0(request.unk0);
+        func_ov000_021bd22c(&request);
+        func_ov011_022654d0(&request);
         func_020120bc(isChild, &request);
         Scene_SetFunction(func_020119d4);
         break;
     }
     case 2:
-        func_ov000_021bd108(&data_02094d80);
+        func_ov000_021bd108((DeckCards *)&data_02094d80[0]);
         func_02006c74(0x16, 0xe, (SceneStep)func_ov011_0225e2c0);
         break;
     }

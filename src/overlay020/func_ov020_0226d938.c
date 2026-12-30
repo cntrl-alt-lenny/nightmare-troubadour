@@ -1,15 +1,10 @@
+#include "game/sprite_cell.h"
+#include "nnsys/g2d.h"
 #include "game/ov020_status.h"
 #include "game/ov020_duel_info.h"
 
-typedef struct {
-    u32 attr;
-    u16 tile;
-} Sprite;
-
 typedef struct OamManager OamManager;
 extern OamManager data_ov020_02282b14;
-
-extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
 
 void func_ov020_0226d938(Ov020DuelStatus *self, int side) {
     int digits[5];
@@ -28,26 +23,26 @@ void func_ov020_0226d938(Ov020DuelStatus *self, int side) {
         value /= 10;
     } while (value != 0);
     cursor = x + 0x13 + n * 7 / 2;
-    digit.attr = 0x2000;
-    digit.tile = 0;
+    digit.attr01 = 0x2000;
+    digit.attr2 = 0;
     for (i = 0; i < n; i++) {
         cursor -= 7;
-        digit.attr = (digit.attr & 0xfe00ff00) | ((y + 1) & 0xff) | ((cursor & 0x1ff) << 16);
-        digit.tile = (digit.tile & ~0x3ff) | ((0x2400 + (digits[i] << 6)) / 32);
+        digit.attr01 = (digit.attr01 & 0xfe00ff00) | ((y + 1) & 0xff) | ((cursor & 0x1ff) << 16);
+        digit.attr2 = (digit.attr2 & ~0x3ff) | ((0x2400 + (digits[i] << 6)) / 32);
         NNS_G2dEntryOamManagerOam(&data_ov020_02282b14, &digit, 1);
     }
-    icon.attr = ((x & 0x1ff) << 16) | ((y & 0xff) | 0x40002000);
+    icon.attr01 = ((x & 0x1ff) << 16) | ((y & 0xff) | 0x40002000);
     if (side == (gOv020_DuelInfo.localPlayer ^ 1)) {
         reverse = 1;
     } else {
         reverse = 0;
     }
-    icon.tile = (0x2700 + reverse * 0x180) / 32;
+    icon.attr2 = (0x2700 + reverse * 0x180) / 32;
     NNS_G2dEntryOamManagerOam(&data_ov020_02282b14, &icon, 1);
-    icon.attr = (icon.attr & 0xfe00ff00) | (y & 0xff) | (((x + 15) & 0x1ff) << 16);
+    icon.attr01 = (icon.attr01 & 0xfe00ff00) | (y & 0xff) | (((x + 15) & 0x1ff) << 16);
     NNS_G2dEntryOamManagerOam(&data_ov020_02282b14, &icon, 1);
-    icon.attr = (icon.attr & 0xfe00ff00) | (y & 0xff) | (((x + 21) & 0x1ff) << 16);
-    icon.attr = (icon.attr & 0xc1fffcff) | 0x10000000;
+    icon.attr01 = (icon.attr01 & 0xfe00ff00) | (y & 0xff) | (((x + 21) & 0x1ff) << 16);
+    icon.attr01 = (icon.attr01 & 0xc1fffcff) | 0x10000000;
     NNS_G2dEntryOamManagerOam(&data_ov020_02282b14, &icon, 1);
     cursor = 0x58;
     n = self->lifePoints[side];
@@ -56,8 +51,8 @@ void func_ov020_0226d938(Ov020DuelStatus *self, int side) {
     }
     n = (n + 99) / 100;
     reverse = side == (gOv020_DuelInfo.localPlayer ^ 1);
-    bar.attr = 0x6000;
-    bar.tile = (0x2680 + reverse * 0x180) / 32;
+    bar.attr01 = 0x6000;
+    bar.attr2 = (0x2680 + reverse * 0x180) / 32;
     y += reverse * 4;
     if (side == (gOv020_DuelInfo.localPlayer ^ 1)) {
         cursor += 0x50;
@@ -66,7 +61,7 @@ void func_ov020_0226d938(Ov020DuelStatus *self, int side) {
             if (n < 16) {
                 cursor += 16 - n;
             }
-            bar.attr = (bar.attr & 0xfe00ff00) | (y & 0xff) | ((cursor & 0x1ff) << 16);
+            bar.attr01 = (bar.attr01 & 0xfe00ff00) | (y & 0xff) | ((cursor & 0x1ff) << 16);
             NNS_G2dEntryOamManagerOam(&data_ov020_02282b14, &bar, 1);
             n -= 16;
         }
@@ -75,7 +70,7 @@ void func_ov020_0226d938(Ov020DuelStatus *self, int side) {
             if (n < 16) {
                 cursor -= 16 - n;
             }
-            bar.attr = (bar.attr & 0xfe00ff00) | (y & 0xff) | ((cursor & 0x1ff) << 16);
+            bar.attr01 = (bar.attr01 & 0xfe00ff00) | (y & 0xff) | ((cursor & 0x1ff) << 16);
             NNS_G2dEntryOamManagerOam(&data_ov020_02282b14, &bar, 1);
             n -= 16;
             cursor += 16;

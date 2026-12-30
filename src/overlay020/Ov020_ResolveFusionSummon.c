@@ -1,3 +1,8 @@
+#include "game/ov020_effect_steps.h"
+#include "game/ov020_field_selection.h"
+#include "game/ov020_queue_moves.h"
+#include "game/ov020_prompt.h"
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_types.h"
@@ -5,15 +10,13 @@
 
 extern u32 data_ov020_02280824[];
 
-extern int Ov020_CanActivateFusionFromList(Ov020Effect *effect, Ov020Effect *previous);
-extern void Ov020_ShowPrompt(int player, int text);
+extern int Ov020_CanActivateFusionFromList(Ov020Effect *effect, Ov020Effect *unusedContext);
 extern void Ov020_OpenCardList(int player, int mode, int card, int filter);
 extern Ov020CardWord *Ov020_GetChosenListCard(void);
 extern int func_ov020_022188c0(int player, int fusionId);
 extern int func_ov020_02218e3c(int fusionId);
 extern void func_ov020_02218de4(void);
 extern int Ov020_GetOwnFusionMaterialAction(int player, int slot, int index);
-extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
 extern int Ov020_IsTargetPicked(void);
 extern int Ov020_GetRawCardIdAt(int player, int slot, int index);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
@@ -23,12 +26,9 @@ extern u32 Ov020_FindCard(u32 copy);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov020_PayChainEnergyCost(int player);
 extern void func_ov020_021d4d9c(int player, Ov020CardWord *card, int a);
-extern void Ov020_QueueRemoveFromPlayByHandCopy(int player, Ov020CardWord *card, int flags);
 extern int func_ov020_021d75dc(int player, int slot);
 extern int Ov020_RemoveSlotFromPlay(Ov020Effect *effect, int player, int slot, int flags);
 extern int Ov020_FindFreeMonsterZone(int player);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
-extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 
 int Ov020_ResolveFusionSummon(Ov020Effect *effect, Ov020Effect *previous) {
     int player = effect->player ^ effect->swapPlayer;

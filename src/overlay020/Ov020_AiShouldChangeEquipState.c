@@ -3,7 +3,7 @@
 extern int Ov020_GetEquippedSlot(int player, int slot);
 extern int Ov020_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
 
-int Ov020_AiShouldChangeEquipState(Ov020Effect *effect) {
+int Ov020_AiShouldChangeEquipState(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
 
     if (effect->slot >= 5) {

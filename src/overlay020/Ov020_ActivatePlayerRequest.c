@@ -25,6 +25,6 @@ void Ov020_ActivatePlayerRequest(void) {
     message.unk0 = data_ov020_0228204c.requestKind;
     Ov020_CopyDuelBytes(message.unk2, gOv020_RequestValues, sizeof(message.unk2));
     Ov020_SendLinkMessage(0x1d, -1, &message, sizeof(message));
-    data_ov020_0227ff30.unk300 &= ~0x4000;
+    data_ov020_0227ff30.reply.unk300 &= ~0x4000;
     data_ov020_0228204c.requestRemote = 1;
 }

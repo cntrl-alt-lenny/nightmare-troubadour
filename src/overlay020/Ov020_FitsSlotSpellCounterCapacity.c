@@ -4,7 +4,7 @@
 extern int Ov020_GetSlotSpellCounterCount(int player, int slot);
 extern int Card_GetSpellCounterLimit(int id);
 
-int Ov020_FitsSlotSpellCounterCapacity(Ov020Effect *effect, int player, int slot) {
+int Ov020_FitsSlotSpellCounterCapacity(Ov020Effect *unusedEffect, int player, int slot) {
     int id = Ov020_GetSlot(player, slot)->card.id;
 
     if (id == 0) {

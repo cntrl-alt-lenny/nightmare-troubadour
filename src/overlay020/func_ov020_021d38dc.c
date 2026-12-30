@@ -1,27 +1,14 @@
 #include "game/ov020_duel_link.h"
 
-struct Ov020Command {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-};
-
-typedef struct {
-    u8 pad0[0x34];
-    struct Ov020Command unk34;
-} Unk_02280230;
-
-extern Unk_02280230 data_ov020_02280230;
 extern struct Ov020Command data_ov020_02280264;
 extern void Ov020_StoreCommandStub(struct Ov020Command *unused0);
 
 void func_ov020_021d38dc(u16 command, u16 a, u16 b, u16 c) {
-    data_ov020_02280230.unk34.unk0 = command;
-    data_ov020_02280230.unk34.unk2 = a;
-    data_ov020_02280230.unk34.unk4 = b;
-    data_ov020_02280230.unk34.unk6 = c;
-    data_ov020_0227ff30.unk300 |= 0x80;
-    data_ov020_0227ff30.unk33c = 0;
+    data_ov020_02280230.command.p = command;
+    data_ov020_02280230.command.a = a;
+    data_ov020_02280230.command.b = b;
+    data_ov020_02280230.command.c = c;
+    data_ov020_0227ff30.reply.unk300 |= 0x80;
+    data_ov020_0227ff30.reply.unk33c = 0;
     Ov020_StoreCommandStub(&data_ov020_02280264);
 }

@@ -1,16 +1,10 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_effect.h"
 
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 18;
-} Ov020CardWord;
-
 extern u32 Ov020_FindCard(u32 copy);
-extern Ov020CardWord *Ov020_GetCardWord(int player, int area, int index);
 extern int Card_IsMonster(int id);
 
-int Ov020_CanActivateMichizure(Ov020Effect *effect) {
+int Ov020_CanActivateMichizure(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (effect->event == 0x16 || effect->event == 0x1b) {
         SlotDepartureEvent *departure = &effect->departure;
         if (departure->slot <= 4 && departure->skipCheck == 0 && departure->destination == 14) {

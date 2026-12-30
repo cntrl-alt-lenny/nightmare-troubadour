@@ -1,17 +1,16 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_prompt.h"
+#include "game/ov020_slot_stats.h"
+#include "game/ov020_duel.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-extern void Ov020_ShowPrompt(int player, int text);
 extern int func_ov020_021e6610(Ov020Effect *effect, int player, int slot);
-extern void func_ov020_0224e1c8(int player, int id, int (*fits)(Ov020Effect *effect, int player, int slot));
-extern void func_ov020_0222c53c(int (*filter)(Ov020Effect *effect, int player, int slot));
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 extern int func_ov020_021c6474(int player, int slot);
 extern int Ov020_TributeOwnSlot(int player, int slot);
-extern int Ov020_CountSetBits(u32 mask);
 
-int Ov020_StartElementalBurst(Ov020Effect *effect) {
+int Ov020_StartElementalBurst(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player;
     int slot;
 
@@ -41,7 +40,7 @@ int Ov020_StartElementalBurst(Ov020Effect *effect) {
                 effect->targets[0] |= 1 << func_ov020_021c6474(player, slot);
             }
             Ov020_TributeOwnSlot(player, slot);
-            if (effect->targets[1] + Ov020_CountSetBits(effect->targets[0]) >= 4) {
+            if (effect->targets[1] + (int)Ov020_CountSetBits(effect->targets[0]) >= 4) {
                 return 1;
             }
         }

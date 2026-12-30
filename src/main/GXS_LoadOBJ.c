@@ -1,3 +1,4 @@
+#include "game/scene2d.h"
 #include "game/gx_dma.h"
 #include <nitro/mi.h>
 
@@ -11,7 +12,7 @@ typedef unsigned int u32;
     }
 
 static inline void *GetPtr(void) {
-    return (void *)0x6600000;
+    return (void *)SUB_OBJ_TILES;
 }
 
 static inline void Load(const void *src, u32 off, u32 len) {

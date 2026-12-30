@@ -1,13 +1,10 @@
 #include "game/ov005_shared.h"
 #include "game/script_player.h"
+#include "game/angle_tables.h"
 
-extern char data_0208dee0[];
-extern const short gSinCosTable[];
-extern Ov005_021c0ef4 data_ov005_021c0ef4;
+extern const u32 data_0208dee0[];
 
-extern Script *func_0201f130(void *entry);
-extern int func_020202b8(int index, char *text);
-extern int func_ov005_021bfd54(Ov005_021c0ef4 *self, int arg1, int arg2);
+extern int func_020202b8(int option, char *value);
 
 int func_ov005_021bf4cc(Ov005_021bf1e8 *self) {
     int i;

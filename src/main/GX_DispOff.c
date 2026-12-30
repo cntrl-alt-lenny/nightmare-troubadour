@@ -1,9 +1,10 @@
+#include "game/scene2d.h"
 #include "game/display_mode.h"
 #include "game/display_load.h"
 #include "game/display_flag.h"
 
 void GX_DispOff(void) {
-    volatile unsigned int *reg = (volatile unsigned int *)0x4000000;
+    volatile unsigned int *reg = &REG_DISPCNT;
     unsigned int val = *reg;
 
     gGX_IsDispOn[0] = 0;

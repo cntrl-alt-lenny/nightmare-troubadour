@@ -2,7 +2,7 @@
 
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 
-int func_ov020_021f7798(Ov020Effect *effect) {
+int func_ov020_021f7798(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (Ov020_SlotHasEffect(effect->player, effect->slot, effect->id) != 0) {
         return 0;
     }

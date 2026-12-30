@@ -1,20 +1,11 @@
 #include "game/save.h"
-
-typedef struct {
-    char pad0[0xb4];
-    int unkb4[62];
-    int unk1ac;
-    int unk1b0;
-    int unk1b4[5];
-    char pad1c8[8];
-    int unk1d0;
-} UnkStruct;
+#include "game/ov005_shared.h"
 
 extern u32 data_02097b0c[];
-extern int func_020274c8(int arg0);
+extern int func_020274c8(int cardId);
 extern void func_02027538(int arg0, int arg1);
 
-int func_ov005_021bc030(UnkStruct *self) {
+int func_ov005_021bc030(Ov005_021c087c *self) {
     int won[4];
     int lost[4];
     int index;
@@ -54,11 +45,11 @@ int func_ov005_021bc030(UnkStruct *self) {
     for (i = 0; i < 5; i++) {
         func_02027538(self->unk1b4[i], 1);
     }
-    points = gSave.titles[0] - 0x96;
+    points = gSave.points - 0x96;
     if (points < 0) {
         points = 0;
     }
-    gSave.titles[0] = points;
+    gSave.points = points;
     data_02097b0c[self->unkb4[self->unk1ac]] |= 1 << self->unk1b0;
     gSave.unkc54 |= 1 << self->unkb4[self->unk1ac];
     return 1;

@@ -1,3 +1,5 @@
+#include <nitro/os_sync.h>
+#include <nitro/fs_inner.h>
 typedef unsigned short u16;
 typedef unsigned int u32;
 
@@ -30,8 +32,6 @@ struct FSArchive {
 
 extern int OS_DisableIrq(void);
 extern int OS_RestoreIrq(int state);
-extern void FSi_ReleaseCommand(FsFile *file, int result);
-extern void OS_WakeupThread(u16 *queue);
 extern void FS_InitFile(void *file);
 
 static inline int is_cancelled(FsFile *file) {

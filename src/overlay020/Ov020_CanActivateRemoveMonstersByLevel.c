@@ -7,7 +7,7 @@ extern int Ov020_CountMonsters(int player);
 extern int Ov020_CountMonstersInGrave(int player);
 extern int func_ov020_021c6c60(int player, int slot);
 
-int Ov020_CanActivateRemoveMonstersByLevel(Ov020Effect *effect, Ov020Effect *previous) {
+int Ov020_CanActivateRemoveMonstersByLevel(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int removable;
     int player;
     int slot;

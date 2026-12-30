@@ -6,7 +6,6 @@
 #include "game/ov020_slot_stats.h"
 
 /* failedDraw of the first player */
-extern Ov020PlayerWord data_ov020_0228106c[];
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 
 void Ov020_CommandDrawCards(void) {
@@ -39,7 +38,7 @@ void Ov020_CommandDrawCards(void) {
         from.battlePosition = 0;
         from.faceUp = 0;
         to.faceUp = (u16)Ov020_IsCardVisible(to.player, to.area, to.index);
-        Ov020_StartScreenCommand(0x18, gOv020_CommandQueue.card.id, *(u16 *)&from, *(u16 *)&to);
+        Ov020_StartScreenCommand(0x18, gOv020_CommandQueue.card.id, from.raw, to.raw);
         gOv020_CommandQueue.step++;
         return;
     case 2:

@@ -1,13 +1,5 @@
+#include "game/ov020_board.h"
 #include "game/ov020_status.h"
-typedef struct {
-    int x, y, z;
-} Ov020EffectPoint;
-
-typedef struct {
-    void *script;
-    int effectId;
-} Ov020SpriteEffect;
-
 typedef struct {
     char pad0[0xbbc];
     int mode;
@@ -19,12 +11,8 @@ typedef struct {
     int recovery;
 } Ov020Animation;
 
-extern Ov020SpriteEffect data_ov020_02284280[16];
-
-extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *position, int arg4);
-
 static inline int contains(int i) {
-    Ov020SpriteEffect *p = data_ov020_02284280;
+    Ov020SpriteEffect *p = data_ov020_02284280.slots;
 
     for (; i < 16; i++, p++) {
         if (p->script && p->effectId == 0x19) {
@@ -45,7 +33,7 @@ int func_ov020_0226ef8c(Ov020Animation *self) {
         if (self->timer < 15) {
             break;
         }
-        func_ov020_022761e8(data_ov020_02284280, 0x19, self->argument, 0, 0);
+        func_ov020_022761e8(data_ov020_02284280.slots, 0x19, self->argument, 0, 0);
         self->step = 2;
         self->timer = 0;
         break;

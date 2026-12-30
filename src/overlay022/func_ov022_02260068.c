@@ -1,7 +1,7 @@
 #include "game/ov022_shared.h"
 #include "game/shared_scene.h"
 #include "game/save.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 
 typedef struct {
     int unk0[5][2];
@@ -15,7 +15,6 @@ extern unsigned short *G2S_GetBG2ScrPtr(void);
 extern unsigned short *G2S_GetBG1ScrPtr(void);
 extern void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 extern void *Vram_GetSubBg1TileBase(void);
-extern void func_ov022_0225f3e4(Ov022_02267e44Part2B40_ *arg0, void *arg1, int x, int y, int arg4, int frame);
 
 void func_ov022_02260068(void) {
     Ov022_02267e44 *scene = &data_ov022_02267e44;
@@ -57,9 +56,9 @@ void func_ov022_02260068(void) {
         } else if (scene->unk94 >= 0) {
             Unk_02267b68 frames = data_ov022_02267b68;
 
-            func_ov022_0225f3e4(&scene->unk2B40, (void *)2, 36,
+            func_ov022_0225f3e4(&scene->unk2B40, 2, 36,
                                 112 - scene->unk88, 2, (scene->unk94 == 1) + (frames.unk0 + gSave.language)[-1][0]);
-            func_ov022_0225f3e4(&scene->unk2B40, (void *)2, 140,
+            func_ov022_0225f3e4(&scene->unk2B40, 2, 140,
                                 112 - scene->unk88, 2, (scene->unk94 == 2) + (frames.unk0 + gSave.language)[-1][1]);
         }
     } else if (scene->unk78 > 0) {

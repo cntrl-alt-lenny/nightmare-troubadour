@@ -1,6 +1,6 @@
-typedef unsigned short u16;
+#include "game/ov020_request.h"
 
-extern void Ov020_StartPlayerRequestWithValues(int player, int arg1, const void *src, int size);
+typedef unsigned short u16;
 
 void func_ov020_02238c94(int player, int effectId, const u16 *cards, int count) {
     u16 values[8];

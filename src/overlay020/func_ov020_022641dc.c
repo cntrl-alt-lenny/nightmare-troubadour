@@ -1,9 +1,9 @@
+#include "game/scene2d.h"
 #include "game/background_load.h"
 #include "game/ov020_shared.h"
 
 #include "game/ov020_banner.h"
 
-struct SoundEntry;
 extern const char *data_ov020_0227ed48[];
 extern const char data_ov020_0227ed60[];
 extern const char data_ov020_0227ed78[];
@@ -15,7 +15,6 @@ extern void Ov020_SetCardTextView(int view);
 extern int OS_SPrintf(char *dst, const char *format, ...);
 extern void *func_02006d98(const char *path, int mode);
 extern void func_02006d70(void *arg0);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 void func_ov020_022641dc(Ov020Banner *banner, int mode, int index) {
     banner->mode = mode;

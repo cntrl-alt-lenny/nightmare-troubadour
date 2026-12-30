@@ -9,19 +9,8 @@ typedef struct {
     u8 pad4[0xe4];
 } Ov020DeckField;
 
-typedef struct {
-    int unk0;
-    u8 pad4[0x7c8];
-} UnkPlayerField;
-
-extern UnkPlayerField data_ov020_0228106c[];
-extern UnkPlayerField data_ov020_02281070[];
-extern UnkPlayerField data_ov020_02281074[];
-extern UnkPlayerField data_ov020_02281078[];
-extern UnkPlayerField data_ov020_0228107c[];
-extern UnkPlayerField data_ov020_02281080[];
 /* The decks inside gOv020_DuelInfo, and their third word, are also reached through own symbols. */
-extern DeckCards data_ov020_0227fa48[];
+extern DeckCards data_ov020_0227fa48[2];
 extern Ov020DeckField data_ov020_0227fa50[];
 extern int data_02094d00[2];
 
@@ -67,17 +56,17 @@ int func_ov020_02262b8c(int bonus) {
     case 8:
         return Ov020_GetDuelRecord(0x21);
     case 9:
-        return data_ov020_02281070[gOv020_DuelInfo.localPlayer & 1].unk0;
+        return data_ov020_02281070[gOv020_DuelInfo.localPlayer & 1].signedValue;
     case 0xa:
-        return data_ov020_02281074[gOv020_DuelInfo.localPlayer & 1].unk0;
+        return data_ov020_02281074[gOv020_DuelInfo.localPlayer & 1].signedValue;
     case 0xb:
-        return data_ov020_0228106c[(gOv020_DuelInfo.localPlayer ^ 1) & 1].unk0;
+        return data_ov020_0228106c[(gOv020_DuelInfo.localPlayer ^ 1) & 1].signedValue;
     case 0xc:
-        return data_ov020_02281080[gOv020_DuelInfo.localPlayer & 1].unk0;
+        return data_ov020_02281080[gOv020_DuelInfo.localPlayer & 1].signedValue;
     case 0xd:
-        return data_ov020_0228107c[gOv020_DuelInfo.localPlayer & 1].unk0;
+        return data_ov020_0228107c[gOv020_DuelInfo.localPlayer & 1].signedValue;
     case 0xe:
-        return data_ov020_02281078[gOv020_DuelInfo.localPlayer & 1].unk0;
+        return data_ov020_02281078[gOv020_DuelInfo.localPlayer & 1].signedValue;
     case 0xf:
         return Ov020_GetDuelRecord(0x22);
     case 0x10:

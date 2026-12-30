@@ -1,30 +1,24 @@
 #include "game/ov000_object.h"
 #include "game/ov000_core.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov011_shared.h"
 #include "game/ov011_work.h"
 #include "game/save.h"
+#include "game/ov000_shared.h"
 
 typedef struct Model Model;
-typedef Ov000Button UnkParam;
-typedef Ov000Object Object;
 
 extern void *func_ov000_021bdbbc(void);
 extern void func_ov000_021bb318(Ov000Object *obj, Ov000Texture *texture);
 extern void func_ov000_021bb6cc(Ov000Object *self, u32 value);
-extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
-extern void func_ov000_021bb5d8(Ov000Object *obj, int z);
 extern void func_ov011_0226472c(int index, int value);
-extern void func_ov000_021b6678(Ov000Button *button, u32 x, u32 y, int width, int height);
-extern void func_ov000_021b6664(Ov000Button *button, int (*draw)(Ov000Button *button));
-extern void func_ov000_021b666c(Ov000Button *button, int animation, int frame);
 extern int func_ov011_0225f2c4(Ov000Object *model, int arg1, int index, int arg3);
 extern void func_ov000_021bb654(Ov000Object *self, int x, int y);
 extern void func_ov000_021bb1e4(Ov000Object *obj, void (*callback)(Ov000Object *));
 extern void func_0203abf4(Model *model, int value);
 extern void func_0203aad4(G3dModel *model, int value);
-extern int func_ov011_02264878(UnkParam *param);
-extern void func_ov011_02264924(Object *obj);
+extern int func_ov011_02264878(Ov000Button *param);
+extern void func_ov011_02264924(Ov000Object *obj);
 
 void func_ov011_02264164(void)
 {

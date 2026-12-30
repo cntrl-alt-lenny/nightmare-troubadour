@@ -4,7 +4,7 @@
 extern int func_ov020_021bdaa4(int player, int slot);
 extern int func_ov020_021c45c8(int player, int cardId);
 
-int Ov020_AiUsesWaveMotionCannon(Ov020Effect *effect) {
+int Ov020_AiUsesWaveMotionCannon(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int count;
 
     if (effect->category == 0) {

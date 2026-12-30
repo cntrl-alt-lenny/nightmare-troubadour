@@ -16,14 +16,14 @@ extern int func_02007610(void);
 extern void Runtime_SetRandomSeed(u32 seed);
 extern u32 Card_GetId(int index);
 extern int Card_IsToken(int id);
-extern u8 func_020275d8(int id);
+extern int func_020275d8(int id);
 extern int Card_IsFusion(int id);
 extern int rand(void);
 extern int Card_IsMonster(int id);
 extern u32 Card_GetLevel(int id);
 extern int func_02027604(int id);
 extern int Card_HasSameName(int first, int second);
-extern void func_02007320(Ov000TextureNode *p);
+extern void func_02007320(void *block);
 
 static inline void *AllocForGroup(int size, int align, int group) {
     void *block = NNS_FndAllocFromExpHeapEx(data_02096f64.unk2c, size, align);

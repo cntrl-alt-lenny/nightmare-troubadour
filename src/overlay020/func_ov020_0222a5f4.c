@@ -1,3 +1,4 @@
+#include "game/ov020_display_commands.h"
 #include "game/ov020_slot_stats.h"
 #include "game/ov020_effect_steps.h"
 #include "game/ov020_player.h"
@@ -6,7 +7,6 @@
 extern int func_ov020_021bce70(int player, int slot, int sourceId);
 extern int func_ov020_021c2dfc(int player, int slot);
 extern int func_ov020_021c45c8(int player, int cardId);
-extern void Ov020_QueueShowActiveCardEffects(int player, int cardId);
 extern unsigned int Ov020_DestroySlotsBySourceCardId(int player, int sourceCardId, int mask);
 
 int func_ov020_0222a5f4(void) {

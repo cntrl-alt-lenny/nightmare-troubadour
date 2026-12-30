@@ -3,29 +3,10 @@
 #include "game/main_shared.h"
 #include "game/ov000_shared.h"
 
-typedef struct {
-    void *unk0;
-    char pad4[8];
-} Unk021b8dec;
-
-typedef struct {
-    const char *unk0;
-    G3dResFile **unk4;
-    void **unk8;
-    Unk021b8dec **unkc;
-    Ov000RenderObj *unk10;
-    int unk14;
-    int *unk18;
-    unsigned int unk1c_0 : 1;
-    Ov015WorkPartC9C *unk20;
-} Unk021b8e24;
-
 extern void *func_02006d98(const char *path, int mode);
 extern unsigned char func_ov000_021b8f58(G3dResFile *file);
 extern void func_02007564(void *arg0, int arg1);
-extern void func_ov000_021b8dec(Unk021b8dec *arg0);
-extern void *func_ov000_021b8f88(void *arg0, int arg1, void **arg2, void **arg3, int arg4);
-extern void func_02037224(void *obj, void *value);
+extern void func_02037224(G3dRenderObj *render, G3dAnmObj *obj);
 
 static inline void *AllocClear(int size) {
     void *block = NNS_FndAllocFromExpHeapEx(data_02096f64.unk2c, size, 4);
@@ -36,22 +17,21 @@ static inline void *AllocClear(int size) {
     return block;
 }
 
-int func_ov000_021b8e24(Ov000_021b8e24 *record) {
-    Unk021b8e24 *arg0 = (Unk021b8e24 *)record;
+int func_ov000_021b8e24(Ov000_021b8e24 *arg0) {
     G3dResFile *file;
     int count;
-    void **unk8;
-    Ov000RenderObj *unk10;
-    int unk14;
+    G3dModel **unk8;
+    G3dRenderObj *unk10;
+    void *unk14;
     int i;
-    Unk021b8dec **objs;
+    Ov000Unk **objs;
     int *ids;
     Ov015WorkPartC9C *out;
 
     *arg0->unk4 = func_02006d98(arg0->unk0, 4);
     file = *arg0->unk4;
     unk8 = arg0->unk8;
-    objs = arg0->unkc;
+    objs = arg0->unkC;
     unk10 = arg0->unk10;
     unk14 = arg0->unk14;
     ids = arg0->unk18;
@@ -60,9 +40,9 @@ int func_ov000_021b8e24(Ov000_021b8e24 *record) {
     for (i = 0; i < count; i++) {
         void *res;
 
-        *objs = AllocClear(sizeof(Unk021b8dec));
+        *objs = AllocClear(sizeof(Ov000Unk));
         func_ov000_021b8dec(*objs);
-        res = func_ov000_021b8f88(file, i, &unk8[*ids], (void **)*objs, unk14);
+        res = func_ov000_021b8f88(file, i, &unk8[*ids], &(*objs)->unk0, unk14);
         if (arg0->unk1c_0 == 0) {
             func_02037224(&unk10[*ids], (*objs)->unk0);
         }

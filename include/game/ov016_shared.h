@@ -5,24 +5,17 @@
 
 #include "types.h"
 #include "game/library_objects.h"
-
-typedef struct Ov016RenderObj {
-    u8 pad0[0x54];
-} Ov016RenderObj;                   /* 0x54 bytes */
-
-typedef struct Ov016Entry {
-    u32 unk0_0 : 1;
-    u32 unk0_1 : 31;
-    u8 pad4[0x10];
-} Ov016Entry;                       /* 0x14 bytes */
+#include "game/ov000_core.h"
 
 /* data_ov016_02269080 */
 typedef struct Ov016Work {
-    Ov016RenderObj unk0[0x12];
+    G3dRenderObj unk0[0x12];
     void *unk5e8[0x22];
     G3dResFile *unk670;
-    u8 pad674[0x148];
-    Ov016Entry unk7bc[2];
+    u8 pad674[0xe0];
+    G3dAnmObj *unk754;
+    u8 pad758[0x64];
+    Ov000Button unk7bc[2];
     u8 pad7E4[0xac];
     union {
         struct {
@@ -47,23 +40,39 @@ typedef struct Ov016Work {
             int unk898_0 : 8;
             u32 unk898_8 : 8;
             u32 unk898_16 : 2;
-            u32 : 1;
+            u32 unk898_18 : 1;
             u32 unk898_19 : 1;
             u32 unk898_20 : 8;
             u32 unk898_28 : 1;
-            u32 : 1;
+            u32 unk898_29 : 1;
             u32 unk898_30 : 1;
         };
     };
-    u8 pad89C[4];
+    u32 unk89c;
     void *unk8a0;
 } Ov016Work;                        /* 0x8a4 bytes */
 
 /* data_ov016_02262f4c */
+typedef struct {
+    unsigned short x, y;
+} Ov016Point;
+
+typedef struct {
+    signed char unk0, unk1;
+} Ov016Pair;
+
 typedef struct Ov016Record {
     u8 pad0[8];
     union {
         const char *unk8[0x3c];
+        struct {
+            u8 pad8_4[0x16];
+            u8 unk1e;
+            u8 pad1f[0x39];
+            const char *unk58[3][6];
+            Ov016Point unka0[3][6];
+            Ov016Pair unke8[4];
+        };
         struct {
             u8 pad8_1[0x18];
             u8 unk20[0xd8];

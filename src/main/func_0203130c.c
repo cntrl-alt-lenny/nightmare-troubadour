@@ -1,15 +1,10 @@
-typedef struct {
-    char pad0[0xc];
-    int unkc;
-    int unk10;
-} Block;
-
-extern int *data_021ac2ac;
-extern Block **data_021ac2a8;
+#include "game/sound_load.h"
+extern unsigned int *data_021ac2ac;
+extern SoundBlock **data_021ac2a8;
 extern short data_02093678;
-extern int *data_021ac2a4;
+extern unsigned int *data_021ac2a4;
 
-void func_0203130c(Block *block) {
+void func_0203130c(SoundBlock *block) {
     if (data_021ac2ac == 0) {
         return;
     }

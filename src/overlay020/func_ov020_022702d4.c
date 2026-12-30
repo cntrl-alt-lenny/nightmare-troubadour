@@ -1,23 +1,6 @@
+#include "game/scene2d.h"
+#include "game/ov020_board.h"
 #include "game/ov020_status.h"
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
-
-typedef struct {
-    int x, y, z;
-} Ov020EffectPoint;
-
-typedef struct {
-    int script;
-    int effectId;
-} Ov020SpriteEffect;
 
 typedef struct {
     char pad0[0x924];
@@ -37,14 +20,9 @@ typedef struct {
     int outsideBoard;
 } Ov020Animation;
 
-typedef struct SoundEntry SoundEntry;
-
-extern Ov020SpriteEffect data_ov020_02284280[16];
 extern const char data_ov020_0227f66c[];
 
-extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *position, Ov020EffectPoint *target);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 
 static inline int contains(Ov020SpriteEffect *p, int id) {
     int i;
@@ -89,7 +67,7 @@ int func_ov020_022702d4(Ov020Animation *self) {
         if (id == 0x169c) {
             flags |= 0x400;
         }
-        func_ov020_022761e8(data_ov020_02284280, 14, flags, &self->position, 0);
+        func_ov020_022761e8(data_ov020_02284280.slots, 14, flags, &self->position, 0);
         sprintf(self->paths[0], data_ov020_0227f66c, self->cardId);
         data_ov020_02283560.visible = 0;
         self->outsideBoard = !onBoard;
@@ -98,7 +76,7 @@ int func_ov020_022702d4(Ov020Animation *self) {
         break;
     }
     case 1: {
-        Ov020SpriteEffect *effects = data_ov020_02284280;
+        Ov020SpriteEffect *effects = data_ov020_02284280.slots;
 
         if (self->cardId == 0x169c) {
             if (self->timer == 18) {

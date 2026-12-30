@@ -1,12 +1,10 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-typedef int (*TargetFilter)(Ov020Effect *effect, int player, int slot);
-extern void Ov020_ShowPrompt(int player, int text);
 extern int func_ov020_0224e4dc(Ov020Effect *effect, Ov020Effect *previous, int card);
-extern void func_ov020_0222c53c(TargetFilter filter);
-extern void func_ov020_0224e1c8(int player, int id, TargetFilter test);
 extern int Ov020_FitsUnchosenSlot(Ov020Effect *effect, int player, int slot);
 
 int Ov020_ChooseRiryoku(Ov020Effect *effect, Ov020Effect *previous) {

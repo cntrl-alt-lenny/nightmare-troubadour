@@ -28,6 +28,6 @@ void func_ov020_022414d4(void) {
     if (gOv020_PlayerTypes[data_ov020_0227f840.player] == 2) {
         data_ov020_0227f840.unk12_5 = 1;
         Ov020_SendLinkMessage(0x15, -1, &data_ov020_0227f840, sizeof(data_ov020_0227f840));
-        data_ov020_0227ff30.unk300_6 = 0;
+        data_ov020_0227ff30.reply.unk300_6 = 0;
     }
 }

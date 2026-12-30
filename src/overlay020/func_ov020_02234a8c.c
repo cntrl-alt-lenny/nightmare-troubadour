@@ -1,8 +1,8 @@
+#include "game/ov020_events.h"
 #include "game/ov020_turn_view.h"
 
 extern int Ov020_GetSlotEffectValue(int player, int slot, int effectId);
 extern u32 Ov020_FindCard(u32 copy);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);
 
 int func_ov020_02234a8c(int turnPlayer) {

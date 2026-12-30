@@ -8,7 +8,7 @@ extern int func_ov020_02251a84(int player, const CardFunctionEntry *rule);
 extern int Ov020_FindFreeSpellZone(int player);
 extern int func_ov020_02244768(int player);
 extern int Ov020_PassesCardBanAndLifePointChecks(int player, int cardId);
-extern int func_ov020_02244cfc(int player, u16 id);
+extern int func_ov020_02244cfc(int player, int id);
 extern int func_ov020_021ca0fc(int player);
 extern int Ov020_IsSpellTrapSetBlocked(int cardId);
 extern u32 Card_GetType(int id);
@@ -40,7 +40,7 @@ int func_ov020_022509ac(void) {
             if (data_ov020_0227f858.unk8 < gOv020_HandCounts[player & 1].value) {
                 do {
                     id = gOv020_Duel.players[player & 1].hand[data_ov020_0227f858.unk8].id;
-                    if (Ov020_PassesCardBanAndLifePointChecks(player, id) != 0 && func_ov020_02244cfc(player, id) != 0 &&
+                    if (Ov020_PassesCardBanAndLifePointChecks(player, id) != 0 && func_ov020_02244cfc(player, (u16)id) != 0 &&
                         func_ov020_021ca0fc(player) != 0 && Ov020_IsSpellTrapSetBlocked(id) == 0) {
                         accept = 0;
                         switch (Card_GetType(id)) {

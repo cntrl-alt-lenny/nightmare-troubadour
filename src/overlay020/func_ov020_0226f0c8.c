@@ -1,7 +1,6 @@
+#include "game/scene2d.h"
+#include "game/ov020_board.h"
 #include "game/ov020_status.h"
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
 
 typedef struct {
     char pad0[0xbbc];
@@ -13,18 +12,6 @@ typedef struct {
     char padbd0[0x54];
     int unkc24;
 } Ov020Animation;
-
-typedef struct {
-    int script;
-    int effectId;
-} Ov020SpriteEffect;
-
-typedef struct Ov020EffectPoint Ov020EffectPoint;
-typedef struct SoundEntry SoundEntry;
-
-extern Ov020SpriteEffect data_ov020_02284280[16];
-extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *position, int arg4);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 
 static inline int highHalf(u32 packed) {
     return (packed >> 16) & 0xffff;
@@ -56,14 +43,14 @@ int func_ov020_0226f0c8(Ov020Animation *self) {
         tossCount = (u16)packed;
         calledSide = (u8)(u16)highHalf(packed);
         results = (u8)((u16)highHalf(packed) >> 8);
-        func_ov020_022761e8(data_ov020_02284280, 8,
+        func_ov020_022761e8(data_ov020_02284280.slots, 8,
                 (u8)tossCount | ((calledSide & 15) << 8) | ((results & 15) << 12), 0, 0);
         self->unkbc8 = 2;
         self->unkbcc = 0;
         break;
     }
     case 2: {
-        Ov020SpriteEffect *effects = data_ov020_02284280;
+        Ov020SpriteEffect *effects = data_ov020_02284280.slots;
         u32 packed = self->unkbc0;
         int tossCount = (u16)packed;
         int calledSide = (u8)(u16)highHalf(packed);

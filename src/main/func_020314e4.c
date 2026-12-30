@@ -1,6 +1,6 @@
 extern unsigned int data_021ab758;
-extern int func_0202cb2c(unsigned int id, int unk);
-extern int func_0202f708(int *romBase, unsigned int source, char *dst, unsigned int size);
+extern int func_0202cb2c(int id, int unk);
+extern int func_0202f708(int *romBase, int source, void *dst, int size);
 
 int func_020314e4(int *romBase, unsigned int id, char *dst, unsigned int size, int offset) {
     int position;

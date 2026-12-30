@@ -1,19 +1,10 @@
-typedef struct {
-    unsigned char pad0[0x480];
-    unsigned int unk480;
-    unsigned char pad484[0x2c];
-    int unk4b0;
-    unsigned int unk4b4;
-    unsigned int unk4b8;
-    int unk4bc;
-} UnkStruct_02019a88;
-
+#include "game/main_shared.h"
+extern Main_02019a88 *func_02019a88(void);
 extern unsigned char data_02060b4c[];
-extern UnkStruct_02019a88 *func_02019a88(void);
 extern void func_02018c9c(int count);
 
 void func_02018c14(int arg0) {
-    UnkStruct_02019a88 *work = func_02019a88();
+    Main_02019a88 *work = func_02019a88();
     unsigned int limit = data_02060b4c[work->unk4b0];
 
     if (work->unk4b8 > 1) {
@@ -29,5 +20,5 @@ void func_02018c14(int arg0) {
             }
         }
     }
-    work->unk480 |= 0x1000000;
+    work->word480 |= 0x1000000;
 }

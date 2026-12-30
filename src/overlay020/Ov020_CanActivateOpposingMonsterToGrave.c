@@ -3,7 +3,7 @@
 extern int Ov020_GetCopyCardId(int copy);
 extern int Card_IsMonster(int id);
 
-int Ov020_CanActivateOpposingMonsterToGrave(Ov020Effect *effect) {
+int Ov020_CanActivateOpposingMonsterToGrave(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (effect->event == 0x16) {
         SlotDepartureEvent *details = &effect->departure;
 

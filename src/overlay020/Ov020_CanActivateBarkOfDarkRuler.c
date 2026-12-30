@@ -2,7 +2,7 @@
 
 extern int func_ov020_021c6c50(int player, int slot);
 
-int Ov020_CanActivateBarkOfDarkRuler(Ov020Effect *effect) {
+int Ov020_CanActivateBarkOfDarkRuler(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (!(effect->event != 0x12 && effect->event != 0x13 && effect->event != 0x14)) {
         if (gOv020_Battle.player == effect->player &&
                 Ov020_GetSlot(gOv020_Battle.player, gOv020_Battle.slot)->faceUp != 0 &&

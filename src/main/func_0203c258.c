@@ -1,17 +1,8 @@
-#include "game/library_objects.h"
-
+#include "game/model_resources.h"
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    char pad0[8];
-    u32 unk8;
-    u32 unkc;
-    u32 unk10;
-    u16 offsets[2];
-} AnmResource;
 
 typedef struct {
     int unk0[3];
@@ -19,17 +10,17 @@ typedef struct {
 } ScaleData;
 
 extern void func_0203bf50(int *out, int frame, const u32 *data, void *resource);
-extern void func_0203c0cc(int *out, int frame, const u32 *data, void *resource);
+extern void func_0203c0cc(int *out, int frame, const u32 *data, G3dJointResource *resource);
 extern void func_0203b414(int *mtx, int frame, const u32 *data, void *resource);
-extern void func_0203b760(int *mtx, int frame, const u32 *data, void *resource);
+extern void func_0203b760(int *mtx, int frame, const u32 *data, G3dJointResource *resource);
 extern void func_0203bb68(int *out, int frame, const u32 *data, void *resource);
 extern void func_0203bd20(int *out, int frame, const u32 *data, void *resource);
 extern int func_0203b274(int *mtx, s16 *array3, s16 *array5, u32 info);
 extern void func_0203c640(G3dJointResult *result);
-extern void func_0203c7a0(void *result);
+extern void func_0203c7a0(G3dJointResult *result);
 extern void func_0203c808(G3dJointResult *result);
 
-void func_0203c258(AnmResource *resource, u32 index, int frame, G3dJointResult *result) {
+void func_0203c258(G3dJointResource *resource, u32 index, int frame, G3dJointResult *result) {
     ScaleData scale;
     int interpolate;
     u32 *node = (u32 *)((u8 *)resource + resource->offsets[index]);

@@ -1,12 +1,5 @@
+#include "game/base_ten.h"
 typedef unsigned char u8;
-
-typedef struct {
-    char sign;
-    char pad1;
-    short power10;
-    u8 used;
-    u8 digits[32];
-} BaseTen;
 
 static inline void RoundDifference(const BaseTen *smaller, const u8 *cut, u8 *first, u8 *to,
                                    int used, int shift) {
@@ -18,7 +11,7 @@ static inline void RoundDifference(const BaseTen *smaller, const u8 *cut, u8 *fi
         if (*cut < 5) {
             borrow = 1;
         } else if (*cut == 5) {
-            const u8 *stop = smaller->digits + smaller->used;
+            const u8 *stop = smaller->digitBytes + smaller->used;
 
             for (cut++; cut < stop; cut++) {
                 if (*cut != 0) {
@@ -66,7 +59,7 @@ void func_0205ccd0(BaseTen *difference, const BaseTen *larger, const BaseTen *sm
     int count;
 
     *difference = *larger;
-    if (smaller->digits[0] == 0) {
+    if (smaller->digitBytes[0] == 0) {
         return;
     }
     count = difference->used;
@@ -79,14 +72,14 @@ void func_0205ccd0(BaseTen *difference, const BaseTen *larger, const BaseTen *sm
         count = 32;
     }
     while (difference->used < count) {
-        difference->digits[difference->used++] = 0;
+        difference->digitBytes[difference->used++] = 0;
     }
-    first = difference->digits;
+    first = difference->digitBytes;
     to = first + count;
     if (smaller->used + shift < count) {
         to = first + (smaller->used + shift);
     }
-    subtrahend = smaller->digits;
+    subtrahend = smaller->digitBytes;
     from = subtrahend + (to - first - shift);
     cut = from;
     while (to > first && from > subtrahend) {
@@ -119,7 +112,7 @@ void func_0205ccd0(BaseTen *difference, const BaseTen *larger, const BaseTen *sm
         }
         difference->used -= dropped;
     }
-    start = difference->digits;
+    start = difference->digitBytes;
     last = start + difference->used;
     while (last > start) {
         if (*--last != 0) {

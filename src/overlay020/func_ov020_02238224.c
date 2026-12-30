@@ -1,8 +1,7 @@
+#include "game/ov020_events.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_turn_view.h"
-
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 
 int func_ov020_02238224(int player) {
     u32 index;

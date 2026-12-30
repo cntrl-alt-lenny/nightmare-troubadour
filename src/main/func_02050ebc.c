@@ -9,7 +9,8 @@ typedef struct {
 
 extern PMiRegisterValue data_021b4de4[];
 
-void func_02050ebc(int unused, unsigned int word, int error) {
+void func_02050ebc(int unused, void *payload, int error) {
+    unsigned int word = (unsigned int)payload;
     u16 command;
     u16 result;
 

@@ -1,3 +1,5 @@
+#include "game/ov020_events.h"
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 
@@ -5,8 +7,6 @@ extern int Ov020_CountActiveCards(int id);
 extern void func_ov020_021dc4ac(int player, int a);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void func_ov020_021ddbbc(int player, int area, u16 cardId, int index);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void func_ov020_0222a378(int side, int count);
 extern void func_ov020_02220e5c(int event, u32 details);
 
@@ -47,7 +47,7 @@ void Ov020_SendDeckTopToGrave(int player, int count, int opposingEffect) {
         case 0x13e3:
         case 0x1687:
         case 0x16f5:
-            func_ov020_021e04ec(((player << 31) & 0x80000000) | 0x384e0000 | (card->id & 0xffff),
+            func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | 0x384e0000 | (card->id & 0xffff),
                     (u16)(card->player + card->index * 2), 0);
             break;
         }

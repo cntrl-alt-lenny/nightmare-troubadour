@@ -1,12 +1,12 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountFreeMonsterZones(int player);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
 
-int Ov020_ResolveSummonFusionChoice(Ov020Effect *effect) {
+int Ov020_ResolveSummonFusionChoice(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (Ov020_CanSpecialSummon(effect->player) == 0) {

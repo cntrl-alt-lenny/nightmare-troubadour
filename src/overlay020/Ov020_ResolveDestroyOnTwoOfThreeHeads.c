@@ -4,7 +4,7 @@
 extern void Ov020_RequestCoinToss(int player, int slot, int count, int prediction);
 extern int Ov020_TryDestroyFirstTarget(Ov020Effect *effect);
 
-int Ov020_ResolveDestroyOnTwoOfThreeHeads(Ov020Effect *effect) {
+int Ov020_ResolveDestroyOnTwoOfThreeHeads(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int location;
 
     if (effect->effectNegated) {

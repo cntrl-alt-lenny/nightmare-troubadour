@@ -1,24 +1,13 @@
-typedef struct Mutex {
-    char pad0[0xc];
-    struct Mutex *unkc;
-    struct Mutex *unk10;
-} Mutex;
-
-typedef struct Thread {
-    char pad0[0x7c];
-    Mutex *unk7c;
-    Mutex *unk80;
-} Thread;
-
-Mutex *func_02048ee4(Thread *thread) {
-    Mutex *first = thread->unk7c;
-    Mutex *next = first->unk10;
+#include <nitro/os_thread.h>
+OSMutex *func_02048ee4(OSThread *thread) {
+    OSMutex *first = thread->mutexes.head;
+    OSMutex *next = first->next;
 
     if (next == 0) {
-        thread->unk80 = 0;
+        thread->mutexes.tail = 0;
     } else {
-        next->unkc = 0;
+        next->prev = 0;
     }
-    thread->unk7c = next;
+    thread->mutexes.head = next;
     return first;
 }

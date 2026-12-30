@@ -1,3 +1,4 @@
+#include <nitro/fs.h>
 #include <nnsys/fnd_heap.h>
 #include "game/main_shared.h"
 
@@ -12,10 +13,8 @@ typedef struct {
 extern const char data_02069b48[];
 
 extern u16 Card_GetIndex(int id);
-extern void FS_InitFile(void *file);
 extern int FS_OpenFile(void *file, const char *name);
 extern void func_02007564(void *block, int group);
-extern int FS_SeekFile(File *file, int offset, int origin);
 extern int FS_ReadFile(void *file, void *dst, int length);
 extern int FS_CloseFile(void *arg);
 extern void DC_StoreRange(const void *start, u32 size);

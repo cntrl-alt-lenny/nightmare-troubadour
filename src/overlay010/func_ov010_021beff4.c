@@ -1,26 +1,16 @@
-#include "game/memory_clear.h"
+#include "game/ov010_shared.h"
+#include <nitro/mi.h>
 #include "game/scene2d.h"
-
-#define REG_BG2OFS (*(volatile u32 *)0x04000018)
-
-typedef struct {
-    char pad0[0x1c];
-    int unk1c;
-    char pad20[0xc];
-    int unk2c;
-    int unk30;
-    int unk34;
-} UnkStruct;
+#include <nitro/g2.h>
 
 extern TextState data_02093df0;
 extern void *G2_GetBG2CharPtr(void);
-extern void *G2_GetBG2ScrPtr(void);
 extern char *func_02026aac(int index);
 extern char *GameText_Get(int id);
 extern void Text_InitArea(TextState *text, int width, int height);
 extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
 
-int func_ov010_021beff4(UnkStruct *self) {
+int func_ov010_021beff4(Ov010_021bf204 *self) {
     char *tiles;
     char *string;
     u16 *map;

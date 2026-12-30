@@ -2,7 +2,7 @@
 #include "game/ov020_turn.h"
 
 /* In the player's own turn, up to the Battle Phase. */
-int Ov020_CanActivateMeteorain(Ov020Effect *effect) {
+int Ov020_CanActivateMeteorain(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (TURN.turnPlayer != effect->player) {
         return 0;
     }

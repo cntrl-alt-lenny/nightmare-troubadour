@@ -1,20 +1,22 @@
 #include "game/main_shared.h"
 #include "game/ov015_shared.h"
-#include "game/scene2d.h"
 
-extern u8 data_ov015_0226b854[];
-extern int func_0201c010(int arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
-extern int func_0201aa54(Ov015_0226b854 *self, int arg1, int x, int y, int arg4);
+#include "game/scene2d.h"
+#include "game/sprite_cell.h"
+#include "game/background_load.h"
+
+extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, unsigned short affine, int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode, int mosaic);
+extern Sprite *func_0201aa54(GraphicsLoadRequest *load, int index, int x, int y, int order);
 
 void func_ov015_022643b4(int arg0, int x, int y) {
-    Ov015_0226b854 *text = (Ov015_0226b854 *)data_ov015_0226b854;
+    Ov015_0226b854 *text = Ov015_GetTextTable();
     CellAnimation *sprite = data_ov015_0226a4a8.unk30;
-    Main_0201c010 position;
+    int position[2];
 
     CellAnimation_SetFrame(sprite, 7);
-    position.x = x << 12;
-    position.y = y << 12;
-    func_0201c010((int)1, sprite->cell, &position, 0, 0, 0, 0x11, 2, 0x80, 0, 0, 0);
-    text->unk14_10 = 2;
-    func_0201aa54(text, arg0, x + 4, y + 4, 0x11);
+    position[0] = x << 12;
+    position[1] = y << 12;
+    func_0201c010(1, sprite->currentCell, position, 0, 0, 0, 0x11, 2, 0x80, 0, 0, 0);
+    text->load.flags = (text->load.flags & ~0xc00) | 0x800;
+    func_0201aa54(&text->load, arg0, x + 4, y + 4, 0x11);
 }

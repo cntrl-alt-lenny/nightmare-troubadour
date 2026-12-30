@@ -16,7 +16,7 @@ static inline int isDirectory(FsFile *file) {
 }
 
 /* Cache the directory and length for the second pass, which fills the path backwards. */
-int Fs_BuildPath(void *file) {
+int Fs_BuildPath(FsFile *file) {
     FsFile *input = file;
     FsDirEntry entry;
     FsFile ctx;

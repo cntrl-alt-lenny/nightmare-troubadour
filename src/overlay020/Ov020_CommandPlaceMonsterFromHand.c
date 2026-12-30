@@ -1,7 +1,7 @@
+#include "game/ov020_card_search.h"
 #include "game/ov020_command.h"
 #include "game/ov020_duel.h"
 
-extern int Ov020_FindInHand(int player, int copy);
 extern void func_ov020_021c4e9c(int player, int area, int index);
 extern void func_ov020_021be508(int player, int slot, Ov020CardWord *card, int value, int active);
 extern void func_ov020_021ca198(int player, int slot, int bit, int enabled);

@@ -1,13 +1,13 @@
+#include "game/ov020_prompt.h"
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveCathedralOfNobles(Ov020Effect *effect) {
+int Ov020_ResolveCathedralOfNobles(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (Ov020_CountFreeMonsterZones(effect->player) == 0) {

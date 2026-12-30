@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_field.h"
@@ -7,7 +8,7 @@
 void Ov020_ListCardsForEntireOpponentGrave(int player, int unusedEffectId, int unusedFilter) {
     unsigned int i = 0;
     unsigned int opponent = 1 - player;
-    unsigned int count = gOv020_Duel.players[opponent & 1].graveCount;
+    unsigned int count = gOv020_Duel_GraveCount[opponent & 1].value;
 
     if (i >= count) {
         return;

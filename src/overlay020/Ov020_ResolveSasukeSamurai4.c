@@ -9,7 +9,7 @@ extern int Ov020_AskForCoinChoice(int text);
 extern void Ov020_RequestCoinToss(int player, int slot, int count, int prediction);
 extern int Ov020_DestroySlot(Ov020Effect *effect, int player, int slot);
 
-int Ov020_ResolveSasukeSamurai4(Ov020Effect *effect) {
+int Ov020_ResolveSasukeSamurai4(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (gOv020_PlayerTypes[effect->player] == 1) {

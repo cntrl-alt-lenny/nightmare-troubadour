@@ -1,41 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-#define BLOCK_IMAGE 0x45474d49      /* "IMGE" */
-#define BLOCK_PALETTE 0x544c4150    /* "PALT" */
-#define IMAGE_FORMAT_4X4 5
-
-typedef struct {
-    u8 pad0[0xc];
-    u16 headerSize;
-    u16 count;
-} GraphicsFile;
-
-typedef struct {
-    u32 tag;
-    u32 length;
-} GraphicsBlock;
-
-typedef struct {
-    u32 tag;
-    u32 length;
-    u32 count;
-    u16 colours[1];
-} PaletteBlock;
-
-typedef struct {
-    u32 tag;
-    u32 length;
-    u8 format;
-    u8 width;
-    u8 height;
-    u8 padb[5];
-    u32 size;
-    char data[1];
-} ImageBlock;
-
-extern void DC_FlushRange(void *start, u32 size);
+#include "game/graphics_file.h"
+#include <nitro/os_cache.h>
 extern void GX_BeginLoadTexPltt(void);
 extern void GX_LoadTexPltt(const void *source, unsigned int offset, unsigned int size);
 extern void GX_EndLoadTexPltt(void);

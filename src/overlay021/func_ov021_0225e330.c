@@ -2,40 +2,14 @@
 #include "game/memory.h"
 #include "game/ov021_shared.h"
 #include "game/shared_scene.h"
+#include "game/scene2d.h"
 
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
-#define REG_BG1OFS (*(volatile u32 *)0x04000014)
-#define REG_BG2OFS (*(volatile u32 *)0x04000018)
-#define REG_BG3OFS (*(volatile u32 *)0x0400001c)
-#define REG_BLDCNT (*(volatile u16 *)0x04000050)
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
-#define REG_DB_BG0OFS (*(volatile u32 *)0x04001010)
-#define REG_DB_BG1OFS (*(volatile u32 *)0x04001014)
-#define REG_DB_BG2OFS (*(volatile u32 *)0x04001018)
-#define REG_DB_BG3OFS (*(volatile u32 *)0x0400101c)
-#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
+extern Ov021_02262028 data_ov021_02262474;
+extern Ov021_02262028 data_ov021_02262494;
+extern Ov021_02262028 data_ov021_022624b4;
+extern Ov021_0225f894 data_ov021_022623ac;
+extern Ov021_0225f894 data_ov021_02262410;
 
-typedef struct {
-    char pad0[0x18];
-    void *unk18;
-    void *unk1c;
-} Unk_021c7b80;
-
-typedef struct {
-    void *unk0;
-    void *unk4;
-    void *unk8;
-    char padc[0x58];
-} Unk_ov021_0225f894;
-
-extern Unk_021c7b80 data_ov021_02262474;
-extern Unk_021c7b80 data_ov021_02262494;
-extern Unk_021c7b80 data_ov021_022624b4;
-extern Unk_ov021_0225f894 data_ov021_022623ac;
-extern Unk_ov021_0225f894 data_ov021_02262410;
-
-extern void func_ov021_02262028(Unk_021c7b80 *arg0);
-extern void func_ov021_0225f894(Unk_ov021_0225f894 *arg0);
 extern void func_02005be4(void);
 extern void func_02027bd4(void);
 extern void Scene_SetFunction(int (*scene)(void));

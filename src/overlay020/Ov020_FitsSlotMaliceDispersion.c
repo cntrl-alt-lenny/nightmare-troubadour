@@ -4,7 +4,7 @@
 extern u32 Card_GetType(int id);
 extern u32 Card_GetIcon(int id);
 
-int Ov020_FitsSlotMaliceDispersion(Ov020Effect *effect, int player, int slot) {
+int Ov020_FitsSlotMaliceDispersion(Ov020Effect *unusedEffect, int player, int slot) {
     int id = Ov020_GetSlot(player, slot)->card.id;
 
     if (Card_GetType(id) != 0x17) {

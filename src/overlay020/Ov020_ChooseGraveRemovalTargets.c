@@ -1,3 +1,6 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_prompt.h"
+#include "game/ov020_display_commands.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_player_types.h"
@@ -8,15 +11,11 @@ typedef int (*Ov020SlotTest)(Ov020Effect *effect, int player, int slot);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int func_ov020_021c9d34(int player);
 extern int Ov020_CountMonsters(int player);
-extern int Ov020_AskYesNo(int text);
-extern void Ov020_QueueShowCardEffect(int player, int cardId);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_QueueShowTargetCopy(int player, int area, int value);
 extern int Ov020_CountSlotsWhere(Ov020Effect *effect, Ov020SlotTest test);
-extern void func_ov020_0222c53c(Ov020SlotTest filter);
 extern int func_ov020_0221c96c(Ov020Effect *effect, int player, int slot);
 
-int Ov020_ChooseGraveRemovalTargets(Ov020Effect *effect) {
+int Ov020_ChooseGraveRemovalTargets(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     u32 i;
     Ov020CardWord *chosen;
     int hasEffect = Ov020_SlotHasEffect(effect->player, 11, 0x14a0);

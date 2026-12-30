@@ -1,4 +1,4 @@
-/* func_02037754, G3d_SetBasePosition: the vector is a member of the same struct as the flags. As two objects 1.2
+/* main 0x02037754, the vector is a member of the same struct as the flags. As two objects 1.2
  * loads the flags before it stores the vector, and needs a frame. */
 typedef struct { int x, y, z; } Vec3;
 #ifndef OTHER

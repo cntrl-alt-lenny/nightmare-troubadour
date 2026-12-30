@@ -1,7 +1,7 @@
 #include "game/ov014_shared.h"
 #include "game/main_shared.h"
 #include "game/save.h"
-
+#include "game/sprite_cell.h"
 
 typedef struct {
     int x, y, width, height;
@@ -19,9 +19,7 @@ extern u32 func_02006590(void);
 extern void CellAnimation_SetActive(CellAnimation *sprite, int active);
 extern void CellAnimation_SetFrame(CellAnimation *sprite, u16 frame);
 extern void NNS_G2dTickCellAnimation(CellAnimation *animation, int step);
-extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, u16 affine,
-    int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset,
-    int paletteOffset, int mode, int mosaic);
+extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, unsigned short affine, int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode, int mosaic);
 
 void func_ov014_0225ec78(int arg0)
 {

@@ -111,8 +111,15 @@ def size_of(text: str, names: dict[str, str], sizes: dict[str, int | None]) -> i
         while words and words[-1] in names and "*" not in text:
             words = names[words[-1]].split()
         return 1 if "char" in words else 2 if "short" in words else 4 * WORDS[kind]
-    word = next((w for w in reversed(text.split()) if w in sizes), None)
-    return sizes[word] if word else None
+    seen = set()
+    while True:
+        word = next((w for w in reversed(text.split()) if w in sizes or w in names), None)
+        if word is None or word in seen:
+            return None
+        if word in sizes:
+            return sizes[word]
+        seen.add(word)
+        text = names[word]
 
 
 def members(body: str) -> Iterator[str]:
@@ -182,7 +189,9 @@ def compare(s: Shape, f: signatures.Fact) -> Iterator[tuple[str, str, bool]]:
     if s.result == "void":
         if f.returns in ("value", "value64"):
             yield "result", "is void, but callers use its result" if f.sure_returns != "unknown" else "is void, but perhaps its result is used", result_sure
-    elif f.returns == "value64" and s.result in ("number", "pointer", "float"):
+    elif f.returns == "value64" and (
+        WORDS.get(s.result or "") == 1 or (s.result == "structure" and s.hidden() == 0)
+    ):
         yield "half", "returns 32 bits, but callers use 64", result_sure
     if f.pointer_result and s.result == "number":
         yield "number", "returns an address, declared as a number", result_sure
@@ -241,6 +250,22 @@ def findings(sources: dict[str, str], facts: dict[str, signatures.Fact], wanted:
                 yield Finding(file, line, name, kind, role, text, sure)
 
 
+def region_table(path: Path) -> dict[str, signatures.Fact]:
+    """Check coverage against every module, including the overlays, without the game."""
+    facts = signatures.read_table(path)
+    expected = set()
+    for symbols in (path.parent / "arm9").rglob("symbols.txt"):
+        for line in symbols.read_text(encoding="utf-8").splitlines():
+            if m := re.match(r"\s*(\S+)\s+kind:function\b", line):
+                expected.add(m[1])
+    if not expected:
+        raise ValueError(f"{path.parent.name}: no functions in symbols.txt")
+    for problem, names in (("missing", expected - facts.keys()), ("unexpected", facts.keys() - expected)):
+        if names:
+            raise ValueError(f"{path.name}: {len(names)} {problem} functions, including {min(names)}")
+    return facts
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("files", nargs="*", help="only what these files say")
@@ -261,7 +286,7 @@ def main() -> int:
         print(f"config/{a.version}/signatures.tsv is up to date")
         return 0
     try:
-        facts = signatures.read_table(path)
+        facts = region_table(path)
         sources = calls.read_sources(ROOT, a.version)
     except (OSError, ValueError) as e:
         print(e)

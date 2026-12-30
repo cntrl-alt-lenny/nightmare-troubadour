@@ -1,20 +1,6 @@
+#include "game/sound_entry.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct SoundEntry {
-    char pad0[0x34];
-    u32 unk34;
-    char pad38[0x14];
-    u16 unk4c;
-    signed char unk4e;
-    char pad4f[2];
-    signed char unk51;
-    signed char unk52;
-    signed char unk53;
-    char pad54[4];
-} SoundEntry;
-
-extern SoundEntry data_021ab8f4[26];
 
 int func_0202ddd8(u32 id, int slot, u32 limit, int isEffect) {
     SoundEntry *entry, *best;
@@ -49,7 +35,7 @@ int func_0202ddd8(u32 id, int slot, u32 limit, int isEffect) {
                 if (entry->unk51 != slot) continue;
                 if (entry->unk4c & 0x11) continue;
                 count++;
-                if (entry->unk34 != id) continue;
+                if (entry->id != id) continue;
                 if (!best || entry->unk52 < best->unk52) best = entry;
             } else {
                 result = i;
@@ -58,7 +44,7 @@ int func_0202ddd8(u32 id, int slot, u32 limit, int isEffect) {
     } else {
         for (; i < end; i++, entry++) {
             if (entry->unk4e >= 0) {
-                if (entry->unk34 != id) continue;
+                if (entry->id != id) continue;
                 if (entry->unk51 != slot) continue;
                 if (entry->unk4c & 0x11) continue;
                 count++;
@@ -73,7 +59,7 @@ int func_0202ddd8(u32 id, int slot, u32 limit, int isEffect) {
         int oldest = 255;
         entry = &data_021ab8f4[start];
         for (; start < end; start++, entry++) {
-            if (entry->unk4e >= 0 && entry->unk53 < oldest && (entry->unk34 & 0x1000000)) {
+            if (entry->unk4e >= 0 && entry->unk53 < oldest && (entry->id & 0x1000000)) {
                 oldest = entry->unk53;
                 result = start;
             }

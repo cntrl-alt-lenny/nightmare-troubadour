@@ -1,17 +1,16 @@
+#include "game/ov020_events.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_effect_steps.h"
 #include "game/ov020_turn_view.h"
 
 #define AFTER_DAMAGE_EVENT(player, slot, id) \
-    ((((player) << 31) & 0x80000000) | 0x2a200000 | (((slot) << 16) & 0x1f0000) | ((id) & 0xffff))
+    ((((unsigned int)(player) << 31) & 0x80000000) | 0x2a200000 | (((slot) << 16) & 0x1f0000) | ((id) & 0xffff))
 
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern int func_ov020_021c491c(Ov020BattleCard *side);
 extern void func_ov020_021ddc08(int player, u16 a, int b);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int func_ov020_021c6c50(int player, int slot);
 extern int Card_GetFlipKind(int id);
-extern int Ov020_CheckPackedEffectActivation(u32 packed, int copy, int value);
 
 int func_ov020_0222f3e4(int player) {
     int other = gOv020_Battle.other;

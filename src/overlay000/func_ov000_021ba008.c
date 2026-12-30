@@ -1,10 +1,11 @@
 #include "game/ov000_object.h"
+#include "game/library_objects.h"
 
 extern int func_ov000_021b91b4(Ov000Texture *texture);
-extern void func_02036c2c(void *obj);
-extern void func_02036a10(void *obj);
+extern void func_02036c2c(G3dModel *model);
+extern void func_02036a10(G3dModel *model);
 extern void DC_StoreAll(void);
-extern int func_02036c94(void *obj, void *texture, int, int);
+extern int func_02036c94(G3dModel *model, G3dTex *tex, u32 listIndex, u32 texIndex);
 extern int func_02036a68(void *obj, void *texture, int, int);
 
 void func_ov000_021ba008(Ov000Object *model, Ov000Texture *texture)

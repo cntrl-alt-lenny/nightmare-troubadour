@@ -1,23 +1,14 @@
 #include "game/shared_scene.h"
-
-#define REG_DB_BG2OFS (*(volatile u32 *)0x04001018)
-#define REG_DB_BG3OFS (*(volatile u32 *)0x0400101c)
-#define REG_MASTER_BRIGHT ((u16 *)0x0400006c)
-#define REG_DB_MASTER_BRIGHT ((u16 *)0x0400106c)
-#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
+#include "game/scene2d.h"
+#include <nitro/vec.h>
+#include "game/animation_bank.h"
+#include "game/ov014_shared.h"
+#include "game/ov000_shared.h"
+#include "game/main_shared.h"
+#include "game/ov000_core.h"
 
 struct SoundEntry;
-typedef struct Unk021b8dec Unk021b8dec;
 typedef struct CellAnimation CellAnimation;
-
-typedef struct {
-    int x, y, z;
-} Vec;
-
-typedef struct {
-    int x;
-    int y;
-} Vec2;
 
 typedef struct {
     int unk0[5];
@@ -28,59 +19,18 @@ typedef struct {
 } Table8;
 
 typedef struct {
-    char pad0[0x54];
-} RenderObj;
-
-typedef struct {
     void *unk0;
     int unk4;
 } Unk184;
 
-typedef struct {
-    RenderObj unk0[3];
-    char padfc[0xc];
-    Unk021b8dec *unk108[6];
-    char pad120[0x20];
-    void *unk140[4];
-    int unk150[4];
-    CellAnimation *unk160[4];
-    char pad170[0x14];
-    Unk184 unk184[4];
-    int unk1a4;
-    u32 unk1a8_0 : 1;
-    u32 unk1a8_1 : 4;
-    u32 unk1a8_5 : 1;
-    u32 unk1a8_6 : 9;
-    u32 unk1a8_15 : 8;
-    u32 unk1a8_23 : 9;
-    u32 unk1ac : 8;
-    u32 unk1ad : 8;
-    u32 unk1ac_16 : 1;
-    u32 unk1ac_17 : 1;
-    u32 unk1ac_18 : 1;
-    u32 unk1ac_19 : 1;
-    u32 unk1ac_20 : 4;
-    int unk1b0;
-    u32 unk1b4;
-} UnkStruct_ov014_022601e0;
-
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-} Unk02094c60;
-
-extern UnkStruct_ov014_022601e0 data_ov014_022601e0;
-extern Unk02094c60 data_02094c60;
-extern Vec2 data_ov014_0225fca4[];
-extern char *data_ov014_0225fd40[];
+extern SpriteFiles data_ov014_0225fd40;
 extern Table5 data_ov014_0225fd94;
 extern Table5 data_ov014_0225fd80;
 extern Table8 data_ov014_02260014;
-extern Vec data_ov014_0225fd60;
+extern Vec3 data_ov014_0225fd60;
 
 extern int Ov000_IsFadeOver(void);
-extern void func_0202d7fc(int a, int b, int c, int d);
-extern int func_ov000_021b8c68(Unk021b8dec *obj);
+extern void *func_0202d7fc(int a, int b, int c, int d);
 extern void Ov000_AddBrightPlanes(int screen, int planes);
 extern void Ov000_SetBrightness(int screen, int brightness);
 extern void GXx_SetMasterBrightness_(unsigned short *reg, int brightness);
@@ -90,13 +40,14 @@ extern unsigned int Touch_IsPressed(void);
 extern void func_ov000_021b7c9c(int screen, int first, int second);
 extern void func_ov000_021b7ce8(int screen, int first, int second);
 extern void Ov000_SetBlendWeights(int screen, int first, int second);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern void func_0201bc9c(void *arg0, CellAnimation **arg1, Unk184 *arg2);
-extern void func_0201bb2c(void **arg0, int *arg1, void *arg2, int arg3, int arg4, int arg5, char **arg6, int arg7, int arg8, void *arg9);
+extern void func_0201bc9c(AnimationBank *animations, CellAnimation **sprites, void **loaded);
+extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
+    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
+    int paletteSize, void **loaded);
 extern void func_ov014_0225ec78(int arg0);
 extern void Ov000_FadeOut(int white, int frames);
 extern void Runtime_SetRandomSeed(u32 seed);
-extern int func_0202e214(int, int);
+extern int func_0202e214(u32 id, int frames);
 extern void CellAnimation_SetFrame(CellAnimation *sprite, u16 frame);
 extern void CellAnimation_SetActive(CellAnimation *sprite, int active);
 extern u32 CellAnimation_GetFrame(CellAnimation *sprite);
@@ -104,13 +55,10 @@ extern void NNS_G2dTickCellAnimation(CellAnimation *animation, int step);
 extern int func_ov014_0225f25c(void);
 extern void func_ov014_0225f048(int arg0, int arg1, int arg2, int arg3);
 extern void func_ov000_021b81f4(void);
-extern void func_ov000_021b8c98(Unk021b8dec *obj, u32 value);
-extern void func_ov000_021b8c80(Unk021b8dec *obj, u32 value);
-extern void func_ov000_021b8cec(Unk021b8dec *obj);
-extern void func_02037754(Vec *scale);
-extern void func_0203777c(Vec *position);
+extern void func_02037754(const Vec3 *src);
+extern void func_0203777c(const Vec3 *src);
 extern void NNS_G3dGlbFlushP(void);
-extern void func_0203a024(RenderObj *obj);
+extern void func_0203a024(G3dRenderObj *obj);
 extern void NNS_G3dGeFlushBuffer(void);
 extern void SpriteList_Send(int list);
 extern void SpriteList_Clear(int list);
@@ -120,11 +68,11 @@ int func_ov014_0225e3ec(void)
 {
     int k;
     int j;
-    UnkStruct_ov014_022601e0 *work = &data_ov014_022601e0;
+    Ov014_022601e0 *work = &data_ov014_022601e0;
     int done = 0;
     int frame = 0;
     int state;
-    int x;
+    int x; /* The original leaves this coordinate unset when the sprite is hidden. */
     int unk17;
     int unk18;
     int planes;
@@ -216,9 +164,9 @@ int func_ov014_0225e3ec(void)
 
             Ov000_SetBlendWeights(1, 16 - weight, 16);
         } else if (count + 1 == 48) {
-            func_0201bc9c(work->unk140[3], &work->unk160[3], &work->unk184[3]);
+            func_0201bc9c(work->unk140[3], &work->unk160[3], work->unk184[3]);
             i = 3;
-            func_0201bb2c(&work->unk140[i], &work->unk150[i], &work->unk160[i], data_ov014_0225fca4[i].x, data_ov014_0225fca4[i].y, 2, data_ov014_0225fd40, 1, 0x200, &work->unk184[i]);
+            func_0201bb2c(&work->unk140[i], &work->unk150[i], &work->unk160[i], data_ov014_0225fca4[i].x, data_ov014_0225fca4[i].y, 2, data_ov014_0225fd40.paths, 1, 0x200, work->unk184[i]);
             state++;
         }
         work->unk1ac = count + 1;
@@ -322,7 +270,7 @@ int func_ov014_0225e3ec(void)
     }
     func_ov000_021b81f4();
     for (j = 0; j < 6; j++) {
-        Unk021b8dec *obj = work->unk108[j];
+        Ov000Unk *obj = work->unk108[j];
 
         func_ov000_021b8c98(obj, 1);
         switch (j) {
@@ -337,8 +285,8 @@ int func_ov014_0225e3ec(void)
     }
     for (k = 0; k < work->unk1a8_15; k++) {
         int hidden = 0;
-        Vec scale = data_ov014_0225fd60;
-        Vec position = {0, 0, 0};
+        Vec3 scale = data_ov014_0225fd60;
+        Vec3 position = {0, 0, 0};
 
         switch (k) {
         case 1:

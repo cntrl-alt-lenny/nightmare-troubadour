@@ -5,10 +5,14 @@
 #include "game/ov020_effect.h"
 #include "game/ov020_player.h"
 
-/* The prediction copied to AI_STATE.direct and the seven words after it. */
+/* The AI copies all ten words when it keeps a candidate attack. */
 typedef struct {
-    char unk00[0x20];
+    int unk0, unk4, unk8, unkC;
+    int unk10, unk14, unk18, unk1C;
+    int unk20, unk24;
 } Ov020AttackPrediction;
+
+extern Ov020AttackPrediction data_ov020_0227f890;
 
 typedef Ov020Slot Ov020MonsterRow[MONSTER_SLOTS];
 

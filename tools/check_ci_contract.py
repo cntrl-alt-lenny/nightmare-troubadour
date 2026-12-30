@@ -116,6 +116,7 @@ ESSENTIAL = (
     "npx --yes markdownlint-cli2@0.25.0",
     "python -m pytest -q tests",
     "python tools/check_ci_contract.py",
+    "python tools/check_home_paths.py",
     "python tools/check_delink_dupes.py && python tools/fix_delink_suffixes.py",
     """status=0
 for region in eur usa jpn; do

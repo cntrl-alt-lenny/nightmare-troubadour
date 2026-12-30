@@ -1,3 +1,4 @@
+#include "game/ov020_turn_view.h"
 #include "game/ov020_field.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_areas.h"
@@ -17,7 +18,7 @@ void Ov020_CommandHandShuffle(void) {
         if (Ov020_IsScreenCommandBusy(-1) != 0) {
             return;
         }
-        DUEL.randomSeed = seed;
+        data_ov020_0228204c.randomSeed = seed;
         if (Ov020_ShuffleClosedHand(player) != 0) {
             Ov020_StartScreenCommand(0x10, player, 0, 0);
         }

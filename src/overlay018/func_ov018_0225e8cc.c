@@ -1,13 +1,13 @@
 #include "game/main_shared.h"
 #include "game/ov018_shared.h"
+#include "game/scene2d.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
 
 extern unsigned int Touch_IsHeld(void);
-extern int func_02006590(void);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
+extern u32 func_02006590(void);
 
 int func_ov018_0225e8cc(void)
 {
@@ -19,7 +19,7 @@ int func_ov018_0225e8cc(void)
         return 0;
     }
     if (data_02094c60.unk44 & 0x10) {
-        state->unk12c[index == 4 ? 0 : (index + 1) % 4].unk0 |= 4;
+        state->unk12c[index == 4 ? 0 : (index + 1) % 4].chosen = 1;
         state->unk2c4_9 = 0;
         Sound_PlayEffect(0x4c, -1, 0, 1);
     } else if (data_02094c60.unk44 & 0x20) {
@@ -28,12 +28,12 @@ int func_ov018_0225e8cc(void)
         } else {
             index = 3;
         }
-        state->unk12c[index].unk0 |= 4;
+        state->unk12c[index].chosen = 1;
         state->unk2c4_9 = 0;
         Sound_PlayEffect(0x4c, -1, 0, 1);
     } else if (data_02094c60.unk44 & 2) {
         state->unk2c4_21 = 3;
-        state->unk12c[state->unk2c4_21].unk0 |= 4;
+        state->unk12c[state->unk2c4_21].chosen = 1;
         state->unk2c4_9 = 0;
     }
     return 0;

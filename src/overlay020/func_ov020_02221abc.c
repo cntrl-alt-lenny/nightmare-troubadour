@@ -43,6 +43,7 @@ int func_ov020_02221abc(Ov020Effect *effect, int player, int area, int index) {
             return 0;
         }
     } else if (area + index <= 4) {
+        /* The slot lookup still runs here even though the result is ignored. */
         Ov020_GetSlot(player, area + index);
         level = func_ov020_021c6c60(player, area + index);
         if (!Ov020_CanTribute(effect->player, player, area + index)) {

@@ -4,84 +4,23 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct {
-    short sample;
-    u8 index;
-    u8 channel;
-} AdpcmStateView;
-
-typedef union {
-    AdpcmStateView state;
-    int packed;
-} AdpcmStateWord;
-
-typedef struct {
-    AdpcmStateWord adpcm;
-    int offset;
-    u16 filled;
-} SoundStreamChannelView;
-
-typedef struct {
-    int samplePosition;
-    u16 blockCount;
-    u16 filled;
-    SoundStreamChannelView channels[2];
-} SoundStreamCursorView;
-
-typedef struct {
-    int key;
-    AdpcmStateWord adpcm;
-} AdpcmSlot;
-
-typedef struct {
-    SoundStreamCursorView cursors[2];
-    AdpcmSlot slots[8];
-} SoundStreamData;
-
-typedef struct {
-    char pad0[0x19];
-    u8 loop;
-    char pad1a[6];
-    int loopStart;
-    int sampleCount;
-    int dataOffset;
-    u32 blockCount;
-    char pad30[4];
-    u32 blockSamples;
-    char pad38[4];
-    u32 lastBlockSamples;
-} SoundStreamHeaderView;
-
-typedef struct {
-    char pad0[0x70];
-    int end;
-    SoundStreamHeaderView *header;
-    SoundStreamData *data;
-    char pad7c[8];
-    u8 (*adpcm)[2][0x200];
-    char pad88[0x2c];
-    u16 nextAdpcmSlot;
-    char padb6[2];
-    u16 channelCount;
-} SoundStreamPlayerView;
-
-extern int func_02032e6c(SoundStreamPlayerView *player, AdpcmStateView *out, int key, int channel);
-extern void func_01ff8104(AdpcmStateView *state, const void *in, int count);
-extern void func_01ff8000(const void *in, short *out, int count, int start, AdpcmStateView *state);
+extern int func_02032e6c(SoundStreamPlayer *player, AdpcmState *out, int key, int channel);
+extern void func_01ff8104(AdpcmState *state, const int *in, int count);
+extern void func_01ff8000(const void *in, short *out, int count, int start, AdpcmState *state);
 extern void MI_CpuFill8(void *dst, int value, u32 size);
 
-static inline void SaveAdpcmState(SoundStreamPlayerView *player, SoundStreamChannelView *channel, int key) {
+static inline void SaveAdpcmState(SoundStreamPlayer *player, SoundStreamChannel *channel, int key) {
     int next = player->nextAdpcmSlot;
-    AdpcmSlot *slots = player->data->slots;
+    AdpcmSlot *slots = player->state->slots;
     AdpcmSlot *slot = &slots[next];
 
     slot->key = key;
-    slot->adpcm.packed = channel->adpcm.packed;
+    slot->packed = channel->packed;
     player->nextAdpcmSlot = (next + 1) & 7;
 }
 
-int Sound_DecodeAdpcmSamples(SoundStreamPlayerView *player, void **buffers, int index) {
-    SoundStreamCursorView *cursor;
+int Sound_DecodeAdpcmSamples(SoundStreamPlayer *player, void **buffers, int index) {
+    SoundStreamCursor *cursor;
     int block;
     u32 len;
     int pos;
@@ -89,9 +28,9 @@ int Sound_DecodeAdpcmSamples(SoundStreamPlayerView *player, void **buffers, int 
     int i;
     u32 offset;
 
-    pos = player->data->cursors[index].samplePosition;
+    pos = player->state->cursors[index].samplePosition;
     block = pos / 1016;
-    cursor = &player->data->cursors[index];
+    cursor = &player->state->cursors[index];
     offset = pos - block * 1016;
     len = player->header->blockSamples;
     if ((u32)(block + 1) >= player->header->blockCount) {
@@ -111,17 +50,17 @@ int Sound_DecodeAdpcmSamples(SoundStreamPlayerView *player, void **buffers, int 
     i = 0;
     do {
         u8 *in = player->adpcm[i][index] + (offset >> 1);
-        SoundStreamChannelView *channel = &cursor->channels[i];
+        SoundStreamChannel *channel = &cursor->channels[i];
 
         if (offset == 0) {
-            channel->adpcm.state = *(const AdpcmStateView *)in;
-        } else if (index != 0 || channel->adpcm.state.channel == 0xff) {
-            if (func_02032e6c(player, &channel->adpcm.state, pos, i) == 0) {
-                func_01ff8104(&channel->adpcm.state, player->adpcm[i][index], offset);
+            channel->adpcm = *(const AdpcmState *)in;
+        } else if (index != 0 || channel->adpcm.unk03 == 0xff) {
+            if (func_02032e6c(player, &channel->adpcm, pos, i) == 0) {
+                func_01ff8104(&channel->adpcm, (const int *)player->adpcm[i][index], offset);
             }
         }
-        channel->adpcm.state.channel = i;
-        func_01ff8000(in + 4, (short *)buffers[i] + cursor->filled, count, offset, &channel->adpcm.state);
+        channel->adpcm.unk03 = i;
+        func_01ff8000(in + 4, (short *)buffers[i] + cursor->filled, count, offset, &channel->adpcm);
         SaveAdpcmState(player, channel, pos + count);
         i++;
     } while (i < player->channelCount);
@@ -147,7 +86,7 @@ int Sound_DecodeAdpcmSamples(SoundStreamPlayerView *player, void **buffers, int 
     if (cursor->filled >= 0x100) {
     finished: /* A padded final block and a full block share this completion exit. */
         cursor->blockCount++;
-        Sound_ResetStreamBlockFill((SoundStreamCursor *)cursor);
+        Sound_ResetStreamBlockFill(cursor);
         return 1;
     }
     return 0;

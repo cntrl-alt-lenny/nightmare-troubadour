@@ -1,39 +1,17 @@
 #include "game/angle_tables.h"
+#include "game/ov000_core.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct {
-    short unk0;
-    short unk2;
-    short unk4;
-    short unk6;
-} Entry;
-
-typedef struct {
-    char pad0[0x18];
-    u32 unk18_0 : 13;
-    u32 unk18_13 : 4;
-    u32 unk18_17 : 4;
-    u32 unk18_21 : 4;
-    u32 unk18_25 : 4;
-    u32 unk18_29 : 3;
-    char pad1c[4];
-    u32 unk20;
-    char pad24[8];
-    Entry unk2c;
-    Entry unk34[8];
-} Ov000Unk;
-
 extern u16 *Layer_GetMap(int layer);
-extern int func_ov000_021b7684(Ov000Unk *obj, int x, int y, Entry *cur);
 
-void func_ov000_021b6db0(Ov000Unk *obj, Entry rect, int step) {
+void func_ov000_021b6db0(Ov000Menu *obj, Ov000MenuRect rect, int step) {
     u16 *map;
     u16 tile;
     int i;
     int j;
-    Entry cur;
+    Ov000MenuRect cur;
 
     map = Layer_GetMap(obj->unk18_13);
     map += rect.unk2 * 32;

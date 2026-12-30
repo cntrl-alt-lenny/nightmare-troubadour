@@ -1,15 +1,15 @@
+#include "game/ov020_piles.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-extern int Ov020_ResolveReviveSelf(Ov020Effect *effect, Ov020Effect *previous);
+extern int Ov020_ResolveReviveSelf(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 extern void func_ov020_021b88fc(int text, int first, int second, int third, int fourth, u32 flags);
 extern void Ov020_RequestCardPromptWithValue(int player, int effectId, int value);
 extern void Ov020_RequestCardListChoice(int player, int effectId, int value);
-extern void func_ov020_021dbd6c(int player, u16 card, int arg2, int arg3);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_RequestShowOtherDeck(int player);
 extern void Ov020_QueueDeckShuffle(int player);
 

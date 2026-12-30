@@ -11,7 +11,7 @@ extern void func_ov020_0222b06c(int standbyPlayer, int skip);
 extern int Ov020_GetSlotDefense(int player, int slot);
 extern int Ov020_TryDestroySlot(Ov020Effect *effect, int player, int slot);
 
-int Ov020_ResolveAcidTrapHole(Ov020Effect *effect) {
+int Ov020_ResolveAcidTrapHole(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int target;
     int player;
     int slot;

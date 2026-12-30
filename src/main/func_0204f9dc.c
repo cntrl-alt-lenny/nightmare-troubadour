@@ -1,13 +1,4 @@
-typedef struct {
-    unsigned int h[5];
-    unsigned int countLo;
-    unsigned int countHi;
-    int unk1c;
-    unsigned char buf[0x40];
-    int unk60;
-    int unk64;
-} Sha1Ctx;
-
+#include "game/digest_state.h"
 extern void func_0204f4a4(Sha1Ctx *ctx);
 
 int func_0204f9dc(Sha1Ctx *ctx, unsigned char *digest) {

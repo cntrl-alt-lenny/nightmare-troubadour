@@ -4,7 +4,7 @@
 extern int Ov020_CountInHand(int player, int cardId);
 extern int Ov020_CountSlotMatches(int player, int cardId);
 
-int Ov020_AiRepliesWithExchangeOfTheSpirit(Ov020Effect *effect) {
+int Ov020_AiRepliesWithReversalOfGraves(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player = effect->player;
     int opponent = 1 - player;
     u32 count = gOv020_Duel_GraveCount[opponent & 1].value;

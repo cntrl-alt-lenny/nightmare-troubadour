@@ -6,7 +6,7 @@ extern int Ov020_CountFaceUpMonstersOfType(int player, int type);
 extern int Ov020_TryAddSlotEffect(Ov020Effect *effect, int player, int slot, u16 keyOrSource,
         u16 kindAndParameter, u16 value);
 
-int Ov020_ResolveApplyCalculatedMonsterEffects(Ov020Effect *effect) {
+int Ov020_ResolveApplyCalculatedMonsterEffects(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
 
     for (i = 0; i < 5; i++) {

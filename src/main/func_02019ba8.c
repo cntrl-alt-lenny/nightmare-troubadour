@@ -1,28 +1,19 @@
+#include "game/wireless_library.h"
+#include <nitro/os_thread.h>
+#include <nitro/os_sync.h>
 typedef unsigned short u16;
-typedef unsigned int u32;
 typedef int BOOL;
 
-union WmEvent;
-
-typedef void (*WmCallback)(union WmEvent *event);
 typedef void (*ReceiveFunc)(u16 aid, void *data, u16 size);
 
-typedef struct {
-    unsigned short unk0;
-    void *unk4;
-    int unk8;
-} UnkStruct_020490a0;
-
 extern int gWirelessSendIdle;
-extern UnkStruct_020490a0 gWirelessReceiveMutex;
-extern UnkStruct_020490a0 gWirelessSendQueueMutex;
+extern OSMutex gWirelessReceiveMutex;
+extern OSMutex gWirelessSendQueueMutex;
 
 extern BOOL Wh_Init(void);
-extern int WM_SetIndCallback(WmCallback callback);
 extern void Wh_SetReceiver(ReceiveFunc callback);
 extern void VBlank_SetWirelessCallback(void (*callback)(void));
 extern void Wh_SetGameGroup(u32 gameGroup);
-extern void OS_InitMutex(UnkStruct_020490a0 *p);
 extern void Wireless_StartSearch(void);
 extern void Wireless_OnIndication(union WmEvent *event);
 extern void Wireless_OnReceive(u16 aid, void *data, u16 size);

@@ -1,32 +1,12 @@
-typedef unsigned short u16;
+#include "game/file_system.h"
+#include <nitro/fs_inner.h>
+#include <nitro/os_sync.h>
 
-typedef struct File File;
-
-typedef struct Archive {
-    char pad0[0xc];
-    u16 syncQueue;
-    u16 waitQueue;
-    unsigned int flags;
-    char pad14[0x34];
-    int (*proc)(File *file, int command);
-    unsigned int procMask;
-} Archive;
-
-struct File {
-    char pad0[8];
-    Archive *archive;
-    unsigned int flags;
-    int command;
-    int result;
-};
-
-extern int (*data_020679d8[])(File *file);
+extern int (*data_020679d8[])(FsFile *file);
 extern int OS_DisableIrq(void);
-extern void OS_SleepThread(u16 *queue);
 extern int OS_RestoreIrq(int state);
-extern void FSi_ReleaseCommand(File *file, int result);
 
-static inline int is_sync(File *file) {
+static inline int is_sync(FsFile *file) {
     if (file->flags & 4) {
         return 1;
     } else {
@@ -34,7 +14,7 @@ static inline int is_sync(File *file) {
     }
 }
 
-static inline int is_waiting(Archive *archive) {
+static inline int is_waiting(FSArchive *archive) {
     if (archive->flags & 0x200) {
         return 1;
     } else {
@@ -42,18 +22,18 @@ static inline int is_waiting(Archive *archive) {
     }
 }
 
-int FSi_TranslateCommand(File *file, int command) {
+int FSi_TranslateCommand(FsFile *file, int command) {
     int result;
-    Archive *archive = file->archive;
-    unsigned int bit = 1 << command;
+    FSArchive *archive = file->archive;
+    unsigned int bit = 1u << command;
 
     if (is_sync(file) != 0U) {
         archive->flags |= 0x200;
     } else {
         archive->flags |= 0x100;
     }
-    if (archive->procMask & bit) {
-        result = archive->proc(file, command);
+    if (archive->modeBits & bit) {
+        result = ((FsArchiveProc *)archive->procHandler)(file, command);
         switch (result) {
         case 0:
         case 1:
@@ -61,7 +41,7 @@ int FSi_TranslateCommand(File *file, int command) {
             file->result = result;
             break;
         case 8:
-            archive->procMask &= ~bit;
+            archive->modeBits &= ~bit;
             result = 7;
             break;
         }
@@ -76,7 +56,7 @@ int FSi_TranslateCommand(File *file, int command) {
             int irq = OS_DisableIrq();
 
             while (is_waiting(archive) != 0U) {
-                OS_SleepThread(&archive->syncQueue);
+                OS_SleepThread(&archive->syncQueue.waiting);
             }
             result = file->result;
             OS_RestoreIrq(irq);

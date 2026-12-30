@@ -3,7 +3,7 @@
 #include "game/ov020_card_search.h"
 #include "game/ov020_piles.h"
 
-int func_ov020_021fafac(Ov020Effect *effect) {
+int func_ov020_021fafac(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->choiceCount != 0) {
         int index = Ov020_FindInGrave(effect->player, effect->targets[effect->choiceCount - 1]);
 

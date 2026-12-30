@@ -1,16 +1,17 @@
+#include "nnsys/g2d.h"
+#include "game/ov020_position.h"
+#include "game/ov020_board.h"
 #include "game/oam_manager.h"
 #include "game/ov020_shared.h"
 #include "game/sprite_cell.h"
 
 extern OamManager gOv020_BoardOamManager;
 extern int Ov020_IsZoneUsable(int player, int slot);
-extern void func_ov020_02268c9c(Ov020_02268c9c *out, void *board, int player, int area, int index);
-extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
 
 void func_ov020_02266eb0(void *board) {
     Sprite sprite;
-    Ov020_02268c9c pos;
-    Ov020_02268c9c out;
+    Ov020Point pos;
+    Ov020Point out;
     int player;
     int slot;
 
