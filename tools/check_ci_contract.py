@@ -27,6 +27,10 @@ What this checks, all statically (no network, no token):
      the default branch
   3. no required context is supplied by two different workflows (ambiguous —
      GitHub matches by name, so whichever reports last wins)
+  4. a required job starts with the steps of SETUP and has beside them only the
+     keys and commands listed below, each exactly as written; no step of SETUP
+     and no command of ESSENTIAL is missing. What the
+     commands themselves do, and their settings (pyproject.toml), is for review.
 
 The required-context list is committed at `.github/required-checks.txt` so this
 runs offline and in CI. `--verify-ruleset` additionally diffs that file against
@@ -43,9 +47,9 @@ resolved statically; it is reported as UNRESOLVABLE rather than guessed at, so
 this tool never invents a passing answer it cannot justify.
 
 Usage:
-    python3.13 tools/check_ci_contract.py                  # static checks
-    python3.13 tools/check_ci_contract.py --verify-ruleset # also diff vs GitHub
-    python3.13 tools/check_ci_contract.py --list           # show resolved contexts
+    python tools/check_ci_contract.py                  # static checks
+    python tools/check_ci_contract.py --verify-ruleset # also diff vs GitHub
+    python tools/check_ci_contract.py --list           # show resolved contexts
 
 Exit codes:
     0   configuration is coherent
@@ -85,6 +89,48 @@ CONTRACT = ROOT / ".github" / "required-checks.txt"
 # required check.
 BLOCKING_FILTERS = ("paths", "paths-ignore", "branches", "branches-ignore")
 
+# What `pull_request` does without `types:`. A check that skips one of these lets a commit pass unseen.
+PR_TYPES = {"opened", "synchronize", "reopened"}
+
+# What the workflow of a required job may say. Everything else could keep a command from running or
+# its failure from counting (`defaults`, `env`, `if`, `needs`, `continue-on-error`, `container`, `shell` ...).
+# A change to the workflow is thus a change here as well, for a reviewer to see.
+WORKFLOW_KEYS = {"name", "on", "permissions", "concurrency", "env", "jobs"}
+WORKFLOW_ENV = {"BASE": "origin/${{ github.base_ref || 'main' }}"}
+JOB_KEYS = {"name", "runs-on", "timeout-minutes", "steps"}
+RUNNER = "ubuntu-latest"
+STEP_KEYS = {"name", "if", "run"}
+STEP_IF = "${{ !cancelled() }}"  # run although an earlier step failed
+
+# The steps that prepare the job, exactly as they stand there (without `name`).
+SETUP = (
+    {"uses": "actions/checkout@v4", "with": {"fetch-depth": 0}},
+    {"uses": "actions/setup-python@v5",
+     "with": {"python-version": "3.12", "cache": "pip", "cache-dependency-path": "tools/requirements.txt"}},
+    {"run": "pip install -q -r tools/requirements.txt"},
+)
+
+# What the required jobs must run together: the whole text of `run`, exactly. They may run nothing else.
+ESSENTIAL = (
+    "ruff check --output-format=github .",
+    "npx --yes markdownlint-cli2@0.25.0",
+    "python -m pytest -q tests",
+    "python tools/check_ci_contract.py",
+    "python tools/check_delink_dupes.py && python tools/fix_delink_suffixes.py",
+    """status=0
+for region in eur usa jpn; do
+  python tools/check_match_invariants.py --version "$region" || status=1
+done
+exit $status""",
+    "python tools/check_fake_matches.py",
+    'python tools/check_call_mismatches.py --check --base "$BASE"',
+    "python tools/cross_region_aliases.py --check",
+    "python tools/check_open_relocs.py",
+    'python tools/check_relocs_kept.py --base "$BASE"',
+    'python tools/check_baseline_growth.py --base "$BASE"',
+    'python tools/validate_attempts.py --base "$BASE"',
+)
+
 _MATRIX_REF = re.compile(r"\$\{\{\s*matrix\.([A-Za-z_][A-Za-z0-9_-]*)\s*\}\}")
 _ANY_EXPR = re.compile(r"\$\{\{.*?\}\}")
 
@@ -122,7 +168,71 @@ def _pr_filters(doc: dict) -> tuple[bool, list[str]]:
     body = trig["pull_request"]
     if not isinstance(body, dict):    # None / empty -> unconditional
         return True, []
-    return True, [k for k in BLOCKING_FILTERS if k in body]
+    blocking = [k for k in body if k != "types"]  # BLOCKING_FILTERS, and whatever GitHub adds to them
+    types = body.get("types")
+    if types is not None and not PR_TYPES <= set([types] if isinstance(types, str) else types):
+        blocking.append("types")
+    return True, blocking
+
+
+def _same(found: object, wanted: object) -> bool:
+    """Equal, and of the same type: YAML's `false` and `0` are equal in Python."""
+    if isinstance(wanted, dict) and isinstance(found, dict):
+        return found.keys() == wanted.keys() and all(_same(found[key], wanted[key]) for key in wanted)
+    return type(found) is type(wanted) and found == wanted
+
+
+def _workflow_problems(doc: dict) -> list[str]:
+    """What the workflow of a required job says beside the known."""
+    problems = [f"key {key!r} of the workflow" for key in doc
+                if ("on" if key is True else key) not in WORKFLOW_KEYS]
+    if "env" in doc and not _same(doc["env"], WORKFLOW_ENV):
+        problems.append("another `env` than WORKFLOW_ENV")
+    return problems
+
+
+def _job_problems(job: dict) -> list[str]:
+    """What a required job says beside the known. GitHub takes a skipped job for a success."""
+    problems = [f"key {key!r} of the job" for key in job if key not in JOB_KEYS]
+    if job.get("runs-on") != RUNNER:
+        problems.append(f"another machine than {RUNNER}")
+    steps = job.get("steps") or []
+    for place, known in enumerate(SETUP):
+        step = steps[place] if place < len(steps) else None
+        if not isinstance(step, dict) or not _same({key: value for key, value in step.items() if key != "name"}, known):
+            problems.append(f"not this as step {place + 1}: {known}")
+    for step in steps[len(SETUP):]:
+        if not isinstance(step, dict):
+            problems.append(f"a step that is no mapping: {step!r}")
+            continue
+        title = repr(step.get("name") or step.get("run") or step.get("uses"))
+        problems += [f"key {key!r} of the step {title}" for key in step if key not in STEP_KEYS]
+        if "if" in step and not _same(step["if"], STEP_IF):
+            problems.append(f"another `if` of the step {title} than {STEP_IF}")
+        if str(step.get("run")).strip() not in ESSENTIAL:
+            problems.append(f"a command that is not in ESSENTIAL, in the step {title}")
+    return problems
+
+
+def missing_essentials(required: list[str], docs: dict[str, dict]) -> list[str]:
+    """What the required jobs say beside the known, and the ESSENTIAL commands that none of them runs."""
+    problems = []
+    commands = set()
+    for name, doc in docs.items():
+        if not _pr_filters(doc)[0]:
+            continue
+        for job_id, job in (doc.get("jobs") or {}).items():
+            if not any(context in required for context, _ in _contexts_for_job(job_id, job)):
+                continue
+            unknown = _workflow_problems(doc) + _job_problems(job or {})
+            problems += [f"NOT KNOWN IN A REQUIRED JOB: {name}:{job_id} has {what}. It could pass without "
+                         f"checking; if it is right, add it to the lists in tools/check_ci_contract.py."
+                         for what in unknown]
+            commands |= {str(step.get("run")).strip() for step in (job or {}).get("steps") or []
+                         if isinstance(step, dict)}
+    return problems + [
+        f"NOTHING REQUIRED RUNS: {wanted!r}. Put it back exactly so, or take it out of ESSENTIAL in "
+        f"tools/check_ci_contract.py with a reason." for wanted in ESSENTIAL if wanted not in commands]
 
 
 def _matrix_combos(job: dict) -> list[dict[str, str]]:
@@ -353,7 +463,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{ctx}\t{p['workflow']}:{p['job']}{flag}")
         return 0
 
-    problems = check(required, index)
+    problems = check(required, index) + missing_essentials(required, docs)
     exit_code = 0
     if problems:
         print(f"Found {len(problems)} CI-contract problem(s):\n")
@@ -362,7 +472,7 @@ def main(argv: list[str] | None = None) -> int:
         exit_code = 1
     else:
         print(f"OK: all {len(required)} required check(s) resolve to a job that "
-              f"runs on every pull request.")
+              f"runs on every pull request, and together they run the {len(ESSENTIAL)} essential commands.")
 
     if args.verify_ruleset:
         ok, msg = verify_ruleset(required)

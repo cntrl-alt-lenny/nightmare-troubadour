@@ -1,0 +1,92 @@
+# Everything that can be checked without a ROM, in one job: a private repository pays for
+# every started minute of every job. It must run on every pull request, without a `paths:`
+# filter, because it is the required check (.github/required-checks.txt).
+name: Checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BASE: origin/${{ github.base_ref || 'main' }}
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # several checks compare with the merge base
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+
+      - run: pip install -q -r tools/requirements.txt
+
+      # One step reports what it finds and lets the others go on: one run shows everything.
+      - name: Python style (ruff)
+        run: ruff check --output-format=github .
+
+      - name: Markdown style
+        if: ${{ !cancelled() }}
+        run: npx --yes markdownlint-cli2@0.25.0
+
+      - name: Tests
+        if: ${{ !cancelled() }}
+        run: python -m pytest -q tests
+
+      - name: Required checks can report
+        if: ${{ !cancelled() }}
+        run: python tools/check_ci_contract.py
+
+      - name: No address claimed twice, no wrong compiler suffix
+        if: ${{ !cancelled() }}
+        run: python tools/check_delink_dupes.py && python tools/fix_delink_suffixes.py
+
+      - name: Sources, names and config fit together
+        if: ${{ !cancelled() }}
+        run: |
+          status=0
+          for region in eur usa jpn; do
+            python tools/check_match_invariants.py --version "$region" || status=1
+          done
+          exit $status
+
+      - name: No fake matches
+        if: ${{ !cancelled() }}
+        run: python tools/check_fake_matches.py
+
+      - name: Calls fit the functions they call
+        if: ${{ !cancelled() }}
+        run: python tools/check_call_mismatches.py --check --base "$BASE"
+
+      - name: Generated list of ambiguous addresses is current
+        if: ${{ !cancelled() }}
+        run: python tools/cross_region_aliases.py --check
+
+      - name: No new name through an open relocation
+        if: ${{ !cancelled() }}
+        run: python tools/check_open_relocs.py
+
+      - name: No relocation of the original disappeared
+        if: ${{ !cancelled() }}
+        run: python tools/check_relocs_kept.py --base "$BASE"
+
+      - name: Baselines only shrink
+        if: ${{ !cancelled() }}
+        run: python tools/check_baseline_growth.py --base "$BASE"
+
+      - name: The attempts ledger is right and only grew
+        if: ${{ !cancelled() }}
+        run: python tools/validate_attempts.py --base "$BASE"

@@ -1,8 +1,4 @@
-# Ruff configuration — minimal & non-stylistic for now.
-#
-# We only enable rules that catch real bugs (undefined names, unused imports,
-# syntax errors). Stylistic rules (E, W, formatting) are deliberately off so
-# this PR doesn't reformat the existing tools/. Tighten over time if we want.
+# Only rules that find real mistakes; no style rules.
 
 target-version = "py311"
 line-length = 100

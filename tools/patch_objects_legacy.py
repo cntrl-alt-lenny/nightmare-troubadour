@@ -1,52 +1,16 @@
 #!/usr/bin/env python3
 
 """
-patch_objects_legacy.py — rewrite `func_X.o` -> `func_X.legacy.o`
-(or `.legacy_sp3.o`, `.sp1p2.o`) in the dsd-generated objects.txt for any
-source ending in one of the legacy routing suffixes.
+patch_objects_legacy.py: put the compiler suffix back into dsd's objects.txt.
 
-Context: brief 037 (PR #327) shipped per-TU dual-compiler routing
-via the `*.legacy.c` filename convention; brief 045 added the
-third tier `*.legacy_sp3.c` (now mwcc 1.2/sp4, see
-docs/research/sp3-routing-decision.md). The `mwcc_legacy` /
-`mwcc_legacy_sp3` ninja rules produce `func_X.legacy.o` /
-`func_X.legacy_sp3.o` correctly, but `dsd lcf` emits an
-inconsistent pair of files for both suffixes:
+`src/main/func_X.thumb.c` compiles to `func_X.thumb.o`, and `dsd lcf` says so in
+arm9.lcf, but in objects.txt it writes `func_X.o`. The linker looks up the names
+of arm9.lcf in objects.txt and would not find the file. For every source in
+delinks.txt whose suffix is in tools/compilers.py this puts the suffix back.
+Plain `.c`, `.cpp` and `.s` lines stay as they are, and a second run changes
+nothing. Part of the `lcf` rule of tools/configure.py.
 
-    arm9.lcf:    func_X.legacy.o(.text)             ← what mwldarm wants
-    objects.txt: build/<ver>/src/main/func_X.o      ← what dsd emits (BUG)
-
-mwldarm reads objects.txt as its file-search list, then resolves
-arm9.lcf's references against it. The lookup fails for every routed
-TU because the `.legacy[_sp3]` qualifier is missing in the search
-list.
-
-Brief 038 (PR #328) escalated for the .legacy.c variant; brief 039
-landed the post-process fix. Brief 045 extends it to `.legacy_sp3.c`
-under the same dsd lcf bug. Same dsd-output-patcher pattern as
-`tools/patch_lcf_arm9_align.py` and `tools/patch_section_align.py`.
-
-Scope: ONLY rewrites entries whose corresponding source file (per
-delinks.txt) ends in one of `LEGACY_SUFFIXES`. Default `.c` and
-`.cpp` and `.s` entries pass through unchanged. Idempotent —
-running on an already-patched objects.txt is a no-op.
-
-Invocation is appended to the `lcf` ninja rule so objects.txt is
-patched before mwldarm reads it. See tools/configure.py.
-
-See also:
-  - docs/research/style-a-epilogue.md — the brief 036 research
-    that motivated the .legacy.c (sp2p3) routing
-  - docs/research/sp3-routing-decision.md — brief 044 research
-    that motivated the .legacy_sp3.c (first sp3, now sp4) routing
-  - tools/configure.py LEGACY_C_SUFFIX / LEGACY_SP3_C_SUFFIX /
-    is_legacy_c() / is_legacy_sp3_c() — the routing conventions
-
-Usage:
-
-    python tools/patch_objects_legacy.py \\
-        --config-dir config/eur \\
-        --objects build/eur/objects.txt
+    python tools/patch_objects_legacy.py --config-dir config/eur --objects build/eur/objects.txt
 """
 
 from __future__ import annotations
@@ -59,52 +23,15 @@ from pathlib import Path
 # truth as collect_matched_ranges() / parse_delinks_file callers.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from parsers import parse_delinks_file  # noqa: E402
+from routing_suffixes import ROUTING_SUFFIXES  # noqa: E402
 
 
-LEGACY_C_SUFFIX = ".legacy.c"
-LEGACY_SP3_C_SUFFIX = ".legacy_sp3.c"
-SP1P2_C_SUFFIX = ".sp1p2.c"
-THUMB_C_SUFFIX = ".thumb.c"
-# Mirror configure.py's LEGACY_C_SUFFIX / LEGACY_SP3_C_SUFFIX /
-# SP1P2_C_SUFFIX / THUMB_C_SUFFIX constants. Kept duplicated rather than imported
-# because configure.py runs argparse at module load — importing it
-# from a small post-process script would force a synthetic argv dance
-# just to use a couple of strings. The
-# tests/test_patch_objects_legacy.py file has regression checks
-# pinning the duplications in sync.
-#
-# `.thumb.c` (brief 393) rides the same dsd-lcf objects.txt bug as the
-# legacy tiers: its `mwcc_thumb` rule emits `func_X.thumb.o` but dsd
-# writes `func_X.o` into objects.txt, so mwldarm can't find it. The
-# generic rewrite below (qualifier = suffix minus `.c`) fixes
-# `.thumb.c` the same way it fixes `.legacy[_sp3].c`, and `.sp1p2.c`
-# (mwcc 2.0/sp1p2, rule `mwcc_sp1p2`) the same way again.
-
-# Order matters when checking which suffix a path ends with — the
-# longer suffix (`.legacy_sp3.c`) must be checked BEFORE the shorter
-# (`.legacy.c`) only if one were a tail of the other. They aren't
-# (sp3 has `_sp3` between `legacy` and `.c`), so endswith() on
-# either is unambiguous, but we sort longest-first for defensiveness
-# in case a future tier adds a suffix that does overlap. (Despite the
-# `LEGACY_` name this tuple is the full set of non-default routing
-# suffixes — `.thumb.c` is not "legacy" but shares the objects.txt
-# rewrite mechanism exactly.)
-LEGACY_SUFFIXES: tuple[str, ...] = (
-    LEGACY_SP3_C_SUFFIX,
-    LEGACY_C_SUFFIX,
-    SP1P2_C_SUFFIX,
-    THUMB_C_SUFFIX,
-)
+# Longest first, so that a suffix that ends like a shorter one is found.
+LEGACY_SUFFIXES: tuple[str, ...] = tuple(f"{infix}.c" for infix in ROUTING_SUFFIXES)
 
 
 def _matching_legacy_suffix(name: str) -> str | None:
-    """Return the LEGACY_SUFFIXES entry that `name` ends with, or
-    None if `name` is not a legacy-routed source. Longest-first
-    iteration so a hypothetical `.legacy_sp3.c` would never be
-    misclassified as `.legacy.c` on a host whose endswith() short-
-    circuits at the first match (`.legacy.c` is NOT a tail of
-    `.legacy_sp3.c` — it's `_sp3.c` — so this is purely defensive).
-    """
+    """The LEGACY_SUFFIXES entry that `name` ends with, or None."""
     for suf in LEGACY_SUFFIXES:
         if name.endswith(suf):
             return suf
@@ -129,6 +56,20 @@ def collect_legacy_sources(config_dir: Path) -> list[Path]:
             if _matching_legacy_suffix(source) is not None:
                 out.append(Path(source))
     return out
+
+
+def shared_with_plain(config_dir: Path, routed: list[Path]) -> str | None:
+    """What is wrong when a plain source has the object name of a routed one, or None."""
+    names = {buggy_and_fixed_suffixes(source)[0]: source for source in routed}
+    for delinks in sorted(config_dir.rglob("delinks.txt")):
+        for tu in parse_delinks_file(delinks)[1]:
+            source = Path(tu["source"])
+            if source.suffix not in (".c", ".cpp", ".s") or _matching_legacy_suffix(source.name):
+                continue
+            if other := names.get(source.with_suffix(".o").as_posix()):
+                return (f"dsd calls both {source.as_posix()} and {other.as_posix()} "
+                        f"{source.with_suffix('.o').as_posix()}: give one of them another name")
+    return None
 
 
 def buggy_and_fixed_suffixes(source: Path) -> tuple[str, str]:
@@ -204,9 +145,13 @@ def patch_objects_text(text: str, sources: list[Path]) -> tuple[str, int]:
         return text, 0
 
     rewrite_map: dict[str, str] = {}
+    origin: dict[str, Path] = {}
     for src in sources:
         buggy, fixed = buggy_and_fixed_suffixes(src)
-        rewrite_map[buggy] = fixed
+        if rewrite_map.setdefault(buggy, fixed) != fixed:
+            raise ValueError(f"dsd calls both {origin[buggy].as_posix()} and {src.as_posix()} {buggy}: "
+                             "give one of them another name")
+        origin[buggy] = src
 
     out_lines: list[str] = []
     changed = 0
@@ -248,7 +193,13 @@ def patch_file(config_dir: Path, objects_path: Path) -> int:
         print(f"error: could not read {objects_path}: {e}", file=sys.stderr)
         return 1
 
-    new_text, changed = patch_objects_text(original, sources)
+    try:
+        if clash := shared_with_plain(config_dir, sources):
+            raise ValueError(clash)
+        new_text, changed = patch_objects_text(original, sources)
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
     if changed == 0:
         return 0
 

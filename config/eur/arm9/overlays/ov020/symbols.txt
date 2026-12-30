@@ -2819,7 +2819,6 @@ data_ov020_0227f008 kind:data(any) addr:0x0227f008
 data_ov020_0227f010 kind:data(any) addr:0x0227f010
 data_ov020_0227f018 kind:data(any) addr:0x0227f018
 data_ov020_0227f020 kind:data(any) addr:0x0227f020
-data_ov020_0227f025 kind:data(any) addr:0x0227f025
 data_ov020_0227f028 kind:data(any) addr:0x0227f028
 data_ov020_0227f030 kind:data(any) addr:0x0227f030
 data_ov020_0227f038 kind:data(any) addr:0x0227f038

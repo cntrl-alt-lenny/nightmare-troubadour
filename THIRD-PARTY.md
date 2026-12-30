@@ -4,62 +4,29 @@ The project's own work is under the [MIT licence](LICENSE). The files below cont
 own terms apply to that text. Each entry covers only what is named in it: no entry gives rights to the game, or
 to Nintendo's or any other library's code.
 
-Paths are those of the European version. Files under `src/usa/` and `src/jpn/` are copies of the European ones
-with other addresses in their names, and the same terms apply to them.
-
 | Source | Licence | Files |
 |---|---|---|
-| fdlibm, Sun Microsystems: `e_pow.c`, `s_frexp.c`, `s_scalbn.c` | free to use while the notice stays | `src/main/__ieee754_pow.c`, `func_020b007c.c`, `func_020b0138.c`; USA and JPN `__ieee754_pow.c`, `func_020aff88.c`, `func_020b0044.c` |
-| MD5 reference code, RSA Data Security: `md5c.c` in RFC 1321 | free to use with the notice and the words below | `src/overlay004/func_ov004_021df47c`, `021df494`, `021df4b0`, `021df4e0`, `021df510`, `021dfd6c`, `021dfdc8`, `021dfe48` (`.thumb.c`); USA and JPN `func_ov004_021df268`, `021df280`, `021df29c`, `021df2cc`, `021df2fc`, `021dfb58`, `021dfbb4`, `021dfc34` |
-| Rijndael reference code by Rijmen, Bosselaers and Barreto: `rijndael-alg-fst.c` | public domain, says its header | `src/overlay004/ov004_aes.h` and the files that include it |
 | [ninja](https://github.com/ninja-build/ninja), Google: `misc/ninja_syntax.py` | Apache-2.0 | `tools/ninja_syntax.py`, an older version |
-| [zeldaret/ph](https://github.com/zeldaret/ph) | CC0-1.0 | `tools/m2ctx.py`, `tools/sha1.py`; parts of `tools/configure.py`, `tools/get_platform.py`, `tools/download_tool.py` |
+| [zeldaret/ph](https://github.com/zeldaret/ph) | CC0-1.0 | `tools/sha1.py`; parts of `tools/configure.py`, `tools/get_platform.py`, `tools/download_tool.py` |
 | [dtk-template](https://github.com/encounter/dtk-template) | CC0-1.0 | `tools/transform_dep.py` |
 
 `tools/configure.py` came to this project by way of [dqix](https://github.com/StanHash/dqix), which has no licence
-file. Most of what it shares with dqix also stands in zeldaret/ph. The short lines that a comparison in December 2026
-found only in dqix were written anew, except two that can hardly be written otherwise: the import of `get_platform`
-and the version number of objdiff. Commands and names that `dsd` and the build rules fix are still alike.
+file. A comparison in December 2026 found most of what it shares with dqix in zeldaret/ph too. The short lines it
+found only in dqix were meant to be written anew, but this repository starts after that change, so its history cannot
+show which lines those were. Some lines are still alike, such as the import of `get_platform`, the version number of
+objdiff, and the commands and names that `dsd` and the build rules fix.
 
-## fdlibm
+## The rest of the tools
 
-The notice is in each file. That of `s_frexp.c` and `s_scalbn.c` says SunSoft in place of SunPro.
+They come from the GX Spirit Caller decompilation by the same owner, under the same MIT licence.
 
-```text
-Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+## When C files arrive
 
-Developed at SunPro, a Sun Microsystems, Inc. business.
-Permission to use, copy, modify, and distribute this
-software is freely granted, provided that this notice
-is preserved.
-```
-
-## MD5
-
-The MD5 files of overlay 4 are derived from the RSA Data Security, Inc. MD5 Message-Digest Algorithm.
-
-```text
-Copyright (C) 1991-2, RSA Data Security, Inc. Created 1991. All
-rights reserved.
-
-License to copy and use this software is granted provided that it
-is identified as the "RSA Data Security, Inc. MD5 Message-Digest
-Algorithm" in all material mentioning or referencing this software
-or this function.
-
-License is also granted to make and use derivative works provided
-that such works are identified as "derived from the RSA Data
-Security, Inc. MD5 Message-Digest Algorithm" in all material
-mentioning or referencing the derived work.
-
-RSA Data Security, Inc. makes no representations concerning either
-the merchantability of this software or the suitability of this
-software for any particular purpose. It is provided "as is"
-without express or implied warranty of any kind.
-
-These notices must be retained in any copies of any part of this
-documentation and/or software.
-```
+Code that both games share is taken over from that project. Some of it is based on published
+sources with terms of their own. Whoever adds such a file adds its line to the table above, and the
+notice its authors ask for, in the same change. Known from that project: fdlibm by Sun Microsystems
+(the notice must stay in the file), the MD5 reference code by RSA Data Security (notice and a
+sentence of attribution) and the Rijndael reference code (public domain).
 
 ## Apache License 2.0
 

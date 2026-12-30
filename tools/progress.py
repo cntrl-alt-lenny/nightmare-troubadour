@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 """
-Reports decomp progress for Yu-Gi-Oh! GX Spirit Caller.
+Reports decomp progress for Yu-Gi-Oh! Nightmare Troubadour.
 
 Three sources, in order of preference (descending fidelity):
 
@@ -34,6 +34,8 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import report_inputs  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -679,22 +681,11 @@ def summarize_data_readability(config_dir: Path) -> dict[str, int | float]:
 
 
 # --------------------------------------------------------------------------- #
-# Per-module breakdown (brief 587 / improvement-swarm r5)
+# Per-module breakdown
 # --------------------------------------------------------------------------- #
 
 def _discover_module_delinks(config_dir: Path) -> list[tuple[str, Path]]:
-    """[(module_name, delinks_path)] in main/itcm/dtcm/ovNNN order.
-
-    Deliberately a small local walk rather than importing calcrom.py's
-    own `discover_module_paths` (which additionally requires a sibling
-    relocs.txt this function doesn't need): progress.py is the
-    dependency root other tools import FROM (see `c_code_bytes`'s
-    docstring and improvement-swarm r4 A3), not the reverse — pulling
-    from calcrom here would invert that and risk a circular import if
-    calcrom ever imports something from progress (it already sources
-    its own `measures` from `summarize_delinks`, per r4's structural-fix
-    note).
-    """
+    """[(module_name, delinks_path)] in main/itcm/dtcm/ovNNN order."""
     arm9 = config_dir / "arm9"
     out: list[tuple[str, Path]] = []
     if not arm9.is_dir():
@@ -716,205 +707,10 @@ def _discover_module_delinks(config_dir: Path) -> list[tuple[str, Path]]:
     return out
 
 
-# --------------------------------------------------------------------------- #
-# Honest metric: tractable-C ceiling, attainment, done-class (brief 615 /
-# r7-14, r7-15, r7-16)
-# --------------------------------------------------------------------------- #
-#
-# Headline byte-% has always been sold as the progress number, but the
-# ceiling for READABLE C was never 100% of bytes — a `.s` ship byte-matches
-# without ever becoming C, and two modules carry known, named reasons their
-# remaining bytes will likely never convert. This section makes that
-# ceiling a first-class, per-module estimate instead of an unstated
-# assumption, so `attainment = C / ceiling` (not `C / total_bytes`) can be
-# a rate-of-progress TREND indicator (r7-13's "north-star").
-#
-# NOT A COMPLETION CRITERION (q-readable-c-done-definition, 2026-07-25).
-# r11 found this whole model self-contradicting: it read 48.03% total
-# ceiling against r7-14's independently-derived "14-24% of headline bytes"
-# band -- 2-3.4x over. Root cause + fix: see the ASYMPTOTIC_HEADROOM_
-# FRACTIONS comment below for main's specific correction, and
-# FINISHABLE_HEADROOM_FRACTION's comment for the larger, still-open
-# residual. Both bands are ROUGH, TIME-VARYING ESTIMATES -- r7-14's own
-# band is framed as "~2-3x the CURRENT matched rate", so it drifts as real
-# progress ships and is not a fixed target either. Treat every number this
-# section prints as a trend indicator to watch move over time, never as a
-# finish line. The actual "done" definition lives in
-# docs/research/q-readable-c-done-definition-2026-07-25.md (pointer in
-# docs/state.md's Next-brain TODO).
-#
-# TIER 1 -- ASYMPTOTIC. The module set remains explicit, but its headroom is
-# now per-module rather than one flat fraction. ov002 retains its
-# documented conservative policy dial because it is byte-complete and
-# selectively converted rather than technically exhausted. See below for
-# main's fraction.
-#
-# {main, ov002}. This
-# is a direct, repeated, "confirmed" (not merely "plausible") finding of
-# the r7 swarm (rnd-swarm-r7-verified.md r7-14/r7-15) -- verified here by
-# recomputing the denominator share independently rather than trusting the
-# prose: as of this brief, main + ov002's `.text`-only totals are 738,080
-# + 1,129,252 = 1,867,332 B of EUR's 2,385,948 B region-wide `.text`
-# total -- 78.3%, matching r7-14's cited "78% of the denominator" exactly.
-# Two DIFFERENT reasons collapse into one tier: main's residual is
-# reg-alloc-wall-bound code (`docs/research/codegen-walls.md`'s C-/P-/W-
-# classes, none of which have a known source-form fix); ov002's is a
-# project-level PRIORITY decision, not a technical wall -- it is already
-# byte-complete (100% code%, see the delinks.txt tier), and the ongoing
-# c-match campaign deliberately converts it .s-to-C selectively
-# (HIGH/MED tiers, containment-gated) rather than exhaustively, because
-# at 1.1 MB it is by far the largest single module. Both reasons argue
-# for the SAME operational answer: assume most, not all, of the
-# remaining non-C bytes stay non-C.
-#
-# TIER 2 -- FINISHABLE. Every other module. r7-15 further narrows this to
-# a curated "14 finishable modules (~92 kB .s)" subset via its own deeper
-# per-module wall census (that census's raw data -- workflow journal
-# `wf_05209332-366` -- isn't available to this brief, and isn't
-# reproducible from committed data alone). This implementation uses the
-# broader, simpler "every non-asymptotic module" definition instead --
-# documented here as a KNOWN divergence, not a silent one: it is a
-# coarser, more optimistic approximation than r7-15's curated subset (see
-# docs/research/brief-615-honest-metric.md for the measured aggregate
-# ceiling this produces and how it compares to r7-14's stated 14-24%
-# band).
-#
-# Ceiling formula (both tiers, same shape): current C stays current;
-# the REMAINING non-C bytes (c_total - c_bytes) convert at a fixed,
-# named, per-tier headroom fraction. This -- not a flat percentage of
-# c_total -- guarantees ceiling >= c_bytes always, so attainment can
-# never read above 100% by construction, including for modules already
-# well into their remaining headroom.
-ASYMPTOTIC_MODULES = frozenset({"main", "ov002"})
-
-# Main's fraction (CORRECTED 2026-07-25, q-readable-c-done-definition;
-# was 0.75, commit f8e1dad5, 2026-07-24). The 0.75 figure was a one-month
-# ship-rate extrapolation (+33,832 C-bytes / ~49% of the old headroom) over
-# a window the campaign's own briefs (661, 675) show was NOT representative
-# -- sweeps deliberately worked the easiest size tiers first, so a
-# short-window rate reads far higher than the true remaining difficulty.
-# Two committed, gated data points on main's ACTUAL unknown tranche:
-#   - brief 661: TRUE RANDOM sample, 35 files across every size tier,
-#     3 shipped = 8.57%. Unbiased sampling method, but diluted by 20/35
-#     files in the 257B+ range that were header-read (real code, no wall
-#     signature) but never compile-attempted, so this is a conservative
-#     floor, not a precise rate.
-#   - brief 675: deliberately the single EASIEST cell (main's <=128B
-#     tranche only), 30 candidates, 9 shipped = 30%. A best-case upper
-#     bound by construction (cherry-picked cell), not representative of
-#     the whole remaining pool -- this is exactly the kind of number that
-#     produced the original 0.75 overshoot, so it is cited but not used.
-# 0.10 is adopted: it sits almost exactly at brief 661's unbiased 8.57%
-# floor, rounded to match ov002's existing conservative-round-number
-# precedent below. Arithmetic: main c_bytes=83,256 / c_total=738,080 (EUR,
-# 2026-07-25 snapshot) -> ceiling = 83,256 + round(0.10 * 654,824) =
-# 148,738 (20.15% of main, was 77.82%). Region-wide TOTAL ceiling moves
-# 1,145,890 -> 720,254 bytes (48.03% -> 30.19% of the 2,385,948 B .text
-# total) -- a large step toward r7-14's 14-24% band, but NOT a full
-# reconciliation: even at main=0%, every OTHER module's existing
-# FINISHABLE_HEADROOM_FRACTION (unchanged by this fix, see its comment
-# below) already sums to 23.95% on its own, meaning any nonzero main
-# contribution structurally pushes the region-wide total above 24%. That
-# residual is a separate, larger, already-flagged, NOT-yet-fixed
-# divergence -- not silently absorbed into this number. See
-# docs/research/q-readable-c-done-definition-2026-07-25.md for the full
-# derivation and why this section stops short of forcing the total inside
-# the band.
-#
-# Ov002's 10% is retained as a conservative policy input, not mislabelled as
-# a measured technical wall: the module is byte-complete, but its 1.1 MB
-# readable-C conversion is selective. A future ov002 measurement can replace
-# this entry without changing the formula.
-ASYMPTOTIC_HEADROOM_FRACTIONS = {
-    "main": 0.10,
-    "ov002": 0.10,
-}
-
-# 75%: most of a finishable module's remaining non-C bytes are assumed
-# reachable, netting out ~25% for the permanent ISA-instruction floor
-# named in docs/research/campaign-analytics/endgame-ledger.md (mcr/mrc/
-# swi/msr/mrs-carrying .s, ~42 EUR / 26 USA / 26 JPN files project-wide
-# -- genuinely inexpressible in C) plus per-module walls this simpler
-# model doesn't individually census.
-#
-# FLAGGED, NOT FIXED (q-readable-c-done-definition, 2026-07-25): applied
-# flat across 24 modules with no per-module wall census, this is the
-# LARGER of the two contributors to the ceiling model's r11-reported
-# self-contradiction (48.03% vs r7-14's 14-24% band) -- bigger than
-# main's now-corrected fraction above. At current EUR bytes, every
-# non-asymptotic module's ceiling under this single fraction already sums
-# to 23.95% of the region-wide .text total on its own (main and ov002
-# excluded), i.e. it alone consumes nearly the whole 14-24% band before
-# main contributes anything. The comment this replaces already named the
-# proper fix: r7-15's curated "14 finishable modules (~92 kB .s)" subset,
-# built from a deeper per-module wall census whose raw data
-# (workflow journal wf_05209332-366) is not reproducible from committed
-# data alone. Redoing that census is out of scope for this item (r11
-# scoped it as separate future work); this fraction is left UNCHANGED
-# rather than hand-waved to a number with no evidence behind it. Treat
-# every ceiling/attainment figure this module prints accordingly -- see
-# the "NOT A COMPLETION CRITERION" note above.
-FINISHABLE_HEADROOM_FRACTION = 0.75
-
-
-def done_class(module: str) -> str:
-    """'asymptotic' (ASYMPTOTIC_MODULES) or 'finishable' (everything
-    else) -- r7-15's module-tier "meaningfully done" classification."""
-    return "asymptotic" if module in ASYMPTOTIC_MODULES else "finishable"
-
-
-def tractable_ceiling_bytes(module: str, c_bytes: int, c_total: int) -> int:
-    """Estimated realistic ceiling for readable-C bytes in `module`, given
-    its current `c_bytes` / `.text`-only `c_total` (brief 615). Not a
-    measurement -- see the module docstring above for the tier
-    assumptions this rests on.
-
-    `c_bytes <= ceiling <= c_total` always (headroom fractions are
-    clamped to [0, 1] and applied to the non-negative remainder), so a
-    caller computing `c_bytes / ceiling` can never see attainment > 100%.
-    """
-    if c_total <= 0:
-        return 0
-    if module in ASYMPTOTIC_MODULES:
-        frac = ASYMPTOTIC_HEADROOM_FRACTIONS[module]
-    else:
-        frac = FINISHABLE_HEADROOM_FRACTION
-    frac = max(0.0, min(1.0, frac))
-    remaining = max(0, c_total - c_bytes)
-    return c_bytes + round(frac * remaining)
-
-
 def summarize_by_module(config_dir: Path) -> list[dict]:
-    """Per-module code% (`matched_code`/`total_code`, `CODE_SECTIONS`)
-    AND C% (`.text`-only, `.c`/`.cpp`-sourced `complete` TUs over
-    `.text`-only total — the same ratio `c_code_bytes`/
-    `c_code_total_bytes` already report region-wide, brief 566 /
-    improvement-swarm r4 A3) — broken out per module instead of summed
-    across the whole region. Reuses `parse_delinks_file`; build-free
-    (no report.json needed).
-
-    No tool previously reported C% per module at all (improvement-swarm
-    r5): 78.3% of EUR's denominator is 2 modules (arm9 + ov002) sitting
-    at 6.58% combined C, capping the *headline* number at 26.89% even if
-    every OTHER module hit 100% C — invisible without this breakdown.
-
-    Brief 615 (r7-16) adds three honest-metric columns on top of the
-    same byte data: `tractable_ceiling` (a tiered, wall-enriched
-    estimate — see `tractable_ceiling_bytes()`), `attainment` (`c_bytes`
-    / `tractable_ceiling`, `None` if the ceiling is 0 — undefined, not
-    zero, matching e.g. `dtcm`'s 0/0), and `done_class` ("asymptotic" /
-    "finishable", `done_class()`).
-
-    Returns one dict per module, in discovery order (main, itcm, dtcm,
-    ov000..ovNNN):
-        {"module": str, "matched_code": int, "total_code": int,
-         "c_bytes": int, "c_total": int, "tractable_ceiling": int,
-         "attainment": float | None, "done_class": str}
-    Raw byte counts, not percentages — callers compute the ratio (JSON
-    payloads should carry the same values report.json's `measures` do,
-    not a lossy pre-divided float). `attainment` is the one exception
-    (already a ratio, not a byte count) since it is undefined rather
-    than a lossy re-derivable fraction when `tractable_ceiling` is 0.
+    """Matched code and C of each module, from delinks.txt alone, in the order main, itcm, dtcm,
+    ov000 ... The values are bytes: `matched_code` of `total_code` (`CODE_SECTIONS`), and
+    `c_bytes` of `c_total` (`.text` only, as in `c_code_bytes`).
     """
     rows: list[dict] = []
     for module, delinks in _discover_module_delinks(config_dir):
@@ -942,130 +738,32 @@ def summarize_by_module(config_dir: Path) -> list[dict]:
                     source.endswith(".c") or source.endswith(".cpp")):
                     c_bytes += size
 
-        ceiling = tractable_ceiling_bytes(module, c_bytes, c_total)
         rows.append({
             "module": module,
             "matched_code": matched_code, "total_code": total_code,
             "c_bytes": c_bytes, "c_total": c_total,
-            "tractable_ceiling": ceiling,
-            "attainment": (c_bytes / ceiling) if ceiling else None,
-            "done_class": done_class(module),
         })
     return rows
 
 
 def print_by_module(version: str, rows: list[dict]) -> None:
-    def pct(num: int, den: int) -> float:
-        return (num / den * 100.0) if den else 0.0
+    def line(name: str, row: dict[str, int]) -> str:
+        cells = []
+        for done, total in ((row["matched_code"], row["total_code"]), (row["c_bytes"], row["c_total"])):
+            percent = done / total * 100.0 if total else 0.0
+            cells.append(f"{percent:6.2f}%  {f'{done}/{total}':>24}")
+        return f"  {name:<8} " + "  ".join(cells)
 
-    def attainment_str(row: dict) -> str:
-        return f"{row['attainment'] * 100.0:6.2f}%" if row["attainment"] is not None else "    n/a"
-
-    print(f"Yu-Gi-Oh! GX Spirit Caller ({version}) — per-module code% / C% "
-          "/ honest metric (brief 615)")
+    print(f"Yu-Gi-Oh! Nightmare Troubadour ({version}): each module")
     print()
-    hdr = (f"  {'module':<8} {'code %':>7}  {'matched/total code (B)':>24}  "
-           f"{'C %':>7}  {'C / .text-total (B)':>22}  "
-           f"{'ceiling %':>9}  {'attainment':>10}  {'class':<11}")
-    print(hdr)
-    print("  " + "-" * (len(hdr) - 2))
-    tot_matched = tot_total = tot_c = tot_ctotal = tot_ceiling = 0
+    header = f"  {'module':<8} {'code':>7}  {'matched/total (B)':>24}  {'C':>7}  {'C/.text (B)':>24}"
+    print(header)
+    print("  " + "-" * (len(header) - 2))
     for row in rows:
-        code_frac = f"{row['matched_code']}/{row['total_code']}"
-        c_frac = f"{row['c_bytes']}/{row['c_total']}"
-        print(f"  {row['module']:<8} {pct(row['matched_code'], row['total_code']):6.2f}%  "
-              f"{code_frac:>24}  {pct(row['c_bytes'], row['c_total']):6.2f}%  {c_frac:>22}  "
-              f"{pct(row['tractable_ceiling'], row['c_total']):8.2f}%  "
-              f"{attainment_str(row):>10}  {row['done_class']:<11}")
-        tot_matched += row["matched_code"]; tot_total += row["total_code"]
-        tot_c += row["c_bytes"]; tot_ctotal += row["c_total"]
-        tot_ceiling += row["tractable_ceiling"]
-    print("  " + "-" * (len(hdr) - 2))
-    tot_code_frac = f"{tot_matched}/{tot_total}"
-    tot_c_frac = f"{tot_c}/{tot_ctotal}"
-    tot_attainment = f"{tot_c / tot_ceiling * 100.0:6.2f}%" if tot_ceiling else "    n/a"
-    print(f"  {'TOTAL':<8} {pct(tot_matched, tot_total):6.2f}%  "
-          f"{tot_code_frac:>24}  {pct(tot_c, tot_ctotal):6.2f}%  {tot_c_frac:>22}  "
-          f"{pct(tot_ceiling, tot_ctotal):8.2f}%  {tot_attainment:>10}  {'':<11}")
-    print()
-    print(f"  tractable-C ceiling: {tot_ceiling} / {tot_ctotal} bytes "
-          f"({pct(tot_ceiling, tot_ctotal):.2f}% of .text-total) -- a ROUGH, "
-          "TIME-VARYING ESTIMATE, not a measurement and NOT a completion "
-          "criterion (see tractable_ceiling_bytes() for the tier "
-          "assumptions). r7-14's older 14-24% band is a separate estimate "
-          "from an earlier, lower matched-bytes baseline, not a target this "
-          "number should be forced to match. For an actual 'done' "
-          "definition see docs/research/q-readable-c-done-definition-"
-          "2026-07-25.md.")
-
-
-# --------------------------------------------------------------------------- #
-# CANARY: reconcile the by-module gap against the endgame ledger (brief 615)
-# --------------------------------------------------------------------------- #
-#
-# docs/research/campaign-analytics/endgame-ledger.md (brief 583) is an
-# independently-derived byte ledger: ov004's 3-region gap is 36.2% of the
-# 3-region total (20,110 / 55,540 B at its 2026-07-16 snapshot, commit
-# a9c4772d). It uses the SAME parse_delinks_file + CODE_SECTIONS method
-# this module already implements (summarize_by_module's matched_code /
-# total_code), so the two should reconcile near-exactly -- if they don't,
-# either this file's byte accounting or the ledger's has drifted from
-# reality, and the new honest-metric columns (built on this same data)
-# would be silently wrong too. This function is the mandatory check for
-# that, not merely a nice-to-have cross-reference.
-
-
-def three_region_module_gaps(root: Path, regions: tuple[str, ...] = ("eur", "usa", "jpn")) -> dict[str, int]:
-    """{module: 3-region-summed (total_code - matched_code)}, via the same
-    `summarize_by_module` this file already uses for its per-region
-    dashboard -- i.e. the SAME method (`parse_delinks_file` +
-    `CODE_SECTIONS`) `docs/research/campaign-analytics/endgame-ledger.md`
-    (brief 583) independently used, just called once per region and
-    summed here instead of walked directly. Build-free."""
-    gaps: dict[str, int] = {}
-    for region in regions:
-        for row in summarize_by_module(root / "config" / region):
-            gaps[row["module"]] = gaps.get(row["module"], 0) + (row["total_code"] - row["matched_code"])
-    return gaps
-
-
-def canary_reconciliation(gaps: dict[str, int], module: str = "ov004",
-                           expected_pct: float = 36.2, tolerance_pct: float = 1.0) -> dict:
-    """Pure comparison: does `module`'s share of `gaps` fall within
-    `tolerance_pct` percentage points of `expected_pct`? `gaps` is
-    whatever `three_region_module_gaps()` (live) or a test fixture
-    (pinned) produces -- kept separate from that I/O so the tolerance
-    check itself is unit-testable without a real config/ tree.
-
-    Returns {"module", "module_gap", "total_gap", "actual_pct",
-    "expected_pct", "tolerance_pct", "delta_pct", "ok"}. `ok` is False
-    (not an exception) on mismatch -- callers decide whether that's a
-    hard stop (the CLI does) or just a warning to log.
-    """
-    total_gap = sum(gaps.values())
-    module_gap = gaps.get(module, 0)
-    actual_pct = (module_gap / total_gap * 100.0) if total_gap else 0.0
-    delta = actual_pct - expected_pct
-    return {
-        "module": module, "module_gap": module_gap, "total_gap": total_gap,
-        "actual_pct": actual_pct, "expected_pct": expected_pct,
-        "tolerance_pct": tolerance_pct, "delta_pct": delta,
-        "ok": abs(delta) <= tolerance_pct,
-    }
-
-
-def print_canary(result: dict) -> None:
-    status = "OK" if result["ok"] else "MISMATCH"
-    print(f"CANARY [{status}]: {result['module']} = {result['module_gap']} / "
-          f"{result['total_gap']} B = {result['actual_pct']:.2f}% of the "
-          f"3-region gap (ledger: {result['expected_pct']:.1f}%, "
-          f"tolerance +/-{result['tolerance_pct']:.1f}pp, "
-          f"delta {result['delta_pct']:+.2f}pp)")
-    if not result["ok"]:
-        print("  STOP: denominator does not reconcile with the endgame "
-              "ledger (brief 583) within tolerance -- the honest-metric "
-              "columns below rest on this same data and should not be "
-              "trusted until this is root-caused.", file=sys.stderr)
+        print(line(row["module"], row))
+    print("  " + "-" * (len(header) - 2))
+    print(line("TOTAL", {key: sum(row[key] for row in rows)
+                         for key in ("matched_code", "total_code", "c_bytes", "c_total")}))
 
 
 def print_stub(version: str, total: int) -> None:
@@ -1074,7 +772,7 @@ def print_stub(version: str, total: int) -> None:
         print("  run: python tools/configure.py <version> && ninja delink")
         return
     pct = 0.0
-    print(f"Yu-Gi-Oh! GX Spirit Caller ({version}) — decomp progress")
+    print(f"Yu-Gi-Oh! Nightmare Troubadour ({version}) — decomp progress")
     print()
     print(f"  functions matched:  0 / {total}  ({pct:5.2f}%)")
     print("  data matched:       (no report yet)")
@@ -1083,7 +781,7 @@ def print_stub(version: str, total: int) -> None:
 
 
 def print_report(version: str, report: dict, config_dir: Path | None = None) -> None:
-    print(f"Yu-Gi-Oh! GX Spirit Caller ({version}) — decomp progress")
+    print(f"Yu-Gi-Oh! Nightmare Troubadour ({version}) — decomp progress")
     print()
     measures = report.get("measures", {})
 
@@ -1149,15 +847,7 @@ def main() -> int:
     ap.add_argument("--functions", action="store_true",
                     help="Count named symbols and C/C++ definitions without address names, argN or asm")
     ap.add_argument("--by-module", action="store_true",
-                    help="Per-module code%% AND C%% table (build-free, "
-                         "delinks.txt tier only — brief 587), plus the "
-                         "tractable-ceiling/attainment/done-class honest-"
-                         "metric columns (brief 615)")
-    ap.add_argument("--canary", action="store_true",
-                    help="Reconcile the 3-region per-module gap against "
-                         "the endgame ledger's ov004=36.2%% anchor "
-                         "(brief 583/615); ignores --version, exits 1 "
-                         "on mismatch")
+                    help="Matched code and C of each module, from delinks.txt")
     args = ap.parse_args()
 
     report_path = ROOT / "build" / args.version / "report.json"
@@ -1177,16 +867,6 @@ def main() -> int:
                   f"{counts['without_placeholders']} (readability estimate only)")
         return 0
 
-    if args.canary:
-        gaps = three_region_module_gaps(ROOT)
-        result = canary_reconciliation(gaps)
-        if args.json:
-            json.dump(result, sys.stdout, indent=2)
-            print()
-        else:
-            print_canary(result)
-        return 0 if result["ok"] else 1
-
     if args.by_module:
         rows = summarize_by_module(config_dir)
         if not rows:
@@ -1202,7 +882,11 @@ def main() -> int:
 
     # Tier 1 — objdiff-generated report.json. Highest fidelity; requires
     # a post-`ninja report` local build.
-    if report_path.is_file():
+    problem = report_inputs.why_not(report_path, ROOT) if report_path.is_file() else None
+    if problem:
+        print(f"note: {report_path.relative_to(ROOT).as_posix()} {problem} and is not used; "
+              "`ninja report` makes a new one", file=sys.stderr)
+    elif report_path.is_file():
         with report_path.open() as f:
             report = json.load(f)
         measures = report.get("measures", {})

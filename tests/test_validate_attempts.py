@@ -1,243 +1,234 @@
 from __future__ import annotations
 
-import re
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
 
-import validate_attempts  # noqa: E402
+import record_attempt  # noqa: E402
+import validate_attempts as va  # noqa: E402
 
-
-def _row(**overrides: str) -> dict:
-    row = {
-        "addr": "0x02000010",
-        "module": "main",
-        "text_size": "24",
-        "tier": "default",
-        "shape": "guard-chain",
-        "result": "parked",
-        "match_pct": "75",
-        "park_class": "reg-alloc",
-        "brief": "brief-test",
-    }
-    row.update(overrides)
-    return row
+SIZES = {("main", "0x02000010"): 24}
+SYMBOLS = (
+    "func_02000010 kind:function(arm,size=0x18) addr:0x02000010\n"
+    "Named_Second kind:function(thumb,size=0x28) addr:0x02000028\n"
+    "data_02000100 kind:bss addr:0x02000100\n"
+)
+OVERLAY = "func_ov003_02260000 kind:function(arm,size=0x8) addr:0x02260000\n"
 
 
-def _audit(row: dict) -> validate_attempts.Audit:
-    return validate_attempts.audit_rows(
-        [row], modules={"main"}, sizes={("main", "0x02000010"): 24}
-    )
+def row(**changes: str) -> dict[str, str]:
+    values = ("0x02000010", "main", "24", "1.2/sp2p3", "loop", "parked", "75", "reg-alloc", "", "test", "3")
+    return {**dict(zip(va.FIELDS, values, strict=True)), **changes}
 
 
-def _assert_c_lever_exemption_shape(report: validate_attempts.Audit) -> None:
-    assert report.shipped_with_c_lever
-    print(f"shipped C-lever rows: {len(report.shipped_with_c_lever)}")
-    c_lever = re.compile(r"C-\d+[a-z]?\Z", re.IGNORECASE)
-    for row in report.shipped_with_c_lever:
-        assert row["result"].strip().lower() == "shipped"
-        assert float(row["match_pct"]) == 100
-        assert c_lever.fullmatch(row["park_class"].strip())
+class Tree(unittest.TestCase):
+    """A small config/eur and an empty ledger."""
+
+    def setUp(self) -> None:
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        arm9 = self.root / "config/eur/arm9"
+        (arm9 / "overlays/ov003").mkdir(parents=True)
+        (arm9 / "symbols.txt").write_text(SYMBOLS, encoding="utf-8")
+        (arm9 / "overlays/ov003/symbols.txt").write_text(OVERLAY, encoding="utf-8")
+        self.ledger = self.root / va.LEDGER
+        self.ledger.parent.mkdir(parents=True)
+        self.write()
+
+    def write(self, *rows: dict[str, str]) -> None:
+        lines = ["\t".join(va.FIELDS), *("\t".join(r.values()) for r in rows)]
+        self.ledger.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
-def _assert_ship_flip_shape(flips: list[dict]) -> None:
-    assert flips
-    assert all(
-        set(flip) == {"module", "addr"}
-        and isinstance(flip["module"], str)
-        and flip["module"]
-        and re.fullmatch(r"0x[0-9a-f]{8}", flip["addr"], re.IGNORECASE)
-        for flip in flips
-    )
-    print(f"cm-main-tier-sweep-7 ship flips: {len(flips)}")
+class TestRows(unittest.TestCase):
+    def errors(self, merged=frozenset(), **changes: str) -> str:
+        return "; ".join(va.row_errors(row(**changes), SIZES, merged, {("main", "0x02000010")}))
 
+    def test_good_rows(self) -> None:
+        for changes in ({}, {"result": "shipped", "match_pct": "100", "park_class": ""}, {"attempts": ""},
+                        {"match_pct": "unknown"}, {"match_pct": "99.98"},
+                        {"result": "not-attempted", "match_pct": "unknown"}):
+            with self.subTest(changes):
+                self.assertEqual(self.errors(**changes), "")
 
-# Split into two classes rather than one: tests/test_live_cardinality_guard.py
-# treats a whole class as "live" (real repo-state) the moment ANY method's
-# source contains a marker like `audit_file(`, and then requires every
-# sibling method's `len(x) == <int>` assertions to justify themselves against
-# live data. Mixing the synthetic-row tests below into the same class as the
-# committed-ledger tests would make the guard flag their literal-count
-# assertions as false positives -- they build fully synthetic rows via
-# `_row`/`_audit` and never touch live data. Keep the live/synthetic
-# distinction as two classes so the guard's per-test granularity holds.
-class TestValidateAttemptsSynthetic(unittest.TestCase):
-    def test_contradiction_families_are_detected(self) -> None:
-        assert _audit(_row(result="not-attempted", match_pct="0")).not_attempted_with_measured_pct
-        assert _audit(_row(result="shipped", match_pct="99")).shipped_below_100
-        assert _audit(_row(result="parked", match_pct="100")).parked_at_100
+    def test_bad_rows(self) -> None:
+        for changes, message in (
+            ({"result": "not-attempted", "match_pct": "0"}, "with a percentage"),
+            ({"result": "shipped", "match_pct": "99"}, "shipped at 99%"),
+            ({"result": "shipped", "match_pct": "unknown"}, "without a percentage"),
+            ({"result": "parked", "match_pct": "100"}, "parked at 100%"),
+            ({"result": "done"}, "result 'done'"),
+            ({"match_pct": "101"}, "match_pct"),
+            ({"match_pct": "nan"}, "match_pct"),
+            ({"match_pct": ""}, "match_pct"),
+            ({"attempts": "-1"}, "attempts"),
+            ({"attempts": "many"}, "attempts"),
+            ({"module": "ov999"}, "no function"),
+            ({"addr": "0x02000014"}, "no function"),
+            ({"text_size": "28"}, "symbols.txt says 24"),
+            ({"text_size": "unknown"}, "symbols.txt says 24"),
+        ):
+            with self.subTest(changes):
+                self.assertIn(message, self.errors(**changes))
 
-    def test_new_legitimate_c_lever_ship_stays_green(self) -> None:
-        report = _audit(_row(result="shipped", match_pct="100", park_class="C-99"))
-        assert len(report.shipped_with_c_lever) == 1
-        assert not report.error_count
-
-    def test_empty_c_lever_exemption_list_fails_loudly(self) -> None:
-        # Stdlib-only: the `unittest` CI job installs no third-party packages, so a
-        # `pytest.raises` here fails the whole module at import time (ModuleNotFoundError).
-        try:
-            _assert_c_lever_exemption_shape(validate_attempts.Audit())
-        except AssertionError:
-            return
-        raise AssertionError(
-            "an empty shipped_with_c_lever set must fail loudly, not pass vacuously"
-        )
-
-    def test_module_and_text_size_ground_truth_are_checked(self) -> None:
-        invalid = _audit(_row(module="overlay999"))
-        assert invalid.invalid_modules
-        wrong_size = _audit(_row(text_size="28"))
-        assert wrong_size.text_size_mismatches
-
-    def test_parked_rows_keep_the_size_of_a_listed_merged_piece(self) -> None:
-        sizes = {("main", "0x02000010"): 24}
-
-        def audit(row: dict, merged: set) -> validate_attempts.Audit:
-            return validate_attempts.audit_rows(
-                [row], modules={"main"}, sizes=sizes, merged=merged
-            )
-
-        head = _row(text_size="20")
-        tail = _row(addr="0x02000024", text_size="4")
+    def test_a_parked_row_keeps_the_size_of_a_listed_piece(self) -> None:
         merged = {("main", "0x02000010", 20), ("main", "0x02000024", 4)}
-        for row in (head, tail):
-            assert audit(row, set()).text_size_mismatches
-            assert not audit(row, merged).text_size_mismatches
-        assert audit(_row(text_size="16"), merged).text_size_mismatches
-        shipped = _row(text_size="20", result="shipped", match_pct="100", park_class="")
-        assert audit(shipped, merged).text_size_mismatches
-
-    def test_merged_pieces_must_tile_their_function(self) -> None:
-        sizes = {("main", "0x02000010"): 24}
-        header = "module\taddr\ttext_size\tmerged_into\n"
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            assert validate_attempts._merged_pieces(root, sizes) == set()
-            table = root / validate_attempts.MERGED
-            table.parent.mkdir(parents=True)
-
-            def pieces(*parts: tuple[int, int], into: str = "0x02000010") -> set:
-                rows = "".join(f"main\t{a:#010x}\t{n}\t{into}\n" for a, n in parts)
-                table.write_text(header + rows, encoding="utf-8")
-                return validate_attempts._merged_pieces(root, sizes)
-
-            head, tail = (0x02000010, 20), (0x02000024, 4)
-            expected = {("main", "0x02000010", 20), ("main", "0x02000024", 4)}
-            assert pieces(head, tail) == expected
-            assert pieces(tail, head) == expected
-            bad_tables = {
-                "tail missing": [head],
-                "head missing": [tail],
-                "whole function": [(0x02000010, 24)],
-                "gap": [(0x02000010, 16), tail],
-                "overlap": [head, (0x02000020, 8)],
-                "past the end": [head, (0x02000024, 8)],
-                "before the start": [(0x0200000C, 4), head, tail],
-                "extra piece inside": [head, tail, (0x02000014, 8)],
-                "empty piece": [head, (0x02000024, 0), tail],
-            }
-            for name, parts in bad_tables.items():
-                with self.subTest(name), self.assertRaises(ValueError):
-                    pieces(*parts)
-            with self.assertRaises(ValueError):
-                pieces(head, tail, into="0x02000030")
-
-    def test_unit_with_several_functions_gives_each_its_own_size(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            arm9 = Path(tmp) / "config/eur/arm9"
-            arm9.mkdir(parents=True)
-            (arm9 / "delinks.txt").write_text(
-                "    .text start:0x02000000 end:0x02000100 kind:code align:32\n\n"
-                "src/main/func_02000010.c:\n    complete\n"
-                "    .text start:0x02000010 end:0x02000050\n\n"
-                "src/main/func_02000050.c:\n    complete\n"
-                "    .text start:0x02000050 end:0x02000060\n",
-                encoding="utf-8",
-            )
-            (arm9 / "symbols.txt").write_text(
-                "func_02000010 kind:function(arm,size=0x18) addr:0x02000010\n"
-                "Named_Second kind:function(arm,size=0x28) addr:0x02000028\n"
-                "func_02000050 kind:function(arm,size=0x10) addr:0x02000050\n"
-                "data_02000100 kind:bss addr:0x02000100\n",
-                encoding="utf-8",
-            )
-            _modules, sizes = validate_attempts._ground_truth(Path(tmp))
-        assert sizes == {
-            ("main", "0x02000010"): 0x18,
-            ("main", "0x02000028"): 0x28,
-            ("main", "0x02000050"): 0x10,
-        }
-
-    def test_cpp_unit_counts_like_a_c_unit(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            arm9 = Path(tmp) / "config/eur/arm9"
-            arm9.mkdir(parents=True)
-            (arm9 / "delinks.txt").write_text(
-                "    .text start:0x02000000 end:0x02000100 kind:code align:32\n\n"
-                "src/main/func_02000010.cpp:\n    complete\n"
-                "    .text start:0x02000010 end:0x02000050\n",
-                encoding="utf-8",
-            )
-            (arm9 / "symbols.txt").write_text(
-                "func_02000010 kind:function(arm,size=0x40) addr:0x02000010\n",
-                encoding="utf-8",
-            )
-            _modules, sizes = validate_attempts._ground_truth(Path(tmp))
-        assert sizes == {("main", "0x02000010"): 0x40}
-
-    def test_attempts_accepts_blank_or_integer_and_rejects_other_values(self) -> None:
-        assert not _audit(_row(attempts="")).schema_errors
-        assert not _audit(_row(attempts="3")).schema_errors
-        assert _audit(_row(attempts="not-a-number")).schema_errors
-        assert _audit(_row(attempts="-1")).schema_errors
-
-    def test_legacy_row_without_attempts_is_treated_as_blank(self) -> None:
-        row = _row()
-        row.pop("attempts", None)
-        assert not _audit(row).schema_errors
-
-    def test_shape_migration_and_conflict_are_distinguished(self) -> None:
-        move = _audit(_row(shape="P-20-example", park_class=""))
-        assert len(move.shape_migrations) == 1
-        conflict = _audit(_row(shape="P-20-example", park_class="reg-alloc"))
-        assert len(conflict.shape_conflicts) == 1
-
-    def test_ship_coverage_requires_a_shipped_event_for_each_flip(self) -> None:
-        flips = {"cm-main-tier-sweep-99": [{"module": "main", "addr": "0x02000010"}]}
-        rows = [_row(result="parked", brief="cm-main-tier-sweep-99")]
-        errors = validate_attempts.audit_ship_coverage(flips, rows)
-        assert errors and errors[0]["missing"] == flips["cm-main-tier-sweep-99"]
-
-    def test_ship_coverage_history_shape_rejects_empty_snapshot(self) -> None:
-        try:
-            _assert_ship_flip_shape([])
-        except AssertionError:
-            return
-        raise AssertionError("an empty history snapshot must fail loudly")
+        tail = {"addr": "0x02000024", "text_size": "4"}
+        for piece in ({"text_size": "20"}, tail):
+            self.assertTrue(self.errors(**piece))
+            self.assertEqual(self.errors(merged, **piece), "")
+        self.assertTrue(self.errors(merged, text_size="16"))
+        self.assertTrue(self.errors(merged, text_size="20", result="shipped", match_pct="100"))
 
 
-class TestValidateAttemptsLiveLedger(unittest.TestCase):
-    def test_committed_ledger_has_no_hard_validation_errors(self) -> None:
-        report = validate_attempts.audit_file(
-            Path(__file__).resolve().parents[1]
-            / "docs/ledger/attempts.tsv"
-        )
-        assert not report.error_count
+class TestShippedNeedsASource(Tree):
+    """Nobody can claim a match that is not in the build."""
 
-    def test_committed_ledger_c_lever_exemption_is_property_shaped(self) -> None:
-        report = validate_attempts.audit_file(
-            Path(__file__).resolve().parents[1]
-            / "docs/ledger/attempts.tsv"
-        )
-        _assert_c_lever_exemption_shape(report)
-        assert not report.error_count
+    def unit(self, source: str, start: int, end: int, status: str = "    complete\n", on_disk: bool = True) -> None:
+        (self.root / "config/eur/arm9/delinks.txt").write_text(
+            "    .text start:0x02000000 end:0x02000100 kind:code align:32\n\n"
+            f"{source}:\n{status}    .text start:{start:#x} end:{end:#x}\n", encoding="utf-8")
+        if on_disk:
+            (self.root / source).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / source).write_text("int f;\n", encoding="utf-8")
 
-    def test_ship_coverage_history_is_not_vacuous(self) -> None:
-        rounds = validate_attempts._history_ship_flips(validate_attempts.ROOT)
-        _assert_ship_flip_shape(rounds["cm-main-tier-sweep-7"])
+    def errors(self) -> list[str]:
+        self.write(row(result="shipped", match_pct="100", park_class=""))
+        return va.audit(self.ledger, self.root)[1]
+
+    def test_no_range_no_source_or_not_all_of_it(self) -> None:
+        self.assertIn("no complete source file", self.errors()[0])
+        for unit in (("libs/gone.c", 0x02000010, 0x02000028, "    complete\n", False),
+                     ("src/main/a.c", 0x02000010, 0x02000028, ""),
+                     ("src/main/a.c", 0x02000010, 0x02000020),
+                     ("src/main/a.c", 0x02000028, 0x02000050)):
+            with self.subTest(unit):
+                self.unit(*unit)
+                self.assertIn("no complete source file", self.errors()[0])
+                with self.assertRaisesRegex(ValueError, "no complete source file"):
+                    record_attempt.record(self.root, "func_02000010", result="shipped")
+
+    def test_a_covered_function(self) -> None:
+        self.unit("src/main/a.c", 0x02000000, 0x02000028)
+        self.assertEqual(self.errors(), [])
+        record_attempt.record(self.root, "func_02000010", result="shipped", brief="r1")
+        self.assertEqual(va.audit(self.ledger, self.root), (2, []))
+
+
+class TestMergedPieces(Tree):
+    def pieces(self, *parts: tuple[int, int], into: str = "0x02000010") -> set[va.Piece]:
+        rows = "".join(f"main\t{a:#010x}\t{n}\t{into}\n" for a, n in parts)
+        (self.root / va.MERGED).write_text("\t".join(va.MERGED_FIELDS) + "\n" + rows, encoding="utf-8")
+        return va.merged_pieces(self.root, SIZES)
+
+    def test_no_table(self) -> None:
+        self.assertEqual(va.merged_pieces(self.root, SIZES), set())
+
+    def test_pieces_must_tile_their_function(self) -> None:
+        head, tail = (0x02000010, 20), (0x02000024, 4)
+        expected = {("main", "0x02000010", 20), ("main", "0x02000024", 4)}
+        self.assertEqual(self.pieces(head, tail), expected)
+        self.assertEqual(self.pieces(tail, head), expected)
+        for name, parts in {
+            "tail missing": [head],
+            "head missing": [tail],
+            "whole function": [(0x02000010, 24)],
+            "gap": [(0x02000010, 16), tail],
+            "overlap": [head, (0x02000020, 8)],
+            "past the end": [head, (0x02000024, 8)],
+            "before the start": [(0x0200000C, 4), head, tail],
+            "extra piece inside": [head, tail, (0x02000014, 8)],
+            "empty piece": [head, (0x02000024, 0), tail],
+        }.items():
+            with self.subTest(name), self.assertRaises(ValueError):
+                self.pieces(*parts)
+        with self.assertRaises(ValueError):
+            self.pieces(head, tail, into="0x02000030")
+
+
+class TestLedger(Tree):
+    def test_sizes_come_from_every_module(self) -> None:
+        self.assertEqual(va.function_sizes(self.root), {
+            ("main", "0x02000010"): 0x18, ("main", "0x02000028"): 0x28, ("ov003", "0x02260000"): 8})
+
+    def test_errors_name_their_line(self) -> None:
+        self.write(row(), row(text_size="28"))
+        count, errors = va.audit(self.ledger, self.root)
+        self.assertEqual((count, errors), (2, ["line 3: text_size 28, but symbols.txt says 24"]))
+
+    def test_wrong_columns(self) -> None:
+        self.ledger.write_text("\t".join(va.FIELDS) + "\n0x02000010\tmain\n", encoding="utf-8")
+        self.assertIn("columns", va.audit(self.ledger, self.root)[1][0])
+        self.write({**row(), "extra": "x"})
+        self.assertIn("columns", va.audit(self.ledger, self.root)[1][0])
+        self.ledger.write_text("addr\tmodule\n", encoding="utf-8")
+        self.assertIn("header", va.audit(self.ledger, self.root)[1][0])
+
+    def test_rows_may_only_be_added(self) -> None:
+        def git(*args: str) -> None:
+            subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                            "-c", "core.autocrlf=false", *args], cwd=self.root, check=True, capture_output=True)
+
+        git("init", "-q")
+        git("commit", "-q", "--allow-empty", "-m", "no ledger yet")
+        self.assertEqual(va.lost_rows(self.ledger, "HEAD", self.root), [])
+        first, second = row(), row(match_pct="80")
+        self.write(first, second)
+        git("add", ".")
+        git("commit", "-q", "-m", "two rows")
+        self.assertEqual(va.lost_rows(self.ledger, "HEAD", self.root), [])
+        self.write(first, second, row(match_pct="90"))
+        self.assertEqual(va.lost_rows(self.ledger, "HEAD", self.root), [])
+        for rows in ([first], [second, first], [first, row(match_pct="81")]):
+            self.write(*rows)
+            self.assertTrue(va.lost_rows(self.ledger, "HEAD", self.root))
+
+    def test_committed_ledger(self) -> None:
+        self.assertEqual(va.audit(ROOT / va.LEDGER)[1], [])
+
+
+class TestRecordAttempt(Tree):
+    def test_rows_are_filled_from_symbols_and_valid(self) -> None:
+        record_attempt.record(self.root, "func_02000010", result="parked", percent="75", brief="r1")
+        record_attempt.record(self.root, "Named_Second", result="parked", percent="96.4", why="reg-alloc", tries="7")
+        record_attempt.record(self.root, "ov003:0x02260000", result="parked", compiler="1.2/sp4")
+        self.assertEqual(va.audit(self.ledger, self.root), (3, []))
+        first, second, third = va.read_rows(self.ledger)
+        self.assertEqual((first["addr"], first["text_size"], first["match_pct"]), ("0x02000010", "24", "75"))
+        self.assertEqual(first["tier"], record_attempt.COMPILERS[".c"])
+        self.assertEqual(second["tier"], record_attempt.COMPILERS[".thumb.c"])
+        self.assertEqual((third["module"], third["tier"], third["match_pct"]), ("ov003", "1.2/sp4", "unknown"))
+
+    def test_wrong_rows_leave_the_ledger_alone(self) -> None:
+        before = self.ledger.read_bytes()
+        for name, options in (
+            ("func_02000010", {"result": "parked", "percent": "100"}),
+            ("func_02000010", {"result": "shipped", "percent": "99"}),
+            ("func_02000010", {"result": "parked", "why": "a\tb"}),
+            ("func_02000010", {"result": "parked", "tries": "x"}),
+            ("data_02000100", {"result": "parked"}),
+            ("ov003:0x02000010", {"result": "parked"}),
+            ("missing", {"result": "parked"}),
+        ):
+            with self.subTest(name, **options), self.assertRaises(ValueError):
+                record_attempt.record(self.root, name, **options)
+        self.ledger.write_text("other\n", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            record_attempt.record(self.root, "func_02000010", result="parked")
+        self.assertNotEqual(before, b"")
+        self.assertEqual(self.ledger.read_text(encoding="utf-8"), "other\n")
+
+    def test_command_line(self) -> None:
+        self.assertEqual(record_attempt.main(["func_02000010", "--result", "parked", "--pct", "50"], self.root), 0)
+        before = self.ledger.read_bytes()
+        self.assertEqual(record_attempt.main(["func_02000010", "--result", "parked", "--pct", "100"], self.root), 1)
+        self.assertEqual(self.ledger.read_bytes(), before)
 
 
 if __name__ == "__main__":

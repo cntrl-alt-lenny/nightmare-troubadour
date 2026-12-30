@@ -3,10 +3,10 @@
 The patcher rewrites `func_X.o` -> `func_X.legacy.o` in the
 dsd-generated objects.txt for any source ending in `.legacy.c`.
 A regression here would silently break mwldarm's link step for
-every `.legacy.c`-routed TU (brief 037 → brief 038 → brief 039).
+every `.legacy.c`-routed TU.
 Pinning:
 
-  - LEGACY_C_SUFFIX matches configure.py's constant
+  - every suffix of tools/compilers.py is repaired
   - collect_legacy_sources() walks delinks.txt files recursively
     and returns only `.legacy.c` source paths
   - buggy_and_fixed_suffixes() derives the buggy/fixed pair
@@ -20,6 +20,8 @@ Pinning:
 
 from __future__ import annotations
 
+import contextlib
+import io
 import sys
 import tempfile
 import unittest
@@ -30,67 +32,44 @@ sys.path.insert(0, str(_TOOLS))
 
 import patch_objects_legacy  # noqa: E402
 
-# Pin the suffix in sync with configure.py's LEGACY_C_SUFFIX. The
-# patcher duplicates the constant rather than importing configure
-# (which runs argparse at module load); this test guarantees the
-# duplication doesn't drift.
-_OLD_ARGV = sys.argv
-sys.argv = ["configure.py", "eur", "--skip-sha1"]
-try:
-    import configure  # noqa: E402
-finally:
-    sys.argv = _OLD_ARGV
+from compilers import COMPILERS  # noqa: E402
 
 
-class TestSuffixConstantInSync(unittest.TestCase):
-    def test_matches_configure_constant(self):
-        self.assertEqual(
-            patch_objects_legacy.LEGACY_C_SUFFIX,
-            configure.LEGACY_C_SUFFIX,
-        )
+class TestSuffixesComeFromTheTable(unittest.TestCase):
+    def test_every_suffix_that_picks_a_compiler_is_repaired(self):
+        for suffix in COMPILERS:
+            if suffix in (".c", ".cpp"):
+                continue
+            with self.subTest(suffix):
+                text, changed = patch_objects_legacy.patch_objects_text(
+                    "build/eur/src/main/foo.o\n", [Path(f"src/main/foo{suffix}")])
+                self.assertEqual((text, changed), (f"build/eur/src/main/foo{suffix[:-2]}.o\n", 1))
 
-    def test_sp3_matches_configure_constant(self):
-        # Brief 045: third routing tier (mwcc 1.2/sp4). Pin the
-        # patcher's duplicate against configure.py's source-of-truth
-        # so they don't drift.
-        self.assertEqual(
-            patch_objects_legacy.LEGACY_SP3_C_SUFFIX,
-            configure.LEGACY_SP3_C_SUFFIX,
-        )
 
-    def test_thumb_matches_configure_constant(self):
-        # Brief 393: Thumb routing tier (mwcc 1.2/base + #pragma
-        # thumb on). Pin the patcher's duplicate against configure.py.
-        self.assertEqual(
-            patch_objects_legacy.THUMB_C_SUFFIX,
-            configure.THUMB_C_SUFFIX,
-        )
+class TestTwoSourcesOneName(unittest.TestCase):
+    """dsd writes both as foo.o, so nobody can say which line is which."""
 
-    def test_sp1p2_matches_configure_constant(self):
-        self.assertEqual(
-            patch_objects_legacy.SP1P2_C_SUFFIX,
-            configure.SP1P2_C_SUFFIX,
-        )
+    def test_two_routed_sources_are_refused(self):
+        with self.assertRaisesRegex(ValueError, "foo.thumb.c.*foo.sp1p2.c"):
+            patch_objects_legacy.patch_objects_text(
+                "build/eur/src/foo.o\n" * 2, [Path("src/foo.thumb.c"), Path("src/foo.sp1p2.c")])
 
-    def test_legacy_suffixes_tuple_contains_all(self):
-        # Pin the membership of LEGACY_SUFFIXES so a future tier
-        # addition can't quietly drop one of the existing entries.
-        self.assertIn(
-            patch_objects_legacy.LEGACY_C_SUFFIX,
-            patch_objects_legacy.LEGACY_SUFFIXES,
-        )
-        self.assertIn(
-            patch_objects_legacy.LEGACY_SP3_C_SUFFIX,
-            patch_objects_legacy.LEGACY_SUFFIXES,
-        )
-        self.assertIn(
-            patch_objects_legacy.THUMB_C_SUFFIX,
-            patch_objects_legacy.LEGACY_SUFFIXES,
-        )
-        self.assertIn(
-            patch_objects_legacy.SP1P2_C_SUFFIX,
-            patch_objects_legacy.LEGACY_SUFFIXES,
-        )
+    def test_the_same_source_twice_is_fine(self):
+        self.assertEqual(patch_objects_legacy.patch_objects_text(
+            "build/eur/src/foo.o\n", [Path("src/foo.thumb.c")] * 2)[1], 1)
+
+    def test_a_plain_source_beside_a_routed_one_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            objects = Path(folder) / "objects.txt"
+            objects.write_text("build/eur/src/foo.o\nbuild/eur/src/foo.o\n", encoding="utf-8")
+            (Path(folder) / "delinks.txt").write_text(
+                "src/foo.c:\n    complete\n    .text start:0x0 end:0x4\n"
+                "src/foo.thumb.c:\n    complete\n    .text start:0x4 end:0x8\n", encoding="utf-8")
+            before = objects.read_bytes()
+            with contextlib.redirect_stderr(io.StringIO()) as errors:
+                self.assertEqual(patch_objects_legacy.patch_file(Path(folder), objects), 1)
+            self.assertIn("src/foo.c", errors.getvalue())
+            self.assertEqual(objects.read_bytes(), before)
 
 
 class TestBuggyAndFixedSuffixes(unittest.TestCase):
