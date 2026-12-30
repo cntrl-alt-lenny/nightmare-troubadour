@@ -49,7 +49,7 @@ extern void *func_0201be34(PaletteData **out, const char *name);
 extern void NNS_G2dLoadImage1DMapping(PictureData *h, int offset, int mode, int *out);
 extern void func_0201bd54(void *colours, int offset, int engine, PaletteProxy *proxy, int size);
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, int p);
+extern void NNS_FndFreeToExpHeap(char *o, void *p);
 
 void func_ov017_02260368(AnimationBank **bank, CellBank **cellBank, CellAnimation **animations, int imageOffset,
     int paletteOffset, int engine)
@@ -83,10 +83,10 @@ void func_ov017_02260368(AnimationBank **bank, CellBank **cellBank, CellAnimatio
     file = func_0201be98(&picture, data_ov017_022606d0);
     NNS_G2dLoadImage1DMapping(picture, imageOffset, engine, image->unk0);
     func_02007320(file);
-    NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)file);
+    NNS_FndFreeToExpHeap(data_02096f64.unk2c, file);
     file = func_0201be34(&palette, data_ov017_022606e8);
     palette->unk4 = 1;
     func_0201bd54(palette, paletteOffset, engine, proxy, palette->unk8);
     func_02007320(file);
-    NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)file);
+    NNS_FndFreeToExpHeap(data_02096f64.unk2c, file);
 }

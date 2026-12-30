@@ -35,7 +35,7 @@ extern void func_02027538(int id, int count);
 extern int func_ov004_021bd154(void *handle);
 extern int func_ov004_021bdaa8(Struct_021beda4 *self);
 extern int func_ov004_021bdc8c(Struct_021bedd4 *self);
-extern void func_0201f2cc(void);
+extern int func_0201f2cc(void);
 extern void func_02026f24(void);
 extern void func_02027bd4(void);
 extern void func_02005be4(void);

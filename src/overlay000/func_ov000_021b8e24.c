@@ -11,7 +11,7 @@ typedef struct {
 } Unk02096f64;
 
 typedef struct {
-    int unk0;
+    void *unk0;
     char pad4[8];
 } Unk021b8dec;
 
@@ -43,7 +43,7 @@ extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
 extern void func_02007564(void *arg0, int arg1);
 extern void func_ov000_021b8dec(Unk021b8dec *arg0);
 extern void *func_ov000_021b8f88(void *arg0, int arg1, void **arg2, void **arg3, int arg4);
-extern void func_02037224(void *obj, int value);
+extern void func_02037224(void *obj, void *value);
 
 static inline void *AllocClear(int size) {
     void *block = NNS_FndAllocFromExpHeapEx(data_02096f64.unk2c, size, 4);

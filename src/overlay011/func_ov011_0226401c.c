@@ -34,7 +34,7 @@ typedef struct {
 
 extern Ov011_0226d06c data_ov011_0226d06c;
 extern char *Card_GetName(int id);
-extern int func_ov000_021ba398(int a, int b, int index, int c, int d, int e, int f);
+extern Ov000Texture *func_ov000_021ba398(int a, int b, int index, const char *text, int d, int e, int f);
 extern int func_ov000_021b92ac(Ov000Texture *texture);
 extern char *func_ov000_021ba390(Model *model);
 extern void func_ov000_021ba008(Model *model, int *res);
@@ -55,7 +55,7 @@ int func_ov011_0226401c(Obj *obj, int step)
 
     switch (step) {
     case 1:
-        texture = (Ov000Texture *)func_ov000_021ba398(5, 1, 0, (int)Card_GetName(obj->unk1584), 0x20, 2, 0xc);
+        texture = (Ov000Texture *)func_ov000_021ba398(5, 1, 0, Card_GetName(obj->unk1584), 0x20, 2, 0xc);
         func_ov000_021b92ac(texture);
         obj->unk1580 = texture;
         break;

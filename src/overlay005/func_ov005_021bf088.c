@@ -5,9 +5,9 @@ typedef struct {
 } UnkStruct;
 
 extern int Script_GetSharedValue(int index);
-extern void func_ov005_021bed7c(UnkStruct *self);
-extern void func_ov005_021bec60(UnkStruct *self);
-extern void func_ov005_021bebb4(UnkStruct *self);
+extern int func_ov005_021bed7c(UnkStruct *self);
+extern int func_ov005_021bec60(UnkStruct *self);
+extern int func_ov005_021bebb4(UnkStruct *self);
 
 int func_ov005_021bf088(UnkStruct *self) {
     switch (self->unk4) {

@@ -13,7 +13,7 @@ typedef struct {
 extern Node *data_ov000_0225a844;
 extern HeapInfo data_02096f64;
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, int p);
+extern void NNS_FndFreeToExpHeap(char *o, void *p);
 
 int func_ov000_021ba73c(Node *node)
 {
@@ -36,6 +36,6 @@ int func_ov000_021ba73c(Node *node)
             *head = 0;
     }
     func_02007320(node);
-    NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)node);
+    NNS_FndFreeToExpHeap(data_02096f64.unk2c, node);
     return 1;
 }

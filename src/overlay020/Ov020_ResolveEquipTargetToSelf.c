@@ -24,7 +24,7 @@ typedef struct {
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_IsTargetStillThere(Ov020Effect *effect, int index, int *location);
 extern int Ov020_FindFreeSpellZone(int player);
-extern void func_ov020_021d74d4(Ov020Effect *effect, int player, int slot, int toPlayer, int toSlot);
+extern int func_ov020_021d74d4(Ov020Effect *effect, int player, int slot, int toPlayer, int toSlot);
 extern void func_ov020_021d6554(int player, u16 source, u16 target, int kind);
 extern int Ov020_SendSlotToGrave(Ov020Effect *effect, int player, int slot);
 

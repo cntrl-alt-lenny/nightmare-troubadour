@@ -3,7 +3,7 @@ typedef struct {
     void *unk4;
 } UnkStruct_021b7e18;
 
-extern void func_0201efbc(void *ptr);
+extern int func_0201efbc(void *ptr);
 
 int func_ov003_021b7e18(UnkStruct_021b7e18 *arg0) {
     if (arg0->unk0 != 0) {

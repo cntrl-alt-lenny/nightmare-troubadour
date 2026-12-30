@@ -30,7 +30,7 @@ extern int Ov020_CountFittingSlots(Ov020Effect *effect);
 extern void func_ov020_02238dfc(int player, u16 id, int effectPlayer);
 extern int Ov020_TributeOwnSlot(int player, int slot);
 extern int func_ov020_021be900(int arg0, int arg1);
-extern int Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
+extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
 
 int Ov020_ResolveEctoplasmer(Ov020Effect *effect) {
     int player;

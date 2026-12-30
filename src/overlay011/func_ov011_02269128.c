@@ -30,7 +30,7 @@ extern void func_ov000_021ba008(Model *model, int *res);
 extern void func_ov000_021bb628(Model *model, int x, int y, int width, int height);
 /* Defined with (void); it passes r0-r2 on to its callee. */
 extern void func_ov000_021bb5c0(Model *model, int width, int height);
-extern void func_ov011_0225f2c4(Model *model, int, int, int);
+extern int func_ov011_0225f2c4(Model *model, int, int, int);
 
 void func_ov011_02269128(Model *model, unsigned int index, int arg2) {
     UnkStruct_0226c078 rects = data_ov011_0226c078;

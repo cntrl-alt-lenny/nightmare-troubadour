@@ -24,7 +24,7 @@ typedef struct {
 
 extern UnkStruct data_ov011_02279360[];
 /* Empty list: the known definition names only self, but r1 and r2 are set here too. */
-extern void func_ov000_021bb654();
+extern void func_ov000_021bb654(UnkStruct *self, int x, int y);
 
 int func_ov011_02264878(UnkParam *param) {
     UnkStruct *obj = &data_ov011_02279360[param->unk6];

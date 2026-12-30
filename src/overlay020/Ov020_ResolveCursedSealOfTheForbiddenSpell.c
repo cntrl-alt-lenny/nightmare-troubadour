@@ -14,7 +14,7 @@ typedef struct {
 
 extern UnkState data_ov020_02280274;
 extern void Ov020_QueueAddPlayerEffect(int player, int id, int arg2, int arg3);
-extern void Ov020_ResolveNegateAndDestroyEffect(UnkCard *card, u16 *arg1);
+extern int Ov020_ResolveNegateAndDestroyEffect(UnkCard *card, u16 *arg1);
 
 int Ov020_ResolveCursedSealOfTheForbiddenSpell(UnkCard *card, u16 *arg1) {
     switch (data_ov020_02280274.unk4a0) {

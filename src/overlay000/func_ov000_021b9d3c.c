@@ -25,11 +25,11 @@ typedef struct {
 } File;
 
 extern HeapInfo data_02096f64;
-extern char *func_ov000_021b9db8(int src, int *size);
+extern char *func_ov000_021b9db8(void *src, int *size);
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, int p);
+extern void NNS_FndFreeToExpHeap(char *o, void *p);
 
-char *func_ov000_021b9d3c(File *file, int src)
+char *func_ov000_021b9d3c(File *file, void *src)
 {
     int size;
     char *data;
@@ -43,7 +43,7 @@ char *func_ov000_021b9d3c(File *file, int src)
     if (block->unk8 != 0x10) {
         old = (char *)block + block->unk8;
         func_02007320(old);
-        NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)old);
+        NNS_FndFreeToExpHeap(data_02096f64.unk2c, old);
     }
     block->unk8 = data - (char *)block;
     block->unkc = size;

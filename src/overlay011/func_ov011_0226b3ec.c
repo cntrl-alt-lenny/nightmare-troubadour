@@ -46,7 +46,7 @@ extern void func_ov000_021bb654(Model *model, int x, int y);
 extern void func_ov000_021bb6b4(Model *model, unsigned int value);
 extern void func_ov000_021bb5d8(Model *model, int value);
 extern void func_ov000_021b9fdc(Model *model);
-extern int func_ov000_021b90b4(void *arg);
+extern void *func_ov000_021b90b4(void *arg);
 
 int func_ov011_0226b3ec(int state) {
     u32 i;

@@ -40,7 +40,7 @@ int func_ov020_022288b0(void) {
                     func_ov020_0222b4fc(player, slot,
                             func_ov020_021ca8b8(player, slot)->player +
                             func_ov020_021ca8b8(player, slot)->index * 2) == 0) {
-                if (func_ov020_021e04ec(((player << 31) & 0x80000000) | 0x200000 |
+                if (func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | 0x200000 |
                                                 (((u32)slot << 16) & 0x1f0000) | 0x16bf,
                             (u16)(func_ov020_021ca8b8(player, slot)->player +
                                   func_ov020_021ca8b8(player, slot)->index * 2),

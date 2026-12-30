@@ -16,7 +16,7 @@ extern Unk02094c60 data_02094c60;
 
 extern BOOL func_02006590(void);
 extern int Script_GetSharedValue(int index);
-extern void func_020202fc(int, int);
+extern int func_020202fc(int, int);
 extern int func_ov008_021b69e8(Unk021beb4c *arg0);
 
 int func_ov008_021b6ad0(Unk021beb4c *arg0) {

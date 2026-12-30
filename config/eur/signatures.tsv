@@ -104,7 +104,7 @@ Entry	?	?	unknown unknown
 EraseSync	0	?	likely unknown	max=1
 FS_ClearOverlayImage	1	void	proven likely	p1 max=1
 FS_CloseFile	1	value	proven proven	p1 max=1
-FS_ConvertPathToFileID	2	value	proven proven	p1 p2 max=2
+FS_ConvertPathToFileID	2	value	proven proven	p2 max=2
 FS_EndOverlay	1	?	proven unknown	
 FS_FindArchive	2	value	proven proven	rp max=2
 FS_GetOverlayFileID	2	void	proven likely	p1 p2 max=2
@@ -115,13 +115,13 @@ FS_LoadArchiveTables	3	value	proven proven	p1
 FS_LoadOverlayInfo	3	value	proven proven	p1
 FS_OpenFile	2	value	proven proven	p1 p2 max=2
 FS_OpenFileFast	3	value	proven proven	p1 p2 max=3
-FS_RegisterArchiveName	3	value	proven proven	p1 p2 max=3
+FS_RegisterArchiveName	3	value	proven proven	p1 max=3
 FS_ReleaseArchiveName	1	?	proven unknown	p1 max=1
 FS_ResumeArchive	1	value	proven proven	p1 max=2
 FS_SetArchiveProc	3	void	proven likely	p1 max=3
 FS_SetDefaultDMA	1	value	proven proven	max=2
 FS_StartOverlay	1	?	proven unknown	p1 max=1
-FS_StopOverlay	1	value	proven proven	p1 max=1
+FS_StopOverlay	1	value	proven proven	max=1
 FS_TryLoadTable	2	value	proven proven	max=2
 FS_UnloadArchive	1	value	proven proven	p1
 FS_UnloadOverlay	2	value	proven proven	max=2
@@ -152,7 +152,7 @@ FindContainHeap	2	value	proven proven	p1 rp max=2
 FindListContainHeap	1	value	proven proven	rp max=2
 ForceStopSeq	1	?	proven unknown	p1 max=1
 ForceStopStrm	1	?	proven unknown	p1
-FreeCommandBuffer	1	?	proven unknown	p1 max=1
+FreeCommandBuffer	1	?	proven unknown	max=1
 FreeHead	1	?	proven unknown	p1
 FreeTail	1	?	proven unknown	p1
 Fs_InitRomArchive	1	?	proven unknown	
@@ -341,7 +341,7 @@ MI_Copy48B	2	?	proven unknown	p1 p2
 MI_Copy64B	2	?	proven unknown	p1 p2
 MI_CpuCopyBytes	3	void	proven likely	p1 p2 max=3
 MI_CpuFill8	3	void	proven likely	p1 max=3
-MI_DmaCopy16	4	void	proven likely	p3
+MI_DmaCopy16	4	void	proven likely	
 MI_DmaCopy32	4	void	proven likely	
 MI_DmaCopy32Async	6	void	proven likely	
 MI_DmaFill32	4	void	proven likely	
@@ -384,7 +384,7 @@ Math_CountSetBits	1	value	proven proven	max=3
 Mod	2	value	proven proven	
 NNS_FndAllocFromExpHeapEx	3	value	proven proven	p1 rp max=3
 NNS_FndAllocFromFrmHeapEx	3	value	proven proven	p1 rp
-NNS_FndAppendListObject	2	void	proven likely	p1 p2 max=2
+NNS_FndAppendListObject	2	void	proven likely	p1 max=2
 NNS_FndCreateExpHeapEx	3	value	proven proven	rp max=3
 NNS_FndCreateFrmHeapEx	3	value	proven proven	
 NNS_FndDestroyFrmHeap	1	void	proven likely	max=1
@@ -394,7 +394,7 @@ NNS_FndGetNextListObject	2	value	proven proven	p1 rp max=2
 NNS_FndGetPrevListObject	2	value	proven proven	p1 rp max=2
 NNS_FndInitAllocatorForExpHeap	3	void	proven likely	p1 max=3
 NNS_FndInitList	2	void	proven likely	p1 max=2
-NNS_FndInsertListObject	3	void	proven likely	p1 p3 max=3
+NNS_FndInsertListObject	3	void	proven likely	p1 max=3
 NNS_FndPrependListObject	2	void	proven likely	p1
 NNS_FndRemoveListObject	2	void	proven likely	p1 max=2
 NNS_G2dApplyOamManagerToHW	1	void	proven likely	p1 max=1
@@ -472,7 +472,7 @@ NNS_SndArcGetSeqInfo	1	value	proven proven	rp
 NNS_SndArcGetWaveArcInfo	1	value	proven proven	rp max=1
 NNS_SndArcPlayerStartSeqArcEx	6	value	proven proven	p1
 NNS_SndArcPlayerStartSeqEx	5	value	proven proven	p1
-NNS_SndArcReadFile	4	value	proven proven	p2
+NNS_SndArcReadFile	4	value	proven proven	
 NNS_SndArcSetCurrent	1	value	proven proven	max=1
 NNS_SndArcSetFileAddress	2	?	proven unknown	max=2
 NNS_SndFreeAlarm	1	?	proven unknown	max=1
@@ -587,7 +587,7 @@ OS_ResetRequestIrqMask	1	value	proven proven	max=1
 OS_ResetSystem	1	?	proven unknown	max=1
 OS_RestoreInterrupts_IrqAndFiq	1	value	proven proven	max=2
 OS_RestoreIrq	1	value	proven proven	max=1
-OS_SPrintf	2	?	proven unknown	p1 p2 dots max=2
+OS_SPrintf	2	?	proven unknown	p2 dots max=2
 OS_SetAlarm	5	?	proven unknown	p1
 OS_SetArenaHi	2	?	proven unknown	max=2
 OS_SetArenaLo	2	?	proven unknown	max=2
@@ -1978,7 +1978,7 @@ PM_ForceToPowerOff	0	value	likely proven	max=2
 PM_GetBackLight	2	?	proven unknown	p1 p2 max=2
 PM_GetLCDPower	0	value	likely proven	max=3
 PM_SendUtilityCommandAsync	3	value	proven proven	
-PM_SetBackLightAsync	4	value	proven proven	p4
+PM_SetBackLightAsync	4	value	proven proven	
 PM_SetLCDPower	1	?	proven unknown	max=1
 PMi_AppendList	2	void	proven likely	p1 p2
 PMi_CallCallbackAndUnlock	1	void	proven likely	
@@ -1991,7 +1991,7 @@ PMi_ReadRegisterAsync	4	value	proven proven	p4
 PMi_SendPxiData	1	?	proven unknown	max=2
 PMi_SendSleepStart	2	value	proven proven	max=2
 PMi_SetLCDPower	4	value	proven proven	
-PMi_SetLEDAsync	3	value	proven proven	p3
+PMi_SetLEDAsync	3	value	proven proven	
 PMi_WaitBusy	0	?	likely unknown	max=1
 PXI_Init	0	?	likely unknown	max=1
 PXI_InitFifo	0	?	likely unknown	
@@ -2002,7 +2002,7 @@ PXIi_HandlerRecvFifoNotEmpty	?	?	unknown unknown
 Palette_MakeGradient	3	void	proven likely	p1 max=3
 Pm_AppendWakeCallback	1	void	proven likely	p1 max=1
 Pm_PrependSleepCallback	1	void	proven likely	p1 max=1
-Pm_ReadRegister	2	value	proven proven	p2
+Pm_ReadRegister	2	value	proven proven	
 Pm_RemoveSleepCallback	1	void	proven likely	max=1
 Pm_RemoveWakeCallback	1	void	proven likely	max=1
 Pm_SetBacklight	2	value	proven proven	max=2
@@ -2011,7 +2011,7 @@ PushCommand_impl	5	?	proven unknown
 PxiFifoCallback	2	?	proven unknown	
 RLUnCompReadByCallbackWrite16bit	?	?	unknown unknown	
 RLUnCompReadNormalWrite8bit	?	?	unknown unknown	
-RTC_GetTime	1	?	proven unknown	p1 max=1
+RTC_GetTime	1	?	proven unknown	max=1
 RTC_GetTimeAsync	3	value	proven proven	
 RTC_Init	0	?	likely unknown	max=1
 RTCi_ReadRawTimeAsync	0	value	likely proven	max=3
@@ -2152,7 +2152,7 @@ Snd_WriteTrackPitch	3	?	proven unknown
 SoftReset	?	?	unknown unknown	
 Sound_ApplyPendingStreamCursor	2	?	proven unknown	p1 p2 max=2
 Sound_DecodeAdpcmSamples	3	value	proven proven	p1 max=3
-Sound_FillStreamBuffer	3	value	proven proven	p1 p2 max=3
+Sound_FillStreamBuffer	3	value	proven proven	p1 max=3
 Sound_LoadArchiveFile	3	value	proven proven	max=3
 Sound_LoadBank	3	value	proven proven	p1 max=3
 Sound_LoadBankWaveArchives	3	value	proven proven	p1 max=3
@@ -2423,7 +2423,7 @@ func_02000a14	0	?	likely unknown
 func_02000afc	0	void	likely likely	max=1
 func_02000b40	1	value	proven proven	p1 max=1
 func_02000c10	7	?	proven unknown	p1 p3
-func_02000c64	4	?	proven unknown	p2 p3
+func_02000c64	4	?	proven unknown	p2
 func_02000d5c	2	value	proven proven	p1 max=2
 func_02000db4	6	?	proven unknown	p1 p2
 func_02000fd0	6	?	proven unknown	p1 p2
@@ -2434,7 +2434,7 @@ func_020012ec	6	?	proven unknown	p1 p2
 func_02001320	6	?	proven unknown	p1 p2
 func_02001364	6	?	proven unknown	p1 p2
 func_020013a8	6	?	proven unknown	p1 p2
-func_02001698	6	?	proven unknown	p1 p2
+func_02001698	6	?	proven unknown	p1
 func_02001ec0	7	?	proven unknown	p1
 func_020023dc	6	void	proven likely	p1
 func_020025fc	6	void	proven likely	p1
@@ -2960,13 +2960,13 @@ func_0202cb04	1	?	proven unknown	max=1
 func_0202cb2c	2	value	proven proven	max=2
 func_0202cbe8	5	value	proven proven	
 func_0202ce40	5	value	proven proven	p1
-func_0202cf1c	2	?	proven unknown	p1 max=2
-func_0202cf30	2	?	proven unknown	p1 max=2
+func_0202cf1c	2	?	proven unknown	max=2
+func_0202cf30	2	?	proven unknown	max=2
 func_0202cf40	3	value	proven proven	
-func_0202cfdc	2	value	proven proven	p1 max=2
-func_0202d03c	4	value	proven proven	p1
-func_0202d0d4	3	value	proven proven	p1 max=3
-func_0202d1d0	3	value	proven proven	p1 max=3
+func_0202cfdc	2	value	proven proven	max=2
+func_0202d03c	4	value	proven proven	
+func_0202d0d4	3	value	proven proven	max=3
+func_0202d1d0	3	value	proven proven	max=3
 func_0202d28c	1	value	proven proven	p1 max=3
 func_0202d31c	3	void	proven likely	
 func_0202d370	1	value	proven proven	max=1
@@ -3191,7 +3191,7 @@ func_02048540	0	value	likely proven	max=1
 func_020485a0	1	?	proven unknown	p1 max=1
 func_02048614	1	?	proven unknown	p1 max=1
 func_0204867c	0	?	likely unknown	
-func_020486d8	6	?	proven unknown	p1 p4
+func_020486d8	6	?	proven unknown	p1
 func_020487e0	0	?	likely unknown	max=1
 func_02048960	1	?	proven unknown	p1 max=1
 func_020489a8	1	void	proven likely	p1 max=2
@@ -3253,7 +3253,7 @@ func_0204dc48	2	void	proven likely	p1
 func_0204e1f0	4	value	proven proven	p1 p2
 func_0204e21c	4	value	proven proven	p1 p2
 func_0204e334	3	value	proven proven	p1 max=3
-func_0204e3a0	3	value	proven proven	p1 p2 max=3
+func_0204e3a0	3	value	proven proven	p1 max=3
 func_0204e3b0	1	?	proven unknown	p1 max=2
 func_0204e5e0	5	value	proven proven	p1
 func_0204e67c	4	value	proven proven	p1
@@ -3262,7 +3262,7 @@ func_0204e910	1	void	proven likely	p1 max=1
 func_0204ec44	1	void	proven likely	p1
 func_0204eca8	2	value	proven proven	max=2
 func_0204efcc	1	value	proven proven	p1 max=1
-func_0204f180	8	value	proven proven	p1 p4
+func_0204f180	8	value	proven proven	p1
 func_0204f318	5	void	proven likely	p1 p2 p4
 func_0204f4a4	1	?	proven unknown	p1
 func_0204f5f0	1	?	proven unknown	p1
@@ -3272,7 +3272,7 @@ func_0204fa98	1	value	proven proven	p1 max=1
 func_0204fb00	1	?	proven unknown	p1
 func_0204fb6c	1	void	proven likely	p1
 func_02050838	3	void	proven likely	max=3
-func_02050b54	2	value	proven proven	p2
+func_02050b54	2	value	proven proven	
 func_02050ebc	3	void	proven likely	
 func_02050fa8	0	?	likely unknown	max=1
 func_02051968	0	value	likely proven	
@@ -3334,7 +3334,7 @@ func_020574d4	3	value	proven proven	p1 p2 max=3
 func_02057ab0	4	void	proven likely	p1
 func_02057c38	?	void	unknown likely	
 func_02057d18	3	value	proven proven	p1
-func_02057d90	4	value	proven proven	p2 p3
+func_02057d90	4	value	proven proven	p3
 func_0205889c	2	value	proven proven	p1 p2 rp
 func_02058db0	2	value	proven proven	p1 max=2
 func_02058e20	2	value	proven proven	p1 p2 max=2
@@ -5688,13 +5688,13 @@ func_ov020_02256434	?	value	unknown proven
 func_ov020_02256660	?	value	unknown proven	
 func_ov020_022568dc	?	value	unknown proven	
 func_ov020_02256b54	?	value	unknown proven	
-func_ov020_02256dcc	0	value	likely proven	rp max=1
+func_ov020_02256dcc	0	value	likely proven	max=1
 func_ov020_02256e00	0	value	likely proven	max=1
 func_ov020_02256e24	1	value	proven proven	p1
 func_ov020_02258cc0	1	?	proven unknown	p1 max=1
 func_ov020_02259348	1	void	proven likely	p1
 func_ov020_02259378	2	value	proven proven	p1 max=2
-func_ov020_02259440	1	?	proven unknown	p1 max=1
+func_ov020_02259440	1	?	proven unknown	max=1
 func_ov020_02259454	3	value	proven proven	
 func_ov020_022594d4	1	?	proven unknown	p1 max=1
 func_ov020_022598dc	2	void	proven likely	p1
@@ -6043,7 +6043,7 @@ nan	0	value64	likely proven
 rand	0	value	likely proven	max=1
 resetBankForX_	1	value	proven proven	p1
 simpleUnlock_	1	void	proven likely	p1
-sprintf	2	?	proven unknown	p1 p2 dots max=2
+sprintf	2	?	proven unknown	p2 dots max=2
 sscanf	2	?	proven unknown	p1 p2 dots max=3
 strcat	2	void	proven likely	p1 p2 max=2
 strcpy	2	void	proven likely	p1 p2 max=2

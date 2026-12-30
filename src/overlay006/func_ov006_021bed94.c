@@ -9,7 +9,7 @@ typedef struct {
 extern void *Script_FindObject(Script *script, int type, int index);
 extern int ScriptObject_GetValueThunk(void *object, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);
-extern void func_ov006_021be79c(UnkStruct *self);
+extern int func_ov006_021be79c(UnkStruct *self);
 
 int func_ov006_021bed94(UnkStruct *self, int arg1) {
     self->unk54 = arg1;

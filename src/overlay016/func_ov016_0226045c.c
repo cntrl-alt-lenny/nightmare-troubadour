@@ -19,7 +19,7 @@ extern Ov016Work data_ov016_02269080;
 extern Ov016Record data_ov016_02262f4c[];
 extern HeapInfo data_02096f64;
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, int p);
+extern void NNS_FndFreeToExpHeap(char *o, void *p);
 extern void *func_02006d98(const char *path, int mode);
 
 void func_ov016_0226045c(int index) {
@@ -31,7 +31,7 @@ void func_ov016_0226045c(int index) {
         void *old = work->unk8a0;
 
         func_02007320(old);
-        NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)old);
+        NNS_FndFreeToExpHeap(data_02096f64.unk2c, old);
     }
     work->unk8a0 = func_02006d98(path, 4);
 }

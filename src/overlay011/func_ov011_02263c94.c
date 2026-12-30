@@ -33,7 +33,7 @@ typedef struct {
 extern Ov011_0227906c data_ov011_0227906c;
 extern Offset data_ov011_0226bb54[];
 /* Empty list: the known definition names only self, but r1 and r2 are set here too. */
-extern void func_ov000_021bb654();
+extern void func_ov000_021bb654(UnkStruct *self, int x, int y);
 
 void func_ov011_02263c94(Obj *obj, int all)
 {

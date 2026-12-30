@@ -9,7 +9,7 @@ typedef struct {
 } Object;
 
 /* Defined with (void), but it is called with three arguments, which it leaves in place for the function it calls. */
-extern void func_ov000_021bb648();
+extern void func_ov000_021bb648(void *obj, int *x, int *y);
 
 void func_ov000_021bb36c(Object *obj, int x, int y) {
     int offsetX;

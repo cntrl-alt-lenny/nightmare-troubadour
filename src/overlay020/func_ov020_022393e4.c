@@ -23,7 +23,7 @@ extern Unk_02282a4c data_ov020_02282a4c;
 extern unsigned int Ov020_Random(unsigned int upperBound);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 /* Empty list: the definition takes three parameters, but this caller also passes a kind in r3. */
-extern int func_ov020_021bc208();
+extern int func_ov020_021bc208(int player, int slot, int effectId, int value);
 extern int Ov020_AskYesNo(int text);
 extern void Ov020_QueueShowCardEffect(int player, int cardId);
 extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);

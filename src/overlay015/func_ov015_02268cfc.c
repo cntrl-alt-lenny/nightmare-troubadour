@@ -30,7 +30,7 @@ extern Ov015Work data_ov015_0226ba90;
 
 extern void *Vram_GetSubBg0TileBase(void);
 extern unsigned short *G2S_GetBG0ScrPtr(void);
-extern int G2_GetBG1CharPtr(void);
+extern void *G2_GetBG1CharPtr(void);
 extern void *G2_GetBG1ScrPtr(void);
 extern void Text_InitArea(TextState *text, int width, int height);
 extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);

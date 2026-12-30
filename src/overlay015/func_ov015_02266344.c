@@ -28,7 +28,7 @@ typedef struct {
 extern Struct_0226ba38 data_ov015_0226ba38;
 extern HeapInfo data_02096f64;
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, int p);
+extern void NNS_FndFreeToExpHeap(char *o, void *p);
 extern void *func_02006d98(const char *path, int mode);
 extern void *GraphicsFile_FindBlock(GraphicsFile *file, u32 tag);
 
@@ -40,7 +40,7 @@ void func_ov015_02266344(const char *path) {
         GraphicsFile *file = image->file;
 
         func_02007320(file);
-        NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)file);
+        NNS_FndFreeToExpHeap(data_02096f64.unk2c, file);
     }
     image->file = func_02006d98(path, 4);
     block = GraphicsFile_FindBlock(image->file, 'BGDT');

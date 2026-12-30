@@ -60,7 +60,7 @@ extern void func_ov000_021bb654(Model *model, int x, int y);
 extern void func_ov000_021bb6cc(Model *model, u32 value);
 extern int func_ov000_021b90cc(Ov000Texture *texture);
 extern void func_ov000_021b9fdc(Model *model);
-extern int func_ov000_021b90b4(void *arg);
+extern void *func_ov000_021b90b4(void *arg);
 
 int func_ov011_0226251c(Ov011_0227269c *list, int message)
 {

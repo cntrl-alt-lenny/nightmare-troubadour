@@ -8,7 +8,7 @@ typedef struct {
 } Ov020Effect;
 
 extern int Ov020_GetEquippedSlot(int player, int slot);
-extern void Ov020_TributeOwnSlot(int player, int slot);
+extern int Ov020_TributeOwnSlot(int player, int slot);
 
 int func_ov020_021eca20(Ov020Effect *effect) {
     int packed = Ov020_GetEquippedSlot(effect->player, effect->slot);

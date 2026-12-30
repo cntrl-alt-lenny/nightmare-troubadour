@@ -22,7 +22,7 @@ typedef struct {
     u32 pad10;
 } Unk_021ca8b8;
 
-extern int Ov020_CanActivateWithDiscardCost(Ov020Effect *effect);
+extern int Ov020_CanActivateWithDiscardCost(Ov020Effect *effect, Ov020Effect *previous);
 extern int Card_IsNegationException12D3Or147E(int card);
 extern u32 Card_GetType(int id);
 extern u16 Ov020_GetTargetSlot(Ov020Effect *effect, int index);
@@ -30,7 +30,7 @@ extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_ov020_021c6c50(int player, int slot);
 
 int Ov020_CanActivateTheDragonsBead(Ov020Effect *effect, Ov020Effect *previous) {
-    if (Ov020_CanActivateWithDiscardCost(effect) && previous && previous->targetCount == 1 &&
+    if (Ov020_CanActivateWithDiscardCost(effect, previous) && previous && previous->targetCount == 1 &&
             !Card_IsNegationException12D3Or147E(previous->id) && Card_GetType(previous->id) == 0x17) {
         int target = Ov020_GetTargetSlot(previous, 0);
         int player = (u8)target;

@@ -22,7 +22,7 @@ extern Ov015State data_ov015_0226b4a8;
 extern Ov015Entry data_ov015_0226b424[];
 extern int func_ov015_02264838(Ov015Entry *entry);
 extern void func_ov015_0226481c(Ov015Entry *self, u32 value);
-extern void func_020189c8(int id);
+extern int func_020189c8(int id);
 
 void func_ov015_022617e4(void) {
     Ov015Entry *entry = &data_ov015_0226b424[data_ov015_0226b4a8.unk4D5];

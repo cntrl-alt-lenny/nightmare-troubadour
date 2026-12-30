@@ -19,9 +19,9 @@ extern Struct_02096fa8 data_02096fa8;
 extern Struct_ov007_021b8ecc data_ov007_021b8ecc;
 extern Struct_ov007_021b8e90 data_ov007_021b8e90;
 
-extern void func_ov007_021b6cf4(Struct_ov007_021b8e90 *arg0);
-extern void func_ov007_021b7c38(Struct_ov007_021b8ecc *arg0);
-extern void func_0201f2cc(void);
+extern int func_ov007_021b6cf4(Struct_ov007_021b8e90 *arg0);
+extern int func_ov007_021b7c38(Struct_ov007_021b8ecc *arg0);
+extern int func_0201f2cc(void);
 extern void func_02026f24(void);
 extern void func_02027bd4(void);
 extern void func_02005be4(void);

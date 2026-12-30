@@ -19,11 +19,11 @@ extern void NNS_G3dTexLoad(G3dTex *tex, int beginAndEnd);
 extern void NNS_G3dPlttSetPlttKey(void *tex, int key);
 extern void NNS_G3dPlttLoad(G3dTex *tex, int beginAndEnd);
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, int p);
+extern void NNS_FndFreeToExpHeap(char *o, void *p);
 
 static inline void FreeBlock(void *block) {
     func_02007320(block);
-    NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)block);
+    NNS_FndFreeToExpHeap(data_02096f64.unk2c, block);
 }
 
 int func_ov000_021b91b4(Ov000Texture *texture) {

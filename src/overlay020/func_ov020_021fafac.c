@@ -19,7 +19,7 @@ typedef struct {
 
 extern UnkPlayer data_ov020_0228104c[];
 extern int func_ov020_021bdd4c(int player, int idx);
-extern void func_ov020_021d4b3c(Ov020Effect *effect, int player, u32 *card);
+extern int func_ov020_021d4b3c(Ov020Effect *effect, int player, u32 *card);
 
 int func_ov020_021fafac(Ov020Effect *effect) {
     if (effect->targetCount != 0) {

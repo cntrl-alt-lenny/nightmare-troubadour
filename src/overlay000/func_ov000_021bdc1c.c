@@ -17,9 +17,9 @@ typedef struct {
 
 extern List data_ov000_0225a850;
 extern Heaps data_02096f64;
-extern int func_ov000_021b90b4(void *arg);
+extern void *func_ov000_021b90b4(void *arg);
 extern void func_02007320(Node *node);
-extern void NNS_FndFreeToExpHeap(char *o, int p);
+extern void NNS_FndFreeToExpHeap(char *o, void *p);
 
 int func_ov000_021bdc1c(Node *node) {
     List *list = &data_ov000_0225a850;
@@ -41,6 +41,6 @@ int func_ov000_021bdc1c(Node *node) {
     }
     func_ov000_021b90b4(node->unk0);
     func_02007320(node);
-    NNS_FndFreeToExpHeap(data_02096f64.unk2C, (int)node);
+    NNS_FndFreeToExpHeap(data_02096f64.unk2C, node);
     return 1;
 }

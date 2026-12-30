@@ -21,7 +21,7 @@ extern void func_ov000_021ba384(Object *obj, int x, int y);
 extern int func_ov000_021bb6f0(void);
 /* Its definition is written as void (void), but the result is tested here. */
 extern int func_ov000_021bb6c0(Object *obj);
-extern void func_ov000_021bb434(Object *obj);
+extern int func_ov000_021bb434(Object *obj);
 extern int func_ov000_021ba1c8(Object *obj);
 
 static inline int FixedMul(int a, int b) {

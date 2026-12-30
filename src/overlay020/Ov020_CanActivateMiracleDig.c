@@ -8,7 +8,7 @@ typedef struct {
 extern int Ov020_CountActiveCards(int id);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 
-int Ov020_CanActivateMiracleDig(Ov020Effect *effect) {
+int Ov020_CanActivateMiracleDig(Ov020Effect *effect, Ov020Effect *previous) {
     if (Ov020_CountActiveCards(0x1332) > 0) {
         return 0;
     }

@@ -43,12 +43,12 @@ void func_ov020_0222d6bc(void *previous) {
         func_ov020_021d5e10(player, slot);
     }
     if (previous != 0) {
-        func_ov020_021dffbc(((player << 31) & 0x80000000) | ((category << 21) & 0xe00000) |
+        func_ov020_021dffbc((((unsigned int)player << 31) & 0x80000000) | ((category << 21) & 0xe00000) |
                                     ((slot << 16) & 0x1f0000) |
                                     (data_ov020_0228204c.selectedId & 0xffff),
                 data_ov020_0228204c.selectedCopy, previous);
     } else {
-        func_ov020_021e0254(((player << 31) & 0x80000000) |
+        func_ov020_021e0254((((unsigned int)player << 31) & 0x80000000) |
                                     (((player != data_ov020_0228204c.selectionPlayer) << 24) & 0x1000000) |
                                     ((category << 21) & 0xe00000) | ((slot << 16) & 0x1f0000) |
                                     (data_ov020_0228204c.selectedId & 0xffff),

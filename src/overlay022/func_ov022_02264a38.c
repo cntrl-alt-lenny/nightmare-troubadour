@@ -23,8 +23,8 @@ typedef struct {
 
 extern UnkOv022_02267e44 data_ov022_02267e44;
 extern int func_02012118(UnkOv022Deck *deck);
-extern int func_02012c3c(int index);
-extern void func_02012b20(UnkOv022Deck *deck, int id);
+extern void *func_02012c3c(int index);
+extern int func_02012b20(UnkOv022Deck *deck, void *id);
 
 int func_ov022_02264a38(int row) {
     UnkOv022_02267e44 *scene = &data_ov022_02267e44;

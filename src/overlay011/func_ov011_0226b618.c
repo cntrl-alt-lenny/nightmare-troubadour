@@ -47,7 +47,7 @@ extern void func_ov000_021bb628(Model *model, int x, int y, int width, int heigh
 extern void func_ov000_021bb654(Model *model, int x, int y);
 extern int func_ov011_0225f2c4(Model *model, int arg1, int index, int arg3);
 extern void func_ov000_021b9fdc(Model *model);
-extern int func_ov000_021b90b4(void *arg);
+extern void *func_ov000_021b90b4(void *arg);
 
 int func_ov011_0226b618(int state) {
     PathList list = data_ov011_0226c244;

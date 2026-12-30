@@ -8,7 +8,7 @@ typedef struct {
 
 extern int Script_GetSharedValue(int index);
 extern int func_ov010_021bea8c(ScriptHolder *holder);
-extern void func_ov010_021be908(ScriptHolder *holder);
+extern int func_ov010_021be908(ScriptHolder *holder);
 extern int func_0201edf0(Script *script);
 
 int func_ov010_021beb34(ScriptHolder *holder) {

@@ -38,7 +38,7 @@ int func_ov020_02235394(int turnPlayer) {
                     if (~((func_ov020_021ca8b8(player, slot)->unk14 >> 1) & 1) &
                         (func_ov020_021ca8b8(player, slot)->unkC &
                          ~((func_ov020_021ca8b8(player, slot)->unk14 >> 5) & 1))) {
-                        func_ov020_021e04ec(((player << 31) & 0x80000000) | 0xa200000 | ((slot << 16) & 0x1f0000) | (id & 0xffff),
+                        func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | 0xa200000 | ((slot << 16) & 0x1f0000) | (id & 0xffff),
                                 (u16)(func_ov020_021ca8b8(player, slot)->index * 2 + func_ov020_021ca8b8(player, slot)->player), 0);
                         return 0;
                     }

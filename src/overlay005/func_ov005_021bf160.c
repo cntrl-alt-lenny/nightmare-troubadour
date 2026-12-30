@@ -2,8 +2,8 @@ typedef struct {
     void *unk0;
 } UnkStruct;
 
-extern void func_0201efbc(void *);
-extern void func_ov005_021beb4c(UnkStruct *, int);
+extern int func_0201efbc(void *);
+extern int func_ov005_021beb4c(UnkStruct *, int);
 
 int func_ov005_021bf160(UnkStruct *self) {
     if (self->unk0 != 0) {

@@ -17,7 +17,7 @@ typedef struct {
 extern Ov020CardList gOv020_CardList;
 extern Ov020CardWord gOv020_CardListCards[];
 
-extern void Ov020_StartScreenCommand(int kind, int a, int b, int c);
+extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 
 void func_ov020_021b88fc(int text, int first, int second, int third, int fourth, u32 flags) {
     int values[4] = {first, second, third, fourth};

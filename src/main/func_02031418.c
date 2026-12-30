@@ -24,7 +24,7 @@ typedef struct {
 extern WaveArcEntry *data_021ab71c;
 extern int func_020314e4(int *romBase, unsigned int id, char *dst, unsigned int size, int offset);
 extern Arc *NNS_SndArcGetCurrent(void);
-extern void func_0202f708(int *romBase, unsigned int source, char *dst, unsigned int size);
+extern int func_0202f708(int *romBase, unsigned int source, char *dst, unsigned int size);
 
 int func_02031418(int *romBase, unsigned int id, char *dst, unsigned int size, int offset,
         int fileOffset) {

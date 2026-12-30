@@ -8,12 +8,12 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x1ac];
-    int unk1AC;
+    const char *unk1AC;
 } UnkEntry;
 
 extern Ov000State data_ov015_0226b4a8;
 extern UnkEntry data_ov015_02269924[];
-extern void func_ov015_02266344(int);
+extern void func_ov015_02266344(const char *path);
 
 void func_ov015_02265148(void) {
     UnkEntry *entry = &data_ov015_02269924[data_ov015_0226b4a8.unk494_0];

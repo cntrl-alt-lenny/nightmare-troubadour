@@ -3,8 +3,8 @@ typedef unsigned int u32;
 
 typedef struct {
     u8 pad0[0x11c];
-    int unk11c;
-    int unk120;
+    char *unk11c;
+    char *unk120;
     u8 pad124[8];
     u32 unk12c_0 : 2;
     u32 unk12c_2 : 8;
@@ -19,7 +19,7 @@ typedef struct {
 
 extern Story data_ov000_0225cf5c;
 
-void func_ov000_021c09bc(u32 arg0, int arg1, int arg2) {
+void func_ov000_021c09bc(u32 arg0, char *arg1, char *arg2) {
     data_ov000_0225cf5c.unk131 = 1;
     data_ov000_0225cf5c.unk12c_0 = arg0;
     data_ov000_0225cf5c.unk11c = arg1;

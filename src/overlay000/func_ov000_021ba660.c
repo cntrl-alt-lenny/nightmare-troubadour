@@ -11,7 +11,7 @@ extern Node *data_ov000_0225a844;
 extern int func_ov000_021ba73c(Node *node);
 extern void Wireless_Update(void);
 extern void func_020091d8(void);
-extern void func_02048614(int arg0);
+extern void func_02048614(void *arg0);
 
 static inline int getVCount(void)
 {

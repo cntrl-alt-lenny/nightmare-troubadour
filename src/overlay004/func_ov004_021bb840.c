@@ -36,11 +36,11 @@ extern int data_ov004_021be694[];
 extern Unk021bea50 data_ov004_021bea50[];
 
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern void func_0202d420(void);
-extern int func_0202d370(void);
-extern void func_0202e214(int, int);
+extern int func_0202d420(void);
+extern int func_0202d370(int);
+extern int func_0202e214(int, int);
 extern int Script_GetSharedValue(int index);
-extern void func_020202fc(int, int);
+extern int func_020202fc(int, int);
 extern void func_0202d7fc(int a, int b, int c, int d);
 extern int func_ov004_021bb7d0(Unk021bb7d0 *self, int arg);
 extern void *Script_FindObject(Script *script, int type, int index);
@@ -55,8 +55,7 @@ int func_ov004_021bb840(Unk021bb7d0 *self) {
     if (entry->unk10 == 10) {
         self->unk2C = 1;
         Sound_PlayEffect(0x42, -1, 0, 1);
-        func_0202d420();
-        if (func_0202d370() == 4) {
+        if (func_0202d370(func_0202d420()) == 4) {
             func_0202e214(0x8f00000, 0x1e);
         }
         func_020202fc(0, Script_GetSharedValue(0) | 0x2000);

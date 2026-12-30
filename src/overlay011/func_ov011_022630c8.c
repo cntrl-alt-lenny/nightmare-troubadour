@@ -28,7 +28,7 @@ extern u32 func_ov000_021bd090(void);
 extern void func_ov000_021bce5c(u32 value);
 extern void func_ov000_021bde20(int mode, int index, int arg2);
 extern void func_ov000_021bb868(int index);
-extern void func_ov011_0226554c(void);
+extern int func_ov011_0226554c(void);
 
 void func_ov011_022630c8(void)
 {

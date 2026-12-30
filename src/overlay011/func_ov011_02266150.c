@@ -40,7 +40,7 @@ extern Ov011_02279a78 data_ov011_02279a78;
 
 extern int func_ov011_0225ea50(void);
 extern void func_ov000_021bb654(Ov000Unk *obj, int x, int y);
-extern void func_ov011_0225f2c4(Ov000Unk *obj, int, int, int);
+extern int func_ov011_0225f2c4(Ov000Unk *obj, int, int, int);
 extern int func_ov000_021bb228(Ov000Unk *obj);
 extern void func_ov000_021baff0(Object *obj, int index, int frame);
 extern void func_ov000_021bafcc(Object *obj, int index, int active);

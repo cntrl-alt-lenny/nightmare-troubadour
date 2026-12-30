@@ -4,10 +4,10 @@ typedef struct {
     int unk14;
 } Unk021c00a4;
 
-extern void func_0201efbc(void *ptr);
+extern int func_0201efbc(void *ptr);
 extern int func_ov005_021bfcd8(Unk021c00a4 *arg0, int arg1);
-extern void func_ov003_021b7a10(void *, int);
-extern void func_ov003_021b7e18(void *);
+extern int func_ov003_021b7a10(void *, int);
+extern int func_ov003_021b7e18(void *);
 extern char data_ov003_021bb224[];
 
 int func_ov005_021c00a4(Unk021c00a4 *arg0) {

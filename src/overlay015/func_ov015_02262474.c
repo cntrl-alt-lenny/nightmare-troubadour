@@ -15,7 +15,7 @@ extern Ov015Work data_ov015_0226a4a8;
 extern void *data_ov015_0226b118[];
 extern HeapInfo data_02096f64;
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, int p);
+extern void NNS_FndFreeToExpHeap(char *o, void *p);
 extern void func_ov015_022629c4(void);
 
 int func_ov015_02262474(void) {
@@ -31,7 +31,7 @@ int func_ov015_02262474(void) {
         file = files[i];
         if (file != 0) {
             func_02007320(file);
-            NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)file);
+            NNS_FndFreeToExpHeap(data_02096f64.unk2c, file);
             files[i] = 0;
         }
     }
@@ -40,7 +40,7 @@ int func_ov015_02262474(void) {
         block = blocks[j];
         if (block != 0) {
             func_02007320(block);
-            NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)block);
+            NNS_FndFreeToExpHeap(data_02096f64.unk2c, block);
             blocks[j] = 0;
         }
     }

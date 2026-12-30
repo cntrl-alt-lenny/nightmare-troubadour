@@ -6,7 +6,7 @@ extern int Ov000_IsFadeOver(void);
 extern void func_ov000_021c3668(void);
 extern int func_ov000_021c3748(void);
 extern void Ov000_FadeOut(int white, int frames);
-extern void func_0202e214(int, int);
+extern int func_0202e214(int, int);
 extern void func_ov000_021c0134(void);
 extern void func_ov000_021bee7c(void);
 extern void SpriteList_Send(int);

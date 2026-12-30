@@ -30,7 +30,7 @@ typedef struct {
 } Ov020Effect;
 
 extern void func_ov020_021d43d0(int player, int slot, int copy);
-extern void func_ov020_021d79cc(Ov020Effect *effect, int player, int slot);
+extern int func_ov020_021d79cc(Ov020Effect *effect, int player, int slot);
 
 int func_ov020_0220140c(Ov020Effect *effect) {
     Ov020SummonEvent *summon = &effect->summon;

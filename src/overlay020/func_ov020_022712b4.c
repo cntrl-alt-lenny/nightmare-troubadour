@@ -57,7 +57,7 @@ extern const char data_ov020_0227f658[];
 extern Unk_02283560 data_ov020_02283560;
 extern int sprintf(char *dst, const char *fmt, ...);
 extern int func_ov020_02272c94(Ov020Entries *view);
-extern void func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *position, int arg4);
+extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *position, int arg4);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int contains(Ov020SpriteEffect *p, int onBoard) {

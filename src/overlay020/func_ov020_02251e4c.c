@@ -23,7 +23,7 @@ typedef struct {
 
 extern int Ov020_CountMonsters(int player);
 /* Empty parameter list: the definition has two parameters, but this caller also passes a 0 in r2. */
-extern int Ov020_AiCountPriorityMonsterTargets();
+extern int Ov020_AiCountPriorityMonsterTargets(Ov020Effect *effect, int player, int unused);
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 
 int func_ov020_02251e4c(Ov020Effect *effect) {

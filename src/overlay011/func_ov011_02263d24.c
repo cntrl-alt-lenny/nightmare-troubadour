@@ -2,7 +2,7 @@ typedef struct {
     unsigned char pad0[0xdc];
 } Ov000Unk;
 
-extern void func_ov011_0225f2c4(Ov000Unk *obj, int, int, int);
+extern int func_ov011_0225f2c4(Ov000Unk *obj, int, int, int);
 /* Its definition names only the first parameter; r1 and r2 are set for it here. */
 extern void func_ov000_021bb654(Ov000Unk *obj, int x, int y);
 /* Defined with (void); it passes r0 and r1 on to its callee. */

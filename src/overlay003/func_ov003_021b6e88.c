@@ -4,7 +4,7 @@ typedef struct {
     int unk8;
 } UnkState;
 
-extern void func_ov003_021b6be8(UnkState *self);
+extern int func_ov003_021b6be8(UnkState *self);
 extern int func_ov003_021b6720(UnkState *self);
 
 int func_ov003_021b6e88(UnkState *self) {

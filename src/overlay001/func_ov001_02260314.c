@@ -18,7 +18,7 @@ typedef struct {
 } UnkOv001;
 
 extern UnkOv001 data_ov001_022631e8;
-extern int func_ov001_02261428(int *a, int b, int c, UnkRange *d, int e);
+extern void func_ov001_02261428(int *a, int b, int c, UnkRange *d, UnkSize *size);
 
 void func_ov001_02260314(int unused, int row, int x, int y, int width) {
     UnkOv001 *work = &data_ov001_022631e8;
@@ -34,5 +34,5 @@ void func_ov001_02260314(int unused, int row, int x, int y, int width) {
     range.unk6 = row * 8 + 8;
     size.unk0 = width;
     size.unk2 = 8;
-    func_ov001_02261428(&work->unka348, x, y, &range, (int)&size);
+    func_ov001_02261428(&work->unka348, x, y, &range, &size);
 }

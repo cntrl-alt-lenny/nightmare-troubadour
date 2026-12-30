@@ -19,7 +19,7 @@ typedef struct {
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int func_0202bdbc(int id);
-extern int func_0202bb08(int id, int a);
+extern int func_0202bb08(int id, void *a);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int func_ov020_021c3a58(int player, int slot);
 

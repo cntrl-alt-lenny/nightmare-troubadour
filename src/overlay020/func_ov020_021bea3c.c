@@ -11,7 +11,7 @@ typedef struct {
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 /* Empty parameter list: the definition takes three parameters, but this caller also passes a fourth, 5. */
-extern int func_ov020_021bc208();
+extern int func_ov020_021bc208(int player, int slot, int effectId, int value);
 
 int func_ov020_021bea3c(int player, int slot) {
     switch (func_ov020_021ca8b8(player, slot)->unk0) {

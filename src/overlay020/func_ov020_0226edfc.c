@@ -22,7 +22,7 @@ typedef struct {
 
 extern Unk_02283560 data_ov020_02283560;
 extern Ov020SpriteEffect data_ov020_02284280[16];
-extern void func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, int a, int b);
+extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, void *a, int b);
 extern void func_ov020_0226e05c(Unk_02283560 *status);
 extern void func_0202d7fc(int a, int b, int c, int d);
 

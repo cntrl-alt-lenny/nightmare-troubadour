@@ -36,7 +36,7 @@ typedef struct {
 extern CellAnimation *data_ov001_02263220[];
 extern UnkOv001 data_ov001_022631e8;
 extern void G2d_ApplyCellFrame(CellAnimation *sprite, int frame);
-extern void func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern int func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
 
 int func_ov001_02262940(UnkSprite *sprite) {
     UnkOv001 *work = &data_ov001_022631e8;

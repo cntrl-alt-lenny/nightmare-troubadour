@@ -49,7 +49,7 @@ extern int func_ov020_021bdcc0(int player, int idx);
 extern void func_ov020_021c5918(int player, u16 idx);
 extern void func_ov020_021c57fc(int player, u16 idx);
 extern int func_ov020_021bdbe4(int idx);
-extern void Ov020_StartScreenCommand(int kind, int a, int b, int c);
+extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_IsScreenCommandBusy(int kind);
 extern Unk_Card *Ov020_GetCardWord(int player, int loc, int idx);
 extern void func_ov020_021be670(void *dst, Unk_Card *card);

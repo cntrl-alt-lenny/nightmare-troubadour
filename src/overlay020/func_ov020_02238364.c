@@ -23,7 +23,7 @@ extern int func_ov020_021c4a40(int a, int b, u32 c);
 extern void func_ov020_021ddc08(int player, u16 a, int b);
 extern int Ov020_CountMonsters(int player);
 /* Empty list: the definition takes four parameters, but this caller passes a fifth (0) on the stack. */
-extern void func_ov020_021d5df0();
+extern void func_ov020_021d5df0(int a, int b, int c, int d, int unused);
 extern void func_ov020_021da788(int player, int slot, int bit, int enabled);
 
 int func_ov020_02238364(int player) {

@@ -26,7 +26,7 @@ extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_EffectStillFitsSlot(Ov020Effect *effect, int player, int slot);
 extern int Ov020_TryChangePosition(Ov020Effect *effect, int player, int slot, int toggleFace, int minFlipKind);
 /* Its definition takes only the effect, but this caller also passes the previous effect. */
-extern int Ov020_ResolveApplyKindTwoToFittingSlots();
+extern int Ov020_ResolveApplyKindTwoToFittingSlots(Ov020Effect *effect, Ov020Effect *previous);
 
 int Ov020_ResolveCurseOfAnubis(Ov020Effect *effect, Ov020Effect *previous) {
     int player, slot, i;

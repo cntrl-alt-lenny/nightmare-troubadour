@@ -56,7 +56,7 @@ struct SoundEntry;
 extern Ov020BoardEntries data_ov020_02282ec4;
 extern Ov020SpriteEffect data_ov020_02284280[16];
 extern Ov020BoardCard *Ov020_FetchBoardCardEntry(Ov020BoardEntries *board, int player, int area, int index);
-extern void func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *position, int arg4);
+extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *position, int arg4);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int contains(Ov020SpriteEffect *p, int id) {

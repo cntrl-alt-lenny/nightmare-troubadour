@@ -15,10 +15,10 @@ typedef struct {
 
 extern void *Script_FindObject(Script *script, int type, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);
-extern void func_ov010_021bf118(Unk021bf370 *self);
-extern void func_ov010_021beff4(Unk021bf370 *self);
-extern void func_ov010_021bec68(Unk021bf370 *self);
-extern void func_ov010_021beeac(Unk021bf370 *self, int value);
+extern int func_ov010_021bf118(Unk021bf370 *self);
+extern int func_ov010_021beff4(Unk021bf370 *self);
+extern int func_ov010_021bec68(Unk021bf370 *self);
+extern int func_ov010_021beeac(Unk021bf370 *self, int value);
 
 int func_ov010_021bf370(Unk021bf370 *self, int value) {
     void *object;

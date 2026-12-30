@@ -32,7 +32,7 @@ typedef struct {
 extern const PathList data_ov011_0226bff0;
 extern UnkStruct_0227b6c8 data_ov011_0227b6c8;
 extern void *func_02006d98(const char *path, int mode);
-extern int func_ov000_021b9650(int unk0, void *file);
+extern void *func_ov000_021b9650(int unk0, void *file);
 extern int func_ov000_021b92ac(Unk021b92ac *arg0);
 extern char *func_ov000_021ba390(Model *self);
 /* The next two, func_ov000_021bb5d8 too, are defined with (void); they pass their arguments on. */
@@ -43,7 +43,7 @@ extern void func_ov000_021bb654(Model *model, int x, int y);
 extern void func_ov000_021bb5d8(Model *model, int value);
 extern void func_0203abf4(void *obj, int value);
 extern void func_ov000_021b9fdc(Model *model);
-extern int func_ov000_021b90b4(void *arg);
+extern void *func_ov000_021b90b4(void *arg);
 
 int func_ov011_022686f4(int message) {
     PathList list = data_ov011_0226bff0;

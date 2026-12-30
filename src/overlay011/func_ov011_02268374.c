@@ -53,7 +53,7 @@ extern int func_ov000_021b92ac(Ov000Texture *arg0);
 extern Ov000Texture *func_ov000_021ba390(Model *self);
 extern void func_ov000_021ba008(Model *model, Ov000Texture *res);
 extern int func_ov000_021b90cc(Ov000Texture *texture);
-extern int func_ov000_021b90b4(void *arg);
+extern void *func_ov000_021b90b4(void *arg);
 extern void func_ov000_021b9fdc(Model *model);
 extern void func_ov000_021bb628(Model *model, int x, int y, int width, int height);
 /* The next four are defined with fewer parameters; they pass their arguments on. */

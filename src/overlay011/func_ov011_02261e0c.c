@@ -23,9 +23,9 @@ typedef struct {
 
 extern Ov011_0227269c data_ov011_0227269c;
 extern Ov011_0226d06c data_ov011_0226d06c;
-extern void func_ov011_02262750(Entry *entry, int count);
-extern void func_ov011_02262328(Entry *entry, int count);
-extern void func_ov011_0226251c(Ov011_0227269c *list, int count);
+extern int func_ov011_02262750(Entry *entry, int count);
+extern int func_ov011_02262328(Entry *entry, int count);
+extern int func_ov011_0226251c(Ov011_0227269c *list, int count);
 
 void func_ov011_02261e0c(void)
 {

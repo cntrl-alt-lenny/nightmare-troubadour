@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 typedef struct Block {
-    int unk0;
+    void *unk0;
     u16 unk4;
     u8 unk6;
     u8 pad7[5];

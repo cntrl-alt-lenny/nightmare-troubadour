@@ -8,11 +8,11 @@ typedef struct {
 extern char data_ov003_021bb224[];
 
 extern int func_ov003_021b7a10(void *self, int show);
-extern void func_ov003_021b7a7c(void *self, int arg1);
+extern int func_ov003_021b7a7c(void *self, int arg1);
 extern int func_ov003_021b7af0(void *self, int value);
-extern void func_ov003_021b7b0c(void *self, int value);
+extern int func_ov003_021b7b0c(void *self, int value);
 extern int func_ov003_021b7c5c(void *self);
-extern void func_ov003_021b7e5c(void *self, int value);
+extern int func_ov003_021b7e5c(void *self, int value);
 extern int func_0201eda0(void);
 extern int Script_GetSharedValue(int index);
 

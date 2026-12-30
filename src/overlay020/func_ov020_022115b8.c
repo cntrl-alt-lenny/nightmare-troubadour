@@ -42,7 +42,7 @@ extern Ov020Battle gOv020_Battle;
 
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern int Ov020_DestroySlotBySourceId(int player, int slot, int opposing, int sourceCardId);
-extern void func_ov020_021d7084(Ov020Effect *effect, int a);
+extern int func_ov020_021d7084(Ov020Effect *effect, int a);
 
 int func_ov020_022115b8(Ov020Effect *effect) {
     int copy = effect->copy;

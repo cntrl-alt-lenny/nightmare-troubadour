@@ -20,7 +20,7 @@ typedef struct {
     int unk380;
 } UnkStruct_0227d0cc;
 
-extern void func_ov011_0225f2c4(Ov000Unk *obj, int, int, int);
+extern int func_ov011_0225f2c4(Ov000Unk *obj, int, int, int);
 /* Its definition names only the first parameter; r1 and r2 are set for it here. */
 extern void func_ov000_021bb654(Ov000Unk *obj, int x, int y);
 extern void func_ov000_021bb36c(Ov000Unk *obj, int x, int y);

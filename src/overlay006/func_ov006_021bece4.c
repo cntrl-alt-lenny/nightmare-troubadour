@@ -1,3 +1,3 @@
-int func_ov006_021bece4(int unused) {
+int func_ov006_021bece4(void *self) {
     return 1;
 }

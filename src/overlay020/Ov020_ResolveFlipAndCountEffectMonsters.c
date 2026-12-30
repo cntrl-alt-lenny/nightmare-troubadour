@@ -40,7 +40,7 @@ extern Unk_0228204c data_ov020_0228204c;
 extern Unk_021ca8b8 *func_ov020_021ca8b8(int player, int slot);
 extern void Ov020_FlipCardByEffect(const Ov020Effect *effect, int player, int slot, int checkFlip);
 extern int Ov020_CountSlotsWhere(Ov020Effect *effect, Ov020SlotTest test);
-extern int Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
+extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
 extern void Ov020_QueueGainLifePoints(int side, int amount);
 extern int func_ov020_021e6388(Ov020Effect *effect, int player, int slot);
 

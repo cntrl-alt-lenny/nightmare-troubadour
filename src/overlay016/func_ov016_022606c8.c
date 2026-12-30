@@ -59,7 +59,7 @@ extern Ov016Record data_ov016_02262f4c[];
 extern HeapInfo data_02096f64;
 extern void func_0203a608(G3dResFile *file);
 extern void func_02007320(void *p);
-extern void NNS_FndFreeToExpHeap(char *o, int p);
+extern void NNS_FndFreeToExpHeap(char *o, void *p);
 extern void *func_ov000_021b8ff8(const char *path);
 extern unsigned char func_ov000_021b8f6c(G3dResFile *file);
 extern void *NNS_G3dGetMdlSet(G3dResFile *file);
@@ -87,7 +87,7 @@ void func_ov016_022606c8(int index) {
     func_0203a608(work->unk670);
     old = work->unk670;
     func_02007320(old);
-    NNS_FndFreeToExpHeap(data_02096f64.unk2c, (int)old);
+    NNS_FndFreeToExpHeap(data_02096f64.unk2c, old);
     file = func_ov000_021b8ff8(record->unk8[index]);
     count = func_ov000_021b8f6c(file);
     work->unk670 = file;

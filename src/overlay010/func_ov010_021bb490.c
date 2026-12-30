@@ -4,7 +4,7 @@ extern char data_ov010_021c0870[];
 extern int func_ov010_021be5f8(void *handle);
 extern int func_ov010_021bebe4(void *handle);
 extern int func_ov010_021bf7c0(void *handle);
-extern void func_0201f2cc(void);
+extern int func_0201f2cc(void);
 extern void func_02026ad0(void);
 extern void func_02026f24(void);
 extern void func_02027bd4(void);

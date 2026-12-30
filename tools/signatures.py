@@ -700,7 +700,7 @@ def _pointers(bodies: dict[str, Body], facts: dict[str, Fact]) -> tuple[dict[str
                 for _, root in s.args[r]:
                     given[s.callee, r].setdefault(root, n)
     for (n, r), by in given.items():  # some arguments are an address for one caller and a number for another
-        passed_on = any(NUMBER in given.get((s.callee, q), ()) for s in bodies[n].sites for q in range(4) if any(root == -1 - r for _, root in s.args[q]))
+        passed_on = any(root == -1 - r for s in bodies[n].sites for q in range(min(4, facts[s.callee].args) if s.callee in facts else 0) for _, root in s.args[q])  # then the next function shows it
         if NUMBER in by:
             args[n].pop(r, None)
         elif DATA in by and -1 - r not in bodies[n].index and not passed_on:

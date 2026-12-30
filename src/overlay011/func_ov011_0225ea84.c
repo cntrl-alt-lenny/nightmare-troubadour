@@ -3,6 +3,8 @@ typedef unsigned int u32;
 
 typedef struct G3dTex G3dTex;
 
+#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
+
 typedef struct {
     G3dTex *unk0;
     void *unk4;
@@ -76,7 +78,7 @@ extern void func_ov011_022630c8(void);
 extern int func_ov011_022658f0(void);
 extern int func_ov011_0226554c(void);
 extern void func_ov011_022617d0(void);
-extern int func_ov011_0225ea6c(void *arg);
+extern void func_ov011_0225ea6c(int value);
 extern void func_ov011_0225fba4(ObjGroup *group);
 extern void func_ov000_021ba600(void);
 extern void GX_DispOn(void);
@@ -140,6 +142,6 @@ int func_ov011_0225ea84(void) {
     func_ov011_0225fba4(&work->unk9b8);
     func_ov000_021ba600();
     GX_DispOn();
-    *(volatile u32 *)0x4001000 |= 0x10000;
+    REG_DB_DISPCNT |= 0x10000;
     return 1;
 }

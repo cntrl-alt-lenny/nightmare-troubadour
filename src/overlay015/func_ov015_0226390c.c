@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 
 typedef struct {
-    int unk0;
+    void *unk0;
     u32 unk4_0 : 1;
     u32 unk4_1 : 2;
     u32 unk4_3 : 29;
@@ -27,8 +27,8 @@ typedef struct {
 extern Ov015Work data_ov015_0226a4a8;
 extern IndexTable data_ov015_02269ecc;
 extern Ov015State data_ov015_0226b4a8;
-extern void func_02037148(void *obj, int value);
-extern void func_02037224(void *obj, int value);
+extern void func_02037148(void *obj, void *value);
+extern void func_02037224(void *obj, void *value);
 extern void func_ov000_021b8c98(Ov000Unk *obj, unsigned int value);
 
 static inline int GetIndex(IndexTable table, int row, int column) {
