@@ -1,20 +1,11 @@
 #include "game/save.h"
-
-typedef struct {
-    char pad0[0xb4];
-    int unkb4[62];
-    int unk1ac;
-    int unk1b0;
-    int unk1b4[5];
-    char pad1c8[8];
-    int unk1d0;
-} UnkStruct;
+#include "game/ov005_shared.h"
 
 extern u32 data_02097b0c[];
-extern int func_020274c8(int arg0);
+extern int func_020274c8(int cardId);
 extern void func_02027538(int arg0, int arg1);
 
-int func_ov005_021bc030(UnkStruct *self) {
+int func_ov005_021bc030(Ov005_021c087c *self) {
     int won[4];
     int lost[4];
     int index;

@@ -5,6 +5,8 @@
 
 #include "types.h"
 #include "game/script_player.h"
+#include "game/scene2d.h"
+#include "game/main_shared.h"
 
 typedef struct Ov010_021bf204 {
     Script *script;
@@ -17,7 +19,9 @@ typedef struct Ov010_021bf204 {
     int unk1c;
     u8 pad20[0x10];
     int unk30;
-    u8 pad34[0x3c];
+    u8 pad34[4];
+    TextState unk38;
+    int unk6c;
     int unk70;
     int unk74;
     int unk78;
@@ -35,22 +39,24 @@ typedef struct Ov010_021bbeb0 {
     int unk18;
     int unk1c;
     int unk20;
-    u8 pad24[8];
+    int unk24;
+    u8 pad28[4];
     int unk2C;
     int unk30;
     int unk34;
     int unk38;
     int unk3c;
     int unk40;
-    u8 pad44[4];
+    int unk44;
     int unk48;
     int unk4c;
     int unk50[0x17];
     int unkac[0x17];
-    int unk108[0x6a];
-    void *unk2b0;
+    int unk108[0x2e];
+    int unk1c0[60];
+    int *unk2b0;
     int unk2B4;
-    u8 pad2B8[4];
+    int unk2b8;
     char unk2bc[0x20];
     char unk2dc[0x20];
     char unk2fc[0x48][0x20];
@@ -59,8 +65,15 @@ typedef struct Ov010_021bbeb0 {
 typedef struct Ov010_021bea8c {
     Script *script;
     int state;
+    int unk8;
+    int card;
+    int shownModel;
     int timer;
-} Ov010_021bea8c;                   /* 0xc bytes */
+    int isSecondView;
+    int viewChanged;
+} Ov010_021bea8c;                   /* 0x20 bytes */
+
+extern Ov010_021bea8c data_ov010_021c0844;
 
 /* data_ov010_021bfa88 */
 typedef struct Ov010_021bfa88 {
@@ -85,5 +98,23 @@ typedef struct Ov010_021bfb20 {
 extern Ov010_021bfa88 data_ov010_021bfa88[];
 extern Ov010_021bfb20 data_ov010_021bfb20[];
 extern Ov010_021bf204 data_ov010_021c0870;
+extern int func_ov010_021beb04(Ov010_021bea8c *self, int value);
+extern int func_ov010_021beb20(Ov010_021bea8c *self, int value);
+extern int func_ov010_021beafc(Ov010_021bea8c *self);
+extern int func_ov010_021beb18(Ov010_021bea8c *self);
+extern int func_ov010_021be908(Ov010_021bea8c *view);
+extern int func_ov010_021bea8c(Ov010_021bea8c *holder);
+extern int func_ov010_021bc170(Ov010_021bbeb0 *arg0);
+extern int func_ov010_021bc00c(Ov010_021bbeb0 *arg0, int arg1);
+extern int func_ov010_021bf268(Ov010_021bf204 *self, int value);
+extern int func_ov010_021bf2dc(Ov010_021bf204 *self, int value);
+extern int func_ov010_021bb7cc(Ov010_021bbeb0 *arg0);
+extern int func_ov010_021bbd54(Ov010_021bbeb0 *arg0);
+extern int func_ov010_021bc5b4(Ov010_021bbeb0 *self);
+extern int func_ov010_021bd324(Ov010_021bbeb0 *self);
+extern int func_ov010_021beeac(Ov010_021bf204 *arg0, int arg1);
+extern int func_ov010_021bc47c(void *arg0);
+
+extern Main_0206c0e0 *func_ov010_021be8b8(void *unused, int cardId);
 
 #endif /* GAME_OV010_SHARED_H_ */

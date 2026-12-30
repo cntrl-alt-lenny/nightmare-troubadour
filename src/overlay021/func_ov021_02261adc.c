@@ -1,9 +1,7 @@
 #include "game/background_load.h"
+#include "game/scene2d.h"
 
 typedef unsigned int u32;
-
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
-#define REG_DISPCNT_SUB (*(volatile u32 *)0x04001000)
 
 extern const char data_ov021_02262228[];
 extern const char data_ov021_02262240[];
@@ -22,11 +20,11 @@ static inline void SetVisiblePlane(int plane) {
 }
 
 static inline int GetVisiblePlaneSub(void) {
-    return (REG_DISPCNT_SUB & 0x1f00) >> 8;
+    return (REG_DB_DISPCNT & 0x1f00) >> 8;
 }
 
 static inline void SetVisiblePlaneSub(int plane) {
-    REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x1f00) | (plane << 8);
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | (plane << 8);
 }
 
 void func_ov021_02261adc(void) {

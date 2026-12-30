@@ -1,10 +1,10 @@
 #include "game/ov015_shared.h"
 #include "game/ov000_shared.h"
+#include "game/ov000_curve.h"
 
 struct SoundEntry;
 
 extern int func_ov015_022673dc(void);
-extern int func_ov000_021b6bc8(void *);
 extern void func_ov015_02268c5c(int arg0);
 extern void func_ov015_022684dc(int arg0, int arg1, int arg2, int arg3);
 extern void func_ov015_0226713c(void);

@@ -7,6 +7,6 @@ void func_ov016_0225f46c(int value) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        work->unk7bc[i].unk0_0 = value;
+        work->unk7bc[i].active = value;
     }
 }

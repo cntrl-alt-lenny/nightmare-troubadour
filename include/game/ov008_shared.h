@@ -16,5 +16,7 @@ typedef struct Ov008_021b6980 {
 } Ov008_021b6980;                   /* 0x18 bytes */
 
 extern Ov008_021b6980 data_ov008_021b6f70;
+extern int func_ov008_021b6b60(Ov008_021b6980 *holder);
+extern int func_ov008_021b6cf4(Ov008_021b6980 *self);
 
 #endif /* GAME_OV008_SHARED_H_ */

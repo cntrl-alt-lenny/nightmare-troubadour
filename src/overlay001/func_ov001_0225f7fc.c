@@ -1,6 +1,6 @@
 #include "game/ov001_shared.h"
 
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 
 void func_ov001_0225f7fc(void) {
     Ov001_022631e8 *work = &data_ov001_022631e8;

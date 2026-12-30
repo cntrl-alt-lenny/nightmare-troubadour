@@ -1,6 +1,5 @@
 #include "game/ov004_shared.h"
-
-#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
+#include "game/ov000_core.h"
 
 extern u32 data_02067c84;
 extern u32 data_02093e54;

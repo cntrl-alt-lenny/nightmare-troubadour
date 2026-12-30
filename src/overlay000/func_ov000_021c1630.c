@@ -1,50 +1,27 @@
 #include "game/main_shared.h"
+#include "game/sprite_cell.h"
+#include "game/scene2d.h"
+#include "game/ov000_story.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct {
-    char pad0[0x2c];
-    void *unk2c;
-} Sprite;
-
-typedef struct {
-    char pad0[8];
-    Sprite *unk8[26];
-    char pad70[8];
-    int unk78;
-    int unk7c;
-    int unk80;
-    int unk84;
-    char pad88[0x10];
-    u32 unk98_0 : 8;
-    u32 unk98_8 : 4;
-    u32 unk98_12 : 5;
-    u32 unk98_17 : 2;
-    u32 unk98_19 : 5;
-    u32 unk98_24 : 3;
-    u32 unk98_27 : 1;
-    u32 unk98_28 : 1;
-    u32 unk98_29 : 1;
-    u32 unk98_30 : 2;
-} Portrait;
-
-extern int func_0201c010(int arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, unsigned short affine, int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode, int mosaic);
 
 void func_ov000_021c1630(Portrait *portrait) {
-    Main_0201c010 position;
+    int position[2];
     int first;
     int i;
 
-    if (!portrait->unk98_27) {
+    if (!portrait->shown) {
         return;
     }
-    first = portrait->unk98_8 * 3;
-    position.x = portrait->unk80 + 0x80000;
-    position.y = portrait->unk84 + 0x60000;
-    for (i = first; i < first + 3; i++) {
-        if (portrait->unk8[i] != 0) {
-            func_0201c010((int)2, portrait->unk8[i]->unk2c, &position, (u16)i, 0, 0, portrait->unk98_19, portrait->unk98_17, portrait->unk78, portrait->unk7c, 0, 0);
+    first = portrait->expression * PARTS;
+    position[0] = portrait->x + 0x80000;
+    position[1] = portrait->y + 0x60000;
+    for (i = first; i < first + PARTS; i++) {
+        if (portrait->sprites[i] != 0) {
+            func_0201c010(2, portrait->sprites[i]->currentCell, position, (u16)i, 0, 0, portrait->order, portrait->priority, portrait->pictureOffset, portrait->paletteOffset, 0, 0);
         }
     }
 }

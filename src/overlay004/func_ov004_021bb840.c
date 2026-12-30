@@ -1,5 +1,6 @@
 #include "game/ov004_shared.h"
 #include "game/script_player.h"
+#include "game/scene2d.h"
 
 typedef struct {
     int unk0;
@@ -11,12 +12,11 @@ typedef struct {
 extern int data_ov004_021be694[];
 extern Unk021bea50 data_ov004_021bea50[];
 
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_0202d420(void);
-extern int func_0202d370(int);
-extern int func_0202e214(int, int);
+extern int func_0202d370(u32 id);
+extern int func_0202e214(u32 id, int frames);
 extern int func_020202fc(int, int);
-extern void func_0202d7fc(int a, int b, int c, int d);
+extern void *func_0202d7fc(int a, int b, int c, int d);
 extern int func_ov004_021bb7d0(Ov004_021bb7d0 *self, int arg);
 
 int func_ov004_021bb840(Ov004_021bb7d0 *self) {

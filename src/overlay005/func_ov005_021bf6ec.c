@@ -5,7 +5,6 @@ extern int func_ov005_021bf4cc(Ov005_021bf1e8 *self);
 extern int func_0201f454(void);
 extern int func_ov005_021bf3d8(Ov005_021bf1e8 *self);
 extern int func_ov005_021bf1e8(Ov005_021bf1e8 *self);
-extern int func_ov005_021bfd54(Ov005_021c0ef4 *self, int arg1, int arg2);
 extern int func_020202fc(int, int);
 
 int func_ov005_021bf6ec(Ov005_021bf1e8 *self) {

@@ -1,43 +1,20 @@
-typedef struct Script Script;
+#include "game/script_player.h"
+#include "game/ov007_shared.h"
 
-typedef struct {
-    Script *script;
-    int state;
-    int unk8;
-    int timer;
-    int unk10;
-    int unk14;
-    char pad18[0x4];
-    int unk1C;
-    char pad20[0x4];
-    int *unk24;
-    int unk28;
-    int unk2C[5];
-    int unk40[10];
-    int unk68[10];
-    char unk90[6][0x20];
-    char pad150[0x8];
-    int unk158;
-    int unk15C;
-    char pad160[0x4];
-    int unk164;
-} UnkStruct;
+typedef struct Script Script;
 
 extern char data_0206a7a0[];
 extern const char data_ov007_021b8e18[];
 
 extern Script *func_0201f130(void *entry);
 extern int Script_Start(Script *script);
-extern int func_ov007_021b7124(UnkStruct *self);
-extern int func_ov007_021b7070(UnkStruct *self);
 extern void *Script_FindObject(Script *script, int type, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);
 extern int func_020202b8(int option, char *value);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern int func_ov007_021b6fdc(UnkStruct *self, int show);
-extern int func_ov007_021b6f04(UnkStruct *self);
+extern int func_ov007_021b6f04(Ov007_021b8ecc *self);
 
-int func_ov007_021b7860(UnkStruct *self) {
+int func_ov007_021b7860(Ov007_021b8ecc *self) {
     int i;
     void *object;
     char *path;

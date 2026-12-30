@@ -1,4 +1,5 @@
 #include "game/background_load.h"
+#include "game/scene2d.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -9,11 +10,6 @@ typedef struct {
     u8 unk1;
     u16 unk2;
 } Struct_ov012_0225e880;
-
-#define REG_DISPCNT (*(volatile u32 *)0x4000000)
-#define REG_BG0CNT (*(volatile u16 *)0x4000008)
-#define REG_DISPCNT_SUB (*(volatile u32 *)0x4001000)
-#define REG_BG0CNT_SUB (*(volatile u16 *)0x4001008)
 
 extern const char data_ov012_0225e864[];
 extern Struct_ov012_0225e880 data_ov012_0225e880;
@@ -49,7 +45,7 @@ int func_ov012_0225e420(void) {
     }
     Ov000_ShowPlanes(0, 1);
 
-    REG_BG0CNT_SUB = (REG_BG0CNT_SUB & 0x43) | 0x94;
+    REG_DB_BG0CNT = (REG_DB_BG0CNT & 0x43) | 0x94;
     {
         char path[0x100];
         GraphicsLoadRequest load;
@@ -73,13 +69,13 @@ int func_ov012_0225e420(void) {
     Ov000_ShowPlanes(1, 1);
 
     REG_DISPCNT = (REG_DISPCNT & 0xffcfffef) | 0x200010;
-    REG_DISPCNT_SUB = (REG_DISPCNT_SUB & 0xffcfffef) | 0x200010;
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & 0xffcfffef) | 0x200010;
     Layer_SetSpriteMapping(4, 2);
     Layer_SetSpriteMapping(9, 2);
-    REG_BG0CNT_SUB = (REG_BG0CNT_SUB & ~3) | 3;
+    REG_DB_BG0CNT = (REG_DB_BG0CNT & ~3) | 3;
     func_02005c1c(4);
     VBlank_SetCallback(func_ov012_0225e634);
     GX_DispOn();
-    REG_DISPCNT_SUB |= 0x10000;
+    REG_DB_DISPCNT |= 0x10000;
     return 1;
 }

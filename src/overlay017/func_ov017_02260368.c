@@ -6,28 +6,31 @@
 #include "game/ov017_shared.h"
 #include "game/picture_data.h"
 #include "game/scene2d.h"
+#include "game/sprite_palette.h"
 
 extern const char data_ov017_022606a0[];
 extern const char data_ov017_022606b8[];
 extern const char data_ov017_022606d0[];
 extern const char data_ov017_022606e8[];
 
-extern void func_02036278(PaletteProxy *proxy);
-extern int func_0201bf60(G2dCellBank **arg0, const char *arg1);
-extern int func_0201befc(AnimationBank **arg0, const char *arg1);
+extern void func_02036278(SpritePaletteLocation *proxy);
+/* Temporary void pointers add stores between loading the banks and using them. */
+extern void *func_0201bf60(G2dCellBank **out, const char *path);
+extern void *func_0201befc(AnimationBank **out, const char *path);
 extern CellAnimation *func_0201bfd4(int arg0);
-extern void *func_0201be98(PictureData **out, const char *name);
-extern void *func_0201be34(PaletteData **out, const char *name);
-extern void func_0201bd54(void *colours, int offset, int engine, PaletteProxy *proxy, int size);
+extern void *func_0201be98(PictureData **out, const char *path);
+extern void *func_0201be34(SpritePalette **out, const char *path);
+extern void func_0201bd54(SpritePalette *palette, int offset, int engine,
+    SpritePaletteLocation *location, int size);
 extern void func_02007320(void *p);
 
 void func_ov017_02260368(AnimationBank **bank, G2dCellBank **cellBank, CellAnimation **animations, int imageOffset,
     int paletteOffset, int engine)
 {
     PictureData *picture;
-    PaletteData *palette;
+    SpritePalette *palette;
     Ov017ImageProxy *image;
-    PaletteProxy *proxy;
+    SpritePaletteLocation *proxy;
     void *file;
     int i;
     Ov017_02260770 *state = &data_ov017_02260770;
@@ -55,8 +58,8 @@ void func_ov017_02260368(AnimationBank **bank, G2dCellBank **cellBank, CellAnima
     func_02007320(file);
     NNS_FndFreeToExpHeap(data_02096f64.unk2c, file);
     file = func_0201be34(&palette, data_ov017_022606e8);
-    palette->unk4 = 1;
-    func_0201bd54(palette, paletteOffset, engine, proxy, palette->unk8);
+    palette->extended = 1;
+    func_0201bd54(palette, paletteOffset, engine, proxy, palette->unk08);
     func_02007320(file);
     NNS_FndFreeToExpHeap(data_02096f64.unk2c, file);
 }

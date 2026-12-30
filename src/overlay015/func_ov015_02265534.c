@@ -2,6 +2,7 @@
 #include "game/main_shared.h"
 #include "game/ov015_shared.h"
 
+/* The shared Sprite lacks shape and size fields. Separate halfword updates change the stores. */
 typedef union {
     struct {
         u32 attr01;
@@ -28,7 +29,7 @@ typedef union {
 extern void func_02007320(void *p);
 extern char *func_ov000_021c2c00(char *text);
 extern void func_ov015_02265784(char *text);
-extern int func_02000b40(void *arg0);
+extern int func_02000b40(TextState *arg0);
 extern void *func_020060f0(int arg0, int arg1);
 
 static inline void Free(void *p) {
@@ -68,7 +69,7 @@ void func_ov015_02265534(void) {
     work->unk64 = timer;
     y = 0xcc - work->unk68_9 * 8;
     x = 0x102 - (work->unk64 & 0x1ff);
-    func_02000b40(work->unk24);
+    func_02000b40(&work->unk24);
     for (i = 0; i < 16; i++) {
         OamAttr *oam = func_020060f0(2, 0x11);
 

@@ -1,12 +1,13 @@
 #include "game/memory_clear.h"
 #include "game/ov000_shared.h"
 #include "game/save.h"
+#include "game/scene2d.h"
 
 extern TextState data_02093df0;
 extern void Text_DrawGlyph(TextState *text, int code, char *tiles, int x, int y, int size);
 
 static inline void *GetSubObjTiles(void) {
-    return (void *)0x6600000;
+    return (void *)SUB_OBJ_TILES;
 }
 
 void func_ov000_021c693c(void) {

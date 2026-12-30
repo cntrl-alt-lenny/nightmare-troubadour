@@ -1,16 +1,12 @@
 #include "game/ov004_shared.h"
 #include "game/save.h"
 
-typedef struct {
-    Script *script;
-} Unk021bccfc;
-
 extern char data_020911a0[];
 extern int data_ov004_021be4e0[];
 
 extern Script *func_0201f130(void *entry);
 
-int func_ov004_021bccfc(Unk021bccfc *self) {
+int func_ov004_021bccfc(Ov004_021bb7d0 *self) {
     int language;
     void *object;
     int i;

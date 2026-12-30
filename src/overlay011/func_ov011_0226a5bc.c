@@ -1,5 +1,6 @@
 #include "game/memory_clear.h"
 #include "game/ov000_object.h"
+#include "game/ov000_shared.h"
 
 typedef struct {
     u8 pad0[0xd0];
@@ -27,7 +28,6 @@ typedef struct {
 } Work;
 
 extern void func_ov000_021bb318(Ov000Object *self, Ov000Texture *texture);
-extern void func_ov000_021bb5d8(Ov000Object *self, int value);
 extern void func_ov000_021bb6cc(Ov000Object *self, u32 value);
 extern void func_ov000_021bb68c(Ov000Object *self, u32 value);
 

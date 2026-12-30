@@ -1,11 +1,6 @@
-typedef struct Node {
-    struct Node *parent;
-    struct Node *child;
-    struct Node *prev;
-    struct Node *next;
-} Node;
+#include "game/ov006_shared.h"
 
-int func_ov006_021bcf20(void *self, Node *node, Node *added, int depth) {
+int func_ov006_021bcf20(void *self, Ov006_021bd748 *node, Ov006_021bd748 *added, int depth) {
     if (depth == 0) {
         if (node->child == 0) {
             node->child = added;

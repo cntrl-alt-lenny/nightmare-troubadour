@@ -1,50 +1,15 @@
+#include "game/ov000_shared.h"
+#include "game/ov015_shared.h"
+
 typedef unsigned char u8;
 typedef unsigned int u32;
-
-typedef struct Ov000Obj Ov000Obj;
-
-typedef struct {
-    u8 pad0[0x494];
-    u32 unk494_0 : 5;
-    u32 unk494_5 : 21;
-    u32 unk494_26 : 5;
-    u32 unk494_31 : 1;
-    u8 unk498;
-} Ov015State;
-
-typedef struct {
-    u8 pad0[0xb70];
-    Ov000Obj *unkB70[0xcb];
-    u32 unkE9C;
-    u8 padEA0[0x1494 - 0xea0];
-    u32 unk1494_0 : 5;
-    u32 unk1494_5 : 21;
-    u32 unk1494_26 : 5;
-    u32 unk1494_31 : 1;
-    u8 unk1498;
-    u8 pad1499[0x14d0 - 0x1499];
-    u32 unk14D0_0 : 8;
-    u32 unk14D0_8 : 8;
-    u32 unk14D0_16 : 8;
-    u32 unk14D0_24 : 1;
-    u32 unk14D0_25 : 7;
-} Ov015Work;
-
-extern Ov015State data_ov015_0226b4a8;
-extern Ov015Work data_ov015_0226a4a8;
-
-extern void func_ov000_021b8c1c(Ov000Obj *obj, u32 value);
-extern void func_ov000_021b8c74(Ov000Obj *obj, int value);
-extern void func_ov000_021b8c80(Ov000Obj *obj, u32 value);
-extern void func_ov000_021b8c98(Ov000Obj *obj, u32 value);
-extern void func_ov000_021b8cec(Ov000Obj *obj);
 
 int func_ov015_0226053c(int index) {
     Ov015Work *work = &data_ov015_0226a4a8;
     int mode = data_ov015_0226b4a8.unk494_0;
     int flags = 0;
     int i;
-    Ov000Obj *obj;
+    Ov000Unk *obj;
 
     if (index == data_ov015_0226b4a8.unk498 && work->unk14D0_24) {
         work->unk14D0_16 = 0;

@@ -1,10 +1,7 @@
 #include "game/script_player.h"
+#include "game/ov005_shared.h"
 
-typedef struct {
-    Script *script;
-} ScriptHolder;
-
-int func_ov005_021beffc(ScriptHolder *holder, int row) {
+int func_ov005_021beffc(Ov005_021c0a94 *holder, int row) {
     void *object = Script_FindObject(holder->script, 5, 0);
 
     ScriptObject_SetValue(object, 3, 0x10);

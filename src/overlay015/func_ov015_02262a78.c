@@ -1,4 +1,5 @@
 #include "game/ov015_shared.h"
+#include "game/ov015_entry.h"
 
 typedef struct {
     u32 x : 9;
@@ -11,6 +12,13 @@ typedef struct {
     u32 unk4_14 : 18;
 } Ov015Placement;
 
+extern int data_ov015_0226a4a4;
+extern Ov015Placement data_ov015_02269824[][16];
+extern void func_ov015_02263ca4(Ov015Entry *entry, int type, int x, int y, int width, int height);
+extern void func_ov015_02264840(Ov015Entry *entry, u32 value);
+extern int func_02013834(void);
+extern int func_020180f8(void);
+/* Extracting this flag from the seven-bit field in main_shared.h adds an instruction. */
 typedef struct {
     u8 pad0[0x494];
     u32 unk494_0 : 4;
@@ -18,13 +26,6 @@ typedef struct {
     u32 unk494_5 : 27;
 } UnkStruct_02019a88;
 
-extern int data_ov015_0226a4a4;
-extern Ov015Placement data_ov015_02269824[][16];
-extern void func_ov015_02263ca4(Ov015Entry *entry, int type, int x, int y, int width, int height);
-extern void func_ov015_02264840(Ov015Entry *entry, u32 value);
-extern void func_ov015_022647f4(Ov015Entry *entry, u32 value);
-extern int func_02013834(void);
-extern int func_020180f8(void);
 extern UnkStruct_02019a88 *func_02019a88(void);
 extern void func_ov015_02262eb4(void);
 

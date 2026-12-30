@@ -2,14 +2,13 @@
 #include "game/ov017_shared.h"
 #include "game/scene2d.h"
 #include "game/ov000_shared.h"
+#include "game/ov000_curve.h"
 
 struct SoundEntry;
 
 extern int func_ov017_0225ed18(void);
-extern int func_ov000_021b6bc8(void *);
 extern void func_ov017_0225fc2c(int flags);
 extern void func_ov017_0225f9b0(int flags, int first, int selected, int keep);
-extern int func_ov000_021b6458(Ov000Button *self);
 
 void func_ov017_0225f71c(int force) {
     Ov017_02260770 *state = &data_ov017_02260770;
@@ -47,12 +46,12 @@ void func_ov017_0225f71c(int force) {
         if (state->unk47b != 0 || scrolled) {
             func_ov017_0225f9b0(0xc, first, state->unk474_1 + 1, 0);
         }
-    } else if (func_ov000_021b6458(&state->unk12c)) {
+    } else if (func_ov000_021b6458(&state->unk118[1])) {
         func_ov017_0225fc2c(2);
         if (state->unk47b != 0) {
             func_ov017_0225f9b0(2, first, state->unk474_1 + 1, 1);
         }
-        state->unk12c.chosen = 0;
+        state->unk118[1].chosen = 0;
         Sound_PlayEffect(0x35, -1, 0, 1);
     }
     if ((state->unk474_1 != state->unk47c_0 && state->unk47b != 0 && row != 0) || force || moved) {

@@ -31,8 +31,8 @@ typedef struct Ov006_021bb7dc {
     int unk48;
     int unk4C;
     int unk50;
-    void *unk54;
-    void *unk58;
+    Ov006_021bd748 *unk54;
+    Ov006_021bd748 *unk58;
     int unk5C;
     int unk60;
     int unk64;
@@ -50,7 +50,7 @@ struct Ov006NodeEntry {
 struct Ov006_021bd748 {
     Ov006_021bd748 *parent;
     Ov006_021bd748 *child;
-    int unk8;
+    Ov006_021bd748 *prev;
     Ov006_021bd748 *next;
     Ov006_021bf234 *unk10;
     short id;
@@ -95,5 +95,9 @@ struct Ov006_021bf234 {
 extern Ov006_021bf234 data_ov006_021bf234[];
 extern Ov006_021bb7dc data_ov006_021c0370;
 extern Ov006_021c03f4 data_ov006_021c03f4;
+extern void *func_ov006_021bcf00(Ov006_021bb7dc *self, int arg);
+extern int func_ov006_021bd00c(Ov006_021bb7dc *self);
+extern int func_ov006_021bcf20(void *self, Ov006_021bd748 *node, Ov006_021bd748 *added, int depth);
+extern Ov006_021bd748 *func_ov006_021bcfac(Ov006_021bb7dc *unusedMenu);
 
 #endif /* GAME_OV006_SHARED_H_ */

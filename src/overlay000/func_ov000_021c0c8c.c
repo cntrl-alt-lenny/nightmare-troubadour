@@ -19,6 +19,7 @@ void func_ov000_021c0c8c(char *string, int waits) {
         if (tiles == 0) {
             tiles = 0x4a0;
         }
+        /* Pointer addition reverses the operands of the tile address calculation. */
         memory = tiles + (int)Layer_GetTiles(8);
         Text_InitArea(text, 28, 6);
         Text_SetWidthModeForLanguage(gSave.language);

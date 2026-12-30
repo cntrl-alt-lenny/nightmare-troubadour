@@ -34,7 +34,7 @@ extern int VEC_Distance(Vec3 *a, Vec3 *b);
 extern void func_ov015_022648d4(int x, int y, int width, int height, Vec3 *out, int noMargin);
 struct MtxFx33;
 extern void func_ov000_021b9c94(struct MtxFx33 *m, int *v);
-extern int func_02019968(void);
+extern u32 func_02019968(void);
 extern int func_020190d8(int id);
 extern void func_ov015_0226433c(int index, int resource, int value, Vec3 *scale, Vec3 *pos, const struct MtxFx33 *rotation);
 extern void func_ov015_022642d8(int index, Vec3 *scale, Vec3 *pos, const struct MtxFx33 *rotation);

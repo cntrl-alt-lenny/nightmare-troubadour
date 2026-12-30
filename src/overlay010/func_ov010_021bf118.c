@@ -1,15 +1,11 @@
 #include <nitro/g2.h>
 #include "game/memory_clear.h"
+#include <nitro/gx_load.h>
+#include "game/scene2d.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-#define REG_BG2CNT (*(volatile u16 *)0x0400000c)
-#define REG_BG3CNT (*(volatile u16 *)0x0400000e)
-#define REG_BG2OFS (*(volatile u32 *)0x04000018)
-#define REG_BG3OFS (*(volatile u32 *)0x0400001c)
-
-extern void GX_LoadBGPltt(void *src, int offset, unsigned int size);
 extern u16 data_02060934[];
 
 int func_ov010_021bf118(void *unused) {

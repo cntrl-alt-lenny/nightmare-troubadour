@@ -1,9 +1,7 @@
 #include "game/ov021_shared.h"
+#include "game/scene2d.h"
 
 typedef volatile unsigned int vu32View;
-
-#define REG_DB_DISPCNT (*(vu32View *)0x4001000)
-#define REG_DB_BG2OFS (*(vu32View *)0x4001018)
 
 static inline u32 GetVisiblePlane(void) {
     return (REG_DB_DISPCNT & 0x1f00) >> 8;

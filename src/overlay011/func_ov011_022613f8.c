@@ -1,22 +1,19 @@
 #include "game/main_shared.h"
 #include "game/ov000_shared.h"
 #include "game/ov011_shared.h"
+#include "game/ov000_curve.h"
 
 struct SoundEntry;
 
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern int func_ov011_02261bb8(void);
-extern void func_ov000_021b6b8c(Ov000_02279324 *bar);
-extern void func_ov000_021b6ba0(Ov000_02279324 *bar);
-extern void func_ov000_021b6b54(Ov000_02279324 *bar);
-extern void func_ov000_021b6b34(Ov000_02279324 *bar);
 extern void func_ov011_0226173c(void);
 extern void func_ov011_022615f0(void);
 extern void func_ov011_02261690(void);
 
 void func_ov011_022613f8(void) {
     Ov011_0226d06c *work = &data_ov011_0226d06c;
-    Ov000_02279324 *bar = &data_ov011_02279324;
+    Ov000Curve *bar = &data_ov011_02279324;
     int total = bar->total;
 
     if (Touch_IsHeld()) {

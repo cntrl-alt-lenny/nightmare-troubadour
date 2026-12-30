@@ -3,7 +3,7 @@
 
 extern u32 func_ov000_021bb6e8(Ov000Object *self);
 extern int func_ov000_021bb594(Ov000Object *self);
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern u32 func_ov000_021bb56c(Ov000Object *self);
 extern void func_ov000_021bb700(int arg0);
 extern void func_ov011_0226a278(Ov011_0226a278 *self);

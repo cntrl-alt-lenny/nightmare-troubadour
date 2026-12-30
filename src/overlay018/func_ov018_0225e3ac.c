@@ -1,11 +1,14 @@
 #include "game/angle_tables.h"
+#include "game/ov000_core.h"
+#include "game/scene2d.h"
+#include "game/sprite_cell.h"
+#include "game/main_shared.h"
+#include "game/ov018_shared.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
-
-#define REG_DB_BG0OFS (*(volatile u32 *)0x04001010)
 
 struct SoundEntry;
 
@@ -14,51 +17,8 @@ typedef struct {
     int y;
 } Vec2;
 
-typedef struct {
-    u8 pad0[0x14];
-} Ov000Button;
-
-typedef struct {
-    char pad0[0xac];
-} Ov000Unk;
-
-typedef struct {
-    char pad0[0x2c];
-    void *unk2c;
-} CellAnimation;
-
-typedef struct {
-    char pad0[0xc0];
-    CellAnimation *unkc0;
-    char padc4[4];
-    CellAnimation *unkc8;
-    CellAnimation *unkcc;
-    char padd0[0x5c];
-    Ov000Button unk12c[5];
-    Ov000Unk unk190;
-    char pad23c[0x80];
-    s32 unk2bc;
-    s32 unk2c0;
-    u32 unk2c4_0 : 9;
-    u32 unk2c4_9 : 2;
-    s32 unk2c4_11 : 10;
-    u32 unk2c4_21 : 4;
-    u32 unk2c4_25 : 4;
-    u32 unk2c4_29 : 3;
-    char pad2c8[8];
-    int unk2d0;
-    int unk2d4;
-} Struct_ov018_022602c0;
-
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-} Unk02094c60;
-
-extern Struct_ov018_022602c0 data_ov018_022602c0;
 extern const u16 data_ov018_02260070[][2];
 extern const u16 data_ov018_02260072[][2];
-extern Unk02094c60 data_02094c60;
 
 extern void func_ov018_0225fe38(void);
 extern int Ov000_IsFadeOver(void);
@@ -66,37 +26,31 @@ extern void Ov000_FadeOut(int white, int frames);
 extern void func_ov018_0225ffa0(void);
 extern void func_ov018_0225feb4(u32 id);
 extern int func_ov018_0225e8cc(void);
-extern void func_ov000_021b64ac(Ov000Button *button);
 extern void Ov000_DrawButton(Ov000Button *button);
 extern void func_ov018_0225ea20(int index, int fast);
-extern char *func_ov000_021b6458(Ov000Button *self);
 extern char *GameText_Get(int id);
 extern void func_ov018_0225fb6c(char *text);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern int func_ov000_021b6420(Ov000Button *item);
 extern void G2d_ApplyCellFrame(CellAnimation *sprite, int frame);
-extern int func_0201c010(int arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
-extern void func_ov000_021b7268(Ov000Unk *obj);
+extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, unsigned short affine, int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode, int mosaic);
 extern void func_ov018_0225f6b0(void);
 extern void NNS_G2dTickCellAnimation(CellAnimation *animation, int step);
-extern void func_ov000_021b643c(Ov000Button *item);
 extern void SpriteList_Send(int);
 extern void SpriteList_Clear(int);
 extern void Ov000_UpdateScreens(void);
 
 static inline void DrawCell(CellAnimation *sprite, int x, int y, int frame)
 {
-    Vec2 pos;
+    int pos[2];
 
-    pos.x = x << 12;
-    pos.y = y << 12;
+    pos[0] = x << 12;
+    pos[1] = y << 12;
     G2d_ApplyCellFrame(sprite, frame);
-    func_0201c010(1, sprite->unk2c, &pos, 0, 0, 0, 0x11, 2, 0, 0, 0, 0);
+    func_0201c010(1, sprite->currentCell, pos, 0, 0, 0, 0x11, 2, 0, 0, 0, 0);
 }
 
 int func_ov018_0225e3ac(void)
 {
-    Struct_ov018_022602c0 *work = &data_ov018_022602c0;
+    Ov018_022602c0 *work = &data_ov018_022602c0;
     int state;
     s32 *timer;
     u32 index;

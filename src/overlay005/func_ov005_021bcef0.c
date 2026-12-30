@@ -1,51 +1,12 @@
+#include "game/scene2d.h"
+#include "game/ov005_shared.h"
+#include "game/main_shared.h"
+#include "game/ov003_shared.h"
+
 typedef unsigned short u16;
 
 typedef struct Script Script;
 struct SoundEntry;
-
-typedef struct {
-    Script *script;
-    char pad4[4];
-    int unk8;
-    int unkc;
-    char pad10[4];
-    char unk14[5][0x20];
-    int unkb4[20];
-    int unk104[20];
-    int unk154[20];
-    int unk1a4;
-    char pad1a8[0x2c];
-    int unk1d4;
-    int unk1d8;
-    char pad1dc[0x10];
-    int unk1ec;
-    int unk1f0;
-    char pad1f4[8];
-    int unk1fc;
-    int unk200;
-    char pad204[4];
-    int unk208;
-} UnkStruct;
-
-typedef struct {
-    int unk0;
-} UnkIndex;
-
-/* The old index is copied as a struct: the original reads it again for the copy. */
-typedef struct {
-    char pad0[0x36c];
-    int unk36c;
-    UnkIndex unk370;
-    UnkIndex unk374;
-    int unk378;
-    char pad37c[8];
-    int unk384;
-} Unk021c0b60;
-
-typedef struct {
-    char pad0[0x24];
-    int unk24;
-} Unk021b7a04;
 
 typedef struct {
     short unk0;
@@ -54,51 +15,25 @@ typedef struct {
     short unk6;
 } Rect;
 
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-    Rect unk14[5];
-    char pad3c[4];
-    int unk40;
-} ScrollBar;
-
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-    u16 unk46;
-} Unk02094c60;
-
-extern Unk02094c60 data_02094c60;
-extern ScrollBar data_ov003_021bb310;
-extern Unk021c0b60 data_ov005_021c0b60;
 extern char *data_ov005_021c0468[];
 extern char data_ov005_021c05e8[];
-extern char data_ov005_021c0b6c[][0x20];
 extern char data_ov005_021c0dec[];
 extern char data_ov005_021c0608[];
-extern Unk021b7a04 data_ov005_021c0ef4;
 
 extern unsigned int Touch_IsHeld(void);
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern void Touch_GetPoint(int *x, int *y);
-extern int func_ov003_021b805c(ScrollBar *bar);
+extern int func_ov003_021b805c(Ov003ScrollBar *bar);
 extern int func_02006498(void);
 extern unsigned int Touch_IsPressed(void);
 extern void *Script_FindObject(Script *script, int type, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern int func_ov005_021bba00(UnkStruct *self);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern int func_ov005_021bfd3c(Unk021b7a04 *self, int value);
-extern int func_ov005_021bbed0(UnkStruct *self, int arg1);
 
-int func_ov005_021bcef0(UnkStruct *self) {
+int func_ov005_021bcef0(Ov005_021c087c *self) {
     int x;
     int y;
-    ScrollBar *bar;
+    Ov003ScrollBar *bar;
     int i;
     int row;
     int index;
@@ -260,11 +195,11 @@ int func_ov005_021bcef0(UnkStruct *self) {
     }
     if (changed) {
         int index = self->unk1ec + self->unk1d4;
-        Unk021c0b60 *list = &data_ov005_021c0b60;
+        Ov005_021bf1e8 *list = &data_ov005_021c0b60;
 
-        if (index != list->unk370.unk0) {
+        if (index != list->unk370.value) {
             list->unk374 = list->unk370;
-            list->unk370.unk0 = index;
+            list->unk370.value = index;
             list->unk384 = 1;
         }
         sprintf(data_ov005_021c0dec, data_ov005_021c0608, &data_ov005_021c0b6c[index][8]);
@@ -342,7 +277,7 @@ int func_ov005_021bcef0(UnkStruct *self) {
             ScriptObject_SetValue(object, 0, flags);
         }
     }
-    if (self->unkc == 3) {
+    if (self->unkC == 3) {
         func_ov005_021bbed0(self, 1);
     }
     return 1;

@@ -1,6 +1,6 @@
 #include "game/ov015_shared.h"
 
-extern int func_02018ba4(void);
+extern unsigned char func_02018ba4(void);
 
 void func_ov015_0225ffd8(void) {
     Ov015Work *work = &data_ov015_0226a4a8;

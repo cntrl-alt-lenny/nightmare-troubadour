@@ -1,33 +1,18 @@
+#include "game/ov015_shared.h"
 #include <nnsys/fnd_heap.h>
 #include "game/background_load.h"
 #include "game/save.h"
-
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
-#define REG_BG0CNT (*(volatile u16 *)0x04000008)
-#define REG_BG1CNT (*(volatile u16 *)0x0400000a)
-#define REG_BG2CNT (*(volatile u16 *)0x0400000c)
-#define REG_BG3CNT (*(volatile u16 *)0x0400000e)
-#define REG_BLDCNT ((volatile u16 *)0x04000050)
-#define REG_MASTER_BRIGHT ((u16 *)0x0400006c)
-#define REG_DISPCNT_SUB (*(volatile u32 *)0x04001000)
-#define REG_BG0CNT_SUB (*(volatile u16 *)0x04001008)
-#define REG_BG1CNT_SUB (*(volatile u16 *)0x0400100a)
-#define REG_BG2CNT_SUB (*(volatile u16 *)0x0400100c)
-#define REG_BG3CNT_SUB (*(volatile u16 *)0x0400100e)
-#define REG_DB_BLDCNT ((volatile u16 *)0x04001050)
-#define REG_DB_MASTER_BRIGHT ((u16 *)0x0400106c)
-
-typedef struct {
-    u32 signature;
-    u32 unk04, unk08;
-    u16 headerSize;
-    u16 blockCount;
-} G3dResFile;
+#include <nitro/gx_load.h>
+#include "game/graphics_file.h"
+#include "game/scene2d.h"
+#include "game/animation_bank.h"
+#include "game/ov000_shared.h"
+#include "game/main_shared.h"
 
 typedef struct {
     u16 sizeUnit;
     u16 ofsName;
-    u8 data[4];
+    u8 data[4]; /* First entry. The dictionary stores sizeUnit bytes per entry. */
 } G3dDictEntryHeader;
 
 typedef struct {
@@ -48,97 +33,15 @@ typedef struct G3dModel G3dModel;
 typedef struct CellAnimation CellAnimation;
 
 typedef struct {
-    char pad0[0x54];
-} RenderObj;
-
-typedef struct {
-    void *unk0;
-    char pad4[8];
-} Unk021b8dec;
-
-typedef struct {
-    void *unk0;
-    void *unk4;
-} Unk021b8f88;
-
-typedef struct {
-    const char *unk0;
-    G3dResFile **unk4;
-    G3dModel **unk8;
-    Unk021b8dec **unkc;
-    RenderObj *unk10;
-    int unk14;
-    int *unk18;
-    u32 unk1c_0 : 1;
-    Unk021b8f88 *unk20;
-} Unk021b8e24;
-
-typedef struct {
-    u8 pad0[0x78];
-    int pictureOffset;
-    int paletteOffset;
-    u8 pad80[0x18];
-    u32 person : 8;
-    u32 expression : 4;
-    u32 layer : 5;
-    u32 priority : 2;
-    u32 order : 5;
-    u32 extendedPalette : 1;
-    u32 talking : 1;
-    u32 blinking : 1;
-    u32 shown : 1;
-    u32 unk98_28 : 4;
-    u32 unk9C;
-} Portrait;
-
-typedef struct {
-    RenderObj unk0[8];
-    G3dModel *unk2a0[8];
-    Unk021b8f88 unk2c0[4];
-    Unk021b8dec *unk2e0[8];
-    G3dResFile *unk300[2];
-    G3dResFile *unk308[2];
-    G3dResFile *unk310[2];
-    int unk318;
-    int unk31c[3];
-    int unk328[3];
-    CellAnimation *unk334[5];
-    CellAnimation *unk348[11];
-    void *unk374[4];
-    void *unk384[4];
-    u8 pad394[0x13c];
-    Portrait unk4d0;
-    u8 pad570[0x654];
-    u32 unkBC4_0 : 8;
-    u32 unkBC4_8 : 8;
-    u32 unkBC4_16 : 1;
-    u32 unkBC4_17 : 8;
-    u32 unkBC4_25 : 7;
-    u8 padbc8[8];
-    int unkbd0;
-} Unk0226ba90;
-
-typedef struct {
-    char pad0[0x2c];
-    void *unk2c;
-} HeapInfo;
-
-typedef struct {
     int unk0[2];
 } ModelIds;
 
-typedef struct {
-    char *unk0[4];
-} FileNames;
-
-extern Unk0226ba90 data_ov015_0226ba90;
-extern HeapInfo data_02096f64;
 extern GraphicsLoadRequest data_ov015_0226ba48;
 extern GraphicsLoadRequest data_ov015_0226ba6c;
 extern const ModelIds data_ov015_0226a120;
 extern const ModelIds data_ov015_0226a130;
-extern const FileNames data_ov015_0226a1a8;
-extern const FileNames data_ov015_0226a1c8;
+extern const SpriteFiles data_ov015_0226a1a8;
+extern const SpriteFiles data_ov015_0226a1c8;
 extern const char data_ov015_0226a34c[];
 extern const char data_ov015_0226a364[];
 extern const char data_ov015_0226a37c[];
@@ -153,16 +56,16 @@ extern const char data_ov015_0226a43c[];
 extern void *func_ov000_021b8ff8(const char *path);
 extern unsigned char func_ov000_021b8f6c(G3dResFile *file);
 extern void *NNS_G3dGetMdlSet(G3dResFile *file);
-extern void func_020373f4(RenderObj *obj, void *model);
-extern void func_ov000_021b9c68(void *dest);
-extern int func_ov000_021b8e24(Unk021b8e24 *arg0);
+extern void func_020373f4(G3dRenderObj *object, G3dModel *model);
 extern void NNS_G3dGlbLightVector(unsigned int a, int x, int y, int z);
 extern void NNS_G3dGlbLightColor(unsigned int a, unsigned int b);
 extern void G3d_SetDefaultPolygonAttributes(int lights, int polygonMode, int cull, int polygonId, int alpha, int miscFlags);
 extern void G3d_SetAllLightMasks(G3dModel *model, int lights);
 extern void Layer_SetSpriteMapping(int layer, int mapping);
 extern void func_0201c2f8(void);
-extern void func_0201bb2c(int *arg0, int *arg1, void *arg2, int arg3, int arg4, int arg5, char **arg6, int arg7, int arg8, void **arg9);
+extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
+    int pictureOffset, int paletteOffset, int engine, const SpriteFiles *files, int extended,
+    int paletteSize, void **loaded);
 extern void *func_02006d98(const char *path, int mode);
 extern void func_02006d70(void *arg0);
 extern void Ov000_ShowPlanes(int screen, int planes);
@@ -170,17 +73,15 @@ extern void func_ov015_022681ec(int arg0, int arg1, int arg2, int arg3, int arg4
 extern void func_ov000_021b7c9c(int screen, int first, int second);
 extern void func_ov000_021b7ce8(int screen, int first, int second);
 extern void Ov000_SetBlendWeights(int screen, int first, int second);
-extern int func_0201b798(void *file);
+extern int func_0201b798(GraphicsFile *file);
 extern void func_02007564(void *arg0, int arg1);
 extern void Palette_MakeGradient(u16 *palette, u16 to, u16 from);
 extern void DC_StoreRange(const void *start, u32 size);
-extern void GX_LoadBGPltt(void *src, int offset, unsigned int size);
 extern void GXS_LoadBGPltt(const void *src, unsigned int offset, unsigned int size);
 extern void func_02007320(void *p);
 extern void func_ov015_02268cfc(void);
 extern void func_ov015_02268328(int force);
 extern void func_ov000_021c1af0(Portrait *portrait);
-extern void Ov000_SetPortraitPosition(Portrait *portrait, int x, int y);
 extern void GXx_SetMasterBrightness_(unsigned short *reg, int brightness);
 extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness);
 extern void GX_DispOn(void);
@@ -196,7 +97,7 @@ static inline G3dModel *GetModel(G3dMdlSet *set, u32 index) {
 }
 
 int func_ov015_02267858(void) {
-    Unk0226ba90 *work = &data_ov015_0226ba90;
+    Ov015_0226ba90 *work = &data_ov015_0226ba90;
     int i;
     G3dResFile *file;
     int count;
@@ -214,13 +115,13 @@ int func_ov015_02267858(void) {
     total = 0;
     {
         ModelIds ids = data_ov015_0226a130;
-        Unk021b8e24 params;
+        Ov000_021b8e24 params;
 
         func_ov000_021b9c68(&params);
         params.unk0 = data_ov015_0226a364;
         params.unk4 = work->unk308;
         params.unk8 = work->unk2a0;
-        params.unkc = &work->unk2e0[total];
+        params.unkC = &work->unk2e0[total];
         params.unk10 = work->unk0;
         params.unk18 = ids.unk0;
         params.unk20 = &work->unk2c0[total];
@@ -228,13 +129,13 @@ int func_ov015_02267858(void) {
     }
     {
         ModelIds ids = data_ov015_0226a120;
-        Unk021b8e24 params;
+        Ov000_021b8e24 params;
 
         func_ov000_021b9c68(&params);
         params.unk0 = data_ov015_0226a37c;
         params.unk4 = work->unk310;
         params.unk8 = work->unk2a0;
-        params.unkc = &work->unk2e0[total];
+        params.unkC = &work->unk2e0[total];
         params.unk10 = work->unk0;
         params.unk18 = ids.unk0;
         params.unk20 = &work->unk2c0[total];
@@ -256,20 +157,20 @@ int func_ov015_02267858(void) {
     }
 
     REG_DISPCNT = (REG_DISPCNT & 0xffcfffef) | 0x200010;
-    REG_DISPCNT_SUB = (REG_DISPCNT_SUB & 0xffcfffef) | 0x200010;
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & 0xffcfffef) | 0x200010;
     Layer_SetSpriteMapping(4, 2);
     Layer_SetSpriteMapping(9, 2);
     {
-        FileNames files = data_ov015_0226a1a8;
+        SpriteFiles files = data_ov015_0226a1a8;
 
         func_0201c2f8();
-        func_0201bb2c(&work->unk31c[0], &work->unk328[0], work->unk334, 0x80, 0, 1, files.unk0, 0, 0x200, work->unk374);
+        func_0201bb2c(&work->unk31c[0], &work->unk328[0], work->unk334, 0x80, 0, 1, &files, 0, 0x200, work->unk374);
     }
     if (gSave.language != 0) {
-        FileNames files = data_ov015_0226a1c8;
+        SpriteFiles files = data_ov015_0226a1c8;
 
         func_0201c2f8();
-        func_0201bb2c(&work->unk31c[2], &work->unk328[2], work->unk348, 0xe800, 0x200, 2, files.unk0, 1, 0x200, work->unk384);
+        func_0201bb2c(&work->unk31c[2], &work->unk328[2], work->unk348, 0xe800, 0x200, 2, &files, 1, 0x200, work->unk384);
     }
 
     REG_BG1CNT = (REG_BG1CNT & 0x43) | 0x208;
@@ -309,21 +210,21 @@ int func_ov015_02267858(void) {
     func_02006d70(data_ov015_0226ba6c.file);
     Ov000_ShowPlanes(0, 0x1f);
 
-    REG_BG0CNT_SUB = (REG_BG0CNT_SUB & 0x43) | 0x2104;
-    REG_BG1CNT_SUB = (REG_BG1CNT_SUB & 0x43) | 0x2004;
-    REG_BG2CNT_SUB = (REG_BG2CNT_SUB & 0x43) | 0x8488;
-    REG_BG3CNT_SUB = (REG_BG3CNT_SUB & 0x43) | 0x4694;
-    REG_BG0CNT_SUB &= ~3;
-    REG_BG1CNT_SUB = (REG_BG1CNT_SUB & ~3) | 1;
-    REG_BG2CNT_SUB = (REG_BG2CNT_SUB & ~3) | 2;
-    REG_BG3CNT_SUB = (REG_BG3CNT_SUB & ~3) | 3;
+    REG_DB_BG0CNT = (REG_DB_BG0CNT & 0x43) | 0x2104;
+    REG_DB_BG1CNT = (REG_DB_BG1CNT & 0x43) | 0x2004;
+    REG_DB_BG2CNT = (REG_DB_BG2CNT & 0x43) | 0x8488;
+    REG_DB_BG3CNT = (REG_DB_BG3CNT & 0x43) | 0x4694;
+    REG_DB_BG0CNT &= ~3;
+    REG_DB_BG1CNT = (REG_DB_BG1CNT & ~3) | 1;
+    REG_DB_BG2CNT = (REG_DB_BG2CNT & ~3) | 2;
+    REG_DB_BG3CNT = (REG_DB_BG3CNT & ~3) | 3;
     func_ov015_022681ec(7, 0, 0x200, 0, 0xff, 0);
     func_ov015_022681ec(8, 0, 0x400, 0, 0xff, 0);
     func_ov000_021b7c9c(1, 4, 8);
     func_ov000_021b7ce8(1, 8, 0x24);
     Ov000_SetBlendWeights(1, 0, 0x10);
-    REG_BG2CNT_SUB = (REG_BG2CNT_SUB & ~3) | 3;
-    REG_BG3CNT_SUB = (REG_BG3CNT_SUB & ~3) | 2;
+    REG_DB_BG2CNT = (REG_DB_BG2CNT & ~3) | 3;
+    REG_DB_BG3CNT = (REG_DB_BG3CNT & ~3) | 2;
 
     func_0201bafc(&data_ov015_0226ba48);
     if (gSave.language == 0) {
@@ -403,9 +304,9 @@ int func_ov015_02267858(void) {
     work->unkbd0 = -16;
     GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, work->unkbd0);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, work->unkbd0);
-    G2x_SetPlaneBrightness(REG_BLDCNT, 0x3f, 0);
-    G2x_SetPlaneBrightness(REG_DB_BLDCNT, 0x3f, 0);
-    REG_DISPCNT_SUB |= 0x10000;
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, 0);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, 0);
+    REG_DB_DISPCNT |= 0x10000;
     GX_DispOn();
     return 1;
 }

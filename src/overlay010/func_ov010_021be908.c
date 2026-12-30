@@ -1,3 +1,6 @@
+#include "game/ov010_shared.h"
+#include "game/main_shared.h"
+
 typedef struct Script Script;
 
 typedef struct {
@@ -15,29 +18,19 @@ typedef struct {
     unsigned short unk16;
 } Unk_0206c0e0;
 
-typedef struct {
-    Script *script;
-    char pad4[8];
-    int card;
-    int shownModel;
-    int timer;
-    int isSecondView;
-    int viewChanged;
-} ModelView;
-
 extern void *Script_FindObject(Script *script, int type, int index);
-extern Unk_0206c0e0 *func_ov010_021be8b8(void *unused, int cardId);
 extern void ScriptObject_SetValue(void *object, int index, int value);
 extern int Script_GetSharedValue(int index);
 
-int func_ov010_021be908(ModelView *view) {
+int func_ov010_021be908(Ov010_021bea8c *view) {
     void *object;
     Unk_0206c0e0 *monster;
     int flags;
     int id;
 
     object = Script_FindObject(view->script, 3, 2);
-    monster = func_ov010_021be8b8(view, view->card);
+    /* The two views use the six signed coordinates at 0x06..0x11 in Main_0206c0e0. */
+    monster = (Unk_0206c0e0 *)func_ov010_021be8b8(view, view->card);
     if (monster && view->timer >= 15) {
         ScriptObject_SetValue(object, 15, monster->unk2);
         ScriptObject_SetValue(object, 16, monster->unk4);
@@ -71,6 +64,6 @@ int func_ov010_021be908(ModelView *view) {
         view->timer = 0;
     }
     object = Script_FindObject(view->script, 3, 3);
-    ScriptObject_SetValue(object, 0,!monster && view->card ? 1 : 0);
+    ScriptObject_SetValue(object, 0, !monster && view->card ? 1 : 0);
     return 1;
 }

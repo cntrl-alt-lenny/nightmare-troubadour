@@ -1,48 +1,20 @@
+#include "game/ov000_curve.h"
+#include "game/scene2d.h"
+#include "game/ov022_shared.h"
+
 typedef unsigned short u16;
 
 struct SoundEntry;
 
-typedef struct {
-    char pad0[0x4c];
-    int unk4c;
-    int unk50;
-    char pad54[0x1130];
-    int unk1184;
-    int unk1188;
-    int unk118c;
-    int unk1190;
-    int unk1194;
-    char pad1198[0x18];
-    char unk11b0[4];
-} UnkOv022_02267e44;
-
-typedef struct {
-    char pad0[0x190];
-    int unk190;
-} UnkOv022_02268e44;
-
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-    u16 unk46;
-} Unk02094c60;
-
-extern UnkOv022_02267e44 data_ov022_02267e44;
-extern UnkOv022_02268e44 data_ov022_02268e44;
-extern Unk02094c60 data_02094c60;
-
-extern void func_ov000_021b671c(void *);
-extern int func_ov000_021b6bc8(void *);
 extern unsigned int Touch_IsHeld(void);
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern void Touch_GetStartPoint(int *x, int *y);
 extern void Touch_GetPoint(int *x, int *y);
 extern void func_ov022_02264274(void);
 extern int func_ov022_02264c3c(void);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 void func_ov022_02263e9c(void) {
-    UnkOv022_02267e44 *scene = &data_ov022_02267e44;
+    Ov022_02267e44 *scene = &data_ov022_02267e44;
     int x;
     int y;
     int startX;
@@ -53,8 +25,8 @@ void func_ov022_02263e9c(void) {
     if (scene->unk4c != 0) {
         return;
     }
-    func_ov000_021b671c(scene->unk11b0);
-    scene->unk1184 = func_ov000_021b6bc8(scene->unk11b0);
+    func_ov000_021b671c(&scene->unk11b0);
+    scene->unk1184 = func_ov000_021b6bc8(&scene->unk11b0);
 
     if (Touch_IsHeld() || func_02006590()) {
         Touch_GetStartPoint(&startX, &startY);

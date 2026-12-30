@@ -7,6 +7,8 @@
 #include "game/main_shared.h"
 #include "game/ov000_core.h"
 #include "game/scene2d.h"
+#include "game/ov000_curve.h"
+#include "game/sprite_palette.h"
 
 typedef struct Ov017ImageProxy {
     int unk0[9];
@@ -14,19 +16,36 @@ typedef struct Ov017ImageProxy {
 
 typedef struct Ov017_02260770Part25C {
     char *unk0;
-    u8 unk4;
+    u32 unk4 : 8;
+    u32 unk4_8 : 1;
+    u32 unk4_9 : 23;
 } Ov017_02260770Part25C;            /* 0x8 bytes */
 
 /* data_ov017_02260770 */
 typedef struct Ov017_02260770 {
     Ov017ImageProxy unk0[2];
-    PaletteProxy unk48[2];
-    u8 pad70[0xbc];
+    SpritePaletteLocation unk48[2];
+    struct AnimationBank *unk70[2];
+    CellBank *unk78[2];
+    CellAnimation *unk80[5], *unk94[5];
+    struct AnimationBank *unka8[2];
+    CellBank *unkb0[2];
     union {
-        Ov000Button unk12c;
-        u32 unk12C;
+        struct {
+            CellAnimation *unkb8[10], *unke0[10];
+            void *unk108[2];
+        };
+        struct {
+            u8 padB8[4];
+            CellAnimation *unkbc[2][10];
+        };
     };
-    u8 pad140[0x11c];
+    void *unk110[2];
+    Ov000Button unk118[5];
+    CellAnimation *unk17c[6];
+    u8 pad194[0x78];
+    Ov000Curve unk20c;
+    u8 pad220[0x3c];
     Ov017_02260770Part25C unk25c[0x28];
     u8 pad39C[4];
     TextState unk3a0;
@@ -43,7 +62,8 @@ typedef struct Ov017_02260770 {
     u32 unk47c_0 : 8;
     u32 unk47c_8 : 8;
     u32 unk47c_16 : 1;
-    u32 unk47c_17 : 15;
+    u32 unk47c_17 : 8;
+    u32 unk47c_25 : 7;
     u8 unk480;
 } Ov017_02260770;                   /* 0x484 bytes */
 

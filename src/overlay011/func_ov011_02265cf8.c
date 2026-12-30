@@ -1,57 +1,11 @@
 #include "game/ov011_work.h"
+#include "game/ov000_object.h"
+#include "game/ov000_core.h"
+#include "game/ov000_shared.h"
+#include "game/ov011_shared.h"
 
 typedef struct AnimationBank AnimationBank;
-typedef struct CellBank CellBank;
 typedef struct CellAnimation CellAnimation;
-
-typedef struct {
-    AnimationBank *unk0;
-    CellBank *unk4;
-    CellAnimation **unk8;
-    int unkC;
-    int unk10;
-    u8 pad14[4];
-} Object;
-
-typedef struct {
-    int unk0;
-    Ov000Object unk4;
-    int unke0;
-} Entry;
-
-typedef struct {
-    u32 unk0_0 : 3;
-    u32 unk0_3 : 4;
-    u32 unk0_7 : 9;
-    u32 unk0_16 : 9;
-    u32 unk0_25 : 7;
-    u8 pad4[2];
-    u8 unk6;
-    u8 unk7;
-    u8 unk8;
-    u8 pad9[0xb];
-} Work;
-
-typedef struct {
-    Ov000Object unk0;
-    u8 paddc[0x2c];
-    Ov000Object unk108[4];
-    Ov000Object unk478[10];
-    Ov000Object unkd10[4];
-    Ov000Object unk1080[2];
-    Ov000Object unk1238[7];
-    Ov000Object unk183c;
-    Work unk1918[4];
-    Object unk1968;
-    Ov000Texture *unk1980;
-    Entry unk1984[3];
-    int unk1c30;
-} Ov011_02279a78;
-
-typedef struct {
-    u8 pad0[0xc30];
-    int unkc30;
-} UnkStruct_0227aa78;
 
 typedef struct {
     int x;
@@ -75,9 +29,7 @@ typedef struct {
 extern const Positions data_ov011_0226bf64;
 extern const Positions data_ov011_0226bf54;
 extern const Positions data_ov011_0226bf44;
-extern UnkStruct_0227aa78 data_ov011_0227aa78;
 extern Ov000Object data_ov011_0227aaf8[2];
-extern Ov011_02279a78 data_ov011_02279a78;
 extern const Point data_ov011_0226bbb0[4];
 extern const Point data_ov011_0226bb90[4];
 extern const Point data_ov011_0226bba0[4];
@@ -91,21 +43,14 @@ extern void func_ov000_021bb318(Ov000Object *obj, Ov000Texture *texture);
 extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int height);
 extern void func_ov000_021bb5c0(Ov000Object *obj, int x, int y);
 extern void func_ov000_021bb654(Ov000Object *self, int x, int y);
-extern void func_ov000_021bb5d8(Ov000Object *obj, int z);
-extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
 extern void func_ov000_021bb6cc(Ov000Object *self, u32 value);
 extern int func_ov011_0225f2c4(Ov000Object *model, int arg1, int index, int arg3);
-extern void func_ov000_021b6678(Work *work, int x, int y, int width, int height);
-extern void func_ov000_021b6664(Work *work, int (*callback)(Work *work));
-extern void func_ov000_021b666c(Work *work, int arg1, int arg2);
-extern void func_ov000_021baf94(Object *obj);
-extern void func_ov000_021bb00c(Object *obj, const char *arg1, const char *arg2);
-extern void func_ov000_021bafcc(Object *obj, int index, int active);
+extern void func_ov000_021baf94(Ov000_021bafcc *obj);
+extern void func_ov000_021bb00c(Ov000_021bafcc *obj, const char *arg1, const char *arg2);
 extern void *func_02006d98(const char *path, int mode);
-extern Ov000Texture *func_ov000_021b9650(int unk0, void *file);
 extern int func_ov000_021b91b4(Ov000Texture *texture);
-extern void func_ov000_021bb174(Entry *entry, Ov000Texture *texture, Object *obj, int index);
-extern int func_ov011_02266150(Work *work);
+extern void func_ov000_021bb174(Ov000_021bb0d0 *entry, Ov000Texture *texture, Ov000_021bafcc *obj, int index);
+extern int func_ov011_02266150(Ov000Button *work);
 
 void func_ov011_02265cf8(void) {
     Positions sizes = data_ov011_0226bf64;
@@ -186,9 +131,9 @@ void func_ov011_02265cf8(void) {
         func_ov000_021bb654(obj, 0xe4000, 0xa4000);
     }
     {
-        Object *cells;
+        Ov000_021bafcc *cells;
         u32 k;
-        Work *work;
+        Ov000Button *work;
         const Point *areas = data_ov011_0226bbb0;
         const Point *points = data_ov011_0226c2e4.unkd40 == 0 ? data_ov011_0226bb90 : data_ov011_0226bba0;
 
@@ -197,7 +142,7 @@ void func_ov011_02265cf8(void) {
             func_ov000_021b6678(work, points[k].x, points[k].y, areas[k].x, areas[k].y);
             func_ov000_021b6664(work, func_ov011_02266150);
             func_ov000_021b666c(work, data_ov011_0226bb88[k].unk0, data_ov011_0226bb88[k].unk1);
-            work->unk8 = k;
+            work->id = k;
         }
 
         cells = &data->unk1968;
@@ -212,7 +157,7 @@ void func_ov011_02265cf8(void) {
         }
         {
             Ov000Texture *texture = func_ov000_021b9650(0, func_02006d98(data_ov011_0226bfac, 4));
-            Entry *entry;
+            Ov000_021bb0d0 *entry;
             u32 i;
 
             func_ov000_021b91b4(texture);

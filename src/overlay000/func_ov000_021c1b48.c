@@ -1,5 +1,6 @@
 typedef unsigned int u32;
 
+/* The shared bitfields change the instructions that access the packed word. */
 typedef struct {
     int unk0_0 : 4;
     int unk0_4 : 4;

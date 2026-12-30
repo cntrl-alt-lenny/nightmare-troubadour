@@ -1,7 +1,7 @@
+#include "game/scene2d.h"
+
 typedef unsigned int u32;
 
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
 #define WINDOWS_MASK 0xe000
 
 void func_ov000_021b7f04(int screen, int mode) {

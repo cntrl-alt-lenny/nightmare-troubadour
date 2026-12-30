@@ -1,7 +1,6 @@
 #include "game/ov011_shared.h"
+#include "game/ov000_core.h"
 
-extern int func_ov000_021b6458(Ov000Button *self);
-extern void func_ov000_021b643c(Ov000Button *item);
 extern int func_ov000_021bc9f4(int arg0);
 
 int func_ov011_0226afc0(void) {
@@ -11,8 +10,8 @@ int func_ov011_0226afc0(void) {
     for (i = 0; i < 5; i++) {
         Ov000Button *item = &ptr->unk648[i];
 
-        if (func_ov000_021b6458((Ov000Button *)item)) {
-            func_ov000_021b643c((Ov000Button *)item);
+        if (func_ov000_021b6458(item)) {
+            func_ov000_021b643c(item);
             ptr->unkbfc_0 = item->id;
             if (i == 0 && func_ov000_021bc9f4(1) + func_ov000_021bc9f4(2) == 0) {
                 Sound_PlayEffect(0x46, -1, 0, 1);

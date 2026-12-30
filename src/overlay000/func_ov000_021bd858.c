@@ -1,7 +1,7 @@
 #include "game/ov000_shared.h"
 
 extern u32 Card_GetId(int index);
-extern int func_020275d8(int id);
+extern u8 func_020275d8(int id);
 
 void func_ov000_021bd858(void) {
     int i;

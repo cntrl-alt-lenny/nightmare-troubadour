@@ -1,18 +1,7 @@
 #include "game/memory_clear.h"
+#include <nitro/g2.h>
+#include "game/ov016_shared.h"
 
-typedef struct {
-    char pad0[0x754];
-    int unk754;
-    char pad758[0x138];
-    signed int unk890_0 : 24;
-    signed int unk890_24 : 4;
-    signed int unk890_28 : 4;
-    char pad894;
-    unsigned char unk895;
-} Ov016Work;
-
-extern Ov016Work data_ov016_02269080;
-extern void *G2_GetBG2ScrPtr(void);
 extern void func_ov000_021b86fc(int arg0);
 extern void func_ov000_021b86dc(int arg0);
 

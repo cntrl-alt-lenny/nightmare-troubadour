@@ -8,21 +8,10 @@
 
 typedef struct Ov004_021bb7d0 {
     Script *script;
-    int unk4;
-    int unk8;
-    u8 padC[8];
-    int unk14;
-    int unk18;
-    int unk1C;
-    u8 pad20[8];
-    int unk28;
-    int unk2C;
-    u8 pad30[4];
-    int unk34;
-    u8 pad38[0x24];
-    int unk5C;
-    int unk60;
-    int unk64;
+    int unk4, unk8, unkC, unk10, unk14, unk18, unk1C;
+    int unk20, unk24, unk28, unk2C, unk30, unk34;
+    int unk38[8];
+    int unk58, unk5C, unk60, unk64;
 } Ov004_021bb7d0;                   /* 0x68 bytes */
 
 /* data_ov004_021bedd4 */
@@ -78,5 +67,11 @@ extern Ov004_021be8c0 data_ov004_021be8c0[][5];
 extern Ov004_021bed30 data_ov004_021bed30;
 extern Ov004_021bd310 data_ov004_021beda4;
 extern Ov004_021bedd4 data_ov004_021bedd4;
+extern int func_ov004_021bccfc(Ov004_021bb7d0 *self);
+extern int func_ov004_021bb840(Ov004_021bb7d0 *self);
+extern int func_ov004_021bba14(Ov004_021bb7d0 *self);
+extern int func_ov004_021bc36c(Ov004_021bb7d0 *self);
+extern int func_ov004_021bc80c(Ov004_021bb7d0 *self);
+extern int func_ov004_021bdb38(Ov004_021bedd4 *self, int value);
 
 #endif /* GAME_OV004_SHARED_H_ */

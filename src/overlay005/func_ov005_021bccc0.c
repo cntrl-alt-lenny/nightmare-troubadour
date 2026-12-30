@@ -3,19 +3,6 @@
 typedef short s16;
 
 typedef struct {
-    Script *unk0;
-    char pad4[0x10];
-    char unk14[0xa0];
-    int unkb4[62];
-    int unk1ac;
-    char pad1b0[0x2c];
-    int unk1dc;
-    int unk1e0;
-    char pad1e4[0x10];
-    u32 unk1f4;
-} UnkStruct;
-
-typedef struct {
     s16 unk0;
     s16 unk2;
 } UnkPos;
@@ -25,10 +12,8 @@ extern UnkPos data_ov005_021c0418[];
 extern char *data_ov005_021c0468[];
 extern char data_ov005_021c05e8[];
 extern int sprintf(char *dst, const char *fmt, ...);
-extern int func_ov005_021bbba8(Ov005_021bbba8 *self);
-extern int func_ov005_021bba00(UnkStruct *self);
 
-int func_ov005_021bccc0(UnkStruct *self) {
+int func_ov005_021bccc0(Ov005_021c087c *self) {
     int i;
     int value;
     void *object;
@@ -42,16 +27,16 @@ int func_ov005_021bccc0(UnkStruct *self) {
             break;
         }
     }
-    ScriptObject_SetValue(Script_FindObject(self->unk0, 4, 1), 0, 0);
+    ScriptObject_SetValue(Script_FindObject(self->script, 4, 1), 0, 0);
     for (i = 0; i < 5; i++) {
-        ScriptObject_SetValue(Script_FindObject(self->unk0, 5, i), 0, 0);
+        ScriptObject_SetValue(Script_FindObject(self->script, 5, i), 0, 0);
     }
     for (i = 0; i < 10; i++) {
         value = 0;
         if (self->unk1f4 & (1 << i)) {
             value = 0xb1;
         }
-        object = Script_FindObject(self->unk0, 5, i + 5);
+        object = Script_FindObject(self->script, 5, i + 5);
         ScriptObject_SetValue(object, 2, 0);
         ScriptObject_SetValue(object, 3, data_ov005_021c0418[i].unk0 + 0x10);
         ScriptObject_SetValue(object, 4, data_ov005_021c0418[i].unk2 + 0x20);
@@ -60,8 +45,8 @@ int func_ov005_021bccc0(UnkStruct *self) {
         ScriptObject_SetValue(object, 14, i);
         ScriptObject_SetValue(object, 0, value);
     }
-    sprintf(self->unk14, data_ov005_021c05e8, data_ov005_021c0468[self->unkb4[self->unk1ac]]);
-    func_ov005_021bbba8((Ov005_021bbba8 *)self);
+    sprintf(self->unk14[0], data_ov005_021c05e8, data_ov005_021c0468[self->unkb4[self->unk1ac]]);
+    func_ov005_021bbba8((Ov005_021c087c *)self);
     func_ov005_021bba00(self);
     return 1;
 }

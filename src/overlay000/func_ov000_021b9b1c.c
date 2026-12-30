@@ -1,33 +1,14 @@
 #include "game/memory_clear.h"
+#include "game/graphics_file.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
 typedef struct {
-    char pad0[0xc];
-    u16 unkc;
-    u16 unke;
-} GraphicsFile;
-
-typedef struct {
     u32 tag;
     int size;
 } Block;
-
-typedef struct {
-    Block header;
-    u8 unk8, unk9, unka;
-    char padb[5];
-    int unk10;
-    u8 unk14[];
-} ImageBlock;
-
-typedef struct {
-    Block header;
-    int unk8;
-    u8 unkc[];
-} PaletteBlock;
 
 typedef struct {
     char pad0[0xc];
@@ -48,8 +29,8 @@ typedef struct {
 
 int func_ov000_021b9b1c(GraphicsFile *file, Texture *texture, ImageBlock **image, PaletteBlock **palette)
 {
-    int offset = file->unkc;
-    int count = file->unke;
+    int offset = file->headerSize;
+    int count = file->count;
     int total = 0;
     Block *block;
     int i;
@@ -60,8 +41,8 @@ int func_ov000_021b9b1c(GraphicsFile *file, Texture *texture, ImageBlock **image
         switch (block->tag) {
         case 0x544c4150: {
             PaletteBlock *pal = (PaletteBlock *)block;
-            int colors = pal->unk8;
-            u8 *data = pal->unkc;
+            int colors = pal->count;
+            u8 *data = (u8 *)pal->colours;
 
             *palette = pal;
             texture->unk30 = (colors * 2 + 7) >> 3;
@@ -71,13 +52,13 @@ int func_ov000_021b9b1c(GraphicsFile *file, Texture *texture, ImageBlock **image
         }
         case 0x45474d49: {
             ImageBlock *img = (ImageBlock *)block;
-            int size = img->unk10;
-            u8 *data = img->unk14;
+            int size = img->size;
+            u8 *data = (u8 *)img->data;
 
             *image = img;
-            if (img->unk8 == 5) {
-                int width = 1 << (img->unk9 + 3);
-                int height = 1 << (img->unka + 3);
+            if (img->format == 5) {
+                int width = 1 << (img->width + 3);
+                int height = 1 << (img->height + 3);
                 size = width * height / 4;
                 texture->unk24 = data - (u8 *)texture;
                 texture->unk28 = data + ((size + 3) & ~3) - (u8 *)texture;

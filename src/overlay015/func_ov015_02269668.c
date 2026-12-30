@@ -1,5 +1,6 @@
 #include "game/main_shared.h"
 #include "game/scene2d.h"
+#include "game/sprite_cell.h"
 
 typedef struct {
     u32 unk0_0 : 3;
@@ -14,16 +15,16 @@ typedef struct {
 
 extern CellAnimation *data_ov015_0226bdc4[];
 extern void G2d_ApplyCellFrame(CellAnimation *sprite, int frame);
-extern int func_0201c010(int arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, unsigned short affine, int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode, int mosaic);
 
 int func_ov015_02269668(Button *button) {
-    Main_0201c010 position;
+    int position[2];
     CellAnimation *sprite = data_ov015_0226bdc4[button->unk6];
     u16 frame = button->unk7;
     int pressed = 0;
 
-    position.x = button->x << 12;
-    position.y = button->y << 12;
+    position[0] = button->x << 12;
+    position[1] = button->y << 12;
     if (button->unk0_3 == 1) {
         pressed = 1;
         if (frame == 5) {
@@ -38,8 +39,8 @@ int func_ov015_02269668(Button *button) {
         sprite->control.active = 0;
     }
     if (pressed) {
-        position.y += 0x1000;
+        position[1] += 0x1000;
     }
-    func_0201c010((int)1, sprite->cell, &position, 0, 0, 0, 0, 0, 0x80, 0, 0, 0);
+    func_0201c010(1, sprite->currentCell, position, 0, 0, 0, 0, 0, 0x80, 0, 0, 0);
     return 0;
 }

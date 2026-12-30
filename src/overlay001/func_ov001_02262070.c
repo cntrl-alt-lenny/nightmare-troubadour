@@ -1,8 +1,8 @@
 #include "game/ov000_object.h"
 #include "game/ov001_shared.h"
+#include "game/ov000_shared.h"
 
 /* The definition is a bare forwarder; its callers pass an object and a value. */
-extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
 
 void func_ov001_02262070(void) {
     Ov001_022631e8 *work = &data_ov001_022631e8;

@@ -17,7 +17,7 @@ typedef struct {
 } Ov015Light;
 
 extern const ColorTable data_ov015_02269ce8;
-extern int func_02018ba4(void);
+extern unsigned char func_02018ba4(void);
 extern void NNS_G3dGlbLightColor(unsigned int a, unsigned int b);
 extern void G3d_SetDefaultPolygonAttributes(int lights, int polygonMode, int cull, int polygonId, int alpha, int miscFlags);
 

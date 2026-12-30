@@ -7,49 +7,28 @@
 #include "game/model_resources.h"
 #include "game/main_shared.h"
 #include "game/scene2d.h"
+#include "game/ov000_curve.h"
+#include "game/deck_cards.h"
+#include "game/named_deck.h"
 
 typedef struct Ov022_02267e44Part9C {
     u32 unk0;
-    char unk4;
-    u8 pad5[1];
-    char unk6[0x11];
-    char unk17;
-    u8 pad18[0x10];
+    struct { char unk0, unk1; } languages;
+    struct { char unk0[0x11], unk11[0x11]; } names;
 } Ov022_02267e44Part9C;             /* 0x28 bytes */
-
-typedef struct Ov022_02267e44Part1DC {
-    u8 pad0[0xc];
-    int unkc_0 : 26;
-    int unkc_26 : 4;
-} Ov022_02267e44Part1DC;            /* 0x10 bytes */
-
-typedef struct Ov022_02267e44Part208 {
-    u8 unk0;
-    char unk1[0x17];
-    Main_02094d80 unk18;
-} Ov022_02267e44Part208;            /* 0x100 bytes */
 
 typedef struct Ov022TradeCard {
     int id;
 } Ov022TradeCard;                   /* 0x4 bytes */
 
-typedef struct Ov022_02267e44Part2AA8 {
-    int unk0;
-    int unk4;
-} Ov022_02267e44Part2AA8;           /* 0x8 bytes */
-
 typedef struct Ov022_02267e44Part2B40 {
-    char unk0[0x10c];
-} Ov022_02267e44Part2B40;           /* 0x10c bytes */
-
-typedef struct Ov022_02267e44Part2B40_ {
     int unk0;
     int unk4;
-    u8 pad8[8];
-    CellAnimation *unk10[8];
-    u8 pad30[0x60];
+    struct AnimationBank *unk8;
+    CellBank *unkc;
+    CellAnimation *unk10[32];
     void *unk90, *unk94;
-} Ov022_02267e44Part2B40_;          /* 0x98 bytes */
+} Ov022_02267e44Part2B40;          /* 0x98 bytes */
 
 /* data_ov022_02267e44 */
 typedef struct Ov022_02267e44 {
@@ -64,11 +43,11 @@ typedef struct Ov022_02267e44 {
     int unk58;
     int unk5c;
     int unk60;
-    u8 pad64[4];
+    int unk64;
     int unk68;
     int unk6c;
     int unk70;
-    u8 pad74[4];
+    int unk74;
     int unk78;
     int unk7c;
     int unk80;
@@ -79,19 +58,24 @@ typedef struct Ov022_02267e44 {
     int unk94;
     int unk98;
     Ov022_02267e44Part9C unk9c[4];
-    u8 pad13C[0xa0];
-    Ov022_02267e44Part1DC unk1dc;
-    u8 pad1EC[4];
+    Ov022_02267e44Part9C unk13c[4];
+    Ov000Curve unk1dc;
     int unk1f0;
     int unk1f4;
     int unk1f8;
     int unk1fc;
     int unk200;
     int unk204;
-    Ov022_02267e44Part208 unk208[0xf];
+    NamedDeck unk208[0xf];
     int unk1108;
     int unk110c[0x1e];
-    u8 pad1184[0x40];
+    int unk1184;
+    int unk1188;
+    int unk118c;
+    int unk1190;
+    int unk1194;
+    int unk1198[6];
+    Ov000Curve unk11b0;
     int unk11c4[2];
     union {
         int unk11cc[0x10];
@@ -104,8 +88,15 @@ typedef struct Ov022_02267e44 {
     int unk1214[2];
     int unk121c;
     union {
+        struct { int unk1220, unk1224; };
         struct {
-            u8 pad1220[0x548];
+            u8 pad1220_3[8];
+            u16 rows1228[4][0xe0];
+            u16 rows1928[2][0xe0];
+        };
+        struct {
+            u8 pad1220[0x388];
+            u16 unk15a8[0xe0];
             u16 map1768[7][32];
             u8 pad1928[0x700];
             u16 map2028[18][32];
@@ -122,14 +113,13 @@ typedef struct Ov022_02267e44 {
         u16 unk24a8[0xa][0x80];
         struct {
             u8 pad24A8_1[0x600];
-            Ov022_02267e44Part2AA8 unk2aa8;
-            u8 pad2AB0_1[0x90];
-            Ov022_02267e44Part2B40 unk2b40;
+            Ov022_02267e44Part2B40 unk2aa8;
+            u8 pad2B40[0x10c];
             Ov022_0225f320 unk2c4c;
         };
         struct {
             u8 pad24A8_2[0x698];
-            Ov022_02267e44Part2B40_ unk2B40;
+            Ov022_02267e44Part2B40 unk2B40;
             u8 pad2bd8[0x10];
             Ov022_0225f320 unk2be8;
         };
@@ -140,7 +130,9 @@ typedef struct Ov022_02267e44 {
 typedef struct Ov022_02268e44 {
     u8 pad0[0x108];
     int unk108;
-    u8 pad10C[0x80];
+    u8 pad10C[0x78];
+    int unk184;
+    int unk188;
     int unk18c;
     int unk190;
     u8 pad194[0x74];
@@ -155,10 +147,16 @@ typedef struct Ov022_02268e44 {
 
 extern Ov022_02267e44 data_ov022_02267e44;
 extern Ov022_02268e44 data_ov022_02268e44;
-extern Ov022_02267e44Part2AA8 data_ov022_0226a8ec;
+extern Ov022_02267e44Part2B40 data_ov022_0226a8ec;
 extern Allocator data_ov022_0226aa1c;
 extern Ov022_0225f320 data_ov022_0226aa2c;
 extern Ov022_0225f320 data_ov022_0226aa90;
 extern G3dRenderObj data_ov022_0226aaa0; /* unk10 of data_ov022_0226aa90 */
+
+extern void func_ov022_0225f370(Ov022_02267e44Part2B40 *arg0, int engine, int x, int y, int arg4, int arg5);
+extern void func_ov022_0225f3e4(Ov022_02267e44Part2B40 *arg0, int engine, int x, int y, int arg4, int frame);
+extern void func_ov022_0225f470(Ov022_02267e44Part2B40 *arg0, const char *path, int engine, int arg3, int arg4);
+extern void func_ov022_0225f554(Ov022_02267e44Part2B40 *arg0);
+extern int func_ov022_02261044(int index, Ov022_02267e44Part9C *row);
 
 #endif /* GAME_OV022_SHARED_H_ */

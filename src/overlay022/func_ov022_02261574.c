@@ -1,11 +1,7 @@
 #include <runtime/string.h>
 #include "game/ov022_shared.h"
 #include "game/shared_scene.h"
-
-typedef struct {
-    char pad0[0xf4];
-    u16 unkf4;
-} Unk_020974a8;
+#include "game/main_shared.h"
 
 typedef struct {
     int unk0;
@@ -15,7 +11,7 @@ typedef struct {
 
 struct SoundEntry;
 
-extern Unk_020974a8 data_020974a8;
+extern Main_020974a8 data_020974a8;
 extern char data_02094d0a[];
 extern char data_02094d22[];
 

@@ -1,11 +1,9 @@
 #include "game/memory_clear.h"
+#include <nitro/g2.h>
+#include "game/scene2d.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0x34];
-} TextState;
 
 typedef struct {
     char pad0[0x18];
@@ -14,9 +12,6 @@ typedef struct {
     int unk54;
 } UnkStruct;
 
-#define REG_BG3OFS (*(volatile u32 *)0x0400001c)
-
-extern char *G2_GetBG3CharPtr(void);
 extern u16 *G2_GetBG3ScrPtr(void);
 extern void Text_InitArea(TextState *text, int width, int height);
 extern void Text_SetSpacing(TextState *text, int advance, int lineHeight);
@@ -28,7 +23,7 @@ extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette)
 int func_ov006_021be79c(UnkStruct *self) {
     char *tiles;
 
-    MI_CpuClearFast(tiles = G2_GetBG3CharPtr() + 0xa0, 0x4100);
+    MI_CpuClearFast(tiles = (char *)G2_GetBG3CharPtr() + 0xa0, 0x4100);
     REG_BG3OFS = 0x18801f4;
     Text_InitArea(&self->unk18, 0x1d, 9);
     Text_SetSpacing(&self->unk18, 0, 0xc);

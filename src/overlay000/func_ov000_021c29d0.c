@@ -1,38 +1,11 @@
+#include "game/ov000_story.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 
 typedef struct CellAnimation CellAnimation;
 typedef struct SpritePalette SpritePalette;
 
-typedef struct {
-    int unk0;
-    int unk4;
-    CellAnimation *unk8[24];
-    void *loaded[2];
-    void *coloursFile;
-    SpritePalette *colours;
-    int pictureOffset;
-    int paletteOffset;
-    char pad80[0x18];
-    u32 person : 8;
-    u32 expression : 4;
-    u32 layer : 5;
-    u32 priority : 2;
-    u32 order : 5;
-    u32 extendedPalette : 1;
-    u32 talking : 1;
-    u32 blinking : 1;
-    u32 shown : 1;
-    u32 animated : 1;
-    u32 separateColours : 1;
-    u32 unk98_30 : 2;
-    u16 unk9c;
-    u16 paletteSize;
-} Portrait;
-
-extern Portrait data_ov000_0225d094[];
-
-extern void func_ov000_021c1894(Portrait *portrait);
 extern void func_ov000_021c1af0(Portrait *portrait);
 extern void Ov000_SetPortraitPosition(Portrait *portrait, int x, int y);
 

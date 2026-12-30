@@ -1,5 +1,7 @@
 #include <nnsys/fnd_heap.h>
 #include "game/main_shared.h"
+#include "game/memory_clear.h"
+#include "game/ov000_object.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -99,18 +101,12 @@ typedef struct {
     PaletteDict unk64;
 } Texture;
 
-typedef union {
-    short s;
-    u16 u;
-} FillValue;
-
 extern ImageName data_ov000_02257f48;
 extern PaletteName data_ov000_02257f50;
 extern void func_02007564(void *arg0, int arg1);
-extern void MIi_CpuClear16(u16 value, void *dest, u32 size);
 extern int func_ov000_021b9b1c(void *file, Texture *texture, ImageBlock **image, PaletteBlock **palette);
 
-Texture *func_ov000_021b9928(void *file)
+G3dTex *func_ov000_021b9928(void *file)
 {
     Texture *texture;
     ImageEntry *imageEntry;
@@ -122,8 +118,6 @@ Texture *func_ov000_021b9928(void *file)
     ImageDict *imageDict;
     ImageBlock *image;
     PaletteBlock *palette;
-    FillValue imageFill;
-    FillValue paletteFill;
 
     texture = NNS_FndAllocFromExpHeapEx(data_02096f64.unk2c, sizeof(Texture), 4);
     if (texture != 0)
@@ -137,8 +131,7 @@ Texture *func_ov000_021b9928(void *file)
     paletteEntry = &texture->unk64.unkc;
     paletteData = &paletteEntry->unk4;
     name = (char *)imageEntry + imageEntry->unk2;
-    imageFill.s = 0;
-    MIi_CpuClear16(imageFill.u, name, 0x10);
+    MI_CpuFill16(name, 0, 0x10);
     *(ImageName *)name = data_ov000_02257f48;
 
     texture->unk0 = 0x30584554;
@@ -156,8 +149,7 @@ Texture *func_ov000_021b9928(void *file)
     texture->unk34 = 0x64;
     paletteEntry->unk2 = 8;
     name = (char *)paletteEntry + paletteEntry->unk2;
-    paletteFill.s = 0;
-    MIi_CpuClear16(paletteFill.u, name, 0x10);
+    MI_CpuFill16(name, 0, 0x10);
     *(PaletteName *)name = data_ov000_02257f50;
 
     paletteEntry->unk0 = 0x18;
@@ -167,5 +159,5 @@ Texture *func_ov000_021b9928(void *file)
     paletteDict->unk2 = 0x24;
     paletteData->unk2 = image->unk8 == 2 ? 1 : 0;
     paletteData->unk0 = 0;
-    return texture;
+    return (G3dTex *)texture;
 }

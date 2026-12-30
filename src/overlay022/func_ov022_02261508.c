@@ -1,13 +1,9 @@
 #include "game/ov022_shared.h"
-
-typedef struct {
-    char pad0[0xf4];
-    u16 unkf4;
-} Unk_020974a8;
+#include "game/main_shared.h"
 
 struct SoundEntry;
 
-extern Unk_020974a8 data_020974a8;
+extern Main_020974a8 data_020974a8;
 
 extern BOOL Wireless_Send(int channel, void *buffer, int size);
 

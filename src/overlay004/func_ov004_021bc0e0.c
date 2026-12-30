@@ -1,11 +1,11 @@
 #include "game/main_shared.h"
 #include "game/ov004_shared.h"
 #include "game/script_player.h"
+#include "game/scene2d.h"
 
 extern unsigned int Touch_IsHeld(void);
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern void Touch_GetPoint(int *x, int *y);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_020202fc(int, int);
 
 int func_ov004_021bc0e0(Ov004_021bb7d0 *self) {

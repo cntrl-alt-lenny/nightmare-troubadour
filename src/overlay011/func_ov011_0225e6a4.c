@@ -3,11 +3,10 @@
 #include "game/ov011_work.h"
 
 struct SoundEntry;
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern void func_ov011_0225f7e4(Ov000Object *objs);
 extern int func_ov011_0226052c(void);
 extern u32 func_ov011_0226ac84(void);
-extern void func_ov011_0225f818(Ov011ObjectGroup *group);
 extern void func_ov011_0225f914(int value);
 extern int func_ov011_0225f648(void);
 extern void func_ov011_02266298(int index);

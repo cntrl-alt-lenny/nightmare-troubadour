@@ -1,4 +1,5 @@
 #include "game/ov000_shared.h"
+#include "game/angle_tables.h"
 
 typedef short s16;
 typedef long long s64;
@@ -6,8 +7,6 @@ typedef long long s64;
 #define FX_MUL(a, b) ((int)(((s64)(a) * (b) + 0x800) >> 12))
 #define SINE(angle) gSinCosTable[((angle) >> 4) * 2]
 #define COSINE(angle) gSinCosTable[((angle) >> 4) * 2 + 1]
-
-extern const short gSinCosTable[];
 
 void func_ov000_021b88e8(Ov000Work *camera) {
     Ov000CameraView *view = &camera->view;

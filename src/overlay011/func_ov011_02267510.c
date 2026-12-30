@@ -1,11 +1,10 @@
 #include "game/ov011_shared.h"
+#include "game/ov000_shared.h"
 
 extern Ov000Object data_ov011_0227d608;
 extern void func_ov011_0226a324(int row, int column, int *x, int *y, int *width, int *height);
 extern int func_ov011_0225f2c4(Ov000Object *model, int arg1, int index, int arg3);
 extern void func_ov000_021bb654(Ov000Object *self, int x, int y);
-extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
-extern void func_ov000_021bb5d8(Ov000Object *obj, int z);
 extern void func_ov000_021bb68c(Ov000Object *self, u32 value);
 extern u32 func_ov000_021bda0c(void);
 extern void func_ov011_0226907c(Ov000Object *model, int index);

@@ -1,14 +1,11 @@
 #include "game/ov007_shared.h"
+#include "game/ov000_core.h"
 
 typedef unsigned int u32;
-
-#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
 
 extern u32 data_02067c84;
 extern u32 data_02093e54;
 
-extern int func_ov007_021b6c58(Ov007_021b8e90 *arg0);
-extern int func_ov007_021b7b78(Ov007_021b8ecc *arg0);
 extern int ScriptPlayer_Update(void);
 extern void func_0200b2dc(void);
 extern int func_ov007_021b6c50(Ov007_021b8e90 *arg0);

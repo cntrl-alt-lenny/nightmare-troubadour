@@ -1,11 +1,7 @@
 #include "game/ov005_shared.h"
 #include "game/script_player.h"
 
-typedef struct {
-    Script *script;
-} UnkStruct;
-
-int func_ov005_021bbd9c(UnkStruct *self, int value) {
+int func_ov005_021bbd9c(Ov005_021c087c *self, int value) {
     int i;
     int divisor;
     void *object;

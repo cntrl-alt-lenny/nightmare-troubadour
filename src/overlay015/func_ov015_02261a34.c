@@ -1,15 +1,16 @@
 #include "game/main_shared.h"
 #include "game/ov015_shared.h"
 #include "game/scene2d.h"
+#include "game/sprite_cell.h"
 
-extern int func_0201c010(int arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, unsigned short affine, int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode, int mosaic);
 
 void func_ov015_02261a34(int x, int y, int frame) {
     CellAnimation *sprite = data_ov015_0226a4a8.unk30;
-    Main_0201c010 position;
+    int position[2];
 
     CellAnimation_SetFrame(sprite, frame + 10);
-    position.x = x << 12;
-    position.y = y << 12;
-    func_0201c010((int)1, sprite->cell, &position, 0, 0, 0, 0x10, 0, 0x80, 0, 0, 0);
+    position[0] = x << 12;
+    position[1] = y << 12;
+    func_0201c010(1, sprite->currentCell, position, 0, 0, 0, 0x10, 0, 0x80, 0, 0, 0);
 }

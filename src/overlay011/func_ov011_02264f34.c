@@ -1,67 +1,30 @@
 #include "game/ov000_object.h"
 #include "game/ov011_work.h"
 #include "game/shared_scene.h"
+#include "game/ov000_core.h"
+#include "game/scene2d.h"
+#include "game/ov011_shared.h"
+#include "game/ov000_shared.h"
 
 struct SoundEntry;
-
-typedef struct {
-    u8 pad0[0x14];
-} Ov000Button;
-
-typedef struct {
-    int unk0;
-    Ov000Object unk4;
-    int unke0;
-} Owner;
-
-typedef struct {
-    Ov000Object unk0;
-    u8 paddc[0x2c];
-    Ov000Object unk108[4];
-    Ov000Object unk478[10];
-    Ov000Object unkd10[4];
-    Ov000Object unk1080[2];
-    Ov000Object unk1238[7];
-    Ov000Object unk183c;
-    Ov000Button unk1918[4];
-    u8 pad1968[0x1c];
-    Owner unk1984[3];
-    int unk1c30;
-} Ov011_02279a78;
-
-typedef struct {
-    u8 pad0[0xc00];
-    u32 unkc00_0 : 16;
-    u32 unkc00_16 : 1;
-} Ov011_0227da00;
-
-extern Ov011_02279a78 data_ov011_02279a78;
-extern Ov011_0227da00 data_ov011_0227da00;
 
 extern void func_ov011_02265468(void);
 extern int func_ov000_021bb228(Ov000Object *obj);
 extern int func_ov000_021bc9f4(int id);
-extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
 extern int func_ov011_0225f2c4(Ov000Object *model, int arg1, int index, int arg3);
 extern void func_ov000_021bb654(Ov000Object *self, int x, int y);
-extern void func_ov000_021bb5d8(Ov000Object *obj, int z);
 extern int Ov000_IsFadeOver(void);
-extern void func_ov000_021b64ac(Ov000Button *button);
 extern void Ov000_DrawButton(Ov000Button *button);
-extern char *func_ov000_021b6458(Ov000Button *self);
-extern void func_ov000_021b643c(Ov000Button *item);
 extern unsigned int func_ov011_02260584(void);
 extern u32 func_ov011_0226ac84(void);
 extern void func_ov011_0226ac9c(void);
 extern int func_ov011_0226052c(void);
 extern void func_ov011_0226ad30(void);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_ov011_0226059c(void);
 extern void func_ov011_0226b1c8(void);
 extern void func_ov011_0226b1dc(void);
 extern u32 func_ov011_0226bb24(void);
 extern int func_ov011_0225f648(void);
-extern int func_ov000_021bb0e0(Owner *owner);
 
 static inline void DrawObjects(Ov000Object *objs, u32 count)
 {
@@ -184,7 +147,7 @@ void func_ov011_02264f34(void)
     }
 
     {
-        Owner *owner = data->unk1984;
+        Ov000_021bb0d0 *owner = data->unk1984;
         u32 i;
 
         for (i = 0; i < 3; i++, owner++) {

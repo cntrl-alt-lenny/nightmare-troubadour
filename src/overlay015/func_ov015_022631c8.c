@@ -1,39 +1,28 @@
 #include "game/main_shared.h"
 #include "game/scene2d.h"
-
-typedef struct {
-    u32 unk0_0 : 3;
-    u32 unk0_3 : 4;
-    u32 unk0_7 : 9;
-    u32 unk0_16 : 9;
-    u32 unk0_25 : 7;
-    u8 pad4[2];
-    u8 unk6;
-    u8 unk7;
-    u8 unk8;
-    u8 unk9;
-} Ov015Button;
+#include "game/ov000_core.h"
+#include "game/sprite_cell.h"
 
 extern CellAnimation *data_ov015_0226a4d8[];
 extern void G2d_ApplyCellFrame(CellAnimation *sprite, int frame);
-extern int func_0201c010(int arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, unsigned short affine, int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode, int mosaic);
 
-int func_ov015_022631c8(Ov015Button *button) {
-    CellAnimation *sprite = data_ov015_0226a4d8[button->unk6];
-    int frame = button->unk7;
+int func_ov015_022631c8(Ov000Button *button) {
+    CellAnimation *sprite = data_ov015_0226a4d8[button->animation];
+    int frame = button->frame;
     int selected = 0;
     u8 *offset;
-    Main_0201c010 pos;
+    int pos[2];
 
-    pos.x = button->unk0_7 << 12;
-    pos.y = button->unk0_16 << 12;
-    if (button->unk0_3 == 1) {
+    pos[0] = button->x << 12;
+    pos[1] = button->y << 12;
+    if (button->state == 1) {
         selected = 1;
     }
     if (Touch_IsHeld() == 0) {
-        button->unk0_3 = 0;
+        button->state = 0;
     }
-    if (button->unk7 != 0xff) {
+    if (button->frame != 0xff) {
         G2d_ApplyCellFrame(sprite, frame);
     }
     offset = &button->unk9;
@@ -46,7 +35,7 @@ int func_ov015_022631c8(Ov015Button *button) {
             *offset -= 0x20;
         }
     }
-    pos.y -= (*offset * 8 / 128) << 12;
-    func_0201c010((int)1, sprite->cell, &pos, 0, 0, 0, 0x10, 0, 0x80, 0, 0, 0);
+    pos[1] -= (*offset * 8 / 128) << 12;
+    func_0201c010(1, sprite->currentCell, pos, 0, 0, 0, 0x10, 0, 0x80, 0, 0, 0);
     return 0;
 }

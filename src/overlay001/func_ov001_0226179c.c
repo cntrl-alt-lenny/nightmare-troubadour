@@ -1,5 +1,6 @@
 #include "game/ov000_shared.h"
 #include "game/ov001_shared.h"
+#include "game/ov000_curve.h"
 
 typedef struct {
     char pad0[0xe8c];
@@ -8,7 +9,6 @@ typedef struct {
 
 extern UnkOv001Sub data_ov001_0226e1e8;
 extern int func_ov001_02260828(int allowHeld);
-extern int func_ov000_021b6bc8(void *);
 extern void func_ov001_02261a74(int flags);
 extern void func_ov001_02261968(int flags, int first, int selected, int arg3);
 extern void func_ov001_02261b90(void);

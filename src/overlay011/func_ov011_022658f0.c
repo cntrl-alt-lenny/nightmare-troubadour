@@ -1,17 +1,8 @@
 #include "game/ov000_object.h"
 #include "game/ov011_work.h"
 #include "game/save.h"
-
-typedef struct {
-    u8 pad0[0xc30];
-    int unkc30;
-} UnkStruct_0227aa78;
-
-typedef struct {
-    u8 pad0[0x478];
-    Ov000Object unk478[10];
-    Ov000Object unkd10[2];
-} Ov011_02279a78;
+#include "game/ov000_shared.h"
+#include "game/ov011_shared.h"
 
 typedef struct {
     u8 x;
@@ -32,18 +23,14 @@ typedef struct {
     NumberLayout unk0[4];
 } NumberLayoutTable;
 
-extern UnkStruct_0227aa78 data_ov011_0227aa78;
 extern Ov000Object data_ov011_02279b80[];
 extern const PositionTable data_ov011_0226bf28;
-extern Ov011_02279a78 data_ov011_02279a78;
 extern const NumberLayoutTable data_ov011_0226bf38;
 
 extern u32 func_ov011_02263070(void);
 extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
 /* Its definition names only the first parameter; r1 and r2 are set for it here. */
 extern void func_ov000_021bb654(Ov000Object *obj, int x, int y);
-extern void func_ov000_021bb5d8(Ov000Object *obj, int value);
-extern void func_ov000_021bb6b4(Ov000Object *obj, u32 value);
 extern int func_ov000_021bc9f4(int id);
 extern void func_ov011_02263d24(Ov000Object *objs, int arg1, int value, int x, unsigned int y, int width, int count, int fill);
 

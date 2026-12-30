@@ -1,12 +1,9 @@
 #include "game/ov011_shared.h"
 #include "game/ov000_shared.h"
+#include "game/ov000_curve.h"
 
-extern int func_ov000_021b6bc8(void *);
 extern int func_ov000_021bc994(int id);
 extern int func_ov000_021bb808(int id);
-extern void func_ov000_021b6ccc(void *list, int b, int c, int d, int e, int f, int g, u32 h, int i);
-extern void func_ov000_021b6bc0(void *list, int value);
-extern void func_ov000_021b6bd0(void *list, int value);
 
 void func_ov011_0226472c(int index, int value)
 {

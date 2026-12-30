@@ -1,9 +1,8 @@
 #include "game/ov003_shared.h"
 
-extern int func_ov003_021b7718(Ov003_021b7460 *self);
-extern int func_ov003_021b7460(Ov003_021b7460 *self, int);
+extern int func_ov003_021b7718(Ov003_021bb224 *self);
 
-int func_ov003_021b7c10(Ov003_021b7460 *self) {
+int func_ov003_021b7c10(Ov003_021bb224 *self) {
     if (self->unk84 > self->unk88) {
         func_ov003_021b7718(self);
     }

@@ -10,7 +10,7 @@ typedef struct {
 
 extern Ov015Work data_ov015_0226a4a8;
 extern Ov015State data_ov015_0226b4a8;
-extern int func_02018b28(int arg0);
+extern unsigned int func_02018b28(int index);
 extern void func_0201814c(void);
 extern int func_02018e7c(int id);
 extern void func_ov015_022630c0(Vec3View *positions, int count);

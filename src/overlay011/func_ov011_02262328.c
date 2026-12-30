@@ -1,9 +1,9 @@
 #include "game/ov000_object.h"
 #include "game/ov011_shared.h"
+#include "game/ov000_shared.h"
 
 extern u8 data_ov011_0226bb84[];
 
-extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
 extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
 /* Its definition names only the first parameter; r1 and r2 are set for it here. */
 extern void func_ov000_021bb670(Ov000Object *obj, int x, int y);

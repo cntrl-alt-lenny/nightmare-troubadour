@@ -1,6 +1,7 @@
 #include "game/memory_clear.h"
 #include "game/save.h"
 #include "game/text.h"
+#include <nitro/g2.h>
 
 typedef struct {
     char pad0[0x20];
@@ -13,15 +14,13 @@ extern TextState data_02093df0;
 extern unsigned char data_ov010_021bfbb8[];
 extern unsigned char data_ov010_021bfbbc[];
 
-extern char *G2_GetBG3CharPtr(void);
-extern void *G2_GetBG3ScrPtr(void);
 extern int OS_SPrintf(char *dst, const char *format, ...);
 extern unsigned char *strcat(unsigned char *dst, const unsigned char *src);
 extern int func_02000d5c(const char *string, int size);
 
 int func_ov010_021bec68(PackInfo *info) {
     char text[64];
-    char *tiles = G2_GetBG3CharPtr() + 0x1220;
+    char *tiles = (char *)G2_GetBG3CharPtr() + 0x1220;
     int x;
 
     MI_CpuClearFast(tiles, 0x800);

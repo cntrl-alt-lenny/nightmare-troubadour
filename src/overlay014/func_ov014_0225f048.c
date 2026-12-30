@@ -1,16 +1,17 @@
 #include "game/main_shared.h"
 #include "game/ov014_shared.h"
 #include "game/scene2d.h"
+#include "game/sprite_cell.h"
 
 extern int func_ov014_0225f25c(void);
-extern int func_0201c010(int arg0, void *arg1, Main_0201c010 *arg2, u16 arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, unsigned short affine, int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode, int mosaic);
 
 void func_ov014_0225f048(int arg0, int arg1, int arg2, int arg3)
 {
     int i;
     CellAnimation *sprite;
     int hidden;
-    Main_0201c010 pos;
+    int pos[2];
     int unk24;
     int unk28;
     int unk2c;
@@ -28,8 +29,8 @@ void func_ov014_0225f048(int arg0, int arg1, int arg2, int arg3)
                 if (arg0 == 0) {
                     hidden = 1;
                 }
-                pos.x = 0x80000;
-                pos.y = 0x60000;
+                pos[0] = 0x80000;
+                pos[1] = 0x60000;
                 if (arg3 != 0) {
                     CellAnimation_SetFrame(sprite, 1);
                     CellAnimation_SetActive(sprite, 0);
@@ -45,20 +46,20 @@ void func_ov014_0225f048(int arg0, int arg1, int arg2, int arg3)
             if (arg1 == 0) {
                 hidden = 1;
             }
-            pos.x = arg2 << 12;
-            pos.y = 0x60000;
+            pos[0] = arg2 << 12;
+            pos[1] = 0x60000;
             unk24 = 2;
             break;
         case 1:
             if (arg0 == 0) {
                 hidden = 1;
             }
-            pos.x = 0x80000;
-            pos.y = 0x60000;
+            pos[0] = 0x80000;
+            pos[1] = 0x60000;
             break;
         case 2:
-            pos.x = 0x80000;
-            pos.y = 0x60000;
+            pos[0] = 0x80000;
+            pos[1] = 0x60000;
             unk28 = 0x12;
             if (arg3 > 1) {
                 CellAnimation_SetFrame(sprite, 1);
@@ -70,7 +71,7 @@ void func_ov014_0225f048(int arg0, int arg1, int arg2, int arg3)
             break;
         }
         if (!hidden) {
-            func_0201c010(2, sprite->cell, &pos, i, 0, 0, unk28, unk24, data_ov014_0225fca4[i].x, data_ov014_0225fca4[i].y, unk2c, 0);
+            func_0201c010(2, sprite->currentCell, pos, i, 0, 0, unk28, unk24, data_ov014_0225fca4[i].x, data_ov014_0225fca4[i].y, unk2c, 0);
         }
     }
 }

@@ -1,5 +1,7 @@
 #include "game/memory_clear.h"
 #include "game/text.h"
+#include <nitro/g2.h>
+#include "game/scene2d.h"
 
 typedef struct {
     char pad0[0x20];
@@ -14,11 +16,8 @@ typedef struct {
     int unk68;
 } UnkStruct;
 
-#define REG_BG2OFS (*(volatile u32 *)0x04000018)
-
 extern TextState data_02093df0;
 extern void *G2_GetBG2CharPtr(void);
-extern void *G2_GetBG2ScrPtr(void);
 extern char *func_02026aac(int index);
 
 int func_ov005_021bfae4(UnkStruct *self) {

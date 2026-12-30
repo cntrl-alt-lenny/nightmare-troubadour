@@ -11,7 +11,6 @@ typedef struct {
 } Ov000Item;
 
 extern void func_ov000_021baff0(Ov000_021bafcc *obj, int index, int frame);
-extern void func_ov000_021bafcc(Ov000_021bafcc *obj, int index, int active);
 
 int func_ov011_0226ba68(Ov000Item *item) {
     Ov011_0227da00 *ptr = &data_ov011_0227da00;

@@ -7,7 +7,7 @@ extern char data_02094d0a[];
 extern char data_02094d22[];
 extern char data_02097575[];
 
-extern int func_ov022_02261044(int index, Ov022_02267e44Part9C *row);
+/* The byte return type changes the comparison with three to an unsigned branch. */
 extern int func_020275d8(int id);
 extern void func_02019f5c(int index);
 
@@ -26,9 +26,9 @@ void func_ov022_02260f14(int index) {
             return;
         }
     } else {
-        gSharedState.nameLanguages[0] = row.unk4;
+        gSharedState.nameLanguages[0] = row.languages.unk0;
         gSharedState.nameLanguages[1] = gSave.unk5cc_3;
-        strcpy(data_02094d0a, row.unk6);
+        strcpy(data_02094d0a, row.names.unk0);
         strcpy(data_02094d22, data_02097575);
         func_02019f5c(index);
         scene->unk6c = index;

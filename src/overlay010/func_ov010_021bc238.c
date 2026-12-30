@@ -1,4 +1,5 @@
 #include "game/memory_clear.h"
+#include "game/scene2d.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -34,7 +35,7 @@ int func_ov010_021bc238(Unk021bc238 *arg0) {
 
     GXS_LoadBGPltt(data_02060934, 0x20, 0x20);
     MI_CpuClearFast(tiles = (char *)G2S_GetBG3CharPtr() + 0x40, 0x3c00);
-    *(volatile u32 *)0x0400101c = 0;
+    REG_DB_BG3OFS = 0;
     id = arg0->unk50[arg0->unk18 + arg0->unk14];
     if (id > 0) {
         string = func_02026aac(id);

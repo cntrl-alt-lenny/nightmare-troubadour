@@ -1,8 +1,5 @@
-typedef struct {
-    char pad0[0x78];
-    char *unk78;
-} Unk020059a4;
+#include "game/ov003_shared.h"
 
-char *func_ov003_021b79e8(Unk020059a4 *self) {
+int func_ov003_021b79e8(Ov003_021bb224 *self) {
     return self->unk78;
 }

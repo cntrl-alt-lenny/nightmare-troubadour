@@ -1,4 +1,6 @@
 #include "game/ov011_shared.h"
+#include "game/object3d.h"
+#include "game/ov000_shared.h"
 
 typedef struct {
     u8 unk0;
@@ -7,14 +9,12 @@ typedef struct {
 
 extern Offset data_ov011_0226bb54[];
 
-extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
-extern void func_ov000_021bb5d8(Ov000Object *obj, int z);
 extern int func_ov011_0225f2c4(Ov000Object *model, int arg1, int index, int arg3);
 extern void func_ov011_02263d24(Ov000Object *objs, int arg1, int value, int x, unsigned int y, int width, int count, int fill);
 extern int func_ov011_02263ef0(int value);
 extern int func_ov000_021bc7e0(int id, int card);
 extern int func_02027604(int id);
-extern void func_0203abf4(void *obj, int value);
+extern void func_0203abf4(Model *model, int value);
 extern u32 Card_GetAttribute(int id);
 extern u32 Card_GetLevel(int id);
 extern int Card_GetAttack(int id);

@@ -1,10 +1,8 @@
+#include "game/scene2d.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
-
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
-#define REG_BLDCNT (*(volatile u16 *)0x04000050)
-#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
 
 extern void func_020062a8(int);
 extern void func_020074b8(void);

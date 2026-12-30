@@ -1,7 +1,7 @@
 #include "game/ov011_work.h"
 #include "game/ov011_shared.h"
 
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 
 void func_ov011_02263180(void) {
     Ov011_0226d06c *work = &data_ov011_0226d06c;

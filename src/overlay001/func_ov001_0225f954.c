@@ -2,6 +2,7 @@
 #include "game/sprite_cell.h"
 #include "game/angle_tables.h"
 #include "game/ov001_shared.h"
+#include "game/scene2d.h"
 
 typedef struct {
     u8 x;
@@ -19,9 +20,7 @@ extern void Ov000_HidePlanes(int screen, int planes);
 extern u32 Touch_IsHeld(void);
 extern void Touch_GetPoint(int *x, int *y);
 extern void G2d_ApplyCellFrame(CellAnimation *sprite, int frame);
-extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, u16 affine,
-    int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset,
-    int paletteOffset, int mode, int mosaic);
+extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, unsigned short affine, int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode, int mosaic);
 extern u32 func_02006590(void);
 
 void func_ov001_0225f954(void) {
@@ -52,8 +51,8 @@ void func_ov001_0225f954(void) {
         level = fade * 13 / 255;
         Ov000_SetBlendWeights(1, level, 0x10 - level);
         scroll = ((u32)offset << 16) & 0x1ff0000;
-        *(volatile u32 *)0x4001018 = scroll;
-        *(volatile u32 *)0x400101c = scroll;
+        REG_DB_BG2OFS = scroll;
+        REG_DB_BG3OFS = scroll;
         state->unk3e90 = (u8)fade;
         return;
     }
@@ -139,8 +138,8 @@ void func_ov001_0225f954(void) {
             Ov000_SetBlendWeights(1, level, 0x10 - level);
         }
         scroll = ((u32)offset << 16) & 0x1ff0000;
-        *(volatile u32 *)0x4001018 = scroll;
-        *(volatile u32 *)0x400101c = scroll;
+        REG_DB_BG2OFS = scroll;
+        REG_DB_BG3OFS = scroll;
         state->unk3e90 = (u8)fade;
         break;
     }

@@ -1,11 +1,8 @@
 #include "game/ov022_shared.h"
-
-#define REG_BG3OFS (*(volatile u32 *)0x0400001c)
-#define REG_BG3OFS_SUB (*(volatile u32 *)0x0400101c)
+#include "game/scene2d.h"
 
 extern int Wireless_GetLinkLevel(void);
 extern int Wireless_GetActivity(void);
-extern void func_ov022_0225f3e4(Ov022_02267e44Part2AA8 *arg0, int arg1, int x, int y, int arg4, int arg5);
 extern void func_ov022_0225f13c(Ov022_0225f320 *arg0, int x, int y, u32 frame);
 extern void func_ov022_0225f9dc(void);
 
@@ -16,7 +13,7 @@ void func_ov022_0225effc(void) {
     func_ov022_0225f3e4(&data_ov022_0226a8ec, 1, 0xf0, 0, 0, Wireless_GetLinkLevel() + 8);
     func_ov022_0225f13c(&data_ov022_0226aa2c, 0x80, 0x5a, scene->unk0);
     REG_BG3OFS = (scene->unk0 / 4) & 0x1ff;
-    REG_BG3OFS_SUB = (scene->unk0 / 4) & 0x1ff;
+    REG_DB_BG3OFS = (scene->unk0 / 4) & 0x1ff;
     icon = 1;
     switch (scene->unk44) {
     case 1:

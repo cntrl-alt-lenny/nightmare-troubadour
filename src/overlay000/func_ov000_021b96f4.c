@@ -1,13 +1,16 @@
 #include "game/memory_clear.h"
+#include <nnsys/fnd_heap.h>
+#include "game/main_shared.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
+/* This dictionary entry holds two halfwords. PaletteData in main_shared.h holds three words. */
 typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
+    u16 unk0;
+    u16 unk2;
+} TexturePaletteEntry;
 
 typedef struct {
     char unk0[5];
@@ -38,11 +41,6 @@ typedef struct {
 typedef struct {
     u16 unk0;
     u16 unk2;
-} PaletteData;
-
-typedef struct {
-    u16 unk0;
-    u16 unk2;
     ImageData unk4;
     char unkc[0x10];
 } ImageEntry;
@@ -50,7 +48,7 @@ typedef struct {
 typedef struct {
     u16 unk0;
     u16 unk2;
-    PaletteData unk4;
+    TexturePaletteEntry unk4;
     char unk8[0x10];
 } PaletteEntry;
 
@@ -91,10 +89,8 @@ typedef struct {
     PaletteDict unk64;
 } Texture;
 
-extern HeapInfo data_02096f64;
 extern ImageName data_ov000_02257f48;
 extern PaletteName data_ov000_02257f50;
-extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
 extern void func_02007564(void *block, int group);
 
 Texture *func_ov000_021b96f4(TextureInfo *info)
@@ -104,13 +100,14 @@ Texture *func_ov000_021b96f4(TextureInfo *info)
     ImageData *imageData;
     PaletteDict *paletteDict;
     PaletteEntry *paletteEntry;
-    PaletteData *paletteData;
+    TexturePaletteEntry *paletteData;
     char *name;
     ImageDict *imageDict;
 
     texture = NNS_FndAllocFromExpHeapEx(data_02096f64.unk2c, sizeof(Texture), 4);
-    if (texture != 0)
+    if (texture != 0) {
         func_02007564(texture, 0);
+    }
     {
         ImageDict *dict = &texture->unk3c;
 
@@ -139,10 +136,11 @@ Texture *func_ov000_021b96f4(TextureInfo *info)
     texture->unk3c.unk2 = 0x24;
     imageDict->unkc.unk0 = 0x1c;
     imageEntry->unk4.unk0 = (info->unk14 << 20) | (info->unk18 << 23) | (info->unk10 << 26) | (info->unk24 << 29);
-    if (info->unk1c == (8 << info->unk14) && info->unk20 == (8 << info->unk18))
+    if (info->unk1c == (8 << info->unk14) && info->unk20 == (8 << info->unk18)) {
         imageData->unk4 = 0x80000000;
-    else
+    } else {
         imageData->unk4 = info->unk1c | (info->unk20 << 11);
+    }
 
     texture->unk34 = 0x64;
     paletteEntry->unk2 = 8;

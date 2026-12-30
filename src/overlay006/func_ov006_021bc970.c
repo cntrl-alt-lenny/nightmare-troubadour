@@ -1,8 +1,7 @@
 #include "game/ov006_shared.h"
+#include "game/scene2d.h"
 
 typedef unsigned int u32;
-
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
 
 int func_ov006_021bc970(Ov006_021bb7dc *arg0, int show) {
     arg0->unk48 = show;

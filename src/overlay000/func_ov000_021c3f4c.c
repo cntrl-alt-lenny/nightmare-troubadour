@@ -1,6 +1,7 @@
 #include "game/memory_clear.h"
 #include "game/save.h"
 
+/* The shared nine-bit field changes the initial store from a single-bit update. */
 typedef struct {
     int unk0;
     char pad4[4];

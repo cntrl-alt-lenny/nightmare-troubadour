@@ -1,6 +1,8 @@
 #include "game/memory_clear.h"
 #include "game/ov008_shared.h"
 #include "game/save.h"
+#include "game/ov000_core.h"
+#include "game/scene2d.h"
 
 typedef struct {
     char pad0[0x18];
@@ -11,10 +13,6 @@ typedef struct {
     char *unk28;
     char pad2c[0x10];
 } CardData;
-
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
-#define REG_POWCNT1 (*(volatile u16 *)0x04000304)
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
 
 extern u32 data_02093e54;
 extern u32 data_02067c84;
@@ -43,13 +41,13 @@ extern void func_02026fd4(int unusedLanguage);
 extern int func_ov008_021b6d3c(void *self);
 
 int func_ov008_021b64c0(void) {
-    MI_CpuFillFast((void *)0x07000000, 0xc0, 0x400);
-    MI_CpuFillFast((void *)0x07000400, 0xc0, 0x400);
-    MI_CpuClearFast((void *)0x05000000, 0x400);
-    MI_CpuClearFast((void *)0x05000400, 0x400);
+    MI_CpuFillFast(MAIN_OAM, 0xc0, 0x400);
+    MI_CpuFillFast(SUB_OAM, 0xc0, 0x400);
+    MI_CpuClearFast(BG_PALETTE(0), 0x400);
+    MI_CpuClearFast(DB_BG_PALETTE(0), 0x400);
     Screen_Reset();
     GX_SetBankForLCDC(0x1ff);
-    MI_CpuClearFast((void *)0x06800000, 0xa4000);
+    MI_CpuClearFast(VRAM_LCDC, 0xa4000);
     func_02043820();
 
     GX_SetBankForTex(3);

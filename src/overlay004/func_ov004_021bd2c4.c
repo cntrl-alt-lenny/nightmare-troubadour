@@ -1,6 +1,6 @@
-typedef unsigned int u32;
+#include "game/scene2d.h"
 
-#define REG_DISPCNT (*(volatile u32 *)0x4000000)
+typedef unsigned int u32;
 
 int func_ov004_021bd2c4(void *self) {
     u32 windows;

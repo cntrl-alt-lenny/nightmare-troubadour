@@ -1,3 +1,5 @@
+#include "game/ov000_curve.h"
+
 typedef unsigned int u32;
 
 typedef struct {

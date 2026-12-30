@@ -8,36 +8,21 @@
 #include "game/library_objects.h"
 #include "game/ov000_object.h"
 #include "game/scene2d.h"
+#include "game/ov000_curve.h"
+#include "game/named_deck.h"
 
-typedef struct Ov000Animation Ov000Animation;
-typedef struct Ov000AnimationData Ov000AnimationData;
 typedef struct Ov000_021c36e8 Ov000_021c36e8;
 typedef struct Ov000_0225a844 Ov000_0225a844;
 
-typedef struct Ov000RenderObj {
-    u8 pad0[0x54];
-} Ov000RenderObj;                   /* 0x54 bytes */
-
 /* data_ov015_0226b018 */
 typedef struct Ov000Unk {
-    Ov000Animation *unk0;
+    G3dAnmObj *unk0;
     u32 unk4_0 : 1;
     u32 unk4_1 : 2;
     u32 unk4_3 : 1;
     u32 unk4_4 : 28;
     int unk8;
 } Ov000Unk;                         /* 0xc bytes */
-
-struct Ov000Animation {
-    int unk0;
-    u8 pad4[4];
-    Ov000AnimationData *unk8;
-};                                  /* 0xc bytes */
-
-struct Ov000AnimationData {
-    u8 pad0[4];
-    unsigned short frameCount;
-};                                  /* 0x6 bytes */
 
 typedef struct Ov015WorkPartC9C {
     void *unk0;
@@ -69,7 +54,9 @@ typedef struct Ov015State {
     u32 unk494_0 : 5;
     u32 : 8;
     u32 unk494_13 : 5;
-    u8 pad498[4];
+    u32 unk494_18 : 8;
+    u8 unk498;
+    u8 pad499[3];
     u32 unk49C_0 : 8;
     u32 unk49C_8 : 4;
     u32 unk49C_12 : 1;
@@ -203,17 +190,14 @@ typedef struct Ov000_0225a858 {
 } Ov000_0225a858;                   /* 0x26dc bytes */
 
 /* data_ov011_02279324 */
-typedef struct Ov000_02279324 {
-    u8 pad0[8];
-    u16 value;
-    u16 total;
-    u8 page;
-} Ov000_02279324;                   /* 0xe bytes */
 
 typedef struct Ov000_021bafcc {
-    u8 pad0[8];
+    struct AnimationBank *unk0;
+    CellBank *unk4;
     CellAnimation **unk8;
-} Ov000_021bafcc;                   /* 0xc bytes */
+    void *unkC, *unk10;
+    int unk14;
+} Ov000_021bafcc;                   /* 0x18 bytes */
 
 typedef struct Ov000_021bb0d0 {
     int unk0;
@@ -233,10 +217,10 @@ typedef struct Ov000_0225cf5c {
     CellBank *iconCells;
     CellAnimation *icons[8];
     void *iconsLoaded[2];
-    union { int unk30; void (*callback30)(int x, int y, int state); };
-    union { int unk34; void (*callback34)(int kind); };
-    union { int unk38; int (*callback38)(void); };
-    union { int unk3c; void (*callback3c)(void); };
+    void (*callback30)(int x, int y, int state);
+    void (*callback34)(int kind);
+    int (*callback38)(void);
+    int (*callback3c)(void);
     TextState unk40;
     TextState unk74;
     TextState unka8;
@@ -274,9 +258,9 @@ typedef struct Ov000_0225cf5c {
 typedef struct Ov000_021c7b80 {
     int unk0;
     int unk4;
-    int unk8;
-    int unkc;
-    char unk10[0x80];
+    struct AnimationBank *unk8;
+    CellBank *unkc;
+    CellAnimation *unk10[32];
     void *unk90;
     void *unk94;
 } Ov000_021c7b80;                   /* 0x98 bytes */
@@ -288,24 +272,25 @@ typedef struct Ov000_021c7a10 {
     CellAnimation *unk10;
 } Ov000_021c7a10;                   /* 0x14 bytes */
 
-typedef struct Ov000_021c7770 {
-    int unk0;
-    int unk4[2];
-    int *unkC;
-    int unk10[2];
-    int unk18;
-    int unk1c;
-} Ov000_021c7770;                   /* 0x20 bytes */
-
 typedef struct Ov000_021c798c {
     void *unk0;
-    void *unk4[2];
-    void *unkC[3];
+    G3dResFile *unk4[2];
+    Ov000Unk *unkC[3];
     G3dModel *unk18;
-    Ov000RenderObj unk1c;
+    G3dRenderObj unk1c;
 } Ov000_021c798c;                   /* 0x70 bytes */
 
 /* data_ov000_0225dcc4 */
+
+typedef struct Ov000_021c7654 {
+    int unk0;
+    u8 pad4[8];
+    Ov000Unk *unkC[2];
+    Ov000Unk *unk14;
+    u8 pad18[4];
+    G3dRenderObj unk1C;
+} Ov000_021c7654;                   /* 0x70 bytes */
+
 typedef struct Ov000_0225dcc4 {
     u8 pad0[0x3c];
     int unk3c;
@@ -313,7 +298,7 @@ typedef struct Ov000_0225dcc4 {
     int unk44;
     int unk48;
     int unk4c;
-    u8 pad50[4];
+    int unk50;
     int unk54;
     int unk58;
     int unk5c;
@@ -324,20 +309,22 @@ typedef struct Ov000_0225dcc4 {
     int unk70[0x16];
     union {
         char unkc8[0x36c];
+        struct { u8 padC8_1[0x358]; Ov000Curve unk420; };
         struct {
             char padC8[0x16];
             char kana[0x1a0 * 2];
         };
     };
-    Ov000_021c7b80 unk434;
+    union { Ov000_021c7b80 unk434; Ov000_021c7a10 firstIcon; };
     union {
         Ov000_021c7a10 unk4cc;
         Ov000_021c7b80 unk4CC;
     };
     u8 pad564[0x10];
     union {
-        Ov000_021c7770 unk574;
-        Ov000_021c798c unk574_;
+        Ov000_021c7654 model;
+        Ov000_021c798c unk574;
+
     };
 } Ov000_0225dcc4;                   /* 0x5e4 bytes */
 
@@ -440,17 +427,16 @@ typedef struct Ov000_021be924 {
 } Ov000_021be924;                   /* 0xc bytes */
 
 typedef struct Ov000_021b8e24 {
-    char *unk0;
-    int *unk4;
-    int *unk8;
-    int *unkC;
-    int *unk10;
-    int unk14;
+    const char *unk0;
+    G3dResFile **unk4;
+    G3dModel **unk8;
+    Ov000Unk **unkC;
+    G3dRenderObj *unk10;
+    void *unk14;
     int *unk18;
     unsigned int unk1c_0 : 1;
     Ov015WorkPartC9C *unk20;
-    u8 pad24[4];
-} Ov000_021b8e24;                   /* 0x28 bytes */
+} Ov000_021b8e24;                   /* 0x24 bytes */
 
 typedef struct Ov000_021bad70 {
     u8 pad0[8];
@@ -487,20 +473,6 @@ typedef struct Ov000_0225d1ec {
     unsigned int unk0_9 : 23;
 } Ov000_0225d1ec;                   /* 0x4 bytes */
 
-typedef struct Ov000Obj {
-    int unk0;
-    int unk4;
-} Ov000Obj;                         /* 0x8 bytes */
-
-typedef struct Ov000_021c7654 {
-    int unk0;
-    u8 pad4[8];
-    Ov000Unk *unkC[2];
-    Ov000Unk *unk14;
-    u8 pad18[4];
-    Ov000Obj unk1C;
-} Ov000_021c7654;                   /* 0x24 bytes */
-
 /* data_ov000_0225a7fc */
 typedef struct Ov000_0225a7fc {
     u8 pad0[0x3e];
@@ -527,11 +499,47 @@ extern Ov000_0225d090 data_ov000_0225d090;
 extern Ov000State data_ov000_0225d1d4;
 extern Ov000_0225d1ec data_ov000_0225d1ec;
 extern Ov000_0225dcc4 data_ov000_0225dcc4;
-extern Ov000_02279324 data_ov001_02263370;
-extern Ov000_02279324 data_ov011_02279324;
-extern Ov000Obj data_ov015_0226a518[];
+extern Ov000Curve data_ov001_02263370;
+extern Ov000Curve data_ov011_02279324;
+extern G3dRenderObj data_ov015_0226a518[];
 extern Ov015State data_ov015_0226b4a8;
-extern Ov000_02279324 data_ov015_0226bf10;
-extern Ov000_02279324 data_ov017_0226097c;
+extern Ov000Curve data_ov015_0226bf10;
+extern Ov000Curve data_ov017_0226097c;
+extern void func_ov000_021c0124(void (*callback)(int x, int y, int state));
+extern void func_ov000_021c0114(void (*callback)(int kind));
+extern void func_ov000_021c00f4(int (*callback)(void));
+extern void func_ov000_021c0104(int (*callback)(void));
+extern Ov000_0225a844 *func_ov000_021ba7b4(int (*callback)(void *), void *arg);
+extern Ov000_0225a844 *func_ov000_021ba844(void);
+
+extern Ov000_0225a844 *data_ov000_0225a844;
+extern void func_ov000_021b8c1c(Ov000Unk *obj, u32 value);
+extern int func_ov000_021b8c54(Ov000Unk *obj);
+extern int func_ov000_021b8c68(Ov000Unk *obj);
+extern void func_ov000_021b8c74(Ov000Unk *obj, int value);
+extern void func_ov000_021b8c80(Ov000Unk *obj, u32 value);
+extern void func_ov000_021b8c98(Ov000Unk *obj, unsigned int value);
+extern void func_ov000_021b8cec(Ov000Unk *obj);
+extern int func_ov000_021b9034(void *obj, Ov000Texture *arg1, int arg2, int arg3);
+extern void func_ov000_021bb5d8(Ov000Object *obj, int z);
+extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
+extern void func_ov000_021bafcc(Ov000_021bafcc *obj, int index, int active);
+extern int func_ov000_021bb0e0(Ov000_021bb0d0 *record);
+extern void func_ov000_021bd108(DeckCards *obj);
+extern void func_ov000_021bd3e0(NamedDeck *arg0, int arg1);
+extern int func_ov000_021bdeac(int order, int key, const u32 *cards, u32 *out, int count);
+extern Ov000_021be924 *func_ov000_021be924(int index);
+extern void func_ov000_021c7a10(Ov000_021c7a10 *arg0, int engine, int x, int y, int arg4, int frame);
+extern void func_ov000_021c7b80(Ov000_021c7b80 *arg0);
+extern void func_ov000_021c798c(Ov000_021c798c *arg0);
+extern void func_ov000_021b8cc0(G3dRenderObj *record);
+extern void func_ov000_021c7654(Ov000_021c7654 *arg0, int x, int y, int unused);
+extern void func_ov000_021b8dec(Ov000Unk *obj);
+extern void *func_ov000_021b8f88(void *arg0, int arg1, G3dModel **arg2, G3dAnmObj **arg3, void *arg4);
+extern int func_ov000_021b8e24(Ov000_021b8e24 *arg0);
+extern void func_ov000_021b9c68(Ov000_021b8e24 *dest);
+extern void func_ov000_021bd22c(NamedDeck *arg0);
+
+extern Ov000CameraView data_ov000_0225a720;
 
 #endif /* GAME_OV000_SHARED_H_ */

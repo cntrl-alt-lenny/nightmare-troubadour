@@ -1,7 +1,12 @@
 #include "game/memory_clear.h"
 #include "game/ov000_object.h"
 #include "game/text.h"
+#include <nnsys/fnd_heap.h>
+#include "game/main_shared.h"
+#include "game/ov018_shared.h"
+#include "game/scene2d.h"
 
+/* Loading the area as four bytes instead of two halfwords adds sixteen bytes. */
 typedef struct GraphicsFile GraphicsFile;
 
 typedef struct {
@@ -32,30 +37,10 @@ typedef struct {
     Window window;
 } Menu;
 
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
-
-typedef struct {
-    char pad0[0x2c8];
-    u32 unk2c8_0 : 8;
-    u32 unk2c8_8 : 1;
-    u32 unk2c8_9 : 16;
-    u32 unk2c8_25 : 7;
-    u16 unk2cc;
-    int unk2d0, unk2d4, unk2d8;
-} Struct_ov018_022602c0;
-
-#define REG_BG2CNT (*(volatile u16 *)0x0400000c)
-#define REG_BG3CNT (*(volatile u16 *)0x0400000e)
-
 extern HalfPair data_ov018_022600a0;
 extern const char data_ov018_022602a0[];
 extern const u8 data_ov018_022602bc[];
-extern Struct_ov018_022602c0 data_ov018_022602c0;
 extern Menu data_ov000_021c7c04[];
-extern HeapInfo data_02096f64;
 extern TextState data_02093df0;
 
 extern u16 *Layer_GetMap(int layer);
@@ -63,8 +48,7 @@ extern void *Layer_GetTiles(int layer);
 extern int func_0201bafc(void *dest);
 extern void *func_02006d98(const char *name, int align);
 extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
-extern void func_02007320(Ov000TextureNode *p);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
+extern void func_02007320(void *block);
 extern char *strcpy(char *dst, const char *src);
 extern unsigned char *strcat(unsigned char *dst, const unsigned char *src);
 

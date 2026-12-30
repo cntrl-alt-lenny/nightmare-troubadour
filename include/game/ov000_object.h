@@ -5,6 +5,7 @@
 
 #include "types.h"
 #include <nitro/vec.h>
+#include "game/library_objects.h"
 
 typedef struct G3dTex G3dTex;
 
@@ -21,7 +22,7 @@ typedef struct {
 } Ov000TextureArea;                 /* 0x14 bytes */
 
 typedef struct Ov000Object {
-    char pad0[0x54];
+    G3dRenderObj render;
     void *unk54;
     Ov000Texture *unk58;
     u32 unk5c, unk60;               /* size */
@@ -34,7 +35,8 @@ typedef struct Ov000Object {
     };
     int unk70[9];                   /* rotation */
     Ov000TextureArea unk94;
-    char padA8[0xc];
+    char padA8[8];
+    G3dResFile *unkB0;
     u32 unkB4_0 : 1;                /* the texture area has changed */
     u32 unkB4_1 : 1;                /* shown */
     u32 : 30;
@@ -66,5 +68,12 @@ typedef struct {
 } Ov000TextureList;
 
 extern Ov000TextureList data_ov000_0225a850;
+extern int func_ov000_021b90cc(void *context);
+extern int func_ov000_021b952c(void *context);
+extern int func_ov000_021b95d8(void *context);
+extern int func_ov000_021b95fc(void *context);
+extern Ov000Texture *func_ov000_021b9650(int kind, void *source);
+extern Ov000TextureNode *func_ov000_021bdc9c(Ov000TextureNode *source);
+extern void func_ov000_021ba204(Ov000Object *obj, Ov000Texture *arg1);
 
 #endif /* GAME_OV000_OBJECT_H_ */

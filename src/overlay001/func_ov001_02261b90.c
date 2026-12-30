@@ -1,4 +1,5 @@
 #include "game/ov001_shared.h"
+#include "game/ov000_shared.h"
 
 typedef struct {
     u8 pad0[0xe84];
@@ -20,7 +21,6 @@ extern PointTable data_ov001_02262ddc;
 
 extern void func_ov000_021bd9ac(void);
 extern void func_ov000_021bd858(void);
-extern void func_ov000_021bd3e0(DeckRecord *arg0, int arg1);
 extern void func_ov000_021bb868(int index);
 extern void func_ov000_021bdd94(int mode, int index, int unused);
 extern Ov000_021bb7a0 *func_ov000_021bc934(int id);
@@ -37,7 +37,7 @@ void func_ov001_02261b90(void) {
 
     func_ov000_021bd9ac();
     func_ov000_021bd858();
-    func_ov000_021bd3e0(&slot->unk4, 1);
+    func_ov000_021bd3e0(&slot->recipe, 1);
     int index;
     for (index = 0; index < 2; index++) {
         int id = index + 1;

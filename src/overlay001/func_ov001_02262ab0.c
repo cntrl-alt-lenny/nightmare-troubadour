@@ -1,6 +1,10 @@
+#include "game/ov001_shared.h"
 #include "game/memory_clear.h"
 #include "game/ov000_object.h"
+#include <nnsys/fnd_heap.h>
+#include "game/main_shared.h"
 
+/* Shared bitfields change the two stores to the area coordinates. */
 typedef struct TextState TextState;
 
 extern TextState data_02093df0;
@@ -35,11 +39,6 @@ typedef struct {
 } GraphicsLoadRequest;
 
 typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
-
-typedef struct {
     u8 x, y, width, height;
 } Window;
 
@@ -48,25 +47,15 @@ typedef struct {
     Window window;
 } Menu;
 
-typedef struct {
-    char pad0[0xe8c];
-    int unke8c;
-    int unke90;
-    int unke94;
-} UnkOv001Sub;
-
 extern const Area data_ov001_02262d60;
 extern const char data_ov001_02263198[];
 extern const u8 data_ov001_022631b4[];
-extern HeapInfo data_02096f64;
 extern Menu data_ov000_021c7c04[];
-extern UnkOv001Sub data_ov001_022661e8;
 
 extern int func_0201bafc(void *dest);
 extern void *func_02006d98(const char *name, int align);
 extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
-extern void func_02007320(Ov000TextureNode *p);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
+extern void func_02007320(void *block);
 extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
 extern unsigned char *strcat(unsigned char *dst, const unsigned char *src);
 

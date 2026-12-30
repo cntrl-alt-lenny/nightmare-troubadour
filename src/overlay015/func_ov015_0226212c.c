@@ -5,7 +5,7 @@
 typedef struct {
     u16 sizeUnit;
     u16 ofsName;
-    u8 data[4];
+    u8 data[4]; /* First entry. The dictionary stores sizeUnit bytes per entry. */
 } G3dDictEntryHeader;
 
 typedef struct {
@@ -22,25 +22,11 @@ typedef struct {
     G3dDict dict;
 } G3dMdlSet;
 
-typedef struct {
-    const char *unk0;
-    G3dResFile **unk4;
-    void **unk8;
-    Ov000Unk **unkc;
-    Ov000RenderObj *unk10;
-    int unk14;
-    int *unk18;
-    u32 unk1c_0 : 1;
-    Ov015WorkPartC9C *unk20;
-} Unk021b8e24;
-
 extern int func_ov015_02262474(void);
 extern void *func_ov000_021b8ff8(const char *path);
 extern unsigned char func_ov000_021b8f6c(G3dResFile *file);
 extern void *NNS_G3dGetMdlSet(G3dResFile *file);
-extern void func_020373f4(Ov000RenderObj *obj, void *model);
-extern void func_ov000_021b9c68(Ov000_021b8e24 *dest);
-extern int func_ov000_021b8e24(Ov000_021b8e24 *arg0);
+extern void func_020373f4(G3dRenderObj *object, G3dModel *model);
 extern void DC_StoreAll(void);
 extern void func_ov015_022638ec(void);
 
@@ -85,20 +71,20 @@ int func_ov015_0226212c(void) {
     total = 0;
     for (i = 0; i < 3; i++) {
         if (entry->unk8[i] != 0) {
-            Unk021b8e24 params;
+            Ov000_021b8e24 params;
 
-            func_ov000_021b9c68((Ov000_021b8e24 *)&params);
+            func_ov000_021b9c68(&params);
             params.unk0 = entry->unk8[i];
             params.unk4 = &work->unkC70[i + 2];
             params.unk8 = work->unkAF0;
-            params.unkc = &work->unkB70[objCount];
+            params.unkC = &work->unkB70[objCount];
             params.unk10 = work->unk70;
             params.unk18 = &entry->unk2C[total];
             params.unk20 = &work->unkC9C[objCount];
             if (i == 2) {
                 params.unk1c_0 = 1;
             }
-            count = func_ov000_021b8e24((Ov000_021b8e24 *)&params);
+            count = func_ov000_021b8e24(&params);
             objCount += count;
             total += count;
         }
@@ -106,20 +92,20 @@ int func_ov015_0226212c(void) {
     total = 0;
     for (i = 0; i < 3; i++) {
         if (entry->unk14[i] != 0) {
-            Unk021b8e24 params;
+            Ov000_021b8e24 params;
 
-            func_ov000_021b9c68((Ov000_021b8e24 *)&params);
+            func_ov000_021b9c68(&params);
             params.unk0 = entry->unk14[i];
             params.unk4 = &work->unkC70[i + 5];
             params.unk8 = work->unkAF0;
-            params.unkc = &work->unkB70[objCount];
+            params.unkC = &work->unkB70[objCount];
             params.unk10 = work->unk70;
             params.unk18 = &entry->unkAC[total];
             params.unk20 = &work->unkC9C[objCount];
             if (i == 2) {
                 params.unk1c_0 = 1;
             }
-            count = func_ov000_021b8e24((Ov000_021b8e24 *)&params);
+            count = func_ov000_021b8e24(&params);
             objCount += count;
             total += count;
         }
@@ -127,17 +113,17 @@ int func_ov015_0226212c(void) {
     total = 0;
     for (i = 0; i < 3; i++) {
         if (entry->unk20[i] != 0) {
-            Unk021b8e24 params;
+            Ov000_021b8e24 params;
 
-            func_ov000_021b9c68((Ov000_021b8e24 *)&params);
+            func_ov000_021b9c68(&params);
             params.unk0 = entry->unk20[i];
             params.unk4 = &work->unkC70[i + 8];
             params.unk8 = work->unkAF0;
-            params.unkc = &work->unkB70[objCount];
+            params.unkC = &work->unkB70[objCount];
             params.unk10 = work->unk70;
             params.unk18 = &entry->unk12C[total];
             params.unk20 = &work->unkC9C[objCount];
-            count = func_ov000_021b8e24((Ov000_021b8e24 *)&params);
+            count = func_ov000_021b8e24(&params);
             objCount += count;
             total += count;
         }

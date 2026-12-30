@@ -1,11 +1,6 @@
-typedef unsigned int u32;
+#include "game/ov000_core.h"
 
-typedef struct {
-    u32 unk0_0 : 2;
-    u32 chosen : 1;
-    u32 state : 4;
-    u32 unk0_7 : 25;
-} Ov000Button;
+typedef unsigned int u32;
 
 u32 func_ov000_021b6458(Ov000Button *button) {
     return button->chosen;

@@ -1,5 +1,8 @@
 #include "game/background_load.h"
 #include "game/memory_clear.h"
+#include <nitro/g2.h>
+#include <nitro/gx_load.h>
+#include "game/scene2d.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -11,9 +14,6 @@ typedef struct {
 
 extern u16 data_02060934[];
 extern const char data_ov003_021b9ad4[];
-extern void *G2_GetBG2ScrPtr(void);
-extern void *G2_GetBG3ScrPtr(void);
-extern void GX_LoadBGPltt(void *src, int offset, unsigned int size);
 extern void *func_02006d98(const char *name, int align);
 extern void func_02006d70(void *arg0);
 
@@ -21,13 +21,13 @@ int func_ov003_021b7890(Unk021b7890 *self) {
     GraphicsLoadRequest load;
     void *file;
 
-    *(volatile u16 *)0x400000c &= ~3;
-    *(volatile u16 *)0x400000c = (*(volatile u16 *)0x400000c & 0x43) | 0x404;
-    *(volatile u32 *)0x4000018 = 0;
+    REG_BG2CNT &= ~3;
+    REG_BG2CNT = (REG_BG2CNT & 0x43) | 0x404;
+    REG_BG2OFS = 0;
     MI_CpuClearFast(G2_GetBG2ScrPtr(), 0x600);
-    *(volatile u16 *)0x400000e &= ~3;
-    *(volatile u16 *)0x400000e = (*(volatile u16 *)0x400000e & 0x43) | 0x604;
-    *(volatile u32 *)0x400001c = 0x1fc;
+    REG_BG3CNT &= ~3;
+    REG_BG3CNT = (REG_BG3CNT & 0x43) | 0x604;
+    REG_BG3OFS = 0x1fc;
     MI_CpuClearFast(G2_GetBG3ScrPtr(), 0x600);
     GX_LoadBGPltt(data_02060934, 0x20, 0x20);
     GX_LoadBGPltt(data_02060934, 0x40, 0x20);

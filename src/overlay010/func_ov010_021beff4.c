@@ -1,7 +1,6 @@
 #include "game/memory_clear.h"
 #include "game/scene2d.h"
-
-#define REG_BG2OFS (*(volatile u32 *)0x04000018)
+#include <nitro/g2.h>
 
 typedef struct {
     char pad0[0x1c];
@@ -14,7 +13,6 @@ typedef struct {
 
 extern TextState data_02093df0;
 extern void *G2_GetBG2CharPtr(void);
-extern void *G2_GetBG2ScrPtr(void);
 extern char *func_02026aac(int index);
 extern char *GameText_Get(int id);
 extern void Text_InitArea(TextState *text, int width, int height);

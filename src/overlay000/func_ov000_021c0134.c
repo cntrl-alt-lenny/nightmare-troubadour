@@ -1,6 +1,7 @@
 #include "game/memory_clear.h"
 #include "game/ov000_shared.h"
 #include "game/save.h"
+#include "game/sprite_cell.h"
 
 extern void func_ov000_021c0460(void);
 extern void Ov000_SetBlendWeights(int screen, int first, int second);
@@ -11,7 +12,7 @@ extern int func_02000b40(TextState *text);
 extern void func_02005a54(TextState *text, int delay);
 extern void func_ov000_021c0a04(void);
 extern void NNS_G2dTickCellAnimation(CellAnimation *animation, int step);
-extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, u16 affine, int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode, int mosaic);
+extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, unsigned short affine, int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode, int mosaic);
 
 void func_ov000_021c0134(void)
 {

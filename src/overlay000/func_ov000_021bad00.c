@@ -1,6 +1,6 @@
 typedef unsigned int u32;
 
-extern void func_02045050(u32 *key);
+extern void func_02045050(const void *src);
 
 void func_ov000_021bad00(u32 *src) {
     u32 key[8];

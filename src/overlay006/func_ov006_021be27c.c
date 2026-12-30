@@ -1,49 +1,20 @@
 #include "game/shared_scene.h"
+#include "game/ov006_shared.h"
 
 typedef struct Script Script;
 
-typedef struct Node {
-    struct Node *parent;
-    char pad4[0x10];
-    short id;
-    u16 unk16_0 : 1;
-} Node;
-
-typedef struct {
-    Node *node;
-    int depth;
-} NodeEntry;
-
-typedef struct {
-    Script *script;
-    char pad4[0xc];
-    int unk10;
-    char pad14[0x10];
-    int unk24;
-    int unk28;
-    int unk2C;
-    int unk30;
-    int unk34;
-    char pad38[0x18];
-    int unk50;
-    char pad54[0x18];
-    NodeEntry *unk6C;
-    int unk70;
-} UnkStruct;
-
 extern char data_02092970[];
-extern void *func_ov006_021bcf00(UnkStruct *self, int arg);
-extern int func_ov006_021bcac0(UnkStruct *self);
+extern int func_ov006_021bcac0(Ov006_021bb7dc *self);
 extern Script *func_0201f130(void *entry);
 extern int Script_Start(Script *script);
 extern void *Script_FindObject(Script *script, int type, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);
 
-int func_ov006_021be27c(UnkStruct *self) {
+int func_ov006_021be27c(Ov006_021bb7dc *self) {
     int i;
     enum { MODE_A, MODE_B } mode;
     void *object;
-    Node *node;
+    Ov006_021bd748 *node;
 
     self->unk24 = self->unk10 != 0;
     if (self->unk10 == 1) {

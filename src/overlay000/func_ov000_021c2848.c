@@ -1,16 +1,5 @@
 #include "game/ov000_shared.h"
-
-typedef struct Portrait {
-    char pad0[0x98];
-    u32 unk98_0 : 8;
-    u32 expression : 4;
-    u32 unk98_12 : 13;
-    u32 talking : 1;
-    u32 unk98_26 : 6;
-    u32 unk9c;
-} Portrait;
-
-extern Portrait data_ov000_0225d094[];
+#include "game/ov000_story.h"
 
 extern u32 func_ov000_021c0094(void);
 extern void Ov000_UpdatePortrait(Portrait *portrait);

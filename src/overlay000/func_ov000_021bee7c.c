@@ -1,5 +1,6 @@
 #include "game/ov000_shared.h"
 #include "game/angle_tables.h"
+#include "game/scene2d.h"
 
 extern void Ov000_HidePlanes(int screen, int planes);
 extern u16 *Layer_GetMap(int layer);
@@ -21,15 +22,18 @@ void func_ov000_021bee7c(void) {
         int remaining = bg->unk1c - 4;
         int progress, y, x;
         u16 *map;
-        if (remaining < 0)
+        if (remaining < 0) {
             remaining = 0;
+        }
         if (bg->wipeUncovers) {
-            if ((bg->wipeUncovers) == 1 && remaining == 0)
+            if ((bg->wipeUncovers) == 1 && remaining == 0) {
                 Ov000_HidePlanes(1, 4);
+            }
         }
         progress = (gSinCosTable[2 * ((remaining * 0x4000 / 255) >> 4) + 1] * 255) >> 12;
-        if (bg->wipeUncovers)
+        if (bg->wipeUncovers) {
             progress = 255 - progress;
+        }
         map = Layer_GetMap(7);
         switch (bg->wipePattern) {
         case 0: {
@@ -78,11 +82,13 @@ void func_ov000_021bee7c(void) {
                     for (x = 0; x < 32; x++) {
                         int draw = 0;
                         if (reverse > 0) {
-                            if (limit - x - y <= 0)
+                            if (limit - x - y <= 0) {
                                 draw = 1;
+                            }
                         } else {
-                            if ((limit - x - y > 0 ? limit - x - y : 0) > 0)
+                            if ((limit - x - y > 0 ? limit - x - y : 0) > 0) {
                                 draw = 1;
+                            }
                         }
                         if (draw) {
                             u16 entry = tile | 0x7000;
@@ -109,11 +115,13 @@ void func_ov000_021bee7c(void) {
                     for (x = 0; x < 32; x++) {
                         int draw = 0;
                         if (reverse > 0) {
-                            if (limit - x - y <= 0)
+                            if (limit - x - y <= 0) {
                                 draw = 1;
+                            }
                         } else {
-                            if ((limit - x - y > 0 ? limit - x - y : 0) > 0)
+                            if ((limit - x - y > 0 ? limit - x - y : 0) > 0) {
                                 draw = 1;
+                            }
                         }
                         if (draw) {
                             u16 entry = tile | 0x7000;
@@ -132,7 +140,7 @@ void func_ov000_021bee7c(void) {
     case 2:
         func_ov000_021bf924(18, -72);
     case 1:
-        *(volatile u32 *)0x04001014 = (-data_ov000_0225cf38 >> 3) & 0x1ff;
+        REG_DB_BG1OFS = (-data_ov000_0225cf38 >> 3) & 0x1ff;
         data_ov000_0225cf38++;
         break;
     case 3:
@@ -146,13 +154,14 @@ void func_ov000_021bee7c(void) {
     switch (bg->unk14_0) {
     case 1:
         frame += 4;
-        if (frame > 255)
+        if (frame > 255) {
             frame = 255;
+        }
         if (frame < 32) {
             int sine = gSinCosTable[2 * ((frame * 0x4000 / 32) >> 4)];
             int offset = (-32 * sine >> 12) & 0x1ff;
-            *(volatile u32 *)0x04001010 = offset;
-            *(volatile u32 *)0x04001014 = offset;
+            REG_DB_BG0OFS = offset;
+            REG_DB_BG1OFS = offset;
             func_ov000_021b7d58(1, 31);
             Ov000_AddBrightPlanes(1, 35);
             Ov000_SetBrightness(1, -(16 * sine >> 12));
@@ -164,15 +173,16 @@ void func_ov000_021bee7c(void) {
         } else {
             int sine = gSinCosTable[2 * ((0x4000 - (frame - 32) * 0x4000 / 32) >> 4)];
             int offset = (32 * sine >> 12) & 0x1ff;
-            *(volatile u32 *)0x04001010 = offset;
-            *(volatile u32 *)0x04001014 = offset;
+            REG_DB_BG0OFS = offset;
+            REG_DB_BG1OFS = offset;
             Ov000_SetBrightness(1, -(16 * sine >> 12));
         }
         break;
     case 2:
         frame++;
-        if (frame > 255)
+        if (frame > 255) {
             frame = 255;
+        }
         if (frame == 1) {
             func_ov000_021bfc10();
             bg->unk10 = 0;

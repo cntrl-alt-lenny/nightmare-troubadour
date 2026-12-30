@@ -2,14 +2,6 @@
 #include <nitro/gx_load.h>
 #include "game/scene2d.h"
 
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
-#define REG_BG3CNT (*(volatile u16 *)0x0400000e)
-#define REG_BG3OFS (*(volatile u32 *)0x0400001c)
-#define REG_WIN0H (*(volatile u16 *)0x04000040)
-#define REG_WIN0V (*(volatile u16 *)0x04000044)
-#define REG_WININ (*(volatile u16 *)0x04000048)
-#define REG_WINOUT (*(volatile u16 *)0x0400004a)
-
 extern u16 data_02060934[];
 extern TextState data_02093df0;
 

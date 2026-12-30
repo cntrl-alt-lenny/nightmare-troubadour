@@ -1,5 +1,6 @@
 #include "game/memory_clear.h"
 #include "game/ov008_shared.h"
+#include "game/scene2d.h"
 
 typedef struct SoundEntry SoundEntry;
 
@@ -12,7 +13,6 @@ typedef struct {
 } UnkStruct;
 
 extern int func_0202e214(u32 id, int frames);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 
 int func_ov008_021b6d3c(UnkStruct *self) {
     MI_CpuClear32(&data_ov008_021b6f70, sizeof(data_ov008_021b6f70));

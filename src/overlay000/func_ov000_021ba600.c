@@ -1,6 +1,5 @@
 #include "game/ov000_shared.h"
 
-extern Ov000_0225a844 *data_ov000_0225a844;
 extern int func_ov000_021ba73c(Ov000_0225a844 *node);
 
 void func_ov000_021ba600(void)
