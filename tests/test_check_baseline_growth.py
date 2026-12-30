@@ -559,6 +559,13 @@ class TestConfigIsReadStrictly(ConfigCase):
             with self.subTest(new=new):
                 self._refuses("symbols.txt", line, new)
 
+    def test_our_own_table_beside_the_regions_is_no_dsd_file(self):
+        self._config()
+        (self.root / "config/pairs.tsv").write_text("eur\tmodule\n")
+        self.assertEqual(self._run(self.root, V2)[0], 0)
+        (self.root / "config/other.tsv").write_text("")
+        self.assertEqual(self._run(self.root, V2)[0], 2)
+
     def test_unknown_missing_and_unlisted_files(self):
         self._config()
         for name in ("real.txt", "overlays/ov002/symbols.txt", "overlays/ov002/delinks.txt",
