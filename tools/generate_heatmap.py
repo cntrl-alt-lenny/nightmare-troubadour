@@ -194,7 +194,7 @@ def render_svg(report: dict, version: str) -> str:
     out.append(f'<rect x="0" y="0" width="{WIDTH}" height="{HEADER_H}" fill="#1f2429"/>')
     out.append(
         f'<text x="14" y="22" class="title">'
-        f'GX Spirit Caller — decomp progress ({version})'
+        f'Nightmare Troubadour — decomp progress ({version})'
         f'</text>'
     )
     out.append(

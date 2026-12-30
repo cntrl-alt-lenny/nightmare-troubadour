@@ -1,38 +1,14 @@
 #!/usr/bin/env python3
 
 """
-patch_lcf_arm9_align.py — rewrite `ALIGNALL(4)` to `ALIGNALL(2)` in the
-`.arm9` segment (and per-segment list) of a dsd-generated arm9.lcf.
+patch_lcf_arm9_align.py: ALIGNALL(4) becomes ALIGNALL(2) for the main program in arm9.lcf.
 
-Context: dsd's LCF template hardcodes `ALIGNALL(4)` per segment. For
-the `.arm9` main code segment specifically, we need `ALIGNALL(2)` so
-mwldarm permits Thumb .text sections whose `sh_addralign=2` (patched
-by `tools/patch_section_align.py`) to land at 2-aligned addresses.
-Without this post-process, mwldarm honors `ALIGNALL(4)` and re-raises
-every section back to 4-alignment at link time, defeating the .o-level
-fix and breaking `dsd check modules` for every module.
-
-Scope: by default ONLY touches `.arm9`. Brief 131 added the ability to
-target additional overlay segments (e.g. `.ov004`) via the
-`--also-segments` flag — used by `configure.py` to fix the ov004
-cascade where dsd-carved gap objects expose 2-aligned Thumb function
-boundaries.
-
-Invocation is appended to the `dsd lcf` ninja rule so the LCF is
-always patched before mwldarm reads it. Idempotent — running on an
-already-patched LCF is a no-op.
-
-See also:
-  - docs/research/thumb-align-wall.md — the root cause writeup
-  - tools/patch_section_align.py — the companion .o-level patcher
-  - docs/research/ov004-thunk-section-fix.md — brief 131 ov004 fix
-    (`--also-segments` use case)
-
-Usage:
+`dsd lcf` writes ALIGNALL(4) for every module. The main program holds Thumb functions
+that start on a 2-byte boundary; with 4 the linker would move them, whatever
+tools/patch_section_align.py did to the object files. The overlays hold no Thumb code
+and stay at 4. Part of the `lcf` rule of tools/configure.py; a second run changes nothing.
 
     python tools/patch_lcf_arm9_align.py build/eur/arm9.lcf
-    python tools/patch_lcf_arm9_align.py build/eur/arm9.lcf \\
-        --also-segments .ov004
 """
 
 from __future__ import annotations
@@ -103,9 +79,7 @@ def patch_lcf_text(
     any segment whose block or ALIGNALL isn't found, or whose value
     is already at the target.
 
-    `segments` defaults to `(".arm9",)` to preserve the original
-    single-segment behaviour. Brief 131 added `--also-segments` to
-    cover ov004's Cat 4 alignment cascade.
+    `segments` defaults to the main program alone.
     """
     changed: list[str] = []
     for segment in segments:
@@ -185,8 +159,7 @@ def patch_file(
 def main() -> int:
     ap = argparse.ArgumentParser(
         description="Rewrite ALIGNALL(N) inside the .arm9 segment "
-                    "(and any extra segments) of a dsd-generated "
-                    "arm9.lcf. Idempotent.",
+                    "of a dsd-generated arm9.lcf. Idempotent.",
     )
     ap.add_argument("path", type=Path, help="Path to arm9.lcf")
     ap.add_argument(
@@ -195,19 +168,10 @@ def main() -> int:
              "(default: 2). Raising it would revert to the pre-patch "
              "state.",
     )
-    ap.add_argument(
-        "--also-segments", nargs="*", default=[],
-        help="Additional LCF segment names (with leading dot, e.g. "
-             "`.ov004`) to rewrite alongside `.arm9`. Used by brief "
-             "131 to fix ov004's dsd-carved Thumb gap alignment "
-             "cascade.",
-    )
     args = ap.parse_args()
-    segments = (".arm9",) + tuple(args.also_segments)
     return patch_file(
         args.path,
         target_alignall=args.target_alignall,
-        segments=segments,
     )
 
 

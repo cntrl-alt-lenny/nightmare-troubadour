@@ -47,10 +47,12 @@ game has no C for. In the other four base equals sp2 and only sp2p3 differs. The
 knows a `u8` or `u16` is never negative (`version_u8_as_short.c`, `version_u16_to_64.c`,
 `version_u8_shifted_out.c`). A search of the European code for those shapes found no place that decides.
 
-base is preferred for its date, which is weaker evidence. The compilers say when they were built: base
-13 May 2005, sp2 11 August 2005, sp2p3 11 October 2005. The game came out in Japan around July and in the
-USA around August 2005, and those two versions have nearly the same code. **The release dates are from
-memory and were not checked.** Builds between base and sp2 may have existed; none is installed.
+base is the choice because of the dates. The compilers say when they were built: base 13 May 2005, sp2
+11 August 2005, sp2p3 11 October 2005. The Japanese game was in the shops on 21 July 2005
+([Inside Games](https://www.inside-games.jp/article/2005/04/22/16167.html),
+[Nintendo World Report](https://nintendoworldreport.com/game/1277/yu-gi-oh-nightmare-troubadour-nintendo-ds)),
+before sp2 existed, and the three games share nine tenths of their functions byte for byte. A build between
+base and sp2 that is not installed here remains possible.
 
 **Flags.** 1,266 matching drafts, compiled again with 1.2/base and one flag changed:
 

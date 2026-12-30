@@ -103,10 +103,7 @@ data_ov001_02263248 kind:bss addr:0x02263248
 data_ov001_02263260 kind:bss addr:0x02263260
 data_ov001_02263370 kind:bss addr:0x02263370
 data_ov001_02263384 kind:bss addr:0x02263384
-data_ov001_02264c60 kind:bss addr:0x02264c60 ambiguous
 data_ov001_022661e8 kind:bss addr:0x022661e8
-data_ov001_02266420 kind:bss addr:0x02266420 ambiguous
-data_ov001_0226b4a8 kind:bss addr:0x0226b4a8 ambiguous
 data_ov001_0226d1e8 kind:bss addr:0x0226d1e8
 data_ov001_0226d524 kind:bss addr:0x0226d524
 data_ov001_0226d530 kind:bss addr:0x0226d530

@@ -36,7 +36,7 @@ def mwccarm_url(tag: str, host: Platform) -> str:
 
 def wibo_url(tag: str, host: Platform) -> str:
     del host
-    return f"https://github.com/decompals/wibo/releases/download/{tag}/wibo"
+    return f"https://github.com/decompals/wibo/releases/download/{tag}/wibo-x86_64"
 
 
 def objdiff_url(tag: str, host: Platform) -> str:
@@ -205,7 +205,7 @@ def _install(args: argparse.Namespace, host: Platform) -> int:
     key = "mwccarm" if args.tool == "mwccarm" else f"{args.tool}-{host.system}-{host.machine}"
     expected = HASHES.get(key)
     if not expected:
-        if key in {"mwccarm", "dsd-windows-x86_64", "arm-binutils-windows-x86_64"}:
+        if key in {"mwccarm", "dsd-windows-x86_64", "wibo-linux-x86_64", "arm-binutils-windows-x86_64"}:
             raise RuntimeError(f"Missing SHA-256 list for {key}")
         print(f"Warning: no SHA-256 list for {key}", file=sys.stderr)
 
@@ -281,7 +281,7 @@ def _stage(tool: str, source: Path | bytes, expected: dict[str, str] | None,
             _extract_arm_binutils(source, url, staged, host)
     else:
         if isinstance(source, Path):
-            filename = {"objdiff": "objdiff-cli", "dsd": "dsd", "wibo": "wibo"}[tool]
+            filename = {"objdiff": "objdiff-cli", "dsd": "dsd", "wibo": "wibo-x86_64"}[tool]
             source = (source / (filename + host.exe)).read_bytes()
         if expected:
             _checked_files(expected, lambda name: source)

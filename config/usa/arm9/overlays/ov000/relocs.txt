@@ -1136,7 +1136,7 @@ from:0x021c0634 kind:arm_call to:0x021c0644 module:overlay(0)
 from:0x021c064c kind:arm_call to:0x02018968 module:main
 from:0x021c0668 kind:arm_call to:0x0227d2e8 module:overlay(15)
 from:0x021c0674 kind:arm_call to:0x0227be00 module:overlay(15)
-from:0x021c06b4 kind:load to:0x02282348 module:overlays(1,15)
+from:0x021c06b4 kind:load to:0x02282348 module:overlay(15)
 from:0x021c06b8 kind:load to:0x021c58b8 module:overlay(0)
 from:0x021c06c4 kind:arm_call to:0x020198c8 module:main
 from:0x021c06e4 kind:arm_call to:0x021bdd28 module:overlay(0)

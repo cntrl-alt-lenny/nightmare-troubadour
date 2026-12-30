@@ -696,63 +696,6 @@ class TestTrailingPromotionCollapse(unittest.TestCase):
         self.assertEqual(info2["trailing_promoted_collapsed"], 0)
 
 
-class TestStragglerSmoke(unittest.TestCase):
-    """Verify the brief 212 fix on the brief 209 stragglers' real
-    `.o.resolved` files, if a sibling decomper worktree has built
-    them. Skipped on fresh checkouts."""
-
-    def _decomper_build(self) -> Path | None:
-        """Look for a sibling decomper worktree's build tree. Brief
-        212 was implemented on a Windows host where the worktrees
-        sit at `C:/Users/leona/Dev/gx-spirit-caller/<role>/`. Tests
-        check a few common parent layouts before giving up."""
-        candidates = [
-            Path("../decomper/build/eur"),
-            Path("../../decomper/build/eur"),
-            Path("C:/Users/leona/Dev/gx-spirit-caller/decomper/build/eur"),
-        ]
-        for c in candidates:
-            if c.is_dir():
-                return c.resolve()
-        return None
-
-    def test_start_map_collapses_one_trailing_a(self) -> None:
-        dec = self._decomper_build()
-        if dec is None:
-            self.skipTest("no decomper build tree found")
-        delinks = list(
-            dec.glob("delinks/**/Ov011_StartMap.o.resolved")
-        )
-        if not delinks:
-            self.skipTest("straggler delink .o.resolved not present")
-        buf = delinks[0].read_bytes()
-        _new_buf, info = rewrite_mapping_symbols(buf)
-        # Brief 212 expectation: collapse exactly 1 trailing $a (the
-        # 0x0400000c word after the 0xffe01fff data word).
-        # Post-brief-212 idempotency: if the build artifact has
-        # ALREADY been processed (re-run on disk), pass 2 finds
-        # nothing to collapse → 0. Either outcome verifies the fix
-        # landed; the 0 case just proves it stuck.
-        self.assertIn(info["trailing_promoted_collapsed"], (0, 1))
-
-    def test_update_choosing_collapses_four_trailing_a(self) -> None:
-        dec = self._decomper_build()
-        if dec is None:
-            self.skipTest("no decomper build tree found")
-        delinks = list(
-            dec.glob("delinks/**/Ov011_UpdateChoosing.o.resolved")
-        )
-        if not delinks:
-            self.skipTest("straggler delink .o.resolved not present")
-        buf = delinks[0].read_bytes()
-        _new_buf, info = rewrite_mapping_symbols(buf)
-        # Brief 212 expectation: 4 trailing $a's collapsed (the four
-        # ARM-like pool entries after the 0xffe01fff data word).
-        # Post-brief-212 idempotency: 0 is also acceptable (see
-        # sibling test for the rationale).
-        self.assertIn(info["trailing_promoted_collapsed"], (0, 4))
-
-
 class TestSweepMode(unittest.TestCase):
     """`--sweep` audit mode: walk an objdiff.json without modifying
     the .o files, return per-unit shape rows + would_change flag."""

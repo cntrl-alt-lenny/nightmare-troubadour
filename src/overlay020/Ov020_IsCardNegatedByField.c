@@ -1,0 +1,29 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_decision_cards.h"
+#include "game/card_text.h"
+#include "game/ov020_recheck.h"
+
+#include "game/ov020_negation.h"
+
+extern unsigned int Card_GetType(int id);
+extern unsigned int Card_GetIcon(int id);
+extern int Card_IsNegationException12D3Or147E(int card);
+
+/* Whether an effect on the field negates this card of the player. */
+int Ov020_IsCardNegatedByField(int player, int id)
+{
+    struct NegationFlags state;
+    func_ov020_021ee6d4(&state);
+    if (Card_IsNegationException12D3Or147E(id)) return 0;
+    if (Card_GetType(id) == CARD_TYPE_TRAP) {
+        if (state.trapsNegated[player] == 2 && id != ROYAL_DECREE) return 1;
+        if (state.trapsNegated[player] == 1) return 1;
+        if (state.continuousTrapsNegated && Card_GetIcon(id) == 4) return 1;
+    } else {
+        if (state.spellsNegated[player]) return 1;
+        if (state.continuousSpellsNegated && Card_GetIcon(id) == 4) return 1;
+        if (state.equipsNegated && (Card_GetIcon(id) == 3 || Card_IsMonster(id))) return 1;
+        if (state.fieldSpellsNegated && Card_GetIcon(id) == 2) return 1;
+    }
+    return 0;
+}

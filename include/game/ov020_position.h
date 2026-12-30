@@ -1,0 +1,7 @@
+/* Screen positions passed between the duel board and its drawing routines. */
+#ifndef GAME_OV020_POSITION_H_
+#define GAME_OV020_POSITION_H_
+
+typedef struct { int x, y; } Ov020Point;
+
+#endif

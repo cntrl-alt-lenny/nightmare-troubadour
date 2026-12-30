@@ -1,0 +1,56 @@
+# Draws the progress pictures after a merge and puts them on the branch `progress-visuals`,
+# which holds nothing else and is replaced each time. It needs no ROM and no compiler.
+name: Progress pictures
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'config/**/symbols.txt'
+      - 'config/**/delinks.txt'
+      - 'src/**'
+      - 'libs/**'
+      - 'tools/progress.py'
+      - 'tools/generate_progress_bars.py'
+      - 'tools/generate_heatmap.py'
+      - '.github/workflows/progress.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: progress
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Draw
+        run: |
+          python tools/generate_progress_bars.py
+          for region in eur usa jpn; do
+            python tools/generate_heatmap.py --version "$region"
+          done
+
+      - name: Publish
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir out
+          cp assets/*.svg out/
+          cd out
+          git init -q -b progress-visuals
+          git add .
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Progress pictures of ${GITHUB_SHA:0:12}"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" progress-visuals

@@ -90,14 +90,12 @@ one accepted EUR port replaces those files and defines the whole object.
 
 It needs EUR and target extracts from configured builds and the compilers in tools/mwccarm.
 Start --write from a clean git tree. Check for new files as well as changes to tracked files.
-After --write: configure, `ninja sha1`, check_references.py, check_delink_dupes.py, and once both
-regions are done `cross_region_aliases.py --write`. `port_to_region.py` ports one file by fingerprint
+After --write: configure, `ninja sha1`, check_references.py, check_delink_dupes.py. `port_to_region.py` ports one file by fingerprint
 and stays for that; this tool does not use it.
 """
 from __future__ import annotations
 
 import argparse
-import ast
 import json
 import os
 import re
@@ -119,6 +117,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import proven_objects  # noqa: E402
 from check_references import R_ARM_ABS32, read_object  # noqa: E402
+from compilers import CC_FLAGS, compiler_of, language_flag  # noqa: E402
 from parsers import parse_delinks_file  # noqa: E402
 from routing_suffixes import split_routing_suffix  # noqa: E402
 
@@ -132,7 +131,7 @@ HAS_ADDRESS = re.compile(r"(?<![0-9a-f])0[12][0-9a-f]{6}(?![0-9a-f])")
 SHORT_ADDRESS = re.compile(     # 21e2818, 0x21e2818; cf17c only counts if an EUR address ends with it; f2270 is a field
     r"(?:^0x|(?<![0-9A-Za-z]))(?:(2[0-9a-f]{6})|(?!f\d+(?![0-9a-z]))(?=[a-f]*\d)(?=\d*[a-f])([0-9a-f]{5,6}))"
     r"(?![0-9A-Za-z])")
-CALLS_ANOTHER = {("Ov009_LayOutDialog", "sprintf")}     # one call: USA and JPN use OS_SPrintf there
+CALLS_ANOTHER: set[tuple[str, str]] = set()     # (function, callee): a call that goes elsewhere in USA and JPN
 WORD = re.compile(r"\b[A-Za-z_]\w*\b")
 
 
@@ -903,46 +902,19 @@ def text_before_is_blank(parts: list[str]) -> bool:
 
 # --------------------------------------------------------------------------- compile and compare
 
-def compiler_setup(root: Path) -> tuple[list[str], dict[str, tuple[str, str]]]:
-    """The flags and the compiler of each source suffix, read from configure.py (it has no importable form)."""
-    text = (root / "tools/configure.py").read_text(encoding="utf-8")
-    values: dict[str, object] = {}
-    for node in ast.parse(text).body:
-        if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name):
-            value = node.value
-            if isinstance(value, ast.Call) and getattr(value.func, "attr", "") == "join" and value.args:
-                value = value.args[0]
-            try:
-                values[node.targets[0].id] = ast.literal_eval(value)
-            except ValueError:
-                continue
-    tiers = {values[f"{t}_C_SUFFIX"]: values[f"{t}_MWCC_VERSION"] for t in ("LEGACY_SP3", "THUMB", "LEGACY", "SP1P2")}
-    tiers = {suffix: (version, "-lang=c99") for suffix, version in tiers.items()}
-    tiers[".cpp"] = (values["MWCC_VERSION"], "-lang=c++")
-    tiers[".c"] = (values["MWCC_VERSION"], "-lang=c99")
-    return shlex.split(" ".join(values["CC_FLAGS"])), tiers
-
-
 def compile_unit(root: Path, shadow: Path, region: str, path: str, text: str) -> Path | str:
     """Compile `text` as `path` inside the shadow tree; returns the object or the compiler's message."""
-    if root not in SETUP:
-        SETUP[root] = compiler_setup(root)
-    flags, tiers = SETUP[root]
     source = shadow / path
     source.parent.mkdir(parents=True, exist_ok=True)
     source.write_text(text, encoding="utf-8", newline="\n")
     built = source.with_name(source.name + ".o")
     built.unlink(missing_ok=True)
-    version, language = next(v for suffix, v in tiers.items() if path.endswith(suffix))
     includes = [root / "include", *(p for p in sorted((root / "libs").glob("*/include")))]
-    command = [*shlex.split(os.environ.get("WINE", "")), str(root / "tools/mwccarm" / version / "mwccarm.exe"),
-               *flags, *(x for i in includes for x in ("-i", str(i))), language, "-d", region,
+    command = [*shlex.split(os.environ.get("WINE", "")), str(root / "tools/mwccarm" / compiler_of(path) / "mwccarm.exe"),
+               *shlex.split(" ".join(CC_FLAGS)), *(x for i in includes for x in ("-i", str(i))), language_flag(path), "-d", region,
                "-c", str(source), "-o", str(built)]
     done = subprocess.run(command, capture_output=True, text=True, errors="replace", cwd=root, check=False)
     return built if built.is_file() else (done.stdout + done.stderr).strip()[:600] or "no output"
-
-
-SETUP: dict[Path, tuple[list[str], dict[str, tuple[str, str]]]] = {}
 
 
 @dataclass

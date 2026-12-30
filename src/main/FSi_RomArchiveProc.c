@@ -1,0 +1,19 @@
+#include "game/archive_data.h"
+#include "game/card_service.h"
+#include "game/file_system.h"
+
+/* The function of the card's archive: holds the card's lock from BEGIN to END. */
+int FSi_RomArchiveProc(FsFile *file, int command) {
+    switch (command) {
+    case FS_COMMAND_BEGIN:
+        CARD_LockRom(gRomArchiveLockId);
+        return 0;
+    case FS_COMMAND_END:
+        CARD_UnlockRom(gRomArchiveLockId);
+        return 0;
+    case FS_COMMAND_WRITE:
+        return 4;
+    default:
+        return 8;
+    }
+}
