@@ -1,11 +1,9 @@
-typedef struct Node {
-    char pad0[0x10];
-    struct Node *next;
-} Node;
+#include "game/types.h"
+#include "game/library_objects.h"
 
-int func_020371b0(Node **list, Node *node) {
-    Node *cur;
-    Node *prev = *list;
+int func_020371b0(G3dAnmObj **list, G3dAnmObj *node) {
+    G3dAnmObj *cur;
+    G3dAnmObj *prev = *list;
 
     if (prev == 0) {
         return 0;

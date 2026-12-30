@@ -1,13 +1,7 @@
+#include "game/ov003_shared.h"
 #include "game/background_load.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/graphics_file.h"
-
-typedef struct {
-    char pad0[0x80];
-    int unk80, unk84, unk88, unk8c;
-    char pad90[4];
-    int unk94, unk98;
-} UnkStruct;
 
 extern const char *data_ov003_021b9818[];
 extern const char data_ov003_021b9a6c[];
@@ -16,7 +10,7 @@ extern void *func_02006d98(const char *name, int align);
 extern void func_02006d70(void *arg0);
 extern void *G2_GetBG3CharPtr(void);
 
-int func_ov003_021b6fb8(UnkStruct *self, int index) {
+int func_ov003_021b6fb8(Ov003_021bb224 *self, int index) {
     if (self->unk94 != index) {
         self->unk94 = index;
         if (index != 0) {

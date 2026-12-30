@@ -5,13 +5,6 @@
 #include "game/ov020_board.h"
 #include "game/ov020_shared.h"
 
-typedef struct {
-    char pad0[0xbbc];
-    int mode;
-} Unk_022835d4;
-
-extern Unk_022835d4 data_ov020_022835d4;
-
 extern int func_ov020_0225ec08(Ov020Dialog *dialog);
 extern int func_ov020_0226e01c(Ov020DuelStatus *status);
 extern int func_ov020_02265690(Ov020Banner *banner);

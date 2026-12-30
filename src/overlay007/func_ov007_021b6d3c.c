@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov007_shared.h"
 
 extern void *func_0202d7fc(int a, int b, int c, int d);

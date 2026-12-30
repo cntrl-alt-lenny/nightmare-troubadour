@@ -4,7 +4,7 @@
 #include "game/ov020_dialog.h"
 #include "nitro/g2.h"
 #include "game/ov020_shared.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov020_turn_view.h"
 
 #ifndef REG_DB_WIN1H

@@ -1,3 +1,4 @@
+#include "game/pxi_callbacks.h"
 #include "game/power.h"
 #include <nitro/shared_work.h>
 #include "game/types.h"
@@ -15,8 +16,7 @@ extern UnkStruct_020490a0 data_021b4dcc;
 
 extern void PXI_Init(void);
 extern int PXI_IsCallbackReady(int tag, int processor);
-extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
-extern void func_02050ebc(int unused, unsigned int word, int error);
+extern void func_02050ebc(int unused, void *payload, int error);
 
 void func_02050fa8(void) {
     int i;

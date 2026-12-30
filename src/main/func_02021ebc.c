@@ -22,7 +22,7 @@ typedef struct {
     ScriptModelResources resources;
 } ScriptModel;
 
-extern int func_0200a928(Object3d *object, unsigned int mode, int val, int flag);
+extern int func_0200a928(Object3d *object, int mode, unsigned int val, int flag);
 extern int func_0200a4f0(Object3d *object, unsigned int mode, int val, int flag);
 extern int func_0200a750(Object3d *object, u32 mode, u32 val, int flag);
 extern int func_0200a2a8(Object3d *object, unsigned int unk1, int unk2, int unk3);

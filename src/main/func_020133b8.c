@@ -1,15 +1,11 @@
-typedef struct {
-    int unk0;
-    char pad4[0xc];
-    unsigned char unk10;
-} UnkStruct_020133b8;
+#include "game/main_shared.h"
 
 extern unsigned int func_020189e0(void);
 extern int func_02018640(int arg0);
 extern int func_ov000_021c402c(int row, int column);
 extern int func_0201379c(int arg0, int arg1);
 
-void func_020133b8(UnkStruct_020133b8 *arg0) {
+void func_020133b8(Main_020192dc *arg0) {
     int row = arg0->unk10;
     int kind = func_020189e0();
 

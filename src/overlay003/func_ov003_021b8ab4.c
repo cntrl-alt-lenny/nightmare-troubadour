@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov003_shared.h"
 
 int func_ov003_021b8ab4(Ov003ScrollBar *bar) {

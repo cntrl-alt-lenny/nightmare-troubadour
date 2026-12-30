@@ -1,62 +1,16 @@
+#include "game/ov020_view.h"
+#include "game/script_player.h"
 #include "game/scene2d.h"
 #include "game/ov020_board.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/save.h"
 #include "game/shared_scene.h"
 
-typedef struct Script Script;
-
-typedef struct {
-    char path[0x20];
-    int unk20;
-    int unk24;
-} Ov020Picture;
-
-typedef struct {
-    Script *unk0;
-    Script *unk4;
-    int unk8;
-    int unkc;
-    int unk10;
-    Ov020Picture unk14[46];
-    Ov020Picture unk744[10];
-    Ov020Picture unk8d4[2];
-    Ov020Picture unk924[6];
-    Ov020Picture unka14[2];
-    char unka64[10][0x20];
-    int unkba4;
-    int unkba8;
-    int unkbac;
-    char padbb0[4];
-    int unkbb4;
-    int unkbb8;
-    int mode;
-    int unkbc0;
-    int unkbc4;
-    int unkbc8;
-    int unkbcc;
-    char padbd0[8];
-    Ov020BoardLocation unkbd8;
-    Ov020BoardLocation unkbda[2];
-    Ov020BoardLocation unkbde[2];
-    char padbe2[0x26];
-    int unkc08;
-    int unkc0c;
-    int unkc10;
-    int unkc14[3];
-    int unkc20;
-    char padc24[0x34];
-    int unkc58;
-    char padc5c[0x44];
-} Unk_022835d4;
-
-extern Unk_022835d4 data_ov020_022835d4;
-extern char data_02077f10[];
-extern char data_0207b3d0[];
+extern const u32 data_02077f10[];
+extern const u32 data_0207b3d0[];
 extern short data_ov020_0227f5a4[][2];
 extern short data_ov020_0227f5a6[][2];
 
-extern Script *func_0201f130(void *entry);
 extern int Script_Start(Script *script);
 extern int func_020202fc(int index, int value);
 extern int func_020202b8(int option, char *value);

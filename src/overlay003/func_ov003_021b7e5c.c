@@ -1,14 +1,11 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov003_shared.h"
 #include "game/script_player.h"
 
-typedef struct Script Script;
-
-extern char data_02087eb0[];
-extern char data_02087cc0[];
+extern const u32 data_02087eb0[];
+extern const u32 data_02087cc0[];
 extern const char data_ov003_021b9aec[];
 extern const char data_ov003_021b9b00[];
-extern Script *func_0201f130(void *entry);
 extern int Script_Start(Script *script);
 extern int func_020202b8(int option, char *value);
 extern int sprintf(char *dst, const char *fmt, ...);

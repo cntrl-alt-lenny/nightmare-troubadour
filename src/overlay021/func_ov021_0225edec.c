@@ -1,4 +1,5 @@
-#include "game/memory_clear.h"
+#include "game/card_files.h"
+#include <nitro/mi.h>
 #include "game/save.h"
 #include "game/display_load.h"
 #include "game/model_globals.h"
@@ -8,10 +9,8 @@
 #include "game/ov000_core.h"
 #include "game/scene2d.h"
 
-typedef struct CardData CardData;
-
 extern Allocator data_ov021_0226239c;
-extern CardData data_ov021_022622f0;
+extern CardFiles data_ov021_022622f0;
 
 extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness);
 extern void Screen_Reset(void);
@@ -42,7 +41,7 @@ extern void GX_SetBankForSubOBJ(int banks);
 extern void GX_SetBankForSubOBJExtPltt(int banks);
 extern void GXS_SetGraphicsMode(unsigned int v);
 extern void Text_SetWidthModeForLanguage(int language);
-extern void func_02027eb8(CardData *files);
+extern void func_02027eb8(CardFiles *files);
 extern void func_02026fd4(int unusedLanguage);
 extern void Layer_SetSpriteMapping(int layer, int mapping);
 extern void func_0201c2f8(void);

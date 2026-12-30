@@ -4,6 +4,7 @@
 #define GAME_OV005_SHARED_H_
 
 #include "types.h"
+#include "game/scene2d.h"
 #include "game/script_player.h"
 
 /* data_ov005_021c0a94 */
@@ -31,9 +32,11 @@ typedef struct Ov005_021c0ef4 {
     int unk1c;
     int unk20;
     int unk24;
-    u8 pad28[4];
+    int unk28;
     int unk2c;
-    u8 pad30[0x3c];
+    int unk30;
+    TextState text;                 /* 0x34 */
+    int unk68;
     int unk6c;
     int unk70;
 } Ov005_021c0ef4;                   /* 0x74 bytes */

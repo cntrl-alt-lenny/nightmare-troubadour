@@ -1,32 +1,17 @@
+#include "game/library_objects.h"
 #include <nitro/mi.h>
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
 typedef struct {
-    char name[16];
-} DictName;
-
-typedef struct {
-    u16 entrySize;
-    u16 namesOffset;
-} DictEntries;
-
-typedef struct {
-    u8 unk0;
-    u8 count;
-    char pad2[4];
-    u16 entriesOffset;
-} Dict;
-
-typedef struct {
     char pad0[0xc];
-    Dict unkC;
+    G3dDictionary unkC;
 } MaterialAnm;
 
 typedef struct {
     char pad0[4];
-    Dict unk4;
+    G3dDictionary unk4;
 } MaterialSet;
 
 typedef struct {
@@ -50,12 +35,12 @@ typedef struct AnmObj {
 
 extern void *data_02093774;
 
-extern int func_0203ae08(Dict *dict, DictName *name);
+extern int func_0203ae08(const G3dDictionary *dict, const G3dResName *name);
 
-static inline DictName *GetDictName(Dict *dict, u32 index) {
-    DictEntries *entries = (DictEntries *)((u8 *)dict + dict->entriesOffset);
+static inline G3dResName *GetDictName(G3dDictionary *dict, u32 index) {
+    G3dDictEntries *entries = (G3dDictEntries *)((u8 *)dict + dict->entriesOffset);
 
-    return (DictName *)((u8 *)entries + entries->namesOffset) + index;
+    return (G3dResName *)((u8 *)entries + entries->namesOffset) + index;
 }
 
 void func_0203d364(AnmObj *obj, MaterialAnm *anm, Model *model) {
@@ -66,7 +51,7 @@ void func_0203d364(AnmObj *obj, MaterialAnm *anm, Model *model) {
     obj->unk19 = model->unk18;
     obj->unk8 = anm;
     MI_CpuClear16(obj->unk1A, obj->unk19 * sizeof(u16));
-    for (i = 0; i < anm->unkC.count; i++) {
+    for (i = 0; i < anm->unkC.entryCount; i++) {
         int index = func_0203ae08(&materials->unk4, GetDictName(&anm->unkC, i));
 
         if (index >= 0) {

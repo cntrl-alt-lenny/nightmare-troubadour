@@ -50,5 +50,5 @@ void Text_DrawMixedGlyph4bpp(TextState *text, int code, char *tiles, int x, int 
         break;
     }
     base += glyphBytes * code;
-    func_02005618((const u8 *)base, x, y, size, text->width, (GlyphTile4 *)tiles, rowBytes);
+    func_02005618((const u8 *)base, x, y, size, text->width, (u32 *)tiles, rowBytes);
 }

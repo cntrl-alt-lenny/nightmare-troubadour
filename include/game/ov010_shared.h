@@ -17,9 +17,10 @@ typedef struct Ov010_021bf204 {
     int unk14;
     int unk18;
     int unk1c;
-    u8 pad20[0x10];
+    int perMille, owned, isAllCards;
+    int unk2c;
     int unk30;
-    u8 pad34[4];
+    int unk34;
     TextState unk38;
     int unk6c;
     int unk70;

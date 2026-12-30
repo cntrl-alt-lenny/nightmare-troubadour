@@ -8,13 +8,13 @@
 
 typedef int (*SceneStep)(void);
 
-/* The shared Point changes the generated loads for these coordinates. */
+/* These recipe coordinates are unsigned halfwords. */
 typedef struct {
     u16 x, y;
-} Point;
+} RecipePoint;
 
 typedef struct {
-    Point unk0[2];
+    RecipePoint unk0[2];
 } PointTable;
 
 typedef struct {
@@ -22,14 +22,13 @@ typedef struct {
 } Position;
 
 extern PointTable data_ov001_02262d7c;
-extern Point data_ov001_02262d64;
+extern RecipePoint data_ov001_02262d64;
 extern Position data_ov001_02262d74;
 
 extern char *GameText_Get(int id);
 extern void func_ov001_02262ab0(char *string);
 extern u32 Touch_IsHeld(void);
 extern void func_ov001_02260618(void);
-extern void func_02012060(int player, NamedDeck *destination);
 extern int Recipe_Save(int group, int slot, const NamedDeck *recipe);
 extern int func_02012118(const DeckCards *deck);
 extern void Copy32(const void *src, void *dst, unsigned int size);
@@ -268,7 +267,7 @@ int func_ov001_0225e7cc(void) {
         }
     }
     {
-        Point origin = data_ov001_02262d64;
+        RecipePoint origin = data_ov001_02262d64;
 
         for (int i = 0; i < 6; i++) {
             CellAnimation *sprite = work->unk38[0];

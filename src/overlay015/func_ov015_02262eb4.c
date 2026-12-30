@@ -2,18 +2,12 @@
 #include "game/ov015_entry.h"
 #include "game/ov015_shared.h"
 
-typedef struct {
-    int x;
-    int y;
-    int z;
-} Vec3View;
-
 extern Ov015Work data_ov015_0226a4a8;
 extern Ov015State data_ov015_0226b4a8;
 extern unsigned int func_02018b28(int index);
 extern void func_0201814c(void);
 extern int func_02018e7c(int id);
-extern void func_ov015_022630c0(Vec3View *positions, int count);
+extern void func_ov015_022630c0(Vec3 *positions, int count);
 extern void func_02018e18(int id, int x, int y);
 extern void func_02018dc4(int id, int *x, int *y);
 extern void func_ov015_02263ca4(Ov015Entry *entry, int type, int x, int y, int width, int height);
@@ -27,7 +21,7 @@ void func_ov015_02262eb4(void) {
     Ov015Work *work = &data_ov015_0226a4a8;
     Ov015Entry *entries = data_ov015_0226b424;
     Ov015Entry *entry;
-    Vec3View positions[16];
+    Vec3 positions[16];
     int i;
     int x;
     int y;

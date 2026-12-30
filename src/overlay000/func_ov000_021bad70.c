@@ -47,7 +47,7 @@ typedef union {
     } b;
 } OamAttr;
 
-void func_ov000_021bad70(Ov000_021bad70 *record, int index, Ov000TextureArea *rect)
+void func_ov000_021bad70(Ov000_021bafcc *record, int index, Ov000TextureArea *rect)
 {
     SpriteView *sprite = (SpriteView *)record;
     OamAttr attr;

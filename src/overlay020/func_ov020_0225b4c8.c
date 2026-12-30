@@ -41,7 +41,7 @@ void func_ov020_0225b4c8(Ov020Rewards *rewards) {
         value /= 10;
     } while (value != 0);
 
-    value = func_02012f0c(data_020974a8.unkf4) - gSave.clothesAndDisks;
+    value = func_02012f0c(data_020974a8.unkf4) - gSave.experienceTowardsNextLevel;
     if (value < 0) {
         value = 0;
     }
@@ -56,7 +56,7 @@ void func_ov020_0225b4c8(Ov020Rewards *rewards) {
 
     sprite.attr01 &= ~0xc00;
     sprite.attr2 = (sprite.attr2 & ~0xf000) | 0x7000;
-    value = gSave.titles[0];
+    value = gSave.points;
     x = 0xb6;
     do {
         setPosition(&sprite, x, 0x94);

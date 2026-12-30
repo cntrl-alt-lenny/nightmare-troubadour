@@ -16,7 +16,7 @@ int Ov020_CanActivateSlotAgainstEffect(int player, int side, int zone, Ov020Effe
     card.swapPlayer = (u16)(player != side);
     card.copy = (u16)(Ov020_GetSlot(side, zone)->card.player +
                        (Ov020_GetSlot(side, zone)->card.index << 1));
-    if (Ov020_GetSlot(side, zone)->active != 0)
+    if (Ov020_GetSlot(side, zone)->faceUp != 0)
         return Ov020_CanUseFaceUpEffect(&card, other);
     return Ov020_CanPlayHandOrSetCard(&card, other);
 }

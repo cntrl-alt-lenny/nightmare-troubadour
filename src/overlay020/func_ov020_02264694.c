@@ -2,7 +2,7 @@
 #include "game/ov020_banner.h"
 #include "nitro/g2.h"
 #include "game/background_load.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 
 extern void *func_02006d98(const char *name, int align);
 extern void func_02006d70(void *arg0);

@@ -1,5 +1,5 @@
 #include "game/ov020_dialog.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 
 typedef struct TextState TextState;
 extern TextState data_02093df0;

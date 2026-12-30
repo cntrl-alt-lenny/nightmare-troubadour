@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/text.h"
 #include "game/ov005_shared.h"
 #include "game/scene2d.h"

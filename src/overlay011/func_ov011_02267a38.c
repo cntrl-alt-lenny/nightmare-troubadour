@@ -57,6 +57,9 @@ int func_ov011_02267a38(void) {
             func_ov011_022680e4(0);
             break;
         }
+        /* Touch targets use columns 1 to 8, 4, 6 and 3 on rows 1 to 4.
+         * The side buttons also select column 0 (including row 0). The original
+         * indexes the four IDs before the column-0 override on row 2 in mode 5. */
         switch (row) {
         case 0:
             break;

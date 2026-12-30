@@ -1,5 +1,5 @@
 #include "game/ov022_shared.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/save.h"
 #include "game/background_load.h"
 #include "game/scene2d.h"

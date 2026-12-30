@@ -1,5 +1,5 @@
 #include "game/main_shared.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/named_deck.h"
 #include "game/shared_scene.h"
 #include "game/ov001_shared.h"
@@ -16,13 +16,6 @@ extern char *GameText_Get(int id);
 extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 extern char *strcpy(char *dst, const char *src);
 
-typedef struct {
-    int unk0;
-    NamedDeck unk4;
-} UnkEntry;
-
-extern Ov001_0226d1e8 data_ov001_0226e1e8;
-extern UnkEntry data_ov001_02263384[][30];
 extern char data_02094d54[];
 extern u16 data_02060934[];
 
@@ -37,7 +30,7 @@ extern u32 func_02006590(void);
 
 int func_ov001_0225e32c(void) {
     Ov001_022631e8 *work = &data_ov001_022631e8;
-    UnkEntry *entry;
+    Ov001DeckSlot *entry;
     int group = data_ov001_0226d1e8.unk370;
     int slot = data_ov001_0226e1e8.unke84;
 
@@ -46,11 +39,11 @@ int func_ov001_0225e32c(void) {
     case 0:
         gSharedState.result = 0;
         func_ov001_022620dc();
-        entry->unk4.language = gSharedState.deckNameLanguages[1];
-        strcpy(entry->unk4.name, data_02094d54);
+        entry->recipe.language = gSharedState.deckNameLanguages[1];
+        strcpy(entry->recipe.name, data_02094d54);
         work->unka370 = group;
         work->unkbe84 = slot;
-        if (!Recipe_Save(work->unka370 - 1, work->unkbe84, (const NamedDeck *)&entry->unk4)) {
+        if (!Recipe_Save(work->unka370 - 1, work->unkbe84, &entry->recipe)) {
             u16 palette[16];
             char *tiles;
             u16 *map;

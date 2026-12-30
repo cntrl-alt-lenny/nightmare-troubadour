@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/background_load.h"
 #include "game/ov000_story.h"
 #include "game/ov015_shared.h"
@@ -31,7 +31,7 @@ extern void Ov000_HidePlanes(int screen, int planes);
 extern void func_ov000_021b7e5c(int screen, int window, ScreenRect rect, int inside, int outside);
 extern void Ov000_UpdateScreens(void);
 extern void SpriteList_MakeMatrix(int scaleX, int scaleY, int angle, int *matrix);
-extern void G2x_SetBGyAffine_(void *reg, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
+extern void G2x_SetBGyAffine_(volatile unsigned int *reg, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
                               s32 scrollX, s32 scrollY);
 extern void func_ov000_021b7df8(int screen, int mask);
 extern void func_ov000_021b7c9c(int screen, int first, int second);

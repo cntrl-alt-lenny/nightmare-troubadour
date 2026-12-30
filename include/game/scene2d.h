@@ -155,7 +155,10 @@ extern void NNS_G2dInitAnimCtrl(AnimationControl *self); /* initialises */
 
 /* The other way: whole sprite sets, and one list of sprites for each engine. */
 typedef struct SpriteFiles {
-    const char *cells, *animations, *picture, *palette;
+    union {
+        struct { const char *cells, *animations, *picture, *palette; };
+        const char *paths[4];
+    };
 } SpriteFiles;
 extern void func_020062a8(int engine);                       /* frees the list */
 extern void SpriteList_Send(int engine);                      /* sends the list to the hardware */

@@ -3,20 +3,6 @@
 #include "game/ov000_shared.h"
 #include "game/scene2d.h"
 
-typedef struct {
-    u8 x;
-    u8 y;
-    u8 width;
-    u8 unk3;
-} Window;
-
-typedef struct {
-    void *unk0;
-    Window window;
-} Menu;
-
-extern Menu data_ov000_021c7c04[];
-
 extern void func_ov000_021c1c6c(int value);
 extern int func_ov000_021c1c34(void);
 extern void Ov000_ShowPlanes(int screen, int planes);
@@ -24,7 +10,7 @@ extern void func_ov000_021b7ce8(int screen, int first, int second);
 extern void Ov000_SetBlendWeights(int screen, int first, int second);
 extern void Ov000_UpdateScreens(void);
 extern void func_ov000_021c0fac(int kind);
-extern void func_ov000_021c0ac0(void *arg0, void *arg1);
+extern void func_ov000_021c0ac0(char *arg0, char *arg1);
 extern void func_02007320(void *p);
 extern void NNS_FndFreeToExpHeap(void *heap, void *p);
 extern unsigned int Touch_IsHeld(void);
@@ -91,7 +77,7 @@ void func_ov000_021c0460(void)
         break;
     }
     case 4: {
-        Window *window = &data_ov000_021c7c04[story->unk12c_0].window;
+        Ov000Window *window = &data_ov000_021c7c04[story->unk12c_0].window;
         int choice = story->choice;
         int count = story->unk12c_0 == 0 ? 2 : 3;
         int touched = 0;

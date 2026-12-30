@@ -1,41 +1,12 @@
-#include "game/memory_clear.h"
-
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef struct Unk02263ca4 Unk02263ca4;
-typedef struct {
-    int x, y, z;
-} Vec;
-
-struct Unk02263ca4 {
-    void (*unk0)(Unk02263ca4 *obj, Vec *src, int hidden);
-    int unk4;
-    int unk8;
-    u8 padC[0xc];
-    u32 unk18_0 : 1;
-    u32 unk18_1 : 2;
-    u32 unk18_3 : 8;
-    u32 unk18_11 : 8;
-    u32 unk18_19 : 13;
-    u32 unk1C_0 : 12;
-    u32 unk1C_12 : 1;
-    u32 unk1C_13 : 8;
-    u32 unk1C_21 : 1;
-    u32 unk1C_22 : 1;
-    u32 unk1C_23 : 8;
-    u32 unk1C_31 : 1;
-    u8 unk20;
-    u8 unk21;
-    u8 unk22;
-    u8 unk23;
-};
+#include <nitro/mi.h>
+#include "game/ov015_entry.h"
 
 extern int data_ov015_0226a4a4;
-extern void func_ov015_02264174(Unk02263ca4 *obj, Vec *src, int hidden);
-extern void func_ov015_02263de8(Unk02263ca4 *obj, Vec *src, int hidden);
+extern void func_ov015_02264174(Ov015Entry *obj, Vec3 *src, int hidden);
+extern void func_ov015_02263de8(Ov015Entry *obj, Vec3 *src, int hidden);
 
-void func_ov015_02263ca4(Unk02263ca4 *obj, int kind, int x, int y, int width, int height) {
-    void (*draw)(Unk02263ca4 *, Vec *, int);
+void func_ov015_02263ca4(Ov015Entry *obj, int kind, int x, int y, int width, int height) {
+    void (*draw)(Ov015Entry *, Vec3 *, int);
     int active;
 
     MI_CpuClear32(obj, sizeof(*obj));
@@ -68,6 +39,6 @@ void func_ov015_02263ca4(Unk02263ca4 *obj, int kind, int x, int y, int width, in
         break;
     }
     obj->unk1C_21 = active;
-    obj->unk0 = draw;
+    obj->draw = draw;
     obj->unk1C_23 = 0xff;
 }

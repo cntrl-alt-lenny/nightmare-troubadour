@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov000_object.h"
 
 extern void *func_020270d8(int id);

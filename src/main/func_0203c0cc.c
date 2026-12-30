@@ -1,28 +1,17 @@
+#include "game/model_resources.h"
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef long long s64;
 
-typedef struct {
-    u32 info;
-    u32 offset;
-} AnimTrack;
-
-typedef struct {
-    char pad0[4];
-    u16 numFrames;
-    u16 unk6;
-    u32 flags;
-} JointAnim;
-
-void func_0203c0cc(int *result, int frame, AnimTrack *track, JointAnim *anim) {
+void func_0203c0cc(int *result, int frame, const u32 *track, G3dJointResource *anim) {
     void *data;
     u32 info;
     u32 lower;
 
     frame >>= 12;
-    data = (char *)anim + track->offset;
-    info = track->info;
+    data = (char *)anim + track[1];
+    info = track[0];
 
     switch (info & 0xc0000000) {
     case 0:

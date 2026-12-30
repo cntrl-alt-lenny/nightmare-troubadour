@@ -1,3 +1,4 @@
+#include "game/script_player.h"
 #include "game/script_state.h"
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -12,7 +13,7 @@ extern int ScriptObject_WriteLocalValue(ScriptObjectState *object, int index, u3
 extern int func_020202fc(int index, int value);
 extern int func_0202010c(ScriptObjectState *object, int operation, int index, int value);
 extern int Script_GetSharedValue(int index);
-extern int func_0201ee04(void *object, u32 *script);
+extern int func_0201ee04(Script *object, const u32 *script);
 extern int Script_SetRequestFlags(int request);
 extern int ScriptObject_Compare(ScriptObjectState *object, u32 flags, int index, int right);
 

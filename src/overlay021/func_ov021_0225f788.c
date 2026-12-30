@@ -39,8 +39,7 @@ typedef struct AnmSet AnmSet;
 extern void *func_0203b100(AnmSet *set, u32 index);
 extern int func_02037508(const u8 *anm, const Model *model);
 extern void func_02007564(void *arg0, int arg1);
-typedef struct AnmHeader AnmHeader;
-extern void func_0203745c(G3dAnmObj *obj, AnmHeader *header, void *model, void *texture);
+extern void func_0203745c(G3dAnmObj *obj, struct G3dAnmData *header, void *model, void *texture);
 extern void func_02037224(G3dRenderObj *render, G3dAnmObj *obj);
 extern void G3d_SetAllLightMasks(G3dModel *model, int lights);
 

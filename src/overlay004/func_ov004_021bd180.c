@@ -1,17 +1,8 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov004_shared.h"
 
-typedef struct {
-    char pad0[4];
-    int unk4;
-    int unk8;
-    char padC[8];
-    int unk14;
-    int unk18;
-} Unk021bd180;
-
-int func_ov004_021bd180(Unk021bd180 *self) {
-    MI_CpuClear32(&data_ov004_021bed30, 0x68);
+int func_ov004_021bd180(Ov004_021bb7d0 *self) {
+    MI_CpuClear32(&data_ov004_021bed30, sizeof(*self));
     self->unk4 = 0;
     self->unk8 = 0;
     self->unk14 = 4;

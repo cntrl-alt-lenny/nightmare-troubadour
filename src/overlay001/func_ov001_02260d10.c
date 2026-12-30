@@ -51,7 +51,7 @@ extern u16 data_02060934[];
 extern void Layer_SetSpriteMapping(int layer, int mapping);
 extern void func_0201c2f8(void);
 extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, const SpriteFiles *files, int extended,
+    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
     int paletteSize, void **loaded);
 extern void *func_02006d98(const char *path, int mode);
 extern void func_02006d70(void *arg0);
@@ -79,29 +79,29 @@ int func_ov001_02260d10(void) {
     {
         SpriteFiles files = data_ov001_02262dec;
 
-        func_0201bb2c(&data_ov001_022631f8, &data_ov001_0226320c, data_ov001_02263220, 0, 0, 2, &files, 1, 0x200, &data_ov001_02263260);
+        func_0201bb2c(&data_ov001_022631f8, &data_ov001_0226320c, data_ov001_02263220, 0, 0, 2, files.paths, 1, 0x200, &data_ov001_02263260);
     }
     {
         SpriteFiles files = data_ov001_02262d9c;
 
-        func_0201bb2c(&data_ov001_022631fc, &data_ov001_02263210, data_ov001_02263224, 0x4000, 0x200, 2, &files, 1, 0x200, &data_ov001_02263260);
+        func_0201bb2c(&data_ov001_022631fc, &data_ov001_02263210, data_ov001_02263224, 0x4000, 0x200, 2, files.paths, 1, 0x200, &data_ov001_02263260);
     }
     {
         SpriteFiles files = data_ov001_02262dbc;
 
-        func_0201bb2c(&data_ov001_02263200, &data_ov001_02263214, data_ov001_02263234, 0xc000, 0x400, 2, &files, 1, 0x200, &data_ov001_02263260);
+        func_0201bb2c(&data_ov001_02263200, &data_ov001_02263214, data_ov001_02263234, 0xc000, 0x400, 2, files.paths, 1, 0x200, &data_ov001_02263260);
     }
     {
         SpriteFiles files = data_ov001_02262dcc;
 
         func_0201c2f8();
-        func_0201bb2c(&data_ov001_02263204, &data_ov001_02263218, data_ov001_02263244, 0x14000, 0x600, 2, &files, 1, 0x200, &data_ov001_02263260);
+        func_0201bb2c(&data_ov001_02263204, &data_ov001_02263218, data_ov001_02263244, 0x14000, 0x600, 2, files.paths, 1, 0x200, &data_ov001_02263260);
     }
     {
         SpriteFiles files = data_ov001_02262dac;
 
         func_0201c2f8();
-        func_0201bb2c(&data_ov001_02263208, &data_ov001_0226321c, data_ov001_02263248, 0x18400, 0xa00, 2, &files, 1, 0x200, &data_ov001_02263260);
+        func_0201bb2c(&data_ov001_02263208, &data_ov001_0226321c, data_ov001_02263248, 0x18400, 0xa00, 2, files.paths, 1, 0x200, &data_ov001_02263260);
     }
     {
         GraphicsLoadRequest load;

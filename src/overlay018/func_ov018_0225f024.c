@@ -16,17 +16,16 @@ typedef struct {
 } FileNames;
 
 extern void func_02036278(SpritePaletteLocation *proxy);
-/* Temporary void pointers add stores between loading the banks and using them. */
 extern void *func_0201bf60(G2dCellBank **out, const char *path);
 extern void *func_0201befc(AnimationBank **out, const char *path);
 extern CellAnimation *func_0201bfd4(int arg0);
-extern void *func_0201be98(PictureData **out, const char *path);
-extern void *func_0201be34(SpritePalette **out, const char *path);
+extern void *func_0201be98(void **out, const char *path);
+extern void *func_0201be34(void **out, const char *path);
 extern void func_0201bd54(SpritePalette *palette, int offset, int engine,
     SpritePaletteLocation *location, int size);
 extern void func_02007320(void *p);
 
-void func_ov018_0225f024(AnimationBank **bank, G2dCellBank **cellBank, CellAnimation **animations, int imageOffset,
+void func_ov018_0225f024(AnimationBank **bank, CellBank **cellBank, CellAnimation **animations, int imageOffset,
     int paletteOffset, int engine, FileNames *names, int format)
 {
     PictureData *picture;
@@ -55,11 +54,11 @@ void func_ov018_0225f024(AnimationBank **bank, G2dCellBank **cellBank, CellAnima
         animations[i] = func_0201bfd4(1);
         NNS_G2dInitCellAnimation(animations[i], NNS_G2dGetAnimSequenceByIdx(*bank, (unsigned short)i), *cellBank);
     }
-    file = func_0201be98(&picture, names->unk8);
+    file = func_0201be98((void **)&picture, names->unk8);
     NNS_G2dLoadImage1DMapping(picture, imageOffset, engine, image->unk0);
     func_02007320(file);
     NNS_FndFreeToExpHeap(data_02096f64.unk2c, file);
-    file = func_0201be34(&palette, names->unkc);
+    file = func_0201be34((void **)&palette, names->unkc);
     palette->extended = format;
     func_0201bd54(palette, paletteOffset, engine, proxy, palette->unk08);
     func_02007320(file);

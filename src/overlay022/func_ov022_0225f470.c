@@ -10,13 +10,12 @@ extern Names data_ov022_02267adc;
 extern const char data_ov022_02267b40[];
 
 extern int OS_SPrintf(char *dst, const char *format, ...);
-/* The four paths are filled by index. Named SpriteFiles assignments change the loop. */
 extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, char **files, int extended,
+    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
     int paletteSize, void **loaded);
 
 void func_ov022_0225f470(Ov022_02267e44Part2B40 *arg0, const char *path, int engine, int arg3, int arg4) {
-    char *paths[4];
+    const char *paths[4];
     Names endings;
     char buffers[4][32];
     int i;

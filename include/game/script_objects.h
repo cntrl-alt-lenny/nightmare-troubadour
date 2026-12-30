@@ -119,6 +119,12 @@ typedef struct ScriptModel {
     };
 } ScriptModel;                      /* 0x168 bytes */
 
+typedef struct {
+    ScriptModel models[0x80];
+    ModelTexture texture;
+} ScriptModels;
+extern ScriptModels data_02190a94;
+
 /* A background in the script data. */
 typedef struct {
     const char *file;

@@ -7,7 +7,7 @@ typedef struct {
     Ov003ScrollBarPart14 rects[5];
 } RectTable;
 
-extern char data_0208cad0[];
+extern const u32 data_0208cad0[];
 extern char data_ov005_021c05e8[];
 extern char *data_ov005_021c0468[];
 extern char data_ov005_021c05f8[];
@@ -17,7 +17,6 @@ extern RectTable data_ov005_021c0440;
 
 extern int func_02027984(u32 pack, int *out, int capacity);
 extern int func_020274c8(int cardId);
-extern Script *func_0201f130(void *entry);
 extern int sprintf(char *dst, const char *fmt, ...);
 extern int func_020202b8(int option, char *value);
 extern int func_ov003_021b8ab4(Ov003ScrollBar *bar);
@@ -40,7 +39,7 @@ int func_ov005_021bd700(Ov005_021c087c *self) {
     int j;
     int index;
 
-    self->unk1c8 = gSave.titles[0];
+    self->unk1c8 = gSave.points;
     self->unk1cc = self->unk1c8;
     self->unk1d0 = 0;
     self->unk1d8 = 0;

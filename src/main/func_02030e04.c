@@ -30,7 +30,7 @@ extern unsigned short data_021ac29c;
 extern int func_02031418(int *romBase, unsigned int id, char *dst, unsigned int size, int offset, int fileOffset);
 extern void NNS_SndArcSetFileAddress(unsigned int id, void *address);
 extern void NNS_FndAppendListObject(void *list, void *object);
-extern void func_0202fa40(void *block);
+extern void func_0202fa40(SoundBlock *block);
 extern void func_0203130c(SoundBlock *block);
 
 SoundBlock *func_02030e04(SoundLoadRequest *request, int bankNo, int waveArcNo, int flags) {

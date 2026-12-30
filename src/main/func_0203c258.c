@@ -10,9 +10,9 @@ typedef struct {
 } ScaleData;
 
 extern void func_0203bf50(int *out, int frame, const u32 *data, void *resource);
-extern void func_0203c0cc(int *out, int frame, const u32 *data, void *resource);
+extern void func_0203c0cc(int *out, int frame, const u32 *data, G3dJointResource *resource);
 extern void func_0203b414(int *mtx, int frame, const u32 *data, void *resource);
-extern void func_0203b760(int *mtx, int frame, const u32 *data, void *resource);
+extern void func_0203b760(int *mtx, int frame, const u32 *data, G3dJointResource *resource);
 extern void func_0203bb68(int *out, int frame, const u32 *data, void *resource);
 extern void func_0203bd20(int *out, int frame, const u32 *data, void *resource);
 extern int func_0203b274(int *mtx, s16 *array3, s16 *array5, u32 info);

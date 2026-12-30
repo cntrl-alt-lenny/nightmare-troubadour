@@ -1,3 +1,4 @@
+#include "game/pxi_callbacks.h"
 #include "game/message_queues.h"
 #include <nitro/os_sync.h>
 #include "game/wireless_library.h"
@@ -10,8 +11,7 @@ extern void DC_InvalidateRange(void *p, unsigned int size);
 extern void MI_DmaFill32(unsigned int dmaNo, void *src, unsigned int value, unsigned int size);
 extern void DC_StoreRange(const void *start, unsigned int size);
 /* Tag 10 is the address-bearing FIFO channel. See func_02052d48. */
-extern void func_02052d48(int tag, WmEvent *event, int error);
-extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, WmEvent *, int));
+extern void func_02052d48(int tag, void *payload, int error);
 
 int func_020533f8(unsigned char *memory, unsigned int dma, unsigned int size) {
     int i;

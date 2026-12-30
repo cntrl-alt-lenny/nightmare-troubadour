@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include <nnsys/fnd_heap.h>
 #include "game/shared_scene.h"
 #include "game/main_shared.h"

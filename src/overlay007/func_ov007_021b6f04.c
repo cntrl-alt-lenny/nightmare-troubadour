@@ -1,4 +1,5 @@
-#include "game/memory_clear.h"
+#include "game/ov007_shared.h"
+#include <nitro/mi.h>
 #include <nitro/gx_load.h>
 #include "game/scene2d.h"
 
@@ -13,7 +14,7 @@ extern u16 *G2_GetBG3ScrPtr(void);
 extern void Text_InitArea(TextState *text, int width, int height);
 extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 
-int func_ov007_021b6f04(void *arg0) {
+int func_ov007_021b6f04(Ov007_021b8ecc *arg0) {
     volatile u16 *control = &REG_BG3CNT;
 
     *control &= ~3;

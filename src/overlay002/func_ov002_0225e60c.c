@@ -62,7 +62,7 @@ extern void NNS_G3dGlbLightColor(unsigned int a, unsigned int b);
 extern void Layer_SetSpriteMapping(int layer, int mapping);
 extern void func_0201c2f8(void);
 extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, const SpriteFiles *files, int extended,
+    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
     int paletteSize, void **loaded);
 extern void func_ov002_0225eb94(void);
 extern void GX_DispOn(void);
@@ -155,7 +155,7 @@ int func_ov002_0225e60c(void) {
 
         for (i = 0; i < 1; i++) {
             func_0201c2f8();
-            func_0201bb2c(&work->unk80[i], &work->unk84[i], &work->unk88[i], data_ov002_0225ed94[i][0], data_ov002_0225ed94[i][1], 2, &files.unk0[i], 1, 0x200, &work->unk8c[i]);
+            func_0201bb2c(&work->unk80[i], &work->unk84[i], &work->unk88[i], data_ov002_0225ed94[i][0], data_ov002_0225ed94[i][1], 2, files.unk0[i].paths, 1, 0x200, &work->unk8c[i]);
         }
     }
     func_ov002_0225eb94();

@@ -1,5 +1,6 @@
+#include "game/ov003_shared.h"
 #include "game/background_load.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include <nitro/g2.h>
 #include <nitro/gx_load.h>
 #include "game/scene2d.h"
@@ -7,17 +8,12 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct {
-    char pad0[0x6c];
-    int unk6c;
-} Unk021b7890;
-
 extern u16 data_02060934[];
 extern const char data_ov003_021b9ad4[];
 extern void *func_02006d98(const char *name, int align);
 extern void func_02006d70(void *arg0);
 
-int func_ov003_021b7890(Unk021b7890 *self) {
+int func_ov003_021b7890(Ov003_021bb224 *self) {
     GraphicsLoadRequest load;
     void *file;
 
@@ -31,7 +27,7 @@ int func_ov003_021b7890(Unk021b7890 *self) {
     MI_CpuClearFast(G2_GetBG3ScrPtr(), 0x600);
     GX_LoadBGPltt(data_02060934, 0x20, 0x20);
     GX_LoadBGPltt(data_02060934, 0x40, 0x20);
-    if (self->unk6c) {
+    if (self->unk6C) {
         file = func_02006d98(data_ov003_021b9ad4, 4);
         func_0201bafc(&load);
         load.file = file;

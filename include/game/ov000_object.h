@@ -7,7 +7,18 @@
 #include <nitro/vec.h>
 #include "game/library_objects.h"
 
-typedef struct G3dTex G3dTex;
+typedef struct {
+    char *unk0;
+    int unk4;
+    char *unk8;
+    int unkc;
+    int unk10;
+    int unk14;
+    int unk18;
+    int unk1c;
+    int unk20;
+    int unk24;
+} Ov000TextureInfo;
 
 typedef struct {
     G3dTex *unk0;
@@ -51,7 +62,7 @@ typedef struct Ov000Object {
     u32 unkD2_2 : 1;
     u32 unkD2_3 : 1;                /* touched */
     u32 : 12;
-    char padD4[8];
+    int dragOffsetX, dragOffsetY;   /* 0xd4 */
 } Ov000Object;                      /* 0xdc bytes */
 
 /* Textures by card number, shared and counted. */

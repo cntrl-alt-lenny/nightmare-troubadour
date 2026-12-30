@@ -1,18 +1,12 @@
+#include "game/main_shared.h"
 #include <nitro/io.h>
 #include "game/shared_scene.h"
 #include <nitro/shared_work.h>
 #include "game/types.h"
 #include <nitro/os_sync.h>
 
-typedef struct {
-    char pad0[0x42];
-    u16 unk42;
-} Unk02094c60;
-
 #define LID_CLOSED 0x8000
 #define RESET_KEYS 0x30c
-
-extern Unk02094c60 data_02094c60;
 
 extern void func_02005d1c(void);
 extern void func_020065f8(void);

@@ -1,7 +1,7 @@
 #include "game/ov022_shared.h"
 #include "game/shared_scene.h"
 #include "game/save.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 
 typedef struct {
     int unk0[5][2];

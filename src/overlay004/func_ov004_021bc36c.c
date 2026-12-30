@@ -38,7 +38,7 @@ int func_ov004_021bc36c(Ov004_021bb7d0 *self) {
                 flags |= 0x502;
                 self->unkC = 3;
             } else {
-                int enough = gSave.titles[0] >= 1000;
+                int enough = gSave.points >= 1000;
                 int id = func_020278f4(code);
                 int available;
                 int owned;

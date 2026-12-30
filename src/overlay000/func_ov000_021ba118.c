@@ -4,8 +4,8 @@
 #include "game/ov000_shared.h"
 #include "game/model_globals.h"
 
-extern void func_02037754(Vec3 *);
-extern void func_0203777c(Vec3 *);
+extern void func_02037754(const Vec3 *);
+extern void func_0203777c(const Vec3 *);
 extern void MI_Copy36B(const void *, void *);
 extern void NNS_G3dGlbFlushP(void);
 extern void NNS_G3dGeFlushBuffer(void);

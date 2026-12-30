@@ -1,6 +1,6 @@
 #include "game/ov016_shared.h"
 #include "game/shared_scene.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/main_shared.h"
 #include "game/save.h"
 #include "game/card_files.h"
@@ -13,7 +13,7 @@ extern Main_02019a88 *func_02019a88(void);
 extern int func_02007754(void);
 extern void func_02027eb8(CardFiles *files);
 extern void func_02027d90(int language);
-extern u8 func_020275d8(int id);
+extern int func_020275d8(int id);
 extern void func_02027bd4(void);
 extern void NNS_G3dInit(void);
 extern void NNS_G3dGlbInit(void);

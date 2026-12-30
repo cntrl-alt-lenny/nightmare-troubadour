@@ -25,10 +25,7 @@
 #define REG_DB_BG3Y (*(volatile u32 *)0x0400103c)
 #endif
 
-typedef struct Unk_022835d4 Unk_022835d4;
-
 extern Ov020SmallCardCache data_ov020_02282b80;
-extern Unk_022835d4 data_ov020_022835d4;
 extern OamManager data_ov020_02282b14;
 extern u32 data_02067c84;
 extern u32 data_02093e54;

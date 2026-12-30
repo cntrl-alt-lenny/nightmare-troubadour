@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov000_shared.h"
 
 /* Pointer addition reverses the operands of the tile address calculation. */

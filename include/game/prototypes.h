@@ -249,7 +249,7 @@ typedef void (*WmCallback)(union WmEvent *event);
 extern int WM_EndParent(WmCallback callback);
 extern int WM_StartParent(WmCallback callback);
 struct WmDataSharing;
-extern void CTRDGi_CallbackForInitModuleInfo(int, int);
+extern void CTRDGi_CallbackForInitModuleInfo(int, void *, int);
 extern u8 Math_CountSetBits(u32);
 extern void * memchr(const void *data, s32 value, s32 size);
 struct Point;

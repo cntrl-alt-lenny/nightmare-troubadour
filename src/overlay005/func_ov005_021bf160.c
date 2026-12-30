@@ -1,6 +1,5 @@
+#include "game/script_player.h"
 #include "game/ov005_shared.h"
-
-extern int func_0201efbc(void *);
 
 int func_ov005_021bf160(Ov005_021c0a94 *self) {
     if (self->script != 0) {

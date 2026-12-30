@@ -45,6 +45,6 @@ extern void TP_Init(void);
 extern void TP_RequestSamplingAsync(void);
 extern void TP_WaitBusy(int mask);
 extern int TP_WaitRawResult(TouchSample *out);
-extern void TPi_TpCallback(int unused, unsigned int value, int error);
+extern void TPi_TpCallback(int unused, void *payload, int error);
 
 #endif

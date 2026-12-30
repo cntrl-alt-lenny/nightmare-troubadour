@@ -8,7 +8,7 @@ extern void func_020013a8(TextState *text, const char *string, char *tiles, int 
 
 void func_ov000_021c0da0(char *name) {
     Ov000_0225cf5c *story = &data_ov000_0225cf5c;
-    int memory;
+    char *memory;
     int tiles;
     TextState *text;
 
@@ -19,12 +19,11 @@ void func_ov000_021c0da0(char *name) {
         if (tiles == 0) {
             tiles = 0x20;
         }
-        /* Pointer addition reverses the operands of the tile address calculation. */
-        memory = tiles + (int)Layer_GetTiles(8);
+        memory = (char *)(tiles + (u32)Layer_GetTiles(8));
         Text_InitArea(text, 12, 3);
         Text_SetWidthModeForLanguage(gSave.language);
         func_ov000_021c0f28();
-        func_020013a8(text, name, (char *)memory, 3, 4, 12);
+        func_020013a8(text, name, memory, 3, 4, 12);
         Text_WriteMap(text, Layer_GetMap(8) + 0x1e1, tiles >> 5, 1);
     } else {
         func_ov000_021c0f28();

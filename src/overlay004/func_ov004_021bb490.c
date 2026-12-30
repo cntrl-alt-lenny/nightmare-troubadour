@@ -14,7 +14,7 @@ extern void func_02005be4(void);
 extern void func_020074b8(void);
 
 int func_ov004_021bb490(void) {
-    Ov004_021bed30 *work = &data_ov004_021bed30;
+    Ov004_021bb7d0 *work = &data_ov004_021bed30;
     int state = work->unkC;
 
     if (state == 1) {
@@ -23,11 +23,11 @@ int func_ov004_021bb490(void) {
 
         func_020274b4(id, 1);
         func_02027538(id, 1);
-        rest = gSave.titles[0] - 1000;
+        rest = gSave.points - 1000;
         if (rest < 0) {
             rest = 0;
         }
-        gSave.titles[0] = rest;
+        gSave.points = rest;
         gSharedState.result = 0;
     } else if (state == 3) {
         gSharedState.result = 1;

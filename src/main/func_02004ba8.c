@@ -29,9 +29,8 @@ static inline void put(u32 *out, u32 v, u32 palette) {
 }
 
 /* Expand four-bit pixels into bytes, with the palette in the high nibble. */
-/* Indexing adjacent tiles separately changes the loop. The row offsets span whole tiles. */
 void func_02004ba8(const u8 *src, int x, int y, int size, u32 paletteIndex,
-                   int tilesPerRow, GlyphTile8 *dst, u32 rowBytes) {
+                   int tilesPerRow, u32 *dst, u32 rowBytes) {
     int row;
     int shift = (x & 7) * 4;
     u32 palette = paletteIndex * 0x10101010;
@@ -39,7 +38,7 @@ void func_02004ba8(const u8 *src, int x, int y, int size, u32 paletteIndex,
     for (row = 0; row < size; row++) {
         u32 a = readword(src);
         u32 b = readword(src + 4) & (0xffffffffU >> (32 - (size - 8) * 4));
-        u32 *out = &dst[tilesPerRow * (y >> 3) + (x >> 3)].rows[(y & 7) * 2];
+        u32 *out = dst + (tilesPerRow * (y >> 3) + (x >> 3)) * 16 + (y & 7) * 2;
 
         y++;
         put(out, a << shift, palette);

@@ -1,4 +1,4 @@
-extern int func_0201efbc(void *ptr);
+#include "game/script_player.h"
 
 int func_ov010_021bebe4(void **handle) {
     if (*handle != 0) {

@@ -1,6 +1,6 @@
 #include "game/ov000_story.h"
 
-/* 0xa0 bytes */
+/* Each portrait occupies 0xa0 bytes in EUR and 0x88 in USA and JPN. */
 
 int func_ov000_021c297c(void) {
     int i;

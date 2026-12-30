@@ -1,24 +1,21 @@
+#include "game/script_player.h"
 #include "game/scene2d.h"
 #include "game/object3d.h"
 #include "game/ov020_view.h"
-
-typedef struct Script Script;
 
 #define REG_3D_CONTROL (*(volatile unsigned short *)0x04000060)
 #ifndef REG_VIEWPORT
 #define REG_VIEWPORT (*(volatile u32 *)0x04000580)
 #endif
 
-extern char data_0206f850[];
+extern const u32 data_0206f850[];
 extern int Vram_ResetBgBanks(void);
 extern void GX_SetBankForBG(int banks);
 extern void G3X_InitMtxStack(void);
 extern void G3X_SetClearColor(int colour, int alpha, short depth, int polygonId, int fog);
-extern Script *func_0201f130(void *entry);
 extern int Script_Start(Script *script);
 extern int Script_GetSharedValue(int index);
 extern int func_020202fc(int index, int value);
-extern int func_0201efbc(void *ptr);
 extern void func_02028d60(int arg0);
 
 void func_ov020_0226eca8(Ov020CardText *view, int visible) {

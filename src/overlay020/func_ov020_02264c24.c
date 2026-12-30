@@ -2,7 +2,7 @@
 #include "game/ov020_banner.h"
 #include "nitro/g2.h"
 #include "game/background_load.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/save.h"
 
 #ifndef REG_DB_BG3PA
@@ -22,7 +22,7 @@ struct Mtx22 {
 extern const char *const data_ov020_0227ed30[];
 extern const char data_ov020_0227ede4[];
 extern void func_020420c8(int *matrix, int x, int y);
-extern void G2x_SetBGyAffine_(void *reg, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
+extern void G2x_SetBGyAffine_(volatile unsigned int *reg, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
                               s32 scrollX, s32 scrollY);
 extern void G2x_SetBlendAlpha_(volatile unsigned short *reg, int planes1, int planes2, int weight1, int weight2);
 

@@ -1,23 +1,17 @@
-#include "game/memory_clear.h"
+#include "game/ov004_shared.h"
+#include <nitro/mi.h>
 #include <nitro/g2.h>
 #include "game/scene2d.h"
 
 typedef unsigned int u32;
 typedef struct TextState TextState;
-typedef struct {
-    char pad0[0x18];
-    int unk18;
-    int unk1C;
-    int unk20;
-} Unk021bd1dc;
-
 extern TextState data_02093df0;
 extern void Text_InitArea(TextState *text, int width, int height);
 extern void Text_SetSpaceWidth(TextState *text, int width);
 extern int Text_GetWidthWithSpaces(char *string, int size, int spaceWidth);
 extern void Text_Draw(TextState *text, const char *string, char *tiles, int x, int y, int size);
 
-int func_ov004_021bd1dc(Unk021bd1dc *self, char *string, int arg) {
+int func_ov004_021bd1dc(Ov004_021bd310 *self, char *string, int arg) {
     MI_CpuClearFast(G2_GetBG3CharPtr(), 0x800);
     REG_BG3OFS = 0x01ae01e0;
     if (string) {

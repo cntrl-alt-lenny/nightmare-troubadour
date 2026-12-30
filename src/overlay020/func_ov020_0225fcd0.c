@@ -1,7 +1,7 @@
 #include "game/ov020_rewards.h"
 #include "nitro/g2.h"
 #include "game/main_shared.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov020_duel_info.h"
 #include "game/ov020_turn_view.h"
 #include "game/save.h"
@@ -12,7 +12,6 @@ typedef struct {
 } ResultDigit;
 
 extern TextState data_02093df0;
-extern Main_02094d80 data_02094d80[2];
 extern const char data_ov020_0227eb00[];
 extern ResultDigit data_ov020_0227e7b4;
 

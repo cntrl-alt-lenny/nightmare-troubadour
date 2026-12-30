@@ -1,3 +1,4 @@
+#include "game/script_player.h"
 #include "game/ov010_shared.h"
 #include "game/shared_scene.h"
 #include <nnsys/fnd_heap.h>
@@ -18,7 +19,7 @@ typedef struct {
 typedef int (*Compare)(const void *left, const void *right);
 
 extern RectTable data_ov010_021bfa38;
-extern char data_020900a0[];
+extern const u32 data_020900a0[];
 extern char data_ov010_021bfb90[];
 
 extern void func_02007320(void *p);
@@ -33,7 +34,6 @@ extern int func_ov003_021b8ab4(Ov003ScrollBar *bar);
 extern void func_02057ab0(void *base, int count, int size, Compare compare);
 extern int func_ov010_021bb77c(const void *left, const void *right);
 extern int func_ov010_021bf35c(void *self, int value);
-extern Script *func_0201f130(void *entry);
 extern int sprintf(char *dst, const char *fmt, ...);
 
 int func_ov010_021bd324(Ov010_021bbeb0 *self) {

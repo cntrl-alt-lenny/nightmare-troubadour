@@ -1,3 +1,4 @@
+#include "game/main_shared.h"
 #include "game/background_load.h"
 #include "game/ov000_core.h"
 #include "game/scene2d.h"
@@ -58,25 +59,17 @@ extern void G2x_SetBGyAffine_(volatile u32 *reg, const struct Mtx22 *mtx, int ce
 extern void VBlank_SetCallback(void (*callback)(void));
 extern void func_ov000_021bffc4(void);
 extern void func_ov015_02266148(int arg0);
-extern void func_ov015_022651fc(UnkStruct_0226b668 *arg0);
+extern void func_ov015_022651fc(void *arg0);
 extern void Layer_SetSpriteMapping(int layer, int mapping);
 extern void func_0201c2f8(void);
 extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, const SpriteFiles *files, int extended,
+    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
     int paletteSize, void **loaded);
 extern void func_ov015_02264d24(void);
 extern void func_ov015_02264a0c(void);
 extern int func_02013010(void);
 extern u8 func_ov015_02264dec(int row, int column);
-/* Extracting this flag from the seven-bit field in main_shared.h adds an instruction. */
-typedef struct {
-    u8 pad0[0x494];
-    u32 unk494_0 : 6;
-    u32 unk494_6 : 1;
-    u32 unk494_7 : 25;
-} UnkStruct_02019a88;
-
-extern UnkStruct_02019a88 *func_02019a88(void);
+extern Main_02019a88 *func_02019a88(void);
 extern void func_ov000_021bfeb0(int arg0, int arg1, int arg2);
 extern void Ov000_FadeIn(int white, int frames);
 extern void Ov000_UpdateScreens(void);
@@ -164,7 +157,7 @@ int func_ov015_02261b18(void) {
         SpriteFiles files = data_ov015_02269d00;
 
         func_0201c2f8();
-        func_0201bb2c(&data_ov015_0226a4d0, &data_ov015_0226a4d4, data_ov015_0226a4d8, 0x80, 0, 1, &files, 0, 0x200, &data_ov015_0226a4e0);
+        func_0201bb2c(&data_ov015_0226a4d0, &data_ov015_0226a4d4, data_ov015_0226a4d8, 0x80, 0, 1, files.paths, 0, 0x200, &data_ov015_0226a4e0);
     }
     func_ov015_02264d24();
     {

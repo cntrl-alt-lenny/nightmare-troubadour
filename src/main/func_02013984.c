@@ -3,7 +3,7 @@
 
 extern Main_02019a88 *func_02019a88(void);
 extern void func_02027d90(int language);
-extern u8 func_020275d8(int id);
+extern int func_020275d8(int id);
 extern int func_02013c44(int id);
 extern int func_02018ce0(void);
 extern unsigned char func_02007704(int id);

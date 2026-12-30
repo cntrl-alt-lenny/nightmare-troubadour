@@ -10,7 +10,7 @@ typedef struct {
 } Ov020DeckField;
 
 /* The decks inside gOv020_DuelInfo, and their third word, are also reached through own symbols. */
-extern DeckCards data_ov020_0227fa48[];
+extern DeckCards data_ov020_0227fa48[2];
 extern Ov020DeckField data_ov020_0227fa50[];
 extern int data_02094d00[2];
 

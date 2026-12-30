@@ -1,13 +1,9 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov000_object.h"
 #include "game/ov000_core.h"
 #include "game/ov011_shared.h"
 #include "game/ov000_shared.h"
 
-typedef Ov000Button Ov000Item;
-
-typedef Ov000_021bafcc Unk;
-typedef Ov000_021bafcc Unk021bb00c;
 
 typedef struct {
     Ov000Object unk0;
@@ -37,9 +33,9 @@ extern const Positions data_ov011_0226c274;
 
 extern void func_ov000_021bb318(Ov000Object *obj, Ov000Texture *texture);
 extern void func_ov000_021bb6cc(Ov000Object *self, u32 value);
-extern int func_ov011_0226ba68(Ov000Item *item);
-extern void func_ov000_021baf94(Unk *arg0);
-extern void func_ov000_021bb00c(Unk021bb00c *arg0, const char *arg1, const char *arg2);
+extern int func_ov011_0226ba68(Ov000Button *item);
+extern void func_ov000_021baf94(Ov000_021bafcc *arg0);
+extern void func_ov000_021bb00c(Ov000_021bafcc *arg0, const char *arg1, const char *arg2);
 extern void *func_ov011_022662e4(void);
 extern void func_ov000_021bb174(Ov000_021bb0d0 *entry, Ov000Texture *texture, Ov000_021bafcc *obj, int index);
 extern void func_ov000_021bb654(Ov000Object *self, int x, int y);

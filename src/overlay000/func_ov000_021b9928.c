@@ -1,6 +1,7 @@
+#include "game/graphics_file.h"
 #include <nnsys/fnd_heap.h>
 #include "game/main_shared.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov000_object.h"
 
 typedef unsigned char u8;
@@ -14,26 +15,6 @@ typedef struct {
 typedef struct {
     char unk0[8];
 } PaletteName;
-
-typedef struct {
-    u32 tag;
-    u32 size;
-    u8 unk8;
-    u8 unk9;
-    u8 unka;
-    u8 unkb;
-    u16 unkc;
-    u16 unke;
-    int unk10;
-    u8 unk14[4];
-} ImageBlock;
-
-typedef struct {
-    u32 tag;
-    u32 size;
-    int unk8;
-    u8 unkc[4];
-} PaletteBlock;
 
 typedef struct {
     u32 unk0;
@@ -104,7 +85,7 @@ typedef struct {
 extern ImageName data_ov000_02257f48;
 extern PaletteName data_ov000_02257f50;
 extern void func_02007564(void *arg0, int arg1);
-extern int func_ov000_021b9b1c(void *file, Texture *texture, ImageBlock **image, PaletteBlock **palette);
+extern int func_ov000_021b9b1c(GraphicsFile *file, G3dTex *texture, ImageBlock **image, PaletteBlock **palette);
 
 G3dTex *func_ov000_021b9928(void *file)
 {
@@ -124,7 +105,7 @@ G3dTex *func_ov000_021b9928(void *file)
         func_02007564(texture, 0);
     imageDict = &texture->unk3c;
     imageEntry = &imageDict->unkc;
-    func_ov000_021b9b1c(file, texture, &image, &palette);
+    func_ov000_021b9b1c(file, (G3dTex *)texture, &image, &palette);
 
     imageEntry->unk2 = 0xc;
     imageData = &imageEntry->unk4;
@@ -140,11 +121,11 @@ G3dTex *func_ov000_021b9928(void *file)
     texture->unk3c.unk6 = 0xc;
     texture->unk3c.unk2 = 0x24;
     imageDict->unkc.unk0 = 0x1c;
-    imageEntry->unk4.unk0 = (image->unka << 20) | (image->unk9 << 23) | (image->unk8 << 26);
-    if (image->unkc == (8 << image->unka) && image->unke == (8 << image->unk9))
+    imageEntry->unk4.unk0 = (image->height << 20) | (image->width << 23) | (image->format << 26);
+    if (image->pixelWidth == (8 << image->height) && image->pixelHeight == (8 << image->width))
         imageData->unk4 = 0x80000000;
     else
-        imageData->unk4 = image->unkc | (image->unke << 11);
+        imageData->unk4 = image->pixelWidth | (image->pixelHeight << 11);
 
     texture->unk34 = 0x64;
     paletteEntry->unk2 = 8;
@@ -157,7 +138,7 @@ G3dTex *func_ov000_021b9928(void *file)
     paletteDict->unk1 = 1;
     paletteDict->unk6 = 0xc;
     paletteDict->unk2 = 0x24;
-    paletteData->unk2 = image->unk8 == 2 ? 1 : 0;
+    paletteData->unk2 = image->format == 2 ? 1 : 0;
     paletteData->unk0 = 0;
     return (G3dTex *)texture;
 }

@@ -1,24 +1,18 @@
-#include "game/memory_clear.h"
+#include "game/ov010_shared.h"
+#include <nitro/mi.h>
 #include "game/save.h"
 #include "game/text.h"
 #include <nitro/g2.h>
 
-typedef struct {
-    char pad0[0x20];
-    int perMille;
-    int owned;
-    int isAllCards;
-} PackInfo;
-
 extern TextState data_02093df0;
-extern unsigned char data_ov010_021bfbb8[];
-extern unsigned char data_ov010_021bfbbc[];
+extern char data_ov010_021bfbb8[];
+extern char data_ov010_021bfbbc[];
 
 extern int OS_SPrintf(char *dst, const char *format, ...);
-extern unsigned char *strcat(unsigned char *dst, const unsigned char *src);
+extern char *strcat(char *dst, const char *src);
 extern int func_02000d5c(const char *string, int size);
 
-int func_ov010_021bec68(PackInfo *info) {
+int func_ov010_021bec68(Ov010_021bf204 *info) {
     char text[64];
     char *tiles = (char *)G2_GetBG3CharPtr() + 0x1220;
     int x;
@@ -33,7 +27,7 @@ int func_ov010_021bec68(PackInfo *info) {
         if (percent >= 50) {
             OS_SPrintf(text, GameText_Get(0x1d0), info->owned, percent % 1000, perMille % 10);
             if (info->perMille / 10 >= 100) {
-                strcat((unsigned char *)text, gSave.language == 0 ? data_ov010_021bfbb8 : data_ov010_021bfbbc);
+                strcat(text, gSave.language == 0 ? data_ov010_021bfbb8 : data_ov010_021bfbbc);
             }
         } else {
             OS_SPrintf(text, GameText_Get(0x1cf), info->owned);
@@ -41,7 +35,7 @@ int func_ov010_021bec68(PackInfo *info) {
     } else {
         OS_SPrintf(text, GameText_Get(0x1ce), info->perMille / 10 % 1000);
         if (info->perMille / 10 >= 100) {
-            strcat((unsigned char *)text, gSave.language == 0 ? data_ov010_021bfbb8 : data_ov010_021bfbbc);
+            strcat(text, gSave.language == 0 ? data_ov010_021bfbb8 : data_ov010_021bfbbc);
         }
     }
     x = 248 - func_02000d5c(text, 12);

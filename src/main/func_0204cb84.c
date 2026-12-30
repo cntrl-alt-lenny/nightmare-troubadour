@@ -1,13 +1,6 @@
 #include "game/file_system.h"
 #include <nitro/fs_inner.h>
 
-typedef struct TableCursor {
-    FSArchive *archive;
-    char *pos;
-} TableCursor;
-
-extern void func_0204d48c(TableCursor *cursor, void *dest, int size);
-
 int func_0204cb84(FsFile *file) {
     FSArchive *archive = file->archive;
     unsigned int id = file->arg.openById.fileId;

@@ -1,6 +1,6 @@
 #include "game/background_load.h"
 #include "game/main_shared.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov000_shared.h"
 #include <nnsys/fnd_heap.h>
 #include "game/scene2d.h"

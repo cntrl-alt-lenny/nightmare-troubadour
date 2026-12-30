@@ -15,9 +15,8 @@ static inline u32 readWord(u32 src) {
 }
 
 /* Merge the glyph into four-bit tiles, preserving the background under transparent pixels. */
-/* Indexing adjacent tiles separately changes the loop. The row offsets span whole tiles. */
 void func_02005618(const u8 *glyph, int x, int y, int size, int tilesPerRow,
-        GlyphTile4 *dst, u32 rowBytes) {
+        u32 *dst, u32 rowBytes) {
     u32 src = (u32)glyph;
     int row;
     int offset = x & 7;
@@ -27,8 +26,8 @@ void func_02005618(const u8 *glyph, int x, int y, int size, int tilesPerRow,
         for (row = 0; row < size; row++) {
             u32 a = readWord(src);
             u32 b = readWord(src + 4) & (0xffffffffu >> (32 - (size - 8) * 4));
-            GlyphTile4 *tile = &dst[tilesPerRow * (y >> 3) + (x >> 3)];
-            u32 *p = &tile->rows[y & 7];
+            u32 *tile = dst + (tilesPerRow * (y >> 3) + (x >> 3)) * 8;
+            u32 *p = tile + (y & 7);
             u32 middle;
 
             *p = blend(a << shift, *p);
@@ -42,8 +41,8 @@ void func_02005618(const u8 *glyph, int x, int y, int size, int tilesPerRow,
         for (row = 0; row < size; row++) {
             u32 a = readWord(src);
             u32 b = readWord(src + 4) & (0xffffffffu >> (32 - (size - 8) * 4));
-            GlyphTile4 *tile = &dst[tilesPerRow * (y >> 3) + (x >> 3)];
-            u32 *p = &tile->rows[y & 7];
+            u32 *tile = dst + (tilesPerRow * (y >> 3) + (x >> 3)) * 8;
+            u32 *p = tile + (y & 7);
 
             *p = blend(a << shift, *p);
             p[8] = blend((a >> (32 - shift)) | (b << shift), p[8]);

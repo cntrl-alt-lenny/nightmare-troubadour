@@ -12,10 +12,7 @@
 #include "game/shared_scene.h"
 #include <nnsys/fnd_heap.h>
 
-typedef struct Unk_022835d4 Unk_022835d4;
-
 extern char data_02094d6c[];
-extern Unk_022835d4 data_ov020_022835d4;
 extern Ov020SmallCardCache data_ov020_02282b80;
 
 extern void Copy32(const void *src, void *dst, unsigned int size);

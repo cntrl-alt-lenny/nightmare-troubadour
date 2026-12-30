@@ -17,7 +17,7 @@ int func_ov004_021bb3e0(void) {
     int first;
     int second;
 
-    first = func_ov004_021bcea4((Ov004_021bb7d0 *)&data_ov004_021bed30);
+    first = func_ov004_021bcea4(&data_ov004_021bed30);
     second = func_ov004_021bda0c(&data_ov004_021beda4);
     func_ov004_021bdb74(&data_ov004_021bedd4);
     ScriptPlayer_Update();

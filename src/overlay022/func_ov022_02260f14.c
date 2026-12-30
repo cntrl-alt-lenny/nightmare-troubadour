@@ -7,7 +7,6 @@ extern char data_02094d0a[];
 extern char data_02094d22[];
 extern char data_02097575[];
 
-/* The byte return type changes the comparison with three to an unsigned branch. */
 extern int func_020275d8(int id);
 extern void func_02019f5c(int index);
 

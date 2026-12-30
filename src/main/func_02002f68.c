@@ -70,5 +70,5 @@ void func_02002f68(TextState *text, int code, char *tiles, int x, int y, int siz
         return;
     }
     base += glyphBytes * code;
-    Text_BlitOutlineMask((const u8 *)base, x, y, size, text->width, (GlyphTile4 *)tiles, rowBytes);
+    Text_BlitOutlineMask((const u8 *)base, x, y, size, text->width, (u32 *)tiles, rowBytes);
 }

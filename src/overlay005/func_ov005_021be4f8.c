@@ -1,5 +1,5 @@
 #include "game/background_load.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov005_shared.h"
 
 extern int OS_SPrintf(char *dst, const char *format, ...);

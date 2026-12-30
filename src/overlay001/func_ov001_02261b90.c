@@ -2,11 +2,6 @@
 #include "game/ov000_shared.h"
 
 typedef struct {
-    u8 pad0[0xe84];
-    int unke84;
-} Ov001_0226e1e8;
-
-typedef struct {
     u8 unk0[10];
 } FrameTable;
 
@@ -14,8 +9,6 @@ typedef struct {
     int unk0[2][2];
 } PointTable;
 
-extern Ov001_0226e1e8 data_ov001_0226e1e8;
-extern Ov001DeckSlot data_ov001_02263384[][30];
 extern FrameTable data_ov001_02262d84;
 extern PointTable data_ov001_02262ddc;
 

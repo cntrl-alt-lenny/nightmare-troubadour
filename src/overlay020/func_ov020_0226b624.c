@@ -1,6 +1,6 @@
 #include "game/ov020_board.h"
 #include "game/ov020_status.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov020_duel_info.h"
 #include "game/text.h"
 

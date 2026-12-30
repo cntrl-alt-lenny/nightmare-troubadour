@@ -1,5 +1,5 @@
 #include "game/ov020_dialog.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/text.h"
 #include <nitro/g2.h>
 

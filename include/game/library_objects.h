@@ -282,7 +282,10 @@ typedef struct {
 struct G3dAnmObj {
     int unk00, weight;
     struct G3dAnmData {
-        unsigned char header[4];
+        union {
+            unsigned char header[4];
+            struct { unsigned char category, revision; unsigned short subtype; };
+        };
         unsigned short frameCount;
     } *data;                       /* 0x08 */
     union {
@@ -291,7 +294,8 @@ struct G3dAnmObj {
         int (*material)(G3dMatResult *result, G3dAnmObj *object, int index);
     };
     G3dAnmObj *next;                /* 0x10 */
-    unsigned char unk14[5];
+    void *texture;                 /* 0x14 */
+    unsigned char priority;
     unsigned char count;
     unsigned short map[1];         /* 0x1a: count entries */
 };

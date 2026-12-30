@@ -38,7 +38,8 @@ typedef struct Ov003_021bb224 {
     int unk88;
     int unk8C;
     int unk90;
-    u8 pad94[0xc];
+    int unk94, unk98;
+    u8 pad9C[4];
     TextState unkA0;
     int unkD4;
     int unkd8;
@@ -50,7 +51,8 @@ typedef struct Ov003_021bb3a8 {
     Script *script;
     int state;
     int timer;
-} Ov003_021bb3a8;                   /* 0xc bytes */
+    int unkC, unk10, unk14, unk18, unk1C;
+} Ov003_021bb3a8;
 
 typedef struct Ov003_021b6be8 {
     Script *unk0;

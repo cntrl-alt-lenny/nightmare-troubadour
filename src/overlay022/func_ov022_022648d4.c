@@ -5,7 +5,6 @@
 #include "game/deck_cards.h"
 #include "game/main_shared.h"
 
-extern Main_02094d80 data_02094d80[2];
 extern int data_02094d00[2];
 extern DeckCards data_020975c0;
 extern char data_02094d3c[2][0x18];

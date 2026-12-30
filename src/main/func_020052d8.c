@@ -19,9 +19,8 @@ static inline u32 mask(u32 x) {
 }
 
 /* Threshold each four-bit pixel to make the shadow mask. */
-/* Indexing adjacent tiles separately changes the loop. The row offsets span whole tiles. */
 void func_020052d8(const u8 *src, int x, int y, int size, int tilesPerRow,
-        GlyphTile4 *dst, u32 rowBytes) {
+        u32 *dst, u32 rowBytes) {
     int row;
     int offset = x & 7;
     int shift = offset * 4;
@@ -36,7 +35,7 @@ void func_020052d8(const u8 *src, int x, int y, int size, int tilesPerRow,
         for (row = 0; row < size; row++) {
             a = pixels(readword(src));
             b = pixels(readword(src + 4)) & (0xffffffffU >> (32 - (size - 8) * 4));
-            out = &dst[tilesPerRow * (y >> 3) + (x >> 3)].rows[y & 7];
+            out = dst + (tilesPerRow * (y >> 3) + (x >> 3)) * 8 + (y & 7);
             left = a << shift;
             out[0] = left | (out[0] & mask(left));
             middle = (a >> (32 - shift)) | (b << shift);
@@ -50,7 +49,7 @@ void func_020052d8(const u8 *src, int x, int y, int size, int tilesPerRow,
         for (row = 0; row < size; row++) {
             a = pixels(readword(src));
             b = pixels(readword(src + 4)) & (0xffffffffU >> (32 - (size - 8) * 4));
-            out = &dst[tilesPerRow * (y >> 3) + (x >> 3)].rows[y & 7];
+            out = dst + (tilesPerRow * (y >> 3) + (x >> 3)) * 8 + (y & 7);
             left = a << shift;
             out[0] = left | (out[0] & mask(left));
             middle = (a >> (32 - shift)) | (b << shift);

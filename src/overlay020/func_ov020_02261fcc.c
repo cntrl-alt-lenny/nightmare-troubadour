@@ -1,6 +1,6 @@
 #include "nnsys/fnd_heap.h"
 #include "nitro/gx_load.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov000_object.h"
 #include "game/text.h"
 

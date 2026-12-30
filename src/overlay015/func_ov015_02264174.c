@@ -2,18 +2,13 @@
 #include "game/save.h"
 #include "nitro/vec.h"
 
-typedef struct {
-    u8 pad0[0x21];
-    u8 unk21;
-} Unk02263ca4;
-
 extern const Vec3 data_ov015_02269cf4;
 struct MtxFx33;
 extern void MTX_Identity33_(struct MtxFx33 *mtx);
 extern void func_ov015_022642d8(int index, Vec3 *scale, Vec3 *pos, const struct MtxFx33 *rotation);
 extern void func_ov015_022648d4(int x, int y, int width, int height, Vec3 *out, int noMargin);
 
-void func_ov015_02264174(Unk02263ca4 *obj, Vec3 *src, int hidden) {
+void func_ov015_02264174(Ov015Entry *obj, Vec3 *src, int hidden) {
     Vec3 pos;
     Vec3 scale = data_ov015_02269cf4;
     int rotation[9];

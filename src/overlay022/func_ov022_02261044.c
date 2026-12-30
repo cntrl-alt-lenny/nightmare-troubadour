@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/wireless_parent.h"
 #include "game/ov022_shared.h"
 

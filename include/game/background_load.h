@@ -1,6 +1,10 @@
 #ifndef GAME_BACKGROUND_LOAD_H_
 #define GAME_BACKGROUND_LOAD_H_
 
+typedef struct {
+    unsigned short x, y;
+} GraphicsMapArea;
+
 /* A request to load backgrounds, sprites and palettes. */
 typedef struct GraphicsLoadRequest {
     void *file;
@@ -31,10 +35,15 @@ typedef struct GraphicsLoadRequest {
         unsigned int unk18 : 7, objectMode : 2, : 1, : 5;
     };
     int paletteBytes;           /* 0x1c: zero uses the whole palette */
-    unsigned short left : 8;
-    unsigned short top : 8;
-    unsigned short right : 8;
-    unsigned short bottom : 8;
+    union {
+        GraphicsMapArea area;
+        struct {
+            unsigned short left : 8;
+            unsigned short top : 8;
+            unsigned short right : 8;
+            unsigned short bottom : 8;
+        };
+    };
 } GraphicsLoadRequest;                   /* 0x24 bytes */
 
 extern int func_0201bafc(GraphicsLoadRequest *load);             /* clears a request */

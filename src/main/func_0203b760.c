@@ -1,19 +1,9 @@
+#include "game/model_resources.h"
 #include "nitro/vec.h"
 
 typedef signed short s16;
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    u32 info;
-    u32 offset;
-} RotTrack;
-
-typedef struct {
-    unsigned char pad0[0xc];
-    u32 unkC;
-    u32 unk10;
-} JointAnm;
 
 extern int func_0203b274(int *mtx, s16 *array3, s16 *array5, u32 info);
 
@@ -27,7 +17,7 @@ static inline void CrossRows(int *mtx) {
     mtx[8] = z;
 }
 
-void func_0203b760(int *mtx, int frame, const RotTrack *track, const JointAnm *anm) {
+void func_0203b760(int *mtx, int frame, const u32 *track, G3dJointResource *anm) {
     s16 *array3;
     s16 *array5;
     u32 first;
@@ -37,10 +27,10 @@ void func_0203b760(int *mtx, int frame, const RotTrack *track, const JointAnm *a
     u16 *indices;
 
     index = frame >> 12;
-    array3 = (s16 *)((char *)anm + anm->unkC);
+    array3 = (s16 *)((char *)anm + anm->unkc);
     array5 = (s16 *)((char *)anm + anm->unk10);
-    info = track->info;
-    indices = (u16 *)((char *)anm + track->offset);
+    info = track[0];
+    indices = (u16 *)((char *)anm + track[1]);
 
     switch (info & 0xc0000000) {
     case 0:

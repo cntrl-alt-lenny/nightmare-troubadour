@@ -1,4 +1,6 @@
-#include "game/memory_clear.h"
+#include "game/ov000_shared.h"
+#include "game/background_load.h"
+#include <nitro/mi.h>
 #include "game/ov000_object.h"
 #include "game/text.h"
 #include <nnsys/fnd_heap.h>
@@ -6,57 +8,25 @@
 #include "game/ov018_shared.h"
 #include "game/scene2d.h"
 
-/* Loading the area as four bytes instead of two halfwords adds sixteen bytes. */
 typedef struct GraphicsFile GraphicsFile;
 
-typedef struct {
-    u16 unk0, unk2;
-} HalfPair;
-
-typedef struct GraphicsLoadRequest {
-    GraphicsFile *file;
-    int unk4;
-    int map;
-    int tileOffset;
-    short paletteOffset;
-    u16 spriteCount;
-    u16 layer : 4;
-    u16 useExtendedPalette : 1;
-    u16 unk14_5 : 11;
-    u16 unk16;
-    char pad18[8];
-    HalfPair unk20;
-} GraphicsLoadRequest;
-
-typedef struct {
-    u8 x, y, width, height;
-} Window;
-
-typedef struct {
-    Window heading;
-    Window window;
-} Menu;
-
-extern HalfPair data_ov018_022600a0;
+extern GraphicsMapArea data_ov018_022600a0;
 extern const char data_ov018_022602a0[];
-extern const u8 data_ov018_022602bc[];
-extern Menu data_ov000_021c7c04[];
+extern const char data_ov018_022602bc[];
 extern TextState data_02093df0;
 
 extern u16 *Layer_GetMap(int layer);
 extern void *Layer_GetTiles(int layer);
-extern int func_0201bafc(void *dest);
 extern void *func_02006d98(const char *name, int align);
-extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern void func_02007320(void *block);
 extern char *strcpy(char *dst, const char *src);
-extern unsigned char *strcat(unsigned char *dst, const unsigned char *src);
+extern char *strcat(char *dst, const char *src);
 
 void func_ov018_0225fb6c(char *heading)
 {
     GraphicsLoadRequest load;
     char string[0x40];
-    HalfPair pair = data_ov018_022600a0;
+    GraphicsMapArea pair = data_ov018_022600a0;
     GraphicsFile *file;
     char *tiles;
     u16 *map;
@@ -69,9 +39,9 @@ void func_ov018_0225fb6c(char *heading)
     func_0201bafc(&load);
     load.file = func_02006d98(data_ov018_022602a0, 4);
     load.layer = 3;
-    load.unk20.unk0 = pair.unk0;
-    load.unk20.unk2 = pair.unk2;
-    load.unk16 |= 0x4000;
+    load.area.x = pair.x;
+    load.area.y = pair.y;
+    load.useArea = 1;
     load.map = 0;
     load.tileOffset = 0x20;
     load.paletteOffset = 0x100;
@@ -95,8 +65,8 @@ void func_ov018_0225fb6c(char *heading)
     Text_InitArea(&data_02093df0, 13, 8);
     Text_SetSpacing(&data_02093df0, 0, 16);
     strcpy(string, GameText_Get(0x165));
-    strcat((u8 *)string, data_ov018_022602bc);
-    strcat((u8 *)string, (u8 *)GameText_Get(0x166));
+    strcat(string, data_ov018_022602bc);
+    strcat(string, GameText_Get(0x166));
     Text_DrawWithOutline(&data_02093df0, string, tiles, 1, 1, 12);
     Text_WriteMap(&data_02093df0, map, 0x65, 0);
 

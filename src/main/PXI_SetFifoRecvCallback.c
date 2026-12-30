@@ -2,7 +2,7 @@
 #include "game/pxi_callbacks.h"
 #include <nitro/os_irq.h>
 
-void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int)) {
+void PXI_SetFifoRecvCallback(int slot, void (*value)(int, void *, int)) {
 
     volatile int *block = (volatile int *)SHARED_WORK_ADDRESS;
     int mask = OS_DisableIrq();

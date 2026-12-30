@@ -63,11 +63,11 @@ int func_02031cb4(SoundStreamPlayer *player) {
     pan->current = pan->target = 0x4000;
     pan->frames = 0;
     for (i = 0; i < 8; i++) {
-        player->state->slots[i].unk0 = 0;
-        player->state->slots[i].unk7 = 0xff;
+        player->state->slots[i].key = 0;
+        player->state->slots[i].adpcm.unk03 = 0xff;
     }
     player->unkc0 = 0;
-    player->unkb4 = 0;
+    player->nextAdpcmSlot = 0;
     player->pos = NNS_SndArcGetFileOffset(info->unk0);
     player->unkbd = info->unk4;
     player->channelCount = player->header->channelCount;
@@ -98,7 +98,7 @@ int func_02031cb4(SoundStreamPlayer *player) {
         header = player->header;
         count = header->blockCount;
         samples = header->blockSamples * (count - 1);
-        player->end = samples + header->unk3c;
+        player->end = samples + header->lastBlockSamples;
         break;
     }
     if (func_020321c8(player) == 0) {

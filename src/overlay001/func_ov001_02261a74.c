@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 
 extern void *Vram_GetSubBg1TileBase(void);
 

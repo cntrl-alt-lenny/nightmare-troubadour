@@ -8,7 +8,6 @@ typedef struct {
 
 extern Ov020SpriteEffectDefinition data_ov020_0227f6e8[];
 
-extern Script *func_0201f130(void *entry);
 extern void func_ov020_022761d8(void *context);
 
 Script *func_ov020_022761e8(Ov020SpriteEffect *slots, int effectId, int value,

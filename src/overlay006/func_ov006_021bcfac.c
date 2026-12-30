@@ -1,5 +1,5 @@
 #include "game/main_shared.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include <nnsys/fnd_heap.h>
 #include "game/ov006_shared.h"
 

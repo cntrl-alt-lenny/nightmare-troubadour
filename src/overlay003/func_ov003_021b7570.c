@@ -1,5 +1,5 @@
 #include <nitro/g2.h>
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov003_shared.h"
 
 typedef unsigned short u16;

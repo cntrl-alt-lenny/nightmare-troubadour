@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov000_curve.h"
 #include "game/save.h"
 #include "game/types.h"
@@ -15,7 +15,7 @@ typedef struct {
 extern TextState data_02093df0;
 
 extern char *func_ov000_021c7438(int page);
-extern int Runtime_GetStringLength(const unsigned char *s);
+extern int Runtime_GetStringLength(const char *s);
 extern void Text_DrawGlyph(TextState *text, int code, char *tiles, int x, int y, int size);
 extern int func_02000d5c(const char *string, int size);
 
@@ -37,7 +37,7 @@ void func_ov000_021c71f0(int page) {
     vram = GetSubObjTiles();
     MI_CpuClearFast(vram + 0xa00, 0x2680);
     if (gSave.language == 0) {
-        length = (u32)Runtime_GetStringLength(text) / 2;
+        length = (u32)Runtime_GetStringLength((const char *)text) / 2;
         for (row = 0; row < 7; row++) {
             for (col = 0; col < 11; col++) {
                 int index = col + row * 11;
@@ -51,7 +51,7 @@ void func_ov000_021c71f0(int page) {
         int col;
         int index;
 
-        length = Runtime_GetStringLength(text);
+        length = Runtime_GetStringLength((const char *)text);
         for (row = 0; row < 7; row++) {
             for (col = 0; col < 11; col++) {
                 index = col + row * 11;

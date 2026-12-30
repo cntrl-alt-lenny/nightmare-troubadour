@@ -88,11 +88,16 @@ typedef struct Ov000State {
     int unk8;
     char *unkC;
     u8 pad10[8];
-    u32 unk18_0 : 9;
-    u32 unk18_9 : 2;
-    int brightFrom : 8;
-    int brightTo : 8;
-    u32 unk18_27 : 5;
+    union {
+        struct { u32 firstBit : 1, : 31; };
+        struct {
+            u32 unk18_0 : 9;
+            u32 unk18_9 : 2;
+            int brightFrom : 8;
+            int brightTo : 8;
+            u32 unk18_27 : 5;
+        };
+    };
     s8 blendFrom, blendTo;
     u8 fadeStep, fadeLeft;
     u32 fadeKind : 1;
@@ -200,7 +205,7 @@ typedef struct Ov000_021bafcc {
 } Ov000_021bafcc;                   /* 0x18 bytes */
 
 typedef struct Ov000_021bb0d0 {
-    int unk0;
+    Ov000_021bafcc *unk0;
     Ov000Object unk4;
     union {
         int unke0;
@@ -210,6 +215,17 @@ typedef struct Ov000_021bb0d0 {
         };
     };
 } Ov000_021bb0d0;                   /* 0xe4 bytes */
+
+typedef struct {
+    u8 x, y, width, height;
+} Ov000Window;
+
+typedef struct {
+    Ov000Window heading;
+    Ov000Window window;
+} Ov000MenuLayout;
+
+extern Ov000MenuLayout data_ov000_021c7c04[];
 
 /* data_ov000_0225cf5c */
 typedef struct Ov000_0225cf5c {
@@ -438,13 +454,6 @@ typedef struct Ov000_021b8e24 {
     Ov015WorkPartC9C *unk20;
 } Ov000_021b8e24;                   /* 0x24 bytes */
 
-typedef struct Ov000_021bad70 {
-    u8 pad0[8];
-    CellAnimation **unk8;
-    u8 padC[8];
-    int unk14;
-} Ov000_021bad70;                   /* 0x18 bytes */
-
 /* data_ov000_0225a720 */
 typedef struct Ov000_0225a720 {
     int x;
@@ -454,7 +463,7 @@ typedef struct Ov000_0225a720 {
 
 /* data_ov000_0225cf34 */
 typedef struct Ov000_0225cf34 {
-    u32 unk0_0 : 4;
+    int unk0_0 : 4;
     int unk0_4 : 4;
     u32 unk0_8 : 16;
     u32 unk0_24 : 1;

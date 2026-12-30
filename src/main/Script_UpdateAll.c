@@ -1,15 +1,15 @@
+#include "game/script_player.h"
 #include "game/script_objects.h"
 
 extern int ScriptObject_ReadOperand(ScriptObjectState *object, int mode, int operand);
 extern int ScriptObject_Compare(ScriptObjectState *object, u32 flags, int index, int right);
 extern int func_02020324(ScriptObjectState *object);
-extern int func_02020f20(void *object);
+extern int func_02020f20(ScriptCamera *object);
 extern int func_02021850(ScriptLightSet *object);
-extern int func_020230d4(void *object);
-extern int func_020247ec(void *object);
+extern int func_020230d4(ScriptModel *object);
+extern int func_020247ec(ScriptBackground *object);
 extern int func_0202566c(ScriptSprite *object);
 extern int func_0202658c(ScriptEffect *object);
-extern int func_0201efbc(void *ptr);
 extern int Script_Start(Script *script);
 extern int ScriptPlayer_PauseUpdates(Script *slot);
 extern int Script_CountFrame(void);

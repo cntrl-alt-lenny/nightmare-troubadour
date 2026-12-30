@@ -64,7 +64,7 @@ extern void G3d_SetAllLightMasks(G3dModel *model, int lights);
 extern void Layer_SetSpriteMapping(int layer, int mapping);
 extern void func_0201c2f8(void);
 extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, const SpriteFiles *files, int extended,
+    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
     int paletteSize, void **loaded);
 extern void *func_02006d98(const char *path, int mode);
 extern void func_02006d70(void *arg0);
@@ -164,13 +164,13 @@ int func_ov015_02267858(void) {
         SpriteFiles files = data_ov015_0226a1a8;
 
         func_0201c2f8();
-        func_0201bb2c(&work->unk31c[0], &work->unk328[0], work->unk334, 0x80, 0, 1, &files, 0, 0x200, work->unk374);
+        func_0201bb2c(&work->unk31c[0], &work->unk328[0], work->unk334, 0x80, 0, 1, files.paths, 0, 0x200, work->unk374);
     }
     if (gSave.language != 0) {
         SpriteFiles files = data_ov015_0226a1c8;
 
         func_0201c2f8();
-        func_0201bb2c(&work->unk31c[2], &work->unk328[2], work->unk348, 0xe800, 0x200, 2, &files, 1, 0x200, work->unk384);
+        func_0201bb2c(&work->unk31c[2], &work->unk328[2], work->unk348, 0xe800, 0x200, 2, files.paths, 1, 0x200, work->unk384);
     }
 
     REG_BG1CNT = (REG_BG1CNT & 0x43) | 0x208;

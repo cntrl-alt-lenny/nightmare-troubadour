@@ -15,7 +15,6 @@ extern void func_020074b8(void);
 extern char *strcpy(char *dst, const char *src);
 extern int func_02007aa4(int group, int index, NamedDeck *request);
 extern int func_02012158(DeckCards *deck);
-extern void func_020120bc(int player, const NamedDeck *source);
 extern int func_020091c8(void);
 extern void Scene_SetFunction(int (*scene)(void));
 extern void func_02006c74(int first, int second, SceneStep start);

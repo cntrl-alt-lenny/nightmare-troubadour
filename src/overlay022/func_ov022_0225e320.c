@@ -9,7 +9,6 @@ typedef struct {
 } RTCTime;
 
 extern Ov022_02267e44Part2B40 data_ov022_0226a984;
-extern Main_02094d80 data_02094d80[2];
 extern SceneStep data_02117c78;
 
 extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness);

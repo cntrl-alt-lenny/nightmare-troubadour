@@ -40,9 +40,9 @@ extern unsigned int Touch_IsPressed(void);
 extern void func_ov000_021b7c9c(int screen, int first, int second);
 extern void func_ov000_021b7ce8(int screen, int first, int second);
 extern void Ov000_SetBlendWeights(int screen, int first, int second);
-extern void func_0201bc9c(AnimationBank *animations, void **sprites, void **loaded);
+extern void func_0201bc9c(AnimationBank *animations, CellAnimation **sprites, void **loaded);
 extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, const SpriteFiles *files, int extended,
+    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
     int paletteSize, void **loaded);
 extern void func_ov014_0225ec78(int arg0);
 extern void Ov000_FadeOut(int white, int frames);
@@ -72,7 +72,7 @@ int func_ov014_0225e3ec(void)
     int done = 0;
     int frame = 0;
     int state;
-    int x; /* Initialising the unused hidden position adds eight bytes. */
+    int x; /* The original leaves this coordinate unset when the sprite is hidden. */
     int unk17;
     int unk18;
     int planes;
@@ -164,9 +164,9 @@ int func_ov014_0225e3ec(void)
 
             Ov000_SetBlendWeights(1, 16 - weight, 16);
         } else if (count + 1 == 48) {
-            func_0201bc9c(work->unk140[3], (void **)&work->unk160[3], work->unk184[3]);
+            func_0201bc9c(work->unk140[3], &work->unk160[3], work->unk184[3]);
             i = 3;
-            func_0201bb2c(&work->unk140[i], &work->unk150[i], &work->unk160[i], data_ov014_0225fca4[i].x, data_ov014_0225fca4[i].y, 2, &data_ov014_0225fd40, 1, 0x200, work->unk184[i]);
+            func_0201bb2c(&work->unk140[i], &work->unk150[i], &work->unk160[i], data_ov014_0225fca4[i].x, data_ov014_0225fca4[i].y, 2, data_ov014_0225fd40.paths, 1, 0x200, work->unk184[i]);
             state++;
         }
         work->unk1ac = count + 1;

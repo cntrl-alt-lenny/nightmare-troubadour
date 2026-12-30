@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov009_shared.h"
 #include "game/ov000_core.h"
 #include "game/scene2d.h"

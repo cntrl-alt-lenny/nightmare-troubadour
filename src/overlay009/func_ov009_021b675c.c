@@ -1,9 +1,7 @@
 #include "game/ov009_shared.h"
 #include "game/script_player.h"
 
-extern char data_0206a000[];
-
-extern Script *func_0201f130(void *entry);
+extern const u32 data_0206a000[];
 
 int func_ov009_021b675c(Ov009_021b6954 *holder) {
     if (holder->script == 0) {

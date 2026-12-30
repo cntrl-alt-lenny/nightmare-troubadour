@@ -2,7 +2,7 @@
 #include "game/ov020_duel_info.h"
 #include "game/shared_scene.h"
 #include "game/ov020_shared.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 
 typedef int s32;
 typedef int (*SceneStep)(void);

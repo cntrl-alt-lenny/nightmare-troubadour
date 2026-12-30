@@ -26,7 +26,7 @@ extern void NNS_FndRemoveListObject(void *list, void *object);
 extern void NNS_FndAppendListObject(void *list, void *object);
 extern void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 
-void func_02031a38(void) {
+void func_02031a38(void *arg) {
     int slot;
     SoundStreamNode *node;
     SoundStreamPlayer *player;

@@ -4,10 +4,10 @@
 #include "game/ov022_shared.h"
 #include "game/scene2d.h"
 
-/* NamedDeck adds padding to packet 0x11 and changes the stack layout even for packet 6 alone. */
-
+/* Packet 6 carries a deck at sp + 6. Packet 0x11 has a shorter header
+ * and its deck at sp + 0x108 is word aligned for the recipe reader. */
 typedef struct {
-    char unk0[0x100];
+    char unk0[sizeof(NamedDeck)];
 } UnkRequest;
 
 typedef struct {
@@ -29,9 +29,8 @@ extern void func_ov022_0225f590(int arg0);
 extern void func_ov022_02262938(void);
 extern int func_ov022_02262be4(void);
 extern BOOL Wireless_IsParent(void);
-extern void func_02012060(int arg0, UnkRequest *request);
 extern BOOL Wireless_Send(int channel, void *buffer, int size);
-extern int func_02007aa4(int group, int index, UnkRequest *request);
+extern int func_02007aa4(int group, int index, NamedDeck *request);
 extern void func_ov022_02262488(void);
 extern void func_ov022_0225effc(void);
 
@@ -117,7 +116,7 @@ int func_ov022_02262158(void) {
                 UnkPacket11 packet;
 
                 packet.unk0 = 0x11;
-                func_02007aa4(0, gSharedState.result, &packet.unk2);
+                func_02007aa4(0, gSharedState.result, (NamedDeck *)&packet.unk2);
                 Wireless_Send(3, &packet, sizeof(packet));
             } else {
                 u16 packet = 0x12;

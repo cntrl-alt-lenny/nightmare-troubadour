@@ -3,7 +3,7 @@
 #include <runtime/string.h>
 #include "game/card_text.h"
 #include "game/main_shared.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 
 typedef struct {
     int unk0;

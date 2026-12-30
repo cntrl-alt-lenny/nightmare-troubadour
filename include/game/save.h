@@ -34,12 +34,8 @@ typedef union {
         u32 unk5ec;
         u32 unk5f0;
         u32 unk5f4;
-        /* The old spellings remain for overlays built separately during migration. */
-        union { u32 experienceTowardsNextLevel; u32 clothesAndDisks; }; /* 0x5f8 */
-        union {
-            struct { u32 points, unk600; }; /* 0x5fc */
-            u32 titles[2];
-        };
+        u32 experienceTowardsNextLevel; /* 0x5f8 */
+        u32 points, unk600;         /* 0x5fc */
         union {
             u32 : 16;
             u32 unk604;

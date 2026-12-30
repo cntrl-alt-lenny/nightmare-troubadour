@@ -1,18 +1,9 @@
-#include "game/memory_clear.h"
+#include "game/card_files.h"
+#include <nitro/mi.h>
 #include "game/save.h"
 #include "game/ov003_shared.h"
 #include "game/ov000_core.h"
 #include "game/scene2d.h"
-
-typedef struct {
-    char pad0[0x18];
-    int *gameOffsets;
-    char *gameText;
-    int *unk20;
-    char *unk24;
-    char *unk28;
-    char pad2c[0x10];
-} CardData;
 
 typedef struct {
     int unk0;
@@ -31,7 +22,7 @@ typedef struct {
 
 extern u32 data_02093e54;
 extern u32 data_02067c84;
-extern CardData data_ov003_021ba6c8;
+extern CardFiles data_ov003_021ba6c8;
 extern char data_ov003_021ba710[];
 
 extern void Screen_Reset(void);
@@ -42,7 +33,7 @@ extern void GXS_SetGraphicsMode(unsigned int v);
 extern void GX_DispOn(void);
 extern void func_02005c1c(int mask);
 extern void Text_SetWidthModeForLanguage(int language);
-extern void func_02027eb8(CardData *files);
+extern void func_02027eb8(CardFiles *files);
 extern void func_02027d90(int language);
 extern int func_0201f308(void);
 extern int ScriptPlayer_SetOption(int option, int value);

@@ -54,17 +54,9 @@ typedef struct Ov004_021be8c0 {
     int unk10;
 } Ov004_021be8c0;                   /* 0x14 bytes */
 
-/* data_ov004_021bed30 */
-typedef struct Ov004_021bed30 {
-    void *unk0;
-    char pad4[8];
-    int unkC;
-    int unk10;
-} Ov004_021bed30;
-
 extern Ov004_021be730 data_ov004_021be730[][5];
 extern Ov004_021be8c0 data_ov004_021be8c0[][5];
-extern Ov004_021bed30 data_ov004_021bed30;
+extern Ov004_021bb7d0 data_ov004_021bed30;
 extern Ov004_021bd310 data_ov004_021beda4;
 extern Ov004_021bedd4 data_ov004_021bedd4;
 extern int func_ov004_021bccfc(Ov004_021bb7d0 *self);

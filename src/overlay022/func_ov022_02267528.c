@@ -1,6 +1,6 @@
 #include <nitro/os_format.h>
 #include <runtime/string.h>
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/card_text.h"
 #include "game/script_load_request.h"
 

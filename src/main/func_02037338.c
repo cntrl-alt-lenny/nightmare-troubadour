@@ -13,7 +13,7 @@ void func_02037338(G3dAnmObj **list, G3dAnmObj *obj) {
     }
     next = cur->next;
     if (next == 0) {
-        if (cur->unk14[4] > obj->unk14[4]) {
+        if (cur->priority > obj->priority) {
             last = obj;
             while (last->next != 0) {
                 last = last->next;
@@ -26,7 +26,7 @@ void func_02037338(G3dAnmObj **list, G3dAnmObj *obj) {
         return;
     }
     while (next != 0) {
-        if (next->unk14[4] >= obj->unk14[4]) {
+        if (next->priority >= obj->priority) {
             last = obj;
             while (last->next != 0) {
                 last = last->next;

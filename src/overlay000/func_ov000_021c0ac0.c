@@ -1,17 +1,8 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov000_shared.h"
 #include "game/save.h"
 #include "game/scene2d.h"
 
-typedef struct {
-    u8 x, y, width, height;
-} Window;
-typedef struct {
-    Window heading;
-    Window window;
-} Menu;
-
-extern Menu data_ov000_021c7c04[];
 extern u16 *Layer_GetMap(int layer);
 /* Pointer addition reverses the operands of the tile address calculation. */
 extern void *Layer_GetTiles(int layer);
@@ -19,7 +10,7 @@ extern void Ov000_ShowPlanes(int screen, int planes);
 
 void func_ov000_021c0ac0(char *heading, char *choices) {
     Ov000_0225cf5c *story = &data_ov000_0225cf5c;
-    Menu *layout = &data_ov000_021c7c04[story->unk12c_0];
+    Ov000MenuLayout *layout = &data_ov000_021c7c04[story->unk12c_0];
     int tiles;
     u16 *map;
 

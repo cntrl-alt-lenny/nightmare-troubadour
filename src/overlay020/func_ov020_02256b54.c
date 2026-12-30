@@ -1,6 +1,7 @@
+#include "game/card_files.h"
 #include "game/object3d.h"
 #include "game/scene2d.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov020_oam.h"
 #include "game/save.h"
 
@@ -8,10 +9,8 @@
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
 #endif
 
-typedef struct CardData CardData;
-
 extern OamManager data_ov020_02282b14;
-extern CardData data_ov020_02282ad8;
+extern CardFiles data_ov020_02282ad8;
 
 extern void Screen_Reset(void);
 extern void GX_SetBankForLCDC(int banks);
@@ -30,7 +29,7 @@ extern void func_02035eec(void);
 extern int func_02035d44(OamManager *manager, u16 first, u16 count, u16 firstMatrix, u16 matrixCount, int engine);
 extern void func_02005c1c(int mask);
 extern void Text_SetWidthModeForLanguage(int language);
-extern void func_02027eb8(CardData *files);
+extern void func_02027eb8(CardFiles *files);
 extern void func_02027d90(int language);
 extern int func_0201f308(void);
 extern void func_0200ecf8(void);

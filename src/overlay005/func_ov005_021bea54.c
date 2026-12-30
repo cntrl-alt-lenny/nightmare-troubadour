@@ -1,4 +1,5 @@
-#include "game/memory_clear.h"
+#include "game/ov005_shared.h"
+#include <nitro/mi.h>
 #include <nitro/g2.h>
 #include "game/scene2d.h"
 
@@ -11,7 +12,7 @@ extern u16 data_02060934[];
 
 struct Unk021beb4c;
 
-int func_ov005_021bea54(struct Unk021beb4c *unusedState) {
+int func_ov005_021bea54(Ov005_021c0a94 *unusedState) {
     REG_DB_BG2CNT &= ~3;
     REG_DB_BG2CNT = (REG_DB_BG2CNT & 0x43) | 0x404;
     REG_DB_BG2OFS = 0;

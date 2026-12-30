@@ -1,3 +1,4 @@
+#include "game/script_player.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_view.h"
 
@@ -31,7 +32,6 @@ typedef struct {
 } Ov020Animation;
 
 extern int func_ov020_022736c8(void *unused, int player, int area, int index, Ov020EffectPoint *out);
-extern int func_0201efbc(void *ptr);
 
 #define SAME_ZONE(a, b) ((a).player == (b).player && (a).area == (b).area)
 

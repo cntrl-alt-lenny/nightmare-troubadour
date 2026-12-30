@@ -1,3 +1,4 @@
+#include "game/graphics_file.h"
 #include <nitro/g2.h>
 #include <nnsys/fnd_heap.h>
 #include "game/main_shared.h"
@@ -10,7 +11,7 @@ typedef struct {
 } CardTextStateView;
 
 extern void *func_02027028(int card);
-extern int func_ov000_021ba878(void *src, void *dst);
+extern int func_ov000_021ba878(GraphicsFile *src, u16 *dst);
 extern void func_02007320(void *p);
 extern void func_02028c58(int card);
 extern void func_02028be4(void);

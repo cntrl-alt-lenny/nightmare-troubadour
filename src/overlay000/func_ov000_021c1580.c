@@ -1,5 +1,5 @@
 #include "game/card_files.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov000_shared.h"
 #include "game/save.h"
 

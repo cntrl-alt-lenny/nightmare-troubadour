@@ -1,7 +1,7 @@
 extern int Cartridge_CheckIdentity(void);
 extern int func_02055364(void);
 extern unsigned short func_020552d4(void);
-extern unsigned short func_02055324(void);
+extern unsigned int func_02055324(void);
 
 int func_02007754(void) {
     if (Cartridge_CheckIdentity() && func_02055364() && func_020552d4() == 0x3441) {

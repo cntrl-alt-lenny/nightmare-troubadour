@@ -85,7 +85,7 @@ extern void CARD_CheckEnabled(void);
 extern void CARD_Init(void);
 extern void CARD_LockRom(unsigned short lockId);
 extern void CARD_UnlockRom(unsigned short lockId);
-extern void CARDi_PulledOutCallback(int tag, unsigned int data, int flag);
+extern void CARDi_PulledOutCallback(int tag, void *payload, int flag);
 extern void CARDi_ReadCard(CardRomReader *req);
 extern int CARDi_ReadFromCache(CardRomReader *request);
 extern void CARDi_ReadRom(unsigned int dma, unsigned int source, void *dest, unsigned int length,

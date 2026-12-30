@@ -1,10 +1,9 @@
 #include "game/ov003_shared.h"
 #include "game/script_player.h"
 
-extern char data_02088100[];
+extern const u32 data_02088100[];
 extern const char data_ov003_021b9990[];
 
-extern Script *func_0201f130(void *entry);
 extern int func_020202b8(int option, char *value);
 extern u32 Card_GetId(int index);
 extern int sprintf(char *dst, const char *fmt, ...);

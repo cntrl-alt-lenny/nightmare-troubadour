@@ -17,7 +17,8 @@ typedef union {
 
 extern void OS_HaltForever(void);
 
-void TPi_TpCallback(int unused, unsigned int value, int error) {
+void TPi_TpCallback(int unused, void *payload, int error) {
+    unsigned int value = (unsigned int)payload;
     u16 command = (u16)value;
     u16 op = (command & 0x7f00) >> 8;
     u16 result;

@@ -1,7 +1,7 @@
 #include "game/scene2d.h"
 #include "nitro/g2.h"
 #include "game/background_load.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/shared_scene.h"
 
 extern void *func_02006d98(const char *name, int align);

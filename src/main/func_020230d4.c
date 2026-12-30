@@ -1,12 +1,6 @@
 #include "game/script_player.h"
 #include "game/script_objects.h"
 
-typedef struct {
-    ScriptModel models[0x80];
-    ModelTexture texture;
-} ScriptModels;
-
-extern ScriptModels data_02190a94;
 extern int data_020699d8[];
 
 extern int func_02022d8c(ScriptModel *model, const ScriptMeshData *mesh);

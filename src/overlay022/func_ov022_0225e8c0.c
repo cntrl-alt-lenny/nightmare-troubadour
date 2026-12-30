@@ -2,8 +2,6 @@
 #include "game/shared_scene.h"
 #include "game/main_shared.h"
 
-extern Main_02094d80 data_02094d80[2];
-
 extern BOOL Wireless_IsConnected(void);
 extern int Wireless_GetActivity(void);
 extern int func_02007ef8(void);

@@ -80,5 +80,5 @@ void func_02003160(TextState *text, int code, char *tiles, int x, int y, int siz
         return;
     }
     base += glyphBytes * code;
-    func_020052d8((const u8 *)base, x, y, size, text->width, (GlyphTile4 *)tiles, rowBytes);
+    func_020052d8((const u8 *)base, x, y, size, text->width, (u32 *)tiles, rowBytes);
 }

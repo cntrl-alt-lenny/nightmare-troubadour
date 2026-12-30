@@ -1,5 +1,5 @@
 #include "game/background_load.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include <nitro/g2.h>
 #include "game/scene2d.h"
 

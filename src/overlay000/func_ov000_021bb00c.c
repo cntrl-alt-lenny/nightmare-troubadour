@@ -5,7 +5,6 @@
 #include "game/scene2d.h"
 #include "game/ov000_shared.h"
 
-/* Temporary void pointers add stores between loading the banks and using them. */
 extern void *func_0201bf60(G2dCellBank **out, const char *path);
 extern void *func_0201befc(AnimationBank **out, const char *path);
 extern CellAnimation *func_0201bfd4(int arg0);

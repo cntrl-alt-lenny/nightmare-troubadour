@@ -14,6 +14,13 @@ typedef struct {
     unsigned int length;
 } RomRegion;
 
+typedef struct TableCursor {
+    FSArchive *archive;
+    char *pos;
+} TableCursor;
+
+extern void func_0204d48c(TableCursor *cursor, void *dest, int size);
+
 extern int gFsDefaultDmaNo;
 extern RomRegion gFsArm9OverlayTable;
 extern RomRegion gFsArm7OverlayTable;

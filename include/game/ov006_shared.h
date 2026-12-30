@@ -4,6 +4,7 @@
 #define GAME_OV006_SHARED_H_
 
 #include "types.h"
+#include "game/scene2d.h"
 
 typedef struct Ov006NodeEntry Ov006NodeEntry;
 typedef struct Ov006_021bd748 Ov006_021bd748;
@@ -71,12 +72,7 @@ typedef struct Ov006_021c03f4 {
     int unkc;
     int unk10;
     int unk14;
-    u8 pad18[0x28];
-    union {
-        int id;
-        char *data;
-    } unk40;
-    u8 pad44[8];
+    TextState text;                 /* 0x18 */
     char *unk4C;
     char *unk50;
     int unk54;

@@ -1,27 +1,17 @@
 #include "game/background_load.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov000_object.h"
 #include "game/ov021_shared.h"
 #include "game/shared_scene.h"
 #include <nnsys/fnd_heap.h>
 
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkc;
-    void *unk10[2];
-    void *unk18;
-    void *unk1c;
-} Unk_021c7b80;
-
-extern Unk_021c7b80 data_ov021_02262474;
+extern Ov021_02262028 data_ov021_02262474;
 extern const char data_ov021_02262174[];
 extern const char data_ov021_02262188[];
 extern void *data_02096f90;
 extern TextState data_02093df0;
 
-extern void func_ov021_02261f40(Unk_021c7b80 *arg0, const char *name, int arg2, int arg3, int arg4);
+extern void func_ov021_02261f40(Ov021_02262028 *arg0, const char *name, int arg2, int arg3, int arg4);
 extern void func_02007564(void *block, int group);
 extern void func_ov021_0226191c(char *src, int offset);
 extern void func_02007320(void *block);

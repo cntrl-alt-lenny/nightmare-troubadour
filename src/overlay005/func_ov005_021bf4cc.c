@@ -2,9 +2,8 @@
 #include "game/script_player.h"
 #include "game/angle_tables.h"
 
-extern char data_0208dee0[];
+extern const u32 data_0208dee0[];
 
-extern Script *func_0201f130(void *entry);
 extern int func_020202b8(int option, char *value);
 
 int func_ov005_021bf4cc(Ov005_021bf1e8 *self) {

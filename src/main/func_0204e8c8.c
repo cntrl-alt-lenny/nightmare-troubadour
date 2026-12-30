@@ -1,11 +1,7 @@
-typedef struct Node {
-    struct Node *prev;
-    struct Node *next;
-} Node;
-
-void func_0204e8c8(Node *node, Node *list) {
-    Node *prev = node->prev;
-    Node *next = node->next;
+#include <nitro/fs_queue.h>
+void func_0204e8c8(FsQueueLink *node, FsQueueLink *list) {
+    FsQueueLink *prev = node->prev;
+    FsQueueLink *next = node->next;
 
     if (prev != 0) {
         prev->next = next;

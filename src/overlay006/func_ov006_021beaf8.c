@@ -1,5 +1,6 @@
+#include "game/ov006_shared.h"
 #include <nitro/g2.h>
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include <nitro/gx_load.h>
 #include "game/scene2d.h"
 
@@ -9,7 +10,7 @@ typedef unsigned short u16;
 extern u16 data_ov006_021bf0a0[];
 extern u16 data_02060934[];
 
-int func_ov006_021beaf8(void *self) {
+int func_ov006_021beaf8(Ov006_021c03f4 *self) {
     REG_BG3CNT &= ~3;
     REG_BG3CNT = (REG_BG3CNT & 0x43) | 0x614;
     REG_BG3OFS = 0x1f000e0;

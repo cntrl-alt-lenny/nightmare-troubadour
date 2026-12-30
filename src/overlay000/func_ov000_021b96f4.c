@@ -1,4 +1,5 @@
-#include "game/memory_clear.h"
+#include "game/ov000_object.h"
+#include <nitro/mi.h>
 #include <nnsys/fnd_heap.h>
 #include "game/main_shared.h"
 
@@ -20,18 +21,6 @@ typedef struct {
     char unk0[8];
 } PaletteName;
 
-typedef struct {
-    char *unk0;
-    int unk4;
-    char *unk8;
-    int unkc;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-} TextureInfo;
 
 typedef struct {
     u32 unk0;
@@ -93,7 +82,7 @@ extern ImageName data_ov000_02257f48;
 extern PaletteName data_ov000_02257f50;
 extern void func_02007564(void *block, int group);
 
-Texture *func_ov000_021b96f4(TextureInfo *info)
+G3dTex *func_ov000_021b96f4(Ov000TextureInfo *info)
 {
     Texture *texture;
     ImageEntry *imageEntry;
@@ -155,5 +144,5 @@ Texture *func_ov000_021b96f4(TextureInfo *info)
     paletteDict->unk2 = 0x24;
     paletteData->unk2 = info->unk10 == 2 ? 1 : 0;
     paletteData->unk0 = 0;
-    return texture;
+    return (G3dTex *)texture;
 }

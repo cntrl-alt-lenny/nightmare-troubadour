@@ -6,7 +6,6 @@
 
 extern short data_ov020_0227d84c[][2];
 extern short data_ov020_0227d94c[];
-extern Main_02094d80 data_02094d80[2];
 
 extern unsigned int func_02012f38(int level);
 extern int func_ov020_02263db0(int bonus);

@@ -5,7 +5,7 @@
 
 extern int Ov020_ResolveNegateAndDestroyEffect(Ov020Effect *effect, Ov020Effect *previous);
 extern void Ov020_QueueSetHandOpen(int player, int open);
-extern void func_ov020_021d4d9c(int player, void *card, int a);
+extern void func_ov020_021d4d9c(int player, Ov020CardWord *card, int a);
 extern void Ov020_RequestShowOtherDeck(int player);
 
 int Ov020_ResolveSpellVanishing(Ov020Effect *effect, Ov020Effect *previous) {

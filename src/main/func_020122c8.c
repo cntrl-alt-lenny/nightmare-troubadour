@@ -4,7 +4,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 
 extern int func_02007610(void);
-extern u8 func_020275d8(int id);
+extern int func_020275d8(int id);
 extern int func_02027604(int id);
 
 int func_020122c8(DeckCards *deck) {

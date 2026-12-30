@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/library_objects.h"
 #include "game/ov000_core.h"
 #include <nitro/g2.h>
@@ -16,13 +16,11 @@ typedef unsigned char u8;
 typedef short s16;
 typedef struct GraphicsFile GraphicsFile;
 typedef struct SoundEntry SoundEntry;
-typedef struct Model Model;
-typedef struct { int x, y, z; } Vec3View;
 
 extern short data_02063c94[];
 extern u16 data_ov016_02262f10[][2];
 extern const u16 data_ov016_02262f00[], data_ov016_02262f02[];
-extern Vec3View data_ov016_022685d0, data_ov016_022685c4;
+extern Vec3 data_ov016_022685d0, data_ov016_022685c4;
 extern void G3d_ResetDrawingState(void);
 extern int func_02013010(void);
 extern void func_ov016_022607c0(void);
@@ -77,10 +75,10 @@ extern void func_ov000_021c0134(void);
 extern void func_ov000_021c3668(void);
 extern void Ov000_DrawButton(Ov000Button *button);
 extern void func_ov000_021b81f4(void);
-extern void func_02037754(const Vec3View *src);
-extern void func_0203777c(const Vec3View *src);
+extern void func_02037754(const Vec3 *src);
+extern void func_0203777c(const Vec3 *src);
 extern void func_0203a024(G3dRenderObj *obj);
-extern void func_0203ac3c(Model *model, u32 index, int value);
+extern void func_0203ac3c(G3dModel *model, u32 index, int value);
 extern void SpriteList_Send(int engine);
 extern void SpriteList_Clear(int engine);
 
@@ -475,8 +473,8 @@ int func_ov016_0225e418(void)
     }
     func_ov000_021b81f4();
     for (u32 i = 0; i < w->unk89c - 1; i++) {
-        Vec3View a = data_ov016_022685d0;
-        Vec3View b = {0, 0, 0};
+        Vec3 a = data_ov016_022685d0;
+        Vec3 b = {0, 0, 0};
         int skip = 0;
 
         func_02037754(&a);
@@ -499,8 +497,8 @@ int func_ov016_0225e418(void)
         }
     }
     if (w->unk898_0 != 2 && w->unk898_0 != 3) {
-        Vec3View a = data_ov016_022685c4;
-        Vec3View b = {0, 0, 0};
+        Vec3 a = data_ov016_022685c4;
+        Vec3 b = {0, 0, 0};
         int value;
 
         func_02037754(&a);

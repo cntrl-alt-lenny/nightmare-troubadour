@@ -19,7 +19,8 @@ typedef struct {
 extern int RtcBCD2HEX(unsigned int bcd);
 extern int RTCi_WriteRawStatus2Async(void);
 
-void RtcCommonCallback(int unused, unsigned int message, int error) {
+void RtcCommonCallback(int unused, void *payload, int error) {
+    unsigned int message = (unsigned int)payload;
     void (*callback)(int, int);
     RtcDate *out;
     RtcTime *time;

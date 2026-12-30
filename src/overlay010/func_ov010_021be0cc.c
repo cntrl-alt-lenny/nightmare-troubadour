@@ -8,12 +8,10 @@ typedef struct {
     Ov003ScrollBarPart14 rects[5];
 } RectTable;
 
-extern char data_0208edc0[];
+extern const u32 data_0208edc0[];
 extern RectTable data_ov010_021bfa60;
 
 extern void func_02007320(void *p);
-extern int func_0201efbc(void *ptr);
-extern Script *func_0201f130(void *entry);
 extern int func_ov010_021bc54c(Ov010_021bbeb0 *arg0, int show);
 extern int func_ov010_021bc4b0(Ov010_021bbeb0 *arg0);
 extern int func_ov010_021bbeb0(Ov010_021bbeb0 *arg0);

@@ -1,13 +1,10 @@
-#include "game/memory_clear.h"
+#include "game/card_files.h"
+#include "game/main_shared.h"
+#include <nitro/mi.h>
 #include "game/save.h"
 #include "game/ov005_shared.h"
 #include "game/ov000_core.h"
 #include "game/scene2d.h"
-
-typedef struct CardData CardData;
-typedef struct {
-    char pad0[0xc];
-} Struct_02026c5c;
 
 typedef struct {
     void *unk0;
@@ -15,8 +12,8 @@ typedef struct {
 
 extern u32 data_02093e54;
 extern u32 data_02067c84;
-extern CardData data_ov005_021c0828;
-extern Struct_02026c5c data_ov005_021c0864;
+extern CardFiles data_ov005_021c0828;
+extern UnkStruct_021ab294 data_ov005_021c0864;
 
 extern void Screen_Reset(void);
 extern void GX_SetBankForLCDC(int banks);
@@ -33,17 +30,17 @@ extern void GXS_SetGraphicsMode(unsigned int v);
 extern void GX_DispOn(void);
 extern void func_02005c1c(int mask);
 extern void Text_SetWidthModeForLanguage(int language);
-extern void func_02027eb8(CardData *files);
+extern void func_02027eb8(CardFiles *files);
 extern void func_02027d90(int language);
 extern void func_02026fd4(int unusedLanguage);
-extern void func_02026c5c(void *arg0);
+extern void func_02026c5c(UnkStruct_021ab294 *arg0);
 extern void func_02026b9c(int index);
 extern int func_0201f308(void);
 extern int ScriptPlayer_SetOption(int option, int value);
 extern void func_0200ecf8(void);
 extern int func_02010240(int textureBanks, int paletteBanks, u32 compressedEnd, u32 compressedStart, u32 paletteStart);
 extern int func_ov005_021bdf34(void *self);
-extern int func_ov005_021bf198(void *self);
+extern int func_ov005_021bf198(Ov005_021c0a94 *self);
 extern int func_ov005_021c0100(Ov005_021c0ef4 *self);
 
 int func_ov005_021bb504(void) {

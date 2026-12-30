@@ -1,17 +1,9 @@
+#include "game/ov003_shared.h"
 #include "game/main_shared.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/scene2d.h"
 
 typedef struct TextState TextState;
-
-typedef struct {
-    char pad0[0xc];
-    int unkC;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-} Unk021b92a8;
 
 extern int data_ov003_021ba258[][6];
 extern u16 data_02060934[];
@@ -33,7 +25,7 @@ extern int sprintf(char *dst, const char *fmt, ...);
 extern void *Vram_GetSubBg1TileBase(void);
 extern void Text_Draw(TextState *text, const char *string, char *tiles, int x, int y, int size);
 
-int func_ov003_021b92a8(Unk021b92a8 *self) {
+int func_ov003_021b92a8(Ov003_021bb3a8 *self) {
     int changedC = 0;
     int changed10 = 0;
     int changed14 = 0;

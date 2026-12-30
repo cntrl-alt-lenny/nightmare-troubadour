@@ -42,6 +42,8 @@
 #define REG_CARD_DATA (*(volatile unsigned int *)0x04100010)
 #define REG_EMULATOR_PORT (*(volatile int *)0x04fff200)
 #define REG_CARD_CMD ((volatile unsigned char *)0x040001a8)
+#define REG_EDGE_COLOR_TABLE ((void *)0x04000330)
+#define REG_SHININESS (*(volatile unsigned int *)0x040004d0)
 #define REG_FOG_TABLE ((void *)0x04000360)
 #define REG_CLIPMTX_RESULT ((const int *)0x04000640)
 #define REG_VECMTX_RESULT ((const int *)0x04000680)

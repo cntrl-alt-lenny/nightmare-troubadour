@@ -1,6 +1,6 @@
 #include "game/object3d.h"
 #include "game/main_shared.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 
 struct TextureTrackFile {
     char pad0[0x18];

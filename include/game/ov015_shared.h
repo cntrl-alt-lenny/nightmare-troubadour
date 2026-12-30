@@ -47,9 +47,10 @@ typedef struct Ov015Work {
     Ov000Button unkF28;
     u8 padF3C[0x40];
     union {
+        /* The list ends before the graphics file in unk1000. Its count is unk490. */
+        Ov015Entry unkF7C[(0x84 + sizeof(((Ov015State *)0)->pad0)) / sizeof(Ov015Entry)];
         struct {
-            Ov015Entry unkF7C[0x22];
-            u8 pad1444[4];
+            u8 padF7C[0x1448 - 0xf7c];
             int unk1448;
             int unk144C;
             int unk1450;
@@ -109,17 +110,12 @@ typedef struct Ov015Work {
             u8 padF7C_1[0x84];
             Ov015State unk1000;
         };
-        Ov015Entry unkF7C_[0x24];
         struct {
             u8 padF7C_2[0x13f4 - 0xf7c];
             Ov015_0226505c unk13F4;
             Ov000Button *unk1410[5];
             u8 pad1424[0x1c];
             int unk1440, unk1444;
-        };
-        struct {
-            u8 padF7C_3[0x84];
-            Ov015State unk1000_;
         };
     };
 } Ov015Work;                        /* 0x151c bytes */
@@ -257,6 +253,12 @@ typedef struct Ov015_0226b854 {
     u32 unk44_0 : 5;
     u32 unk44_5 : 27;
 } Ov015_0226b854;                   /* 0x48 bytes */
+
+/* The counts at +0x34 also have a separate symbol. */
+extern u8 data_ov015_0226b854[sizeof(Ov015_0226b854)];
+static inline Ov015_0226b854 *Ov015_GetTextTable(void) {
+    return (Ov015_0226b854 *)data_ov015_0226b854;
+}
 
 extern Ov015_022697c4 data_ov015_022697c4[];
 extern Ov015_02269924 data_ov015_02269924[];

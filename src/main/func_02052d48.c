@@ -12,8 +12,9 @@ extern int func_02053384(void);
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 extern void DC_StoreRange(const void *start, u32 size);
 
-/* Tag 10 sends an event address. An integer parameter fails the original pointer-use check. */
-void func_02052d48(int tag, WmEvent *event, int flag) {
+/* The FIFO word for tag 10 is the address of a wireless event. */
+void func_02052d48(int tag, void *payload, int flag) {
+    WmEvent *event = payload;
     u16 state;
     u16 aid;
     u16 ownAid;

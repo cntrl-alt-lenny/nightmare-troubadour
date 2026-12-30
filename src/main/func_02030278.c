@@ -2,7 +2,7 @@
 #include "game/sound_load.h"
 #include "game/library_objects.h"
 
-extern short data_021ac29c;
+extern unsigned short data_021ac29c;
 extern char data_021ab790[];
 extern int data_021ac2a0;
 extern FndList data_021ac2b0;
@@ -42,7 +42,7 @@ int func_02030278(void) {
 
     urgent = 0;
     pending = 0;
-    if (data_021ac29c != 0) {
+    if ((short)data_021ac29c != 0) {
         OS_LockMutex(data_021ab790);
         block = 0;
         for (;;) {

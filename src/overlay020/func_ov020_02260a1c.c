@@ -7,7 +7,7 @@ extern TextState data_02093df0;
 extern int func_ov020_021b9da4(int index);
 extern char *DialogText_Get(int index);
 extern char *Card_GetName(int id);
-extern int Runtime_GetStringLength(const unsigned char *s);
+extern int Runtime_GetStringLength(const char *s);
 extern void func_02001364(TextState *text, const char *string, char *tiles, int x, int y, int size);
 
 int func_ov020_02260a1c(Ov020Dialog *dialog) {
@@ -26,7 +26,7 @@ int func_ov020_02260a1c(Ov020Dialog *dialog) {
             } else {
                 text = Card_GetName(id);
             }
-            length = Runtime_GetStringLength((const unsigned char *)text);
+            length = Runtime_GetStringLength(text);
             if (maxLength < length) {
                 maxLength = length;
                 longest = text;

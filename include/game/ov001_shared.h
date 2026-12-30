@@ -159,6 +159,15 @@ typedef struct Ov001_0226d1e8 {
     int unke84;
 } Ov001_0226d1e8;                   /* 0xe88 bytes */
 
+typedef struct {
+    u8 pad0[0xe84];
+    int unke84;
+    int unke88;
+    int unke8c;
+} Ov001_0226e1e8;
+
+extern Ov001_0226e1e8 data_ov001_0226e1e8;
+extern Ov001DeckSlot data_ov001_02263384[][30];
 extern Ov001_022631e8 data_ov001_022631e8;
 extern Ov001_022661e8 data_ov001_022661e8;
 extern Ov001_0226d1e8 data_ov001_0226d1e8;

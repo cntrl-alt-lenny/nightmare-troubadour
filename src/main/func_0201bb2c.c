@@ -14,7 +14,7 @@ extern void func_0201bd54(SpritePalette *palette, int offset, int engine,
     SpritePaletteLocation *location, int size);
 
 void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, const SpriteFiles *files, int extended,
+    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
     int paletteSize, void **loaded) {
     void *picture;
     void *palette;
@@ -25,22 +25,22 @@ void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation *
 
     NNS_G2dInitImageProxy(imageLocation);
     func_02036278(&paletteLocation);
-    if (files->cells != 0 && files->animations != 0) {
-        loaded[0] = func_0201bf60(cells, files->cells);
-        loaded[1] = func_0201befc(animations, files->animations);
+    if (paths[0] != 0 && paths[1] != 0) {
+        loaded[0] = func_0201bf60(cells, paths[0]);
+        loaded[1] = func_0201befc(animations, paths[1]);
         for (i = 0; i < (*animations)->count; i++) {
             sprites[i] = func_0201bfd4(1);
             NNS_G2dInitCellAnimation(sprites[i], NNS_G2dGetAnimSequenceByIdx(*animations, (u16)i), *cells);
         }
     }
-    if (files->picture != 0) {
-        file = func_0201be98(&picture, files->picture);
+    if (paths[2] != 0) {
+        file = func_0201be98(&picture, paths[2]);
         NNS_G2dLoadImage1DMapping(picture, pictureOffset, engine, imageLocation);
         func_02007320(file);
         NNS_FndFreeToExpHeap(data_02096f64.unk2c, file);
     }
-    if (files->palette != 0) {
-        file = func_0201be34(&palette, files->palette);
+    if (paths[3] != 0) {
+        file = func_0201be34(&palette, paths[3]);
         ((SpritePalette *)palette)->extended = extended;
         func_0201bd54(palette, paletteOffset, engine, &paletteLocation, paletteSize);
         func_02007320(file);

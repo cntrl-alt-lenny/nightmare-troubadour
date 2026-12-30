@@ -21,7 +21,7 @@ int Ov020_RemoveGraveCardAt(int player, int graveIndex);
 int Ov020_ReturnGraveCardToHandOrExtra(Ov020Effect *effect, int player, Ov020CardWord *card);
 void Ov020_ReverseDeck(int player);
 void Ov020_SendDeckTopToGrave(int player, int count, int opposingEffect);
-void func_ov020_021d4d9c(int player, void *card, int flags);
+void func_ov020_021d4d9c(int player, Ov020CardWord *card, int flags);
 int Ov020_ShuffleClosedHand(int player);
 void Ov020_ShuffleDeck(int player);
 void Ov020_SwapDeckAndGrave(int player);

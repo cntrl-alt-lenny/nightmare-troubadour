@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov010_shared.h"
 
 extern void *G2S_GetBG3CharPtr(void);

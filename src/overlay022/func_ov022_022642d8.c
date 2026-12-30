@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/save.h"
 #include "game/ov000_curve.h"
 #include <nitro/g2.h>

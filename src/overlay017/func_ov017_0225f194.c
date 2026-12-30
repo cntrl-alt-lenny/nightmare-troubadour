@@ -31,7 +31,7 @@ extern void Layer_SetSpriteMapping(int layer, int mapping);
 extern void func_0201c2f8(void);
 extern void func_ov017_02260368(AnimationBank **bank, CellBank **cellBank, CellAnimation **animations, int imageOffset, int paletteOffset, int engine);
 extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, const SpriteFiles *files, int extended,
+    int pictureOffset, int paletteOffset, int engine, const char *const *paths, int extended,
     int paletteSize, void **loaded);
 extern CellAnimation *func_0201bfd4(int arg0);
 extern void *NNS_G2dGetAnimSequenceByIdx(AnimationBank *bank, unsigned int index);
@@ -61,8 +61,8 @@ int func_ov017_0225f194(void) {
     if (gSave.language != 0) {
         SpriteFiles files = data_ov017_02260564;
 
-        func_0201bb2c(&work->unka8[0], &work->unkb0[0], work->unkb8, 0x5800, 0x200, 1, &files, 1, 0x200, work->unk108);
-        func_0201bb2c(&work->unka8[1], &work->unkb0[1], work->unke0, 0x5800, 0x200, 2, &files, 1, 0x200, work->unk110);
+        func_0201bb2c(&work->unka8[0], &work->unkb0[0], work->unkb8, 0x5800, 0x200, 1, files.paths, 1, 0x200, work->unk108);
+        func_0201bb2c(&work->unka8[1], &work->unkb0[1], work->unke0, 0x5800, 0x200, 2, files.paths, 1, 0x200, work->unk110);
     }
     {
         u32 i;

@@ -1,4 +1,5 @@
-#include "game/memory_clear.h"
+#include "game/ov010_shared.h"
+#include <nitro/mi.h>
 #include "game/scene2d.h"
 
 typedef unsigned short u16;
@@ -10,7 +11,7 @@ extern void Text_InitArea(TextState *text, int width, int height);
 extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 extern TextState data_02093df0;
 
-int func_ov010_021bc4b0(void *arg0) {
+int func_ov010_021bc4b0(Ov010_021bbeb0 *arg0) {
     REG_DB_BG3CNT &= ~3;
     REG_DB_BG3CNT = (REG_DB_BG3CNT & 0x43) | 0x61c;
     REG_DB_BG3OFS = 0;

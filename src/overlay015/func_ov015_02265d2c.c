@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov000_shared.h"
 #include "game/background_load.h"
 #include "game/angle_tables.h"
@@ -14,7 +14,7 @@ extern const char data_ov015_0226a07c[];
 
 extern void GXS_SetGraphicsMode(unsigned int mode);
 extern void SpriteList_MakeMatrix(int scaleX, int scaleY, int angle, int *matrix);
-extern void G2x_SetBGyAffine_(void *reg, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
+extern void G2x_SetBGyAffine_(volatile unsigned int *reg, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
                               s32 scrollX, s32 scrollY);
 extern void *Layer_GetTiles(int layer);
 extern u16 *Layer_GetMap(int layer);

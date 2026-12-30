@@ -10,13 +10,11 @@
 #include "game/scene2d.h"
 
 extern NamedDeck data_020975a8;
-extern Main_02094d80 data_02094d80[2];
 extern void Main_SetTransferPoll(int (*poll)(void));
 extern void func_ov000_021ba5b0(void);
 extern void func_ov000_021bda24(void);
 extern void func_02005be4(void);
 extern u32 func_ov011_0226bb24(void);
-extern void func_020120bc(int player, const NamedDeck *source);
 extern BOOL Wireless_HasActivity(void);
 extern BOOL Wireless_IsParent(void);
 extern int func_020119d4(void);

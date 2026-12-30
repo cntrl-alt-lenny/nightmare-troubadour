@@ -14,7 +14,7 @@ extern void Wh_SetState(int state);
 extern void Wh_SetError(int code);
 extern void func_0201d57c(WmEvent *event);
 extern int func_02053b50(WmCallback callback, unsigned short *parent, void *unk8,
-                         int unkc, int unk10);
+                         unsigned int unkc, unsigned short unk10);
 
 BOOL func_0201d730(void) {
     int result;

@@ -1,5 +1,5 @@
 #include "game/background_load.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov005_shared.h"
 
 extern const char *data_ov005_021c016c[];

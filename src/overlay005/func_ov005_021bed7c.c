@@ -2,13 +2,10 @@
 #include "game/script_player.h"
 #include "game/ov005_shared.h"
 
-typedef struct Script Script;
-
-extern char data_0208dbe0[];
+extern const u32 data_0208dbe0[];
 extern int data_ov005_021c0730[];
 extern int data_ov005_021c0748[];
 
-extern Script *func_0201f130(void *entry);
 extern int Script_Start(Script *script);
 extern void *Script_FindObject(Script *script, int type, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);

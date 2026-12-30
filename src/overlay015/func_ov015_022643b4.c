@@ -1,8 +1,6 @@
 #include "game/main_shared.h"
 #include "game/ov015_shared.h"
 
-/* Declaring the table as a record changes the address loads for its members. */
-extern u8 data_ov015_0226b854[];
 #include "game/scene2d.h"
 #include "game/sprite_cell.h"
 #include "game/background_load.h"
@@ -11,7 +9,7 @@ extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *posi
 extern Sprite *func_0201aa54(GraphicsLoadRequest *load, int index, int x, int y, int order);
 
 void func_ov015_022643b4(int arg0, int x, int y) {
-    Ov015_0226b854 *text = (Ov015_0226b854 *)data_ov015_0226b854;
+    Ov015_0226b854 *text = Ov015_GetTextTable();
     CellAnimation *sprite = data_ov015_0226a4a8.unk30;
     int position[2];
 

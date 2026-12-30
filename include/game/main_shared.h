@@ -18,6 +18,7 @@ typedef struct Main_02094d80 {
     u8 pad8[0xa4];
     u16 unkAC[0x1e];
 } Main_02094d80;                    /* 0xe8 bytes */
+extern Main_02094d80 data_02094d80[2];
 
 typedef struct Main_02094e60 {
     u8 pad0[0x14];
@@ -28,8 +29,8 @@ extern Main_02094e60 data_02094e60;
 
 /* data_02094c60 */
 typedef struct Main_02094c60 {
-    u8 pad0[0x42];
-    u16 unk42;
+    u8 pad0[0x40];
+    u16 unk40, unk42;
     u16 unk44;
     u16 unk46;
 } Main_02094c60;                    /* 0x48 bytes */

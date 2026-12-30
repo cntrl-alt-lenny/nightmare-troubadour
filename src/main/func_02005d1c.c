@@ -1,17 +1,8 @@
+#include "game/main_shared.h"
 #include <nitro/io.h>
 #include "game/shared_scene.h"
 #include <nitro/shared_work.h>
 #include "game/types.h"
-
-typedef struct {
-    char pad0[0x40];
-    u16 unk40;
-    u16 unk42;
-    u16 unk44;
-    u16 unk46;
-} Unk02094c60;
-
-extern Unk02094c60 data_02094c60;
 
 #define KEY_MASK 0x2fff
 

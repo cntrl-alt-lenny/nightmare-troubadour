@@ -21,9 +21,8 @@ static inline u32 mask(u32 x) {
 }
 
 /* Extend the glyph mask into neighbouring pixels for the outline. */
-/* Indexing adjacent tiles separately changes the loop. The row offsets span whole tiles. */
 void Text_BlitOutlineMask(const u8 *glyph, int x, int y, int size, int tilesPerRow,
-        GlyphTile4 *dst, int rowBytes) {
+        u32 *dst, int rowBytes) {
     u32 src = (u32)glyph;
     int row;
     int offset = x & 7;
@@ -36,7 +35,7 @@ void Text_BlitOutlineMask(const u8 *glyph, int x, int y, int size, int tilesPerR
 
             b = b | ((a >> 28) | (a >> 24) | (b << 4) | (b << 8));
             a = a | ((a << 4) | (a << 8));
-            u32 *out = &dst[tilesPerRow * (y >> 3) + (x >> 3)].rows[y & 7];
+            u32 *out = dst + (tilesPerRow * (y >> 3) + (x >> 3)) * 8 + (y & 7);
             u32 left = a << shift;
             u32 leftMask = mask(left);
 
@@ -59,7 +58,7 @@ void Text_BlitOutlineMask(const u8 *glyph, int x, int y, int size, int tilesPerR
 
             b = b | ((a >> 28) | (a >> 24) | (b << 4) | (b << 8));
             a = a | ((a << 4) | (a << 8));
-            u32 *out = &dst[tilesPerRow * (y >> 3) + (x >> 3)].rows[y & 7];
+            u32 *out = dst + (tilesPerRow * (y >> 3) + (x >> 3)) * 8 + (y & 7);
             u32 left = a << shift;
             u32 leftMask = mask(left);
 

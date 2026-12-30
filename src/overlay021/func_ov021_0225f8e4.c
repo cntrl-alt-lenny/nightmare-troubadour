@@ -1,6 +1,6 @@
 #include "game/ov021_shared.h"
 #include <nitro/g2.h>
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 
 typedef short s16;
 

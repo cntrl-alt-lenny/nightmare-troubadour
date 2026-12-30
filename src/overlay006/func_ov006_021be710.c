@@ -1,4 +1,4 @@
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov006_shared.h"
 
 extern int func_ov006_021bcc84(Ov006_021bb7dc *self);

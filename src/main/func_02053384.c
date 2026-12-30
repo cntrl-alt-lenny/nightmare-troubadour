@@ -1,8 +1,8 @@
+#include "game/pxi_callbacks.h"
 #include "game/wireless_library.h"
 
 extern int WMi_CheckInitialized(void);
 extern int WMi_CheckStateEx(int count, ...);
-extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
 
 int func_02053384(void) {
     int result;

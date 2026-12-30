@@ -29,9 +29,9 @@ void PXIi_HandlerRecvFifoNotEmpty(void) {
             continue;
         }
         if (word.bits.tag != 0) {
-            void (*handler)(int, unsigned int, int) = gPxiFifoCallbacks[word.bits.tag];
+            void (*handler)(int, void *, int) = gPxiFifoCallbacks[word.bits.tag];
             if (handler != 0) {
-                handler(word.bits.tag, word.bits.data, word.bits.error);
+                handler(word.bits.tag, (void *)word.bits.data, word.bits.error);
             } else if (word.bits.error == 0) {
                 word.raw |= 0x20;
                 if (REG_IPCFIFOCNT & 0x4000) {

@@ -25,7 +25,8 @@ typedef struct {
 
 extern FndList data_021acfa8;
 extern FndList data_021acfb4;
-extern FndList data_021acfd0;
+typedef struct OSThread OSThread;
+extern OSThread data_021acfd0;
 extern int OS_DisableIrq(void);
 extern int OS_RestoreIrq(int state);
 extern void *NNS_FndGetNextListObject(void *list, void *object);

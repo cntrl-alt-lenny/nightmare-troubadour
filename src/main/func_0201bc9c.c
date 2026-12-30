@@ -1,13 +1,11 @@
+#include "game/animation_bank.h"
 #include "game/main_shared.h"
-
-typedef struct {
-    u16 count;
-} AnimationBank;
+#include "game/scene2d.h"
 
 extern void func_02007320(void *p);
 extern void NNS_FndFreeToExpHeap(void *heap, void *p);
 
-void func_0201bc9c(AnimationBank *animations, void **sprites, void **loaded) {
+void func_0201bc9c(AnimationBank *animations, CellAnimation **sprites, void **loaded) {
     int i;
 
     for (i = 0; i < animations->count; i++) {

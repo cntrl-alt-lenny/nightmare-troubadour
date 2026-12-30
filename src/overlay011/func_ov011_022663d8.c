@@ -1,5 +1,5 @@
 #include "game/background_load.h"
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include "game/ov011_shared.h"
 #include "game/ov000_core.h"
 #include "game/scene2d.h"
@@ -12,7 +12,7 @@ extern void GXS_SetGraphicsMode(unsigned int v);
 extern struct Mtx22 data_ov011_0227b6b4;
 extern const char data_ov011_0226bfc8[];
 extern void SpriteList_MakeMatrix(int scaleX, int scaleY, int angle, int *matrix);
-extern void G2x_SetBGyAffine_(void *reg, const struct Mtx22 *mtx, s32 centerX, s32 centerY, s32 scrollX, s32 scrollY);
+extern void G2x_SetBGyAffine_(volatile unsigned int *reg, const struct Mtx22 *mtx, s32 centerX, s32 centerY, s32 scrollX, s32 scrollY);
 extern void *func_02006d98(const char *name, int align);
 extern void func_0202905c(int arg0, int arg1);
 extern void func_02028d60(int arg0);

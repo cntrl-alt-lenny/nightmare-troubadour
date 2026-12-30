@@ -8,7 +8,7 @@ extern void func_02007564(void *arg0, int arg1);
 extern int func_ov020_021b9e2c(void);
 extern u32 Card_GetId(int index);
 extern int Card_IsToken(int id);
-extern u8 func_020275d8(int id);
+extern int func_020275d8(int id);
 extern int Card_IsFusion(int id);
 extern int Card_IsMonster(int id);
 

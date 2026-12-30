@@ -27,7 +27,7 @@ extern void *NNS_SndArcGetFileAddress(unsigned int id);
 extern void OS_LockMutex(void *mutex);
 extern void OS_UnlockMutex(void *mutex);
 extern void func_0202f898(SoundLoadRequest *request);
-extern void func_0202fa40(void *block);
+extern void func_0202fa40(SoundBlock *block);
 extern int Sound_LoadBankWaveArchives(SoundLoadRequest *request, int bankNo, int flags);
 
 int func_02030040(SoundLoadRequest *request, int flags, int release) {

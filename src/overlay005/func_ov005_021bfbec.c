@@ -1,5 +1,6 @@
+#include "game/ov005_shared.h"
 #include <nitro/g2.h>
-#include "game/memory_clear.h"
+#include <nitro/mi.h>
 #include <nitro/gx_load.h>
 #include "game/scene2d.h"
 
@@ -8,7 +9,7 @@ typedef unsigned int u32;
 
 extern u16 data_02060934[];
 
-int func_ov005_021bfbec(void *unused) {
+int func_ov005_021bfbec(Ov005_021c0ef4 *unused) {
     REG_BG2CNT &= ~3;
     REG_BG2CNT = (REG_BG2CNT & 0x43) | 0x404;
     REG_BG2OFS = 0;

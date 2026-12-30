@@ -6,6 +6,52 @@
 #include "game/ov020_board.h"
 #include "game/types.h"
 
+typedef struct {
+    char path[0x20];
+    int unk20;
+    int unk24;
+} Ov020Picture;
+
+typedef struct Unk_022835d4 {
+    struct Script *unk0;
+    struct Script *unk4;
+    int unk8;
+    int unkc;
+    int unk10;
+    Ov020Picture unk14[46];
+    Ov020Picture unk744[10];
+    Ov020Picture unk8d4[2];
+    Ov020Picture unk924[6];
+    Ov020Picture unka14[2];
+    char unka64[10][0x20];
+    int unkba4;
+    int unkba8;
+    int unkbac;
+    char padbb0[4];
+    int unkbb4;
+    int unkbb8;
+    int mode;
+    int unkbc0;
+    int unkbc4;
+    int unkbc8;
+    int unkbcc;
+    char padbd0[8];
+    Ov020BoardLocation unkbd8;
+    Ov020BoardLocation unkbda[2];
+    Ov020BoardLocation unkbde[2];
+    char padbe2[0x26];
+    int unkc08;
+    int unkc0c;
+    int unkc10;
+    int unkc14[3];
+    int unkc20;
+    char padc24[0x34];
+    int unkc58;
+    char padc5c[0x44];
+} Unk_022835d4;
+
+extern Unk_022835d4 data_ov020_022835d4;
+
 typedef struct Ov020CardText {
     struct Script *script;
     u32 unk04, unk08;
