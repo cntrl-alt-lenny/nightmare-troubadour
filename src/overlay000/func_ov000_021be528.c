@@ -1,0 +1,7 @@
+typedef unsigned short u16;
+
+extern u16 Card_GetSortOrder(int id);
+
+int func_ov000_021be528(const u16 *a, const u16 *b) {
+    return Card_GetSortOrder(*a) - Card_GetSortOrder(*b);
+}

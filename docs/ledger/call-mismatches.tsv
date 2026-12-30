@@ -1,3 +1,34 @@
 kind	function	defined_in	caller	reason
+declared	func_02013010	src/main/func_02013010.c	src/overlay000/func_ov000_021c2788.c	not read yet
+declared	func_02013010	src/main/func_02013010.c	src/overlay000/func_ov000_021c27d0.c	not read yet
+declared	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_0225ea6c.c	not read yet
+declared	func_ov000_021bb6c0	src/overlay000/func_ov000_021bb6c0.c	src/overlay000/func_ov000_021bb1ec.c	not read yet
+result	func_02013010	src/main/func_02013010.c	src/overlay000/func_ov000_021c2788.c	not read yet
+result	func_02013010	src/main/func_02013010.c	src/overlay000/func_ov000_021c27d0.c	not read yet
+result	func_ov000_021bb6c0	src/overlay000/func_ov000_021bb6c0.c	src/overlay000/func_ov000_021bb1ec.c	not read yet
+returned	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_0225ea6c.c	not read yet
 too few	OS_WakeupThreadDirect	src/main/OS_WakeupThreadDirect.c	src/main/func_02048328.c	not read yet
+too few	func_ov000_021b9fdc	src/overlay000/func_ov000_021b9fdc.c	src/overlay000/func_ov000_021bb57c.c	not read yet
+too few	func_ov000_021ba2cc	src/overlay000/func_ov000_021ba2cc.c	src/overlay000/func_ov000_021bb6c0.c	not read yet
+too few	func_ov000_021ba2dc	src/overlay000/func_ov000_021ba2dc.c	src/overlay000/func_ov000_021bb5b4.c	not read yet
+too few	func_ov000_021ba2f0	src/overlay000/func_ov000_021ba2f0.c	src/overlay000/func_ov000_021bb5c0.c	not read yet
+too few	func_ov000_021ba334	src/overlay000/func_ov000_021ba334.c	src/overlay000/func_ov000_021bb5cc.c	not read yet
+too few	func_ov000_021ba344	src/overlay000/func_ov000_021ba344.c	src/overlay000/func_ov000_021bb5d8.c	not read yet
+too few	func_ov000_021ba354	src/overlay000/func_ov000_021ba354.c	src/overlay000/func_ov000_021bb654.c	not read yet
+too few	func_ov000_021ba370	src/overlay000/func_ov000_021ba370.c	src/overlay000/func_ov000_021bb648.c	not read yet
+too few	func_ov000_021ba384	src/overlay000/func_ov000_021ba384.c	src/overlay000/func_ov000_021bb670.c	not read yet
+too few	func_ov000_021bb6e8	src/overlay000/func_ov000_021bb6e8.c	src/overlay011/func_ov011_02269e94.c	not read yet
+too few	func_ov000_021bc80c	src/overlay000/func_ov000_021bc80c.c	src/overlay000/func_ov000_021bc7e0.c	not read yet
+too few	func_ov000_021bc864	src/overlay000/func_ov000_021bc864.c	src/overlay000/func_ov000_021bbbac.c	not read yet
+too many	Ov020_CanActivateTurnMonsterFaceDown	src/overlay020/Ov020_CanActivateTurnMonsterFaceDown.c	src/overlay020/Ov020_CanActivateSpiritReturnOrEffect.c	not read yet
 too many	Ov020_CopyDuelBytes	src/overlay020/Ov020_CopyDuelBytes.c	src/overlay020/Ov020_SendLinkMessage.c	not read yet
+too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay001/func_ov001_02262070.c	not read yet
+too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_0225ea6c.c	not read yet
+too many	func_ov000_021bb6b4	src/overlay000/func_ov000_021bb6b4.c	src/overlay011/func_ov011_02261b54.c	not read yet
+too many	func_ov000_021bb6c0	src/overlay000/func_ov000_021bb6c0.c	src/overlay000/func_ov000_021bb1ec.c	not read yet
+too many	func_ov000_021c36e0	src/overlay000/func_ov000_021c36e0.c	src/overlay000/func_ov000_021c3fa8.c	not read yet
+too many	func_ov003_021b96f4	src/overlay003/func_ov003_021b96f4.c	src/overlay003/func_ov003_021b9010.c	not read yet
+too many	func_ov006_021be414	src/overlay006/func_ov006_021be414.c	src/overlay006/func_ov006_021bb3e0.c	not read yet
+too many	func_ov006_021bedfc	src/overlay006/func_ov006_021bedfc.c	src/overlay006/func_ov006_021bb3e0.c	not read yet
+too many	func_ov009_021b6794	src/overlay009/func_ov009_021b6794.c	src/overlay009/func_ov009_021b6420.c	not read yet
+too many	func_ov020_021bc208	src/overlay020/func_ov020_021bc208.c	src/overlay020/Ov020_CanActivateDiceReRoll.c	not read yet
