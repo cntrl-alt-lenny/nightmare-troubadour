@@ -106,6 +106,10 @@ def fields(*changes: tuple[str, str]) -> Callable[[str], str]:
     return change
 
 
+def then(first: Callable[[str], str], second: Callable[[str], str]) -> Callable[[str], str]:
+    return lambda t: second(first(t))
+
+
 H = "include/game/ov002_"
 LAYOUT: dict[str, Callable[[str], str]] = {
     H + "command_ids.h": command_ids,
@@ -396,5 +400,72 @@ LAYOUT |= {
     "src/overlay002/Ov002_ShowPrompt.c": fields(("PLAYER_TYPE[player] != 0", "PLAYER_TYPE[player] == COMPUTER_PLAYER")),
     "src/overlay002/Ov002_ListCardsForDeckRitualMonsters.c": fields(("Card_GetFrame(id) == 2", "Card_GetFrame(id) == 3")),
 }
-RULES = {"src/overlay002/": lambda rel, t: slot_calls(rel, duel_numbers(rel, t))}
+SHARED = "include/game/shared_scene.h"
+LAYOUT |= {
+    # Labels of this game stand at each of these places; the steps of eleven scenes count at 0xb54.
+    SHARED: fields(
+        ("    Keys keys;                      /* 0xb00 */\n    char padb60[4];\n    int mode;                       /* 0xb64: index in the scene table */\n",
+         "    union { Keys keys; char padb00[0x4c]; }; /* 0xb00 */\n    int mode;\n"),
+        ("/* 0xb6c: of the scene that runs */", "/* 0xb54: of the scene that runs */"),
+        ("/* 0xb7c */", "/* 0xb64 */"), ("/* 0xb88: 0 a", "/* 0xb70: 0 a"), ("/* 0xb8c: the", "/* 0xb74: the"), ("/* 0xb90: in", "/* 0xb78: in"),
+        ("/* 0xb94: in", "/* 0xb7c: in"), ("/* 0xb9c: 0", "/* 0xb84: 0"), ("/* 0xba0: of", "/* 0xb88: of"), ("/* 0xba4 */", "/* 0xb8c */"),
+        ("    u32 opponentLooks;              /* 0xba8: LOOKS_... */\n    int opponentFriend;             /* 0xbac: the record of a Wi-Fi friend, or -1 */\n"
+         "    int timedDuel;                  /* 0xbb0: the duel has a clock */\n    int timeLimit;                  /* 0xbb4: of the duel, in frames; -1: none */\n"
+         "    /* 0xbb8: cleared when a duel starts; Ov002_StartScreenCommand sets it for the opponent's\n     * Uria, Hamon or Raviel */\n"
+         "    int opponentSummonedUriaHamonOrRaviel;\n",
+         # Two of these words exist here, which is not known; the unions keep the GX files that use them compiling.
+         "    union {\n        int unkb90[2];\n        struct { u32 opponentLooks; int opponentFriend; };\n        struct { int timedDuel, timeLimit; };\n"
+         "        int opponentSummonedUriaHamonOrRaviel;\n    };\n"),
+        ("/* 0xbcc: the two", "/* 0xba8: the two"), ("    char names[2][26];", "    char names[2][24];"), ("/* 0xc02 */", "/* 0xbda */"),
+        ("    char deckNames[2][26];", "    char deckNames[2][24];"), ("/* 0xc38: the same", "/* 0xc0c: the same"), ("/* 0xc3c: 0 or 1", "/* 0xc10: 0 or 1"),
+        ("/* 0xc40: 0 this", "/* 0xc14: 0 this"), ("/* 0xc48: who begins the duel; from 2 on overlay 3 finds out */", "/* 0xc1c: who begins the duel */"),
+        ("/* 0xc4c: one per", "/* 0xc20: one per"),
+        ("""            char padc4c[0x108];
+            int newCards;           /* 0xd54: copies received in a trade */
+""", """            char padc20[0xe8];
+            int newCards;
+"""),
+        ("/* 0xe5c: of one", "/* 0xdf0: of one"),
+        ("    u16 wifiExperience, experience, points;     /* 0xe68: before a duel, they come back after it */\n    u16 pade6e;\n", "    union {\n        struct { int unkdfc, unke00; };\n        struct { u16 wifiExperience, experience, points, pade6e; };\n    };\n"),
+        ("/* 0xe70 bytes */", "/* 0xe04 bytes */")),
+    "include/game/keys.h": fields(("    char pad00[0x50];\n", "    char pad00[0x38];\n")),  # the keys take 0x18 bytes less
+    "include/game/deck_cards.h": fields(("fusion[31]", "fusion[15]"), ("/* 0x108 bytes */", "/* 0xe8 bytes */")),
+    "include/game/script_player.h": fields(
+        ("    int options[3];\n    int limits[SCRIPT_TYPES];\n", "    union { int options[2], limits[2]; };\n"), ("/* 0x34 */", "/* 0x14 */"), ("/* 0x30f4 bytes */", "/* 0x30d4 bytes */"),
+        ("/* Each callback takes one pointer. The attack scene passes a Script ** and the\n * duel passes an int *, so leave the callback's parameter type open here. */\n", "")),
+    H + "duel_info.h": fields(("char pad14[0x210]", "char pad14[0x1d0]"), ("    int winner;\n    int result;\n} Ov002DuelInfo;", "    int winner;                     /* 0x1e4 */\n"
+                                "    int result;                     /* 0x1e8 */\n} Ov002DuelInfo;                    /* 0x1ec bytes */")),
+    H + "choice_ids.h": fields(
+        ("LIST_CAPACITY = 256", "LIST_CAPACITY = 128"), *((f"    {old} = ", f"    MSG_{n:04X} = ") for old, n in (  # these texts are "?" in this game
+            ("MSG_CHOOSE_MATERIAL_COUNT", 0xC), ("MSG_VIEW_HAND", 0x106), ("MSG_ASK_SEND", 0x142), ("MSG_MOVE_ZONE", 0x145),
+            ("MSG_ACTIVATE_FROM_HAND", 0x148), ("MSG_ACTIVATE_IN_GRAVE", 0x149)))),
+    H + "list.h": fields(("hold 256 entries. AddToCardList stops advancing the count at 255.", "hold 128 entries. AddToCardList stops advancing the count at 127.")),
+    H + "command.h": fields(("also labelled at 022cf168", "also labelled at 02281048")),
+    H + "duel_tables.h": fields(("/* The label at 0x022cc822 falls on levels[0].exp, two bytes into the first record. */\n", "")),
+    H + "card_tables.h": fields(*((f"{name}[{gx}]", f"{name}[{n}]") for name, gx, n in (
+        ("gOv002_AreaActions", 27, 11), ("gOv002_CardListHandlers", 391, 186), ("gOv002_AiChainReplyRules", 93, 44), ("gOv002_AiEventReplyCards", 202, 130),
+        ("gOv002_AiClosingPlayCards", 87, 43), ("gOv002_AiOpeningPlayRules", 67, 46), ("gOv002_AiCardRules", 276, 97), ("gOv002_AiMainPhaseOneCards", 185, 139),
+        ("gOv002_Category0Effects", 812, 574), ("gOv002_Category1EffectRecords", 477, 226), ("gOv002_Category2EffectRecords", 193, 94),
+        ("gOv002_PlayerStartedEffects", 224, 107)))),
+    "include/game/scene.h": fields(("gSceneModeTargets[58]", "gSceneModeTargets[69]")),
+    # The size and the offsets that GX checks here are those of its own save.
+    "include/game/save.h": lambda t: re.sub(r"(?m)^CHECK_SAVE_OFFSET.*\n|^#undef CHECK_SAVE_OFFSET\n|^#define CHECK_SAVE_OFFSET.*\n.*\n|^typedef char SaveSizeCheck.*\n", "", t),
+    "include/game/fixed_math.h": fields(("gAtanIndexTable[130]", "gAtanIndexTable[128]")),
+    "include/game/model_callbacks.h": lambda t: t.replace("Handler_02084dc0", "SbcCommandHandler"),
+    "include/game/scene2d.h": lambda t: re.sub(r"\A/\*.*?\*/", "/* game/scene2d.h: what the 2D scenes share: registers, sprites, backgrounds and the functions of main for them. */", t, count=1, flags=re.S),
+    "include/game/ov004_core.h": lambda t: re.sub(r"\A/\*.*?\*/", "/* game/ov004_core.h: overlay 4, the wireless scenes for two consoles. */", t, count=1, flags=re.S),
+}
+LAYOUT[H + "chain_state.h"] = then(LAYOUT[H + "chain_state.h"], fields(
+    ("    union { int materialCodes[5], materialBySlot[5]; };\n", "    union { int materialCodes[5], materialBySlot[5]; };\n    int unk5b8;\n"),
+    ("/* 0x5b8 bytes, cleared", "/* 0x5bc bytes, cleared")))
+MESSAGES = {"MSG_CHOOSE_MATERIAL_COUNT": "MSG_000C", "MSG_VIEW_HAND": "MSG_0106", "MSG_ASK_SEND": "MSG_0142", "MSG_MOVE_ZONE": "MSG_0145",
+            "MSG_ACTIVATE_FROM_HAND": "MSG_0148", "MSG_ACTIVATE_IN_GRAVE": "MSG_0149"}
+
+
+def duel_file(rel: str, t: str) -> str:
+    t = re.sub(r"\bMSG_\w+", lambda m: MESSAGES.get(m[0], m[0]), t)
+    return slot_calls(rel, duel_numbers(rel, t))
+
+
+RULES = {"src/overlay002/": duel_file}
 NEW = {"Ov002_GetSlot": ("ov020", 0x021CA8B8), "Ov002_GetCopyCardId": ("ov020", 0x021BDBE4)}

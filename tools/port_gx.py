@@ -4,6 +4,7 @@
     python tools/port_gx.py compile            # all GX C with this game's compilers, cached in build/
     python tools/port_gx.py find               # look for it here and spread the names
     python tools/port_gx.py write              # write the C files and headers, the names and the units
+    python tools/port_gx.py clear              # take an earlier write back, so that the next one starts afresh
     python tools/port_gx.py check              # compile every C unit again and compare it with the original
 
 Run it again after the function list, the names or the GX project changed: it works by address, leaves units
@@ -12,7 +13,6 @@ that exist alone and adds to headers only what they lack. Names and evidence: do
 from __future__ import annotations
 
 import argparse
-import bisect
 import collections
 import concurrent.futures
 import functools
@@ -29,12 +29,21 @@ from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import match  # noqa: E402
+import port_gx_cards as cards  # noqa: E402
+import port_gx_declarations as declarations  # noqa: E402
+import port_gx_headers as heads  # noqa: E402
 from port_gx_layout import COMMANDS_ONLY_IN_GX, LAYOUT, NEW, RULES  # noqa: E402
 
 ROOT = match.ROOT
 GX = Path(os.environ.get("GX_ROOT", "C:/Users/leona/Dev/gx-spirit-caller/brain"))
 OUT = ROOT / "build/port_gx"
 COMPILERS = ("1.2/base",)  # docs/compiler-map.tsv
+
+
+@functools.lru_cache(1)
+def card_names() -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
+    """What the card list of this game changes: constants, titles in names, titles in comments."""
+    return cards.renamed({h: (GX / h).read_text(encoding="utf-8") for h in cards.HEADERS}, GX)
 
 
 def for_this_game(rel: str, text: str) -> str:
@@ -44,6 +53,11 @@ def for_this_game(rel: str, text: str) -> str:
     for folder, rule in RULES.items():
         if rel.startswith(folder):
             text = rule(rel, text)
+    text = declarations.plain(rel, text)
+    if rel in cards.HEADERS:
+        text = cards.header(text)
+    if const := card_names()[0]:
+        text = re.sub(r"\b[A-Z][A-Z0-9_]+\b", lambda m: const.get(m[0], m[0]), text)
     if rel == "include/game/save_labels.h":  # 1.2 refuses an array without a size inside a struct
         text = text.replace("fields[];", "fields[1];").replace("paths[];", "paths[1];")
     return re.sub(r"(__memcpy\(void \*\w+, )const (?=void)", r"\1", text)  # its own declaration has no const
@@ -123,7 +137,7 @@ def cmd_compile(a) -> None:
             batches[-1].append(f)
             stems.add(stem)
         with concurrent.futures.ThreadPoolExecutor(a.jobs) as ex:
-            for done in ex.map(lambda b: compile_batch(b, cc) if b else {}, batches):
+            for done in ex.map(lambda b, cc=cc: compile_batch(b, cc) if b else {}, batches):
                 out.update({f: (marks[f], o) for f, o in done.items()})
         store.write_bytes(pickle.dumps(out))
         for f, (_, o) in out.items():
@@ -317,14 +331,14 @@ CARD_TABLES = [
     ("gOv002_PlayerStartedEffects", ("ov020", 0x2277058), 24, 107),
     ("gOv002_Category1EffectRecords", ("ov020", 0x2277A60), 24, 226),
     ("gOv002_Category0Effects", ("ov020", 0x2278F90), 24, 574),
-    ("gOv002_AreaActions", ("ov020", 0x227C56C), 16, 10),
+    ("gOv002_AreaActions", ("ov020", 0x227C560), 16, 11),
     ("gOv002_AiChainReplyRules", ("ov020", 0x227C78C), 8, 44),
     ("gOv002_AiEventReplyCards", ("ov020", 0x227C8EC), 8, 130),
     ("gOv002_AiBattleCards", ("ov020", 0x227CCFC), 8, 4),
-    ("gOv002_AiOpeningPlayRules", ("ov020", 0x227CD1C), 8, 43),
-    ("gOv002_AiClosingPlayCards", ("ov020", 0x227CE74), 8, 46),
-    ("gOv002_AiMainPhaseOneCards", ("ov020", 0x227CFE4), 8, 97),
-    ("gOv002_AiCardRules", ("ov020", 0x227D2EC), 8, 139),
+    ("gOv002_AiClosingPlayCards", ("ov020", 0x227CD1C), 8, 43),
+    ("gOv002_AiOpeningPlayRules", ("ov020", 0x227CE74), 8, 46),
+    ("gOv002_AiCardRules", ("ov020", 0x227CFE4), 8, 97),
+    ("gOv002_AiMainPhaseOneCards", ("ov020", 0x227D2EC), 8, 139),
     ("gOv002_CardListHandlers", ("ov020", 0x227E0C4), 8, 186),
 ]
 
@@ -404,7 +418,7 @@ class Solver:
 
     def named(self, h: Hit):
         """(GX place or None, places it can mean here) for each reference that has a name of its own."""
-        for name, add, mods, addr in h.refs:
+        for name, _, mods, addr in h.refs:
             if name.startswith(("@", "<", ".")):
                 continue
             k = self.gx.key(name, h.body.path)
@@ -414,7 +428,7 @@ class Solver:
 
     def clash(self, h: Hit) -> list[str]:
         out = []
-        for name, add, mods, addr in h.refs:
+        for name, _, mods, addr in h.refs:
             own = h.body.data.get(name)
             if own and not own[1] and any(own[0]) and mods[0] in self.g.image:  # text or a table of the file itself
                 base, img = self.g.image[mods[0]]
@@ -701,7 +715,7 @@ class Names:
         gxat = s.gx.g.at
         taken = {n: p for p, n in s.g.at.items()}
         self.status, self.local = {}, {}
-        for k, p, status, why in s.names():
+        for k, p, status, _ in s.names():
             old, here = gxat.get(k), s.g.at.get(p)
             if not old and isinstance(k[1], str):
                 self.own_variable(k, p, here, taken)
@@ -710,7 +724,10 @@ class Names:
             if not here:
                 self.trouble.append(f"{old}: no symbol at {p[0]} {p[1]:#010x}")
                 continue
-            new = self.words(old)
+            title = cards.in_name(old, card_names()[1])
+            if not title:
+                self.trouble.append(f"{old}: this game has no such card")
+            new = self.words(OWN_NAMES.get(old, title)) or here
             if status == "doubtful" or PLACEHOLDER.match(old) or not PLACEHOLDER.match(here):
                 if new != here and not PLACEHOLDER.match(old) and status != "doubtful":
                     self.trouble.append(f"{old}: {here} has a name already")
@@ -728,6 +745,7 @@ class Names:
         """A `static` of a GX file: with one file per function here it needs a name of its own."""
         subject = Path(k[0]).name.split("_")[0]
         new = self.words(k[1]) if not re.match(r"s[A-Z]", k[1]) else f"g{subject}{k[1][1:]}"
+        new = OWN_NAMES.get(new, new)
         if here and (not PLACEHOLDER.match(here) or taken.get(new, p) != p):
             new = here
         if here:
@@ -740,7 +758,51 @@ class Names:
     def words(t: str) -> str:
         return re.sub(r"(?<![A-Za-z])((?:g|s)?[oO][vV]|OV|overlay)(\d{3})(?!\d)", lambda m: m[1] + OVERLAYS.get(m[2], m[2]), t)
 
+    def comment(self, t: str) -> str:
+        """A comment without the sentences that rest on something only GX is known to have."""
+        def bad(x: str) -> bool:
+            words = set(IDENT.findall(x))
+            return bool({w for w in words & self.symbols if w not in self.final and not PLACEHOLDER.match(w)}
+                        or any(PLACEHOLDER.match(w) and w not in self.final for w in words)
+                        or re.search(r"\b(0x)?022[0-9a-f]{5}\b|\bsrc/(usa|jpn)\b|\bUSA\b|\bJPN\b|\bWi-?Fi\b|\b\d+ (functions|users|callers|places|files|scenes)\b"
+                                     r"|0x[0-9a-f]+ of the save", x)
+                        or any(n.zfill(3) not in ("000", *OVERLAYS) for m in re.findall(r"[oO]verlays? (\d+(?:(?:, | and | to )\d+)*)", x)
+                               for n in re.findall(r"\d+", m)))
+        if not bad(t):
+            return t
+        lead, body = re.match(r"([ \t]*)/\*(.*)\*/", t, re.S).groups()
+        rest = t[t.rindex("*/") + 2:]
+        body = re.sub(r"\s*\n\s*\*?[ \t]*", " ", body).strip()
+        parts = re.split(r"(?<=\.)\s+" if re.search(r"\.(\s|$)", body) else r"(?<=;)\s+", body)
+        good = [x for i, x in enumerate(parts) if not bad(x) and not (i and bad(parts[i - 1]) and re.search(
+            r"^(So|But|And|Both|These|This|The other)\b|\b([Ii]t|[Tt]hey|[Ii]ts|them|their|that)\b", x))]
+        if not good or not re.search(r"\w{3}", " ".join(good)):
+            return ""
+        text = " ".join(good).rstrip(";: ")
+        lines, line = [], lead + "/* "
+        for w in f"{text} */".split(" "):
+            if len(line) + len(w) > 100 and line.strip() not in ("/*", "*"):
+                lines.append(line.rstrip())
+                line = lead + " * "
+            line += w + " "
+        return "\n".join([*lines, line.rstrip()]) + rest
+
+    def comments(self, t: str) -> str:
+        for gx, here in card_names()[2].items():
+            if gx in t:
+                t = re.sub(r"/\*.*?\*/", lambda m, gx=gx, here=here: re.sub(rf"\b{re.escape(gx)}\b", here, m[0]), t, flags=re.S)
+        t = re.sub(r'"(?:\\.|[^"\\\n])*"|[ \t]*/\*.*?\*/[ \t]*\n?', lambda m: m[0] if m[0][0] == '"' else self.tidy(m), t, flags=re.S)
+        return t
+
+    def tidy(self, m: re.Match) -> str:
+        new = self.comment(m[0])
+        if new or m[0].strip() == "":
+            return new
+        alone = m.start() == 0 or m.string[m.start() - 1] == "\n"
+        return "" if alone or not m[0].endswith("\n") else "\n"
+
     def text(self, t: str, path: str = "") -> str:
+        t = self.comments(t)
         own = self.local.get(path, {})
 
         def word(w: str) -> str:
@@ -790,7 +852,7 @@ def drop_unknown(cs: list[Chunk], names: Names, gone: set[str]) -> list[Chunk]:
             i = j
         else:
             i += 1
-    out = [c for c, y in zip(cs, keep) if y]
+    out = [c for c, y in zip(cs, keep, strict=True) if y]
     slim = [c for i, c in enumerate(out) if not (c.kind == "blank" and (i == 0 or out[i - 1].kind == "blank"))]
     while slim and slim[-1].kind == "blank":
         slim.pop()
@@ -835,6 +897,10 @@ def extract(cs: list[Chunk], wanted: str) -> list[Chunk]:
     return out
 
 
+# Names of GX that say something wrong, also there.
+OWN_NAMES = {"gWirelessTimer": "gWirelessActivity"}  # holds what the link is doing, 0 to 5: Wireless_SetActivity
+
+
 # Kept out although exact: the source needs a trick that this project does not take.
 HOLD = {"Snd_ResetInstrumentCursor": "a volatile local"}
 
@@ -857,6 +923,17 @@ class Writer:
         cs = drop_unknown(chunks((TREE / gx).read_text(encoding="utf-8")), self.names, set())
         self.headers[here] = self.names.text("".join(c.text for c in cs))
         self.includes(cs, gx)
+
+    def wanted(self, root: Path) -> list[str]:
+        """GX headers that C files of others include here."""
+        back = {self.path(p.relative_to(GX).as_posix()): p.relative_to(GX).as_posix() for d in include_dirs(GX) for p in d.rglob("*.h")}
+        dirs = [Path("include"), *(d.relative_to(GX) for d in include_dirs(GX)[1:])]
+        out = []
+        for d in ("src", "libs"):
+            for f in (root / d).rglob("*.c"):
+                for n in re.findall(r'(?m)^\s*#\s*include\s+["<]([^">]+)[">]', f.read_text(encoding="utf-8")):
+                    out += [back[q] for r in dirs if (q := (r / n).as_posix()) in back][:1]
+        return sorted(set(out))
 
     def includes(self, cs: list[Chunk], gx: str) -> None:
         for c in cs:
@@ -947,16 +1024,16 @@ def rename_symbols(rename: dict[Key, tuple[str, str]]) -> None:
             out.append(line)
         put(f, "".join(out))
     new = dict(rename.values())
-    pattern = re.compile(r"\b(?:func|data)_(?:ov\d{3}_)?[0-9a-f]{8}\b")
     for d in ("src", "include", "libs"):
         for f in (ROOT / d).rglob("*.[ch]*"):
             if {"usa", "jpn"} & set(f.relative_to(ROOT).parts):
                 continue
             t = f.read_text(encoding="utf-8")
-            u = pattern.sub(lambda m: new.get(m[0], m[0]), t)
+            u = IDENT.sub(lambda m: new.get(m[0], m[0]), t)
             stem = f.name.split(".")[0]
             to = f.with_name(new.get(stem, stem) + f.name[len(stem):])
-            put(f, u)
+            if u != t:
+                put(f, u)
             if to != f:
                 f.rename(to)
                 for x in (ROOT / "config/eur").rglob("delinks.txt"):
@@ -992,60 +1069,141 @@ def write_ledger(s: Solver, w: Writer) -> None:
     put(ROOT / "docs/ledger/port-doubtful.tsv", head + "".join(sorted(doubt)))
 
 
-def fewer_includes(path: Path, text: str, cc: str, obj: bytes) -> str:
-    """Without the headers that the one function taken from a file with several does not need."""
-    want = match.object_functions(obj)
-    cs = chunks(text)
-    trial = OUT / "trial" / path.name
-    spare = [c for c in cs if c.kind == "pre" and re.match(r"\s*#\s*(include|pragma)", c.text)]
-    pragmas = [c for c in spare if "pragma" in c.text]  # they come in pairs
-    for group in [pragmas] + [[c] for c in spare if c not in pragmas]:
-        fewer = [x for x in cs if x not in group]
-        put(trial, "".join(x.text for x in fewer))
-        got, _ = match.compile_c(trial, cc)
-        if got and match.object_functions(got) == want:
-            cs = fewer
-    trial.unlink()
-    return re.sub(r"\n{3,}", "\n\n", "".join(c.text for c in cs)).strip("\n") + "\n"
+FILES = ROOT / "docs/ledger/port-files.tsv"  # what `write` made, with the hash of each file
 
 
-def drop_unused_headers(w: Writer) -> list[str]:
-    """Take out the headers that give nothing to any C file, and the lines that include them."""
-    have = {p: chunks(t) for p, t in w.headers.items()}
-    where = collections.defaultdict(set)
-    for p, cs in have.items():
-        for c in cs:
-            for n in defines(c):
-                where[n].add(p)
-    texts = [t for t, _ in w.files.values()]
-    mine = set(w.files)
-    texts += [f.read_text(encoding="utf-8") for f in (ROOT / "src").rglob("*.c") if f.relative_to(ROOT).as_posix() not in mine]
-    todo = list({x for t in texts for x in IDENT.findall(strip_comments(t))})
-    seen, used = set(todo), set()
-    while todo:
-        for p in where.get(todo.pop(), ()):
-            if p not in used:  # all of its text has to compile, not only the piece that is wanted
-                used.add(p)
-                new = {x for c in have[p] for x in IDENT.findall(c.code)} - seen
-                seen |= new
-                todo += new
-    spare = {p for p in have if p not in used and not (ROOT / p).exists()}
+def digest(text: str) -> str:
+    return hashlib.sha1(text.encode()).hexdigest()
 
-    def gone(c: Chunk, at: str) -> bool:
-        m = c.kind == "pre" and re.match(r'\s*#\s*include\s+["<]([^">]+)[">]', c.text)
-        if not m:
-            return False
-        roots = [str(Path(at).parent), "include", *(d.relative_to(GX).as_posix() for d in include_dirs(GX))]
-        q = next((q for r in roots if (q := os.path.normpath(f"{r}/{m[1]}").replace("\\", "/")) in have), None)
-        return q in spare
 
-    for p in spare:
-        del w.headers[p]
-    for p in w.headers:
-        w.headers[p] = "".join(c.text for c in have[p] if not gone(c, p))
-    for p, (t, h) in w.files.items():
-        w.files[p] = "".join(c.text for c in chunks(t) if not gone(c, p)).lstrip("\n"), h
-    return sorted(spare)
+def cmd_clear(a) -> None:
+    """Take back what an earlier `write` made and nobody has changed since: files, units and names."""
+    kept = []
+    gone = set()
+    for line in FILES.read_text(encoding="utf-8").splitlines():
+        path, mark = line.split("\t")
+        f = ROOT / path
+        if f.exists():
+            if digest(f.read_text(encoding="utf-8")) == mark:
+                f.unlink()
+                gone.add(path)
+            else:
+                kept.append(path)
+    g = match.Game("eur")
+    for mod in g.image:
+        head, units = read_units(mod)
+        put(config_dir(mod) / "delinks.txt", head + "".join("\n" + u for _, u in units if u.split(":")[0] not in gone))
+    rename = {}
+    done = {Path(k).name.split(".")[0] for k in kept}
+    for line in (ROOT / "docs/ledger/port-names.tsv").read_text(encoding="utf-8").splitlines()[1:]:
+        mod, at, name = line.split("\t")[:3]
+        p = (mod, int(at, 16))
+        if name and g.at.get(p) == name and name not in done:
+            kind = "func" if name in g.funcs else "data"
+            rename[p] = name, f"{kind}_{mod + '_' if mod.startswith('ov') else ''}{p[1]:08x}"
+    rename_symbols(rename)
+    print(f"{len(gone)} files and {len(rename)} names taken back; changed since, so kept: {', '.join(kept) or 'none'}")
+
+
+ARRAY = re.compile(r"((?:/\*.*?\*/\s*)*\s*extern\s[^;=()\[]*?)(\w+)\[[^\]]+\]", re.S)
+
+
+def symbol_spans() -> dict[str, int]:
+    """Bytes from each symbol to the next."""
+    g, out = match.Game("eur"), {}
+    last = {}
+    for (mod, a), n in sorted(g.at.items()):
+        if mod in last:
+            out[last[mod][0]] = a - last[mod][1]
+        last[mod] = n, a
+    return out
+
+
+def probe(headers: dict[str, str], roots: list[str], cc: str, jobs: int) -> dict[heads.Field, tuple[int, int]]:
+    """Offset and size of the members of all structures in the headers, as the compiler has them."""
+    def one(path: str) -> dict:
+        ask = []
+        for c in chunks(headers[path]):
+            st = heads.Struct(c.text) if c.kind == "decl" else None
+            if st and st.ok:
+                ask.append(heads.Field(st.name, ""))
+                ask += [heads.Field(st.name, p) for _, p, bits in st.fields() if not bits]
+            elif c.kind == "decl" and (m := ARRAY.match(c.text)):
+                ask.append(heads.Field(m[2], ""))
+        name = next(path[len(r) + 1:] for r in roots if path.startswith(r + "/"))
+        f = OUT / "trial" / (path.replace("/", "_") + ".c")
+        while ask:
+            put(f, f"#include <{name}>\n" + "".join(
+                f"unsigned int q{i}[2] = {{0, sizeof({q.type})}};\n" if not q.path else
+                f"unsigned int q{i}[2] = {{(unsigned int)&((({q.type} *)0)->{q.path}), sizeof((({q.type} *)0)->{q.path})}};\n" for i, q in enumerate(ask)))
+            obj, msg = match.compile_c(f, cc)
+            if obj:
+                data = parse_object(obj)[1]
+                f.unlink()
+                return {q: struct.unpack("<II", data[f"q{i}"][0]) for i, q in enumerate(ask)}
+            bad = {int(n) - 2 for n in re.findall(re.escape(f.name) + r":(\d+):", msg)}
+            if not bad:
+                print(f"{path}: {' '.join(msg.split())[:200]}")
+                return {}
+            ask = [q for i, q in enumerate(ask) if i not in bad]
+        return {}
+
+    out = {}
+    with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
+        for r in ex.map(one, [p for p in headers if any(p.startswith(r + "/") for r in roots)]):
+            out.update(r)
+    return out
+
+
+def spare_numbers(headers: dict[str, str], texts: list[str]) -> dict[str, str]:
+    """Without the numbers of cards and messages that this game has no text for, unless a file uses them."""
+    used = {x for t in texts for x in IDENT.findall(strip_comments(t))}
+    line = re.compile(r"(?m)^ +(CARD_ID_[0-9A-F]{4}|MSG_\d[0-9A-F]{3}) = 0x[0-9a-f]+,?\n")
+    out = {}
+    for p, t in headers.items():
+        t = line.sub(lambda m: m[0] if m[1] in used else "", t)
+        out[p] = re.sub(r"(?:/\*[^*]*\*/\n)?enum \{\n*\};\n", "", t)
+    return out
+
+
+def arrange(w: Writer, others: dict[str, str], cc: str, jobs: int) -> dict[str, str]:
+    """Settle the headers for all C files, mine and others; gives the other files that change with that."""
+    roots = ["include", *(d.relative_to(GX).as_posix() for d in include_dirs(GX)[1:])]
+    a = heads.Arrange(spare_numbers(w.headers, [t for t, _ in w.files.values()] + list(others.values())),
+                      {p: t for p, (t, _) in w.files.items()} | others, chunks, defines, roots)
+    a.one_place()
+    a.local_externs()
+    a.prune()
+    a.hollow()
+    a.empties()
+    a.includes()
+    a.prune()
+    a.hollow()
+    print(len(a.empties()), "more headers are empty then")
+    w.headers, files = a.texts()
+    for p, t in w.headers.items():
+        put(ROOT / p, t)
+    at = probe(w.headers, roots, cc, jobs)
+    pieces = {p: chunks(t) for p, t in w.headers.items()}
+    used = heads.used_by_struct(pieces, list(files.values()), defines, a.ids)
+    spans = symbol_spans()
+    for p, cs in pieces.items():
+        out = []
+        for i, c in enumerate(cs):
+            st = heads.Struct(c.text) if c.kind == "decl" else None
+            t = st.rewrite(used[p, i], at) if st and st.ok else c.text
+            if (m := ARRAY.match(t)) and (q := at.get(heads.Field(m[2], ""))) and spans.get(m[2]) and not 0 <= spans[m[2]] - q[1] < 4:
+                t = m[1] + m[2] + "[]" + t[m.end():]  # the table has another length here, not known by itself
+            out.append(t)
+        w.headers[p] = "".join(out)
+        put(ROOT / p, w.headers[p])
+    after = probe(w.headers, roots, cc, jobs)
+    for q, v in at.items():
+        if q in after and after[q] != v:
+            print(f"{q.type} {q.path}: was {v[0]:#x}, {v[1]:#x} bytes, is {after[q][0]:#x}, {after[q][1]:#x} bytes")
+    for p, (_, h) in w.files.items():
+        w.files[p] = files[p], h
+    return {p: files[p] for p in others if files[p] != others[p]}
 
 
 def cmd_write(a) -> None:
@@ -1070,48 +1228,64 @@ def cmd_write(a) -> None:
             continue
         w.add(k, h)
     print("assembly, not written:", *assembly)
-    print(len(drop_unused_headers(w)), "headers give nothing here and stay out")
-    print(f"{len(w.files)} files, {len(w.headers)} headers, {len(w.names.rename)} new names")
     print("\n".join(w.names.trouble))
     rename_symbols(w.names.rename)
+    for gx in w.wanted(ROOT):
+        w.header(gx)
+    others = {}
+    for path in {p for d in ("src", "libs") for p in (ROOT / d).rglob("*.c")}:
+        others[path.relative_to(ROOT).as_posix()] = path.read_text(encoding="utf-8")
     for path, text in w.headers.items():
         f = ROOT / path
-        put(f, merge_header(f.read_text(encoding="utf-8"), text) if f.exists() else text)
+        if f.exists():
+            w.headers[path] = merge_header(f.read_text(encoding="utf-8"), text)
     for path, (text, _) in w.files.items():
         put(ROOT / path, text)
-    write_ledger(s, w)
+    changed = arrange(w, others, a.cc[0], a.jobs)
+    print(f"{len(w.files)} files, {len(w.headers)} headers, {len(w.names.rename)} new names, {len(changed)} files of others to fit")
     match.game.cache_clear()
     g = match.Game("eur")
 
-    def check(item):
-        path, (text, h) = item
-        obj, msg = match.compile_c(ROOT / path, h.body.cc)
+    def compare(path: str) -> str:
+        obj, msg = match.compile_c(ROOT / path, a.cc[0])
         if not obj:
-            return path, "does not compile: " + " ".join(msg.split())[:400]
+            return "does not compile: " + " ".join(msg.split())[:400]
         funcs = match.object_functions(obj)
         name, own = Path(path).stem, parse_object(obj)[1]
-        if set(funcs) != {name} or own:
-            return path, f"defines {', '.join([*funcs, *own])}"
-        if len([c for c in chunks(text) if c.kind == "pre" and re.match(r"\s*#\s*(include|pragma)", c.text)]) > 0 and path in w.extracted:
-            text = fewer_includes(ROOT / path, text, h.body.cc, obj)
-            put(ROOT / path, text)
+        if set(funcs) != {name} or own and path in w.files:
+            return f"defines {', '.join([*funcs, *own])}"
         r = match.compare(g, g.funcs[name], funcs[name])
-        return path, "" if r.exact else "; ".join(r.problems[:4])
+        return "" if r.exact else "; ".join(r.problems[:4])
+
+    def settle(path: str, texts: list[str]) -> tuple[str, str]:
+        """The first of some texts for a file that gives the original; the last one stays if none does."""
+        first = ""
+        for t in texts:
+            put(ROOT / path, t)
+            msg = compare(path)
+            first = first or msg
+            if not msg:
+                return path, ""
+        return path, first
 
     with concurrent.futures.ThreadPoolExecutor(a.jobs) as ex:
-        results = dict(ex.map(check, w.files.items()))
+        results = dict(ex.map(lambda p: settle(p, [w.files[p][0]]), w.files))
+        theirs = dict(ex.map(lambda p: settle(p, [changed[p], others[p]] if p in changed else [others[p]]), others))
     bad = {p: m for p, m in results.items() if m}
     units = collections.defaultdict(list)
     for path, (_, h) in w.files.items():
         if path in bad:
+            put(OUT / "refused" / path, (ROOT / path).read_text(encoding="utf-8"))
             (ROOT / path).unlink()
         else:
             units[h.key[0]].append((h.key[1], f"{path}:\n    complete\n    .text start:{h.key[1]:#010x} end:{h.key[1] + len(h.body.code):#010x}\n"))
     for mod, new in units.items():
         head, old = read_units(mod)
         put(config_dir(mod) / "delinks.txt", head + "".join("\n" + u for _, u in sorted(old + new)))
+    write_ledger(s, w)
+    put(FILES, "".join(f"{p}\t{digest((ROOT / p).read_text(encoding='utf-8'))}\n" for p in sorted([*w.headers, *(p for p in w.files if p not in bad)])))
     print(f"{len(results) - len(bad)} exact and written, {len(bad)} refused")
-    for p, m in bad.items():
+    for p, m in [*bad.items(), *((p, "(not mine) " + m) for p, m in theirs.items() if m)]:
         print(p, "|", m)
 
 
@@ -1152,7 +1326,9 @@ def main() -> int:
     p.add_argument("--only", default="", help="only GX paths that start with this")
     p.add_argument("--hold", nargs="*", default=[], help="GX names of functions to leave out")
     p.add_argument("--jobs", type=int, default=8)
+    p.add_argument("--cc", nargs="*", default=COMPILERS)
     p.set_defaults(run=cmd_write)
+    sub.add_parser("clear", help="take back what `write` made: files that nobody changed since, their units and the names").set_defaults(run=cmd_clear)
     p = sub.add_parser("check", help="compile every C unit and compare it with the original")
     p.add_argument("--cc", default=COMPILERS[0])
     p.add_argument("--jobs", type=int, default=8)
