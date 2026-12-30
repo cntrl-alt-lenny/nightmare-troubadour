@@ -1,0 +1,28 @@
+#include "../game/ov007_shared.h"
+#include <nitro/mi.h>
+#include "../game/scene2d.h"
+
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef struct TextState TextState;
+
+extern u16 data_0205fc48[];
+extern TextState data_02092530;
+
+extern u16 *G2S_GetBG3ScrPtr(void);
+extern void GXS_LoadBGPltt(const void *src, unsigned int offset, unsigned int size);
+extern void Text_InitArea(TextState *text, int width, int height);
+extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
+
+int func_ov007_021b47b0(Ov007_021b8e90 *arg0) {
+    volatile u16 *control = &REG_DB_BG3CNT;
+
+    *control &= ~3;
+    *control = (*control & 0x43) | 0x604;
+    REG_DB_BG3OFS = (0x1ff0000 & (-(u32)arg0->unk1C << 16)) | 0x1f8;
+    MI_CpuClearFast(G2S_GetBG3ScrPtr(), 0x800);
+    GXS_LoadBGPltt(data_0205fc48, 0x20, 0x20);
+    Text_InitArea(&data_02092530, 30, 32);
+    Text_WriteMap(&data_02092530, G2S_GetBG3ScrPtr(), 2, 1);
+    return 1;
+}

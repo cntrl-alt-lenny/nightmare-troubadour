@@ -1,0 +1,85 @@
+#include "../game/ov020_dialog.h"
+#include "../game/main_shared.h"
+#include "../game/ov020_list.h"
+#include <nnsys/fnd_heap.h>
+
+extern void func_02007244(void *p);
+extern void func_02007488(void *arg0, int arg1);
+extern int func_ov020_021b7d8c(void);
+extern u32 Card_GetId(int index);
+extern int Card_IsToken(int id);
+extern int func_02027430(int id);
+extern int Card_IsFusion(int id);
+extern int Card_IsMonster(int id);
+
+static inline void FreeBlock(void *p) {
+    func_02007244(p);
+    NNS_FndFreeToExpHeap(data_020956a4.unk2c, p);
+}
+
+static inline void *AllocBlock(int size) {
+    void *p = NNS_FndAllocFromExpHeapEx(data_020956a4.unk2c, size, 4);
+
+    if (p != 0) {
+        func_02007488(p, 0);
+    }
+    return p;
+}
+
+void func_ov020_0225e360(Ov020Dialog *dialog) {
+    int id;
+    int i;
+    int count;
+    int written;
+
+    if (dialog->entries != 0) {
+        FreeBlock(dialog->entries);
+        dialog->entries = 0;
+    }
+    if (dialog->unk60 != 0) {
+        FreeBlock(dialog->unk60);
+        dialog->unk60 = 0;
+    }
+    switch (-dialog->mode) {
+    case 0x4a:
+    case 0x4b:
+    case 0x4c:
+        count = 0x434;
+        dialog->unk60 = AllocBlock(count * 4);
+        break;
+    default:
+        dialog->entries = AllocBlock(func_ov020_021b7d8c() * 4);
+        for (i = 0; i < func_ov020_021b7d8c(); i++) {
+            dialog->entries[i] = i;
+        }
+        return;
+    }
+    written = 0;
+    switch (-dialog->mode) {
+    case 0x4a:
+        for (i = 1; i < count; i++) {
+            id = Card_GetId(i);
+            if (!Card_IsToken(id) && func_02027430(id)) {
+                dialog->unk60[written++] = id;
+            }
+        }
+        break;
+    case 0x4b:
+        for (i = 1; i < count; i++) {
+            id = Card_GetId(i);
+            if (!Card_IsToken(id) && !Card_IsFusion(id) && func_02027430(id)) {
+                dialog->unk60[written++] = id;
+            }
+        }
+        break;
+    case 0x4c:
+        for (i = 1; i < count; i++) {
+            id = Card_GetId(i);
+            if (Card_IsMonster(id) && !Card_IsToken(id) && !Card_IsFusion(id) && func_02027430(id)) {
+                dialog->unk60[written++] = id;
+            }
+        }
+        break;
+    }
+    gOv020_CardList.count = written;
+}

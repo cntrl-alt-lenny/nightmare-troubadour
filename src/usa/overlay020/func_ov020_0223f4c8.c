@@ -1,0 +1,234 @@
+#include "../game/ov020_events.h"
+#include "../game/ov020_effect.h"
+#include "../game/ov020_slot_stats.h"
+#include "../game/ov020_chain_state.h"
+#include "../game/ov020_duel_info.h"
+#include "../game/ov020_duel_link.h"
+#include "../game/ov020_player.h"
+#include "../game/ov020_shared.h"
+#include "../game/ov020_turn_view.h"
+
+extern int func_ov020_0223b998(void);
+extern int func_ov020_022413bc(void);
+extern int func_ov020_02240bf4(void);
+extern int func_ov020_022403c0(void);
+extern int func_ov020_02240034(void);
+extern int Card_IsToon(int id);
+extern int Card_IsSpecialSummonOnly(int card);
+extern void Ov020_QueueSetSlotCounter(int player, int slot, int value);
+extern int Card_HasSameName(int first, int second);
+extern int func_ov020_021c292c(int player, int slot);
+extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
+extern void func_ov020_0221ecfc(int event, u32 details);
+
+int func_ov020_0223f4c8(void) {
+    Ov020Summon *summon = &data_ov020_0227d460;
+    /* Only the low half is set. Reading through a union changes the event stores. */
+    Ov020SummonEvent event;
+    int kind;
+    int unkC;
+    int id;
+
+    if (data_ov020_0227d460.unk12_0) {
+        if (func_ov020_0223b998()) {
+            data_ov020_0227d460.unk12_0 = 0;
+        }
+        return 1;
+    }
+    if (data_ov020_0227d460.unk12_4) {
+        if (data_ov020_0227d460.unk12_5 && summon->player == (gOv020_DuelInfo.localPlayer ^ 1)) {
+            if (!data_ov020_0227db50.reply.unk300_6) {
+                return 1;
+            }
+        } else {
+            switch (data_ov020_0227d460.unk12_6) {
+            case 1:
+                if (!func_ov020_022413bc()) {
+                    return 1;
+                }
+                break;
+            case 2:
+                if (!func_ov020_02240bf4()) {
+                    return 1;
+                }
+                break;
+            case 3:
+                if (!func_ov020_022403c0()) {
+                    return 1;
+                }
+                break;
+            case 4:
+                if (!func_ov020_02240034()) {
+                    return 1;
+                }
+                break;
+            }
+            if (Ov020_GetSlot(summon->player, summon->slot)->card.id != 0) {
+                id = Ov020_GetSlot(summon->player, summon->slot)->card.id;
+                unkC = Ov020_GetSlot(summon->player, summon->slot)->faceUp;
+                /* The result of this call is not used. */
+                Ov020_GetSlot(summon->player, summon->slot);
+                event.player = summon->player;
+                event.slot = summon->slot;
+                event.position = summon->position;
+                event.faceUp = summon->faceUp;
+                event.copy = Ov020_GetSlot(summon->player, summon->slot)->card.player
+                    + Ov020_GetSlot(summon->player, summon->slot)->card.index * 2;
+                event.bit15 = 0;
+                if ((summon->unk4 & 1) && (summon->card == 0x1578 || summon->card == 0x166a)) {
+                    event.bit15 = 1;
+                }
+                switch (data_ov020_0227d460.unk12_6) {
+                case 1:
+                    if (summon->faceUp) {
+                        kind = 6;
+                    } else {
+                        kind = 9;
+                    }
+                    break;
+                case 2:
+                    if (Card_IsToon(id) && Card_IsSpecialSummonOnly(id)) {
+                        kind = 8;
+                    } else {
+                        kind = 7;
+                    }
+                    break;
+                default:
+                    kind = 8;
+                    break;
+                }
+                if (data_ov020_0227d460.unk4 & 0x20) {
+                    int player = Ov020_GetSlot(summon->player, summon->slot)->card.player;
+                    int slot;
+
+                    for (slot = 5; slot < 10; slot++) {
+                        if (Ov020_GetSlot(player, slot)->card.id == 0x1403) {
+                            if (gOv020_Chain.eventDepth != 0) {
+                                Ov020_QueueSetSlotCounter(player, slot, event.copy);
+                            } else {
+                                func_ov020_021de420((((u32)player << 31) & 0x80000000) |
+                                        ((kind << 25) & 0x7e000000) | 0x200000 |
+                                        (((u32)slot << 16) & 0x1f0000) |
+                                        (Ov020_GetSlot(player, slot)->card.id & 0xffff),
+                                    (u16)(Ov020_GetSlot(player, slot)->card.player +
+                                          Ov020_GetSlot(player, slot)->card.index * 2),
+                                    *(u32 *)&event);
+                            }
+                        }
+                    }
+                }
+                if (unkC != 0) {
+                    if (!Ov020_IsUnaffectedBySpell(summon->player, summon->slot, 0) &&
+                        Ov020_GetSlot(summon->player, summon->slot)->battlePosition == 0) {
+                        int i;
+
+                        for (i = 0; i < 2; i++) {
+                            int player = data_ov020_0227fc6c.turnPlayer ^ i;
+                            int slot;
+
+                            for (slot = 5; slot < 10; slot++) {
+                                if (Ov020_IsCardActiveAt(player, slot, 0x16d0)) {
+                                    func_ov020_021de420((((u32)player << 31) & 0x80000000) |
+                                            ((kind << 25) & 0x7e000000) | 0x200000 |
+                                            (((u32)slot << 16) & 0x1f0000) | 0x16d0,
+                                        (u16)(Ov020_GetSlot(player, slot)->card.player +
+                                              Ov020_GetSlot(player, slot)->card.index * 2),
+                                        *(u32 *)&event);
+                                }
+                            }
+                        }
+                    }
+                    if (kind == 6 || kind == 8) {
+                        int i;
+
+                        for (i = 0; i < 2; i++) {
+                            int player = data_ov020_0227fc6c.turnPlayer ^ i;
+
+                            if (Ov020_IsCardActiveAt(player, 10, 0x183f) &&
+                                (Card_HasSameName(summon->card, 0xfe4) ||
+                                 Card_HasSameName(summon->card, 0xfe5))) {
+                                func_ov020_021de420((((u32)player << 31) & 0x80000000) |
+                                        ((kind << 25) & 0x7e000000) |
+                                        (((player != summon->player) << 24) & 0x1000000) | 0x2a183f,
+                                    (u16)(Ov020_GetSlot(player, 10)->card.player +
+                                          Ov020_GetSlot(player, 10)->card.index * 2),
+                                    *(u32 *)&event);
+                            }
+                        }
+                    }
+                    if (func_ov020_021c292c(summon->player, summon->slot)) {
+                        switch (id) {
+                        case 0x1298:
+                        case 0x12bb:
+                        case 0x14b4:
+                        case 0x157b:
+                        case 0x1586:
+                        case 0x163f:
+                            func_ov020_021de420((((unsigned int)summon->player << 31) & 0x80000000) |
+                                    ((kind << 25) & 0x7e000000) | 0x200000 |
+                                    ((summon->slot << 16) & 0x1f0000) |
+                                    (summon->card & 0xffff),
+                                event.copy, *(u32 *)&event);
+                            break;
+                        }
+                    }
+                    if (~((Ov020_GetSlot(summon->player, summon->slot)->flags >> 1) & 1) &
+                        (Ov020_GetSlot(summon->player, summon->slot)->faceUp &
+                         ~((Ov020_GetSlot(summon->player, summon->slot)->flags >> 5) & 1))) {
+                        switch (id) {
+                        case 0x127d:
+                        case 0x127e:
+                        case 0x127f:
+                        case 0x12a5:
+                        case 0x1563:
+                        case 0x1564:
+                        case 0x1565:
+                        case 0x1566:
+                            Ov020_QueueSetSlotFlag(summon->player, summon->slot, 0x17, 1);
+                            break;
+                        }
+                    }
+                    if (kind != 7) {
+                        int slot;
+                        int i;
+
+                        for (i = 0; i < 2; i++) {
+                            int player =data_ov020_0227fc6c.turnPlayer ^ i;
+
+                            for (slot = 0; slot <= 4; slot++) {
+                                if (Ov020_IsCardActiveAt(player, slot, 0x1398)) {
+                                    func_ov020_021de420((((u32)player << 31) & 0x80000000) |
+                                            ((kind << 25) & 0x7e000000) | 0x200000 |
+                                            (((u32)slot << 16) & 0x1f0000) | 0x1398,
+                                        (u16)(Ov020_GetSlot(player, slot)->card.player +
+                                              Ov020_GetSlot(player, slot)->card.index * 2),
+                                        *(u32 *)&event);
+                                }
+                            }
+                        }
+                    }
+                    if (kind != 8) {
+                        int slot;
+
+                        for (slot = 0; slot <= 4; slot++) {
+                            if (Ov020_IsCardActiveAt(1 - summon->player, slot, 0x1387)) {
+                                func_ov020_021de420((((unsigned int)(1 - summon->player) << 31) & 0x80000000) |
+                                        ((kind << 25) & 0x7e000000) | 0x200000 |
+                                        (((u32)slot << 16) & 0x1f0000) | 0x1387,
+                                    (u16)(Ov020_GetSlot(1 - summon->player, slot)->card.player +
+                                          Ov020_GetSlot(1 - summon->player, slot)->card.index * 2),
+                                    *(u32 *)&event);
+                            }
+                        }
+                    }
+                }
+                func_ov020_0221ecfc((u16)kind, *(u32 *)&event);
+            }
+            if (data_ov020_0227d460.unk12_5 && summon->player == gOv020_DuelInfo.localPlayer) {
+                Ov020_SendShortLinkMessage(0x16, 0, 0, 0);
+            }
+        }
+        data_ov020_0227d460.unk12_4 = 0;
+    }
+    return data_ov020_0227d460.unk12_4;
+}

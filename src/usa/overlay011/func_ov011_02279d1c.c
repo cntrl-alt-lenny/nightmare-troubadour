@@ -1,0 +1,97 @@
+#include "../game/ov000_object.h"
+#include "../game/ov011_shared.h"
+#include "../game/ov000_shared.h"
+
+extern u32 Card_GetIcon(int id);
+extern int func_0202745c(int id);
+extern u32 Card_GetAttribute(int id);
+extern void func_ov000_021b95e0(Ov000Object *self, u32 value);
+
+void func_ov011_02279d1c(Ov011Row *row, u32 value) {
+    int id = row->unk1584;
+    int i;
+    int isSpecial = 0;
+    u32 icon;
+    int j;
+    int kind;
+
+    icon = Card_GetIcon(id);
+    kind = func_0202745c(id);
+    switch (Card_GetAttribute(id)) {
+    case 8:
+    case 9:
+        isSpecial = 1;
+        break;
+    }
+
+    if (value != 0) {
+        for (i = 0; i < 25; i++) {
+            if (i == 24 && kind == 3) {
+                continue;
+            }
+            if (isSpecial) {
+                switch (i) {
+                case 2:
+                case 3:
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                case 10:
+                case 11:
+                case 12:
+                case 13:
+                case 14:
+                case 15:
+                    break;
+                case 17:
+                    for (j = 0; j < row->unk1588_23; j++) {
+                        func_ov000_021b9608(&row->unk0[i + j], value);
+                    }
+                    i += 2;
+                    break;
+                case 4:
+                    if (icon == 0) {
+                        break;
+                    }
+                    /* fall through */
+                default:
+                    func_ov000_021b9608(&row->unk0[i], value);
+                    break;
+                }
+            } else {
+                switch (i) {
+                case 7:
+                    for (j = 0; j < row->unk1588_17; j++) {
+                        func_ov000_021b9608(&row->unk0[i + j], value);
+                    }
+                    i += 3;
+                    break;
+                case 12:
+                    for (j = 0; j < row->unk1588_20; j++) {
+                        func_ov000_021b9608(&row->unk0[i + j], value);
+                    }
+                    i += 3;
+                    break;
+                case 17:
+                    for (j = 0; j < row->unk1588_23; j++) {
+                        func_ov000_021b9608(&row->unk0[i + j], value);
+                    }
+                    i += 2;
+                    break;
+                default:
+                    func_ov000_021b9608(&row->unk0[i], value);
+                    break;
+                }
+            }
+            func_ov000_021b95e0(&row->unk0[i], value);
+        }
+    } else {
+        int k;
+
+        for (k = 0; k < 25; k++) {
+            func_ov000_021b9608(&row->unk0[k], value);
+            func_ov000_021b95e0(&row->unk0[k], value);
+        }
+    }
+}

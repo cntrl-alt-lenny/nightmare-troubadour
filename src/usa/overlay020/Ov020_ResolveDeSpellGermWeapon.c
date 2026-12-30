@@ -1,0 +1,37 @@
+#include "../game/ov020_piles.h"
+#include "../game/ov020_chain_state.h"
+#include "../game/ov020_duel.h"
+#include "../game/ov020_request_values.h"
+
+extern int Ov020_CountListableCards(int player, int card, int filter);
+extern void Ov020_RequestCardListChoice(int player, int effectId, int value);
+extern void Ov020_RequestShowOtherDeck(int player);
+extern void Ov020_QueueDeckShuffle(int player);
+
+int Ov020_ResolveDeSpellGermWeapon(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
+    int amount = effect->targets[2];
+    int i;
+
+    switch (gOv020_Chain.resolveResult) {
+    case 0x80:
+        gOv020_Chain.resolveValue =
+                Ov020_CountListableCards(1 - effect->player, effect->id, 0) < amount;
+        Ov020_RequestCardListChoice(1 - effect->player, effect->id, amount);
+        return 0x7f;
+    case 0x7f:
+        for (i = 0; i < data_ov020_0228066c.replyValues[0]; i++) {
+            func_ov020_021d9cb0(1 - effect->player,
+                    Ov020_GetCopyCardId(gOv020_Duel.replyValues[i + 1]), 0, 1);
+        }
+        return 0x7e;
+    case 0x7e:
+        if (gOv020_Chain.resolveValue != 0) {
+            Ov020_RequestShowOtherDeck(effect->player);
+        }
+        return 0x7d;
+    case 0x7d:
+        Ov020_QueueDeckShuffle(1 - effect->player);
+        return 0;
+    }
+    return 0;
+}

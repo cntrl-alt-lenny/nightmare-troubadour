@@ -1,0 +1,55 @@
+#include "../game/ov020_duel.h"
+#include "../game/ov020_player.h"
+
+typedef struct {
+    int unk0;
+    int unk4;
+} Unk_021c61e8_b;
+
+extern u32 Card_GetLevel(int id);
+extern Ov020Node *Ov020_FindSlotNodeWhere(
+        int player, int slot, int (*test)(Ov020Node *, void *), void *context);
+extern int func_ov020_021c412c(Ov020Node *a, void *record);
+extern int Ov020_CardHasAttribute(int id, int attribute);
+extern int func_ov020_021c0cdc(int cardId);
+extern int func_ov020_021ba308(int player, int slot, int effectId);
+
+int func_ov020_021c3fbc(int player, int copy) {
+    Unk_021c61e8_b context;
+    int count;
+    int level;
+    int i;
+    int id = Ov020_GetCopyCardId(copy);
+    int baseLevel = Card_GetLevel(id);
+
+    if (baseLevel == 0) {
+        return 0;
+    }
+    context.unk0 = copy;
+    context.unk4 = baseLevel;
+    Ov020_FindSlotNodeWhere(0, 0xb, func_ov020_021c412c, &context);
+    level = context.unk4;
+    if (Ov020_CardHasAttribute(id, 3) != 0) {
+        for (i = 0; i < 2; i++) {
+            if (Ov020_GetSlot(i, 0xa)->card.id == 0x150b &&
+                (Ov020_GetSlot(i, 0xa)->faceUp &
+                 ~((Ov020_GetSlot(i, 0xa)->flags >> 5) & 1) &
+                 ~((Ov020_GetSlot(i, 0xa)->flags >> 1) & 1)) != 0) {
+                if (func_ov020_021c0cdc(Ov020_GetSlot(i, 0xa)->card.id) != 0) {
+                    level--;
+                    if (level < 1) {
+                        level = 1;
+                    }
+                }
+            }
+        }
+    }
+    count = func_ov020_021ba308(player, 0xb, 0x15c7);
+    if (count != 0) {
+        level -= count * 2;
+        if (level < 1) {
+            level = 1;
+        }
+    }
+    return level;
+}

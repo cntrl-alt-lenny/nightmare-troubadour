@@ -1,0 +1,48 @@
+#include <nitro/g2.h>
+#include <nitro/mi.h>
+#include "../game/ov003_shared.h"
+
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+extern const char data_ov003_021b7a28[];
+extern void Text_InitArea(TextState *text, int width, int height);
+extern void Text_Draw(TextState *text, const char *string, char *tiles, int x, int y, int size);
+extern int Text_IsFinished(TextState *text);
+extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
+extern int Card_IsMonster(int id);
+extern u32 Card_GetType(int id);
+extern u32 Card_GetKind(int id);
+extern char *Card_GetTypeName(int type);
+extern char *Card_GetKindName(int kind);
+extern char *DialogText_Get(int index);
+extern char *func_020278fc(int id);
+extern int sprintf(char *dst, const char *fmt, ...);
+
+int func_ov003_021b54d0(Ov003_021bb224 *self, int next) {
+    char *tiles = (char *)G2_GetBG3CharPtr() + 0x19e0;
+    char *rest;
+
+    MI_CpuClearFast(tiles, 0x2ac0);
+    if (next && (rest = self->unkA0.rest, *rest != 0)) {
+        Text_InitArea(&self->unkA0, 0x13, 0x12);
+        Text_Draw(&self->unkA0, rest, tiles, 2, 0, 12);
+    } else {
+        Text_InitArea(&self->unkA0, 0x13, 0x12);
+        if (Card_IsMonster(self->unk80)) {
+            char line[0x44];
+            int type = Card_GetType(self->unk80);
+            int kind = Card_GetKind(self->unk80);
+            char *open = DialogText_Get(0x20d);
+            char *typeName = Card_GetTypeName(type);
+            char *kindName = Card_GetKindName(kind);
+
+            sprintf(line, data_ov003_021b7a28, open, typeName, kindName, DialogText_Get(0x20e));
+            Text_Draw(&self->unkA0, line, tiles, 2, 0, 12);
+        }
+        Text_Draw(&self->unkA0, func_020278fc(self->unk80), tiles, 2, self->unkA0.y, 12);
+        self->unk90 = Text_IsFinished(&self->unkA0) == 0;
+    }
+    Text_WriteMap(&self->unkA0, G2_GetBG3ScrPtr() + 0x6c, 0xcf, 2);
+    return 1;
+}

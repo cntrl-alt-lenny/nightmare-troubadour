@@ -3,3 +3,95 @@
     .ctor       start:0x02279c64 end:0x02279c64 kind:rodata align:4
     .data       start:0x02279c80 end:0x0227a020 kind:data align:32
     .bss        start:0x0227a020 end:0x02285ee0 kind:bss align:32
+
+src/usa/overlay001/func_ov001_022752e0.c:
+    complete
+    .text start:0x022752e0 end:0x0227534c
+
+src/usa/overlay001/func_ov001_0227534c.c:
+    complete
+    .text start:0x0227534c end:0x022755f8
+
+src/usa/overlay001/func_ov001_022767a4.c:
+    complete
+    .text start:0x022767a4 end:0x022768fc
+
+src/usa/overlay001/func_ov001_02276df0.c:
+    complete
+    .text start:0x02276df0 end:0x02276fe4
+
+src/usa/overlay001/func_ov001_02276fe4.c:
+    complete
+    .text start:0x02276fe4 end:0x0227711c
+
+src/usa/overlay001/func_ov001_02277338.c:
+    complete
+    .text start:0x02277338 end:0x02277498
+
+src/usa/overlay001/func_ov001_02277498.c:
+    complete
+    .text start:0x02277498 end:0x022775c0
+
+src/usa/overlay001/func_ov001_022777d0.c:
+    complete
+    .text start:0x022777d0 end:0x022778c0
+
+src/usa/overlay001/func_ov001_022778c0.c:
+    complete
+    .text start:0x022778c0 end:0x02277ab4
+
+src/usa/overlay001/func_ov001_02277ab4.c:
+    complete
+    .text start:0x02277ab4 end:0x02277cb8
+
+src/usa/overlay001/func_ov001_022782b0.c:
+    complete
+    .text start:0x022782b0 end:0x022782f4
+
+src/usa/overlay001/func_ov001_022782f4.c:
+    complete
+    .text start:0x022782f4 end:0x02278334
+
+src/usa/overlay001/func_ov001_02278334.c:
+    complete
+    .text start:0x02278334 end:0x02278614
+
+src/usa/overlay001/func_ov001_02278614.c:
+    complete
+    .text start:0x02278614 end:0x022786a8
+
+src/usa/overlay001/func_ov001_02278874.c:
+    complete
+    .text start:0x02278874 end:0x02278980
+
+src/usa/overlay001/func_ov001_02278980.c:
+    complete
+    .text start:0x02278980 end:0x022789c0
+
+src/usa/overlay001/func_ov001_02278a9c.c:
+    complete
+    .text start:0x02278a9c end:0x02278f7c
+
+src/usa/overlay001/func_ov001_02279458.c:
+    complete
+    .text start:0x02279458 end:0x022794f0
+
+src/usa/overlay001/func_ov001_022794f0.c:
+    complete
+    .text start:0x022794f0 end:0x02279638
+
+src/usa/overlay001/func_ov001_02279638.c:
+    complete
+    .text start:0x02279638 end:0x02279654
+
+src/usa/overlay001/func_ov001_02279654.c:
+    complete
+    .text start:0x02279654 end:0x022797ac
+
+src/usa/overlay001/func_ov001_022797ac.c:
+    complete
+    .text start:0x022797ac end:0x02279854
+
+src/usa/overlay001/func_ov001_02279854.c:
+    complete
+    .text start:0x02279854 end:0x022799c4

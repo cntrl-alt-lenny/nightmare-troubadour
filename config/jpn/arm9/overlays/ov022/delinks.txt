@@ -2,3 +2,255 @@
     .ctor       start:0x0227c7e4 end:0x0227c7e4 kind:rodata align:4
     .data       start:0x0227c800 end:0x0227cb80 kind:data align:32
     .bss        start:0x0227cb80 end:0x0227f840 kind:bss align:32
+
+src/jpn/overlay022/func_ov022_02273100.c:
+    complete
+    .text start:0x02273100 end:0x02273160
+
+src/jpn/overlay022/func_ov022_02273464.c:
+    complete
+    .text start:0x02273464 end:0x02273494
+
+src/jpn/overlay022/func_ov022_02273494.c:
+    complete
+    .text start:0x02273494 end:0x022736f4
+
+src/jpn/overlay022/func_ov022_02273afc.c:
+    complete
+    .text start:0x02273afc end:0x02273e14
+
+src/jpn/overlay022/func_ov022_02273e14.c:
+    complete
+    .text start:0x02273e14 end:0x02273f54
+
+src/jpn/overlay022/func_ov022_02273f54.c:
+    complete
+    .text start:0x02273f54 end:0x0227402c
+
+src/jpn/overlay022/func_ov022_0227402c.c:
+    complete
+    .text start:0x0227402c end:0x02274138
+
+src/jpn/overlay022/func_ov022_02274138.c:
+    complete
+    .text start:0x02274138 end:0x02274188
+
+src/jpn/overlay022/func_ov022_02274188.c:
+    complete
+    .text start:0x02274188 end:0x022741fc
+
+src/jpn/overlay022/func_ov022_022741fc.c:
+    complete
+    .text start:0x022741fc end:0x02274288
+
+src/jpn/overlay022/func_ov022_02274288.c:
+    complete
+    .text start:0x02274288 end:0x0227436c
+
+src/jpn/overlay022/func_ov022_0227436c.c:
+    complete
+    .text start:0x0227436c end:0x022743a8
+
+src/jpn/overlay022/func_ov022_022743a8.c:
+    complete
+    .text start:0x022743a8 end:0x02274440
+
+src/jpn/overlay022/func_ov022_02274440.c:
+    complete
+    .text start:0x02274440 end:0x022744cc
+
+src/jpn/overlay022/func_ov022_022744cc.c:
+    complete
+    .text start:0x022744cc end:0x022747f4
+
+src/jpn/overlay022/func_ov022_022747f4.c:
+    complete
+    .text start:0x022747f4 end:0x02274970
+
+src/jpn/overlay022/func_ov022_02274970.c:
+    complete
+    .text start:0x02274970 end:0x02274978
+
+src/jpn/overlay022/func_ov022_02274978.c:
+    complete
+    .text start:0x02274978 end:0x02274bc0
+
+src/jpn/overlay022/func_ov022_02274bc0.c:
+    complete
+    .text start:0x02274bc0 end:0x02274c64
+
+src/jpn/overlay022/func_ov022_02274c64.c:
+    complete
+    .text start:0x02274c64 end:0x02274e80
+
+src/jpn/overlay022/func_ov022_02275238.c:
+    complete
+    .text start:0x02275238 end:0x0227578c
+
+src/jpn/overlay022/func_ov022_0227578c.c:
+    complete
+    .text start:0x0227578c end:0x02275bcc
+
+src/jpn/overlay022/func_ov022_02275e0c.c:
+    complete
+    .text start:0x02275e0c end:0x02275e98
+
+src/jpn/overlay022/func_ov022_02275e98.c:
+    complete
+    .text start:0x02275e98 end:0x02275fd8
+
+src/jpn/overlay022/func_ov022_02275fd8.c:
+    complete
+    .text start:0x02275fd8 end:0x02276140
+
+src/jpn/overlay022/func_ov022_02276224.c:
+    complete
+    .text start:0x02276224 end:0x022762d0
+
+src/jpn/overlay022/func_ov022_0227633c.c:
+    complete
+    .text start:0x0227633c end:0x022763f8
+
+src/jpn/overlay022/func_ov022_022763f8.c:
+    complete
+    .text start:0x022763f8 end:0x022764d4
+
+src/jpn/overlay022/func_ov022_022764d4.c:
+    complete
+    .text start:0x022764d4 end:0x022765fc
+
+src/jpn/overlay022/func_ov022_022765fc.c:
+    complete
+    .text start:0x022765fc end:0x022766c0
+
+src/jpn/overlay022/func_ov022_02277700.c:
+    complete
+    .text start:0x02277700 end:0x022779ac
+
+src/jpn/overlay022/func_ov022_022779ac.c:
+    complete
+    .text start:0x022779ac end:0x02277a2c
+
+src/jpn/overlay022/func_ov022_02277b84.c:
+    complete
+    .text start:0x02277b84 end:0x02277bf0
+
+src/jpn/overlay022/func_ov022_02277bf0.c:
+    complete
+    .text start:0x02277bf0 end:0x02277c70
+
+src/jpn/overlay022/func_ov022_02277c70.c:
+    complete
+    .text start:0x02277c70 end:0x02277c9c
+
+src/jpn/overlay022/func_ov022_022782cc.c:
+    complete
+    .text start:0x022782cc end:0x022783e4
+
+src/jpn/overlay022/func_ov022_02278abc.c:
+    complete
+    .text start:0x02278abc end:0x02278c30
+
+src/jpn/overlay022/func_ov022_02278c30.c:
+    complete
+    .text start:0x02278c30 end:0x02279008
+
+src/jpn/overlay022/func_ov022_02279008.c:
+    complete
+    .text start:0x02279008 end:0x0227906c
+
+src/jpn/overlay022/func_ov022_0227906c.c:
+    complete
+    .text start:0x0227906c end:0x02279588
+
+src/jpn/overlay022/func_ov022_02279588.c:
+    complete
+    .text start:0x02279588 end:0x02279668
+
+src/jpn/overlay022/func_ov022_02279668.c:
+    complete
+    .text start:0x02279668 end:0x022797cc
+
+src/jpn/overlay022/func_ov022_022797cc.c:
+    complete
+    .text start:0x022797cc end:0x02279868
+
+src/jpn/overlay022/func_ov022_02279868.c:
+    complete
+    .text start:0x02279868 end:0x022798cc
+
+src/jpn/overlay022/func_ov022_022798cc.c:
+    complete
+    .text start:0x022798cc end:0x02279928
+
+src/jpn/overlay022/func_ov022_02279928.c:
+    complete
+    .text start:0x02279928 end:0x022799d0
+
+src/jpn/overlay022/func_ov022_022799d0.c:
+    complete
+    .text start:0x022799d0 end:0x022799f4
+
+src/jpn/overlay022/func_ov022_022799f4.c:
+    complete
+    .text start:0x022799f4 end:0x02279a54
+
+src/jpn/overlay022/func_ov022_02279a54.c:
+    complete
+    .text start:0x02279a54 end:0x02279b98
+
+src/jpn/overlay022/func_ov022_0227a4c4.c:
+    complete
+    .text start:0x0227a4c4 end:0x0227a678
+
+src/jpn/overlay022/func_ov022_0227a840.c:
+    complete
+    .text start:0x0227a840 end:0x0227a874
+
+src/jpn/overlay022/func_ov022_0227b4bc.c:
+    complete
+    .text start:0x0227b4bc end:0x0227b510
+
+src/jpn/overlay022/func_ov022_0227b510.c:
+    complete
+    .text start:0x0227b510 end:0x0227b568
+
+src/jpn/overlay022/func_ov022_0227b568.c:
+    complete
+    .text start:0x0227b568 end:0x0227b5b8
+
+src/jpn/overlay022/func_ov022_0227b5b8.c:
+    complete
+    .text start:0x0227b5b8 end:0x0227b618
+
+src/jpn/overlay022/func_ov022_0227b670.c:
+    complete
+    .text start:0x0227b670 end:0x0227b79c
+
+src/jpn/overlay022/func_ov022_0227b79c.c:
+    complete
+    .text start:0x0227b79c end:0x0227b948
+
+src/jpn/overlay022/func_ov022_0227bfd4.c:
+    complete
+    .text start:0x0227bfd4 end:0x0227c090
+
+src/jpn/overlay022/func_ov022_0227c090.c:
+    complete
+    .text start:0x0227c090 end:0x0227c254
+
+src/jpn/overlay022/func_ov022_0227c254.c:
+    complete
+    .text start:0x0227c254 end:0x0227c29c
+
+src/jpn/overlay022/func_ov022_0227c29c.c:
+    complete
+    .text start:0x0227c29c end:0x0227c334
+
+src/jpn/overlay022/func_ov022_0227c334.c:
+    complete
+    .text start:0x0227c334 end:0x0227c674
+
+src/jpn/overlay022/Ov022_LoadTradeCard.c:
+    complete
+    .text start:0x0227c674 end:0x0227c6f0

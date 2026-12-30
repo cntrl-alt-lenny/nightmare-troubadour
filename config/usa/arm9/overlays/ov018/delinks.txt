@@ -3,3 +3,43 @@
     .ctor       start:0x02277074 end:0x02277074 kind:rodata align:4
     .data       start:0x02277080 end:0x022772a0 kind:data align:32
     .bss        start:0x022772a0 end:0x02277580 kind:bss align:32
+
+src/usa/overlay018/func_ov018_022752e0.c:
+    complete
+    .text start:0x022752e0 end:0x02275340
+
+src/usa/overlay018/func_ov018_02275340.c:
+    complete
+    .text start:0x02275340 end:0x022753cc
+
+src/usa/overlay018/func_ov018_02275a40.c:
+    complete
+    .text start:0x02275a40 end:0x02275b64
+
+src/usa/overlay018/func_ov018_02275b64.c:
+    complete
+    .text start:0x02275b64 end:0x02276044
+
+src/usa/overlay018/func_ov018_02276044.c:
+    complete
+    .text start:0x02276044 end:0x022761b0
+
+src/usa/overlay018/func_ov018_02276b5c.c:
+    complete
+    .text start:0x02276b5c end:0x02276e28
+
+src/usa/overlay018/func_ov018_02276e28.c:
+    complete
+    .text start:0x02276e28 end:0x02276ea4
+
+src/usa/overlay018/func_ov018_02276ea4.c:
+    complete
+    .text start:0x02276ea4 end:0x02276ee8
+
+src/usa/overlay018/func_ov018_02276ee8.c:
+    complete
+    .text start:0x02276ee8 end:0x02276f90
+
+src/usa/overlay018/func_ov018_02277050.c:
+    complete
+    .text start:0x02277050 end:0x02277060

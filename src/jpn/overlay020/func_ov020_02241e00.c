@@ -1,0 +1,110 @@
+#include "../game/ov020_events.h"
+#include "../game/ov020_chain_state.h"
+#include "../game/ov020_player.h"
+#include "../game/ov020_request_values.h"
+#include "../game/ov020_shared.h"
+#include "../game/ov020_turn_view.h"
+
+typedef struct {
+    u32 copy : 8;
+    u32 player : 1;
+    u32 slot : 4;
+    u32 position : 1;
+    u32 faceUp : 1;
+    u32 unk15 : 1;
+    u32 unk16 : 16;
+} SummonMessage;
+
+extern u16 data_ov020_0227a164[];
+extern int Ov020_CanPlayHandOrSetCard(Ov020Effect *effect, Ov020Effect *other);
+extern void Ov020_RequestCardPrompt(int player, int id);
+extern void func_ov020_021d3b8c(int player, int slot);
+extern int func_ov020_021db9b4(void);
+
+int func_ov020_02241e00(int event) {
+    SummonMessage message;
+
+    message.player = data_ov020_0227d1c0.player;
+    message.slot = data_ov020_0227d1c0.slot;
+    message.copy = Ov020_GetSlot(message.player, message.slot)->card.player +
+            Ov020_GetSlot(message.player, message.slot)->card.index * 2;
+    message.faceUp = Ov020_GetSlot(message.player, message.slot)->faceUp;
+    message.position = Ov020_GetSlot(message.player, message.slot)->battlePosition;
+    message.unk15 = 0;
+
+    switch (data_ov020_0227d1c0.phase) {
+    case 3:
+        if (data_ov020_0227dff4.count > 1) {
+            data_ov020_0227d1c0.phase = 8;
+            return 0;
+        }
+        if (Ov020_GetSlot(message.player, message.slot)->card.id == 0) {
+            return 1;
+        }
+        data_ov020_022803cc.replyValues[0] = 0;
+        gOv020_Chain.eventCount = 0;
+        data_ov020_0227d1c0.unk15 = data_ov020_0227f9cc.turnPlayer;
+        data_ov020_0227d1c0.unk16 = 0;
+        data_ov020_0227d1c0.phase++;
+    case 4:
+        for (; data_ov020_0227d1c0.unk16 < 2u; data_ov020_0227d1c0.unk16++) {
+            int id = data_ov020_0227a164[data_ov020_0227d1c0.unk16];
+            int player = data_ov020_0227d1c0.unk15;
+            int slot;
+
+            for (slot = 5; slot < 10; slot++) {
+                if (id == Ov020_GetSlot(player, slot)->card.id) {
+                    Ov020Effect effect = {0};
+
+                    effect.id = (u16)id;
+                    effect.player = (u16)player;
+                    effect.slot = (u16)slot;
+                    effect.event = (u16)event;
+                    effect.copy = (u16)(Ov020_GetSlot(player, effect.slot)->card.player +
+                            Ov020_GetSlot(player, effect.slot)->card.index * 2);
+                    effect.value = *(u32 *)&message;
+                    if (Ov020_CanPlayHandOrSetCard(&effect, 0)) {
+                        Ov020_RequestCardPrompt(player, id);
+                        data_ov020_0227d1c0.unk17 = slot;
+                        data_ov020_0227d1c0.phase++;
+                        return 0;
+                    }
+                }
+            }
+        }
+        data_ov020_0227d1c0.unk15 = 1 - data_ov020_0227d1c0.unk15;
+        data_ov020_0227d1c0.unk16 = 0;
+        if (data_ov020_0227d1c0.unk15 == data_ov020_0227f9cc.turnPlayer) {
+            data_ov020_0227d1c0.phase = 8;
+        }
+        return 0;
+    case 5:
+        if (data_ov020_022803cc.replyValues[0] != 0) {
+            data_ov020_0227d1c0.phase++;
+            return 0;
+        }
+        data_ov020_0227d1c0.unk16++;
+        data_ov020_0227d1c0.phase--;
+        return 0;
+    case 6: {
+        int player = data_ov020_0227d1c0.unk15;
+        int slot = data_ov020_0227d1c0.unk17;
+
+        func_ov020_021d3b8c(player, slot);
+        func_ov020_021de258((((u32)player << 31) & 0x80000000) | (((u32)event << 25) & 0x7e000000) |
+                        (((u32)slot << 16) & 0x1f0000) |
+                        (Ov020_GetSlot(player, slot)->card.id & 0xffff),
+                (u16)(Ov020_GetSlot(player, slot)->card.player +
+                        Ov020_GetSlot(player, slot)->card.index * 2),
+                *(u32 *)&message);
+        data_ov020_0227d1c0.phase++;
+        return 0;
+    }
+    case 7:
+        if (func_ov020_021db9b4() == 0) {
+            data_ov020_0227d1c0.phase = 8;
+        }
+        return 0;
+    }
+    return 1;
+}

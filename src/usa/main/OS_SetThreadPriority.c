@@ -1,0 +1,38 @@
+#include "../game/thread_state.h"
+#include "../game/thread_ops.h"
+#include <nitro/os_irq.h>
+
+extern void OSi_RescheduleThread(void);
+
+/* The list is sorted by priority, so a thread whose priority changes is taken out and put in again.
+ * Returns 0 when it is not in the list or is the idle thread, else 1. */
+int OS_SetThreadPriority(void *object, u32 priority) {
+    OSThread *thread = object;
+    OSThread *cur = gOsThreadInfo.list;
+    OSThread *prev = NULL;
+    int irq = OS_DisableIrq();
+
+    while (cur != NULL && cur != thread) {
+        prev = cur;
+        cur = cur->nextInList;
+    }
+
+    if (cur == NULL || cur == &gOsIdleThread) {
+        OS_RestoreIrq(irq);
+        return 0;
+    }
+
+    if (cur->priority != priority) {
+        if (prev == NULL) {
+            gOsThreadInfo.list = thread->nextInList;
+        } else {
+            prev->nextInList = thread->nextInList;
+        }
+        thread->priority = priority;
+        OSi_InsertThreadToList(thread);
+        OSi_RescheduleThread();
+    }
+
+    OS_RestoreIrq(irq);
+    return 1;
+}

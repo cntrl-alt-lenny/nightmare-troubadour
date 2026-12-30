@@ -1,0 +1,138 @@
+#include "../game/ov020_effect_steps.h"
+#include "../game/ov020_events.h"
+#include "../game/ov020_slot_effects.h"
+#include "../game/ov020_duel.h"
+#include "../game/ov020_player_fields.h"
+#include "../game/ov020_turn_view.h"
+
+#include "../game/ov020_effect.h"
+
+extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
+extern int Ov020_CountActiveMonstersOfIncludingBattle(int player, int cardId);
+extern void Ov020_QueueShowActiveCardEffects(int player, u16 cardId);
+extern void Ov020_BeginEventGroup(void);
+extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+extern void func_ov020_0221ea74(int event, u32 details);
+extern void func_ov020_021db884(int player, u16 cardId);
+extern void Ov020_QueueShowHandCard(int player, int copy);
+extern int Card_IsMonster(int id);
+extern int Card_GetAttack(int id);
+extern u32 Card_GetType(int id);
+extern void func_ov020_021d3020(int player, int handIndex, Ov020CardWord *record, int opposing);
+extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
+extern void Ov020_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
+extern void func_ov020_02227860(int player);
+extern void Ov020_EndEventGroup(void);
+extern int Ov020_IsCardActiveAt(int player, int slot, int id);
+extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
+
+int func_ov020_021da26c(int player, int count, int effect) {
+    int i, j;
+    int handIndex = gOv020_HandCounts[player & 1].value;
+    int high = Ov020_SlotHasEffect(player, 11, 0x123b);
+    int low = Ov020_SlotHasEffect(player, 11, 0x188c);
+    int show = Ov020_SlotHasEffect(player, 11, 0x18d5);
+    int discard = effect == 0x1209;
+    int discarded;
+    int reveal = show | (low | (discard | high));
+    discarded = 0;
+
+    if (count <= 0) {
+        return 0;
+    }
+    if (data_ov020_0227f9cc.phase && Ov020_CountActiveMonstersOfIncludingBattle(1 - player, 0x178b)) {
+        Ov020_QueueShowActiveCardEffects(1 - player, 0x178b);
+        return 0;
+    }
+    Ov020_BeginEventGroup();
+    for (i = 0; i < count; i++) {
+        Ov020CardWord *card = &gOv020_Duel.players[player & 1].deck[i];
+        Ov020EventDetail event;
+
+        Ov020_QueueCommand((u16)((player ? 0x8000 : 0) | 0x53), 1, 1, 0);
+        event.draw.player = player;
+        event.draw.hasReason = effect != 0;
+        event.draw.copy = card->player + (card->index << 1);
+        func_ov020_0221ea74(0x19, event.raw);
+        if (reveal) {
+            int id = card->id;
+            func_ov020_021db884(player, (u16)id);
+            Ov020_QueueShowHandCard(player, card->player + (card->index << 1));
+            if (high && Card_IsMonster(id) && Card_GetAttack(id) >= 1500) {
+                Ov020_QueueAddPlayerEffect(player, 0x123b, 2, (u16)(card->player + (card->index << 1)));
+            }
+            if (low && Card_IsMonster(id) && Card_GetAttack(id) <= 1500) {
+                Ov020_QueueAddPlayerEffect(player, 0x188c, 2, (u16)(card->player + (card->index << 1)));
+            }
+            if (discard && Card_GetType(id) == 0x16) {
+                func_ov020_021d3020(player, handIndex, card, 1);
+                discarded = 1;
+                continue;
+            }
+        }
+        switch (card->id) {
+        case 0x12a1:
+            if (Ov020_SlotHasEffectValue(player, 11, 0x12a1, card->player + (card->index << 1)) &&
+                !func_ov020_021de258((((u32)player << 31) & 0x80000000) | 0x32500000 | (card->id & 0xffff),
+                                     (u16)(card->player + (card->index << 1)), event.raw)) {
+                Ov020_QueueUpdateEffectNodeToClear(player, 11, 0x12a1, card->player + (card->index << 1));
+            }
+            break;
+        case 0x17cc:
+            if (effect) {
+                func_ov020_021de258((((u32)player << 31) & 0x80000000) | 0x32500000 | (card->id & 0xffff),
+                                    (u16)(card->player + (card->index << 1)), event.raw);
+            }
+            break;
+        }
+        handIndex++;
+    }
+    func_ov020_02227860(player);
+    Ov020_EndEventGroup();
+    if (discarded) {
+        Ov020_BeginEventGroup();
+        Ov020_EndEventGroup();
+    }
+    for (i = 5; i < 10; i++) {
+        if (Ov020_IsCardActiveAt(1 - player, i, 0x1353)) {
+            Ov020EventDetail event;
+            event.draw.player = player;
+            event.draw.hasReason = 1;
+            event.draw.copy = 0;
+            func_ov020_021de258((((u32)(1 - player) << 31) & 0x80000000) | 0x32200000 |
+                                (((u32)i << 16) & 0x1f0000) | (Ov020_GetSlot(1 - player, i)->card.id & 0xffff),
+                                (u16)(Ov020_GetSlot(1 - player, i)->card.player +
+                                      (Ov020_GetSlot(1 - player, i)->card.index << 1)), event.raw);
+        }
+    }
+    if (effect) {
+        for (i = 0; i < 2; i++) {
+            for (j = 5; j < 10; j++) {
+                if (Ov020_GetSlot(i, j)->card.id == 0x1802 && Ov020_GetSlot(i, j)->faceUp) {
+                    Ov020_QueueAddSlotEffect(i, j, 0x1802, 1, (u16)(player + (count << 1)));
+                }
+            }
+        }
+    }
+    if (!data_ov020_0227f9cc.phase && data_ov020_0227f9cc.turnPlayer == player) {
+        for (i = 5; i < 10; i++) {
+            if (Ov020_IsCardActiveAt(player, i, 0x16cd) && !((Ov020_GetSlot(player, i)->flags >> 4) & 1)) {
+                if (func_ov020_021de258((((u32)player << 31) & 0x80000000) | 0x200000 |
+                                        (((u32)i << 16) & 0x1f0000) | 0x16cd,
+                                        (u16)(Ov020_GetSlot(player, i)->card.player +
+                                              (Ov020_GetSlot(player, i)->card.index << 1)), 0)) {
+                    Ov020_QueueSetSlotFlag(player, i, 4, 1);
+                }
+            }
+        }
+    }
+    for (i = 0; i <= 4; i++) {
+        if (Ov020_IsCardActiveAt(1 - player, i, 0x1817)) {
+            func_ov020_021de258((((u32)(1 - player) << 31) & 0x80000000) | 0x32200000 |
+                                (((u32)i << 16) & 0x1f0000) | 0x1817,
+                                (u16)(Ov020_GetSlot(1 - player, i)->card.player +
+                                      (Ov020_GetSlot(1 - player, i)->card.index << 1)), 0);
+        }
+    }
+    return 1;
+}

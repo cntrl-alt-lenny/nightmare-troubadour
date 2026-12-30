@@ -84,7 +84,7 @@ func_ov022_0227c090 kind:function(arm,size=0x1c4) addr:0x0227c090
 func_ov022_0227c254 kind:function(arm,size=0x48) addr:0x0227c254
 func_ov022_0227c29c kind:function(arm,size=0x98) addr:0x0227c29c
 func_ov022_0227c334 kind:function(arm,size=0x340) addr:0x0227c334
-func_ov022_0227c674 kind:function(arm,size=0x7c) addr:0x0227c674
+Ov022_LoadTradeCard kind:function(arm,size=0x7c) addr:0x0227c674
 func_ov022_0227c6f0 kind:function(arm,size=0xf4) addr:0x0227c6f0
 data_ov022_0227c800 kind:data(any) addr:0x0227c800
 data_ov022_0227c804 kind:data(any) addr:0x0227c804

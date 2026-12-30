@@ -1,0 +1,174 @@
+#include "../game/ov020_chain_state.h"
+#include "../game/ov020_player_fields.h"
+#include "../game/ov020_player_types.h"
+#include "../game/ov020_turn_view.h"
+
+extern int Ov020_CountTributableMonstersExcept(int tributingPlayer, int exceptPosition);
+extern int Ov020_TargetsOneMonsterSlot(Ov020Effect *effect);
+extern int Ov020_CountActiveCards(int id);
+extern int func_ov020_021f17cc(int player, int remaining, int excluded, int check, int kind);
+extern int Ov020_FindFreeSpellZone(int player);
+extern int Ov020_CanSpecialSummon(int player);
+extern int Ov020_CountFreeMonsterZones(int player);
+extern int Ov020_CountInGraveByExactId(int side, u32 id);
+extern int func_ov020_021c250c(int player, int cardId);
+extern int func_ov020_021eaff4(int id, int index);
+extern void func_ov020_021b685c(int text, int first, int second, int third, int fourth, u32 flags);
+extern void Ov020_RequestCardPromptWithValue(int player, int effectId, int value);
+extern void Ov020_RequestTributeChoice(int player, u16 excludedLocation, int options);
+extern int Ov020_StartPayLifePoints(Ov020Effect *effect, Ov020Effect *unusedPrevious);
+extern int Ov020_StartMarkOncePerTurn(Ov020Effect *effect, Ov020Effect *unusedPrevious);
+extern void Ov020_RequestSendHandAsCost(int player, int count, int monstersOnly, int spellsOnly);
+
+int Ov020_StartChooseEffectAndPayCost(Ov020Effect *effect, Ov020Effect *previous) {
+    int text = 0x103;
+    u32 flags = 0;
+
+    switch (gOv020_Chain.startState) {
+    case 0:
+        switch (effect->id) {
+        case 0x1298:
+            flags = 1;
+            effect->targets[2] = 2;
+            if (Ov020_CountFittingSlots(effect) != 0) {
+                flags |= 2;
+            }
+            break;
+        case 0x14e0:
+            flags = 1;
+            if (Ov020_CountFittingSlots(effect) != 0) {
+                flags |= 2;
+            }
+            break;
+        case 0x1581:
+            effect->targets[2] = 2;
+            flags = 1;
+            if (Ov020_CountFittingSlots(effect) != 0 &&
+                Ov020_CountTributableMonstersExcept(effect->player, -1) != 0) {
+                flags |= 2;
+            }
+            break;
+        case 0x1599:
+            text = 0x117;
+            if (gOv020_Duel_DeckCount[effect->player & 1].value != 0) {
+                flags |= 1;
+            }
+            if (gOv020_Duel_DeckCount[(1 - effect->player) & 1].value != 0) {
+                flags |= 2;
+            }
+            break;
+        case 0x15e7:
+            flags = 3;
+            break;
+        case 0x15f1:
+            if (Ov020_TargetsOneMonsterSlot(previous) != 0) {
+                flags |= 1;
+            }
+            if (Ov020_CountActiveCards(0x1332) == 0 &&
+                func_ov020_021f17cc(effect->player, 1, effect->copy, 0, 1) != 0) {
+                flags |= 2;
+            }
+            break;
+        case 0x15f7:
+            effect->targets[2] = 1;
+            if (Ov020_FindFreeSpellZone(effect->player) >= 0 && Ov020_CountFittingSlots(effect) != 0) {
+                flags |= 1;
+            }
+            effect->targets[2] = 2;
+            if (Ov020_CanSpecialSummon(effect->player) != 0 &&
+                Ov020_CountFreeMonsterZones(effect->player) != 0 &&
+                Ov020_CountFittingSlots(effect) != 0) {
+                flags |= 2;
+            }
+            break;
+        case 0x1679:
+            if (Ov020_CountInGraveByExactId(effect->player, 0x167a) != 0) {
+                flags |= 1;
+            }
+            if (Ov020_CountInGraveByExactId(effect->player, 0x167b) != 0) {
+                flags |= 2;
+            }
+            break;
+        case 0x1776:
+            flags = 1;
+            if (Ov020_CountFittingSlots(effect) != 0 &&
+                gOv020_Duel_DeckCount[effect->player & 1].value >= 2) {
+                flags |= 2;
+            }
+            break;
+        case 0x1841:
+            if (gOv020_Duel_DeckCount[effect->player & 1].value != 0 &&
+                (data_ov020_0227fc6c.phase == 0 ||
+                 func_ov020_021c250c(1 - effect->player, 0x178b) == 0)) {
+                flags |= 1;
+            }
+            if (gOv020_HandCounts[(1 - effect->player) & 1].value != 0) {
+                flags |= 2;
+            }
+            break;
+        }
+        if (flags == 0) {
+            return -1;
+        }
+        if (gOv020_PlayerTypes[effect->player] == 1) {
+            switch (effect->id) {
+            case 0x1298:
+                if (Ov020_CountFittingSlotsOf(effect, 1 - effect->player) != 0) {
+                    data_ov020_0227fc6c.dialogResult = 1;
+                } else {
+                    data_ov020_0227fc6c.dialogResult = 0;
+                }
+                break;
+            case 0x14e0:
+            case 0x1599:
+            case 0x1679:
+            case 0x1776:
+                if (flags & 2) {
+                    data_ov020_0227fc6c.dialogResult = 1;
+                } else {
+                    data_ov020_0227fc6c.dialogResult = 0;
+                }
+                break;
+            default:
+                if (flags & 1) {
+                    data_ov020_0227fc6c.dialogResult = 0;
+                } else {
+                    data_ov020_0227fc6c.dialogResult = 1;
+                }
+                break;
+            }
+        } else {
+            func_ov020_021b685c(text, func_ov020_021eaff4(effect->id, 0),
+                                func_ov020_021eaff4(effect->id, 1), 0, 0, flags);
+        }
+        gOv020_Chain.startState++;
+        return 0;
+    case 1:
+        effect->targets[2] = data_ov020_0227fc6c.dialogResult + 1;
+        Ov020_RequestCardPromptWithValue(1 - effect->player, effect->id, data_ov020_0227fc6c.dialogResult);
+        gOv020_Chain.startState++;
+        return 0;
+    case 2:
+        switch (effect->id) {
+        case 0x1581:
+            if (effect->targets[2] == 2) {
+                Ov020_RequestTributeChoice(effect->player, 0xffff, 1);
+            }
+            break;
+        case 0x1599:
+            Ov020_StartPayLifePoints(effect, previous);
+            Ov020_StartMarkOncePerTurn(effect, previous);
+            break;
+        case 0x15f1:
+            if (effect->targets[2] == 2) {
+                Ov020_RequestSendHandAsCost(effect->player, 1, 0, 1);
+            }
+            break;
+        case 0x1679:
+            Ov020_StartPayLifePoints(effect, previous);
+            break;
+        }
+        return 1;
+    }
+    return 0;
+}

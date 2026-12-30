@@ -1,0 +1,30 @@
+#include "../game/ov008_shared.h"
+#include "../game/scene2d.h"
+
+typedef struct {
+    u16 colors[16][16];
+} Palette;
+
+extern u16 data_ov008_021b4bb4[];
+
+int func_ov008_021b47f8(Ov008_021b6980 *arg0) {
+    u16 colors[16];
+    int i;
+    int level = arg0->unk10;
+
+    if (level < 0) {
+        level = 0;
+    }
+    for (i = 0; i < 16; i++) {
+        int color = data_ov008_021b4bb4[i];
+        int b = ((color >> 10) & 0x1f) * level / 100;
+        int g = ((color >> 5) & 0x1f) * level / 100;
+        int r = (color & 0x1f) * level / 100;
+
+        colors[i] = (r & 0x1f) | ((u16)((b & 0x1f) << 10) | ((g & 0x1f) << 5));
+    }
+    for (i = 0; i < 16; i++) {
+        DB_BG_PALETTE(1)[i] = colors[i];
+    }
+    return 1;
+}

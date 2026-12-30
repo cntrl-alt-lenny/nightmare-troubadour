@@ -1,0 +1,42 @@
+#include "../game/ov020_prompt.h"
+#include "../game/ov020_list_actions.h"
+#include "../game/ov020_player_types.h"
+#include "../game/ov020_request_values.h"
+#include "../game/ov020_turn_view.h"
+
+extern int Ov020_AiChooseOneListCard(int player, int card, int filter);
+
+int func_ov020_02239760(int player, int card, int filter) {
+    Ov020CardWord *chosen;
+
+    switch (data_ov020_0227f9cc.requestState) {
+    case 0:
+        if (gOv020_PlayerTypes[player] == 1) {
+            Ov020_AiChooseOneListCard(player, card, filter);
+            chosen = Ov020_GetChosenListCard();
+            data_ov020_022803cc.replyValues[0] = Ov020_GetChosenListCard()->index * 2 + chosen->player;
+            return 1;
+        }
+        switch (card) {
+        case 0x133b:
+        case 0x1488:
+            Ov020_ShowPrompt(player, 0xf0);
+            break;
+        case 0x1365:
+            Ov020_ShowPrompt(player, 0xef);
+            break;
+        default:
+            return 1;
+        }
+        data_ov020_0227f9cc.requestState++;
+        return 0;
+    case 1:
+        Ov020_OpenCardList(player, 6, card, filter);
+        data_ov020_0227f9cc.requestState++;
+        return 0;
+    default:
+        chosen = Ov020_GetChosenListCard();
+        data_ov020_022803cc.replyValues[0] = Ov020_GetChosenListCard()->index * 2 + chosen->player;
+        return 1;
+    }
+}

@@ -1,0 +1,5 @@
+#ifndef GAME_OV020_SCREEN_COMMAND_H_
+#define GAME_OV020_SCREEN_COMMAND_H_
+
+
+#endif

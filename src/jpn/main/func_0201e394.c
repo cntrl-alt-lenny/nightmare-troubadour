@@ -1,0 +1,27 @@
+#include <nitro/gx_load.h>
+#include <nitro/g2.h>
+
+typedef unsigned short u16;
+
+typedef struct TextState TextState;
+
+extern u16 data_0205fc08[];
+extern TextState data_020924d0;
+
+extern void GXS_LoadBGPltt(const void *src, unsigned int offset, unsigned int size);
+extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
+extern char *GameText_Get(int id);
+extern void Text_Draw(TextState *text, const char *string, char *tiles, int x, int y, int size);
+
+int func_0201e394(void) {
+    int firstTile = 0;
+    char *tiles;
+
+    GX_LoadBGPltt(data_0205fc08, 0x1e0, 0x20);
+    Text_WriteMap(&data_020924d0, G2_GetBG1ScrPtr(), firstTile, 15);
+    GXS_LoadBGPltt(data_0205fc08, 0x1e0, 0x20);
+    Text_WriteMap(&data_020924d0, G2S_GetBG1ScrPtr(), firstTile, 15);
+    tiles = (char *)G2_GetBG1CharPtr() + firstTile * 0x20;
+    Text_Draw(&data_020924d0, GameText_Get(0x321), tiles, 0x16, 0x4b, 14);
+    return 1;
+}

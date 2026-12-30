@@ -1,0 +1,48 @@
+#include "../game/background_load.h"
+#include <nitro/mi.h>
+#include <nitro/g2.h>
+#include "../game/scene2d.h"
+
+typedef unsigned int u32;
+typedef volatile unsigned short vu16;
+typedef volatile unsigned int vu32;
+
+extern const char data_ov021_02279160[];
+extern void *G2_GetBG2CharPtr(void);
+extern void *G2S_GetBG2CharPtr(void);
+extern void *func_02006cbc(const char *name, int align);
+extern void func_02006c94(void *arg0);
+extern int func_0202de40(u32 id, int frames);
+
+void func_ov021_02276b04(void) {
+    GraphicsLoadRequest load;
+    u32 planes;
+
+    REG_BG2OFS = 0;
+    REG_BG2CNT &= ~3;
+    REG_BG2CNT = (REG_BG2CNT & 0x43) | 0x20c;
+    MI_CpuClearFast(G2_GetBG2CharPtr(), 0x20);
+    MI_CpuClearFast(G2_GetBG2ScrPtr(), 0x600);
+    REG_DB_BG2OFS = 0;
+    REG_DB_BG2CNT &= ~3;
+    REG_DB_BG2CNT = (REG_DB_BG2CNT & 0x43) | 0x20c;
+    MI_CpuClearFast(G2S_GetBG2CharPtr(), 0x20);
+    MI_CpuClearFast(G2S_GetBG2ScrPtr(), 0x600);
+
+    func_0201b948(&load);
+    load.file = func_02006cbc(data_ov021_02279160, 4);
+    load.layer = 2;
+    load.map = -1;
+    load.paletteOffset = -1;
+    load.tileOffset = 0x20;
+    GraphicsLoad_Run(&load);
+    load.layer = 7;
+    GraphicsLoad_Run(&load);
+    func_02006c94(load.file);
+
+    planes = (REG_DISPCNT & 0x1f00) >> 8;
+    REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | ((planes | 4) << 8);
+    planes = (REG_DB_DISPCNT & 0x1f00) >> 8;
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | ((planes | 4) << 8);
+    func_0202de40(0x8f00000, 0x28);
+}

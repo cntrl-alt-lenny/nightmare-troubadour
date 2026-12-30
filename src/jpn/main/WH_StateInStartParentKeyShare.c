@@ -1,0 +1,22 @@
+#include "game/wm_records.h"
+typedef int BOOL;
+typedef unsigned short u16;
+
+extern char data_02186c20[];
+
+extern void Wh_SetState(int state);
+extern void Wh_SetError(int code);
+extern int func_02054154(void (*callback)(WmEventHeader *), void *buffer);
+extern void func_0201dc84(WmEventHeader *event);
+
+BOOL WH_StateInStartParentKeyShare(void) {
+    int result;
+
+    Wh_SetState(6);
+    result = func_02054154(func_0201dc84, data_02186c20);
+    if (result == 2) {
+        return 1;
+    }
+    Wh_SetError(result);
+    return 0;
+}

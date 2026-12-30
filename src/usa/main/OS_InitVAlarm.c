@@ -1,0 +1,14 @@
+#include "../game/os_state.h"
+#include "../game/alarm_ops.h"
+#include <nitro/os_irq.h>
+
+void OS_InitVAlarm(void) {
+    if (gOsVAlarmAvailable) {
+        return;
+    }
+    gOsVAlarmAvailable = 1;
+    data_021b101c = 0;
+    OS_DisableIrqMask(4);
+    data_021b1018 = 0;
+    data_021b1014 = 0;
+}

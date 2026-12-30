@@ -1,0 +1,135 @@
+#include "../game/sprite_cell.h"
+#include "../game/scene2d.h"
+#include "nnsys/g2d.h"
+#include "../game/ov020_board.h"
+#include "../game/ov020_position.h"
+#include "../game/angle_tables.h"
+#include "../game/ov020_duel_info.h"
+#include "../game/ov020_markers.h"
+#include "../game/ov020_oam.h"
+#include "../game/ov020_shared.h"
+#include "../game/shared_scene.h"
+
+#ifndef DB_OBJ_PALETTE
+#define DB_OBJ_PALETTE(n) ((u16 *)(0x05000600 + (n) * PALETTE_SIZE))
+#endif
+
+extern int func_ov020_02268650(unsigned short *active);
+extern void func_ov020_0226669c(Ov020Point *out, Ov020BoardEntries *board, int player, int area, int index);
+extern u32 Touch_IsHeld(void);
+
+static inline int is_cursor_visible(const Ov020BoardMarkers *self) {
+    return self->cursor.visible;
+}
+
+void func_ov020_022633b4(Ov020BoardMarkers *self) {
+    Sprite sprite;
+    Ov020Point deck, zone, card;
+    Sprite cursor;
+    Ov020Point cursorPosition;
+    Ov020Point deckResult, zoneResult, cardResult, cursorResult;
+    int colours[6];
+    int player, normalPicture, touchedPicture, i, touched, picture, n, alpha;
+
+    if (data_ov020_02280e28.active != 0) {
+        sprite.attr01 = 0x80000000;
+        sprite.attr2 = 0x351e;
+        if (func_ov020_02268650(&data_ov020_02280e28.active) != 0) {
+            func_ov020_0226669c(&deckResult, &self->entries, gOv020_DuelInfo.localPlayer, 13, 0);
+            deck = deckResult;
+            n = gSharedState.frame;
+            sprite.attr01 = (sprite.attr01 & 0xfe00ff00) |
+                    ((deck.y - 32 + ((gSinCosTable[(((n << 11) & 0xffff) >> 4) * 2] * 4) >> 12)) & 0xff) |
+                    (((deck.x - 16) & 0x1ff) << 16);
+            sprite.attr01 |= 0x2000;
+            sprite.attr01 &= ~0xc00;
+            sprite.attr2 = (sprite.attr2 & ~0xf000) | 0x1000;
+            sprite.attr2 = (sprite.attr2 & ~0x3ff) | ((((n / 16) & 1) * 0x400 + 0x8f00) / 128);
+            NNS_G2dEntryOamManagerOam(&gOv020_BoardOamManager, &sprite, 1);
+        } else {
+            normalPicture = ((u32)self->tick >> 1) % 7 * 0x200;
+            touchedPicture = (u32)self->tick % 7 * 0x200;
+            for (player = 0; player < 2; player++) {
+                if (self->previous.player == player && Touch_IsHeld() != 0 &&
+                        func_ov020_02264fc8(self) != 0) {
+                    touched = self->previous.area;
+                } else {
+                    touched = -1;
+                }
+                for (i = 0; i <= 10; i++) {
+                    if (self->selectable[player] & (1 << i)) {
+                        picture = touched == i ? touchedPicture : normalPicture;
+                        func_ov020_0226669c(&zoneResult, &self->entries, player, i, 0);
+                        zone = zoneResult;
+                        sprite.attr01 = (sprite.attr01 & 0xfe00ff00) |
+                                ((zone.y - 16) & 0xff) | (((zone.x - 16) & 0x1ff) << 16);
+                        sprite.attr2 = (sprite.attr2 & ~0x3ff) |
+                                ((picture + 0x8f00 + (i < 10 ? 1 : 0) * 0xe00) / 128);
+                        NNS_G2dEntryOamManagerOam(&gOv020_BoardOamManager, &sprite, 1);
+                    }
+                }
+                if (self->previous.player == player && self->previous.area == 11 &&
+                        Touch_IsHeld() != 0 && func_ov020_02264fc8(self) != 0) {
+                    touched = self->previous.index;
+                } else {
+                    touched = -1;
+                }
+                n = self->entries.hands[player].count;
+                if (n >= 8) {
+                    n = 8;
+                }
+                for (i = n - 1; i >= 0; i--) {
+                    int handIndex = i + self->entries.hands[player].first;
+
+                    if (self->selectable[player] & (1 << (i + 16))) {
+                        picture = touched == handIndex ? touchedPicture : normalPicture;
+                        func_ov020_0226669c(&cardResult, &self->entries, player, 11, handIndex);
+                        card = cardResult;
+                        sprite.attr01 = (sprite.attr01 & 0xfe00ff00) |
+                                ((card.y - 16) & 0xff) | (((card.x - 16) & 0x1ff) << 16);
+                        sprite.attr2 = (sprite.attr2 & ~0x3ff) | ((picture + 0x8f00) / 128);
+                        NNS_G2dEntryOamManagerOam(&gOv020_BoardOamManager, &sprite, 1);
+                    }
+                }
+            }
+        }
+    }
+    if (!is_cursor_visible(self) || (self->previewTicks & 4) || self->missedTouch != 0) {
+        return;
+    }
+    func_ov020_0226669c(&cursorResult, &self->entries, self->cursor.location.player,
+            self->cursor.location.area, self->cursor.location.index);
+    cursorPosition = cursorResult;
+    cursor.attr01 = (((cursorPosition.x - 16) & 0x1ff) << 16) |
+            (((cursorPosition.y - 16) & 0xff) | 0x80000000);
+    cursor.attr2 = 0x400;
+    if (self->cursor.area <= 9) {
+        cursor.attr2 = (cursor.attr2 & ~0x3ff) | 4;
+    }
+    NNS_G2dEntryOamManagerOam(&gOv020_BoardOamManager, &cursor, 1);
+    if (Ov020_ShouldTreatCursorAsOpposing((Ov020BoardMarkers *)self) != 0) {
+        colours[0] = 31;
+        colours[1] = 24;
+        colours[2] = 28;
+        colours[3] = 31;
+        colours[4] = 3;
+        colours[5] = 18;
+    } else {
+        colours[0] = 0;
+        colours[1] = 31;
+        colours[2] = 30;
+        colours[3] = 0;
+        colours[4] = 14;
+        colours[5] = 31;
+    }
+    alpha = 0;
+    if (data_ov020_02280448.unkA8 == 0) {
+        alpha = Ov020_GetBoardCursorAlpha((Ov020BoardMarkers *)self);
+    }
+    n = 256 - alpha;
+    for (i = 0; i < 6; i++) {
+        colours[i] = 31 + (((colours[i] - 31) * n) >> 8);
+    }
+    DB_OBJ_PALETTE(0)[15] = colours[0] | (colours[1] << 5) | (colours[2] << 10);
+    DB_OBJ_PALETTE(0)[14] = colours[3] | (colours[4] << 5) | (colours[5] << 10);
+}

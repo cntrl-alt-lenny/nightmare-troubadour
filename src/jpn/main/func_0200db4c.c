@@ -1,0 +1,83 @@
+#include "../game/object3d.h"
+#include <nitro/mi.h>
+#include "../game/main_shared.h"
+
+typedef struct {
+    int active, unk4;
+    u16 unk8, unkA;
+    int curveOffset;
+} ColourFileTrack;
+
+typedef struct {
+    u16 count, duration;
+    int valueOffset;
+} ColourFileCurve;
+
+struct ColourTrackFile {
+    char pad00[0x18];
+    int count, trackOffset;
+};
+
+extern void *NNS_FndAllocFromExpHeapEx(void *heap, unsigned int requested, int align);
+extern void func_02007458(void *block, int group);
+
+static inline void *AllocForGroup(int size, int align, int group) {
+    void *block = NNS_FndAllocFromExpHeapEx(data_02095644.unk2c, size, align);
+    if (block) {
+        func_02007458(block, group);
+    }
+    return block;
+}
+
+ColourTracks *func_0200db4c(ColourTrackFile *file) {
+    ColourTracks *animation;
+    int count;
+    int i, j;
+    ColourFileTrack *tracks;
+    ColourFileCurve *curves;
+
+    animation = AllocForGroup(sizeof(ColourTracks), 32, 0);
+    if (animation) {
+        MI_CpuClear32(animation, sizeof(ColourTracks));
+        count = file->count;
+        animation->count = count;
+        animation->tracks = AllocForGroup(count * sizeof(ColourTrack *), 32, 0);
+        if (!animation->tracks) {
+            goto allocationFailed;
+        }
+        for (i = 0; i < count; i++) {
+            animation->tracks[i] = AllocForGroup(sizeof(ColourTrack), 32, 0);
+            if (!animation->tracks[i]) {
+                goto allocationFailed;
+            }
+            animation->tracks[i]->curves = AllocForGroup(13 * sizeof(ColourCurve *), 32, 0);
+            if (!animation->tracks[i]->curves) {
+                goto allocationFailed;
+            }
+            for (j = 0; j < 13; j++) {
+                animation->tracks[i]->curves[j] = AllocForGroup(sizeof(ColourCurve), 32, 0);
+                if (!animation->tracks[i]->curves[j]) {
+                    goto allocationFailed;
+                }
+            }
+        }
+        tracks = (ColourFileTrack *)((char *)file + file->trackOffset);
+        for (i = 0; i < count; i++) {
+            curves = (ColourFileCurve *)((char *)file + tracks[i].curveOffset);
+            animation->tracks[i]->active = tracks[i].active;
+            if (tracks[i].active) {
+                animation->tracks[i]->unk4 = tracks[i].unk4;
+                animation->tracks[i]->unk8 = tracks[i].unk8;
+                animation->tracks[i]->unk0a = tracks[i].unkA;
+                for (j = 0; j < 13; j++) {
+                    animation->tracks[i]->curves[j]->count = curves[j].count;
+                    animation->tracks[i]->curves[j]->duration = curves[j].duration;
+                    animation->tracks[i]->curves[j]->values = (unsigned char *)file + curves[j].valueOffset;
+                }
+            }
+        }
+    }
+    return animation;
+allocationFailed: /* Leave the nested colour allocations on the first failed request. */
+    return 0;
+}

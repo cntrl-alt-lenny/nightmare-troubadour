@@ -1,0 +1,54 @@
+#include "../game/glyph_tiles.h"
+#include "../game/text.h"
+static inline int GetLevel1Index(u8 lead, u8 trail) {
+    return (lead - 0x88 - (lead >= 0xe0 ? 0x40 : 0)) * 188 + (trail + 0x170) - (trail >> 7);
+}
+
+static inline int GetSymbolIndex(u8 lead, u8 trail) {
+    return (lead - 0x81) * 188 + (trail - 0x40) - (trail >> 7);
+}
+
+void Text_DrawMixedGlyph4bpp(TextState *text, int code, char *tiles, int x, int y, int size) {
+    int glyphBytes;
+    int rowBytes;
+    char *base;
+
+    if (code < 0x80) {
+        func_02003498(text, code, tiles, x, y, size);
+        return;
+    }
+    if (code >= 0x889f) {
+        code = GetLevel1Index(((u16)code >> 8) & 0xff, code & 0xff);
+    } else {
+        code = GetSymbolIndex(((u16)code >> 8) & 0xff, code & 0xff);
+    }
+    switch (size) {
+    case 8:
+        glyphBytes = 32;
+        base = data_02092508[0][1];
+        rowBytes = 4;
+        break;
+    case 10:
+        glyphBytes = 50;
+        base = data_02092508[1][1];
+        rowBytes = 5;
+        break;
+    case 12:
+        glyphBytes = 72;
+        base = data_02092508[2][1];
+        rowBytes = 6;
+        break;
+    case 14:
+        glyphBytes = 98;
+        base = data_02092508[3][1];
+        rowBytes = 7;
+        break;
+    case 16:
+        glyphBytes = 128;
+        base = data_02092508[4][1];
+        rowBytes = 8;
+        break;
+    }
+    base += glyphBytes * code;
+    func_02005540((const u8 *)base, x, y, size, text->width, (u32 *)tiles, rowBytes);
+}

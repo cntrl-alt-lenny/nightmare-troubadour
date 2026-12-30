@@ -1,0 +1,15 @@
+#include "../game/ov020_duel.h"
+#include "../game/ov020_turn_view.h"
+
+extern int Ov020_FindInDeckByName(int player, int cardId);
+extern int Ov020_StartSelectedSummon(int a, int b, int c);
+
+int Ov020_StartDeckSummon(int player, int cardId) {
+    Ov020Player *state = &gOv020_Duel.players[player & 1];
+
+    data_ov020_0227f9cc.selectedPlayer = player;
+    data_ov020_0227f9cc.selectedCopy = state->deck[Ov020_FindInDeckByName(player, cardId)].player
+            + (state->deck[Ov020_FindInDeckByName(player, cardId)].index << 1);
+    Ov020_StartSelectedSummon(1, 1, 0);
+    return 0;
+}

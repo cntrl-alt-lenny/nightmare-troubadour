@@ -1,0 +1,56 @@
+#include <nitro/os_cache.h>
+#include <nitro/os_irq.h>
+#include <nitro/os_time.h>
+#include <nitro/pxi.h>
+
+extern void RequestCommandProc(void);
+
+#include "../game/sound_commands.h"
+
+extern void func_02048508(const void *start, unsigned int size);
+
+int SND_FlushCommand(int flags) {
+    int saved = OS_DisableIrq();
+
+    if (gSndPendingCommandHead == 0) {
+        OS_RestoreIrq(saved);
+        return 1;
+    }
+    if (gSndWaitingCommandListCount >= 8) {
+        if (!(flags & 1)) {
+            OS_RestoreIrq(saved);
+            return 0;
+        }
+        do {
+            SND_RecvCommandReply(1);
+        } while (gSndWaitingCommandListCount >= 8);
+    }
+    func_02048508(gSndCommandPool, sizeof(gSndCommandPool));
+    if (PXI_SendWordByFifo(7, (int)gSndPendingCommandHead, 0) < 0) {
+        if (!(flags & 1)) {
+            OS_RestoreIrq(saved);
+            return 0;
+        }
+        if (PXI_SendWordByFifo(7, (int)gSndPendingCommandHead, 0) < 0) {
+            do {
+                OS_RestoreIrq(saved);
+                OS_SpinWait(100);
+                saved = OS_DisableIrq();
+            } while (PXI_SendWordByFifo(7, (int)gSndPendingCommandHead, 0) < 0);
+        }
+    }
+    if (flags & 2) {
+        RequestCommandProc();
+    }
+    gSndFlushedCommands[gSndSentListWriteIndex] = gSndPendingCommandHead;
+    gSndSentListWriteIndex++;
+    if (gSndSentListWriteIndex > 8) {
+        gSndSentListWriteIndex = 0;
+    }
+    gSndPendingCommandHead = 0;
+    gSndCommandListTail = 0;
+    gSndWaitingCommandListCount++;
+    gSndCurrentCommandTag++;
+    OS_RestoreIrq(saved);
+    return 1;
+}

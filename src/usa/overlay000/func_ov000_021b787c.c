@@ -1,0 +1,144 @@
+#include "../game/graphics_file.h"
+#include <nnsys/fnd_heap.h>
+#include "../game/main_shared.h"
+#include <nitro/mi.h>
+#include "../game/ov000_object.h"
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+typedef struct {
+    char unk0[5];
+} ImageName;
+
+typedef struct {
+    char unk0[8];
+} PaletteName;
+
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+} ImageData;
+
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+} PaletteDataView;
+
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    ImageData unk4;
+    char unkc[0x10];
+} ImageEntry;
+
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    PaletteDataView unk4;
+    char unk8[0x10];
+} PaletteEntry;
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+    u8 unk8[4];
+    ImageEntry unkc;
+} ImageDict;
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+    u8 unk8[4];
+    PaletteEntry unkc;
+} PaletteDict;
+
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    char pad8[4];
+    u16 unkc;
+    char pade[6];
+    int unk14;
+    char pad18[4];
+    u16 unk1c;
+    char pad1e[6];
+    int unk24;
+    int unk28;
+    char pad2c[4];
+    u16 unk30;
+    char pad32[2];
+    u16 unk34;
+    char pad36[2];
+    int unk38;
+    ImageDict unk3c;
+    PaletteDict unk64;
+} Texture;
+
+extern ImageName data_ov000_02254b08;
+extern PaletteName data_ov000_02254b10;
+extern void func_02007488(void *arg0, int arg1);
+extern int func_ov000_021b7a70(GraphicsFile *file, G3dTex *texture, ImageBlock **image, PaletteBlock **palette);
+
+G3dTex *func_ov000_021b787c(void *file)
+{
+    Texture *texture;
+    ImageEntry *imageEntry;
+    ImageData *imageData;
+    PaletteDict *paletteDict;
+    PaletteEntry *paletteEntry;
+    PaletteDataView *paletteData;
+    char *name;
+    ImageDict *imageDict;
+    ImageBlock *image;
+    PaletteBlock *palette;
+
+    texture = NNS_FndAllocFromExpHeapEx(data_020956a4.unk2c, sizeof(Texture), 4);
+    if (texture != 0)
+        func_02007488(texture, 0);
+    imageDict = &texture->unk3c;
+    imageEntry = &imageDict->unkc;
+    func_ov000_021b7a70(file, (G3dTex *)texture, &image, &palette);
+
+    imageEntry->unk2 = 0xc;
+    imageData = &imageEntry->unk4;
+    paletteEntry = &texture->unk64.unkc;
+    paletteData = &paletteEntry->unk4;
+    name = (char *)imageEntry + imageEntry->unk2;
+    MI_CpuFill16(name, 0, 0x10);
+    *(ImageName *)name = data_ov000_02254b08;
+
+    texture->unk0 = 0x30584554;
+    texture->unk4 = 0x48;
+    texture->unk3c.unk1 = 1;
+    texture->unk3c.unk6 = 0xc;
+    texture->unk3c.unk2 = 0x24;
+    imageDict->unkc.unk0 = 0x1c;
+    imageEntry->unk4.unk0 = (image->height << 20) | (image->width << 23) | (image->format << 26);
+    if (image->pixelWidth == (8 << image->height) && image->pixelHeight == (8 << image->width))
+        imageData->unk4 = 0x80000000;
+    else
+        imageData->unk4 = image->pixelWidth | (image->pixelHeight << 11);
+
+    texture->unk34 = 0x64;
+    paletteEntry->unk2 = 8;
+    name = (char *)paletteEntry + paletteEntry->unk2;
+    MI_CpuFill16(name, 0, 0x10);
+    *(PaletteName *)name = data_ov000_02254b10;
+
+    paletteEntry->unk0 = 0x18;
+    paletteDict = &texture->unk64;
+    paletteDict->unk1 = 1;
+    paletteDict->unk6 = 0xc;
+    paletteDict->unk2 = 0x24;
+    paletteData->unk2 = image->format == 2 ? 1 : 0;
+    paletteData->unk0 = 0;
+    return (G3dTex *)texture;
+}
