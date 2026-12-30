@@ -1,6 +1,9 @@
 <!-- markdownlint-disable MD033 -->
 <p align="center">
-  <img src="assets/github-banner.png" alt="Yu-Gi-Oh! Nightmare Troubadour, decompilation: gold and violet letters over a duel field and binary code" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+    <img src="assets/logo-light.png" alt="Yu-Gi-Oh! Nightmare Troubadour logo" width="560">
+  </picture>
 </p>
 
 <h1 align="center">Nightmare Troubadour Decomp</h1>
@@ -123,3 +126,4 @@ and [wibo](https://github.com/decompals/wibo), from the [dqix](https://github.co
 
 Konami made the game. This is an unofficial fan project for education and research, not affiliated with Konami.
 Our work is under the [MIT licence](LICENSE); some files contain text under [other terms](THIRD-PARTY.md).
+The logo belongs to the owners of the game, and our licence does not cover it.
