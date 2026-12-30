@@ -1,0 +1,12 @@
+# Objects whose extent the original code proves: module, symbol, start, end, evidence (format: tools/proven_objects.py).
+overlay(20)	gOv020_Duel	0x0228104c	0x02282ac8	func_ov020_021b9914 clears 0x1a7c bytes from the base
+overlay(20)	gOv020_CommandQueue	0x02280830	0x0228104c	func_ov020_021b9914 clears 0x81c bytes from the base
+overlay(20)	gOv020_DuelRecordCounters	0x0227f8b8	0x0227f920	func_ov020_021b9914 clears 0x68 bytes from the base
+main	gSave	0x02096fa8	0x02097c3c	func_020081c4 and func_02008568 each clear 0xc94 bytes from the base, and func_02007ef8 packs and saves the same 0xc94 bytes
+main	gSndCommandPool	0x021b3400	0x021b4c00	SND_CommandInit links 256 commands of stride 24 from the base, and SND_FlushCommand flushes 0x1800 bytes from the base
+main	gOsiDmaTimerCallbacks	0x021b2d64	0x021b2dc4	OS_GetIrqFunction indexes entries 0 to 3 and 4 to 7 from the base with stride 12, both bounded, and OSi_PostIrqEvent reaches +0, +4 and +8 with one such index: 8 entries, 0x60 bytes
+main	gPMi_RegisterReadRequests	0x021b4de0	0x021b4e00	func_02050fa8 clears the flags of 4 entries of stride 8 from the base, and func_02050ebc reaches +0 and +4 with one index bounded to 0..3, so 0x20 bytes; gRtcInitDone after it is a flag with its own user
+main	gG3dJointScaleCache	0x021af944	0x021aff44	NNSi_G3dGetJointScaleSi3d copies whole 24-byte records to and from the base and reaches all six words of a record with one index and stride 24; the index is a joint number with one flag bit each from 0xc4 in the render state; the next table, used by func_0203859c only, starts after 64 such records, 0x600 bytes
+main	gG3dPivotCells	0x0206344c	0x02063470	G3d_RunNodeTransformCommand uses the pivot cell of a 3 by 3 matrix as index of four byte columns with stride 4: 9 rows, 0x24 bytes, and the next table, with its own users, starts there
+main	gG3dBillboardCommands	0x02093870	0x020938b8	NNSi_G3dFuncSbc_BB sends 0x48 bytes from the base
+main	gG3dBbyGeCommands	0x020938b8	0x02093900	NNSi_G3dFuncSbc_BBY sends 0x48 bytes from the base

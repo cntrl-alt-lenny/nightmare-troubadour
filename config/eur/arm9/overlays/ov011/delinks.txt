@@ -408,6 +408,10 @@ src/overlay011/func_ov011_022662f4.c:
     complete
     .text start:0x022662f4 end:0x022663d8
 
+src/overlay011/func_ov011_022663d8.c:
+    complete
+    .text start:0x022663d8 end:0x0226658c
+
 src/overlay011/func_ov011_0226658c.c:
     complete
     .text start:0x0226658c end:0x0226659c
@@ -515,6 +519,10 @@ src/overlay011/func_ov011_0226884c.c:
 src/overlay011/func_ov011_02268bd0.c:
     complete
     .text start:0x02268bd0 end:0x02268d74
+
+src/overlay011/func_ov011_02268d74.c:
+    complete
+    .text start:0x02268d74 end:0x0226907c
 
 src/overlay011/func_ov011_0226907c.c:
     complete
@@ -631,6 +639,10 @@ src/overlay011/func_ov011_0226b3ec.c:
 src/overlay011/func_ov011_0226b618.c:
     complete
     .text start:0x0226b618 end:0x0226b830
+
+src/overlay011/func_ov011_0226b830.c:
+    complete
+    .text start:0x0226b830 end:0x0226ba68
 
 src/overlay011/func_ov011_0226ba68.c:
     complete
