@@ -1,6 +1,7 @@
-extern int data_ov000_0225a848;
+#include "game/ov000_object.h"
 
-void func_ov000_021bb720(int arg0)
-{
-    data_ov000_0225a848 = arg0;
+extern Ov000Object *data_ov000_0225a848;
+
+void func_ov000_021bb720(Ov000Object *obj) {
+    data_ov000_0225a848 = obj;
 }

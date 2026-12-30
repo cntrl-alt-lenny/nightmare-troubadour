@@ -34,7 +34,7 @@ extern void func_ov020_021b8a00(int player, int text);
 extern int Ov020_AskYesNo(int text);
 extern int Ov020_EffectFitsSlot(Ov020Effect *effect, int player, int slot);
 extern void func_ov020_0224e1c8(int player, int id, int (*fits)(Ov020Effect *effect, int player, int slot));
-extern void func_ov020_0222c53c(int value);
+extern void func_ov020_0222c53c(int (*filter)(Ov020Effect *effect, int player, int slot));
 extern int func_ov020_0222c4dc(void);
 extern void Ov020_AddTarget(Ov020Effect *effect, int player, int slot);
 
@@ -68,7 +68,7 @@ int func_ov020_0221a18c(Ov020Effect *effect, int unused) {
         if (gOv020_PlayerTypes[effect->player] == 1) {
             func_ov020_0224e1c8(effect->player, effect->id, Ov020_EffectFitsSlot);
         } else {
-            func_ov020_0222c53c((int)Ov020_EffectFitsSlot);
+            func_ov020_0222c53c(Ov020_EffectFitsSlot);
         }
         data_ov020_02280274.unk4b0++;
         return 0;

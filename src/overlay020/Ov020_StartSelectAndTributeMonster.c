@@ -38,7 +38,7 @@ extern void Ov020_FormatText(char *destination, int format, const char *replacem
 extern void func_ov020_021b8a00(int player, int text);
 extern int Ov020_EffectFitsSlot(Ov020Effect *effect, int player, int slot);
 extern void func_ov020_0224e1c8(int player, int id, int (*fits)(Ov020Effect *effect, int player, int slot));
-extern void func_ov020_0222c53c(int value);
+extern void func_ov020_0222c53c(int (*filter)(Ov020Effect *effect, int player, int slot));
 extern int func_ov020_0222c4dc(void);
 extern int Ov020_TributeOwnSlot(int player, int slot);
 extern int Ov020_GetSlotAttack(int player, int slot);
@@ -73,7 +73,7 @@ int Ov020_StartSelectAndTributeMonster(Ov020Effect *effect) {
         if (gOv020_PlayerTypes[effect->player] == 1) {
             func_ov020_0224e1c8(effect->player, 1, Ov020_EffectFitsSlot);
         } else {
-            func_ov020_0222c53c((int)Ov020_EffectFitsSlot);
+            func_ov020_0222c53c(Ov020_EffectFitsSlot);
         }
         data_ov020_02280274.startState++;
         return 0;

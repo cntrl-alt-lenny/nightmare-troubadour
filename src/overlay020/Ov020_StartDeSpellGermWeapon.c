@@ -34,7 +34,7 @@ extern Unk_0228204c data_ov020_0228204c;
 extern void func_ov020_021b8a00(int player, int text);
 extern int Ov020_CountFittingSlots(Ov020Effect *effect);
 extern int Ov020_EffectFitsSlot(Ov020Effect *effect, int player, int slot);
-extern void func_ov020_0222c53c(int value);
+extern void func_ov020_0222c53c(int (*filter)(Ov020Effect *effect, int player, int slot));
 extern int func_ov020_0222c4dc(void);
 extern int Ov020_TributeOwnSlot(int player, int slot);
 
@@ -54,7 +54,7 @@ int Ov020_StartDeSpellGermWeapon(Ov020Effect *effect) {
         if (effect->targets[2] >= count) {
             return 1;
         }
-        func_ov020_0222c53c((int)Ov020_EffectFitsSlot);
+        func_ov020_0222c53c(Ov020_EffectFitsSlot);
         data_ov020_02280274.unk4ac++;
         return 0;
     case 2:

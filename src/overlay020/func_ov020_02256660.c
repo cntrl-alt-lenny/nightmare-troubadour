@@ -1,5 +1,15 @@
 typedef unsigned int u32;
 
+/* 32 bits at a time: PA with PB, PC with PD */
+#define REG_DB_BG2PA (*(volatile u32 *)0x04001020)
+#define REG_DB_BG2PC (*(volatile u32 *)0x04001024)
+#define REG_DB_BG2X (*(volatile u32 *)0x04001028)
+#define REG_DB_BG2Y (*(volatile u32 *)0x0400102c)
+#define REG_DB_BG3PA (*(volatile u32 *)0x04001030)
+#define REG_DB_BG3PC (*(volatile u32 *)0x04001034)
+#define REG_DB_BG3X (*(volatile u32 *)0x04001038)
+#define REG_DB_BG3Y (*(volatile u32 *)0x0400103c)
+
 typedef struct {
     char pad0[0x84];
     u32 unk84;
@@ -84,17 +94,17 @@ int func_ov020_02256660(void) {
     int i;
 
     if (data_ov020_02282ac8.unk84 != 0) {
-        *(volatile u32 *)0x04001020 = data_ov020_02282ac8.unk84;
-        *(volatile u32 *)0x04001024 = data_ov020_02282ac8.unk88;
-        *(volatile u32 *)0x04001028 = data_ov020_02282ac8.unk8c;
-        *(volatile u32 *)0x0400102c = data_ov020_02282ac8.unk90;
+        REG_DB_BG2PA = data_ov020_02282ac8.unk84;
+        REG_DB_BG2PC = data_ov020_02282ac8.unk88;
+        REG_DB_BG2X = data_ov020_02282ac8.unk8c;
+        REG_DB_BG2Y = data_ov020_02282ac8.unk90;
         data_ov020_02282ac8.unk84 = 0;
     }
     if (data_ov020_02282ac8.unk94 != 0) {
-        *(volatile u32 *)0x04001030 = data_ov020_02282ac8.unk94;
-        *(volatile u32 *)0x04001034 = data_ov020_02282ac8.unk98;
-        *(volatile u32 *)0x04001038 = data_ov020_02282ac8.unk9c;
-        *(volatile u32 *)0x0400103c = data_ov020_02282ac8.unka0;
+        REG_DB_BG3PA = data_ov020_02282ac8.unk94;
+        REG_DB_BG3PC = data_ov020_02282ac8.unk98;
+        REG_DB_BG3X = data_ov020_02282ac8.unk9c;
+        REG_DB_BG3Y = data_ov020_02282ac8.unka0;
         data_ov020_02282ac8.unk94 = 0;
     }
     for (i = 0; i <= (gSharedState.unk28 < 4 ? gSharedState.unk28 : 4); i++) {
