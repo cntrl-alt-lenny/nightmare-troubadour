@@ -23,7 +23,7 @@ Columns: name module kind addr size, then per region (usa, jpn) name addr size s
   -       no counterpart
 Confidence (take only `proven` rows for automatic work):
   proven  `same`, and the identity follows from code or data that occurs once on both sides, or from
-          exact offsets in pairs proven that way; nothing votes against it
+          exact offsets in rows that are `proven` themselves; nothing votes against it
   callers what reaches it, or what it reaches, supports the pair, with at most one vote in four against
   weak    order or likeness only, or the votes disagree
 For data and bss `-` and `only` mean that no paired code or data leads there: a counterpart may still exist.
@@ -349,7 +349,7 @@ class Matcher:
         self.order = pair_functions(e, o)
         self.pairs = dict(self.order)
         self._settle()
-        self.proven = self._prove()
+        self.proven = self.prove()
 
     def targets(self, k: Key, v: Key) -> tuple[bool, list[tuple[Key, Key]]]:
         """Whether two symbols are identical, and which (European, other) symbols they reach at like places."""
@@ -453,11 +453,19 @@ class Matcher:
             out.append(tuple((known[s.module, s.addr], d) for s, d in hit))
         return tuple(out)
 
-    def _prove(self) -> set[Key]:
+    def sound(self, k: Key, votes: dict[Key, Votes]) -> bool:
+        """What `proven` asks of a row by itself: nothing votes against it, and every reference agrees."""
+        c = votes[k]
+        return self.state(k, votes) == "same" and not any(c.total(t) for t in c.places() if t != self.pairs[k])
+
+    def prove(self, barred: set[Key] | None = None) -> set[Key]:
         """Start from code and data that occur once on both sides, go on along exact offsets; a twin is also
-        proven when it alone reaches what it reaches."""
+        proven when it alone reaches what it reaches. Only sound rows get in, so no proof rests on a row that
+        is not `proven` itself. `barred`: rows that another region speaks against."""
         proven: set[Key] = set()
         votes = self.count()
+        against = contrary(votes, self.pairs)
+        fit = {k for k in self.pairs if self.sound(k, votes) and not against.get(k) and k not in (barred or ())}
         todo = [k for kind in ("function", "data") for k, v in unique_twins(self.e, self.o, kind, 16 if kind == "function" else 8)
                 if self.pairs.get(k) == v and (kind == "function" or votes[k].total(v))]
         todo += [k for k in self.pairs if k[0] == "main" and k[1] < BIOS_END]
@@ -466,27 +474,21 @@ class Matcher:
             by = collections.defaultdict(list)
             for mod, syms in g.syms.items():
                 for s in syms:
-                    if s.kind != "bss" and s.size >= 8 and g.refs_in(s):
+                    if s.kind != "bss" and g.refs_in(s):
                         by[mod, s.kind, g.masked(s)].append((mod, s.addr))
             groups.append(by)
         while todo:
             while todo:
                 k = todo.pop()
-                if k in proven:
-                    continue
-                v = self.pairs[k]
-                same, hits = self.targets(k, v)
-                bss = self.e.by[k].kind == "bss"
-                if not same and not (bss and self.e.by[k].size == self.o.by[v].size):
+                if k in proven or k not in fit:
                     continue
                 proven.add(k)
-                if same:
-                    todo += [a for a, b in hits if self.pairs.get(a) == b and a not in proven]
+                todo += [a for a, b in self.targets(k, self.pairs[k])[1] if self.pairs.get(a) == b and a not in proven]
             mine = {k: k for k in proven}
             theirs = {self.pairs[k]: k for k in proven}
             for k, v in self.pairs.items():
                 x = self.e.by[k]
-                if k in proven or x.kind == "bss" or not self.targets(k, v)[0]:
+                if k in proven or k not in fit or x.kind == "bss":
                     continue
                 here = self._reach(self.e, k, mine)
                 if not here or here != self._reach(self.o, v, theirs):
@@ -515,7 +517,7 @@ class Matcher:
         v, c = self.pairs[k], votes[k]
         yes = c.total(v)
         no = sum(c.total(t) for t in c.places()) - yes
-        if not no and k in self.proven and self.state(k, votes) == "same":
+        if not no and k in self.proven:
             return "proven"
         # what a function reaches speaks for it as well as what reaches it
         same, hits = self.targets(k, v)
@@ -560,17 +562,16 @@ def table(regions: dict[str, Region]) -> list[list[str]]:
                 free.add(to)
     votes = {r: m[r].count() for r in OTHERS}
     against = {r: contrary(votes[r], m[r].pairs) for r in OTHERS}
+    # EUR -> USA -> JPN must not end elsewhere than EUR -> JPN
+    astray = {r: {k for k, v in m[r].pairs.items() if ways[r][1].get(m[ways[r][0]].pairs.get(k)) not in (None, v)} for r in OTHERS}
+    for r in OTHERS:
+        m[r].proven = m[r].prove(astray[r])
     rows = []
 
     def sure(r: str, k: Key) -> str:
-        conf = m[r].confidence(k, votes[r])
-        other, step = ways[r]
-        back = m[other].pairs.get(k)
-        if back and step.get(back) not in (None, m[r].pairs[k]):  # EUR -> USA -> JPN ends elsewhere
-            conf = "weak"
-        if conf == "proven" and against[r].get(k):
-            conf = "callers" if against[r][k] * 3 <= votes[r][k].total(m[r].pairs[k]) else "weak"
-        return conf
+        # votes that lead another European object to this partner count against the row as well
+        crowded = against[r].get(k, 0) * 3 > votes[r][k].total(m[r].pairs[k])
+        return "weak" if k in astray[r] or crowded else m[r].confidence(k, votes[r])
 
     def cells(r: str, y: Sym | None, k: Key | None = None) -> list[str]:
         if y is None:
@@ -625,7 +626,7 @@ def audit(regions: dict[str, Region], rows: list[list[str]]) -> list[str]:
             for p, q in lined_up(e, o, e.by[k], o.by[v]):
                 there = {s.module: (s, d) for s, d in o.find(q)}
                 here = e.find(p)
-                if (here or there) and not any(s.module in there and there[s.module][0].kind == s.kind and there[s.module][1] == d
+                if not any(s.module in there and there[s.module][0].kind == s.kind and there[s.module][1] == d
                                                for s, d in here):
                     a, b = (f"{x[0].name}+{x[1]:#x}" if x else "nothing known" for x in (next(iter(here), None), next(iter(there.values()), None)))
                     out.append(f"{r}\t{e.by[k].name}\treaches {a}\t{o.by[v].name} ({conf[k]}) reaches {b}")

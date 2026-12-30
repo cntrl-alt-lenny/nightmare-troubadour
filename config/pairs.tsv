@@ -57,7 +57,7 @@ func_02002cb8	main	function	0x02002cb8	0x1a0	func_02002be0	0x02002be0	0x1a0	same
 func_02002e58	main	function	0x02002e58	0x110	func_02002d80	0x02002d80	0x110	same	proven	func_02002d50	0x02002d50	0x110	same	proven
 func_02002f68	main	function	0x02002f68	0x1f8	func_02002e90	0x02002e90	0x1f8	same	proven	func_02002e60	0x02002e60	0x1f8	same	proven
 func_02003160	main	function	0x02003160	0x234	func_02003088	0x02003088	0x234	same	proven	func_02003058	0x02003058	0x234	same	proven
-Text_SkipGlyph	main	function	0x02003394	0x4	func_020032bc	0x020032bc	0x4	same	proven	func_0200328c	0x0200328c	0x4	same	proven
+Text_SkipGlyph	main	function	0x02003394	0x4	func_020032bc	0x020032bc	0x4	same	callers	func_0200328c	0x0200328c	0x4	same	callers
 Text_DrawGlyph	main	function	0x02003398	0x5c	func_020032c0	0x020032c0	0x5c	same	proven	func_02003290	0x02003290	0x5c	same	proven
 Text_DrawMixedGlyph4bpp	main	function	0x020033f4	0x17c	func_0200331c	0x0200331c	0x17c	same	proven	func_020032ec	0x020032ec	0x17c	same	proven
 func_02003570	main	function	0x02003570	0xfc	func_02003498	0x02003498	0xfc	same	proven	func_02003468	0x02003468	0xfc	same	proven
@@ -829,7 +829,7 @@ func_0202d3b4	main	function	0x0202d3b4	0x6c	func_0202d0cc	0x0202d0cc	0x6c	differ
 func_0202d420	main	function	0x0202d420	0x40	func_0202d138	0x0202d138	0x40	differs	callers	func_0202d0f8	0x0202d0f8	0x40	differs	callers
 func_0202d460	main	function	0x0202d460	0x44	-	-	-	-	-	-	-	-	-	-
 func_0202d4a4	main	function	0x0202d4a4	0x60	func_0202d1a4	0x0202d1a4	0x58	differs	callers	func_0202d164	0x0202d164	0x58	differs	callers
-func_0202d504	main	function	0x0202d504	0x2f8	func_0202d1fc	0x0202d1fc	0x2a8	differs	callers	func_0202d1bc	0x0202d1bc	0x2a8	differs	callers
+func_0202d504	main	function	0x0202d504	0x2f8	func_0202d1fc	0x0202d1fc	0x2a8	differs	weak	func_0202d1bc	0x0202d1bc	0x2a8	differs	weak
 func_0202d7fc	main	function	0x0202d7fc	0x20	-	-	-	-	-	-	-	-	-	-
 func_0202d81c	main	function	0x0202d81c	0x40	func_0202d4a4	0x0202d4a4	0x40	differs	callers	func_0202d464	0x0202d464	0x40	differs	callers
 func_0202d85c	main	function	0x0202d85c	0x84	func_0202d4e4	0x0202d4e4	0x84	differs	callers	func_0202d4a4	0x0202d4a4	0x84	differs	callers
@@ -864,7 +864,7 @@ Sound_LoadBank	main	function	0x0202fd10	0x60	func_0202f808	0x0202f808	0x60	same	
 Sound_LoadBankWaveArchives	main	function	0x0202fd70	0xd4	func_0202f868	0x0202f868	0xd4	same	proven	func_0202f828	0x0202f828	0xd4	same	proven
 func_0202fe44	main	function	0x0202fe44	0xc	-	-	-	-	-	-	-	-	-	-
 func_0202fe50	main	function	0x0202fe50	0x10	-	-	-	-	-	-	-	-	-	-
-func_0202fe60	main	function	0x0202fe60	0x1e0	func_0202f93c	0x0202f93c	0x1b4	differs	callers	func_0202f8fc	0x0202f8fc	0x1b4	differs	callers
+func_0202fe60	main	function	0x0202fe60	0x1e0	func_0202f93c	0x0202f93c	0x1b4	differs	weak	func_0202f8fc	0x0202f8fc	0x1b4	differs	weak
 func_02030040	main	function	0x02030040	0x1f0	func_0202faf0	0x0202faf0	0x188	differs	callers	func_0202fab0	0x0202fab0	0x188	differs	callers
 func_02030230	main	function	0x02030230	0x48	func_0202fc78	0x0202fc78	0x48	differs	weak	func_0202fc38	0x0202fc38	0x48	differs	weak
 func_02030278	main	function	0x02030278	0x440	func_0202fcc0	0x0202fcc0	0x4a8	differs	callers	func_0202fc80	0x0202fc80	0x4a8	differs	callers
@@ -6352,7 +6352,7 @@ data_020928d8	main	data	0x020928d8	0x44	data_02091118	0x02091118	0x44	same	prove
 data_0209291c	main	data	0x0209291c	0xc	data_0209115c	0x0209115c	0xc	same	proven	data_020910fc	0x020910fc	0xc	same	proven
 data_02092928	main	data	0x02092928	0x48	data_02091168	0x02091168	0x48	same	proven	data_02091108	0x02091108	0x48	same	proven
 data_02092970	main	data	0x02092970	0x118	data_020911b0	0x020911b0	0x118	refs	weak	data_02091150	0x02091150	0x118	refs	weak
-data_02092a88	main	data	0x02092a88	0x34	data_020912c8	0x020912c8	0x34	same	proven	data_02091268	0x02091268	0x34	same	proven
+data_02092a88	main	data	0x02092a88	0x34	data_020912c8	0x020912c8	0x34	same	callers	data_02091268	0x02091268	0x34	same	callers
 data_02092abc	main	data	0x02092abc	0x30	data_020912fc	0x020912fc	0x30	same	proven	data_0209129c	0x0209129c	0x30	same	proven
 data_02092aec	main	data	0x02092aec	0x1c	data_0209132c	0x0209132c	0x1c	same	proven	data_020912cc	0x020912cc	0x1c	same	proven
 data_02092b08	main	data	0x02092b08	0x54	data_02091348	0x02091348	0x54	differs	callers	data_020912e8	0x020912e8	0x54	differs	callers
@@ -6368,7 +6368,7 @@ data_02092c00	main	data	0x02092c00	0x28	-	-	-	-	-	-	-	-	-	-
 data_02092c28	main	data	0x02092c28	0xc	-	-	-	-	-	-	-	-	-	-
 data_02092c34	main	data	0x02092c34	0x4	-	-	-	-	-	-	-	-	-	-
 data_02092c38	main	data	0x02092c38	0x10	-	-	-	-	-	-	-	-	-	-
-data_02092c48	main	data	0x02092c48	0x28	data_02091474	0x02091474	0x18	differs	callers	data_02091414	0x02091414	0x18	differs	callers
+data_02092c48	main	data	0x02092c48	0x28	data_02091474	0x02091474	0x18	differs	weak	data_02091414	0x02091414	0x18	differs	weak
 data_02092c70	main	data	0x02092c70	0x28	-	-	-	-	-	-	-	-	-	-
 data_02092c98	main	data	0x02092c98	0x14	-	-	-	-	-	-	-	-	-	-
 data_02092cac	main	data	0x02092cac	0x20	-	-	-	-	-	-	-	-	-	-
@@ -6386,8 +6386,8 @@ data_02092e1c	main	data	0x02092e1c	0x4	data_02091604	0x02091604	0x4	same	callers
 data_02092e20	main	data	0x02092e20	0x18	data_02091608	0x02091608	0x18	bytes	weak	data_020915a8	0x020915a8	0x18	bytes	weak
 data_02092e38	main	data	0x02092e38	0x10	-	-	-	-	-	-	-	-	-	-
 data_02092e48	main	data	0x02092e48	0x2c	data_02091630	0x02091630	0x2c	bytes	weak	data_020915d0	0x020915d0	0x2c	bytes	weak
-data_02092e74	main	data	0x02092e74	0x18	data_0209165c	0x0209165c	0x18	same	proven	data_020915fc	0x020915fc	0x18	same	proven
-data_02092e8c	main	data	0x02092e8c	0x14	data_02091674	0x02091674	0x14	same	proven	data_02091614	0x02091614	0x14	same	proven
+data_02092e74	main	data	0x02092e74	0x18	data_0209165c	0x0209165c	0x18	same	callers	data_020915fc	0x020915fc	0x18	same	callers
+data_02092e8c	main	data	0x02092e8c	0x14	data_02091674	0x02091674	0x14	same	callers	data_02091614	0x02091614	0x14	same	callers
 data_02092ea0	main	data	0x02092ea0	0x20	-	-	-	-	-	-	-	-	-	-
 data_02092ec0	main	data	0x02092ec0	0x4	-	-	-	-	-	-	-	-	-	-
 data_02092ec4	main	data	0x02092ec4	0x28	-	-	-	-	-	-	-	-	-	-
@@ -7303,7 +7303,7 @@ func_ov000_021b8c1c	ov000	function	0x021b8c1c	0x18	func_ov000_021b6b70	0x021b6b7
 func_ov000_021b8c34	ov000	function	0x021b8c34	0x10	func_ov000_021b6b88	0x021b6b88	0x10	same	proven	func_ov000_021b6a88	0x021b6a88	0x10	same	proven
 func_ov000_021b8c44	ov000	function	0x021b8c44	0x10	func_ov000_021b6b98	0x021b6b98	0x10	same	proven	func_ov000_021b6a98	0x021b6a98	0x10	same	proven
 func_ov000_021b8c54	ov000	function	0x021b8c54	0x14	func_ov000_021b6ba8	0x021b6ba8	0x14	same	proven	func_ov000_021b6aa8	0x021b6aa8	0x14	same	proven
-func_ov000_021b8c68	ov000	function	0x021b8c68	0xc	func_ov000_021b6bbc	0x021b6bbc	0xc	same	proven	func_ov000_021b6abc	0x021b6abc	0xc	same	proven
+func_ov000_021b8c68	ov000	function	0x021b8c68	0xc	func_ov000_021b6bbc	0x021b6bbc	0xc	same	callers	func_ov000_021b6abc	0x021b6abc	0xc	same	callers
 func_ov000_021b8c74	ov000	function	0x021b8c74	0xc	func_ov000_021b6bc8	0x021b6bc8	0xc	same	proven	func_ov000_021b6ac8	0x021b6ac8	0xc	same	proven
 func_ov000_021b8c80	ov000	function	0x021b8c80	0x18	func_ov000_021b6bd4	0x021b6bd4	0x18	same	proven	func_ov000_021b6ad4	0x021b6ad4	0x18	same	proven
 func_ov000_021b8c98	ov000	function	0x021b8c98	0x18	func_ov000_021b6bec	0x021b6bec	0x18	same	proven	func_ov000_021b6aec	0x021b6aec	0x18	same	proven
@@ -12508,7 +12508,7 @@ data_ov011_0226c2e4	ov011	bss	0x0226c2e4	0x8	data_ov011_02283124	0x02283124	0x8	
 data_ov011_0226c2ec	ov011	bss	0x0226c2ec	0xdc	data_ov011_0228312c	0x0228312c	0xdc	same	proven	data_ov011_02280f4c	0x02280f4c	0xdc	same	proven
 data_ov011_0226c3c8	ov011	bss	0x0226c3c8	0x8d4	data_ov011_02283208	0x02283208	0x8d4	same	proven	data_ov011_02281028	0x02281028	0x8d4	same	proven
 data_ov011_0226cc9c	ov011	bss	0x0226cc9c	0x390	data_ov011_02283adc	0x02283adc	0x390	same	proven	data_ov011_022818fc	0x022818fc	0x390	same	proven
-data_ov011_0226d02c	ov011	bss	0x0226d02c	0x3c	data_ov011_02283e6c	0x02283e6c	0x3c	same	proven	data_ov011_02281c8c	0x02281c8c	0x3c	same	proven
+data_ov011_0226d02c	ov011	bss	0x0226d02c	0x3c	data_ov011_02283e6c	0x02283e6c	0x3c	same	callers	data_ov011_02281c8c	0x02281c8c	0x3c	same	callers
 data_ov011_0226d068	ov011	bss	0x0226d068	0x4	data_ov011_02283ea8	0x02283ea8	0x4	same	callers	data_ov011_02281cc8	0x02281cc8	0x4	same	callers
 data_ov011_0226d06c	ov011	bss	0x0226d06c	0x5630	data_ov011_02283eac	0x02283eac	0x5630	same	proven	data_ov011_02281ccc	0x02281ccc	0x5630	same	proven
 data_ov011_0227269c	ov011	bss	0x0227269c	0x69d0	data_ov011_022894dc	0x022894dc	0x69d0	same	proven	data_ov011_022872fc	0x022872fc	0x69d0	same	proven
@@ -12583,8 +12583,8 @@ func_ov014_0225fc5c	ov014	function	0x0225fc5c	0x48	func_ov014_02276c3c	0x02276c3
 data_ov014_0225fca4	ov014	data	0x0225fca4	0x28	data_ov014_02276c84	0x02276c84	0x28	same	proven	data_ov014_02274aa4	0x02274aa4	0x28	same	proven
 data_ov014_0225fccc	ov014	data	0x0225fccc	0x34	data_ov014_02276cac	0x02276cac	0x34	same	proven	data_ov014_02274acc	0x02274acc	0x34	same	proven
 data_ov014_0225fd00	ov014	data	0x0225fd00	0x40	data_ov014_02276ce0	0x02276ce0	0x40	same	proven	data_ov014_02274b00	0x02274b00	0x40	same	proven
-data_ov014_0225fd40	ov014	data	0x0225fd40	0x10	data_ov014_02276d20	0x02276d20	0x10	same	proven	data_ov014_02274b40	0x02274b40	0x10	same	proven
-data_ov014_0225fd60	ov014	data	0x0225fd60	0xc	data_ov014_02276d40	0x02276d40	0xc	same	proven	data_ov014_02274b60	0x02274b60	0xc	same	proven
+data_ov014_0225fd40	ov014	data	0x0225fd40	0x10	data_ov014_02276d20	0x02276d20	0x10	same	callers	data_ov014_02274b40	0x02274b40	0x10	same	callers
+data_ov014_0225fd60	ov014	data	0x0225fd60	0xc	data_ov014_02276d40	0x02276d40	0xc	same	callers	data_ov014_02274b60	0x02274b60	0xc	same	callers
 data_ov014_0225fd6c	ov014	data	0x0225fd6c	0x14	data_ov014_02276dd8	0x02276dd8	0x14	same	proven	data_ov014_02274bf8	0x02274bf8	0x14	same	proven
 data_ov014_0225fd80	ov014	data	0x0225fd80	0x14	data_ov014_02276e00	0x02276e00	0x14	same	proven	data_ov014_02274c20	0x02274c20	0x14	same	proven
 data_ov014_0225fd94	ov014	data	0x0225fd94	0x14	data_ov014_02276e14	0x02276e14	0x14	same	proven	data_ov014_02274c34	0x02274c34	0x14	same	proven
@@ -15998,7 +15998,7 @@ data_ov020_0227e820	ov020	data	0x0227e820	0xc	data_ov020_0227c478	0x0227c478	0xc
 data_ov020_0227e82c	ov020	data	0x0227e82c	0xc	data_ov020_0227c490	0x0227c490	0xc	same	proven	data_ov020_0227c1f0	0x0227c1f0	0xc	same	proven
 data_ov020_0227e838	ov020	data	0x0227e838	0xc	data_ov020_0227c484	0x0227c484	0xc	differs	callers	data_ov020_0227c1e4	0x0227c1e4	0xc	differs	callers
 data_ov020_0227e844	ov020	data	0x0227e844	0x14	data_ov020_0227c49c	0x0227c49c	0x14	same	proven	data_ov020_0227c1fc	0x0227c1fc	0x14	same	proven
-data_ov020_0227e858	ov020	data	0x0227e858	0x4	data_ov020_0227c4b0	0x0227c4b0	0x4	same	proven	data_ov020_0227c210	0x0227c210	0x4	same	proven
+data_ov020_0227e858	ov020	data	0x0227e858	0x4	data_ov020_0227c4b0	0x0227c4b0	0x4	same	weak	data_ov020_0227c210	0x0227c210	0x4	same	weak
 data_ov020_0227e85c	ov020	data	0x0227e85c	0x18	data_ov020_0227c4b4	0x0227c4b4	0x18	same	proven	data_ov020_0227c214	0x0227c214	0x18	same	proven
 data_ov020_0227e874	ov020	data	0x0227e874	0x18	data_ov020_0227c4cc	0x0227c4cc	0x18	same	proven	data_ov020_0227c22c	0x0227c22c	0x18	same	proven
 data_ov020_0227e88c	ov020	data	0x0227e88c	0x18	data_ov020_0227c4e4	0x0227c4e4	0x18	same	proven	data_ov020_0227c244	0x0227c244	0x18	same	proven
@@ -16508,7 +16508,7 @@ data_ov022_02267ac4	ov022	data	0x02267ac4	0xc	data_ov022_0227ea24	0x0227ea24	0xc
 data_ov022_02267ad0	ov022	data	0x02267ad0	0xc	data_ov022_0227ea30	0x0227ea30	0xc	same	proven	data_ov022_0227c830	0x0227c830	0xc	same	proven
 data_ov022_02267adc	ov022	data	0x02267adc	0x10	data_ov022_0227ea3c	0x0227ea3c	0x10	same	proven	data_ov022_0227c83c	0x0227c83c	0x10	same	proven
 data_ov022_02267aec	ov022	data	0x02267aec	0x14	data_ov022_0227ea4c	0x0227ea4c	0x14	same	proven	data_ov022_0227c84c	0x0227c84c	0x14	same	proven
-data_ov022_02267b00	ov022	data	0x02267b00	0x10	data_ov022_0227ea60	0x0227ea60	0x10	same	proven	data_ov022_0227c860	0x0227c860	0x10	same	proven
+data_ov022_02267b00	ov022	data	0x02267b00	0x10	data_ov022_0227ea60	0x0227ea60	0x10	same	callers	data_ov022_0227c860	0x0227c860	0x10	same	callers
 data_ov022_02267b10	ov022	data	0x02267b10	0x18	data_ov022_0227ea70	0x0227ea70	0x18	same	proven	data_ov022_0227c870	0x0227c870	0x18	same	proven
 data_ov022_02267b28	ov022	data	0x02267b28	0xc	data_ov022_0227ea88	0x0227ea88	0xc	same	proven	data_ov022_0227c888	0x0227c888	0xc	same	proven
 data_ov022_02267b34	ov022	data	0x02267b34	0xc	data_ov022_0227ea94	0x0227ea94	0xc	same	proven	data_ov022_0227c894	0x0227c894	0xc	same	proven

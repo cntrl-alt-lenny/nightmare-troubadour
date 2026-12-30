@@ -120,6 +120,48 @@ class PairRegionsTest(unittest.TestCase):
         o.refs["ov000", 0x10c] = pr.Ref("x", 0x2002, ("ov000",))
         assert any("reaches" in x for x in pr.audit(gs, good))
 
+    def test_proof_does_not_spread_from_a_row_that_is_not_proven(self):
+        # one table: its first pointer reaches one of two like objects, its second something else in USA
+        table = [0, 0, 0x11111111, 0x22222222]
+        like = [(0x1000, "data", 8), (0x1010, "data", 8), (0x1020, "bss", 4), (0x1024, "bss", 4)]
+        caller = (0x300, loads(0), {12: 0x1020})  # says that 1020 is 1020, against the table
+        e = region("eur", [(0x100, loads(0), {12: 0x2000}), caller], [*like, (0x2000, "data", 16)])
+        o = region("usa", [(0x100, loads(0), {12: 0x2000}), (0x300, *caller[1:])], [*like, (0x2000, "data", 16)])
+        for g, second in ((e, 0x1020), (o, 0x1024)):
+            code = bytearray(g.image["ov000"][1])
+            code[0x2000:0x2010] = struct.pack("<4I", *table)
+            g.image["ov000"] = 0, bytes(code)
+            for at, to in ((0x2000, 0x1000), (0x2004, second)):
+                g.refs["ov000", at] = pr.Ref("x", to, ("ov000",))
+            g.froms["ov000"] = sorted(a for _, a in g.refs)
+        m = pr.Matcher(e, o)
+        votes = m.count()
+        self.assertNotEqual(m.confidence(("ov000", 0x2000), votes), "proven")
+        self.assertEqual(m.pairs["ov000", 0x1000], ("ov000", 0x1000))
+        self.assertNotEqual(m.confidence(("ov000", 0x1000), votes), "proven")
+
+    def test_like_pointers_of_four_bytes_are_competitors(self):
+        # two pointers to the same proven place; only a function that differs says which is which
+        e, o = (region(n, [(0x100, loads(0), {12: 0x2000}), (0x200, [0xE59F000C, 0xE3A01001, 0xE3A02002, 0xE3A03003, *extra, RET, 0], {pool: 0x1000})],
+                       [(0x1000, "data", 4), (0x1010, "data", 4), (0x2000, "bss", 4)])
+                for n, extra, pool in (("eur", [], 20), ("usa", [0xE3A0C00C], 20)))
+        for g in (e, o):
+            for at in (0x1000, 0x1010):
+                g.refs["ov000", at] = pr.Ref("x", 0x2000, ("ov000",))
+            g.froms["ov000"] = sorted(a for _, a in g.refs)
+        m = pr.Matcher(e, o)
+        votes = m.count()
+        self.assertEqual(m.confidence(("ov000", 0x2000), votes), "proven")
+        self.assertEqual(m.pairs["ov000", 0x1000], ("ov000", 0x1000))
+        self.assertNotEqual(m.confidence(("ov000", 0x1000), votes), "proven")
+
+    def test_audit_lists_references_that_reach_nothing_on_both_sides(self):
+        e, o = (region(n, [(0x100, loads(0), {12: 0x3000})], []) for n in ("eur", "usa"))
+        row = ["f", "ov000", "function", "0x100", "0x18", *["n", "0x100", "0x18", "refs", "callers"] * 2]
+        found = pr.audit({"eur": e, "usa": o, "jpn": o}, [row])
+        self.assertEqual(len(found), 2)
+        self.assertIn("nothing known", found[0])
+
 
 if __name__ == "__main__":
     unittest.main()
