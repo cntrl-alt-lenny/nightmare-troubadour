@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Check docs/ledger/attempts.tsv, the append-only record of every try at a function.
+"""Check docs/ledger/attempts.tsv, the append-only record of the tries that did not match.
 
 Tools and people read the ledger to choose what to try next, so a bad row can hide a
 function or repeat a failed try. Checked here, for each row, against config/eur:
 
   * the eleven columns, a known result, a percentage from 0 to 100 or "unknown";
-  * "shipped" means 100, "parked" means less, "not-attempted" has no percentage;
+  * "parked" means less than 100, "not-attempted" has no percentage;
+  * "shipped" means 100, and the function lies in a complete range of a source file that
+    is there, by delinks.txt. A match needs no row: such a row only corrects an earlier one;
   * the address is a function of that module, and the size is the one in symbols.txt.
     A parked row may keep the old size of a function whose boundary was corrected
     later, when docs/ledger/merged-functions.tsv lists the piece.
@@ -27,7 +29,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from parsers import parse_symbols_file  # noqa: E402
+from parsers import parse_delinks_file, parse_symbols_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER = Path("docs/ledger/attempts.tsv")
@@ -41,6 +43,28 @@ RESULTS = ("shipped", "parked", "not-attempted")
 UNKNOWN = "unknown"
 Key = tuple[str, str]  # module, address
 Piece = tuple[str, str, int]
+
+
+def matched_functions(root: Path) -> set[Key]:
+    """(module, address) of every function of config/eur that a complete source file covers."""
+    covered = set()
+    arm9 = root / "config/eur/arm9"
+    for path in sorted(arm9.rglob("delinks.txt")):
+        module = "main" if path.parent == arm9 else path.parent.name
+        ranges = [
+            (start, end)
+            for unit in parse_delinks_file(path)[1]
+            if unit["status"] == "complete" and unit["source"].startswith(("src/", "libs/"))
+            and (root / unit["source"]).is_file()
+            for _section, start, end in unit["sections"]
+        ]
+        if ranges:
+            covered |= {
+                (module, f"0x{symbol.addr:08x}") for symbol in parse_symbols_file(path.with_name("symbols.txt"), module)
+                if symbol.is_function
+                and any(start <= symbol.addr and symbol.addr + symbol.size <= end for start, end in ranges)
+            }
+    return covered
 
 
 def function_sizes(root: Path) -> dict[Key, int]:
@@ -92,7 +116,8 @@ def merged_pieces(root: Path, sizes: dict[Key, int]) -> set[Piece]:
     return pieces
 
 
-def row_errors(row: dict[str, str], sizes: dict[Key, int], merged: set[Piece] | frozenset = frozenset()) -> list[str]:
+def row_errors(row: dict[str, str], sizes: dict[Key, int], merged: set[Piece] | frozenset = frozenset(),
+               matched: set[Key] | frozenset = frozenset()) -> list[str]:
     """What is wrong with one row; an empty list when nothing is."""
     if None in row or None in row.values():
         return [f"expected {len(FIELDS)} columns"]
@@ -117,6 +142,8 @@ def row_errors(row: dict[str, str], sizes: dict[Key, int], merged: set[Piece] | 
     key = (row["module"], row["addr"])
     if result == "parked" and size.isdecimal() and (*key, int(size)) in merged:
         return errors
+    if result == "shipped" and key not in matched:
+        errors.append("shipped, but no complete source file covers it in delinks.txt")
     if key not in sizes:
         errors.append(f"config/eur has no function at {row['module']} {row['addr']}")
     elif size != str(sizes[key]):
@@ -138,12 +165,13 @@ def audit(path: Path, root: Path = ROOT) -> tuple[int, list[str]]:
         rows = read_rows(path)
         sizes = function_sizes(root)
         merged = merged_pieces(root, sizes)
+        matched = matched_functions(root) if any(row["result"] == "shipped" for row in rows) else set()
     except ValueError as exc:
         return 0, [str(exc)]
     return len(rows), [
         f"line {number}: {error}"
         for number, row in enumerate(rows, 2)
-        for error in row_errors(row, sizes, merged)
+        for error in row_errors(row, sizes, merged, matched)
     ]
 
 
