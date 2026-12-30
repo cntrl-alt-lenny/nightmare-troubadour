@@ -28,6 +28,10 @@ src/overlay021/func_ov021_0225f894.c:
     complete
     .text start:0x0225f894 end:0x0225f8e4
 
+src/overlay021/func_ov021_0225f8e4.c:
+    complete
+    .text start:0x0225f8e4 end:0x0225fae4
+
 src/overlay021/func_ov021_0225fc90.c:
     complete
     .text start:0x0225fc90 end:0x0225fd34

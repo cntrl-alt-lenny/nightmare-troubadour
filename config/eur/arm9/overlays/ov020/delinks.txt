@@ -3741,6 +3741,10 @@ src/overlay020/Ov020_ChooseSummonEventSlot.c:
     complete
     .text start:0x0221cd7c end:0x0221cdd8
 
+src/overlay020/Ov020_ChooseFieldTargetAndSaveId.c:
+    complete
+    .text start:0x0221cdd8 end:0x0221cf18
+
 src/overlay020/func_ov020_0221d100.c:
     complete
     .text start:0x0221d100 end:0x0221d18c
@@ -3768,6 +3772,10 @@ src/overlay020/Ov020_ChooseOpponent.c:
 src/overlay020/Ov020_ChooseOwnPlayer.c:
     complete
     .text start:0x0221dbf4 end:0x0221dc1c
+
+src/overlay020/Ov020_ChooseMooyanCurry.c:
+    complete
+    .text start:0x0221dc1c end:0x0221dd64
 
 src/overlay020/func_ov020_0221dd64.c:
     complete
@@ -4601,6 +4609,10 @@ src/overlay020/func_ov020_0224136c.c:
     complete
     .text start:0x0224136c end:0x0224149c
 
+src/overlay020/func_ov020_022414d4.c:
+    complete
+    .text start:0x022414d4 end:0x02241628
+
 src/overlay020/Ov020_AiHasCardInHandOrField.c:
     complete
     .text start:0x022447c4 end:0x02244818
@@ -5344,6 +5356,10 @@ src/overlay020/Ov020_RemoveCardFromPileView.c:
 src/overlay020/Ov020_GetPileTopPosition.c:
     complete
     .text start:0x0225a5f0 end:0x0225a728
+
+src/overlay020/func_ov020_0225a8d8.c:
+    complete
+    .text start:0x0225a8d8 end:0x0225aa3c
 
 src/overlay020/Ov020_UpdatePileView.c:
     complete
