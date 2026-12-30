@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360" role="img" aria-labelledby="t d"><title id="t">What the game is made of</title><desc id="d">Share of the European game code: the duel 51%, engine and libraries 25%, decks and cards 9%, story and map 9%, menus and the rest 4%, wireless 2%.</desc><style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}</style>
+<rect width="880" height="360" rx="8" fill="#1f2429"/><text x="22" y="33" fill="#f5f5f5" font-size="18" font-weight="600">What the game is made of</text><text x="858" y="33" fill="#aeb6c2" font-size="13" text-anchor="end">1.6 MB of code, by share</text>
+<rect x="22.0" y="52.0" width="422.7" height="286.0" rx="6" fill="#c43a5c"/>
+<text x="36.0" y="79.0" fill="#fff" font-size="17" font-weight="600">The duel</text><text x="36.0" y="100.0" fill="#fff" font-size="13">cards, rules, computer player</text>
+<text x="430.7" y="324.0" fill="#fff" font-size="26" font-weight="600" text-anchor="end">51%</text>
+<rect x="448.7" y="52.0" width="208.3" height="286.0" rx="6" fill="#6a45c4"/>
+<text x="462.7" y="79.0" fill="#fff" font-size="17" font-weight="600">Engine and libraries</text><text x="462.7" y="100.0" fill="#fff" font-size="13">3D, sound, memory</text>
+<text x="643.0" y="324.0" fill="#fff" font-size="26" font-weight="600" text-anchor="end">25%</text>
+<rect x="661.0" y="52.0" width="197.0" height="100.0" rx="6" fill="#c78a1c"/>
+<text x="675.0" y="79.0" fill="#fff" font-size="17" font-weight="600">Decks and cards</text><text x="675.0" y="100.0" fill="#fff" font-size="13">trunk, kiosk, passwords</text>
+<text x="844.0" y="138.0" fill="#fff" font-size="26" font-weight="600" text-anchor="end">9%</text>
+<rect x="661.0" y="156.0" width="197.0" height="103.6" rx="6" fill="#2f9e8f"/>
+<text x="675.0" y="183.0" fill="#fff" font-size="17" font-weight="600">Story and map</text><text x="675.0" y="204.0" fill="#fff" font-size="13">map, rooms, scripts</text>
+<text x="844.0" y="245.6" fill="#fff" font-size="26" font-weight="600" text-anchor="end">9%</text>
+<rect x="661.0" y="263.6" width="197.0" height="42.0" rx="6" fill="#8a4f9e"/>
+<text x="675.0" y="289.5" fill="#fff" font-size="13" font-weight="600">Menus and the rest</text>
+<text x="844.0" y="290.5" fill="#fff" font-size="17" font-weight="600" text-anchor="end">4%</text>
+<rect x="661.0" y="309.5" width="197.0" height="28.5" rx="6" fill="#3f6fc9"/>
+<text x="675.0" y="328.8" fill="#fff" font-size="13" font-weight="600">Wireless</text>
+<text x="844.0" y="329.8" fill="#fff" font-size="17" font-weight="600" text-anchor="end">2%</text>
+</svg>

@@ -12,7 +12,7 @@ build.ninja
 .ninja_deps
 objdiff.json
 *.xMAP
-/assets/
+/assets/progress-*.svg
 
 # Downloaded tools
 /dsd
