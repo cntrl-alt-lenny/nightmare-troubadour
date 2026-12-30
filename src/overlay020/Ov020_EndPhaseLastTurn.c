@@ -1,4 +1,4 @@
-#include "game/ov020_battle.h"
+#include "game/ov020_areas.h"
 #include "game/card_ids.h"
 #include "game/ov020_display_commands.h"
 #include "game/ov020_slot_effects.h"

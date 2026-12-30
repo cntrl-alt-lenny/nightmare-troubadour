@@ -1,5 +1,4 @@
 #include "game/ov020_field.h"
-#include "game/ov020_chain.h"
 
 /* The player must be at least 7000 life points behind. */
 int Ov020_CanActivateSelfDestructButton(Ov020Effect *effect) {

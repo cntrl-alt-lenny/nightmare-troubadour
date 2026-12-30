@@ -1,3 +1,4 @@
+#include "game/ov000_core.h"
 #include "game/ov000_story.h"
 
 int Ov000_IsFadeOver(void) {

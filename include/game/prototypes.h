@@ -3,7 +3,6 @@
 #ifndef GAME_PROTOTYPES_H_
 #define GAME_PROTOTYPES_H_
 
-#include "game/deck_cards.h"
 #include "game/ov020_card_word.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_duel.h"
@@ -18,7 +17,6 @@ struct CardFiles;
 struct CardRecord;
 struct CardTextState;
 struct CellAnimation;
-struct DeckCards;
 struct FndList;
 struct G2dCellBank;
 struct G3dMatResult;
@@ -27,7 +25,6 @@ struct G3dResFile;
 struct GraphicsFile;
 struct ListRow;
 struct Matrix43;
-struct MonsterPictures;
 struct MtxFx43;
 struct OSMutex;
 struct OSMutexQueue;
@@ -47,7 +44,6 @@ struct Ov020Node;
 struct Ov020PileView;
 struct Ov020SpriteEffect;
 struct Ov020SpriteEffects;
-struct PackFiles;
 struct Portrait;
 struct Script;
 struct SndBank;
@@ -82,10 +78,6 @@ extern void Recipe_DoNothing(void);
 extern int Recipe_Delete(int group, int slot);
 struct Object3d;
 struct Model;
-struct ColourTracks;
-struct MatrixTracks;
-struct TextureTracks;
-struct VisibilityTracks;
 struct DisplayList;
 struct ModelPalette;
 struct NodeAnimation;
@@ -140,7 +132,6 @@ extern void Wh_Reset(void);
 extern int Wh_End(void);
 extern void Wh_OnGameInfoSet(union WmEvent *event);
 struct ScriptObjectState;
-struct ScriptMotionCommand;
 struct ScriptCamera;
 extern int Script_ReleaseCamera(struct ScriptCamera *camera);
 struct ScriptVec;
@@ -148,14 +139,9 @@ struct ScriptLightSet;
 struct ScriptEffect;
 extern int Script_ReleaseEffect(struct ScriptEffect *effect);
 extern unsigned int Card_GetRarity(int id);
-struct SoundArcBlock;
-struct SoundReadSlot;
 struct SoundStreamCursor;
 struct SoundStreamPlayer;
-struct CpsSocket;
 struct OSThread;
-struct CpsSsl;
-struct CpsSslPublicKey;
 struct FndHeapHead;
 struct FndMBlock;
 struct FndMBlockList;
@@ -216,7 +202,6 @@ extern int Os_UnlockCartridgeBus(int);
 extern int Os_UnlockWord(int id, struct OSLockWord *lock, void (*callback)(void));
 struct TextSink;
 extern void string_fill_char(struct TextSink *, char val, int count);
-extern int OS_SetSwitchThreadCallback(int callback);
 struct OSMessageQueue;
 struct Alarm;
 extern void OS_GetMacAddress(u8 *dst);
@@ -245,7 +230,6 @@ struct WmDataSharing;
 extern void CTRDGi_CallbackForInitModuleInfo(int, int);
 extern u8 Math_CountSetBits(u32);
 extern void * memchr(const void *data, s32 value, s32 size);
-struct Point;
 extern int Ov013_ShowFirstPictures(void);
 extern int Ov013_UpdateLogos(void);
 extern int Ov013_FinishLogos(void);
@@ -457,7 +441,7 @@ struct Ov020Command;
 extern void Ov020_StoreCommandStub(struct Ov020Command *);
 
 extern void Ov020_AdvanceStoredCommandStub(void);
-extern void Ov020_CopyDuelBytes(void *destination, const void *source, int size);
+extern void Ov020_CopyDuelBytes(void *destination, const void *source, unsigned int size);
 extern void string_put_char(struct TextSink *out, char c);
 
 #endif /* GAME_PROTOTYPES_H_ */

@@ -1,5 +1,4 @@
 #include "game/ov020_field.h"
-#include "game/ov020_ai.h"
 
 s32 Ov020_AiUsesBurningLand(Ov020Effect *effect) {
     u32 side = effect->player;

@@ -1,6 +1,5 @@
 /* One frame of a portrait: its animations, and its way to another place, which ends slowly. */
 #include "game/cell_animation.h"
-#include <nnsys/g2d.h>
 
 #include "game/ov000_story.h"
 

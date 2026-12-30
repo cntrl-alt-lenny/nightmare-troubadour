@@ -2,7 +2,6 @@
 #include "game/ov020_slot_effects.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_turn.h"
-#include "game/ov020_effect_steps.h"
 
 /* Keep the original starting turn if the countdown is already running. */
 int Ov020_ResolveFinalCountdown(Ov020Effect *effect) {

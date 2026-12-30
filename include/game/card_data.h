@@ -8,18 +8,6 @@
  * combat values in each row count tens, with all nine bits set for "?". */
 enum { CARD_FIRST_ID = 4000, CARD_STAT_UNKNOWN = 0x1ff };
 
-typedef struct PackFiles {
-    int *words;
-    char *names, *unk08;
-} PackFiles;
-
-typedef struct {
-    char unk00[0xc];
-} MonsterPictureEntry;
-typedef struct MonsterPictures {
-    MonsterPictureEntry *unk00;
-} MonsterPictures;
-
 /* The three callers supply their own storage independently. */
 typedef struct {
     CardFiles *cards;

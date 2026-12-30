@@ -1,3 +1,4 @@
+#include "game/scene2d.h"
 #include "game/background_load.h"
 #include "game/card_stats.h"
 #include "game/ov022_core.h"

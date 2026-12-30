@@ -1,5 +1,7 @@
-extern void Ov020_StartScreenCommand(int kind, int a, int b, int c);
+#include "game/ov020_prompt.h"
+#include "game/ov020_screen.h"
+#include "game/ov020_screen_command.h"
 
-void Ov020_AskForDieFaces(int text, int count) {
-    Ov020_StartScreenCommand(0x31, 9, text, count);
+int Ov020_AskForDieFaces(int text, int count) {
+    return Ov020_StartScreenCommand(SCREEN_PROMPT, PROMPT_DIE, text, count);
 }

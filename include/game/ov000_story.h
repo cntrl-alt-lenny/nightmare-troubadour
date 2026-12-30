@@ -1,13 +1,11 @@
 #ifndef GAME_OV000_STORY_H_
 #define GAME_OV000_STORY_H_
 
-#include "game/animation_bank.h"
 #include "game/scene2d.h"
 #include "game/ov000_curve.h"
 #include <nitro/vec.h>
 #include "game/types.h"
 #include "game/angle_tables.h"
-#include "ov000_core.h"
 
 typedef long long s64;
 #define FX_MUL(a, b) ((int)(((s64)(a) * (b) + 0x800) >> 12))
@@ -49,7 +47,7 @@ typedef struct {
     u32 : 10;
     u32 planes : 8, : 8, : 16;   /* 0x0c: that are shown */
     ScreenWindow unk10[2];
-    u32 : 3;
+    u32 windowMode : 3;             /* 0x28: which windows are on */
     u32 : 3;
     u32 : 5, : 21;
 } ScreenState;                      /* 0x2c bytes */
@@ -77,30 +75,8 @@ extern void Ov000_UpdateFade(void);
 /* The scroll bar */
 extern u32 Ov000_FindScrollValue(Ov000Curve *bar);
 
-/* The back button of a menu: tables with one button each. The numbers behind them are not used. */
-#define BACK_BUTTONS 1
-
-/* A text on sprites, in one row or more */
-typedef struct {
-    Vec3 unk00;
-    char *unk0c;
-    u32 unk10;
-    TextDraw unk14;
-    int unk18;
-    u32 : 1;
-    u32 : 1;
-    u32 : 4;
-    u32 : 6, : 6;
-    u32 : 6;
-    u32 : 6;
-    u32 : 2;
-    u32 : 4, : 4, : 4;
-    u32 : 2, : 18;
-} Label;                            /* 0x24 bytes */
-
 #define EXPRESSIONS 8
 enum { PART_PERSON, PART_EYES, PART_MOUTH, PARTS };         /* three sprites for each */
-#include "sprite_palette.h"
 typedef struct Portrait {
     char unk00[0x8];
     CellAnimation *sprites[EXPRESSIONS * PARTS];            /* 0x08 */
@@ -197,73 +173,6 @@ typedef struct {
 } Background;                       /* 0x30 bytes */
 
 struct GraphicsFile;
-
-enum { ICON_TOUCH = 1, ICON_FINGER = 2, ICONS = 8 };       /* "touch the screen"; it points down */
-#define WINDOW_BUTTONS 8
-typedef struct Point {
-    int unk00, unk04;
-} Point;
-typedef struct {
-    AnimationBank *unk00;
-    CellBank *unk04;
-    CellAnimation *unk08[ICONS];
-    void *unk28[2];
-    AnimationBank *unk30;
-    CellBank *unk34;
-    int unk38[2];
-    CellAnimation *unk40[2];
-    CellAnimation *unk48[WINDOW_BUTTONS];
-    void *unk68[2];
-    int unk70[2];
-    Label unk78;
-    char unk9c[0xa8];
-    Point unk144, unk14c;
-    Ov000Button unk154[BACK_BUTTONS];
-    int unk168;
-    void (*unk16c)(int size);
-    int (*unk170)(void);
-    void (*unk174)(void);
-    TextState unk178, unk1ac, unk1e0, unk214;
-    int unk248;
-    char *unk24c, *unk250;
-    char *unk254, *unk258;
-    void *unk25c, *unk260;
-    int unk264;
-    int unk268;
-    struct {
-        u32 : 4;
-        u32 : 1;
-        u32 : 1, : 1;
-        u32 : 2;
-        u32 : 2;
-        u32 : 1;
-        u32 : 1;
-        u32 : 8;
-        u32 : 2;
-        u32 phase : 8, : 1;
-    };
-    struct {
-        u32 : 8;
-        u32 : 1;
-        u32 : 1;
-        u32 : 1;
-        u32 waitsForKey : 1;
-        u32 choice : 4;         /* from 1 */
-        u32 : 8;
-        u32 menuPhase : 8;      /* MENU_PHASE_... */
-    };
-    u32 : 1;
-    u32 open : 1;
-    u32 : 4;
-    u32 : 1;
-    u32 : 3;
-    u32 : 3;
-    u32 : 1;
-    u32 : 8;
-    u32 : 8, : 2;
-    u32 : 8, : 8;
-    u32 : 1, : 15;
-} StoryWindow;                      /* 0x27c bytes */
 
 typedef struct {
     u8 unk00;

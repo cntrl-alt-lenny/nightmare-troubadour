@@ -8,7 +8,7 @@ typedef struct {
     char padb8[0x24];
 } Obj;
 
-extern void func_ov000_021bb1ec(Obj *obj);
+extern int func_ov000_021bb1ec(Obj *obj);
 
 void func_ov011_0225f8e0(Obj *objs)
 {

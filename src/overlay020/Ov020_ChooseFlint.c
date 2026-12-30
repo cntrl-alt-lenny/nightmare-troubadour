@@ -1,5 +1,4 @@
 #include "game/ov020_slot_stats.h"
-#include "game/ov020_effect.h"
 #include "game/ov020_choose_targets.h"
 
 /* Ov020_ChooseFlint: guard chain -- bail -1 if Ov020_FindFreeSpellZone(self->player)

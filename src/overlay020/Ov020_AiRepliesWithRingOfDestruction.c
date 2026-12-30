@@ -1,5 +1,4 @@
 #include "game/ov020_field.h"
-#include "game/ov020_ai.h"
 #include "game/ov020_prediction.h"
 
 int Ov020_AiRepliesWithRingOfDestruction(Ov020Effect *effect) {

@@ -1,5 +1,4 @@
 #include "game/ov020_player.h"
-#include "game/ov020_effect_steps.h"
 #include "game/ov020_summon.h"
 
 /* Turns the face-down target face up. */

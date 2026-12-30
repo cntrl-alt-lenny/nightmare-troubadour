@@ -1,24 +1,6 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 pad2_6 : 10;
-} Ov020Effect;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int a, int b);
-
-int func_ov020_021f3524(Ov020Effect *self) {
-    return Ov020_GetSlot(self->player, self->slot)->unkC != 0;
+int func_ov020_021f3524(Ov020Effect *effect) {
+    return Ov020_GetSlot(effect->player, effect->slot)->faceUp != 0;
 }

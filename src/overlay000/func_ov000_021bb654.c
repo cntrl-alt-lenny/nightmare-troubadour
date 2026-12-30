@@ -11,9 +11,9 @@ typedef struct {
     u32 unkD2_3 : 1;
 } UnkStruct;
 
-extern void func_ov000_021ba354(UnkStruct *self);
+extern void func_ov000_021ba354(UnkStruct *self, int x, int y);
 
-void func_ov000_021bb654(UnkStruct *self) {
-    func_ov000_021ba354(self);
+void func_ov000_021bb654(UnkStruct *self, int x, int y) {
+    func_ov000_021ba354(self, x, y);
     self->unkD1 = 0;
 }

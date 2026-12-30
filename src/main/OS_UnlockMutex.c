@@ -1,11 +1,11 @@
 #include "game/thread_state.h"
-#include "game/cps.h"
 #include <nitro/os_irq.h>
 
 extern void OSi_DequeueItem(OSThread *thread, OSMutex *mutex);
-extern void OS_WakeupThread(OSThreadQueue *c);
+extern void OS_WakeupThread(void *c);
 
-void OS_UnlockMutex(OSMutex *mutex) {
+void OS_UnlockMutex(void *object) {
+    OSMutex *mutex = object;
     int irq = OS_DisableIrq();
     OSThread *thread = gOsThreadInfo.current;
     if (mutex->thread == thread) {

@@ -12,6 +12,8 @@
 
 enum { COMPUTER_PLAYER = 1, REMOTE_PLAYER = 2 };
 
+void Ov020_ChooseAreaAction(int unused, int player, int area);
+void Ov020_ConfirmSurrender(void);
 void Ov020_EnterPhase(int phase);
 int Ov020_RunShowOtherDeckRequest(int player);
 int Ov020_RunTurnStep(void);

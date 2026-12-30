@@ -1,38 +1,28 @@
-typedef unsigned char u8;
+#include "game/ov020_areas.h"
+#include "game/ov020_player_fields.h"
 
-typedef struct {
-    int unk0;
-    u8 pad4[0x7c8];
-} Unk_Player;
-
-extern Unk_Player gOv020_Duel_DeckCount[];
-extern Unk_Player gOv020_Duel_GraveCount[];
-extern Unk_Player data_ov020_02281064[];
-extern Unk_Player data_ov020_02281068[];
-
-extern void Ov020_AddToCardList(int player, int loc, int idx);
-
-/* The second parameter is not used. */
-void Ov020_ListCardsForEntireSelectedArea(int player, int unused, int loc) {
+/* Lists every card of one of the player's piles; filter is the area. The second parameter is not
+ * used. */
+void Ov020_ListCardsForEntireSelectedArea(int player, int unused, int filter) {
     int i;
     int count;
 
-    switch (loc) {
-    case 14:
-        count = gOv020_Duel_GraveCount[player & 1].unk0;
+    switch (filter) {
+    case GRAVE:
+        count = gOv020_Duel_GraveCount[player & 1].value;
         break;
-    case 12:
-        count = data_ov020_02281064[player & 1].unk0;
+    case EXTRA_DECK:
+        count = gOv020_ExtraCounts[player & 1].value;
         break;
-    case 15:
-        count = data_ov020_02281068[player & 1].unk0;
+    case REMOVED:
+        count = gOv020_RemovedCounts[player & 1].value;
         break;
-    case 13:
-        count = gOv020_Duel_DeckCount[player & 1].unk0;
+    case DECK:
+        count = gOv020_Duel_DeckCount[player & 1].value;
         break;
     }
 
     for (i = 0; i < count; i++) {
-        Ov020_AddToCardList(player, loc, i);
+        Ov020_AddToCardList(player, filter, i);
     }
 }

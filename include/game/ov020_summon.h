@@ -5,6 +5,7 @@
 #include "game/ov020_effect.h"
 #include "game/types.h"
 
+enum { CHOOSE_SET, CHOOSE_NORMAL_SUMMON, CHOOSE_SPECIAL_SUMMON };
 enum { SUMMON_ATTACK, SUMMON_DEFENCE, ASK_POSITION };
 
 /* The response window and the later notification use separate event numbers. */
@@ -14,6 +15,11 @@ enum {
 };
 
 int func_ov020_021c27a8(int player, int slot);
+void func_ov020_0222d474(int activate, int reply, void *previous);
+void func_ov020_0224016c(int player, int copy, int choice, int options);
+void func_ov020_0224124c(int player, int slot);
+void Ov020_StartSelectedFlipSummon(void);
+int Ov020_StartSelectedSummon(int normalOrSet, int special, int options);
 void func_ov020_02241118(
         int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
 void Ov020_StartSpecialSummonAskPosition(

@@ -94,8 +94,6 @@ enum {
     WM_STATE_CHILD_DCF = 11
 };
 
-#define WM_PORT_COUNT 16
-
 #include "wm_records.h"
 
 /* Written by the other processor. */

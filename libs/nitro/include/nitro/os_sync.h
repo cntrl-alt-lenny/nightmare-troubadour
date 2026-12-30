@@ -20,7 +20,7 @@ void OS_UnlockMutex(void *mutex);
 int OS_SendMessage(void *queue, void *message, int flags);
 int OS_ReceiveMessage(void *queue, void *message, int flags);
 /* Returns 0 when the thread is not in the list. */
-int OS_SetThreadPriority(void *thread, int priority);
+int OS_SetThreadPriority(void *thread, unsigned int priority);
 void OSi_RescheduleThread(void);
 
 #ifdef __cplusplus

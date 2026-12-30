@@ -516,16 +516,8 @@ typedef struct SndStrm {
                                     * sound.h gives it only 0x5c bytes */
 } SndStrm;                         /* 0x70 bytes as declared (guess) */
 
-typedef struct SndArcStrmPlayer SndArcStrmPlayer;
-
-struct SndArcStrmPlayer {
-    char unk00[0x170];
-}; /* 0x170 bytes */
-
 #define SND_CAPTURE_REVERB 0
 #define SND_CAPTURE_EFFECT 1
-
-typedef void (*SndCaptureCallback)(char *left, char *right, int size, int format, int arg);
 
 /* The one capture that runs: two buffers, left and right. */
 typedef struct {

@@ -1,3 +1,4 @@
+#include "game/ov000_core.h"
 #include "game/ov000_story.h"
 
 void Ov000_FadeIn(int white, int frames) {

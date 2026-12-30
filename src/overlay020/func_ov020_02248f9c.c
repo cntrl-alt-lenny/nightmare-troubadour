@@ -1,5 +1,5 @@
-extern void func_ov020_022493c4(void);
+extern int func_ov020_022493c4(int player, int slot);
 
-void func_ov020_02248f9c(void) {
-    func_ov020_022493c4();
+int func_ov020_02248f9c(int player, int slot) {
+    return func_ov020_022493c4(player, slot);
 }

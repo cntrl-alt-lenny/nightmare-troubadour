@@ -4,7 +4,6 @@
 #define GAME_OBJECT3D_H_
 
 #include "types.h"
-#include "matrix44.h"
 #include "model_palette.h"
 
 enum { MTX_MODE_POSITION = 1, MTX_MODE_POSITION_VECTOR = 2, MTX_MODE_TEXTURE = 3 };
@@ -16,10 +15,6 @@ typedef struct Matrix43 {
     int m[12];
 } Matrix43;                         /* 0x30 bytes */
 
-typedef struct {
-    char unk00[0x58];
-} ModelMaterial;                    /* 0x58 bytes */
-
 typedef struct DisplayList {
     union {
         u32 commandOffset;          /* from the start of the model file */
@@ -27,10 +22,6 @@ typedef struct DisplayList {
     };
     u32 size;                       /* bytes */
 } DisplayList;                     /* 8 bytes */
-
-typedef struct {
-    char unk00[0x68];
-} ModelNode;                        /* 0x68 bytes */
 
 /* Textures of this format have a second block of data in another part of video memory. */
 #define TEXTURE_FORMAT_COMPRESSED 5
@@ -51,62 +42,9 @@ typedef struct Model {
     char unk20[0x14];
 } Model;                            /* 0x34 bytes */
 
-/* Where the nine curves of a node are: the step is how far a frame goes, and period and start
- * count values. */
-typedef struct {
-    u16 unk00, unk02, start;
-} NodeCurve;
-typedef struct {
-    char unk00[0x38];
-} NodeTrack;                        /* 0x38 bytes */
 typedef struct NodeAnimation {
     char unk00[0x18];
 } NodeAnimation;                    /* 0x18 bytes */
-
-typedef struct {
-    char unk00[0x10];
-} MatrixCurve;                      /* 0x10 bytes */
-typedef struct {
-    char unk00[0xc];
-} MatrixTrack;                      /* 0xc bytes */
-typedef struct MatrixTracks {
-    char unk00[0x8];
-} MatrixTracks;                    /* 8 bytes */
-
-typedef struct {
-    char unk00[0x8];
-} ColourCurve;                      /* 8 bytes */
-typedef struct {
-    char unk00[0x10];
-} ColourTrack;                      /* 0x10 bytes */
-typedef struct ColourTracks {
-    char unk00[0x8];
-} ColourTracks;                     /* 8 bytes */
-
-typedef struct {
-    char unk00[0x8];
-    u8 *textures, *palettes;        /* indices, one of each for a key */
-    u16 *unk10;
-} TextureTrack;                     /* 0x14 bytes */
-typedef struct TextureTracks {
-    char unk00[0x8];
-} TextureTracks;                    /* 8 bytes */
-
-typedef struct {
-    char unk00[0x10];
-} VisibilityTrack;                  /* 0x10 bytes */
-typedef struct VisibilityTracks {
-    char unk00[0x8];
-} VisibilityTracks;                 /* 8 bytes */
-
-/* What a texture or palette of the model is replaced by. */
-typedef struct {
-    char unk00[0x24];
-} TextureOverride;                  /* 0x24 bytes */
-typedef struct {
-    char unk00[0x10];
-} PaletteOverride;                  /* 0x10 bytes */
-#define OVERRIDE_COUNT 8
 
 typedef struct Object3d Object3d;
 struct Object3d {

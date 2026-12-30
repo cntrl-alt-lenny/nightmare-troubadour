@@ -9,12 +9,6 @@ typedef struct CardRecord {
     u32 type : 5, rarity : 3, pack : 5, : 4;
 } CardRecord;                       /* 8 bytes */
 
-typedef struct {
-    int unk00, unk04;
-} TextOffsets;
-typedef struct {
-    u16 unk00, unk02;
-} CardLink;
 typedef struct CardFiles {
     int unk00;
     char *names;

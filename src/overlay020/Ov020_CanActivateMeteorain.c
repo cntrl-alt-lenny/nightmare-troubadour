@@ -1,5 +1,4 @@
 #include "game/ov020_field.h"
-#include "game/ov020_chain.h"
 #include "game/ov020_turn.h"
 
 /* In the player's own turn, up to the Battle Phase. */

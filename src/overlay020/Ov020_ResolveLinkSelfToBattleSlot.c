@@ -1,6 +1,5 @@
 #include "game/ov020_field.h"
 #include "game/ov020_chain.h"
-#include "game/ov020_effect_steps.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_effects.h"
 #include "game/ov020_resolve.h"

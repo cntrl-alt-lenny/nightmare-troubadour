@@ -5,8 +5,6 @@
 #ifndef GAME_SOUND_H_
 #define GAME_SOUND_H_
 
-#include "sound_ramp.h"
-
 #include "sound_entry.h"
 
 typedef struct {
@@ -41,13 +39,6 @@ typedef struct {
 
 enum { SOUND_GROUP_SEQ, SOUND_GROUP_BANK, SOUND_GROUP_WAVEARC, SOUND_GROUP_SEQARC };
 
-/* Head of a block of the sound heap; the data follows. */
-typedef struct SoundArcBlock {
-    char unk00[0x1e];
-    unsigned char type;             /* 0x1e: SOUND_BLOCK_TYPE_... */
-    unsigned char unk1f;
-} SoundArcBlock;                    /* 0x20 bytes */
-
 enum {
     SOUND_BLOCK_TYPE_SEQ,
     SOUND_BLOCK_TYPE_BANK,
@@ -58,42 +49,10 @@ enum {
     SOUND_BLOCK_TYPE_WAVEARC_HEAD = 7   /* a wave archive without its waves */
 };
 
-/* The block that lists the single waves a bank needs. */
-typedef struct SoundBankWork {
-    char unk00[0x28];
-    unsigned short bankNo;          /* 0x28 */
-    unsigned short unk2a;
-    unsigned short waveArcNo;       /* 0x2c */
-    char unk2e[0xa];
-} SoundBankWork;
-
-typedef struct SoundReadSlot {
-    char unk00[0xc];
-} SoundReadSlot;                    /* 0xc bytes */
-
-/* The start of a stream file, as read into a block. */
-typedef struct {
-    char unk00[0x40];
-} SoundStreamHeader;                /* 0x40 bytes */
-
-#include "game/adpcm_state.h"
-
-typedef struct SoundStreamChannel {
-    char unk00[0xc];
-} SoundStreamChannel;
-
 /* A place in a stream. A player's state memory starts with two of them. */
 typedef struct SoundStreamCursor {
     char unk00[0x20];
 } SoundStreamCursor;                /* 0x20 bytes */
-
-typedef struct SoundAdpcmSlot {
-    char unk00[0x8];
-} SoundAdpcmSlot;
-
-typedef struct SoundStreamData {
-    char unk00[0xc0];
-} SoundStreamData;
 
 typedef struct SoundStreamPlayer {
     char unk00[0x78];

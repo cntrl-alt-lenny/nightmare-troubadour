@@ -1,6 +1,5 @@
 #include "game/ov020_areas.h"
 #include "game/ov020_slot_stats.h"
-#include "game/ov020_effect_steps.h"
 #include "game/ov020_card_search.h"
 #include "game/ov020_queue.h"
 #include "game/ov020_queue_moves.h"

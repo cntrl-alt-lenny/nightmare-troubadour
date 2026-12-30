@@ -1,5 +1,4 @@
 #include "game/ov020_field.h"
-#include "game/ov020_chain.h"
 #include "game/ov020_turn.h"
 
 /* Only in the opponent's turn and with 1000 LP or less. Returns 2 when allowed, else 0. */

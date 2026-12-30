@@ -7,7 +7,6 @@
 #define GAME_CARD_SERVICE_H_
 
 #include <nitro/os_thread_queue.h>
-#include <nitro/types.h>
 #include <nitro/os_thread.h>
 
 /* CardService.flags */
@@ -28,12 +27,6 @@ enum {
 };
 
 #define CARD_NO_HOLDER (-3)
-
-typedef struct {
-    char unk00[0x34];
-    u32 flags;
-    char unk38[0x10];
-} BackupSpec;
 
 /* Read by the other processor. */
 typedef struct {

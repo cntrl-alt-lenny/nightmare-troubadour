@@ -1,8 +1,6 @@
 #ifndef GAME_MULTIBYTE_FUNCTIONS_H_
 #define GAME_MULTIBYTE_FUNCTIONS_H_
 
-#include "game/time_formats.h"
-
 /* mbtowc and wctomb call the first and second entries respectively. */
 typedef struct {
     int (*toWide)(unsigned short *out, const char *src, unsigned int length);

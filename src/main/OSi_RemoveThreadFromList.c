@@ -1,5 +1,4 @@
 #include "game/thread_state.h"
-#include "game/cps.h"
 #include "game/thread_ops.h"
 
 /* Takes a thread out of the list of all threads. It must be in the list: that is not checked. */

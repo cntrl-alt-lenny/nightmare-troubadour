@@ -182,11 +182,14 @@ int Ov002_GetCopyCardId(int copy);
         ("    int linkEnded;                  /* 0x1d10 */\n", "    int unk19cc;\n    int linkEnded;                  /* 0x19d0 */\n"),
         *((f"/* {a:#x}{e}", f"/* {a - 0x340:#x}{e}") for a, e in (
             (0x1D14, ": nothing"), (0x1D18, ": index"), (0x1D1C, ": index"), (0x1D20, ": state"), (0x1D28, ": place"), (0x1D2C, ": index"),
-            (0x1D30, ": state"), (0x1D34, ": no"), (0x1D38, ": state"), (0x1D3C, ": a command"), (0x1D40, ": stops"), (0x1D44, ": what"),
-            (0x1D48, ": what"), (0x1D4C, " */"), (0x1D50, ": a card"), (0x1D54, ": selected"), (0x1D58, ": id"))),
-        ("""    int selectedId;                 /* 0x1d5c: card that was picked */
-    int selectedCopy;               /* 0x1d60: its index * 2 + player */
-""", "    int selectedCopy;               /* 0x1a1c: index * 2 + player of the card that was picked */\n"),
+            (0x1D30, ": state"), (0x1D34, ": no"), (0x1D38, ": state"), (0x1D3C, ": a command"), (0x1D40, ": stops"), (0x1D44, ": what"))),
+        # Func 0222c098 notes a picked card, 0222c508 to 0222c608 start a selection, Ov020_IsTargetPicked asks for the result.
+        ("""    int selectionKind;              /* 0x1d48:""", """    int selectedId;                 /* 0x1a08: card that was picked */
+    int selectedCopy;               /* 0x1a0c: its index * 2 + player */
+    int selectionKind;              /* 0x1a10:"""),
+        ("/* 0x1d4c */", "/* 0x1a14 */"), ("/* 0x1d50: a card", "/* 0x1a18: a card"), ("/* 0x1d54: selected", "/* 0x1a1c: selected"),
+        ("    int selectionCard;              /* 0x1d58: id of the card that asks for it, or a small number */\n    int selectedId;                 /* 0x1d5c: card that was picked */\n"
+         "    int selectedCopy;               /* 0x1d60: its index * 2 + player */\n", ""),
         *((f"/* {a:#x}{e}", f"/* {a - 0x344:#x}{e}") for a, e in (
             (0x1D64, ": 11"), (0x1D68, " */"), (0x1D6C, ": who"), (0x1D70, ": whose"), (0x1D74, ": under"), (0x1D78, ": place"),
             (0x1D7C, ": slot"), (0x1D84, ": function"), (0x1D88, ": state"), (0x1D8C, ": 2"), (0x1D90, " */"), (0x1D94, ": who"),
@@ -332,8 +335,12 @@ LAYOUT |= {
         ("    char pad0[0xd0];\n    u32 flags;\n    u32 leavingSlots;               /* 0xd4: DUEL.leavingSlots */\n    char padd8[8];\n    int over;\n"
          "    char pade4[0xc00];\n", "    char pad0[0x9a8];\n"),
         ("/* 0xcec */", "/* 0x9b0 */"), ("    int timeUpTurn;\n", ""), ("    int savedPhase;\n", ""), ("/* 0xd0c */\n", "/* 0x9c8 */\n    int unk9cc;\n"),
-        ("    int selectedId;\n", ""), ("/* 0xd8c */", "/* 0xa48 */"),
-        ("char padd30[12];", "char pad9f0[12];"), ("char padd48[8];", "char pada08[8];"), ("char padd7c[4];", "char pada38[4];"),
+        ("/* 0xd8c */", "/* 0xa48 */"),
+        ("char padd30[12];", "char pad9f0[12];"),
+        ("    union {\n        char padd48[8];\n        struct { int selectionKind, selectionActive; };\n    };\n",
+         "    int selectedId, selectedCopy;   /* 0xa08 */\n    int selectionKind, selectionActive;\n"),
+        ("    int selectionCard;\n    int selectedId;\n    int selectedCopy;\n", ""),
+        ("char padd7c[4];", "char pada38[4];"),
         ("unkd80", "unka3c"), ("char padd88[4];", "char pada44[4];")),
     H + "records.h": fields(
         ("The original treats IDs below 53 as counters and subtracts 54 for a bit index.\n * No meaning is assumed for the gap at 53.",
@@ -440,13 +447,14 @@ LAYOUT |= {
             ("MSG_CHOOSE_MATERIAL_COUNT", 0xC), ("MSG_VIEW_HAND", 0x106), ("MSG_ASK_SEND", 0x142), ("MSG_MOVE_ZONE", 0x145),
             ("MSG_ACTIVATE_FROM_HAND", 0x148), ("MSG_ACTIVATE_IN_GRAVE", 0x149)))),
     H + "list.h": fields(("hold 256 entries. AddToCardList stops advancing the count at 255.", "hold 128 entries. AddToCardList stops advancing the count at 127.")),
-    H + "command.h": fields(("also labelled at 022cf168", "also labelled at 02281048")),
+    H + "command.h": fields(("    u16 index : 10;                 /* Copy", "    u16 index : 8;                  /* Copy"), ("move. */\n", "move. */\n    u16 : 2;\n"), ("also labelled at 022cf168", "also labelled at 02281048")),
     H + "duel_tables.h": fields(("/* The label at 0x022cc822 falls on levels[0].exp, two bytes into the first record. */\n", "")),
     H + "card_tables.h": fields(*((f"{name}[{gx}]", f"{name}[{n}]") for name, gx, n in (
         ("gOv002_AreaActions", 27, 11), ("gOv002_CardListHandlers", 391, 186), ("gOv002_AiChainReplyRules", 93, 44), ("gOv002_AiEventReplyCards", 202, 130),
         ("gOv002_AiClosingPlayCards", 87, 43), ("gOv002_AiOpeningPlayRules", 67, 46), ("gOv002_AiCardRules", 276, 97), ("gOv002_AiMainPhaseOneCards", 185, 139),
         ("gOv002_Category0Effects", 812, 574), ("gOv002_Category1EffectRecords", 477, 226), ("gOv002_Category2EffectRecords", 193, 94),
         ("gOv002_PlayerStartedEffects", 224, 107)))),
+    "include/game/card_ids.h": fields(("    /* Attacking monsters such as Giant Orc and Dasher must switch to defence. */\n", "    /* Attacking monsters must switch to defence. */\n")),
     "include/game/scene.h": fields(("gSceneModeTargets[58]", "gSceneModeTargets[69]")),
     # The size and the offsets that GX checks here are those of its own save.
     "include/game/save.h": lambda t: re.sub(r"(?m)^CHECK_SAVE_OFFSET.*\n|^#undef CHECK_SAVE_OFFSET\n|^#define CHECK_SAVE_OFFSET.*\n.*\n|^typedef char SaveSizeCheck.*\n", "", t),
@@ -455,6 +463,9 @@ LAYOUT |= {
     "include/game/scene2d.h": lambda t: re.sub(r"\A/\*.*?\*/", "/* game/scene2d.h: what the 2D scenes share: registers, sprites, backgrounds and the functions of main for them. */", t, count=1, flags=re.S),
     "include/game/ov004_core.h": lambda t: re.sub(r"\A/\*.*?\*/", "/* game/ov004_core.h: overlay 4, the wireless scenes for two consoles. */", t, count=1, flags=re.S),
 }
+LAYOUT[H + "player_fields.h"] = then(LAYOUT.get(H + "player_fields.h", lambda t: t), fields(
+    ("extern Ov002PlayerWord gOv002_HandCounts[];\n", "extern Ov002PlayerWord gOv002_HandCounts[];\n/* extraCount and removedCount of the first player */\n"
+     "extern Ov002PlayerWord gOv020_ExtraCounts[];\nextern Ov002PlayerWord gOv020_RemovedCounts[];\n")))
 LAYOUT[H + "chain_state.h"] = then(LAYOUT[H + "chain_state.h"], fields(
     ("    union { int materialCodes[5], materialBySlot[5]; };\n", "    union { int materialCodes[5], materialBySlot[5]; };\n    int unk5b8;\n"),
     ("/* 0x5b8 bytes, cleared", "/* 0x5bc bytes, cleared")))

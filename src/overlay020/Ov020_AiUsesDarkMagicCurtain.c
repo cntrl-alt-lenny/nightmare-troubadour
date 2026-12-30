@@ -1,5 +1,4 @@
 #include "game/ov020_field.h"
-#include "game/ov020_ai.h"
 #include "game/ov020_list_actions.h"
 
 int Ov020_AiUsesDarkMagicCurtain(Ov020Effect *effect) {

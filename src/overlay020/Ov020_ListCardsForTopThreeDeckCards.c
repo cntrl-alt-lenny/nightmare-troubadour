@@ -1,7 +1,6 @@
 #include "game/ov020_areas.h"
 #include "game/ov020_field.h"
 #include "game/ov020_list_actions.h"
-#include "game/ov020_effect_steps.h"
 
 void Ov020_ListCardsForTopThreeDeckCards(int player, int unusedEffectId, int unusedFilter) {
     int i = 0;

@@ -1,7 +1,6 @@
 #include "game/ov020_areas.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_player.h"
-#include "game/ov020_effect_steps.h"
 
 /* An opposing monster that is not already face down in defence position. */
 int Ov020_FitsSlotSwordsOfConcealingLight(Ov020Effect *effect, int player, int slot) {

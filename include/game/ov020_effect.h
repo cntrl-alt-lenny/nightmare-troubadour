@@ -24,20 +24,6 @@ typedef union {
     };
 } SlotDepartureEvent;
 
-typedef union {
-    struct {
-        u32 copy : 8;
-        u32 : 1;
-        u32 : 1;
-        u32 sourcePlayer : 1;
-        u32 destination : 4;
-        u32 : 17;
-    };
-    struct { u32 : 8, player : 1, : 23; };
-} Ov020PileDeparture;
-
-typedef Ov020PileDeparture HandDeparture;
-
 typedef struct {
     u32 copy : 8;
     u32 player : 1;

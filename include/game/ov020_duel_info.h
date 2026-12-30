@@ -1,8 +1,6 @@
 #ifndef GAME_OV020_DUEL_INFO_H_
 #define GAME_OV020_DUEL_INFO_H_
 
-#include "deck_cards.h"
-
 typedef struct {
     int unk00;
     int localPlayer;

@@ -348,6 +348,8 @@ CARD_TABLES = [
     ("gOv002_CardListHandlers", ("ov020", 0x227E0C4), 8, 186),
 ]
 
+LABELS = {"gOv002_HandCounts": ("ov020", 0x2281058), "gOv002_MovingCard": ("ov020", 0x2281048)}  # inside the duel, and right before it
+
 
 def card_table_pairs(g: match.Game, gx: match.Game) -> tuple[dict, dict]:
     """(GX function, function here) -> how many cards say so; GX function -> its cards in GX."""
@@ -540,7 +542,7 @@ class Solver:
             there[a][b] = here[b][a] = n
         self.tables = there, here, cards
         self.by_table = {}
-        for name, place, _, _ in CARD_TABLES:
+        for name, place in [*((n, p) for n, p, _, _ in CARD_TABLES), *LABELS.items()]:
             self.vote(self.gx.g.names[name][0], place, ("table", 0))
         for a, to in there.items():
             (b, n), = to.items() if len(to) == 1 else [(None, 0)]
@@ -1220,6 +1222,19 @@ def arrange(w: Writer, others: dict[str, str], cc: str, jobs: int) -> dict[str, 
                 out.append(t.text)
             w.headers[p] = "".join(out)
             put(ROOT / p, w.headers[p])
+    b = heads.Arrange(w.headers, files, chunks, defines, roots)  # without its spare members a structure needs fewer others
+    b.prune()
+    b.hollow()
+    b.empties()
+    b.includes()
+    w.headers, files, _ = b.texts()
+    gone = pieces.keys() - w.headers.keys()
+    for p in gone:
+        (ROOT / p).unlink()
+    for p, t in w.headers.items():
+        put(ROOT / p, t)
+    lost = re.compile("|".join(rf'#include ["<]{re.escape(h.split("include/", 1)[1])}[">]\n' for h in sorted(gone)) or "$^")
+    w.full = {p: lost.sub("", t) for p, t in w.full.items()}
     for p, (_, h) in w.files.items():
         w.files[p] = files[p], h
     return {p: files[p] for p in others if files[p] != others[p]}

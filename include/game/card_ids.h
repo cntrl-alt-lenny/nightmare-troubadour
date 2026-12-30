@@ -583,7 +583,7 @@ enum {
     EFFECT_KEY_OPPONENT_CHOICE = PATRICIAN_OF_DARKNESS,
     /* card 0x15d2 and both Goblin Attack Forces receive this after changing position. */
     EFFECT_KEY_POSITION_LOCK = GOBLIN_ATTACK_FORCE,
-    /* Attacking monsters such as card 0x15d2 and Dasher must switch to defence. */
+    /* Attacking monsters must switch to defence. */
     EFFECT_KEY_SWITCH_TO_DEFENCE = SPEAR_DRAGON,
     /* Monsters that can attack several targets record whether they attacked a monster. */
     EFFECT_KEY_MULTI_ATTACK = CARD_ID_1505,

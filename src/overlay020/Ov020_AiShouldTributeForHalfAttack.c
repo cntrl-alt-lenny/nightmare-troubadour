@@ -1,6 +1,5 @@
 #include "game/ov020_field.h"
 #include "game/ov020_areas.h"
-#include "game/ov020_ai.h"
 #include "game/ov020_ai_targets.h"
 #include "game/ov020_slot_stats.h"
 

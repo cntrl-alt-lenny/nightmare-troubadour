@@ -1,3 +1,4 @@
+#include "game/script_player.h"
 #include "game/script_state.h"
 
 /* Values 0 to 31 belong to the player. The rest belong to this object. */

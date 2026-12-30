@@ -1,6 +1,5 @@
 #include "game/ov020_player.h"
 #include "game/ov020_slot_stats.h"
-#include "game/ov020_summon.h"
 
 /* A monster was summoned to the other side, is face up and has at most 2000 DEF. */
 int Ov020_CanActivateSliferTheSkyDragon(Ov020Effect *effect) {

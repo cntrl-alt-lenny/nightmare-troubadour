@@ -1,5 +1,4 @@
 #include "game/ov020_field.h"
-#include "game/ov020_chain.h"
 #include "game/ov020_turn.h"
 
 /* In the Standby Phase of the other player's turn. */

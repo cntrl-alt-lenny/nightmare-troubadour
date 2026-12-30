@@ -1,6 +1,5 @@
 #include <nitro/g2.h>
 #include "game/scene2d.h"
-#include "game/graphics_file.h"
 
 u16 *Layer_GetMap(int layer) {
     switch (layer) {

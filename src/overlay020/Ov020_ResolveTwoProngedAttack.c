@@ -1,5 +1,4 @@
 #include "game/ov020_duel.h"
-#include "game/ov020_effect_steps.h"
 #include "game/ov020_leave_field.h"
 
 /* Needs exactly three targets, and destroys them only if all three are still there. */

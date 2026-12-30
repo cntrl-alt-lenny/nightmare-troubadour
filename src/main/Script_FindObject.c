@@ -1,4 +1,4 @@
-#include "game/script_state.h"
+#include "game/script_player.h"
 
 /* The index counts only objects of the requested type. */
 void *Script_FindObject(Script *script, int type, int index) {

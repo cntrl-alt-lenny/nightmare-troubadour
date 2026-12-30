@@ -1,22 +1,14 @@
-typedef int (*StepFunc)(void);
+#include "game/shared_scene.h"
 
-typedef struct {
-    char pad0[0xb54];
-    int unkb54;
-    char padb58[0x14];
-    int unkb6c;
-} Struct_02094160;
-
-extern Struct_02094160 gSharedState;
-extern StepFunc data_ov012_0225e850[];
+extern SceneStep data_ov012_0225e850[];
 
 int func_ov012_0225e2c0(void)
 {
-    StepFunc step = data_ov012_0225e850[gSharedState.unkb54];
+    SceneStep step = data_ov012_0225e850[gSharedState.step];
 
     if (step != 0) {
         if (step() != 0) {
-            gSharedState.unkb54 += 1;
+            gSharedState.step += 1;
         }
         return 0;
     }

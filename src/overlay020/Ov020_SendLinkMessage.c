@@ -1,6 +1,6 @@
 #include "game/ov020_duel_link.h"
 
-extern void Ov020_CopyDuelBytes(void *destination, void *source, int size);
+extern void Ov020_CopyDuelBytes(void *destination, const void *source, unsigned int size);
 
 /* A header of -1 omits the second halfword. Payload lengths are in bytes. */
 void Ov020_SendLinkMessage(int message, int header, void *payload, int bytes) {

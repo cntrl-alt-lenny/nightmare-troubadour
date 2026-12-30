@@ -2,11 +2,9 @@
 #define GAME_SCRIPT_STATE_H_
 
 #include "game/types.h"
-#include "script_player.h"
 
 enum { PLAYER_STOPPED, PLAYER_RUNNING, PLAYER_DRAW_ONLY };
 enum { OPERAND_NUMBER, OPERAND_VALUE };
-enum { SCRIPT_EVENTS = 4, SCRIPT_CALLS = 4, SCRIPT_ITEMS = 256 };
 
 typedef struct ScriptObjectState {
     u32 *pc;
@@ -14,14 +12,6 @@ typedef struct ScriptObjectState {
     short values[32];
     char unk48[0x20];
 } ScriptObjectState;
-
-typedef struct {
-    char unk00[0x10];
-} ScriptItemState;
-
-enum { SCRIPT_LOADS = 0x90 };
-
-#include "script_load_request.h"
 
 typedef struct {
     u32 frame;

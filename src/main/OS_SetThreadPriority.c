@@ -6,7 +6,8 @@ extern void OSi_RescheduleThread(void);
 
 /* The list is sorted by priority, so a thread whose priority changes is taken out and put in again.
  * Returns 0 when it is not in the list or is the idle thread, else 1. */
-int OS_SetThreadPriority(OSThread *thread, u32 priority) {
+int OS_SetThreadPriority(void *object, u32 priority) {
+    OSThread *thread = object;
     OSThread *cur = gOsThreadInfo.list;
     OSThread *prev = NULL;
     int irq = OS_DisableIrq();

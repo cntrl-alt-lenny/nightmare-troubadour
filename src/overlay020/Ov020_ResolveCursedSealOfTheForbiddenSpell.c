@@ -1,28 +1,14 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/ov020_chain.h"
+#include "game/ov020_resolve_moves.h"
+#include "game/ov020_slot_effects.h"
 
-typedef struct {
-    u16 unk0;
-    u16 unk2_0 : 1;
-    u16 unk2_1 : 15;
-} UnkCard;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int unk4a0;
-} UnkState;
-
-extern UnkState gOv020_Chain;
-extern void Ov020_QueueAddPlayerEffect(int player, int id, int arg2, int arg3);
-extern void Ov020_ResolveNegateAndDestroyEffect(UnkCard *card, u16 *arg1);
-
-int Ov020_ResolveCursedSealOfTheForbiddenSpell(UnkCard *card, u16 *arg1) {
-    switch (gOv020_Chain.unk4a0) {
+int Ov020_ResolveCursedSealOfTheForbiddenSpell(Ov020Effect *effect, Ov020Effect *previous) {
+    switch (gOv020_Chain.resolveResult) {
     case 0x80:
-        Ov020_QueueAddPlayerEffect(1 - card->unk2_0, card->unk0, 5, *arg1);
+        Ov020_QueueAddPlayerEffect(1 - effect->player, effect->id, 5, previous->id);
         return 0x7f;
     case 0x7f:
-        Ov020_ResolveNegateAndDestroyEffect(card, arg1);
+        Ov020_ResolveNegateAndDestroyEffect(effect, previous);
         break;
     }
     return 0;

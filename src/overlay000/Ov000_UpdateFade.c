@@ -1,3 +1,4 @@
+#include "game/ov000_core.h"
 #include "game/ov000_story.h"
 
 /* One frame of the fade. */

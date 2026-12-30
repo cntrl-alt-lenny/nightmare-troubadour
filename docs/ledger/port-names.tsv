@@ -262,7 +262,7 @@ main	0x0202c47c	Card_IsToken	exact	1 neighbours; used by 2 exact functions
 main	0x0202c4a0	Card_IsRitualMonster	exact	1 neighbours; used by 1 exact functions
 main	0x0202c4c4	Card_IsFusion	exact	1 neighbours; used by 1 exact functions
 main	0x0202c4e8	Card_IsEffectMonster	exact	only place; used by 2 exact functions
-main	0x0202c554	Card_IsMonster	sure	used by 38 exact functions, 56% alike
+main	0x0202c554	Card_IsMonster	sure	used by 39 exact functions, 56% alike
 main	0x0202c578	Card_HasSameName	exact	only place; used by 9 exact functions
 main	0x0202c8a8	Card_GetFrame	exact	only place; used by 7 exact functions
 main	0x0202ca60	Sound_StepLinearRamp	exact	only place
@@ -1427,7 +1427,7 @@ ov020	0x021b9b3c	Ov020_SetListSelectionOrder	sure	used by 1 exact functions, 70%
 ov020	0x021b9e60	Ov020_GetListCard	exact	1 neighbours
 ov020	0x021b9e70	Ov020_GetChosenListCard	exact	named by an exact function; used by 2 exact functions
 ov020	0x021b9e8c	Ov020_SetChosenListIndex	exact	1 neighbours
-ov020	0x021b9ef0	Ov020_OpenCardList	sure	used by 2 exact functions, 62% alike
+ov020	0x021b9ef0	Ov020_OpenCardList	sure	used by 3 exact functions, 62% alike
 ov020	0x021ba220	Ov020_RunTurnStep	exact	only place
 ov020	0x021ba2c4	Ov020_QueueStoredCommands	exact	only place
 ov020	0x021ba908	Ov020_HasExodiaInHand	exact	only place
@@ -1436,6 +1436,8 @@ ov020	0x021badb0	Ov020_AddToDuelRecord	exact	only place
 ov020	0x021bade0	Ov020_UpdateDuelRecordMax	exact	only place
 ov020	0x021bae1c	Ov020_SetDuelRecord	exact	only place; used by 2 exact functions
 ov020	0x021baec4	Ov020_GetDuelRecord	exact	only place; used by 2 exact functions
+ov020	0x021bafa8	Ov020_DispatchSelectedAction	exact	only place
+ov020	0x021bb174	Ov020_RunFieldSelectionScreen	exact	only place
 ov020	0x021bba34	Ov020_SendLinkMessage	exact	named by an exact function; used by 1 exact functions
 ov020	0x021bbab0	Ov020_AdjustLinkMessageBalance	sure	used by 1 exact functions, 80% alike
 ov020	0x021bbb94	Ov020_SendShortLinkMessage	exact	only place
@@ -1603,9 +1605,9 @@ ov020	0x021cd264	Ov020_CommandFlipCard	sure	1 rows of the card or command tables
 ov020	0x021cd510	Ov020_CommandChangePosition	sure	1 rows of the card or command tables, 51% alike
 ov020	0x021cd7b0	Ov020_CommandSwapSlots	sure	1 rows of the card or command tables, 13% alike
 ov020	0x021cdbf4	Ov020_CommandMoveSlot	sure	1 rows of the card or command tables, 57% alike
-ov020	0x021cdefc	Ov020_CommandMoveCopyToSlot	sure	1 rows of the card or command tables, 69% alike
+ov020	0x021cdefc	Ov020_CommandMoveCopyToSlot	sure	1 rows of the card or command tables, 71% alike
 ov020	0x021ce2e4	Ov020_CommandMoveCardFromSlot	sure	1 rows of the card or command tables, 46% alike
-ov020	0x021ce860	Ov020_CommandMoveCopy	sure	1 rows of the card or command tables, 73% alike
+ov020	0x021ce860	Ov020_CommandMoveCopy	sure	1 rows of the card or command tables, 74% alike
 ov020	0x021cedcc	Ov020_CommandFlipDeckTopDisplay	exact	named by an exact function; 1 rows of the card or command tables
 ov020	0x021cee60	Ov020_CommandReorderDeckCard	sure	1 rows of the card or command tables, 79% alike
 ov020	0x021cef28	Ov020_CommandReverseDecks	exact	named by an exact function; 1 rows of the card or command tables
@@ -2781,11 +2783,16 @@ ov020	0x0222bf50	Ov020_TriggerAreaEffectById	sure	5 rows of the card or command 
 ov020	0x0222bf90	Ov020_CanSummonFromExtraDeckById	exact	named by an exact function; 4 rows of the card or command tables
 ov020	0x0222bff0	Ov020_CanSummonFromDeckById	exact	named by an exact function; 2 rows of the card or command tables
 ov020	0x0222c050	Ov020_CanActivateAreaEffectById	exact	named by an exact function; 5 rows of the card or command tables
-ov020	0x0222c4dc	Ov020_IsTargetPicked	sure	used by 1 exact functions, 92% alike
-ov020	0x0222c5a4	Ov020_StartKind7LocalSelection	sure	used by 1 exact functions, 62% alike
+ov020	0x0222c080	Ov020_ClearSelectionAction	exact	1 references, 1 functions near
+ov020	0x0222c4dc	Ov020_IsTargetPicked	exact	named by an exact function; used by 1 exact functions
 ov020	0x0222c6ac	Ov020_GetChainReplyActionMask	exact	only place
 ov020	0x0222c890	Ov020_GetSpellTrapActionMask	exact	only place
 ov020	0x0222cbc4	Ov020_GetMonsterActionMask	exact	only place
+ov020	0x0222d28c	Ov020_ConfirmSurrender	sure	used by 1 exact functions, 98% alike
+ov020	0x0222d364	Ov020_ChooseAreaAction	sure	used by 1 exact functions, 52% alike
+ov020	0x0222d418	Ov020_ChangeSelectedBattlePosition	sure	used by 1 exact functions, 79% alike
+ov020	0x0222d59c	Ov020_StartSelectedFlipSummon	exact	named by an exact function; used by 1 exact functions
+ov020	0x0222d5d8	Ov020_ActivateSelectedHandMonster	sure	used by 1 exact functions, 54% alike
 ov020	0x0222d8b4	Ov020_RunBattleStep	exact	only place
 ov020	0x02231c4c	Ov020_FilterAttackTribute	exact	only place
 ov020	0x0223256c	Ov020_FilterAttackTarget	exact	only place
@@ -2833,6 +2840,7 @@ ov020	0x0223c05c	Ov020_FilterRequestPlayerMonster	exact	only place
 ov020	0x0223c0c0	Ov020_FilterControlExchangeMonster	exact	only place
 ov020	0x0223c49c	Ov020_GetSpecialSummonMask	sure	used by 2 exact functions, 39% alike
 ov020	0x0223d640	Ov020_HasTributesForCard5097	exact	only place
+ov020	0x02240124	Ov020_StartSelectedSummon	exact	named by an exact function; used by 1 exact functions
 ov020	0x022410f8	Ov020_StartSpecialSummonAskPosition	exact	named by an exact function; used by 4 exact functions
 ov020	0x022446ec	Ov020_AiHasDiscardCandidate	sure	used by 2 exact functions, 94% alike
 ov020	0x022447c4	Ov020_AiHasCardInHandOrField	exact	only place
@@ -3007,8 +3015,8 @@ ov020	0x02256df0	Ov020_AdvanceStoredCommandStub	exact	named by an exact function
 ov020	0x02256df4	Ov020_GetStoredCommandStub	exact	named by an exact function; used by 1 exact functions
 ov020	0x02256dfc	Ov020_StoreCommandStub	exact	named by an exact function; used by 1 exact functions
 ov020	0x02256e0c	Ov020_SendDuelLinkData	sure	used by 1 exact functions, 100% alike
-ov020	0x02256e38	Ov020_IsScreenCommandBusy	sure	used by 12 exact functions, 70% alike
-ov020	0x0225749c	Ov020_StartScreenCommand	sure	used by 24 exact functions, 0% alike
+ov020	0x02256e38	Ov020_IsScreenCommandBusy	sure	used by 13 exact functions, 70% alike
+ov020	0x0225749c	Ov020_StartScreenCommand	sure	used by 25 exact functions, 0% alike
 ov020	0x02258f2c	Ov020_UpdateBoardCard	sure	used by 2 exact functions, 95% alike
 ov020	0x022591d0	Ov020_GetCardAnimationBusyValue	exact	1 neighbours; used by 3 exact functions
 ov020	0x022591f4	Ov020_PrepareCardRotations	exact	only place
@@ -3073,7 +3081,9 @@ ov020	0x0227fe30	gOv020_CardListAreas	sure	used by 1 exact functions
 ov020	0x02280274	gOv020_Chain	sure	used by 38 exact functions
 ov020	0x02280764	gOv020_Chain_EventDetails	sure	used by 1 exact functions
 ov020	0x02280830	gOv020_CommandQueue	sure	used by 24 exact functions
-ov020	0x0228104c	gOv020_Duel	sure	used by 264 exact functions
+ov020	0x02281048	gOv020_MovingCard	sure	1 rows of the card or command tables
+ov020	0x0228104c	gOv020_Duel	sure	used by 267 exact functions
+ov020	0x02281058	gOv020_HandCounts	sure	1 rows of the card or command tables
 ov020	0x0228105c	gOv020_Duel_DeckCount	sure	used by 5 exact functions
 ov020	0x02281060	gOv020_Duel_GraveCount	sure	used by 3 exact functions
 ov020	0x02281084	gOv020_Duel_Slots	sure	used by 1 exact functions

@@ -5,12 +5,6 @@
 
 #include "ov020_player.h"
 
-/* What the duel remembers about one copy of a card. */
-typedef struct {
-    u16 count : 2;
-    u16 : 14;
-} Ov020CardRecord;
-
 /* A slot or a card copy owns a list of lasting effects. Index zero ends the list.
  * Kinds below 6 use an effect key. Links use the source player and slot instead. */
 typedef struct Ov020Node {
@@ -35,7 +29,6 @@ typedef struct Ov020Node {
 } Ov020Node;                        /* 8 bytes */
 
 #define OV020_NODE_COUNT 256
-#define OV020_COPY_COUNT 256
 
 typedef struct {
     Ov020Player players[2];
@@ -57,7 +50,13 @@ typedef struct {
     int lastTurnState;              /* 0x19f8: state of the handler of Last Turn */
     char unk19fc[0x8];
     int dialogResult;               /* 0x1a04: what was chosen in the last message box or list */
-    char unk1a08[0x20];
+    char unk1a08[0x8];
+    int selectionKind;              /* 0x1a10: what may be picked on the field, 0 for no selection */
+    int selectionActive;            /* 0x1a14 */
+    int selectionDone;              /* 0x1a18: a card was picked */
+    int unk1a1c;
+    int selectedAction;             /* 0x1a20: 11: picked as a target; 13 + phase: go to that phase */
+    int unk1a24;
     int selectionPlayer;            /* 0x1a28: who picks */
     char unk1a2c[0x8];
     int selectedIndex;              /* 0x1a34: place in the area; slot = selectedArea + selectedIndex */

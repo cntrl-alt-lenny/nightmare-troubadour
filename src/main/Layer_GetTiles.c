@@ -1,3 +1,4 @@
+#include "game/scene2d.h"
 #include <nitro/g2.h>
 #include "game/card_text.h"
 

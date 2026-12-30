@@ -1,5 +1,4 @@
 #include "game/ov020_field.h"
-#include "game/ov020_chain.h"
 
 /* The effect's player is at least 2000 Life Points behind the other player. */
 int Ov020_CanActivateFrozenSoul(Ov020Effect *effect) {

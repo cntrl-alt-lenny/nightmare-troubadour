@@ -13,9 +13,9 @@ typedef struct Ov020CardWord {
             u32 moveMarks : 2;
             u32 battleDestructionMark : 1;
             u32 opposingEffect : 1;
-            u32 : 1;
+            u32 destroyed : 1;
             u32 fromEarlierTurn : 1;
-            u32 : 1;
+            u32 used : 1;
             u32 index : 7;
             u32 : 3;
         };
@@ -39,5 +39,7 @@ int Ov020_RemoveFromHand(int player, Ov020CardWord *value);
 int Ov020_RemoveLastGraveCardByWord(int player, Ov020CardWord *word);
 int Ov020_RemoveRemovedCardByWord(int player, Ov020CardWord *card);
 void Ov020_SwapCardWords(Ov020CardWord *a, Ov020CardWord *b);
+
+extern Ov020CardWord gOv020_MovingCard;
 
 #endif /* GAME_OV020_CARD_WORD_H_ */

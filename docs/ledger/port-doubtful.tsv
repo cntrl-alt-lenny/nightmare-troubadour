@@ -135,7 +135,10 @@ ov020	0x021f0114	Ov020_CanActivateHandAgainstEffect	doubtful	used by 1 exact fun
 ov020	0x021f6488	Ov020_CanActivateSummonTrapMonster	doubtful	used by 1 exact functions, 29% alike
 ov020	0x02229f60	Ov020_HasFaceUpNonLightMonster	doubtful	used by 1 exact functions, 31% alike
 ov020	0x0222b798	Ov020_CanActivateEffect	doubtful	used by 1 exact functions, 41% alike
+ov020	0x0222c5a4	Ov020_StartKind7LocalSelection	doubtful	used by 1 exact functions, 0% alike
 ov020	0x0222c638	Ov020_GetAreaViewMask	doubtful	used by 1 exact functions, 46% alike
+ov020	0x0222d474	Ov020_PlaceSelectedSpellOrTrap	doubtful	used by 1 exact functions, 36% alike
+ov020	0x0222d6bc	Ov020_ActivateSelectedFieldCard	doubtful	used by 1 exact functions, 16% alike
 ov020	0x02235870	Ov020_ScanPlayerBackRowEffects	doubtful	used by 1 exact functions, 32% alike
 ov020	0x02235964	Ov020_ScanPlayerMonsterEffects	doubtful	used by 1 exact functions, 33% alike
 ov020	0x02235b44	Ov020_RunLastTurn	doubtful	used by 1 exact functions, 2% alike
@@ -147,12 +150,15 @@ ov020	0x02237fa4	Ov020_StandbySnatchSteal	doubtful	identical code, 1 places, 1 G
 ov020	0x0223883c	Ov020_ResolveDestroySelectedSlots	doubtful	identical code, 3 places, 6 GX functions with it
 ov020	0x0223883c	Ov020_RunRemoteTurn	doubtful	identical code, 3 places, 6 GX functions with it
 ov020	0x0223883c	SysWork_ReturnZeroStub	doubtful	identical code, 3 places, 6 GX functions with it
+ov020	0x0224016c	Ov020_PrepareSummonChoice	doubtful	used by 1 exact functions, 18% alike
 ov020	0x02241118	Ov020_StartSpecialSummon	doubtful	used by 1 exact functions, 25% alike
+ov020	0x0224124c	Ov020_StartFlipSummon	doubtful	used by 1 exact functions, 15% alike
 ov020	0x022475bc	Ov020_AiGetCardPositionPreference	doubtful	used by 1 exact functions, 20% alike
 ov020	0x02247f4c	Ov020_AiWeighBattlePosition	doubtful	used by 1 exact functions, 32% alike
 ov020	0x0224e4dc	Ov020_AiChooseEffectTarget	doubtful	used by 1 exact functions, 24% alike
 ov020	0x0225ec08	Ov020_IsDialogBlocking	doubtful	identical code, 1 places, 1 GX functions with it
 ov020	0x02263d5c	Ov020_MarkDuelBonusSeen	doubtful	identical code, 1 places, 1 GX functions with it
+ov020	0x0226ac50	Ov020_IsDrawSelectionActive	doubtful	identical code, 1 places, 1 GX functions with it
 ov020	0x0226e934	Ov020_EnableDuelStatus	doubtful	identical code, 1 places, 1 GX functions with it
 ov020	0x0226ec84	Ov020_InitCardTextView	doubtful	identical code, 1 places, 1 GX functions with it
 ov021	0x0225f894	Ov022_FreeCardModel	doubtful	identical code, 2 places, 1 GX functions with it

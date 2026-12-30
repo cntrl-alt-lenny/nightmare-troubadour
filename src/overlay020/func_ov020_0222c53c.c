@@ -1,28 +1,11 @@
-typedef struct {
-    int randomSeed;
-    int localPlayer;
-} Ov020DuelInfo;
+#include "game/ov020_duel_info.h"
+#include "game/ov020_turn_view.h"
 
-typedef struct {
-    char pad0[0xa10];
-    int unkA10;
-    int padA14;
-    int unkA18;
-    int unkA1C;
-    int unkA20;
-    int padA24;
-    int unkA28;
-    int padA2C[5];
-    int unkA40;
-} Unk_0228204c;
-
-extern Ov020DuelInfo gOv020_DuelInfo;
-extern Unk_0228204c data_ov020_0228204c;
-
-void func_ov020_0222c53c(int value) {
-    data_ov020_0228204c.unkA10 = 8;
-    data_ov020_0228204c.unkA40 = value;
-    data_ov020_0228204c.unkA1C = 0;
-    data_ov020_0228204c.unkA18 = 0;
-    data_ov020_0228204c.unkA28 = gOv020_DuelInfo.localPlayer;
+/* Starts a selection of kind 8, whose test takes a slot. */
+void func_ov020_0222c53c(int (*test)(struct Ov020Effect *effect, int player, int slot)) {
+    data_ov020_0228204c.selectionKind = 8;
+    data_ov020_0228204c.slotTest = test;
+    data_ov020_0228204c.actionRunning = 0;
+    data_ov020_0228204c.selectionDone = 0;
+    data_ov020_0228204c.selectionPlayer = gOv020_DuelInfo.localPlayer;
 }

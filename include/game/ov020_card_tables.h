@@ -18,7 +18,8 @@ typedef struct {
 
 /* A card that can act from the Extra Deck, the Deck or the Graveyard. */
 typedef struct {
-    char unk00[0x10];
+    unsigned int card;
+    char unk04[0xc];
 } AreaAction;                       /* 0x10 bytes */
 
 extern const AreaAction gOv020_AreaActions[];

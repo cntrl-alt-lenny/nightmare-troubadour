@@ -1,10 +1,12 @@
 #include "game/thread_state.h"
 #include <nitro/os_irq.h>
 
-int OS_SetSwitchThreadCallback(int callback) {
+typedef void (*SwitchThreadCallback)(OSThread *from, OSThread *to);
+
+SwitchThreadCallback OS_SetSwitchThreadCallback(SwitchThreadCallback callback) {
     int saved = OS_DisableIrq();
-    int previous = (int)gOsThreadInfo.onSwitch;
-    gOsThreadInfo.onSwitch = (void (*)(OSThread *, OSThread *))callback;
+    SwitchThreadCallback previous = gOsThreadInfo.onSwitch;
+    gOsThreadInfo.onSwitch = callback;
     OS_RestoreIrq(saved);
     return previous;
 }

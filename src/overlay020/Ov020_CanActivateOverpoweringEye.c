@@ -1,6 +1,5 @@
 #include "game/ov020_field.h"
 #include "game/ov020_turn.h"
-#include "game/ov020_effect.h"
 #include "game/card_ids.h"
 #include "game/ov020_field_counts.h"
 

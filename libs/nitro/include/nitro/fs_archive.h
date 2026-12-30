@@ -8,7 +8,6 @@
 
 #include <nitro/os_thread_queue.h>
 #include <nitro/types.h>
-#include <nitro/fs_queue.h>
 
 #ifdef __cplusplus
 extern "C" {

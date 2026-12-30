@@ -1,7 +1,6 @@
 #include "game/ov020_command_ids.h"
 #include "game/ov020_chain.h"
 #include "game/ov020_effect_choices.h"
-#include "game/ov020_effect_steps.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_queue.h"
 #include "game/ov020_request.h"

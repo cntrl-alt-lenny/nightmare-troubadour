@@ -1,45 +1,22 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov020_duel.h"
+#include "game/ov020_player_fields.h"
+#include "game/ov020_slot_stats.h"
 
-typedef struct {
-    u32 unk0_0 : 13;
-    u32 unk0_13 : 1;
-    u32 unk0_14 : 8;
-    u32 unk0_22 : 7;
-    u32 unk0_29 : 3;
-} UnkCard;
+extern Ov020CardWord data_ov020_0227e068[];
 
-typedef struct {
-    u32 unk0;
-    u8 pad4[0x7c8];
-} UnkCount;
-
-typedef struct {
-    u8 pad0[0xc];
-    u32 unkC;
-    u8 pad10[0x148];
-    UnkCard unk158[(0x7cc - 0x158) / 4];
-} UnkPlayer;
-
-extern UnkCount data_ov020_02281058[];
-extern UnkPlayer gOv020_Duel[];
-extern UnkCard data_ov020_0227e068[];
-
-extern int Ov020_IsCardProhibited(int id, int a);
-
-int func_ov020_02222094(int player, int idx) {
+int func_ov020_02222094(int player, int index) {
     u32 i = 0;
 
-    if (i < data_ov020_02281058[player & 1].unk0) {
+    if (i < gOv020_HandCounts[player & 1].value) {
         do {
-            int id = gOv020_Duel[player & 1].unk158[i].unk0_0;
-            int otherId = data_ov020_0227e068[idx].unk0_0;
+            int id = gOv020_Duel.players[player & 1].hand[i].id;
+            int otherId = data_ov020_0227e068[index].id;
 
-            if (otherId == id &&!Ov020_IsCardProhibited(id, -1)) {
+            if (otherId == id && !Ov020_IsCardProhibited(id, -1)) {
                 return 1;
             }
             i++;
-        } while (i < gOv020_Duel[player & 1].unkC);
+        } while (i < gOv020_Duel.players[player & 1].handCount);
     }
     return 0;
 }

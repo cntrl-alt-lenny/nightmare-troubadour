@@ -31,7 +31,7 @@ enum {
 
 typedef void (*TraceFunc)(const char *format, ...);
 
-extern void DC_FlushRange(void *start, u32 size);
+extern void DC_FlushRange(const void *start, u32 size);
 extern int WM_SetMPDataToPortEx(WmCallback callback, void *arg, void *data, unsigned int size,
     unsigned short aids, unsigned short port, unsigned short priority);
 

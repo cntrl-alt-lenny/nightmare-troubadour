@@ -1,6 +1,7 @@
-extern void func_02002a3c(void);
-extern int func_02001ec0(int a, int b, int c, int d, int e, int f, void (*callback)(void));
+#include "game/text.h"
 
-int func_020012b8(int a, int b, int c, int d, int e, int f) {
-    return func_02001ec0(a, b, c, d, e, f, func_02002a3c);
+extern void func_02002a3c(TextState *text, int code, char *tiles, int x, int y, int size);
+
+void func_020012b8(TextState *text, const char *string, char *tiles, int x, int y, int size) {
+    func_02001ec0(text, string, tiles, x, y, size, func_02002a3c);
 }

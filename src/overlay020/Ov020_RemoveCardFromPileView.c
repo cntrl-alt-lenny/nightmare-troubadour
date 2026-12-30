@@ -1,5 +1,5 @@
+#include "game/ov020_board.h"
 #include "game/ov020_areas.h"
-#include "game/ov020_view.h"
 #include "game/ov020_slot_stats.h"
 
 void Ov020_RemoveCardFromPileView(Ov020PileView *pile) {

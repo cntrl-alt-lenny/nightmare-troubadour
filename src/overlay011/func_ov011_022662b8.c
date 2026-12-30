@@ -5,6 +5,6 @@ typedef struct {
 
 extern UnkStruct_0227aa78 data_ov011_0227aa78;
 
-void func_ov011_022662b8(void) {
+void func_ov011_022662b8(int unused) {
     data_ov011_0227aa78.unk954 |= 4;
 }

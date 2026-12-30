@@ -11,7 +11,7 @@ typedef struct {
 } BlockList;
 
 extern BlockList data_ov000_0225a850;
-extern void func_ov000_021bdc1c(Block *block);
+extern int func_ov000_021bdc1c(Block *block);
 
 void func_ov000_021bda24(void) {
     Block *block = data_ov000_0225a850.unk4;

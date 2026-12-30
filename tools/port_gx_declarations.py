@@ -83,6 +83,18 @@ FILES: dict[str, Change] = BG | {
     "src/main/FSi_CompareDigest.legacy.c": swap((r"\(void \*src, void \*dst, int size\)", "(const void *src, void *dst, unsigned int size)")),
     "src/main/calcSrtCameraMtx_.legacy_sp3.c": swap((r"Apply43\(MtxFx43 \*src", "Apply43(const MtxFx43 *src")),
     "src/overlay002/Ov002_CopyDuelBytes.c": swap((r"void \*dst, int size\);", "void *dst, unsigned int size);")),
+    "src/main/Wh_GetErrorName.c": swap((r"DC_FlushRange\(void \*", "DC_FlushRange(const void *")),
+    "src/main/CARDi_ReadFromCache.legacy.c": swap((r"CpuCopyBytes\(void \*dst, u32 src, u32 len\)", "CpuCopyBytes(const void *src, void *dst, u32 size)"),
+                                           (r"(CpuCopyBytes\([^;]*, )(g->dest,)", r"\1(void *)\2")),
+    "src/main/NNS_G3dGlbInit.legacy_sp3.c": swap((r"struct Mtx33;\n", ""), (r"struct Mtx33 \*mtx", "struct MtxFx33 *mtx"), (r"\(struct Mtx33 \*\)", "")),
+    "src/main/OS_SetSwitchThreadCallback.legacy.c": swap((r"int OS_Set", "typedef void (*SwitchThreadCallback)(OSThread *from, OSThread *to);\n\nSwitchThreadCallback OS_Set"),
+                                                         (r"int callback", "SwitchThreadCallback callback"), (r"int previous = \(int\)", "SwitchThreadCallback previous = "),
+                                                         (r"\(void \(\*\)\(OSThread \*, OSThread \*\)\)", "")),
+    "src/main/OS_InitMutex.c": swap((r"\(OSMutex \*p\) \{", "(void *mutex) {\n    OSMutex *p = mutex;\n")),
+    "src/main/OS_LockMutex.legacy.c": swap((r"\(OSMutex \*mutex\) \{", "(void *object) {\n    OSMutex *mutex = object;")),
+    "src/main/OS_UnlockMutex.legacy.c": swap((r"\(OSMutex \*mutex\) \{", "(void *object) {\n    OSMutex *mutex = object;")),
+    "src/main/OS_SetThreadPriority.legacy.c": swap((r"\(OSThread \*thread, u32 priority\) \{", "(void *object, u32 priority) {\n    OSThread *thread = object;")),
+    "libs/nitro/include/nitro/os_sync.h": swap((r"void \*thread, int priority", "void *thread, unsigned int priority")),
     "src/main/Main_SetTransferPoll.c": swap((r"\(int value\)", "(SceneStep poll)"), (r"\(SceneStep\)value", "poll")),
     "include/game/scene.h": swap((r"Main_SetTransferPoll\(int value\)", "Main_SetTransferPoll(int (*poll)(void))")),
     "src/main/OSi_CommonCallback.legacy.c": swap((r"\(int a, unsigned int b\)", "(int tag, unsigned int data, int error)"), (r"\(b & 0x7f00\)", "(data & 0x7f00)")),
@@ -98,6 +110,7 @@ FILES: dict[str, Change] = BG | {
 }
 
 PROTOTYPES = [
+    (r"extern int OS_SetSwitchThreadCallback\(int callback\);\n", ""),
     (r"G3_MultMtx(33|43)\(void \*", r"G3_MultMtx\1(const void *"), (r"MIi_CheckDma0SourceAddress\(u32, u32, u32, u32\)", "MIi_CheckDma0SourceAddress(u32 channel, u32 source, u32 size, u32 direction)"),
     (r"GraphicsLoad_CopyMap\(void \*", "GraphicsLoad_CopyMap(const void *"), (r"G2d_CopyMainSpriteAttributes\(void \*", "G2d_CopyMainSpriteAttributes(const void *"),
     (r"string_put_char\(struct TextSink \*, s8\)", "string_put_char(struct TextSink *out, char c)"),
@@ -109,10 +122,12 @@ PROTOTYPES = [
 
 def plain(rel: str, t: str) -> str:
     """What every file gets, and then what its own file needs."""
+    t = re.sub(r"(extern void OS_WakeupThread\()OSThreadQueue \*", r"\1void *", t)
     if rel.endswith("game/prototypes.h"):
         t = swap(*PROTOTYPES)(t)
     if rel.endswith("game/dma.h"):
         t = re.sub(r"\(unsigned long channel, unsigned long source,\s*unsigned long size, unsigned long direction\)", "(u32 channel, u32 source, u32 size, u32 direction)", t)
+    t = re.sub(r"(void Ov002_CopyDuelBytes\(void \*\w+, )(?:const )?(void \*\w+, )int ", r"\1const \2unsigned int ", t)
     t = re.sub(r"(WMi_SetCallbackTable\([^;]*?, )\(int\)callback\)", r"\1callback)", t)
     t = t.replace("(DrawGlyph)Text_SkipGlyph", "Text_SkipGlyph").replace("(Ov002SlotTest)Ov002_", "Ov002_")
     if rel in ("include/game/wireless_library.h", "include/game/wm_operations.h"):

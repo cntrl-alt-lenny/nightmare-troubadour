@@ -2,10 +2,9 @@
 #include "game/model_globals.h"
 #include "game/model_matrices.h"
 
-struct Mtx33;
 struct Mtx43;
 struct Mtx44;
-extern void MTX_Identity33_(struct Mtx33 *mtx);
+extern void MTX_Identity33_(struct MtxFx33 *mtx);
 extern void MTX_Identity43_(struct Mtx43 *mtx);
 extern void MTX_Identity44_(struct Mtx44 *dst);
 
@@ -34,7 +33,7 @@ void NNS_G3dGlbInit(void) {
     gG3dGlobal.words[0xe0 / 4] = 0;
     gG3dGlobal.words[0xe4 / 4] = 0;
     gG3dGlobal.words[0xe8 / 4] = 0;
-    MTX_Identity33_((struct Mtx33 *)&gG3dGlobal_ModelRotation);
+    MTX_Identity33_(&gG3dGlobal_ModelRotation);
     gG3dGlobal.scaleX = 0x1000;
     gG3dGlobal.scaleY = 0x1000;
     gG3dGlobal.scaleZ = 0x1000;

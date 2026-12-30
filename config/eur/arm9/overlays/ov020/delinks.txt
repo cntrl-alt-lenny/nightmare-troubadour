@@ -117,6 +117,10 @@ src/overlay020/Ov020_UpdateDuelRecordMax.c:
     complete
     .text start:0x021bade0 end:0x021bae1c
 
+src/overlay020/Ov020_DispatchSelectedAction.c:
+    complete
+    .text start:0x021bafa8 end:0x021bb174
+
 src/overlay020/Ov020_SendLinkMessage.c:
     complete
     .text start:0x021bba34 end:0x021bbab0
@@ -2157,7 +2161,7 @@ src/overlay020/Ov020_CanActivateAreaEffectById.c:
     complete
     .text start:0x0222c050 end:0x0222c080
 
-src/overlay020/func_ov020_0222c080.c:
+src/overlay020/Ov020_ClearSelectionAction.c:
     complete
     .text start:0x0222c080 end:0x0222c098
 
@@ -2168,6 +2172,10 @@ src/overlay020/func_ov020_0222c508.c:
 src/overlay020/func_ov020_0222c53c.c:
     complete
     .text start:0x0222c53c end:0x0222c570
+
+src/overlay020/Ov020_StartSelectedFlipSummon.c:
+    complete
+    .text start:0x0222d59c end:0x0222d5d8
 
 src/overlay020/Ov020_FilterAttackTribute.c:
     complete
@@ -2316,6 +2324,10 @@ src/overlay020/Ov020_HasTributesForCard5097.c:
 src/overlay020/func_ov020_0223f0f0.c:
     complete
     .text start:0x0223f0f0 end:0x0223f12c
+
+src/overlay020/Ov020_StartSelectedSummon.c:
+    complete
+    .text start:0x02240124 end:0x0224016c
 
 src/overlay020/Ov020_StartSpecialSummonAskPosition.c:
     complete

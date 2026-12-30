@@ -1,5 +1,4 @@
 #include "game/thread_state.h"
-#include "game/cps.h"
 #include "game/thread_ops.h"
 
 /* Puts a thread into the list of all threads, before those whose priority number is not lower.

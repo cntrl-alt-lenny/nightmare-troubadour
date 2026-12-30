@@ -24,7 +24,8 @@ typedef struct {
     u32 graveCount;                 /* 0x14 */
     u32 extraCount;                 /* 0x18 */
     u32 removedCount;               /* 0x1c */
-    char unk20[0x138];
+    char unk20[0x18];
+    Ov020Slot slots[12];            /* 0x38 */
     Ov020CardWord hand[80];         /* 0x158 */
     Ov020CardWord deck[80];         /* 0x298 */
     Ov020CardWord extra[15];        /* 0x3d8 */

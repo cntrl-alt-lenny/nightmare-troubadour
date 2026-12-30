@@ -5,69 +5,13 @@
 #include "types.h"
 #include "ov020_effect.h"
 
-/* Proven: the size, and the offset and width of every named member (each is read or written there
- * by matched code). Guessed: the names. A member called flagN or partN is used, but its meaning is
- * not known. Each prompt sets the fields it needs, so not every field is valid all the time. */
-/* The alternate names apply during summon choice and placement only. */
-typedef struct {
-    union {
-        struct {
-            u32 : 1;
-            u32 : 4;
-            u32 : 1;
-            u32 : 2;
-            u32 : 15;
-            u32 : 9;
-        };
-        struct {
-            u32 : 5;
-            u32 : 1;
-            u32 : 2;
-            u32 : 15;
-            u32 : 9;
-        };
-    };
-    u16 unk04;
-    u16 unk06;
-    u8 unk08;
-    u8 unk09;
-    u16 unk0a[3];
-    u16 unk10[3];
-    union {
-        struct {
-            u16 : 1;
-            u16 : 1;
-            u16 : 1;
-            u16 : 1;
-            u16 : 2;
-            u16 : 1;
-            u16 : 1;
-            u16 : 3;
-            u16 : 5;
-        };
-        struct {
-            u16 : 1;
-            u16 : 1;
-            u16 : 1;
-            u16 : 1;
-            u16 : 2;
-            u16 : 1;
-            u16 : 1;
-            u16 : 3;
-            u16 : 5;
-        };
-    };
-    u32 : 8;
-    u32 : 8;
-    u32 : 8;
-    u32 : 8;
-} Ov020Selection;               /* 0x1c bytes */
-
 int Ov020_CanPlayHandCardById(int side, int handIndex, int id);
 int Ov020_CanPlayHandOrSetCard(Ov020Effect *self, Ov020Effect *other);
 int Ov020_CanPlaySetSlotById(int side, int slot, int id);
 int Ov020_CanUseFaceUpEffect(Ov020Effect *effect, Ov020Effect *previous);
 int func_ov020_021ef208(int side, int slot, u16 id);
+void Ov020_ChangeSelectedBattlePosition(int action);
+void Ov020_DispatchSelectedAction(void);
 int Ov020_FilterControlExchangeMonster(int player, int area, int index);
 int Ov020_FilterFengshengMirrorSpirit(int player, int area, int index);
 int Ov020_FilterOtherHandCard(int player, int area, int unusedIndex);

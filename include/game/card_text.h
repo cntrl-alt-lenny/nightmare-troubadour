@@ -1,7 +1,6 @@
 #ifndef GAME_CARD_TEXT_H_
 #define GAME_CARD_TEXT_H_
 
-#include "game/scene2d.h"
 #include "game/types.h"
 
 typedef struct CardTextState {

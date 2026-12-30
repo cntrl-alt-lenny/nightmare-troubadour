@@ -1,4 +1,4 @@
-extern void func_0201efbc(void *ptr);
+extern int func_0201efbc(void *ptr);
 
 int func_ov010_021bebe4(void **handle) {
     if (*handle != 0) {

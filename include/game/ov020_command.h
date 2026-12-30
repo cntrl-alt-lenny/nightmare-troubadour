@@ -7,24 +7,31 @@
 #include "ov020_command_ids.h"
 
 typedef struct {
-    u16 : 1;
-    u16 : 5;
-    u16 : 10;
+    u16 player : 1;
+    u16 area : 5;
+    u16 index : 8;                  /* Copy or index, depending on the move. */
+    u16 : 2;
 } Ov020MoveLocation;
 
 typedef struct {
-    u16 : 1;
-    u16 : 5;
-    u16 : 8;
-    u16 : 1;
-    u16 : 1;
+    u16 player : 1;
+    u16 area : 5;
+    u16 index : 8;
+    u16 faceUp : 1;
+    u16 battlePosition : 1;
 } Ov020CardLocation;
 
 /* P holds the command number and the player in bit 15. A, B and C depend on the handler. */
 typedef struct Ov020Command {
     u16 p;
-    u16 a;
-    u16 b;
+    union {
+        u16 a;
+        Ov020MoveLocation source;
+    };
+    union {
+        u16 b;
+        Ov020MoveLocation destination;
+    };
     u16 c;
 } Ov020Command;
 

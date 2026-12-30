@@ -18,6 +18,7 @@
 #define REG_WINOUT (*(volatile u16 *)0x0400004a)
 #define REG_BLDCNT (*(volatile u16 *)0x04000050)
 #define REG_MASTER_BRIGHT ((u16 *)0x0400006c)
+#define REG_POWCNT1 (*(volatile u16 *)0x04000304)
 #define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
 #define REG_DB_BG0CNT (*(volatile u16 *)0x04001008)
 #define REG_DB_BG1CNT (*(volatile u16 *)0x0400100a)
@@ -55,6 +56,10 @@ enum { PLANE_BG0 = 1, PLANE_BG1 = 2, PLANE_BG2 = 4, PLANE_BG3 = 8, PLANE_OBJ = 1
 #define SUB_OBJ_TILES 0x06600000
 
 #define SUB_OAM ((void *)0x07000400)
+
+#define PALETTE_SIZE 0x20                   /* 16 colours */
+#define BG_PALETTE(n) ((u16 *)(0x05000000 + (n) * PALETTE_SIZE))
+#define DB_BG_PALETTE(n) ((u16 *)(0x05000400 + (n) * PALETTE_SIZE))
 
 /* A tile map has 32 columns of 16-bit entries: the tile and its palette. */
 #define MAP_COLUMNS 32

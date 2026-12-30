@@ -13,8 +13,8 @@ typedef struct {
 
 extern Ov015State data_ov015_0226b4a8;
 extern Ov015Entry data_ov015_022697b4[][2];
-extern int data_ov015_0226b018[];
+extern void *data_ov015_0226b018[];
 
-int func_ov015_02260ca0(int index) {
+void *func_ov015_02260ca0(int index) {
     return data_ov015_0226b018[data_ov015_022697b4[data_ov015_0226b4a8.unk494_0][index].unk0];
 }

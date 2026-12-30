@@ -1,3 +1,5 @@
+#include <nnsys/snd_arc_info.h>
+
 typedef struct {
     unsigned short unk0;
     unsigned short unk2;
@@ -23,11 +25,11 @@ typedef struct {
 
 extern WaveArcEntry *data_021ab71c;
 extern int func_020314e4(int *romBase, unsigned int id, char *dst, unsigned int size, int offset);
-extern Arc *NNS_SndArcGetCurrent(void);
-extern void func_0202f708(int *romBase, unsigned int source, char *dst, unsigned int size);
+extern int func_0202f708(int *romBase, unsigned int source, char *dst, unsigned int size);
 
 int func_02031418(int *romBase, unsigned int id, char *dst, unsigned int size, int offset,
         int fileOffset) {
+    Arc *arc;
     ArcFat *table;
     ArcFile *file;
     unsigned int remaining;
@@ -39,7 +41,8 @@ int func_02031418(int *romBase, unsigned int id, char *dst, unsigned int size, i
     if (((id >> 20) & 0xf) == 0xd) {
         id = data_021ab71c[id & 0x3f].unk0;
     }
-    table = NNS_SndArcGetCurrent()->unk80;
+    arc = NNS_SndArcGetCurrent();
+    table = arc->unk80;
     if (id >= table->unk8) {
         return -1;
     }

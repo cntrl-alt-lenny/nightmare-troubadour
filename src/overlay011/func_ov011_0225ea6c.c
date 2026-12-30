@@ -1,7 +1,9 @@
-extern void data_ov011_0226c2ec(void *arg);
-extern int func_ov000_021bb6b4(void (*callback)(void *), void *arg);
+typedef struct Obj Obj;
 
-int func_ov011_0225ea6c(void *arg)
+extern Obj data_ov011_0226c2ec;
+extern void func_ov000_021bb6b4(void *obj, int value);
+
+void func_ov011_0225ea6c(int value)
 {
-    return func_ov000_021bb6b4(data_ov011_0226c2ec, arg);
+    func_ov000_021bb6b4(&data_ov011_0226c2ec, value);
 }

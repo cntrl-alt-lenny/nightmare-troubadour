@@ -1,6 +1,5 @@
 #include "game/ov020_areas.h"
 #include "game/ov020_slot_stats.h"
-#include "game/ov020_effect_steps.h"
 #include "game/ov020_choose_targets.h"
 
 /* Only the most recent choice is excluded. */

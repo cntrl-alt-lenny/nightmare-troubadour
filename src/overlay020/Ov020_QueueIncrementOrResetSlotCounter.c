@@ -3,8 +3,6 @@
 #include "game/ov020_command_ids.h"
 #include "game/ov020_counters.h"
 
-#include "ov020_core.h"
-
 extern int func_0202a7f8(int id);
 
 /* A zero counter limit skips both operations. Skip a requested reset only when

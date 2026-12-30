@@ -1,5 +1,4 @@
 #include "game/ov020_field.h"
-#include "game/ov020_ai.h"
 
 /* Yes if the opponent has fewer life points than the computer has plus 500. */
 int Ov020_AiUsesTremendousFire(Ov020Effect *effect) {

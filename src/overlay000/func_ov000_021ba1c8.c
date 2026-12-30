@@ -8,7 +8,7 @@ typedef struct {
     unsigned int unkb4_1 : 1;
 } Obj;
 
-extern void func_ov000_021b9d3c(void *, int *);
+extern char *func_ov000_021b9d3c(void *, int *);
 
 int func_ov000_021ba1c8(Obj *obj)
 {

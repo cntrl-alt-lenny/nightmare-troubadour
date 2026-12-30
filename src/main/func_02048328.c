@@ -1,5 +1,5 @@
-extern void OS_WakeupThreadDirect(void);
+#include <nitro/os_sync.h>
 
-void func_02048328(void) {
-    OS_WakeupThreadDirect();
+void func_02048328(void *thread) {
+    OS_WakeupThreadDirect(thread);
 }

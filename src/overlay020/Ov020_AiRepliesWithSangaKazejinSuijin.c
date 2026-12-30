@@ -1,5 +1,4 @@
 #include "game/ov020_field.h"
-#include "game/ov020_ai.h"
 
 int Ov020_AiRepliesWithSangaKazejinSuijin(Ov020Effect *effect) {
     u16 *stats = effect->stats;
