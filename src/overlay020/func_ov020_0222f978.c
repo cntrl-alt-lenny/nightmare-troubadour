@@ -1,3 +1,4 @@
+#include "game/ov020_events.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_effect_steps.h"
 #include "game/ov020_turn_view.h"
@@ -10,7 +11,6 @@ extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int 
 extern void func_ov020_021ddc08(int player, u16 a, int b);
 extern int func_ov020_021d7084(Ov020Effect *effect, int battleSide);
 extern int Ov020_DestroySlotBySourceId(int player, int slot, int opposing, int sourceCardId);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void func_ov020_021dcd70(Ov020BattleDamage *damage);
 extern int func_ov020_0222a5f4(void);
 
@@ -85,7 +85,7 @@ int func_ov020_0222f978(int player) {
             switch (attacker->id) {
             case 0x13b1:
             case 0x16cb:
-                func_ov020_021e04ec(((player << 31) & 0x80000000) | 0x1e200000 |
+                func_ov020_021e04ec((((unsigned int)player << 31) & 0x80000000) | 0x1e200000 |
                         ((gOv020_Battle.slot << 16) & 0x1f0000) | (attacker->id & 0xffff),
                         (u16)attacker->packed, 0);
                 break;
@@ -93,7 +93,7 @@ int func_ov020_0222f978(int player) {
         }
         if (attacker->destroy != 0 && player != other && gOv020_Battle.savedSlots[0].card.id != 0 &&
                 target->id == 0x13b1) {
-            func_ov020_021e04ec(((other << 31) & 0x80000000) | 0x1e200000 |
+            func_ov020_021e04ec((((unsigned int)other << 31) & 0x80000000) | 0x1e200000 |
                     ((gOv020_Battle.otherSlot << 16) & 0x1f0000) | (target->id & 0xffff),
                     (u16)target->packed, 0);
         }

@@ -5,17 +5,13 @@
 
 extern int Card_IsEffectMonster(int id);
 
-int Ov020_AiChooseDifferentEffectMonster(Ov020Effect *effect) {
+int Ov020_AiChooseDifferentEffectMonster(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (Ov020_CountMonsters(effect->player) < 2) {
         return 0;
     }
-    if (Ov020_AiChooseOneListCard(effect->player, effect->id, 0) < 0) {
-        goto fail;
-    }
-    {
+    if (Ov020_AiChooseOneListCard(effect->player, effect->id, 0) >= 0) {
         int id = Ov020_GetChosenListCard()->id;
         return Card_IsEffectMonster(id) != 0 && id != effect->id;
     }
-fail:
     return 0;
 }

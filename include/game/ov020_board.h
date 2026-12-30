@@ -56,7 +56,7 @@ typedef struct Ov020BoardEntries {
     Ov020HandView hands[2];     /* 0x3e0 */
 } Ov020BoardEntries;
 
-enum { SPRITE_EFFECT_SLOTS = 16, SMALL_CARD_SLOTS = 53, SMALL_CARD_BACK = 0x12800 };
+enum { SPRITE_EFFECT_SLOTS = 16, SMALL_CARD_SLOTS = 32, SMALL_CARD_BACK = 0x12800 };
 
 typedef struct Ov020SpriteEffect {
     struct Script *script;
@@ -98,5 +98,14 @@ void Ov020_UpdateBoardCard(Ov020BoardCard *card);
 void Ov020_UpdateHandView(Ov020HandView *hand);
 void Ov020_UpdatePileView(Ov020PileView *pile);
 void Ov020_UpdateSpriteEffects(Ov020SpriteEffect *slot);
+
+typedef struct Ov020EffectPoint {
+    int x, y, z;
+} Ov020EffectPoint;
+
+extern Ov020SpriteEffects data_ov020_02284280;
+
+struct Script *func_ov020_022761e8(Ov020SpriteEffect *slots, int effectId, int value,
+        const Ov020EffectPoint *firstPosition, const Ov020EffectPoint *secondPosition);
 
 #endif /* GAME_OV020_BOARD_H_ */

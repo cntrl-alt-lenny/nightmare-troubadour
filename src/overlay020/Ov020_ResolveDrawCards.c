@@ -3,7 +3,7 @@
 
 extern int Ov020_QueueEffectDraw(int player, int count);
 
-int Ov020_ResolveDrawCards(Ov020Effect *effect, Ov020Effect *previous) {
+int Ov020_ResolveDrawCards(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int count = 0;
 
     switch (effect->id) {

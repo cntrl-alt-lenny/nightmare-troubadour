@@ -1,13 +1,11 @@
+#include "game/scene2d.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_view.h"
-
-typedef struct SoundEntry SoundEntry;
 
 extern int func_ov020_0226ac50(unsigned short *active);
 extern void func_ov020_0222c098(int player, int slot, int index, int action);
 extern void Ov020_SetCardTextView(int view);
 extern void func_ov020_0226a980(Ov020_022834ac *menu, int active);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 
 void func_ov020_0226a8dc(Ov020_022834ac *menu) {
     int isDraw = func_ov020_0226ac50(&menu->active);

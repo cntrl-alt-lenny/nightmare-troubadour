@@ -1,7 +1,7 @@
+#include "game/ov020_slot_effects.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern int Ov020_ResolveSummonFilteredDeckChoice(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 

@@ -1,13 +1,9 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_saved_slots.h"
 
-typedef struct {
-    u16 unk0[0x7cc / 2];
-} Unk_02281758;
-
-extern Unk_02281758 data_ov020_02281758[];
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
 extern int Ov020_IsHandOpen(int player);
 
@@ -26,7 +22,7 @@ int Ov020_IsCardVisible(int player, int area, int index) {
     case 14:
         return 1;
     case 15: {
-        int value = data_ov020_02281758[player & 1].unk0[index];
+        int value = data_ov020_02281758[player & 1].values[index];
         switch (value & 0xff) {
         case 0x80:
             return 0;

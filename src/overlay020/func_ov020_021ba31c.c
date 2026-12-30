@@ -1,18 +1,10 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_command.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_duel_link.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    int value;
-    u8 pad4[0x7cc - 4];
-} UnkPlayerField;
-
-extern UnkPlayerField data_ov020_02281070[];
-extern UnkPlayerField data_ov020_02281074[];
-extern UnkPlayerField data_ov020_02281080[];
 
 extern int Ov020_IsPromptBusy(void);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
@@ -66,7 +58,7 @@ int func_ov020_021ba31c(void) {
         }
         break;
     case 2:
-        if (data_ov020_0228204c.linked == 0 || data_ov020_0227ff30.unk300_5) {
+        if (data_ov020_0228204c.linked == 0 || data_ov020_0227ff30.reply.unk300_5) {
             return 1;
         }
         break;

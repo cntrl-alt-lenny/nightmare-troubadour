@@ -1,21 +1,18 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-typedef int (*TargetFilter)(Ov020Effect *effect, int player, int slot);
-
 extern int func_ov020_021eea6c(Ov020Effect *effect);
-extern void Ov020_ShowPrompt(int player, int text);
 extern int Ov020_FindFreeSpellZone(int player);
 extern int Ov020_AiPickEquipTarget(Ov020Effect *effect, int player, int excludedSlot, int unk3);
 extern int func_ov020_021bce70(int player, int slot, int sourceId);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern int Ov020_AskYesNo(int text);
-extern void func_ov020_0222c53c(TargetFilter filter);
 
-int func_ov020_0221b11c(Ov020Effect *effect) {
+int func_ov020_0221b11c(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     char prompt[256];
     int slot;
 
@@ -51,7 +48,7 @@ int func_ov020_0221b11c(Ov020Effect *effect) {
             return 1;
         }
         Ov020_FormatText(prompt, 0x42, Card_GetName(effect->id));
-        Ov020_AskYesNo((int)prompt);
+        Ov020_AskYesNo(Ov020_TextMessage(prompt));
         gOv020_Chain.choiceState++;
         return 0;
     case 2:

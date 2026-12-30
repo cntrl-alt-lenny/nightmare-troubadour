@@ -29,7 +29,7 @@ void Ov020_AddToRemoved(const Ov020CardWord *card, int value);
 int Ov020_CardWordsEqual(Ov020CardWord *a, Ov020CardWord *b);
 void Ov020_CopyCardWord(Ov020CardWord *dst, const Ov020CardWord *src);
 void Ov020_DestroyHandCard(int player, int index, const Ov020CardWord *card, int opposing);
-void *Ov020_GetCardWord(int player, int area, int index);
+Ov020CardWord *Ov020_GetCardWord(int player, int area, int index);
 void *Ov020_GetCardWordByCopy(int copy);
 void Ov020_PutOnBottomOfDeck(int player, const Ov020CardWord *card);
 void Ov020_PutOnTopOfDeck(int player, const Ov020CardWord *card);

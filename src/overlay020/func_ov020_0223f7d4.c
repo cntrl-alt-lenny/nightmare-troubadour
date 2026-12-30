@@ -1,13 +1,12 @@
+#include "game/ov020_ai_filter.h"
+#include "game/ov020_field_selection.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_turn_view.h"
 
-typedef int (*TargetFilter)(int player, int area, int index);
-extern void func_ov020_0224dcf4(int player, int cardId, TargetFilter filter);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0222c5a4(TargetFilter filter);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int func_ov020_02240cc4(int player, int area, int index);
 
@@ -22,7 +21,7 @@ int func_ov020_0223f7d4(void) {
         } else {
             Ov020_FormatText(buffer, 0xd1, Card_GetName(data_ov020_0227f840.card));
             Ov020_FormatText(message, (int)buffer, Card_GetName(0x10bc));
-            Ov020_ShowPrompt(data_ov020_0227f840.player, (int)message);
+            Ov020_ShowPrompt(data_ov020_0227f840.player, Ov020_TextMessage(message));
             func_ov020_0222c5a4(func_ov020_02240cc4);
         }
         data_ov020_0227f840.phase++;

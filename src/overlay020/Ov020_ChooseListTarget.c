@@ -1,7 +1,7 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 
-extern void Ov020_ShowPrompt(int player, int text);
 extern int func_ov020_021b9e3c(void);
 extern void Ov020_QueueShowTargetCopy(int player, int area, int value);
 

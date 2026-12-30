@@ -1,11 +1,8 @@
+#include "game/sprite_cell.h"
+#include "nnsys/g2d.h"
 #include "game/ov020_status.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_duel_info.h"
-
-typedef struct {
-    u32 attr;
-    u16 tile;
-} Sprite;
 
 typedef struct OamManager OamManager;
 extern Ov020BattleWord data_ov020_0227f958[];
@@ -13,7 +10,6 @@ extern Ov020BattleWord data_ov020_0227f95c[];
 extern Ov020BattleWord data_ov020_0227f960[];
 extern OamManager data_ov020_02282b14;
 
-extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
 extern int Card_GetDefence(int id);
 extern int Card_GetAttack(int id);
 
@@ -27,14 +23,14 @@ void func_ov020_0226d2c0(Ov020DuelStatus *status, int side) {
     if (gOv020_Battle.direct != 0 && side != gOv020_Battle.player) {
         return;
     }
-    sprite.attr = 0x2000;
-    sprite.tile = 0;
+    sprite.attr01 = 0x2000;
+    sprite.attr2 = 0;
     x = side == gOv020_DuelInfo.localPlayer ? 0x20 : 0x98;
     player = side == gOv020_Battle.player ? gOv020_Battle.player : 1 - gOv020_Battle.player;
     defending = (side != gOv020_Battle.player && data_ov020_0227f950[player].value != 0) ? 1 : 0;
     for (i = 0; i < 3; i++) {
-        sprite.attr = ((x & 0x1ff) << 16) | ((sprite.attr & 0xfe00ff00) | 0xb0);
-        sprite.tile = (sprite.tile & ~0x3ff) | ((0x3d80 + ((defending * 3 + 10 + i) << 6)) / 32);
+        sprite.attr01 = ((x & 0x1ff) << 16) | ((sprite.attr01 & 0xfe00ff00) | 0xb0);
+        sprite.attr2 = (sprite.attr2 & ~0x3ff) | ((0x3d80 + ((defending * 3 + 10 + i) << 6)) / 32);
         NNS_G2dEntryOamManagerOam(&data_ov020_02282b14, &sprite, 1);
         x += 8;
     }
@@ -54,8 +50,8 @@ void func_ov020_0226d2c0(Ov020DuelStatus *status, int side) {
         tile = 0x3d80;
     }
     do {
-        sprite.attr = ((x & 0x1ff) << 16) | ((sprite.attr & 0xfe00ff00) | 0xb0);
-        sprite.tile = (sprite.tile & ~0x3ff) | ((tile + ((value % 10) << 6)) / 32);
+        sprite.attr01 = ((x & 0x1ff) << 16) | ((sprite.attr01 & 0xfe00ff00) | 0xb0);
+        sprite.attr2 = (sprite.attr2 & ~0x3ff) | ((tile + ((value % 10) << 6)) / 32);
         NNS_G2dEntryOamManagerOam(&data_ov020_02282b14, &sprite, 1);
         value /= 10;
         x -= 8;

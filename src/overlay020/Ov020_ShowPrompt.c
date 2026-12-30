@@ -3,7 +3,7 @@
 #include "game/ov020_prompt.h"
 #include "game/ov020_turn.h"
 
-void Ov020_ShowPrompt(int player, int text) {
+void Ov020_ShowPrompt(int player, Ov020Message text) {
     if (PLAYER_TYPE[player] == COMPUTER_PLAYER) {
         return;
     }

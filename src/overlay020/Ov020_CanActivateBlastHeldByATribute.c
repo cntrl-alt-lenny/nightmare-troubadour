@@ -3,7 +3,7 @@
 extern int Card_IsSpecialSummonOnly(int card);
 extern int Card_IsToken(int id);
 
-int Ov020_CanActivateBlastHeldByATribute(Ov020Effect *effect) {
+int Ov020_CanActivateBlastHeldByATribute(Ov020Effect *effect, Ov020Effect *unusedContext) {
     u32 id;
 
     if (effect->event != 0x12) {

@@ -1,9 +1,11 @@
+#include "game/ov020_core.h"
+
 extern unsigned int Ov020_Random(unsigned int upperBound);
-extern void func_ov020_02248210(int player, int slot, int *stats);
+extern void func_ov020_02248210(int player, int slot, Ov020CardStats *stats);
 
 int func_ov020_022507fc(int player, unsigned int mask, int attackOrder, int defenceOrder) {
     int candidates[11];
-    int stats[6];
+    Ov020CardStats stats;
     int bestValue = -1;
     int bestSlot = -1;
     int i, shift, j, temp, slot, value;
@@ -26,13 +28,13 @@ int func_ov020_022507fc(int player, unsigned int mask, int attackOrder, int defe
     for (i = 0; i < count; i++) {
         slot = candidates[i];
         value = 0;
-        func_ov020_02248210(player, slot, stats);
+        func_ov020_02248210(player, slot, &stats);
         if (attackOrder && defenceOrder) {
-            value = stats[4] > stats[5] ? stats[4] : stats[5];
+            value = stats.attack > stats.defense ? stats.attack : stats.defense;
         } else if (attackOrder) {
-            value = stats[4];
+            value = stats.attack;
         } else if (defenceOrder) {
-            value = stats[5];
+            value = stats.defense;
         }
         if (bestValue < 0) {
             bestSlot = slot;

@@ -1,49 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4;
-    int unk8;
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-typedef struct {
-    u8 pad0[0x18];
-    u32 unk18;
-    u8 pad1C[0x28 - 0x1c];
-} Ov020BattleSide;
-
-typedef struct {
-    int player;
-    int other;
-    int unk8;
-    u8 padC[0x1c - 0xc];
-    int slot;
-    int otherSlot;
-    Ov020BattleSide unk24[2];
-    u8 pad74[0x78 - 0x74];
-    int unk78;
-    u8 pad7C[0x114 - 0x7c];
-} Ov020Battle;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
-    int unk24;
-} Ov020AttackPrediction;
-
-extern Ov020Battle gOv020_Battle;
+#include "game/ov020_prediction.h"
+#include "game/ov020_battle.h"
 
 extern int Ov020_CanAttackDirectlyWithoutBlockers(int player, int slot);
 extern int func_ov020_021c0b0c(int player, int slot);
@@ -53,7 +9,6 @@ extern int func_ov020_021c45c8(int player, int cardId);
 extern void func_ov020_021b6430(int apply, int arg1);
 extern int Ov020_CanAttackMonster(int player, int slot, int other, int otherSlot, int arg4);
 extern void func_ov020_02249dfc(int player, int slot, int otherSlot, Ov020AttackPrediction *out);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Ov020_GetSlotDefense(int player, int slot);
 extern void Ov020_CopyDuelBytes(void *dst, const void *src, unsigned int size);
 
@@ -69,19 +24,19 @@ int func_ov020_022496a8(int player, int attacker, int arg2, Ov020AttackPredictio
         if (mandatory || func_ov020_022499a0(player, attacker, 5, arg2)) {
             backup = gOv020_Battle;
             opponent = 1 - player;
-            gOv020_Battle.unk8 = 1;
+            gOv020_Battle.direct = 1;
             gOv020_Battle.player = player;
             gOv020_Battle.slot = attacker;
             gOv020_Battle.other = opponent;
             gOv020_Battle.otherSlot = 5;
             func_ov020_021b7bd8(0, 1);
             for (count = func_ov020_021c45c8(opponent, 0x1381); count != 0; count--) {
-                gOv020_Battle.unk24[player].unk18>>= 1;
+                gOv020_Battle.sides[player].atk >>= 1;
             }
             func_ov020_021b6430(0, 1);
             out->unk4 = 1;
             out->unk20 = 0;
-            out->unk24 = gOv020_Battle.unk78;
+            out->unk24 = gOv020_Battle.damage[0].amount;
             out->unk10 = attacker;
             out->unk18 = 0;
             out->unk1C = 0;
@@ -119,7 +74,7 @@ int func_ov020_022496a8(int player, int attacker, int arg2, Ov020AttackPredictio
             if (candidate.unk24 > out->unk24) {
                 replace = 1;
             } else if (candidate.unk24 == out->unk24) {
-                if (Ov020_GetSlot(opponent, candidate.unk14)->unkC == 0) {
+                if (Ov020_GetSlot(opponent, candidate.unk14)->faceUp == 0) {
                     replace = 1;
                 } else if (Ov020_GetSlotDefense(opponent, candidate.unk14) >
                         Ov020_GetSlotDefense(opponent, out->unk14)) {

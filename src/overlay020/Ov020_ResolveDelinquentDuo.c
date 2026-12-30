@@ -3,7 +3,7 @@
 extern void Ov020_RequestRandomDiscard(int player, int opposingEffect, int count);
 extern void Ov020_RequestDiscard(int player, int count, int monstersOnly, int opposingEffect);
 
-int Ov020_ResolveDelinquentDuo(Ov020Effect *effect) {
+int Ov020_ResolveDelinquentDuo(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player = effect->targets[0] & 1;
 
     if (effect->effectNegated) {

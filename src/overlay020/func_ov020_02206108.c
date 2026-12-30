@@ -2,7 +2,7 @@
 
 extern void Ov020_SendDeckTopToGrave(int player, int count, int opposingEffect);
 
-int func_ov020_02206108(Ov020Effect *effect) {
+int func_ov020_02206108(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }

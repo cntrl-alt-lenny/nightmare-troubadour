@@ -1,7 +1,7 @@
+#include "game/ov020_slot_stats.h"
 #include "game/ov020_player.h"
 #include "game/ov020_turn_view.h"
 
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 extern void func_ov020_021ddc08(int player, u16 a, int b);
 extern int Ov020_ReturnSlotToHandBySourceCardId(int player, int slot, int opposingEffect, u16 sourceCardId);
 

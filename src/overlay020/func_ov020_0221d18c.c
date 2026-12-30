@@ -1,16 +1,15 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-typedef int (*TargetFilter)(Ov020Effect *effect, int player, int slot);
 extern int func_ov020_021c0274(int player, int slot);
 extern void func_ov020_021b88fc(int text, int first, int second, int third, int fourth, u32 flags);
 extern int Ov020_AiPickEquipTarget(Ov020Effect *effect, int player, int exclude, int allowFallback);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0222c53c(TargetFilter filter);
 
-int func_ov020_0221d18c(Ov020Effect *effect) {
+int func_ov020_0221d18c(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int available;
     int other;
     int slot;

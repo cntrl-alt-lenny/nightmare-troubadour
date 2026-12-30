@@ -6,7 +6,7 @@
 
 typedef unsigned short u16;
 
-int Ov020_ResolvePenguinKnight(Ov020Effect *self) {
+int Ov020_ResolvePenguinKnight(Ov020Effect *self, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         return 0x7f;

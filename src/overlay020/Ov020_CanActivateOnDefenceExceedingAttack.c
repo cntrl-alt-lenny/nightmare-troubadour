@@ -2,7 +2,7 @@
 #include "game/ov020_effect.h"
 #include "game/ov020_turn_view.h"
 
-int Ov020_CanActivateOnDefenceExceedingAttack(Ov020Effect *effect) {
+int Ov020_CanActivateOnDefenceExceedingAttack(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int defendingPlayer = 1 - data_ov020_0228204c.turnPlayer;
     u32 event = effect->event;
     Ov020BattleCard *defender = &data_ov020_0227f948[defendingPlayer];

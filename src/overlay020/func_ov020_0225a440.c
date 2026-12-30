@@ -1,32 +1,7 @@
+#include "game/ov020_board.h"
+
 typedef signed char s8;
 typedef unsigned short u16;
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
-
-typedef struct {
-    s8 active;
-    s8 extraRotation;
-    s8 angle;
-    s8 flip;
-    short moveTicks;
-    short x, y;
-    Ov020BoardLocation location;
-    int cardId;
-    int flashTicks;
-} Ov020BoardCard;
-
-typedef struct {
-    Ov020BoardCard top;
-    Ov020BoardCard second;
-    Ov020BoardLocation location;
-    short count;
-} Ov020PileView;
 
 extern int Ov020_IsCardVisible(int player, int area, int index);
 extern int Ov020_GetRawCardIdAt(int player, int slot, int index);

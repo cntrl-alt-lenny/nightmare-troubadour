@@ -1,10 +1,4 @@
-typedef struct {
-    int unk0 : 20;
-    int balance : 4;
-    int unk0_24 : 8;
-} Unk_02280230;
-
-extern Unk_02280230 data_ov020_02280230;
+#include "game/ov020_duel_link.h"
 
 void Ov020_AdjustLinkMessageBalance(int message, int sending) {
     switch (message) {

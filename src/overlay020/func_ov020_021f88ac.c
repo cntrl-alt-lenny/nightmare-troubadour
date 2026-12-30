@@ -4,7 +4,7 @@ extern int Ov020_CountListableCards(int player, int card, int filter);
 extern int Ov020_CountTributableMonstersExcept(int tributingPlayer, int excludeKey);
 extern int Ov020_CanSpecialSummon(int player);
 
-int func_ov020_021f88ac(Ov020Effect *effect) {
+int func_ov020_021f88ac(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (Ov020_CountListableCards(effect->player, effect->id, 0) == 0) {
         return 0;
     }

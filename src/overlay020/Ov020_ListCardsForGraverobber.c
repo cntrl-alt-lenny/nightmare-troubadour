@@ -4,7 +4,7 @@
 extern u32 Card_GetType(int id);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForGraverobber(int player) {
+void Ov020_ListCardsForGraverobber(int player, int unusedCard, int unusedFilter) {
     u32 i;
     Ov020CardWord *card;
     int opponent = 1 - player;

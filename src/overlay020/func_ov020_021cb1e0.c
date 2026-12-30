@@ -37,6 +37,6 @@ void func_ov020_021cb1e0(void) {
         }
         ((Ov020CardWord *)Ov020_GetCardWord(player, area, 0))->index = func_ov020_021be5ec(player);
     }
-    Ov020_StartScreenCommand(0x1c, *(u16 *)&packed, cardId, 0);
+    Ov020_StartScreenCommand(0x1c, packed.raw, cardId, 0);
     gOv020_CommandQueue.active = 0;
 }

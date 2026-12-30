@@ -3,7 +3,7 @@
 
 extern int Ov020_CountHandExceptSource(Ov020Effect *effect, int player);
 
-int Ov020_CanActivateCardOfSanctity(Ov020Effect *effect) {
+int Ov020_CanActivateCardOfSanctity(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int i;
 
     if (gOv020_Duel_DeckCount[effect->player & 1].value < 2) {

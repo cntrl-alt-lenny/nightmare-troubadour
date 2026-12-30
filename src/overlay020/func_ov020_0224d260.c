@@ -2,7 +2,7 @@
 #include "game/ov020_player.h"
 #include "game/ov020_turn_view.h"
 
-int func_ov020_0224d260(Ov020Effect *effect) {
+int func_ov020_0224d260(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int slot;
 
     if (data_ov020_0228204c.phase == 5) {

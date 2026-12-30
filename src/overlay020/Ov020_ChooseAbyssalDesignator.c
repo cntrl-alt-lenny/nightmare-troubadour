@@ -5,7 +5,7 @@ extern void func_ov020_02238d44(int player, int low, int high);
 extern void Ov020_RequestCardPromptWithValue(int player, int effectId, int value);
 extern void Ov020_RequestMonsterType(int player, int effectId);
 
-int Ov020_ChooseAbyssalDesignator(Ov020Effect *effect) {
+int Ov020_ChooseAbyssalDesignator(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.choiceState) {
     case 0:
         func_ov020_02238d44(effect->player, 1, 0xff);

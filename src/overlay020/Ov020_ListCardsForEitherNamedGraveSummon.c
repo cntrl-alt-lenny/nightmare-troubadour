@@ -4,7 +4,7 @@
 extern int Card_HasSameName(int first, int second);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForEitherNamedGraveSummon(int player, int effectId) {
+void Ov020_ListCardsForEitherNamedGraveSummon(int player, int effectId, int unusedFilter) {
     int ids[2];
     u32 i;
     int j;

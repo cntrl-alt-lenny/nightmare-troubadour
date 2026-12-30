@@ -4,7 +4,7 @@
 extern int Card_IsEffectMonster(int id);
 extern int Card_GetFlipKind(int id);
 
-int Ov020_AiShouldRevealSetMonsters(Ov020Effect *effect) {
+int Ov020_AiShouldRevealSetMonsters(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i, j;
     int count = 0;
 

@@ -1,9 +1,4 @@
-typedef struct {
-    unsigned int card;
-    void (*function)(int player, int card, int filter);
-} CardListHandler;
-
-extern const CardListHandler gOv020_CardListHandlers[];
+#include "game/ov020_card_tables.h"
 
 int func_ov020_0222225c(unsigned int card) {
     int lo = 0;

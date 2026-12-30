@@ -1,18 +1,11 @@
-typedef struct {
-    short id;
-    unsigned char unk2;
-    unsigned char unk3;
-    unsigned char unk4;
-    unsigned char unk5;
-    unsigned short flags;
-} Unk_0206afd0;
+#include "game/ov020_shared.h"
 
 typedef struct {
     char pad0[0x10];
     int unk10;
 } Ov020View;
 
-extern Unk_0206afd0 *func_ov020_02272c34(void *unused, int id, int allowFallback);
+extern Ov020_02276474 *func_ov020_02272c34(void *unused, int id, int allowFallback);
 extern int sprintf(char *dst, const char *fmt, ...);
 extern unsigned char *strcat(unsigned char *dst, const unsigned char *src);
 
@@ -35,7 +28,7 @@ extern const char data_ov020_0227f6d0[];
 int func_ov020_02272cb8(Ov020View *view, int cardId, int arg2, int arg3, char *dst) {
     char name[8];
     int first;
-    Unk_0206afd0 *entry;
+    Ov020_02276474 *entry;
     int result = -1;
 
     entry = func_ov020_02272c34(view, cardId, 1);

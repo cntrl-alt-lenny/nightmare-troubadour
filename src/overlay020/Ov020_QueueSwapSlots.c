@@ -1,6 +1,6 @@
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_player.h"
 
-extern void Ov020_UnlinkViserDesOnControlChange(u16 a, u16 b);
 extern void Ov020_TriggerControlChangeEffects(int a, int b);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 

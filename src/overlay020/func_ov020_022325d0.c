@@ -1,3 +1,4 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_shared.h"
@@ -13,7 +14,6 @@ extern int func_ov020_02248f9c(int player, int slot);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern void func_ov020_0222c5d8(int kind);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov020_AskYesNo(int text);
 extern int Ov020_AskForPhase(int phases);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 

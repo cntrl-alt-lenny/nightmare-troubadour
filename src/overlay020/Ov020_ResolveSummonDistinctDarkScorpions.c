@@ -1,22 +1,20 @@
+#include "game/ov020_ai_filter.h"
+#include "game/ov020_field_selection.h"
+#include "game/ov020_prompt.h"
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-typedef int (*TargetFilter)(int player, int area, int index);
-
 extern int Ov020_CanSpecialSummon(int player);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_BeginEventGroup(void);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_GetUnusedDarkScorpionAction(int player, int area, int index);
-extern void func_ov020_0224dcf4(int player, int cardId, TargetFilter filter);
-extern void func_ov020_0222c5a4(TargetFilter filter);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int faceUp, u32 sourceAndFlags);
 extern void Ov020_EndEventGroup(void);
 
-int Ov020_ResolveSummonDistinctDarkScorpions(Ov020Effect *self) {
+int Ov020_ResolveSummonDistinctDarkScorpions(Ov020Effect *self, Ov020Effect *unusedPrevious) {
     u32 i;
 
     switch (gOv020_Chain.resolveResult) {

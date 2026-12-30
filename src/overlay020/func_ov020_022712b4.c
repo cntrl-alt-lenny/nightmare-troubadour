@@ -1,3 +1,4 @@
+#include "game/scene2d.h"
 #include "game/ov020_board.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_status.h"
@@ -27,15 +28,10 @@ typedef struct {
     int recovery;
 } Ov020Animation;
 
-struct SoundEntry;
-
-extern Ov020SpriteEffect data_ov020_02284280[16];
 extern const char data_ov020_0227f66c[];
 extern const char data_ov020_0227f658[];
 extern int sprintf(char *dst, const char *fmt, ...);
 extern int func_ov020_02272c94(Ov020Entries *view);
-extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *position, int arg4);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int contains(Ov020SpriteEffect *p, int onBoard) {
     int i;
@@ -53,7 +49,7 @@ int func_ov020_022712b4(Ov020Animation *self) {
     switch (self->step) {
     case 0: {
         Ov020BoardLocationView selection = self->selected;
-        Ov020SpriteEffect *array = data_ov020_02284280;
+        Ov020SpriteEffect *array = data_ov020_02284280.slots;
         int onBoard = selection.area < 16 ? 1 : 0;
         int flags = selection.area == 14 ? 1 : 0;
 
@@ -68,7 +64,7 @@ int func_ov020_022712b4(Ov020Animation *self) {
     }
     case 1: {
         Ov020BoardLocationView selection = self->selected;
-        Ov020SpriteEffect *array = data_ov020_02284280;
+        Ov020SpriteEffect *array = data_ov020_02284280.slots;
         int onBoard = selection.area < 16 ? 1 : 0;
 
         if (contains(array, onBoard)) {

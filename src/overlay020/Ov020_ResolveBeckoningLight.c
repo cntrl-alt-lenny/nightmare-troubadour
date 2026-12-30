@@ -4,7 +4,7 @@
 #include "game/ov020_player_fields.h"
 #include "game/ov020_turn_view.h"
 
-int Ov020_ResolveBeckoningLight(Ov020Effect *effect) {
+int Ov020_ResolveBeckoningLight(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int count;
 
     switch (gOv020_Chain.resolveResult) {

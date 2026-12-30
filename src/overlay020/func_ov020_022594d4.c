@@ -1,33 +1,17 @@
+#include "game/ov020_board.h"
+#include "game/sprite_cell.h"
+#include "nnsys/g2d.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_oam.h"
 #include "game/save.h"
-
-typedef struct {
-    u8 pad0[0x14];
-} Ov020BoardCard;
-
-typedef struct {
-    Ov020BoardCard cards[8];
-    int player;
-    int count;
-    int first;
-    u8 padAC[0xc];
-    int arrowHold;
-} Ov020HandView;
-
-typedef struct {
-    u32 attr;
-    u16 tile;
-} Sprite;
 
 extern int data_ov020_0227d784[2];
 extern int data_ov020_0227d794[2];
 
 extern void func_ov020_02258cc0(Ov020BoardCard *card);
-extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
 
 static inline void position(Sprite *s, int x, int y) {
-    s->attr = (s->attr & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
+    s->attr01 = (s->attr01 & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
 }
 
 static inline u32 has_prev(Ov020HandView *hand) {
@@ -60,23 +44,23 @@ void func_ov020_022594d4(Ov020HandView *hand) {
     for (i = 0; i < 8; i++, card++) {
         func_ov020_02258cc0(card);
     }
-    s.attr = 0x8000a000;
-    s.tile = 0x1800;
+    s.attr01 = 0x8000a000;
+    s.attr2 = 0x1800;
     if (has_prev(hand)) {
         int x;
 
         if (hand->player == (gOv020_DuelInfo.localPlayer ^ 1)) {
             x = data_ov020_0227d794[1] - 9;
-            s.attr &= 0xc1fffcff;
+            s.attr01 &= 0xc1fffcff;
         } else {
             x = data_ov020_0227d794[0] - 7;
-            s.attr = (s.attr & 0xc1fffcff) | 0x10000000;
+            s.attr01 = (s.attr01 & 0xc1fffcff) | 0x10000000;
         }
         if (gSave.unk4_3) {
             x -= 48;
         }
         position(&s, x, data_ov020_0227d784[hand->player == (gOv020_DuelInfo.localPlayer ^ 1)] - 16);
-        s.tile = (s.tile & 0xfffffc00) | (((hand->arrowHold == -1) * 512 + 1024) / 128);
+        s.attr2 = (s.attr2 & 0xfffffc00) | (((hand->highlightedArrow == -1) * 512 + 1024) / 128);
         NNS_G2dEntryOamManagerOam(&gOv020_BoardOamManager, &s, 1);
     }
     if (has_next(hand)) {
@@ -84,17 +68,17 @@ void func_ov020_022594d4(Ov020HandView *hand) {
 
         if (hand->player == (gOv020_DuelInfo.localPlayer ^ 1)) {
             x = data_ov020_0227d794[0] - 7;
-            s.attr = (s.attr & 0xc1fffcff) | 0x10000000;
+            s.attr01 = (s.attr01 & 0xc1fffcff) | 0x10000000;
         } else {
             x = data_ov020_0227d794[1] - 9;
-            s.attr &= 0xc1fffcff;
+            s.attr01 &= 0xc1fffcff;
         }
         if (gSave.unk4_3) {
             x -= 48;
         }
         position(&s, x, data_ov020_0227d784[hand->player == (gOv020_DuelInfo.localPlayer ^ 1)] - 16);
-        s.tile = (s.tile & 0xfffffc00) | (((hand->arrowHold == 1) * 512 + 1024) / 128);
+        s.attr2 = (s.attr2 & 0xfffffc00) | (((hand->highlightedArrow == 1) * 512 + 1024) / 128);
         NNS_G2dEntryOamManagerOam(&gOv020_BoardOamManager, &s, 1);
     }
-    hand->arrowHold = 0;
+    hand->highlightedArrow = 0;
 }

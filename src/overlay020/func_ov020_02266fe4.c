@@ -1,3 +1,6 @@
+#include "game/ov020_markers.h"
+#include "game/scene2d.h"
+#include "game/ov020_board.h"
 #include "game/main_shared.h"
 #include "game/ov020_dialog.h"
 #include "game/ov020_duel_info.h"
@@ -5,30 +8,25 @@
 #include "game/ov020_turn_view.h"
 #include "game/ov020_view.h"
 
-typedef struct SoundEntry SoundEntry;
-extern Ov020CardText data_ov020_022835c4;
-
 extern int func_ov020_021c9c0c(int player);
 extern void func_ov020_0226a980(Ov020_022834ac *menu, int active);
 extern void func_ov020_02267704(void *unused);
 extern void Ov020_SetCardTextView(int showText);
 extern int func_ov020_0225ecec(Ov020Dialog *dialog);
 extern u32 Touch_IsHeld(void);
-extern int func_ov020_022675c8(Ov020BoardView *board);
 extern void Touch_GetPoint(int *x, int *y);
-extern int func_ov020_022686f0(Ov020BoardView *board, int x, int y);
+extern int func_ov020_022686f0(Ov020BoardMarkers *board, int x, int y);
 extern u32 Touch_IsPressed(void);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 extern int func_02006498(void);
 extern void func_ov020_0226a898(Ov020_022834ac *menu, int index);
 extern u32 func_02006590(void);
-extern int func_ov020_02267774(Ov020BoardView *self);
+extern int func_ov020_02267774(Ov020BoardMarkers *self);
 extern void func_ov020_0226a8dc(Ov020_022834ac *menu);
 extern void func_ov020_02267e84(Ov020BoardView *self);
 extern void Ov020_UpdateHandView(Ov020HandView *hand);
 extern void Ov020_UpdateBoardCard(Ov020BoardCard *card);
 extern void Ov020_UpdatePileView(Ov020PileView *pile);
-extern void func_ov020_0226ebcc(Ov020CardText *self, int card);
+extern void func_ov020_0226ebcc(void *self, int card);
 
 static inline int IsActive(void) {
     return data_ov020_02282ac8.unkAC > 0;
@@ -65,12 +63,12 @@ void func_ov020_02266fe4(Ov020BoardView *board) {
         if ((func_ov020_021c9c0c(gOv020_DuelInfo.localPlayer) || board->unk584 >= 15) &&
                 !func_ov020_0225ecec(&data_ov020_02282c80)) {
             if (Touch_IsHeld()) {
-                if (func_ov020_022675c8(board) || data_ov020_02282c80.active != 0) {
+                if (func_ov020_022675c8(&board->markers) || data_ov020_02282c80.active != 0) {
                     changed = data_ov020_02282ac8.unkA8 != 0;
                     data_ov020_02282ac8.unkA8 = 0;
                     Touch_GetPoint(&x, &y);
                     previous.raw = board->unk590.raw;
-                    hit = func_ov020_022686f0(board, x, y);
+                    hit = func_ov020_022686f0(&board->markers, x, y);
                     if (changed || previous.location.player != board->unk590.location.player ||
                             previous.location.area != board->unk590.location.area ||
                             previous.location.index != board->unk590.location.index) {
@@ -98,10 +96,10 @@ void func_ov020_02266fe4(Ov020BoardView *board) {
                     }
                 }
             } else if (func_02006590()) {
-                if (func_ov020_022675c8(board)) {
+                if (func_ov020_022675c8(&board->markers)) {
                     Touch_GetPoint(&releaseX, &releaseY);
-                    if (func_ov020_022686f0(board, releaseX, releaseY) &&
-                            data_ov020_022834ac.active != 0 && func_ov020_02267774(board) &&
+                    if (func_ov020_022686f0(&board->markers, releaseX, releaseY) &&
+                            data_ov020_022834ac.active != 0 && func_ov020_02267774(&board->markers) &&
                             board->unk594.raw == board->unk590.raw) {
                         func_ov020_0226a8dc(&data_ov020_022834ac);
                     }

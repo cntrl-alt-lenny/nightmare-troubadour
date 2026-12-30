@@ -1,3 +1,4 @@
+#include "game/ov020_summon.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_effect.h"
 
@@ -5,9 +6,8 @@ extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
 extern u32 Ov020_FindCard(u32 copy);
 extern int func_ov020_021c5014(int player, int cardPlayer, int index);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int faceUp, u32 sourceAndFlags);
 
-int Ov020_ResolveSummonRemovedTarget(Ov020Effect *effect) {
+int Ov020_ResolveSummonRemovedTarget(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     u32 location;
     int index;
     int area;

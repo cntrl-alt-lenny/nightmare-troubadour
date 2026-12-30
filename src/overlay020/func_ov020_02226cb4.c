@@ -4,7 +4,7 @@
 extern int Card_HasSameName(int first, int second);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void func_ov020_02226cb4(int player) {
+void func_ov020_02226cb4(int player, int unusedCard, int unusedFilter) {
     u32 i = 0;
 
     if (gOv020_Duel_DeckCount[player & 1].value > i) {

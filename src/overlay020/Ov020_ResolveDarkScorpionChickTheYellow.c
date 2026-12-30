@@ -4,24 +4,16 @@
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-    u8 pad4[4];
-    u16 targets[3];
-} Ov020EffectView;
-
 extern int Ov020_ResolveReturnTargetToHand(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 extern void Ov020_OpenCardList(int player, int mode, int card, int filter);
 extern void func_ov020_021b88fc(int text, int first, int second, int third, int fourth, u32 flags);
 extern void Ov020_RequestCardPromptWithValue(int player, int effectId, int value);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 
-int Ov020_ResolveDarkScorpionChickTheYellow(Ov020EffectView *effect, Ov020EffectView *previous) {
+int Ov020_ResolveDarkScorpionChickTheYellow(Ov020Effect *effect, Ov020Effect *previous) {
     switch (effect->targets[2]) {
     case 1:
-        return Ov020_ResolveReturnTargetToHand((Ov020Effect *)effect, (Ov020Effect *)previous);
+        return Ov020_ResolveReturnTargetToHand(effect, previous);
     case 2:
         switch (gOv020_Chain.resolveResult) {
         case 0x80:

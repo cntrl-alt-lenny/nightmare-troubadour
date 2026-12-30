@@ -1,14 +1,13 @@
+#include "game/scene2d.h"
+#include "game/object3d.h"
+#include "game/ov020_view.h"
+
 typedef struct Script Script;
 
-typedef struct {
-    Script *script;
-} Ov020CardText;
-
 #define REG_3D_CONTROL (*(volatile unsigned short *)0x04000060)
-#define REG_BG2CNT (*(volatile unsigned short *)0x0400000c)
-#define REG_BG3CNT (*(volatile unsigned short *)0x0400000e)
-#define REG_VIEWPORT (*(volatile unsigned int *)0x04000580)
-#define REG_MTX_POP (*(volatile unsigned int *)0x0400044c)
+#ifndef REG_VIEWPORT
+#define REG_VIEWPORT (*(volatile u32 *)0x04000580)
+#endif
 
 extern char data_0206f850[];
 extern int Vram_ResetBgBanks(void);
@@ -33,7 +32,7 @@ void func_ov020_0226eca8(Ov020CardText *view, int visible) {
         G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
 
         REG_VIEWPORT = 0xbfff0000;
-        REG_MTX_POP = 0;
+        REG_MTX_STORE = 0;
 
         REG_BG2CNT &= ~3;
         REG_BG2CNT = (REG_BG2CNT & 0x43) | 0xe00;

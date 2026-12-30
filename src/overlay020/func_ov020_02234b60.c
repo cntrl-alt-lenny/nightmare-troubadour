@@ -1,10 +1,10 @@
+#include "game/ov020_display_commands.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_turn_view.h"
 
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
-extern void Ov020_QueueShowCardEffect(int player, int cardId);
 extern void Ov020_DiscardHandCard(int player, int handIndex, int opposing);
 extern int Ov020_SendSlotToGraveBySourceCardId(int player, int slot, int opposingEffect, unsigned short sourceCardId);
 

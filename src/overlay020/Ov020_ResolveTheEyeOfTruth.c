@@ -7,7 +7,7 @@
  *   helper1(1-bit0, 1); helper2(60); return 0
  */
 
-int Ov020_ResolveTheEyeOfTruth(Ov020Effect *self) {
+int Ov020_ResolveTheEyeOfTruth(Ov020Effect *self, Ov020Effect *unusedPrevious) {
     Ov020_QueueSetHandOpen(1 - self->player, 1);
     Ov020_QueueWait(60);
     return 0;

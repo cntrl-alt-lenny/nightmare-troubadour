@@ -3,7 +3,7 @@
 
 extern int Ov020_TryChangePosition(Ov020Effect *effect, int player, int slot, int toggleFace, int minFlipKind);
 
-int Ov020_ResolveBlockAttack(Ov020Effect *effect) {
+int Ov020_ResolveBlockAttack(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int location;
 
     if (effect->effectNegated) {

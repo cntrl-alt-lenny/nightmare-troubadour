@@ -1,19 +1,11 @@
+#include "game/ov020_events.h"
+#include "game/ov020_effect.h"
 #include "game/ov020_effect_steps.h"
 #include "game/ov020_player.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_slot_stats.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u32 copy : 8;
-    u32 player : 1;
-    u32 slot : 4;
-    u32 position : 1;
-    u32 unk0_14 : 1;
-    u32 unk0_15 : 1;
-    u32 unk0_16 : 16;
-} SummonPayload;
 
 extern int func_ov020_02248b28(int player, int card, int faceUp, int count, u16 *list, int arg5);
 extern void func_ov020_021b886c(int text, int low, int high);
@@ -25,7 +17,6 @@ extern int func_ov020_021be6fc(int player, int slot);
 extern void Ov020_QueueSetSlotCounter(int player, int slot, int value);
 extern int func_ov020_022441e8(int event);
 extern int func_ov020_021ee454(void);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void func_ov020_0222af74(int summonPlayer, int summonSlot);
 extern int func_ov020_021c49e8(int player, int slot);
 extern void func_ov020_021d5df0(int a, int b, int c, int d, int unused);
@@ -34,7 +25,8 @@ extern int Ov020_DestroySlotBySourceId(int player, int slot, int opposing, int s
 
 int func_ov020_0224351c(void) {
     Ov020Summon *summon = &data_ov020_0227f840;
-    SummonPayload payload;
+    /* Only the low half is set. Reading through a union changes the event stores. */
+    Ov020SummonEvent payload;
     int tributes[3];
     int count;
     int attack;
@@ -153,7 +145,7 @@ int func_ov020_0224351c(void) {
         for (i = 0; i < summon->count; i++) {
             card = Ov020_GetCopyCardId(summon->unk9[i]);
             if (card == 0x14f3) {
-                func_ov020_021e04ec(((summon->player << 31) & 0x80000000) | 0x500000 |
+                func_ov020_021e04ec((((unsigned int)summon->player << 31) & 0x80000000) | 0x500000 |
                             (card & 0xffff),
                         summon->unk9[i], 0);
             }
@@ -161,7 +153,7 @@ int func_ov020_0224351c(void) {
         if (summon->count >= 2) {
             for (i = 5; i < 10; i++) {
                 if (Ov020_IsCardActiveAt(summon->player, i, 0x1662)) {
-                    func_ov020_021e04ec(((summon->player << 31) & 0x80000000) | 0x200000 |
+                    func_ov020_021e04ec((((unsigned int)summon->player << 31) & 0x80000000) | 0x200000 |
                                 (((u32)i << 16) & 0x1f0000) | 0x1662,
                             (u16)(Ov020_GetSlot(summon->player, i)->card.player
                                 + Ov020_GetSlot(summon->player, i)->card.index * 2), 0);
@@ -173,11 +165,11 @@ int func_ov020_0224351c(void) {
             if (func_ov020_021c49e8(summon->player, summon->slot)) {
                 payload.player = summon->player;
                 payload.slot = summon->slot;
-                payload.unk0_14 = 1;
+                payload.faceUp = 1;
                 payload.position = summon->position;
                 payload.copy = Ov020_GetSlot(summon->player, summon->slot)->card.index * 2
                     + Ov020_GetSlot(summon->player, summon->slot)->card.player;
-                payload.unk0_15 = 0;
+                payload.bit15 = 0;
                 switch (summon->card) {
                 case 0x13b5:
                 case 0x154b:
@@ -210,7 +202,7 @@ int func_ov020_0224351c(void) {
                 case 0x1807:
                 case 0x180b:
                 case 0x180c:
-                    func_ov020_021e04ec(((summon->player << 31) & 0x80000000) | 0xc200000 |
+                    func_ov020_021e04ec((((unsigned int)summon->player << 31) & 0x80000000) | 0xc200000 |
                                 ((summon->slot << 16) & 0x1f0000) |
                                 (summon->card & 0xffff),
                             payload.copy, *(u32 *)&payload);

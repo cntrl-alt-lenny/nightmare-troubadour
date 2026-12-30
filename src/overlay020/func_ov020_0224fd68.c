@@ -5,7 +5,7 @@
 typedef int (*Filter)(int player, int slot, int index);
 
 extern u32 Card_GetLevel(int id);
-extern int func_ov020_02246d1c(int player, int flag, u16 id);
+extern int func_ov020_02246d1c(int player, int level, int cardId);
 extern int func_ov020_021c5f0c(int player, u32 cardId);
 extern int func_ov020_0224da28(int player, int targetId);
 extern int Ov020_CountInGraveByExactId(int side, u32 id);

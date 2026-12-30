@@ -1,13 +1,10 @@
-typedef struct {
-    int unk0;
-    int unk4;
-} Dialog;
+#include "game/ov020_dialog.h"
 
-int func_ov020_0225ec08(Dialog *dialog) {
-    switch (dialog->unk4) {
+int func_ov020_0225ec08(Ov020Dialog *dialog) {
+    switch (dialog->mode) {
     case 0xc:
     case 0x20:
         return 0;
     }
-    return dialog->unk0;
+    return dialog->active;
 }

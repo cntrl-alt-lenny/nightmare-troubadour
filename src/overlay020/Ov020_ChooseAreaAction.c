@@ -1,7 +1,7 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_turn_view.h"
 
-extern void Ov020_ShowPrompt(int player, int text);
 extern void func_ov020_0222bd4c(int player, int card);
 
 void Ov020_ChooseAreaAction(int unused, int player, int filter) {

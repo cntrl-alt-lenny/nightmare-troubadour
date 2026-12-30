@@ -5,12 +5,12 @@
 extern void Ov020_BeginEventGroup(void);
 extern int Ov020_RemoveSlotsFromPlay(Ov020Effect *effect, int mask, int flags);
 extern int Card_HasSameName(int first, int second);
-extern void func_ov020_021dbb48(int player, u16 cardId, int all, int opposing);
+extern void func_ov020_021dbb48(int player, int cardId, int all, int opposing);
 extern int Card_IsFusion(int id);
 extern void Ov020_EndEventGroup(void);
 extern void Ov020_QueueWait(int threshold);
 
-int Ov020_ResolveChainDisappearance(Ov020Effect *effect) {
+int Ov020_ResolveChainDisappearance(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player, slot, i;
     int handIndex;
     int shuffle = 0;
@@ -34,7 +34,7 @@ int Ov020_ResolveChainDisappearance(Ov020Effect *effect) {
                         Ov020_QueueRemoveFromPlayByHandCopy(other, card, other != effect->player ? 1 : 0);
                     }
                 }
-                func_ov020_021dbb48(other, id, 1, other != effect->player ? 1 : 0);
+                func_ov020_021dbb48(other, (u16)id, 1, other != effect->player ? 1 : 0);
                 if (Card_IsFusion(id) == 0) {
                     shuffle = 1;
                 }

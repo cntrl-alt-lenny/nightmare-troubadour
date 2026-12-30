@@ -3,7 +3,7 @@
 
 extern int Ov020_CountFaceUpCardsOf(int player, int id);
 
-int Ov020_CanActivateWithAllFiveDarkScorpions(Ov020Effect *effect) {
+int Ov020_CanActivateWithAllFiveDarkScorpions(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (data_ov020_0228204c.turnPlayer != effect->player) {
         return 0;
     }

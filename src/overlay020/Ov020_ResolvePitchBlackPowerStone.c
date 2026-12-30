@@ -2,7 +2,7 @@
 
 extern void Ov020_QueueChangeCappedCounters(int player, int slot, int change);
 
-int Ov020_ResolvePitchBlackPowerStone(Ov020Effect *effect) {
+int Ov020_ResolvePitchBlackPowerStone(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int target;
     int player;
     int slot;

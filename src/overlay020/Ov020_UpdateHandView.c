@@ -15,7 +15,7 @@ void Ov020_UpdateHandView(Ov020HandView *hand) {
         if (index < hand->count) {
             Ov020BoardLocation location = entry->location;
             if (location.faceUp) {
-                hand->revealed[index / 32] |= 1 << (index & 0x1f);
+                hand->revealed[index / 32] |= 1u << (index & 0x1f);
             }
         }
         entry++;

@@ -1,15 +1,13 @@
+#include "game/ov020_ai_filter.h"
+#include "game/ov020_field_selection.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-typedef int (*TargetFilter)(int player, int area, int index);
-
 extern int Ov020_CountListableCards(int player, int card, int filter);
-extern void func_ov020_0224dcf4(int player, int cardId, TargetFilter filter);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0222c5a4(TargetFilter filter);
 extern void Ov020_QueueShowHandCard(int player, int copy);
 extern void Ov020_QueueMoveCopyHandToDeck(int player, int index, int onTop);
 extern void Ov020_QueueSetPlayerFlag(int player, int bit, int enabled);
@@ -17,7 +15,7 @@ extern void Ov020_QueueDeckShuffle(int player);
 extern int Ov020_QueueEffectDraw(int player, int count);
 extern int func_ov020_021fbca4(int player, int area, int filter);
 
-int Ov020_ResolveLightenTheLoad(Ov020Effect *effect) {
+int Ov020_ResolveLightenTheLoad(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player = effect->player ^ effect->swapPlayer;
     u32 i;
 

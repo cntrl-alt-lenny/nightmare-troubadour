@@ -10,7 +10,7 @@
 
 typedef unsigned short u16;
 
-int Ov020_ResolveDarkDesignator(Ov020Effect *self) {
+int Ov020_ResolveDarkDesignator(Ov020Effect *self, Ov020Effect *unusedPrevious) {
     int index;
     int id = self->targets[0];
     switch (gOv020_Chain.resolveResult) {

@@ -2,7 +2,7 @@
 #include "game/ov020_list.h"
 
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern int func_ov020_021b8d84(char *line);
+extern int func_ov020_021b8d84(const char *line);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 
 /* Variadic: the original spills r0-r3 on entry. */

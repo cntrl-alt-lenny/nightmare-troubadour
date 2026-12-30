@@ -1,8 +1,8 @@
+#include "game/ov020_display_commands.h"
 #include "game/ov020_player.h"
 #include "game/ov020_turn_view.h"
 
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
-extern void Ov020_QueueShowCardEffect(int player, int cardId);
 extern int Ov020_ReturnSlotToHandBySourceCardId(int player, int slot, int opposingEffect, u16 sourceCardId);
 
 int func_ov020_02235194(int player) {

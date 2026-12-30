@@ -3,7 +3,7 @@
 extern int Ov020_ReturnSlotToDeck(Ov020Effect *effect, int player, int slot);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveReturnSelfToDeckAndShuffle(Ov020Effect *effect) {
+int Ov020_ResolveReturnSelfToDeckAndShuffle(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }

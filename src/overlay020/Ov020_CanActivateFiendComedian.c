@@ -3,7 +3,7 @@
 
 extern int func_ov020_021c9d34(int player);
 
-int Ov020_CanActivateFiendComedian(Ov020Effect *effect) {
+int Ov020_CanActivateFiendComedian(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (gOv020_Duel_GraveCount[(1 - effect->player) & 1].value == 0) {
         return 0;
     }

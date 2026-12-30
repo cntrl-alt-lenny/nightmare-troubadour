@@ -5,7 +5,7 @@
 #include "game/ov020_slot_stats.h"
 
 /* Needs a face-down monster in defence position or a face-up effect monster, on either side. */
-int Ov020_CanActivateRevealOrCountEffectMonsters(Ov020Effect *effect) {
+int Ov020_CanActivateRevealOrCountEffectMonsters(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int player;
     int slot;
 

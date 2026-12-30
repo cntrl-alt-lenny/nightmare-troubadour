@@ -1,62 +1,8 @@
+#include "game/ov020_markers.h"
+#include "game/ov020_board.h"
 #include "game/types.h"
 #include "game/background_load.h"
 #include "game/ov020_duel_info.h"
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
-
-typedef struct {
-    s8 active;
-    s8 extraRotation;
-    s8 angle;
-    s8 flip;
-    short moveTicks;
-    short x, y;
-    Ov020BoardLocation location;
-    int cardId;
-    int flashTicks;
-} Ov020BoardCard;
-
-typedef struct {
-    Ov020BoardCard cards[8];
-    int player;
-    int count;
-    int first;
-    int arrowHold;
-    int previousHold;
-    int shuffleTicks;
-    int highlightedArrow;
-    u32 revealed[4];
-} Ov020HandView;
-
-typedef struct {
-    Ov020BoardCard top, second;
-    Ov020BoardLocation location;
-    short count;
-} Ov020PileView;
-
-typedef struct {
-    Ov020BoardCard field[2][11];
-    Ov020BoardCard extra[2][5];
-    Ov020PileView piles[2][4];
-    Ov020HandView hands[2];
-    int unk578;
-    u8 pad57C[4];
-    int unk580;
-    u8 pad584[0xc];
-    Ov020BoardLocation cursor;
-    u8 pad592[0xe];
-    int unk5A0;
-    int unk5A4;
-    u8 pad5A8[0x20];
-    int unk5C8;
-    int unk5CC;
-} Ov020BoardMarkers;
 
 extern const char data_ov020_0227ef58[];
 extern const char data_ov020_0227ef70[];
@@ -91,8 +37,8 @@ static inline void loadSprites(const char *path, int extendedPalette, int tileOf
 void func_ov020_02269c58(Ov020BoardMarkers *board) {
     int player, i;
 
-    board->unk578 = 0;
-    board->unk580 = 0;
+    board->previewTicks = 0;
+    board->tick = 0;
     board->unk5A0 = 0;
     board->unk5A4 = 0;
     board->unk5C8 = 0;
@@ -100,7 +46,7 @@ void func_ov020_02269c58(Ov020BoardMarkers *board) {
     board->cursor.player = (u16)gOv020_DuelInfo.localPlayer;
     board->cursor.area = 11;
     board->cursor.index = 0;
-    board->cursor.faceUp = 0;
+    board->cursor.visible = 0;
     loadSprites(data_ov020_0227ef58, 0, 0, 0);
     loadSprites(data_ov020_0227ef70, 1, 0x6800, 0x200);
     loadSprites(data_ov020_0227ef88, 1, 0x7400, -1);
@@ -111,8 +57,8 @@ void func_ov020_02269c58(Ov020BoardMarkers *board) {
     func_ov020_0225a214();
     for (player = 0; player < 2; player++) {
         for (i = 0; i < 4; i++) {
-            Ov020_InitPileView(&board->piles[player][i], player, i + 12);
+            Ov020_InitPileView(&board->entries.piles[player][i], player, i + 12);
         }
-        Ov020_InitHandView(&board->hands[player], player);
+        Ov020_InitHandView(&board->entries.hands[player], player);
     }
 }

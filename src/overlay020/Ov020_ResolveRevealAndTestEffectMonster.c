@@ -7,7 +7,7 @@ extern void Ov020_QueueWait(int threshold);
 extern int Card_IsEffectMonster(int id);
 extern int Ov020_TryDestroyFirstTarget(Ov020Effect *effect);
 
-int Ov020_ResolveRevealAndTestEffectMonster(Ov020Effect *effect) {
+int Ov020_ResolveRevealAndTestEffectMonster(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int target = Ov020_GetTargetSlot(effect, 0);
     int player = target & 0xff;
     int slot = ((u16)target >> 8) & 0xff;

@@ -1,9 +1,11 @@
+#include "game/ov020_effect_steps.h"
+#include "game/ov020_events.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u16 unk0;
-    u16 unk2;
+typedef union {
+    u32 raw;
+    struct { u16 unk0, unk2; };
 } BattleDetails;
 
 #define EFFECT_ACTIVE(p, s) \
@@ -18,9 +20,7 @@ extern int func_ov020_02232b2c(void);
 extern void Ov020_RefreshBattleStats(int apply);
 extern int func_ov020_021c63d4(int a, int b, int c);
 extern void func_ov020_021ddc08(int player, u16 a, int b);
-extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void func_ov020_02220e5c(int event, u32 details);
 extern void Ov020_CalculateLiveBattleDamage(int apply);
@@ -139,7 +139,7 @@ int func_ov020_0222fdc8(int player) {
         }
         if (gOv020_Battle.direct == 0 && target->id == 0x129a && target->mode == 0 &&
                 player != other) {
-            func_ov020_021e04ec(((other << 31) & 0x80000000) | 0x200000 |
+            func_ov020_021e04ec((((unsigned int)other << 31) & 0x80000000) | 0x200000 |
                     ((gOv020_Battle.otherSlot << 16) & 0x1f0000) | (target->id & 0xffff),
                     (u16)(Ov020_GetSlot(other, gOv020_Battle.otherSlot)->card.player +
                           Ov020_GetSlot(other, gOv020_Battle.otherSlot)->card.index * 2), 0);
@@ -161,7 +161,7 @@ int func_ov020_0222fdc8(int player) {
             details.unk0 = data_ov020_0227f95c[player].value;
             details.unk2 = data_ov020_0227f950[1 - player].value != 0
                 ? data_ov020_0227f960[1 - player].value : data_ov020_0227f95c[1 - player].value;
-            func_ov020_02220e5c(13, *(u32 *)&details);
+            func_ov020_02220e5c(13, details.raw);
         }
         data_ov020_0228204c.battleStepState++;
         return 0;

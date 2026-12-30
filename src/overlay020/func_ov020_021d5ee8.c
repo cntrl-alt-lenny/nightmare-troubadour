@@ -1,3 +1,4 @@
+#include "game/ov020_events.h"
 #include "game/ov020_player.h"
 
 typedef union {
@@ -17,7 +18,6 @@ extern u32 Card_GetType(int id);
 extern int Ov020_IsUnaffectedBySpell(int a, int b, int c);
 extern int Card_GetFlipKind(int id);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void func_ov020_02220e5c(int event, u32 details);
 
 void func_ov020_021d5ee8(int player, int index, int checkFlip, int card, int extra) {

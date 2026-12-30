@@ -37,7 +37,7 @@ void Ov020_QueueFlipDeckTopDisplay(int player);
 void Ov020_QueueHandShuffle(int player);
 int func_ov020_021d6da8(Ov020Effect *effect, int combatant);
 void Ov020_QueueMoveCopyGraveToDeck(int player, int copy, int flag);
-void Ov020_QueueMoveCopyHandToDeck(int player, int index, unsigned int onTop);
+void Ov020_QueueMoveCopyHandToDeck(int player, int index, int onTop);
 void Ov020_QueueMoveCopyToSlot(
         int sourcePlayer, int area, int copy, int targetPlayer, int slot, int faceUp,
         int battlePosition);
@@ -46,7 +46,7 @@ void Ov020_QueueRemoveFromPlayByHandCopy(int player, Ov020CardWord *card, int fl
 void Ov020_QueueRemoveHandCardAndCheckPenalty(int player, int handIndex);
 void Ov020_QueueReorderDeckCardFromList(int player);
 void Ov020_QueueReverseDecks(int reversed);
-void func_ov020_021d4470(unsigned int player, unsigned int mask);
+void func_ov020_021d4470(int player, u32 mask);
 void Ov020_QueueSwapDecksAndGraves(void);
 void Ov020_QueueSwapSlots(int player, u16 first, u16 second);
 

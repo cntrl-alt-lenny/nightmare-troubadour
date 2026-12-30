@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_list_actions.h"
@@ -11,7 +12,7 @@ void Ov020_ListCardsForAgido(int player, int unused, int kind) {
     int b0 = player & 1;
     int id;
     Ov020CardWord *row;
-    if (gOv020_Duel.players[b0].graveCount <= i) return;
+    if (gOv020_Duel_GraveCount[b0].value <= i) return;
     row = gOv020_Duel.players[b0].grave;
     do {
         id = row->id;

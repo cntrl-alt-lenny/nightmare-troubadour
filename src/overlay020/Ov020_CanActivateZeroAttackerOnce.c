@@ -3,7 +3,7 @@
 extern int Ov020_SlotHasEffectKind(int player, int slot, int effectId, int value);
 extern int func_ov020_021c0274(int player, int slot);
 
-int Ov020_CanActivateZeroAttackerOnce(Ov020Effect *effect) {
+int Ov020_CanActivateZeroAttackerOnce(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (effect->event != 0xd) {
         return 0;
     }

@@ -1,13 +1,12 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0224e1c8(int player, int card, int (*fits)(Ov020Effect *effect, int player, int slot));
-extern void func_ov020_0222c53c(int (*filter)(Ov020Effect *effect, int player, int slot));
 extern int Ov020_SendSlotsToGrave(Ov020Effect *effect, int mask);
 
-int Ov020_StartCathedralOfNobles(Ov020Effect *effect) {
+int Ov020_StartCathedralOfNobles(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.startState) {
     case 0:
         Ov020_ShowPrompt(effect->player, 0x3a);

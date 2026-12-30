@@ -1,12 +1,12 @@
+#include "game/ov020_summon.h"
+#include "game/ov020_card_search.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_effect.h"
 
-extern int Ov020_FindInHand(int player, int copy);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int faceUp, u32 sourceAndFlags);
 
-int Ov020_ResolveSummonSelfFromHand(Ov020Effect *effect) {
+int Ov020_ResolveSummonSelfFromHand(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int handIndex = Ov020_FindInHand(effect->player, effect->copy);
 
     if (handIndex < 0) {

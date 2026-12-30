@@ -3,7 +3,7 @@
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountActiveCards(int id);
 
-int Ov020_CanActivateCathedralOfNobles(Ov020Effect *effect) {
+int Ov020_CanActivateCathedralOfNobles(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (Ov020_CanSpecialSummon(effect->player) == 0) {
         return 0;
     }

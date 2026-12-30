@@ -1,3 +1,4 @@
+#include "game/ov020_request_values.h"
 #include "game/ov020_slot_stats.h"
 #include "game/ov020_field.h"
 #include "game/ov020_effect_choices.h"
@@ -17,11 +18,11 @@ int Ov020_ResolveCreatureSwap(Ov020Effect *effect, Ov020Effect *context) {
         Ov020_RequestChooseEffectTarget(effect->player, effect->id, effect->player);
         return 0x7e;
     case 0x7e:
-        EFFECTS.targetIndex = (DUEL.replyValues[0] >> 8) & 0xff;
+        EFFECTS.targetIndex = (data_ov020_02282a4c.replyValues[0] >> 8) & 0xff;
         Ov020_RequestChooseEffectTarget(1 - effect->player, effect->id, effect->player);
         return 0x7d;
     case 0x7d:
-        EFFECTS.dieAttempt = (DUEL.replyValues[0] >> 8) & 0xff;
+        EFFECTS.dieAttempt = (data_ov020_02282a4c.replyValues[0] >> 8) & 0xff;
         return 0x7c;
     case 0x7c:
         if (Ov020_IsSlotUnaffectedByEffect(effect, effect->player, EFFECTS.targetIndex)) {

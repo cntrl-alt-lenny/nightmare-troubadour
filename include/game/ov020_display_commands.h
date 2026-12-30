@@ -2,6 +2,8 @@
 #ifndef GAME_OV020_DISPLAY_COMMANDS_H_
 #define GAME_OV020_DISPLAY_COMMANDS_H_
 
+#include "types.h"
+
 void Ov020_CommandFlipDeckTopDisplay(void);
 void Ov020_CommandHighlightCard(void);
 void Ov020_CommandMarkPosition(void);
@@ -31,8 +33,8 @@ void Ov020_CommandShowTarget(void);
 void Ov020_CommandShowTributeSlot(void);
 void Ov020_CommandWait(void);
 void Ov020_CommandWaitForTurnDisplay(void);
-void Ov020_QueueShowActiveCardEffects(int player, int cardId);
-void Ov020_QueueShowCardEffect(int player, int cardId);
+void Ov020_QueueShowActiveCardEffects(int player, u16 cardId);
+void Ov020_QueueShowCardEffect(int player, u16 cardId);
 void Ov020_QueueShowHandCard(int player, int copy);
 void Ov020_QueueShowTargetAtDeckTop(int player);
 void Ov020_QueueShowTargetCopy(int player, int area, int copy);

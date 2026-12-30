@@ -2,7 +2,7 @@
 #include "game/ov020_effect_steps.h"
 #include "game/ov020_player.h"
 
-int Ov020_ResolveLinkTargetToActiveMonster(Ov020Effect *effect) {
+int Ov020_ResolveLinkTargetToActiveMonster(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int location;
 
     if (effect->copy != Ov020_GetSlot(effect->player, effect->slot)->card.player

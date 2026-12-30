@@ -24,7 +24,7 @@ int func_ov020_021ba0fc(void) {
     if (firstPlayerType == 3) {
         return Ov020_IsAtEndOfStoredCommandsStub();
     }
-    if ((data_ov020_0228204c.linked != 0 && data_ov020_0227ff30.unk300_5)
+    if ((data_ov020_0228204c.linked != 0 && data_ov020_0227ff30.reply.unk300_5)
             || gOv020_Duel.over != 0) {
         return 1;
     }

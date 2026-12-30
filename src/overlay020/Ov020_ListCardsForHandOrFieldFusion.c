@@ -4,7 +4,7 @@
 extern int func_ov020_022188c0(int player, int fusionId);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForHandOrFieldFusion(int player) {
+void Ov020_ListCardsForHandOrFieldFusion(int player, int unusedCard, int unusedFilter) {
     u32 i = 0;
 
     if (gOv020_ExtraCounts[player & 1].value > i) {

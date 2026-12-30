@@ -32,7 +32,7 @@ int func_ov020_02239144(void) {
     }
     if (data_ov020_0228204c.requestRemote != 0 &&
             data_ov020_0228204c.requestPlayer == (gOv020_DuelInfo.localPlayer ^ 1)) {
-        finished = data_ov020_0227ff30.unk300_14;
+        finished = data_ov020_0227ff30.reply.unk300_14;
     } else {
         switch (data_ov020_0228204c.requestKind) {
         case 1:

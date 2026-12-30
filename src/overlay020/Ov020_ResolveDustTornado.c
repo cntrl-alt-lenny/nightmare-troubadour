@@ -1,3 +1,4 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
@@ -10,11 +11,10 @@ extern int Ov020_FindFreeSpellZone(int player);
 extern int Card_IsMonster(int id);
 extern int func_ov020_021ca0fc(int player);
 extern int Ov020_IsSpellTrapSetBlocked(int cardId);
-extern int Ov020_AskYesNo(int text);
 extern void Ov020_RequestChooseHandCard(int player, int effectId);
 extern int func_ov020_021daf00(int player, int idx, int flag);
 
-int Ov020_ResolveDustTornado(Ov020Effect *effect) {
+int Ov020_ResolveDustTornado(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     u32 i;
     int found;
 

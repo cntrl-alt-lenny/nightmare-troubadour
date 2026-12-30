@@ -2,7 +2,7 @@
 #include "game/ov020_list_actions.h"
 #include "game/ov020_card_search.h"
 
-int Ov020_CanActivateWithFiveMonstersInGrave(Ov020Effect *effect) {
+int Ov020_CanActivateWithFiveMonstersInGrave(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (Ov020_CountMonstersInGrave(effect->player) < 5) {
         return 0;
     }

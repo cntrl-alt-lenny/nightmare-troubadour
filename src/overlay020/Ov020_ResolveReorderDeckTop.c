@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_choice_ids.h"
 #include "game/ov020_prompt.h"
@@ -10,7 +11,7 @@
 #include "game/ov020_queue_moves.h"
 #include "game/ov020_resolve_moves.h"
 
-int Ov020_ResolveReorderDeckTop(Ov020Effect *effect) {
+int Ov020_ResolveReorderDeckTop(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int count = 0;
 
     switch (effect->id) {
@@ -26,7 +27,7 @@ int Ov020_ResolveReorderDeckTop(Ov020Effect *effect) {
     }
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
-        if (DUEL.players[effect->player & 1].deckCount == 0) {
+        if (gOv020_Duel_DeckCount[effect->player & 1].value == 0) {
             return 0;
         }
         if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {

@@ -1,8 +1,8 @@
+#include "game/ov020_events.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_turn_view.h"
 
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern int Ov020_IsCardActiveAt(int player, int slot, int id);
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
 extern int Ov020_HasAttachmentFromSlot(int sourcePlayer, int sourceSlot, int player, int targetSlot);

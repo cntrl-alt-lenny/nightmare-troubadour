@@ -2,7 +2,7 @@
 #include "game/ov020_effect_steps.h"
 #include "game/ov020_turn_view.h"
 
-int func_ov020_0220ecb8(Ov020Effect *effect) {
+int func_ov020_0220ecb8(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int target;
 
     if (Ov020_IsTargetStillThere(effect, 0, &target) != 0) {

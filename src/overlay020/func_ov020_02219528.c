@@ -4,7 +4,7 @@
 extern void func_ov020_021b88fc(int text, int first, int second, int third, int fourth, u32 flags);
 extern void Ov020_RequestCardPromptWithValue(int player, int effectId, int value);
 
-int func_ov020_02219528(Ov020Effect *effect) {
+int func_ov020_02219528(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.choiceState) {
     case 0:
         func_ov020_021b88fc(0x81, 0x198, 0x199, 0, 0, 15);

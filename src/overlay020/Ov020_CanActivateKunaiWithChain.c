@@ -2,7 +2,7 @@
 
 extern int func_ov020_021c0274(int player, int slot);
 
-int Ov020_CanActivateKunaiWithChain(Ov020Effect *effect) {
+int Ov020_CanActivateKunaiWithChain(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (effect->event == 0x12 || effect->event == 0x13) {
         int attacker = gOv020_Battle.player;
         int slot = gOv020_Battle.slot;

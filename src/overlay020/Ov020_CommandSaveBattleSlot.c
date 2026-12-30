@@ -31,7 +31,7 @@ void Ov020_CommandSaveBattleSlot(void) {
         to.index = 0xff;
         to.battlePosition = from.battlePosition;
         to.faceUp = from.faceUp;
-        Ov020_StartScreenCommand(0x19, Ov020_GetSlot(player, slot)->card.id, *(u16 *)&from, *(u16 *)&to);
+        Ov020_StartScreenCommand(0x19, Ov020_GetSlot(player, slot)->card.id, from.raw, to.raw);
         gOv020_CommandQueue.step++;
         return;
     case 1:

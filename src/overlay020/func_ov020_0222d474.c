@@ -1,8 +1,9 @@
+#include "game/ov020_effect.h"
 #include "game/ov020_turn_view.h"
 
 extern int func_ov020_021daf00(int player, int idx, int flag);
-extern void func_ov020_021dffbc(u32 effect, u16 copy, void *previous);
-extern void func_ov020_021e0254(u32 effect, u16 copy);
+extern void func_ov020_021dffbc(u32 trigger, int copy, Ov020Effect *previous);
+extern void func_ov020_021e0254(u32 trigger, int copy);
 extern void Ov020_QueueSetPlayerFlag(int player, int bit, int enabled);
 
 void func_ov020_0222d474(int activate, int reply, void *previous) {
@@ -21,12 +22,12 @@ void func_ov020_0222d474(int activate, int reply, void *previous) {
             func_ov020_021dffbc((((u32)data_ov020_0228204c.selectedPlayer << 31) & 0x80000000) |
                                         ((data_ov020_0228204c.actionSlot << 16) & 0x1f0000) |
                                         (data_ov020_0228204c.selectedId & 0xffff),
-                    data_ov020_0228204c.selectedCopy, previous);
+                    (u16)data_ov020_0228204c.selectedCopy, previous);
         } else {
             func_ov020_021e0254((((u32)data_ov020_0228204c.selectedPlayer << 31) & 0x80000000) |
                                         ((data_ov020_0228204c.actionSlot << 16) & 0x1f0000) |
                                         (data_ov020_0228204c.selectedId & 0xffff),
-                    data_ov020_0228204c.selectedCopy);
+                    (u16)data_ov020_0228204c.selectedCopy);
         }
     } else if (data_ov020_0228204c.phase == 2) {
         Ov020_QueueSetPlayerFlag(data_ov020_0228204c.turnPlayer, 0x13, 1);

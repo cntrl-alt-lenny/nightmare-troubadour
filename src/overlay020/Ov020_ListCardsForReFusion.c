@@ -5,7 +5,7 @@ extern int Card_IsFusion(int id);
 extern int Ov020_CanSpecialSummonFromGrave(int player, int owner, int idx);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForReFusion(int player) {
+void Ov020_ListCardsForReFusion(int player, int unusedCard, int unusedFilter) {
     u32 i = 0;
 
     if (gOv020_Duel_GraveCount[player & 1].value > i) {

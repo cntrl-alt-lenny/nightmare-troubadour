@@ -1,7 +1,7 @@
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_chain_state.h"
 
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern int Ov020_ResolveSummonNamedListChoice(Ov020Effect *effect, Ov020Effect *previous);
+extern int Ov020_ResolveSummonNamedListChoice(Ov020Effect *effect, Ov020Effect *context);
 
 int Ov020_ResolveMarkPlayerAndSummonFromList(Ov020Effect *effect, Ov020Effect *previous) {
     if (gOv020_Chain.resolveResult != 1) {

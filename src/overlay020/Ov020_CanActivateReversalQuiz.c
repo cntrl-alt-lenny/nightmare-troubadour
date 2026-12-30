@@ -5,7 +5,7 @@ extern int Ov020_CountHandExceptSource(Ov020Effect *effect, int player);
 extern int Ov020_CountFieldCardsIncludingBattle(int player);
 extern int Ov020_CountActiveCards(int id);
 
-int Ov020_CanActivateReversalQuiz(Ov020Effect *effect) {
+int Ov020_CanActivateReversalQuiz(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (gOv020_Duel_DeckCount[effect->player & 1].value == 0) {
         return 0;
     }

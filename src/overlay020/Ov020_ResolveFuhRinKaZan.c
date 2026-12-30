@@ -1,28 +1,19 @@
+#include "game/ov020_chain.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 unk2_1 : 15;
-} Ov020EffectView;
-
-typedef int (*Ov020SlotTest)(Ov020EffectView *effect, int player, int slot);
-
-extern int Ov020_FitsSlotDestroyOpposingMonsters(Ov020EffectView *effect, int player, int slot);
-extern int Ov020_FitsSlotDestroyOpposingSpellTrapTarget(Ov020EffectView *effect, int player, int slot);
-extern int Ov020_CountSlotsWhere(Ov020EffectView *effect, Ov020SlotTest test);
+extern int Ov020_FitsSlotDestroyOpposingMonsters(Ov020Effect *effect, int player, int slot);
+extern int Ov020_FitsSlotDestroyOpposingSpellTrapTarget(Ov020Effect *effect, int player, int slot);
 extern int func_ov020_021c45c8(int player, int cardId);
 extern int func_ov020_021ed0c0(int id, int index);
 extern void func_ov020_021b88fc(int text, int first, int second, int third, int fourth, u32 flags);
 extern void Ov020_RequestCardPromptWithValue(int player, int effectId, int value);
-extern int func_ov020_0222ba00(Ov020EffectView *effect, Ov020SlotTest test);
 extern int Ov020_DestroySlots(Ov020Effect *effect, int mask);
 extern void Ov020_RequestRandomDiscard(int player, int opposingEffect, int count);
 extern int Ov020_QueueEffectDraw(int player, int count);
 
-int Ov020_ResolveFuhRinKaZan(Ov020EffectView *self) {
+int Ov020_ResolveFuhRinKaZan(Ov020Effect *self, Ov020Effect *unusedPrevious) {
     int mask, side;
     int a, b, c, d;
 

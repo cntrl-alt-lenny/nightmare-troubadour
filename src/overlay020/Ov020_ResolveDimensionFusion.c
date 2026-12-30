@@ -1,13 +1,6 @@
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u32 id : 13;
-    u32 copyLow : 1;
-    u32 unk0_14 : 8;
-    u32 copyHigh : 7;
-    u32 unk0_29 : 3;
-} Ov020CardWord;
 
 extern u16 data_ov020_02282ab8[];
 
@@ -17,10 +10,9 @@ extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void Ov020_RequestCardListChoice(int player, int effectId, int value);
 extern void *Ov020_GetCardWordByCopy(int copy);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int faceUp, u32 sourceAndFlags);
 extern void Ov020_EndEventGroup(void);
 
-int Ov020_ResolveDimensionFusion(Ov020Effect *effect) {
+int Ov020_ResolveDimensionFusion(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int side = gOv020_Chain.resolveValue;
 
     switch (gOv020_Chain.resolveResult) {

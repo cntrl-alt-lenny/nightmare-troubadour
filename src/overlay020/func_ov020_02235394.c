@@ -1,8 +1,8 @@
+#include "game/ov020_events.h"
 #include "game/ov020_player.h"
 
 extern int Ov020_CountActiveCards(int id);
 extern int Card_IsSpirit(int id);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 
 int func_ov020_02235394(int turnPlayer) {
     int side;

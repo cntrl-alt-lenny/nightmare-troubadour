@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_field.h"
@@ -11,7 +12,7 @@ void Ov020_ListCardsForNormalGraveRevival(int player, int unusedEffectId, int un
     unsigned int i = 0;
     Ov020CardWord *row;
 
-    if (DUEL.players[side].graveCount <= i) {
+    if (gOv020_Duel_GraveCount[side].value <= i) {
         return;
     }
     row = DUEL.players[side].grave;
@@ -23,5 +24,5 @@ void Ov020_ListCardsForNormalGraveRevival(int player, int unusedEffectId, int un
         }
         i++;
         row++;
-    } while (i < DUEL.players[side].graveCount);
+    } while (i < gOv020_Duel.players[side].graveCount);
 }

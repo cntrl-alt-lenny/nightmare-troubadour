@@ -1,6 +1,6 @@
 #include "game/ov020_effect.h"
 
-int Ov020_CanActivateTragedy(Ov020Effect *effect) {
+int Ov020_CanActivateTragedy(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (effect->event == 11) {
         if (effect->eventPlayer != 1 - effect->player) {
             return 0;

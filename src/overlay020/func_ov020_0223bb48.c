@@ -1,10 +1,10 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
 extern int Ov020_AiChooseOneListCard(int player, int card, int filter);
-extern void Ov020_ShowPrompt(int player, int text);
 
 int func_ov020_0223bb48(int player, int card, int filter) {
     Ov020CardWord *chosen;

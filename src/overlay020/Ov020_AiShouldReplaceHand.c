@@ -5,7 +5,7 @@
 extern int Ov020_AiCompareBoards(int player);
 extern int func_ov020_02246d1c(int player, int level, int cardId);
 
-int Ov020_AiShouldReplaceHand(Ov020Effect *effect) {
+int Ov020_AiShouldReplaceHand(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     u32 i;
     u32 count;
 

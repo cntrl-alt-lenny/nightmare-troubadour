@@ -7,7 +7,7 @@ extern void Ov020_RequestCardPrompt(int player, int effectId);
 extern void Ov020_RequestChooseEffectTarget(int player, int effectId, int value);
 extern int Ov020_SendSlotToGrave(Ov020Effect *effect, int player, int slot);
 
-int Ov020_ResolveSpatialCollapse(Ov020Effect *effect) {
+int Ov020_ResolveSpatialCollapse(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player = gOv020_Chain.resolveValue;
 
     switch (gOv020_Chain.resolveResult) {

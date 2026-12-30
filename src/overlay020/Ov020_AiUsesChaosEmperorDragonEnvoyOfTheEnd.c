@@ -1,7 +1,7 @@
 #include "game/ov020_field.h"
 #include "game/ov020_field_counts.h"
 
-int Ov020_AiUsesChaosEmperorDragonEnvoyOfTheEnd(Ov020Effect *effect) {
+int Ov020_AiUsesChaosEmperorDragonEnvoyOfTheEnd(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int opponent;
     int cardCount;
     int firstFieldCount = Ov020_CountFieldCardsIncludingBattle(0);

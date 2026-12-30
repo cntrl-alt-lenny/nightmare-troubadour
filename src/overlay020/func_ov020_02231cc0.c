@@ -1,3 +1,5 @@
+#include "game/ov020_field_selection.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_request_values.h"
@@ -8,7 +10,6 @@ typedef int (*TargetFilter)(int player, int area, int index);
 
 extern int func_ov020_02233034(int player, int slot);
 extern int func_ov020_02248f68(int player, int attackerSlot, int mandatory);
-extern int Ov020_AskYesNo(int text);
 extern void Ov020_CancelAttackSelection(int player, int slot);
 extern int Ov020_CanAttackDirectlyWithoutBlockers(int player, int slot);
 extern int func_ov020_02235e28(int player);
@@ -26,7 +27,6 @@ extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_CanAttackMonster(int player, int slot, int other, int otherSlot, int arg4);
 extern void func_ov020_0222c570(TargetFilter filter);
-extern void func_ov020_0222c5a4(TargetFilter filter);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern int Ov020_FilterAttackTarget(int player, int area, int index);
 

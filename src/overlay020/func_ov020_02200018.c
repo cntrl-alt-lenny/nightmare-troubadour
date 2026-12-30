@@ -1,16 +1,16 @@
+#include "game/ov020_prompt.h"
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list.h"
 #include "game/ov020_list_actions.h"
 
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
 extern void Ov020_RequestShowOtherDeck(int player);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int func_ov020_02200018(Ov020Effect *effect) {
+int func_ov020_02200018(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }

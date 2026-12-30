@@ -1,10 +1,10 @@
+#include "game/ov020_display_commands.h"
 #include "game/ov020_player.h"
 #include "game/ov020_turn_view.h"
 
 extern int Ov020_CountActiveCards(int id);
 extern int func_ov020_021c6c60(int player, int slot);
 extern int func_ov020_021c45c8(int player, int cardId);
-extern void Ov020_QueueShowActiveCardEffects(int player, int cardId);
 extern unsigned int Ov020_DestroySlotsBySourceCardId(int player, int sourceCardId, int mask);
 
 int func_ov020_0223505c(int turnPlayer) {

@@ -90,11 +90,10 @@ typedef struct {
 
 extern Ov020Duel gOv020_Duel;
 extern Ov020Node data_ov020_022821f4[]; /* gOv020_Duel.nodes */
-extern Ov020CardRecord data_ov020_02281ff4[]; /* gOv020_Duel.records */
+extern Ov020CardRecord data_ov020_02281ff4[]; /* gOv020_Duel.unkfa8 */
 
 void Ov020_ClearDuelBytes(void *dst, int size);
 unsigned int Ov020_CountSetBits(unsigned int bits);
-/* Keep the full card ID here to avoid an extra narrowing step in the screen command. */
 int Ov020_NextDuelRandom15(void);
 unsigned int Ov020_Random(unsigned int upperBound);
 int Ov020_ReadPuzzleLine(char *line, int capacity, char **script);

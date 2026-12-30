@@ -3,7 +3,7 @@
 extern int Ov020_FindInGrave(int player, int idx);
 extern void Ov020_QueueMoveCopyGraveToDeck(int player, int copy, int flag);
 
-int Ov020_ResolveReturnOpponentGraveCopyToDeck(Ov020Effect *effect) {
+int Ov020_ResolveReturnOpponentGraveCopyToDeck(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->event == 0x16) {
         SlotDepartureEvent *details = &effect->departure;
 

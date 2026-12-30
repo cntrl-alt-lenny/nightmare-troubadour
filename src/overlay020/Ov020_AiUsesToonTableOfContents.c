@@ -4,7 +4,7 @@
 extern int func_ov020_02244818(int player, int id);
 extern int func_0202a61c(int id);
 
-int Ov020_AiUsesToonTableOfContents(Ov020Effect *effect) {
+int Ov020_AiUsesToonTableOfContents(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
 
     if (func_ov020_02244818(effect->player, 0x12be) != 0) {

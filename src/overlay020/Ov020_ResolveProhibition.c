@@ -1,7 +1,7 @@
 #include "game/ov020_field.h"
 #include "game/ov020_recheck.h"
 
-int Ov020_ResolveProhibition(Ov020Effect *self) {
+int Ov020_ResolveProhibition(Ov020Effect *self, Ov020Effect *unusedPrevious) {
     if (self->effectNegated) {
         return 0;
     }

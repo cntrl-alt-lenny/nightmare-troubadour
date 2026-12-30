@@ -5,7 +5,7 @@ extern int Card_HasSameName(int first, int second);
 extern int Ov020_CountActiveCards(int id);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForNamedDeckGraveOrHandSummon(int player, int effectId) {
+void Ov020_ListCardsForNamedDeckGraveOrHandSummon(int player, int effectId, int unusedFilter) {
     u32 i;
     int id; /* Not set for any other effect. */
 

@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_duel.h"
 #include "game/card_text.h"
@@ -8,7 +9,7 @@ extern int Card_GetAttackOrUnknown(int id);
 void Ov020_ListCardsForSalvage(int player, int unused1, int unused2) {
     int side = player & 1;
     unsigned int idx = 0;
-    unsigned int count = gOv020_Duel.players[side].graveCount;
+    unsigned int count = gOv020_Duel_GraveCount[side].value;
     if (count > idx) {
         int id;
         Ov020CardWord *row = gOv020_Duel.players[side].grave;

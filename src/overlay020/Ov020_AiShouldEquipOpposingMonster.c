@@ -4,7 +4,7 @@
 #include "game/ov020_prediction.h"
 #include "game/ov020_slot_stats.h"
 
-int Ov020_AiShouldEquipOpposingMonster(Ov020Effect *effect) {
+int Ov020_AiShouldEquipOpposingMonster(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int target;
 
     if (Ov020_AiCompareBoards(effect->player) >= 0) {

@@ -5,7 +5,7 @@ extern int Ov020_TryAddSlotEffect(Ov020Effect *effect, int player, int slot, u16
         u16 kindAndParameter, u16 value);
 extern int func_ov020_021c6c50(int player, int slot);
 
-int Ov020_ResolveMagiciansUnite(Ov020Effect *effect) {
+int Ov020_ResolveMagiciansUnite(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int targetPlayer, i, targetSlot;
     int target;
 

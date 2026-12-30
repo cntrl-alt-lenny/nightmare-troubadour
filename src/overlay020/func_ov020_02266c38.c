@@ -1,3 +1,6 @@
+#include "nnsys/g2d.h"
+#include "game/ov020_position.h"
+#include "game/ov020_board.h"
 #include "game/oam_manager.h"
 #include "game/ov020_shared.h"
 #include "game/sprite_cell.h"
@@ -9,20 +12,19 @@ typedef struct {
 } Ov020Location;
 
 typedef struct {
-    char pad0[0x5a8];
+    Ov020BoardEntries entries;
+    char pad578[0x30];
     Ov020Location unk5a8[16];
     int unk5c8;
     int unk5cc;
 } Ov020Board;
 
 extern OamManager gOv020_BoardOamManager;
-extern void func_ov020_02268c9c(Ov020_02268c9c *out, void *board, int player, int area, int index);
-extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
 
-static inline void getPoint(Ov020_02268c9c *result, Ov020Board *board, int player, int area, int index) {
-    Ov020_02268c9c point;
+static inline void getPoint(Ov020Point *result, Ov020Board *board, int player, int area, int index) {
+    Ov020Point point;
 
-    func_ov020_02268c9c(&point, board, player, area, index);
+    func_ov020_02268c9c(&point, &board->entries, player, area, index);
     *result = point;
 }
 
@@ -31,7 +33,7 @@ static inline int placeSprite(int x, int y, int shape) {
 }
 
 /* The rotation parameter only counts for the two affine effects. */
-static inline void setSprite(Sprite *sprite, const Ov020_02268c9c *center, int radius, int priority,
+static inline void setSprite(Sprite *sprite, const Ov020Point *center, int radius, int priority,
         int effect, int shape, int tile, int palette, u32 rotation) {
     int y = center->y - radius;
 
@@ -47,7 +49,7 @@ void func_ov020_02266c38(Ov020Board *board) {
     int i = board->unk5c8 - 1 - (board->unk5cc > 0 ? 1 : 0);
 
     if (board->unk5cc != 0) {
-        Ov020_02268c9c start;
+        Ov020Point start;
         Sprite animation;
         int frame;
         int flip;
@@ -66,7 +68,7 @@ void func_ov020_02266c38(Ov020Board *board) {
         NNS_G2dEntryOamManagerOam(&gOv020_BoardOamManager, &animation, 1);
     }
     for (; i >= 0; i--) {
-        Ov020_02268c9c position;
+        Ov020Point position;
         Sprite sprite;
 
         getPoint(&position, board, board->unk5a8[i].player, board->unk5a8[i].area,

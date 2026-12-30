@@ -2,7 +2,7 @@
 #include "game/ov020_player.h"
 
 extern int func_ov020_021c3768(int player, int slotPlayer, int slot);
-extern int Ov020_AiWantsOpponentForTribute(Ov020Effect *effect, Ov020Effect *previous);
+extern int Ov020_AiWantsOpponentForTribute(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 
 int Ov020_AiUsesSoulExchange(Ov020Effect *effect, Ov020Effect *previous) {
     int i;

@@ -5,7 +5,7 @@
 
 extern unsigned int Card_GetType(int id);
 
-int Ov020_CanActivateOnOwnCardMovedByOpponent(Ov020Effect *effect) {
+int Ov020_CanActivateOnOwnCardMovedByOpponent(Ov020Effect *effect, Ov020Effect *unusedContext) {
     SlotDepartureEvent *details = &effect->departure;
     int id;
 

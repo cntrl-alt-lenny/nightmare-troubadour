@@ -4,7 +4,7 @@
 extern int func_ov020_021be910(int player, int slot);
 extern int func_ov020_021c6c60(int a, int b);
 
-int Ov020_FitsSlotTheLawOfTheNormal(Ov020Effect *effect, int player, int slot) {
+int Ov020_FitsSlotTheLawOfTheNormal(Ov020Effect *unusedEffect, int player, int slot) {
     if (slot >= 5) {
         return 0;
     }

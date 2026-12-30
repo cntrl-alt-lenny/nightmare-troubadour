@@ -5,7 +5,7 @@
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 
-int Ov020_CanActivateFusionFromList(Ov020Effect *effect, Ov020Effect *previous) {
+int Ov020_CanActivateFusionFromList(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int player = effect->player ^ effect->swapPlayer;
 
     if (Ov020_CanSpecialSummon(player) == 0) {

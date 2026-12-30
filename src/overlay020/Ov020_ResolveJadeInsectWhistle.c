@@ -10,7 +10,7 @@ extern void Ov020_QueueShowTargetAtDeckTop(int player);
 extern void Ov020_RequestCardPrompt(int player, int effectId);
 extern void Ov020_RequestShowOtherDeck(int player);
 
-int Ov020_ResolveJadeInsectWhistle(Ov020Effect *effect) {
+int Ov020_ResolveJadeInsectWhistle(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (Ov020_CountListableCards(1 - effect->player, effect->id, 0) == 0) {

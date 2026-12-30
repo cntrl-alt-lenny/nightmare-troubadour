@@ -3,7 +3,7 @@
 extern int Ov020_DestroySlotBySourceId(int player, int slot, int opposing, int sourceCardId);
 extern int func_ov020_021d7084(Ov020Effect *effect, int a);
 
-int func_ov020_022115b8(Ov020Effect *effect) {
+int func_ov020_022115b8(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int copy = effect->copy;
 
     if (copy == Ov020_GetSlot(effect->player, effect->slot)->card.player

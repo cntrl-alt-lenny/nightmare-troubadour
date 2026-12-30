@@ -1,6 +1,7 @@
+#include "game/ov020_slot_stats.h"
+
 typedef unsigned int u32;
 
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov020_GetSlotEffectValue(int player, int slot, int effectId);
 

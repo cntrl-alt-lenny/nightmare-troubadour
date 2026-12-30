@@ -3,7 +3,7 @@
 
 extern int Ov020_CountFaceUpCards(int cardId);
 
-int Ov020_CanActivatePrimalSeed(Ov020Effect *effect) {
+int Ov020_CanActivatePrimalSeed(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (gOv020_RemovedCounts[effect->player & 1].value < 2) {
         return 0;
     }

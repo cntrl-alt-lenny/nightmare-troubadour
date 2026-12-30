@@ -4,7 +4,7 @@ extern int Ov020_CountListableCards(int player, int card, int filter);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanStillEnterBattlePhase(int player);
 
-int func_ov020_02252c24(Ov020Effect *effect) {
+int func_ov020_02252c24(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int count = Ov020_CountListableCards(effect->player, effect->id, 0);
     int zones = Ov020_CountFreeMonsterZones(effect->player);
 

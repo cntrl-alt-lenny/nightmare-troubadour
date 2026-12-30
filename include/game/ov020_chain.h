@@ -27,4 +27,12 @@ int Ov020_HasStartEffectHandler(Ov020Effect *effect);
 int Ov020_IsActivationTimingAllowed(Ov020Effect *effect, Ov020Effect *previous);
 int Ov020_RunCanActivateTest(Ov020Effect *effect, Ov020Effect *context);
 
+void func_ov020_0222c53c(int (*test)(struct Ov020Effect *effect, int player, int slot));
+
+void func_ov020_0222c508(int (*test)(struct Ov020Effect *effect, int player, int slot));
+
+int func_ov020_0222ba00(Ov020Effect *effect, Ov020SlotTest test);
+
+void func_ov020_0224e1c8(int player, int id, Ov020SlotTest test);
+
 #endif /* GAME_OV020_CHAIN_H_ */

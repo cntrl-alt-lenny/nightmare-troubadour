@@ -1,3 +1,5 @@
+#include "game/ov020_events.h"
+#include "game/ov020_effect.h"
 #include "game/ov020_effect_steps.h"
 #include "game/ov020_player.h"
 #include "game/ov020_player_types.h"
@@ -5,26 +7,16 @@
 #include "game/ov020_slot_effects.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u32 copy : 8;
-    u32 player : 1;
-    u32 slot : 4;
-    u32 position : 1;
-    u32 unk0_14 : 1;
-    u32 unk0_15 : 1;
-    u32 unk0_16 : 16;
-} SummonPayload;
-
 extern int func_ov020_02248b28(int player, int card, int faceUp, int count, u16 *list, int arg5);
 extern void func_ov020_021b886c(int text, int low, int high);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int Card_IsToken(int id);
 extern u32 Ov020_FindCard(u32 copy);
 extern int func_ov020_021c49e8(int player, int slot);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 
 int func_ov020_02242520(void) {
-    SummonPayload payload;
+    /* Only the low half is set. Reading through a union changes the event stores. */
+    Ov020SummonEvent payload;
     int triggers;
     u16 found;
     Ov020Summon *summon = &data_ov020_0227f840;
@@ -144,12 +136,12 @@ int func_ov020_02242520(void) {
             if (triggers) {
                 payload.player = summon->player;
                 payload.slot = summon->slot;
-                payload.unk0_14 = 1;
+                payload.faceUp = 1;
                 payload.position = summon->position;
                 payload.copy = Ov020_GetSlot(summon->player, summon->slot)->card.index * 2
                     + Ov020_GetSlot(summon->player, summon->slot)->card.player;
-                payload.unk0_15 = 0;
-                func_ov020_021e04ec(((summon->player << 31) & 0x80000000) | 0x10200000 |
+                payload.bit15 = 0;
+                func_ov020_021e04ec((((unsigned int)summon->player << 31) & 0x80000000) | 0x10200000 |
                             ((summon->slot << 16) & 0x1f0000) |
                             (summon->card & 0xffff),
                         payload.copy, *(u32 *)&payload);

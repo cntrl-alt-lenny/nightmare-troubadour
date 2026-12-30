@@ -5,6 +5,7 @@
 extern void func_ov020_021d4620(int player, int area);
 
 void Ov020_AddTarget(Ov020Effect *effect, int player, int slot) {
+    /* The fields occupy bits 0 to 14. The game leaves bit 15 untouched. */
     Ov020PackedTarget target;
     int cardId;
 
@@ -14,7 +15,7 @@ void Ov020_AddTarget(Ov020Effect *effect, int player, int slot) {
                   Ov020_GetSlot(player, slot)->card.index * 2;
     target.state = data_ov020_02281ff4[target.copy].count;
     func_ov020_021d4620(player, slot);
-    Ov020_AppendEffectChoice(effect, *(u16 *)&target);
+    Ov020_AppendEffectChoice(effect, target.raw);
     effect->targetCount++;
     if (Ov020_GetSlot(player, slot)->faceUp == 0) {
         return;

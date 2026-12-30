@@ -1,8 +1,8 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_turn_view.h"
 
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 
 int func_ov020_02232a6c(int player) {

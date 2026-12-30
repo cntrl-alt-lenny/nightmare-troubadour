@@ -6,7 +6,7 @@ extern void Ov020_EndEventGroup(void);
 extern int Ov020_TryChangePosition(Ov020Effect *effect, int player, int slot, int toggleFace, int minFlipKind);
 extern void Ov020_QueueEquipLink(int player, u16 equip, u16 target);
 
-int Ov020_ResolveKunaiWithChain(Ov020Effect *effect) {
+int Ov020_ResolveKunaiWithChain(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         effect->sendToGrave = 1;
         return 0;

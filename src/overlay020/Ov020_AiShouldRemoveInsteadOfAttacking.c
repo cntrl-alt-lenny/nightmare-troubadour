@@ -5,7 +5,7 @@ extern int Ov020_AiCountPriorityMonsterTargets(Ov020Effect *effect, int player, 
 extern int Ov020_CanStillEnterBattlePhase(int player);
 extern int func_ov020_02248f9c(int player, int slot);
 
-int Ov020_AiShouldRemoveInsteadOfAttacking(Ov020Effect *effect) {
+int Ov020_AiShouldRemoveInsteadOfAttacking(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (!Ov020_CountFittingSlotsOf(effect, 1 - effect->player)) {
         return 0;
     }

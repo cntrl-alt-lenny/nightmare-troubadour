@@ -1,3 +1,4 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_command.h"
 
 extern u32 Ov020_FindCard(u32 copy);

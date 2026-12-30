@@ -1,20 +1,7 @@
+#include "game/ov020_position.h"
+#include "game/ov020_board.h"
 #include "game/ov020_duel_info.h"
 #include "game/save.h"
-
-typedef struct {
-    char pad0[0xa0];
-    int player;
-    int count;
-    int first;
-    int arrowHold;
-    char padB0[8];
-    int highlightedArrow;
-} Ov020HandView;
-
-typedef struct {
-    int x;
-    int y;
-} Ov020Point;
 
 extern int data_ov020_0227d784[2];
 extern int data_ov020_0227d794[2];

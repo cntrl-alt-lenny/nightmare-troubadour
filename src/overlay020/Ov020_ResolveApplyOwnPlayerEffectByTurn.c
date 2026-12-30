@@ -1,7 +1,6 @@
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_turn_view.h"
-
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 int Ov020_ResolveApplyOwnPlayerEffectByTurn(Ov020Effect *effect, Ov020Effect *unused1) {
     int turns;

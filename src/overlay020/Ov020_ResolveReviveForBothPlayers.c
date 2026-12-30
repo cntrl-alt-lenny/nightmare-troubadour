@@ -1,3 +1,4 @@
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_turn_view.h"
@@ -8,7 +9,6 @@ extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_FindInGrave(int player, int idx);
 extern int Ov020_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern int Card_IsSpecialSummonOnly(int card);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
 extern void Ov020_EndEventGroup(void);
 

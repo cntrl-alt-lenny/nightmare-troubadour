@@ -1,11 +1,6 @@
+#include "game/ov020_card_tables.h"
 #include "game/ov020_list.h"
 
-typedef struct {
-    void (*function)(int player, int card, int filter);
-    unsigned int card;
-} CardListHandler;
-
-extern const CardListHandler data_ov020_0227e0c8[];
 extern int func_ov020_0222225c(unsigned int card);
 
 int Ov020_CountListableCards(int player, int card, int filter) {

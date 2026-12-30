@@ -5,7 +5,7 @@ extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int func_ov020_022451dc(int player, int target, int arg2, int arg3, int arg4);
 extern int Ov020_GetSlotAttack(int player, int slot);
 
-int Ov020_AiUsesMesmericControl(Ov020Effect *effect) {
+int Ov020_AiUsesMesmericControl(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
     int bestAttack;
 

@@ -1,8 +1,8 @@
+#include "game/ov020_prediction.h"
+#include "game/ov020_core.h"
 #include "game/ov020_player.h"
 
-extern void Ov020_AiSaveMonsterRows(Ov020Slot (*backup)[5], int player);
 extern int func_ov020_02249168(int player, int id, int position, int tributeCount, u16 *tributes);
-extern void Ov020_ComputeCardStats(int player, int slot, int *stats);
 extern int Ov020_GetSlotDefense(int player, int slot);
 extern u32 Card_GetAttribute(int id);
 extern u32 Card_GetLevel(int id);
@@ -11,7 +11,7 @@ extern int Card_GetAttack(int id);
 extern int Card_GetDefence(int id);
 extern void func_ov020_02249314(Ov020Slot (*backup)[5], int player);
 
-void func_ov020_02248bb8(int player, int id, int tributeCount, u16 *tributes, int *stats) {
+void func_ov020_02248bb8(int player, int id, int tributeCount, u16 *tributes, Ov020CardStats *stats) {
     Ov020Slot backup[2][5];
     int slot;
 
@@ -20,14 +20,14 @@ void func_ov020_02248bb8(int player, int id, int tributeCount, u16 *tributes, in
     if (slot >= 0) {
         Ov020_ComputeCardStats(player, slot, stats);
         Ov020_GetSlot(player, slot)->battlePosition = 1;
-        stats[5] = Ov020_GetSlotDefense(player, slot);
+        stats->values[5] = Ov020_GetSlotDefense(player, slot);
     } else {
-        stats[0] = id;
-        stats[2] = Card_GetAttribute(id);
-        stats[3] = Card_GetLevel(id);
-        stats[1] = Card_GetType(id);
-        stats[4] = Card_GetAttack(id);
-        stats[5] = Card_GetDefence(id);
+        stats->values[0] = id;
+        stats->values[2] = Card_GetAttribute(id);
+        stats->values[3] = Card_GetLevel(id);
+        stats->values[1] = Card_GetType(id);
+        stats->values[4] = Card_GetAttack(id);
+        stats->values[5] = Card_GetDefence(id);
     }
     func_ov020_02249314(backup, player);
 }

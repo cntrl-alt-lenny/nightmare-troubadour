@@ -1,3 +1,5 @@
+#include "game/ov020_prompt.h"
+#include "game/ov020_card_search.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_event_detail.h"
 #include "game/ov020_player_types.h"
@@ -6,10 +8,8 @@
 extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 extern int Ov020_GetCopyCardId(int copy);
 extern int Card_GetFrame(int id);
-extern int Ov020_FindInHand(int player, int copy);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern int Ov020_AskYesNo(int text);
 extern void Ov020_QueueShowHandCard(int player, int copy);
 
 int Ov020_StartHeartOfTheUnderdog(Ov020Effect *effect, Ov020Effect *previous) {
@@ -40,7 +40,7 @@ int Ov020_StartHeartOfTheUnderdog(Ov020Effect *effect, Ov020Effect *previous) {
             data_ov020_0228204c.dialogResult = 1;
         } else {
             Ov020_FormatText(text, 0xfa, Card_GetName(effect->id));
-            Ov020_AskYesNo((int)text);
+            Ov020_AskYesNo(Ov020_TextMessage(text));
         }
         gOv020_Chain.startState++;
         return 0;

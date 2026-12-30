@@ -1,3 +1,5 @@
+#include "game/ov020_prompt.h"
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
@@ -7,7 +9,6 @@ extern int Ov020_CountMonstersInDeck(int player);
 extern void Ov020_RequestNumber(int player, int effectId, int selection);
 extern void Ov020_FormatDialogNumber(char *destination, const char *format, int value);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_BeginEventGroup(void);
 extern void func_ov020_021ddb08(int player, u16 cardId);
 extern int Ov020_IsCardVisible(int player, int area, int index);
@@ -20,12 +21,11 @@ extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
 extern int Card_IsSpecialSummonOnly(int card);
 extern int func_0202ab44(int id);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int faceUp, u32 sourceAndFlags);
 extern void Ov020_EndEventGroup(void);
 extern void Ov020_RequestShowOtherDeck(int player);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveReasoning(Ov020Effect *effect) {
+int Ov020_ResolveReasoning(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     char message[0x100];
     char number[0x80];
     int player;
@@ -48,7 +48,7 @@ int Ov020_ResolveReasoning(Ov020Effect *effect) {
         /* A format below 0x10000 is a dialog text number. */
         Ov020_FormatDialogNumber(number, (const char *)0x130, data_ov020_02282a4c.replyValues[0]);
         Ov020_FormatText(message, 0x108, number);
-        Ov020_ShowPrompt(effect->player, (int)message);
+        Ov020_ShowPrompt(effect->player, Ov020_TextMessage(message));
         return 0x7e;
     case 0x7e:
         Ov020_BeginEventGroup();

@@ -1,7 +1,7 @@
 #include "game/ov020_duel.h"
 
 extern void Ov020_DeleteEffectNode(int index);
-extern void func_ov020_021bd6a4(int player, int slot, u16 effect, int all);
+extern void func_ov020_021bd6a4(int player, int slot, u16 source, int removeAll);
 
 void func_ov020_021bd198(int player, int slot) {
     Ov020Slot *entry;

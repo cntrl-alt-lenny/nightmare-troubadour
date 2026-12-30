@@ -3,6 +3,6 @@
 
 #include "oam_manager.h"
 
-extern OamManager gOv020_DuelSpriteOamManager, gOv020_BoardOamManager;
+extern OamManager gOv020_BoardOamManager;
 
 #endif

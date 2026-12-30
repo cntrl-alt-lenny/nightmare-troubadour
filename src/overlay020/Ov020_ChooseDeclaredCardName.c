@@ -1,12 +1,12 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_turn_view.h"
 
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_OpenCardList(int player, int mode, int card, int filter);
 extern void Ov020_QueueSetSlotCounter(int player, int slot, int value);
 extern void Ov020_RequestCardPromptWithValue(int player, int effectId, int value);
 
-int Ov020_ChooseDeclaredCardName(Ov020Effect *effect) {
+int Ov020_ChooseDeclaredCardName(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.choiceState) {
     case 0:
         effect->choiceCount = effect->targetCount = 0;

@@ -1,17 +1,16 @@
+#include "game/ov020_prediction.h"
 #include "game/ov020_player.h"
 #include "game/ov020_shared.h"
 
-extern int data_ov020_0227f890[10];
-
 extern int func_ov020_021c2248(int player, int slot, int mode);
 extern int Ov020_GetSlotAttack(int player, int slot);
-extern int func_ov020_022496a8(int player, int attackerSlot, int checkCost, int *attack, int mandatory);
+extern int func_ov020_022496a8(int player, int attacker, int arg2, Ov020AttackPrediction *out, int mandatory);
 extern void Ov020_CopyDuelBytes(void *dst, const void *src, unsigned int size);
 
 int func_ov020_022493c4(int player, int mandatory) {
     int slots[5];
-    int attack[10];
-    int forced[10];
+    Ov020AttackPrediction attack;
+    Ov020AttackPrediction forced;
     int count = 0;
     int attacker;
     int forcedAttacker;
@@ -73,8 +72,8 @@ int func_ov020_022493c4(int player, int mandatory) {
     for (i = 0; i < count; i++) {
         attacker = slots[i];
         Ov020_GetSlotAttack(player, attacker);
-        if (func_ov020_022496a8(player, attacker, 1, attack, 0) != 0) {
-            Ov020_CopyDuelBytes(data_ov020_0227f890, attack, sizeof(attack));
+        if (func_ov020_022496a8(player, attacker, 1, &attack, 0) != 0) {
+            Ov020_CopyDuelBytes(&data_ov020_0227f890, &attack, sizeof(attack));
             data_ov020_0227f858.unk40 = 1;
             return 1;
         }
@@ -84,8 +83,8 @@ int func_ov020_022493c4(int player, int mandatory) {
         for (i = count - 1; i >= 0; i--) {
             forcedAttacker = slots[i];
             Ov020_GetSlotAttack(player, forcedAttacker);
-            if (func_ov020_022496a8(player, forcedAttacker, 1, forced, 1) != 0) {
-                Ov020_CopyDuelBytes(data_ov020_0227f890, forced, sizeof(forced));
+            if (func_ov020_022496a8(player, forcedAttacker, 1, &forced, 1) != 0) {
+                Ov020_CopyDuelBytes(&data_ov020_0227f890, &forced, sizeof(forced));
                 data_ov020_0227f858.unk40 = 1;
                 return 1;
             }

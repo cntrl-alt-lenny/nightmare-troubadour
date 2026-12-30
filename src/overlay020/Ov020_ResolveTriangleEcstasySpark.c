@@ -6,7 +6,7 @@
 #include "game/ov020_effects.h"
 #include "game/ov020_slot_effects.h"
 
-int Ov020_ResolveTriangleEcstasySpark(Ov020Effect *effect) {
+int Ov020_ResolveTriangleEcstasySpark(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int outer, inner;
 
     for (outer = 0; outer < 2; outer++) {

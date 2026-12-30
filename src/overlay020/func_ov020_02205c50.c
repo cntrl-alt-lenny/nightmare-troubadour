@@ -2,7 +2,7 @@
 
 extern int Ov020_ReturnSlotsToHand(Ov020Effect *effect, int mask);
 
-int func_ov020_02205c50(Ov020Effect *effect) {
+int func_ov020_02205c50(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int location;
     int i;
     int mask;

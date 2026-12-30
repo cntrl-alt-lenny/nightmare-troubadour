@@ -1,13 +1,8 @@
+#include "game/ov020_card_tables.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u32 card;
-    int (*function)(Ov020Effect *effect, Ov020Effect *previous);
-} CardFunctionEntry;
-
 
 extern int Card_IsMonster(int id);
 extern int Ov020_IsCardNegatedByField(int player, int id);

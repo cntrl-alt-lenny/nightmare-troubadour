@@ -1,27 +1,15 @@
+#include "game/scene2d.h"
+#include "game/ov020_banner.h"
+#include "nitro/g2.h"
 #include "game/background_load.h"
 #include "game/memory_clear.h"
 
-typedef unsigned int u32;
-typedef unsigned short u16;
 extern void *func_02006d98(const char *name, int align);
 extern void func_02006d70(void *arg0);
 
-typedef struct {
-    int unk0;
-    int index;
-} Ov020Banner;
-
-typedef struct SoundEntry SoundEntry;
-
 extern void GXS_SetGraphicsMode(unsigned int v);
-extern void *G2S_GetBG3ScrPtr(void);
 extern int OS_SPrintf(char *dst, const char *format, ...);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 
-#define REG_DB_BG3CNT (*(volatile u16 *)0x0400100e)
-#define REG_DB_BG2CNT (*(volatile u16 *)0x0400100c)
-
-extern void *G2S_GetBG2ScrPtr(void);
 extern const char data_ov020_0227edac[];
 
 void func_ov020_02264694(Ov020Banner *banner) {

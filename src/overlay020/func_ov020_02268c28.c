@@ -1,7 +1,7 @@
 #include "game/ov020_duel_info.h"
 #include "game/save.h"
 
-extern int data_ov020_0227d9c0;
+extern int data_ov020_0227d9c0[2];
 
 int func_ov020_02268c28(int unused, int player, int x) {
     int column;
@@ -9,7 +9,7 @@ int func_ov020_02268c28(int unused, int player, int x) {
     if (gSave.unk4_3) {
         x += 48;
     }
-    column = (x - data_ov020_0227d9c0 + 12) / 25;
+    column = (x - data_ov020_0227d9c0[0] + 12) / 25;
     if (column <= 0) {
         column = 0;
     }

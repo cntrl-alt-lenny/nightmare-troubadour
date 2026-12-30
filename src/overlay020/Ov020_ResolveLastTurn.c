@@ -1,3 +1,5 @@
+#include "game/ov020_piles.h"
+#include "game/ov020_leave_field.h"
 #include "game/ov020_chain.h"
 #include "game/ov020_slot_effects.h"
 #include "game/ov020_prompt.h"
@@ -6,12 +8,7 @@
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-extern void func_ov020_0224e1c8(int player, int id, Ov020SlotTest test);
-extern void func_ov020_0222c53c(Ov020SlotTest filter);
-extern u32 Ov020_SendSlotsToGrave(Ov020Effect *effect, u32 mask);
-extern void func_ov020_021d4d9c(int player, void *card, int a);
-
-int Ov020_ResolveLastTurn(Ov020Effect *effect) {
+int Ov020_ResolveLastTurn(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->category == 0) {
         switch (gOv020_Chain.resolveResult) {
         case 0x80:

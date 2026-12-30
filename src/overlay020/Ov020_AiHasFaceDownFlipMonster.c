@@ -5,7 +5,7 @@
 extern int Card_GetFlipKind(int id);
 
 /* A face-down monster with a Flip kind on the effect's own side. */
-int Ov020_AiHasFaceDownFlipMonster(Ov020Effect *effect) {
+int Ov020_AiHasFaceDownFlipMonster(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int slot;
 
     for (slot = 0; slot < MONSTER_SLOTS; slot++) {

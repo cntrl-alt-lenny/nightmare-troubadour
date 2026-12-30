@@ -1,10 +1,9 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-extern void Ov020_ShowPrompt(int player, int text);
 extern int Ov020_CanActivateWithAnyMonsterInHand(Ov020Effect *effect, Ov020Effect *unusedContext);
-extern int Ov020_AskYesNo(int text);
 extern void Ov020_RequestDiscard(s32 player, s32 count, s32 monstersOnly, s32 opposingEffect);
 
 int Ov020_ResolveTheCheerfulCoffin(Ov020Effect *effect, Ov020Effect *previous) {

@@ -5,7 +5,7 @@ extern int Ov020_FindInGrave(int player, int idx);
 extern void Ov020_QueueMoveCopyGraveToDeck(int player, int copy, int flag);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int func_ov020_02211868(Ov020Effect *effect) {
+int func_ov020_02211868(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int index;
 
     switch (gOv020_Chain.resolveResult) {

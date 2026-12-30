@@ -3,21 +3,8 @@
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 unk2_12 : 4;
-    u16 unk4_0 : 5;
-    u16 unk4_5 : 8;
-    u16 unk4_13 : 3;
-    u16 unk6;
-    u16 targets[6];
-} Ov020EffectView;
-
 extern int Ov020_CountTributableMonstersExcept(int tributingPlayer, int exceptPosition);
-extern int Ov020_TargetsOneMonsterSlot(Ov020EffectView *effect);
+extern int Ov020_TargetsOneMonsterSlot(Ov020Effect *effect);
 extern int Ov020_CountActiveCards(int id);
 extern int func_ov020_021f38d4(int player, int remaining, int excluded, int check, int kind);
 extern int Ov020_FindFreeSpellZone(int player);
@@ -33,7 +20,7 @@ extern int Ov020_StartPayLifePoints(Ov020Effect *effect, Ov020Effect *unusedPrev
 extern int Ov020_StartMarkOncePerTurn(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 extern void Ov020_RequestSendHandAsCost(int player, int count, int monstersOnly, int spellsOnly);
 
-int Ov020_StartChooseEffectAndPayCost(Ov020EffectView *effect, Ov020EffectView *previous) {
+int Ov020_StartChooseEffectAndPayCost(Ov020Effect *effect, Ov020Effect *previous) {
     int text = 0x103;
     u32 flags = 0;
 
@@ -43,20 +30,20 @@ int Ov020_StartChooseEffectAndPayCost(Ov020EffectView *effect, Ov020EffectView *
         case 0x1298:
             flags = 1;
             effect->targets[2] = 2;
-            if (Ov020_CountFittingSlots((Ov020Effect *)effect) != 0) {
+            if (Ov020_CountFittingSlots(effect) != 0) {
                 flags |= 2;
             }
             break;
         case 0x14e0:
             flags = 1;
-            if (Ov020_CountFittingSlots((Ov020Effect *)effect) != 0) {
+            if (Ov020_CountFittingSlots(effect) != 0) {
                 flags |= 2;
             }
             break;
         case 0x1581:
             effect->targets[2] = 2;
             flags = 1;
-            if (Ov020_CountFittingSlots((Ov020Effect *)effect) != 0 &&
+            if (Ov020_CountFittingSlots(effect) != 0 &&
                 Ov020_CountTributableMonstersExcept(effect->player, -1) != 0) {
                 flags |= 2;
             }
@@ -78,19 +65,19 @@ int Ov020_StartChooseEffectAndPayCost(Ov020EffectView *effect, Ov020EffectView *
                 flags |= 1;
             }
             if (Ov020_CountActiveCards(0x1332) == 0 &&
-                func_ov020_021f38d4(effect->player, 1, effect->unk4_5, 0, 1) != 0) {
+                func_ov020_021f38d4(effect->player, 1, effect->copy, 0, 1) != 0) {
                 flags |= 2;
             }
             break;
         case 0x15f7:
             effect->targets[2] = 1;
-            if (Ov020_FindFreeSpellZone(effect->player) >= 0 && Ov020_CountFittingSlots((Ov020Effect *)effect) != 0) {
+            if (Ov020_FindFreeSpellZone(effect->player) >= 0 && Ov020_CountFittingSlots(effect) != 0) {
                 flags |= 1;
             }
             effect->targets[2] = 2;
             if (Ov020_CanSpecialSummon(effect->player) != 0 &&
                 Ov020_CountFreeMonsterZones(effect->player) != 0 &&
-                Ov020_CountFittingSlots((Ov020Effect *)effect) != 0) {
+                Ov020_CountFittingSlots(effect) != 0) {
                 flags |= 2;
             }
             break;
@@ -104,7 +91,7 @@ int Ov020_StartChooseEffectAndPayCost(Ov020EffectView *effect, Ov020EffectView *
             break;
         case 0x1776:
             flags = 1;
-            if (Ov020_CountFittingSlots((Ov020Effect *)effect) != 0 &&
+            if (Ov020_CountFittingSlots(effect) != 0 &&
                 gOv020_Duel_DeckCount[effect->player & 1].value >= 2) {
                 flags |= 2;
             }
@@ -126,7 +113,7 @@ int Ov020_StartChooseEffectAndPayCost(Ov020EffectView *effect, Ov020EffectView *
         if (gOv020_PlayerTypes[effect->player] == 1) {
             switch (effect->id) {
             case 0x1298:
-                if (Ov020_CountFittingSlotsOf((Ov020Effect *)effect, 1 - effect->player) != 0) {
+                if (Ov020_CountFittingSlotsOf(effect, 1 - effect->player) != 0) {
                     data_ov020_0228204c.dialogResult = 1;
                 } else {
                     data_ov020_0228204c.dialogResult = 0;
@@ -169,8 +156,8 @@ int Ov020_StartChooseEffectAndPayCost(Ov020EffectView *effect, Ov020EffectView *
             }
             break;
         case 0x1599:
-            Ov020_StartPayLifePoints((Ov020Effect *)effect, (Ov020Effect *)previous);
-            Ov020_StartMarkOncePerTurn((Ov020Effect *)effect, (Ov020Effect *)previous);
+            Ov020_StartPayLifePoints(effect, previous);
+            Ov020_StartMarkOncePerTurn(effect, previous);
             break;
         case 0x15f1:
             if (effect->targets[2] == 2) {
@@ -178,7 +165,7 @@ int Ov020_StartChooseEffectAndPayCost(Ov020EffectView *effect, Ov020EffectView *
             }
             break;
         case 0x1679:
-            Ov020_StartPayLifePoints((Ov020Effect *)effect, (Ov020Effect *)previous);
+            Ov020_StartPayLifePoints(effect, previous);
             break;
         }
         return 1;

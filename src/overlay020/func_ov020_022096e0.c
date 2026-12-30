@@ -1,3 +1,7 @@
+#include "game/ov020_ai_filter.h"
+#include "game/ov020_field_selection.h"
+#include "game/ov020_prompt.h"
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
@@ -7,10 +11,6 @@
 extern int Ov020_CanActivateSpecialSummonWithFreeZone(Ov020Effect *effect, Ov020Effect *unusedContext);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern int func_ov020_021fbca4(int player, int slot, int index);
-extern void func_ov020_0224dcf4(int player, int id, int (*filter)(int player, int slot, int index));
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 
 int func_ov020_022096e0(Ov020Effect *effect, Ov020Effect *previous) {
     int player = effect->player ^ effect->swapPlayer;

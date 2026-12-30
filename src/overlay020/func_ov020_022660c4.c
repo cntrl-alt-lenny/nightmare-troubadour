@@ -1,35 +1,28 @@
+#include "game/sprite_cell.h"
+#include "nnsys/g2d.h"
+#include "game/ov020_position.h"
+#include "game/ov020_board.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_oam.h"
 #include "game/ov020_player.h"
 #include "game/shared_scene.h"
 
 typedef struct {
-    u32 attr;
-    u16 tile;
-} Sprite;
-
-typedef struct {
-    int x;
-    int y;
-} Ov020Point;
-
-typedef struct {
-    char pad0[0x590];
+    Ov020BoardEntries entries;
+    char pad578[0x18];
     u16 player : 1;
     u16 area : 5;
 } Ov020Board;
 
-extern int func_ov020_021bfd34(int player, int slot, int otherPlayer, int otherSlot);
+extern int func_ov020_021bfd34(int a, int b, u32 player, u32 slot);
 extern int Ov020_IsCardProhibited(int cardId, int copy);
 extern int func_ov020_021bfc48(int player, int slot, int index);
 extern int func_ov020_021c7000(int player, int slot, int otherPlayer, int otherSlot);
-extern void func_ov020_02268c9c(Ov020Point *out, void *board, int player, int area, int index);
-extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
 
 static inline void getPoint(Ov020Point *result, Ov020Board *board, int player, int area, int index) {
     Ov020Point point;
 
-    func_ov020_02268c9c(&point, board, player, area, index);
+    func_ov020_02268c9c(&point, &board->entries, player, area, index);
     *result = point;
 }
 
@@ -83,8 +76,8 @@ void func_ov020_022660c4(Ov020Board *board) {
 
                 getPoint(&position, board, player, slot, 0);
                 tile = (relation - 1) * 0x100 + 0x8600;
-                sprite.attr = placeSprite(position.x - 8, position.y - 8, 0x40002000);
-                sprite.tile = (tile / 128) | 0x1400;
+                sprite.attr01 = placeSprite(position.x - 8, position.y - 8, 0x40002000);
+                sprite.attr2 = (tile / 128) | 0x1400;
                 NNS_G2dEntryOamManagerOam(&gOv020_BoardOamManager, &sprite, 1);
             }
         }

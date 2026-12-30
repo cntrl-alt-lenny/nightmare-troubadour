@@ -3,7 +3,7 @@
 #include "game/ov020_duel.h"
 #include "game/ov020_saved_slots.h"
 
-void *Ov020_GetCardWord(int player, int area, int index) {
+Ov020CardWord *Ov020_GetCardWord(int player, int area, int index) {
     int slot;
 
     switch (area) {

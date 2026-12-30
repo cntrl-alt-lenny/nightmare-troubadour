@@ -1,3 +1,4 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player.h"
 #include "game/ov020_player_types.h"
@@ -5,11 +6,10 @@
 
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern int Ov020_AskYesNo(int text);
 extern int Ov020_SendSlotToGrave(Ov020Effect *effect, int player, int slot);
 extern void Ov020_RequestCardPrompt(int player, int id);
 
-int Ov020_StartSilentMagicianLV4(Ov020Effect *effect, struct Ov020Effect *arg) {
+int Ov020_StartSilentMagicianLV4(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     char text[0x100];
 
     if (effect->event != 2) {
@@ -25,7 +25,7 @@ int Ov020_StartSilentMagicianLV4(Ov020Effect *effect, struct Ov020Effect *arg) {
             data_ov020_0228204c.dialogResult = 1;
         } else {
             Ov020_FormatText(text, 0xec, Card_GetName(effect->id));
-            Ov020_AskYesNo((int)text);
+            Ov020_AskYesNo(Ov020_TextMessage(text));
         }
         gOv020_Chain.startState++;
         return 0;

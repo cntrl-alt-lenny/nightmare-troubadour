@@ -5,7 +5,7 @@ extern void Ov020_RequestMonsterType(int player, int effectId);
 extern void Ov020_QueueSetSlotCounter(int player, int slot, int value);
 extern void Ov020_RequestCardPromptWithValue(int player, int effectId, int value);
 
-int func_ov020_0221bd90(Ov020Effect *effect) {
+int func_ov020_0221bd90(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.choiceState) {
     case 0:
         effect->choiceCount = effect->targetCount = 0;

@@ -1,9 +1,10 @@
+#include "game/ov020_effect.h"
 #include "game/ov020_player.h"
 
 extern int func_ov020_021c0274(int player, int slot);
 extern int Card_IsFusion(int id);
 
-int Ov020_FitsSlotDeFusion(void *effect, int player, int slot) {
+int Ov020_FitsSlotDeFusion(Ov020Effect *unusedEffect, int player, int slot) {
     int id = Ov020_GetSlot(player, slot)->card.id;
 
     if (slot >= 5) {

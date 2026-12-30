@@ -2,7 +2,7 @@
 
 extern int Ov020_CountTributableMonstersExcept(int tributingPlayer, int excludeKey);
 
-int Ov020_CanActivateShareThePain(Ov020Effect *effect) {
+int Ov020_CanActivateShareThePain(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (Ov020_CountTributableMonstersExcept(effect->player, -1) == 0) {
         return 0;
     }

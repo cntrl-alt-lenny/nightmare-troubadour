@@ -1,3 +1,4 @@
+#include "game/ov020_turn_view.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_field.h"
 #include "game/ov020_effects.h"
@@ -16,13 +17,13 @@ int Ov020_ApplyDeckDevastationVirus(void) {
 
     changed = 0;
     for (pass = 0; pass < 2; pass++) {
-        side = DUEL.turnPlayer ^ pass;
+        side = data_ov020_0228204c.turnPlayer ^ pass;
         if (!Ov020_SlotHasEffectKind(side, PLAYER_EFFECTS, DECK_DEVASTATION_VIRUS, 2)) {
             continue;
         }
         nodeIndex = Ov020_GetSlot(side, PLAYER_EFFECTS)->chain;
         while (nodeIndex) {
-            node = &DUEL.nodes[nodeIndex];
+            node = &data_ov020_022821f4[nodeIndex];
             nodeIndex = node->next;
             if (node->kind != 2 || node->effectId != DECK_DEVASTATION_VIRUS) {
                 continue;

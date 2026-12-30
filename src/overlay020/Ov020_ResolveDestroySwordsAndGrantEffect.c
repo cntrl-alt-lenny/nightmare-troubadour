@@ -1,11 +1,11 @@
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_player.h"
 #include "game/ov020_turn_view.h"
 
 extern int Ov020_DestroySlots(Ov020Effect *effect, int mask);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
-int Ov020_ResolveDestroySwordsAndGrantEffect(Ov020Effect *effect) {
+int Ov020_ResolveDestroySwordsAndGrantEffect(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
     int mask = 0;
 

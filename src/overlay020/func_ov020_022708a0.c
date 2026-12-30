@@ -1,36 +1,7 @@
+#include "game/scene2d.h"
+#include "game/ov020_view.h"
+#include "game/ov020_board.h"
 #include "game/ov020_status.h"
-typedef signed char s8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
-
-typedef struct Ov020BoardCard {
-    s8 active;
-    s8 extraRotation;
-    s8 angle;
-    s8 flip;
-    short moveTicks;
-    short x, y;
-    Ov020BoardLocation location;
-    int cardId;
-    int flashTicks;
-} Ov020BoardCard;
-
-typedef struct {
-    int x, y, z;
-} Ov020EffectPoint;
-
-typedef struct {
-    int script;
-    int effectId;
-} Ov020SpriteEffect;
 
 typedef struct {
     char pad0[0x924];
@@ -50,18 +21,10 @@ typedef struct {
     int revealed;
 } Ov020Animation;
 
-typedef struct Ov020BoardEntries Ov020BoardEntries;
-typedef struct SoundEntry SoundEntry;
-
-extern Ov020BoardEntries data_ov020_02282ec4;
-extern Ov020SpriteEffect data_ov020_02284280[16];
 extern const char data_ov020_0227f66c[];
 extern const char data_ov020_0227f658[];
 
-extern Ov020BoardCard *Ov020_FetchBoardCardEntry(Ov020BoardEntries *board, int player, int area, int index);
-extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *position, int arg4);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 
 static inline int contains(Ov020SpriteEffect *p, int id) {
     int i;
@@ -78,9 +41,9 @@ int func_ov020_022708a0(Ov020Animation *self) {
     switch (self->step) {
     case 0: {
         Ov020BoardLocation selection = self->selected;
-        Ov020BoardCard *card = Ov020_FetchBoardCardEntry(&data_ov020_02282ec4, selection.player, selection.area, selection.index);
+        Ov020BoardCard *card = Ov020_FetchBoardCardEntry(&data_ov020_02282ec4.entries, selection.player, selection.area, selection.index);
 
-        func_ov020_022761e8(data_ov020_02284280, 0x26, 0, &self->position, 0);
+        func_ov020_022761e8(data_ov020_02284280.slots, 0x26, 0, &self->position, 0);
         {
             char *path = self->paths[0];
             int shownId;
@@ -100,7 +63,7 @@ int func_ov020_022708a0(Ov020Animation *self) {
         break;
     }
     case 1: {
-        Ov020SpriteEffect *effects = data_ov020_02284280;
+        Ov020SpriteEffect *effects = data_ov020_02284280.slots;
 
         if (self->timer == 0x30) {
             Sound_PlayEffect(0x33, -1, 0, 1);

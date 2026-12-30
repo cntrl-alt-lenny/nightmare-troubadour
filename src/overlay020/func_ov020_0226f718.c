@@ -1,23 +1,6 @@
+#include "game/scene2d.h"
+#include "game/ov020_board.h"
 #include "game/ov020_status.h"
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
-
-typedef struct {
-    int x, y, z;
-} Ov020EffectPoint;
-
-typedef struct {
-    int script;
-    int effectId;
-} Ov020SpriteEffect;
 
 typedef struct {
     char pad0[0x924];
@@ -35,14 +18,9 @@ typedef struct {
     int recovery;
 } Ov020Animation;
 
-typedef struct SoundEntry SoundEntry;
-
-extern Ov020SpriteEffect data_ov020_02284280[16];
 extern const char data_ov020_0227f658[];
 
-extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *position, int arg4);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 
 static inline int contains(Ov020SpriteEffect *p, int id) {
     int i;
@@ -66,13 +44,13 @@ int func_ov020_0226f718(Ov020Animation *self) {
         if (self->timer < 15) {
             break;
         }
-        func_ov020_022761e8(data_ov020_02284280, 0xb, self->selected.player, &self->position, 0);
+        func_ov020_022761e8(data_ov020_02284280.slots, 0xb, self->selected.player, &self->position, 0);
         sprintf(self->paths[0], data_ov020_0227f658);
         self->step = 2;
         self->timer = 0;
         break;
     case 2: {
-        Ov020SpriteEffect *array = data_ov020_02284280;
+        Ov020SpriteEffect *array = data_ov020_02284280.slots;
         int frame = self->timer;
 
         if (frame == 15 || frame == 30 || frame == 45 || frame == 60 || frame == 65 || frame == 70) {

@@ -11,10 +11,9 @@ void Ov020_CommandCancelBattleDamage(void) {
     for (i = 0; i < 2; i++, cursor += sizeof(Ov020BattleDamage)) {
         if (player == ((Ov020Battle *)cursor)->damage[0].target) {
             gOv020_BattleDamage[i].amount = 0;
-            goto done;
+            break;
         }
     }
-done:
     Ov020_StartScreenCommand(15, 0, 0, 0);
     COMMAND_QUEUE.active = 0;
 }

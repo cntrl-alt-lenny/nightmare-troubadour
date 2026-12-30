@@ -9,7 +9,7 @@ extern int Ov020_TryAddSlotEffect(Ov020Effect *effect, int player, int slot, u16
 extern int Card_IsToken(int id);
 extern int Card_GetAttack(int id);
 
-int Ov020_ResolveCalculateTargetStatEffect(Ov020Effect *effect) {
+int Ov020_ResolveCalculateTargetStatEffect(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int value;
     int player;
     int slot;

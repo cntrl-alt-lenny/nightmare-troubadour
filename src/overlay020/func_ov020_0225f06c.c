@@ -1,28 +1,7 @@
+#include "nitro/g2.h"
 #include "game/memory_clear.h"
 #include "game/ov020_dialog.h"
 #include "game/text.h"
-
-typedef struct {
-    int unk0;
-    int unk4;
-    u32 unk8;
-    int unkc;
-    char pad10[0xc];
-    int unk1c;
-    int unk20;
-    int unk24;
-    int row;
-    char pad2c[0x17c];
-    int unk1a8;
-    char pad1ac[0x14];
-    int unk1c0;
-    char pad1c4[4];
-    int unk1c8;
-    char pad1cc[0x14];
-    int unk1e0;
-    char pad1e4[0x40];
-    int unk224;
-} Ov020DialogView;
 
 extern TextState data_02093df0;
 extern const char data_ov020_0227eae8[];
@@ -30,7 +9,6 @@ extern const char data_ov020_0227eaf0[];
 extern const char data_ov020_0227eaf8[];
 
 extern void *G2S_GetBG2CharPtr(void);
-extern void *G2S_GetBG2ScrPtr(void);
 extern int sprintf(char *dst, const char *fmt, ...);
 extern void func_02001320(TextState *text, const char *string, char *tiles, int x, int y, int size);
 extern void func_02001364(TextState *text, const char *string, char *tiles, int x, int y, int size);
@@ -38,14 +16,13 @@ extern char *Card_GetTypeName(int type);
 extern char *Card_GetAttributeName(int attribute);
 extern char *Card_GetName(int id);
 extern char *DialogText_Get(int index);
-extern int func_ov020_0225f738(Ov020DialogView *dialog, int index);
+extern int func_ov020_0225f738(Ov020Dialog *dialog, int index);
 extern int func_ov020_021b9da4(int index);
 extern int func_ov020_02262574(Ov020Dialog *dialog, int index);
-extern void func_ov020_0225ed9c(Ov020Dialog *dialog);
 extern int func_ov020_021b9e9c(void);
-extern int func_ov020_022624c0(Ov020DialogView *dialog, int index);
+extern int func_ov020_022624c0(Ov020Dialog *dialog, int index);
 
-void func_ov020_0225f06c(Ov020DialogView *dialog, int index) {
+void func_ov020_0225f06c(Ov020Dialog *dialog, int index) {
     char text[128];
     int tile;
     char *pixels;
@@ -54,7 +31,7 @@ void func_ov020_0225f06c(Ov020DialogView *dialog, int index) {
     int row;
     int value;
 
-    switch (dialog->unk4) {
+    switch (dialog->mode) {
     case 12:
         tile = dialog->row * 26 + 1;
         pixels = (char *)G2S_GetBG2CharPtr() + (tile << 6);
@@ -122,7 +99,7 @@ void func_ov020_0225f06c(Ov020DialogView *dialog, int index) {
         if (value == 0) {
             return;
         }
-        if (dialog->unk4 > 0) {
+        if (dialog->mode > 0) {
             int colour = 4 - func_ov020_0225f738(dialog, index) * 3;
             sprintf(text, data_ov020_0227eaf8, colour, DialogText_Get(value));
         } else {
@@ -133,36 +110,36 @@ void func_ov020_0225f06c(Ov020DialogView *dialog, int index) {
         Text_WriteMap(&data_02093df0, map + 68, tile, 0);
         return;
     default:
-        if (dialog->unk4 >= 0) {
+        if (dialog->mode >= 0) {
             return;
         }
-        dialog->unkc = func_ov020_02262574((Ov020Dialog *)dialog, index);
-        if (dialog->unkc == 0) {
-            dialog->unkc = 1;
+        dialog->unkC = func_ov020_02262574((Ov020Dialog *)dialog, index);
+        if (dialog->unkC == 0) {
+            dialog->unkC = 1;
         }
-        dialog->unk1c = index;
+        dialog->index = index;
         if (index < dialog->unk24) {
             dialog->unk24 = index;
-            dialog->unk224 = dialog->unk24;
+            dialog->slider.top = dialog->unk24;
             func_ov020_0225ed9c((Ov020Dialog *)dialog);
         } else if (index >= dialog->unk24 + 6) {
             dialog->unk24 = index - 5;
-            dialog->unk224 = dialog->unk24;
+            dialog->slider.top = dialog->unk24;
             func_ov020_0225ed9c((Ov020Dialog *)dialog);
         }
         if (func_ov020_021b9e9c() <= 1) {
             return;
         }
-        if (func_ov020_022624c0(dialog, dialog->unk1c) > 0) {
-            dialog->unk1a8 = 0;
-            dialog->unk1c0 = 0;
-            dialog->unk1c8 = 1;
-            dialog->unk1e0 = 0;
+        if (func_ov020_022624c0(dialog, dialog->index) > 0) {
+            dialog->buttons[1].active = 0;
+            dialog->buttons[1].pressTicks = 0;
+            dialog->buttons[2].active = 1;
+            dialog->buttons[2].pressTicks = 0;
         } else {
-            dialog->unk1a8 = 1;
-            dialog->unk1c0 = 0;
-            dialog->unk1c8 = 0;
-            dialog->unk1e0 = 0;
+            dialog->buttons[1].active = 1;
+            dialog->buttons[1].pressTicks = 0;
+            dialog->buttons[2].active = 0;
+            dialog->buttons[2].pressTicks = 0;
         }
         return;
     case 9:

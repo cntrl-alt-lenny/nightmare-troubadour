@@ -1,53 +1,18 @@
+#include "game/sprite_cell.h"
+#include "game/scene2d.h"
+#include "game/ov020_position.h"
+#include "game/ov020_dialog.h"
+#include "nnsys/g2d.h"
 #include "game/ov020_oam.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_turn_view.h"
 #include "game/shared_scene.h"
 
-typedef struct {
-    u32 attr;
-    u16 tile;
-} Sprite;
-
-typedef struct {
-    int x;
-    int y;
-} Ov020Point;
-
-typedef struct {
-    int active;
-    int highlight;
-    int unk8;
-    int x;
-    int y;
-    int unk14;
-    int pressTicks;
-    int unk1c;
-} Ov020DialogButton;
-
-typedef struct {
-    int unk0;
-    int mode;
-    char pad8[8];
-    int selection;
-    int invalid;
-    int unk18;
-    int index;
-    char pad20[8];
-    int row;
-    int height;
-    int fade;
-    char pad34[8];
-    int total;
-    char pad40[0x10];
-    int cursor;
-    char pad54[0x10];
-    u16 cursorPalette[16];
-    char pad84[0x104];
-    Ov020DialogButton buttons[3];
-} Ov020Dialog;
+#ifndef DB_OBJ_PALETTE
+#define DB_OBJ_PALETTE(n) ((u16 *)(0x05000600 + (n) * PALETTE_SIZE))
+#endif
 
 extern int func_ov020_0225ed84(Ov020Dialog *dialog);
-extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
 extern unsigned int Touch_IsHeld(void);
 extern void func_ov020_022627e4(Ov020Point *out, Ov020DialogButton *button);
 extern void func_ov020_0225cc10(Ov020Point *out, Ov020Dialog *dialog, int index);
@@ -61,8 +26,8 @@ static inline int isPressed(Ov020DialogButton *button) {
 }
 
 static inline void setCursorSprite(Sprite *sprite, int x, int y, int tiles) {
-    sprite->attr = ((x & 0x1ff) << 16) | ((y & 0xff) | 0x80000000);
-    sprite->tile = tiles / 128 | 0x8000;
+    sprite->attr01 = ((x & 0x1ff) << 16) | ((y & 0xff) | 0x80000000);
+    sprite->attr2 = tiles / 128 | 0x8000;
 }
 
 void func_ov020_0225c7b4(Ov020Dialog *dialog) {
@@ -138,7 +103,7 @@ void func_ov020_0225c7b4(Ov020Dialog *dialog) {
                     int y = choice.y + func_ov020_0225ed84(dialog) - 16;
                     int x = choice.x - 16;
 
-                    sprite.attr = (sprite.attr & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
+                    sprite.attr01 = (sprite.attr01 & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
                 }
                 NNS_G2dEntryOamManagerOam(&gOv020_BoardOamManager, &sprite, 1);
             }
@@ -161,8 +126,8 @@ void func_ov020_0225c7b4(Ov020Dialog *dialog) {
                 int y = centre.y + func_ov020_0225ed84(dialog) - 16;
                 int x = centre.x - 24;
 
-                sprite.attr = ((x & 0x1ff) << 16) | ((y & 0xff) | 0xc0004000);
-                sprite.tile = 0x8f00 / 128 | 0x8000;
+                sprite.attr01 = ((x & 0x1ff) << 16) | ((y & 0xff) | 0xc0004000);
+                sprite.attr2 = 0x8f00 / 128 | 0x8000;
             }
             NNS_G2dEntryOamManagerOam(&gOv020_BoardOamManager, &sprite, 1);
         }
@@ -187,6 +152,6 @@ void func_ov020_0225c7b4(Ov020Dialog *dialog) {
             blue = ((blue - 0x1f) * level >> 8) + 0x1f;
             palette[i] = red | (green << 5) | (blue << 10);
         }
-        MIi_CpuCopyFast(palette, (void *)0x5000700, sizeof(palette));
+        MIi_CpuCopyFast(palette, DB_OBJ_PALETTE(8), sizeof(palette));
     }
 }

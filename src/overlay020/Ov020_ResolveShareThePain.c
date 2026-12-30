@@ -3,7 +3,7 @@
 #include "game/ov020_request.h"
 
 /* Has the opponent choose a Tribute, if they have one. */
-int Ov020_ResolveShareThePain(Ov020Effect *effect) {
+int Ov020_ResolveShareThePain(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }

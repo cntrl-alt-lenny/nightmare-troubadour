@@ -1,3 +1,6 @@
+#include "game/ov020_ai_filter.h"
+#include "game/ov020_field_selection.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_types.h"
@@ -6,15 +9,11 @@
 extern int Ov020_CountFaceUpCardsOf(int player, int id);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern int Ov020_AskYesNo(int text);
-extern void Ov020_ShowPrompt(int player, int text);
 extern int func_ov020_021e9528(int player, int slot, int index);
-extern void func_ov020_0224dcf4(int player, int id, int (*filter)(int player, int slot, int index));
-extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
 extern void func_ov020_021d4d9c(int player, Ov020CardWord *card, int a);
 extern int Ov020_SendSlotToGrave(Ov020Effect *effect, int player, int slot);
 
-int Ov020_StartManticoreOfDarkness(Ov020Effect *effect) {
+int Ov020_StartManticoreOfDarkness(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     char text[0x100];
 
     switch (gOv020_Chain.startState) {
@@ -27,7 +26,7 @@ int Ov020_StartManticoreOfDarkness(Ov020Effect *effect) {
             }
         } else {
             Ov020_FormatText(text, 0xfa, Card_GetName(effect->id));
-            Ov020_AskYesNo((int)text);
+            Ov020_AskYesNo(Ov020_TextMessage(text));
         }
         gOv020_Chain.startState++;
         return 0;

@@ -1,3 +1,4 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_shared.h"
@@ -7,7 +8,6 @@ extern int Ov020_CountFreeMonsterZones(int player);
 extern int func_ov020_021c346c(int player, int cardId, int exceptPosition);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern int Ov020_AskYesNo(int text);
 extern int func_ov020_0223f928(void);
 
 int func_ov020_0223eb64(void) {
@@ -23,7 +23,7 @@ int func_ov020_0223eb64(void) {
                     data_ov020_0228204c.dialogResult = 1;
                 } else {
                     Ov020_FormatText(text, 0x72, Card_GetName(data_ov020_0227f840.card));
-                    Ov020_AskYesNo((int)text);
+                    Ov020_AskYesNo(Ov020_TextMessage(text));
                 }
             } else {
                 data_ov020_0228204c.dialogResult = 1;

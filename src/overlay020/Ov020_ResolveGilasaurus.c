@@ -1,3 +1,4 @@
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_request_values.h"
@@ -8,9 +9,8 @@ extern int Ov020_CanSpecialSummon(int player);
 extern void Ov020_RequestCardPrompt(int player, int effectId);
 extern void Ov020_RequestGraveCardChoice(int player, int effectId, int value);
 extern int Ov020_FindInGrave(int player, int idx);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int faceUp, u32 sourceAndFlags);
 
-int Ov020_ResolveGilasaurus(Ov020Effect *effect) {
+int Ov020_ResolveGilasaurus(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int side;
     Ov020CardWord *card;
 

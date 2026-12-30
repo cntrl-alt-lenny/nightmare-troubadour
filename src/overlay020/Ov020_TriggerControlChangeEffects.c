@@ -1,8 +1,8 @@
+#include "game/ov020_events.h"
 #include "game/ov020_duel.h"
 
 extern void Ov020_QueueIncrementOrResetSlotCounter(int player, int slot, int value);
 extern void Ov020_QueueSetSlotCounter(int player, int slot, int value);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 
 void Ov020_TriggerControlChangeEffects(int from, int to) {
     int player = from & 0xff;

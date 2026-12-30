@@ -1,3 +1,6 @@
+#include "game/ov020_field_selection.h"
+#include "game/ov020_ai_filter.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_turn_view.h"
@@ -9,11 +12,9 @@ extern u32 Card_GetAttribute(int id);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
 extern void Ov020_FormatDialogNumber(char *destination, const char *format, int value);
-extern void Ov020_ShowPrompt(int player, const char *text);
 extern void Ov020_OpenCardList(int player, int mode, int card, int filter);
 extern Ov020CardWord *Ov020_GetListCardByOrder(int index);
 extern void func_ov020_021d4874(int player, Ov020CardWord *card, int opposing);
-extern void func_ov020_0224dcf4(int player, int id, int (*filter)(int player, int slot, int index));
 extern void func_ov020_0222c570(int (*filter)(int player, int slot, int index));
 extern int Ov020_IsTargetPicked(void);
 extern int Ov020_RemoveOwnSlotFromPlay(int player, int slot, int flags);
@@ -60,7 +61,7 @@ int func_ov020_0223ecd0(void) {
             data_ov020_0227f840.phase++;
         }
         if (gOv020_PlayerTypes[data_ov020_0227f840.player] != 1) {
-            Ov020_ShowPrompt(data_ov020_0227f840.player, message);
+            Ov020_ShowPrompt(data_ov020_0227f840.player, Ov020_TextMessage(message));
         }
         return 0;
     case 1:

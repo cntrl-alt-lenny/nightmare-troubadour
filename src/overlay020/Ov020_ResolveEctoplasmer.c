@@ -1,13 +1,13 @@
+#include "game/ov020_request.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-extern void Ov020_RequestChooseEffectTarget(int player, u16 id, int effectPlayer);
 extern int Ov020_TributeOwnSlot(int player, int slot);
 extern int func_ov020_021be900(int arg0, int arg1);
 extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
 
-int Ov020_ResolveEctoplasmer(Ov020Effect *effect) {
+int Ov020_ResolveEctoplasmer(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player;
     int slot;
 

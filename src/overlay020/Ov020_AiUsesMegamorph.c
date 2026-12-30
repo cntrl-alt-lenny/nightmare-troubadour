@@ -4,7 +4,7 @@
 #include "game/ov020_slot_effects.h"
 #include "game/ov020_slot_stats.h"
 
-int Ov020_AiUsesMegamorph(Ov020Effect *effect) {
+int Ov020_AiUsesMegamorph(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int targetSlot;
     unsigned int player = effect->player;
 

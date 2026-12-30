@@ -1,10 +1,7 @@
+#include "game/scene2d.h"
 #include "game/ov020_dialog.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct SoundEntry SoundEntry;
-
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 
 void func_ov020_0226282c(Ov020DialogButton *button) {
     if (button->label >= 15) {

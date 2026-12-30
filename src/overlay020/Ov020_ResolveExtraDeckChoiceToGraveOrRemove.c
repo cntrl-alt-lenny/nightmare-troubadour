@@ -1,11 +1,10 @@
+#include "game/ov020_piles.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_player_fields.h"
 
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_021dbd6c(int player, u16 card, int arg2, int arg3);
-
-int Ov020_ResolveExtraDeckChoiceToGraveOrRemove(Ov020Effect *effect) {
+int Ov020_ResolveExtraDeckChoiceToGraveOrRemove(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }

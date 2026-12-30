@@ -1,7 +1,7 @@
 #include "game/ov020_slot_effects.h"
 #include "game/ov020_effects.h"
 
-int Ov020_ResolveApplyToFittingSlotsAndPlayer(Ov020Effect *effect) {
+int Ov020_ResolveApplyToFittingSlotsAndPlayer(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i, j;
 
     for (i = 0; i < 2; i++) {

@@ -1,69 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 6;
-    u16 category : 2;
-    u16 unk2_14 : 2;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u16 unkC;
-    u16 unkE;
-    u16 unk10;
-    u16 unk12;
-    union {
-        u8 byte;
-        u16 half;
-        struct {
-            u32 unk0 : 17;
-            u32 unk0_17 : 1;
-            u32 unk0_18 : 14;
-        } bits;
-    } unk14;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u16 unk10;
-    u16 unk12;
-    u32 unk14;
-} Unk_021ca8b8;
-
-typedef struct {
-    u16 unk0;
-    u16 unk2 : 4;
-    u16 unk2_4 : 12;
-    u16 unk4;
-    u16 unk6;
-} Ov020Node;
-
-typedef struct {
-    int unk0;
-    u8 pad4[0x7c8];
-} Unk_Player;
-
-typedef struct {
-    int player;
-    int other;
-    int direct;
-    u8 padC[0x1c - 0xc];
-    int slot;
-} Ov020Battle;
-
-extern Unk_Player gOv020_HandCounts[];
-extern Unk_Player gOv020_Duel_GraveCount[];
-extern Unk_Player gOv020_RemovedCounts[];
-extern Ov020Battle gOv020_Battle;
-extern Ov020Node data_ov020_022821f4[];
+#include "game/ov020_duel.h"
+#include "game/ov020_player_fields.h"
+#include "game/ov020_battle.h"
 
 extern int Ov020_CountMonsters(int player);
 extern int Card_IsToken(int id);
@@ -71,7 +8,6 @@ extern int Card_IsMonster(int id);
 extern int Card_GetAttack(int id);
 extern int Ov020_CountSpellsAndTraps(int player);
 extern int Ov020_GetEquippedSlot(int player, int slot);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int Ov020_CountFieldCardsIncludingBattle(int player);
 extern int Ov020_GetSlotAttack(int player, int slot);
 extern int Ov020_GetCopyCardId(int copy);
@@ -79,7 +15,7 @@ extern int Ov020_CountFaceUpMonstersOfAttribute(int player, int attribute);
 
 void Ov020_ComputeEffectLifePointChanges(Ov020Effect *effect, int *changes) {
     int player = effect->player;
-    int target = effect->unk8 & 1;
+    int target = effect->targets[0] & 1;
 
     changes[0] = changes[1] = 0;
     switch (effect->id) {
@@ -127,7 +63,7 @@ void Ov020_ComputeEffectLifePointChanges(Ov020Effect *effect, int *changes) {
         changes[player] = (Ov020_CountMonsters(0) + Ov020_CountMonsters(1)) * 300;
         return;
     case 0x14e6:
-        changes[player] = effect->unk8 * 1000;
+        changes[player] = effect->targets[0] * 1000;
         return;
     case 0x1757:
         changes[player] = Ov020_CountMonsters(player) * 400;
@@ -142,7 +78,7 @@ void Ov020_ComputeEffectLifePointChanges(Ov020Effect *effect, int *changes) {
         changes[1 - player] = 1000;
         return;
     case 0x15e7:
-        switch (effect->unkC) {
+        switch (effect->targets[2]) {
         case 1:
             changes[player] = 1200;
             break;
@@ -152,23 +88,23 @@ void Ov020_ComputeEffectLifePointChanges(Ov020Effect *effect, int *changes) {
         }
         return;
     case 0x16a0:
-        if (!Card_IsToken(effect->unkA) && Card_IsMonster(effect->unkA)) {
-            changes[player] = Card_GetAttack(effect->unkA);
+        if (!Card_IsToken(effect->targets[1]) && Card_IsMonster(effect->targets[1])) {
+            changes[player] = Card_GetAttack(effect->targets[1]);
         }
         return;
     case 0x175a:
-        changes[player] = effect->unkC;
+        changes[player] = effect->targets[2];
         return;
     case 0x14ed:
     case 0x1506:
-        changes[player] = effect->unk14.half;
+        changes[player] = effect->stats[0];
         return;
     case 0x14f3:
     case 0x1793:
         changes[player] = 2000;
         return;
     case 0xfff:
-        changes[1 - player] = -effect->unk8;
+        changes[1 - player] = -effect->targets[0];
         return;
     case 0x1101:
         changes[1 - player] = -1000;
@@ -248,13 +184,13 @@ void Ov020_ComputeEffectLifePointChanges(Ov020Effect *effect, int *changes) {
         changes[1 - player] = Ov020_CountMonsters(1 - player) * -500;
         return;
     case 0x1307:
-        changes[target] = gOv020_HandCounts[target & 1].unk0 * -200;
+        changes[target] = gOv020_HandCounts[target & 1].value * -200;
         return;
     case 0x161d:
-        changes[1 - player] = gOv020_HandCounts[(1 - player) & 1].unk0 * -400;
+        changes[1 - player] = gOv020_HandCounts[(1 - player) & 1].value * -400;
         return;
     case 0x1421:
-        if (effect->id == Ov020_GetSlot(effect->player, effect->slot)->id && effect->unk8 != 0) {
+        if (effect->id == Ov020_GetSlot(effect->player, effect->slot)->card.id && effect->targets[0] != 0) {
             changes[1 - player] = -500;
         }
         return;
@@ -268,19 +204,19 @@ void Ov020_ComputeEffectLifePointChanges(Ov020Effect *effect, int *changes) {
         changes[player] = -1000;
         return;
     case 0x159b:
-        changes[1 - player] = effect->unk8 * -300;
+        changes[1 - player] = effect->targets[0] * -300;
         return;
     case 0x15ee:
-        changes[1 - player] = effect->unkA * -1000;
+        changes[1 - player] = effect->targets[1] * -1000;
         return;
     case 0x15f4:
-        changes[1 - player] = (gOv020_HandCounts[(1 - player) & 1].unk0 + Ov020_CountFieldCardsIncludingBattle(1 - player)) * -200;
+        changes[1 - player] = (gOv020_HandCounts[(1 - player) & 1].value + Ov020_CountFieldCardsIncludingBattle(1 - player)) * -200;
         return;
     case 0x129a:
         changes[1 - player] = -Ov020_GetSlotAttack(gOv020_Battle.player, gOv020_Battle.slot);
         return;
     case 0x1641:
-        changes[1 - player] = -Card_GetAttack(Ov020_GetCopyCardId(effect->unk14.byte));
+        changes[1 - player] = -Card_GetAttack(Ov020_GetCopyCardId(effect->eventCopy));
         return;
     case 0x16c5:
         changes[1 - player] = -1500;
@@ -298,10 +234,10 @@ void Ov020_ComputeEffectLifePointChanges(Ov020Effect *effect, int *changes) {
         changes[1 - player] = -2000;
         return;
     case 0x1804:
-        changes[target] = -gOv020_Duel_GraveCount[target & 1].unk0 * 100;
+        changes[target] = -gOv020_Duel_GraveCount[target & 1].value * 100;
         return;
     case 0x188b:
-        changes[target] = -gOv020_RemovedCounts[target & 1].unk0 * 300;
+        changes[target] = -gOv020_RemovedCounts[target & 1].value * 300;
         return;
     case 0x1761:
         changes[1 - player] = -500;
@@ -317,17 +253,17 @@ void Ov020_ComputeEffectLifePointChanges(Ov020Effect *effect, int *changes) {
         changes[gOv020_Battle.player] = -1000;
         return;
     case 0x18d7:
-        changes[effect->unk14.bits.unk0_17] = -1000;
+        changes[effect->departure.sourcePlayer] = -1000;
         return;
     case 0x1802: {
-        int index = Ov020_GetSlot(effect->player, effect->slot)->unk12;
+        int index = Ov020_GetSlot(effect->player, effect->slot)->chain;
 
         while (index != 0) {
             Ov020Node *node = &data_ov020_022821f4[index];
 
-            index = node->unk6;
-            if (node->unk2 == 1 && node->unk0 == effect->id) {
-                u32 value = node->unk4;
+            index = node->next;
+            if (node->kind == 1 && node->effectId == effect->id) {
+                u32 value = node->value;
 
                 changes[value & 1] -= (value >> 1) * 500;
             }
@@ -335,7 +271,7 @@ void Ov020_ComputeEffectLifePointChanges(Ov020Effect *effect, int *changes) {
         return;
     }
     case 0x18d1:
-        changes[1 - player] = -Card_GetAttack(Ov020_GetCopyCardId(effect->unk14.byte));
+        changes[1 - player] = -Card_GetAttack(Ov020_GetCopyCardId(effect->eventCopy));
         return;
     }
 }

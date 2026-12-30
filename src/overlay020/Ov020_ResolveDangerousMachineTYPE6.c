@@ -1,28 +1,17 @@
+#include "game/ov020_prompt.h"
+#include "game/ov020_chain.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 unk2_6 : 10;
-} Ov020EffectView;
-
-typedef int (*Ov020SlotTest)(Ov020EffectView *effect, int player, int slot);
-
 extern void Ov020_RequestDieRoll(int player, int effectId);
 extern void Ov020_RequestDiscard(s32 player, s32 count, s32 monstersOnly, s32 opposingEffect);
 extern int Ov020_QueueEffectDraw(int player, int count);
-extern int Ov020_CountSlotsWhere(Ov020EffectView *effect, Ov020SlotTest test);
 extern int Ov020_DestroySlot(Ov020Effect *effect, int player, int slot);
-extern int Ov020_FitsSlotDestroyOpposingMonsters(Ov020EffectView *effect, int player, int slot);
-extern void func_ov020_0224e1c8(int player, int id, Ov020SlotTest test);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0222c53c(Ov020SlotTest filter);
+extern int Ov020_FitsSlotDestroyOpposingMonsters(Ov020Effect *effect, int player, int slot);
 
-int Ov020_ResolveDangerousMachineTYPE6(Ov020EffectView *effect) {
+int Ov020_ResolveDangerousMachineTYPE6(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         Ov020_RequestDieRoll(effect->player, effect->slot);
@@ -44,7 +33,7 @@ int Ov020_ResolveDangerousMachineTYPE6(Ov020EffectView *effect) {
         case 5:
             return Ov020_CountSlotsWhere(effect, Ov020_FitsSlotDestroyOpposingMonsters) ? 0x7e : 0;
         case 6:
-            Ov020_DestroySlot((Ov020Effect *)effect, effect->player, effect->slot);
+            Ov020_DestroySlot(effect, effect->player, effect->slot);
             return 0;
         default:
             return 0;
@@ -61,7 +50,7 @@ int Ov020_ResolveDangerousMachineTYPE6(Ov020EffectView *effect) {
         if (Ov020_IsTargetPicked() == 0) {
             return 0x7e;
         }
-        Ov020_DestroySlot((Ov020Effect *)effect, data_ov020_0228204c.selectedPlayer, data_ov020_0228204c.selectedArea + data_ov020_0228204c.selectedIndex);
+        Ov020_DestroySlot(effect, data_ov020_0228204c.selectedPlayer, data_ov020_0228204c.selectedArea + data_ov020_0228204c.selectedIndex);
         return 0;
     default:
         return 0;

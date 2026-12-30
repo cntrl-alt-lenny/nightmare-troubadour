@@ -1,3 +1,5 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
@@ -6,9 +8,6 @@ typedef int (*Ov020SlotTest)(Ov020Effect *effect, int player, int slot);
 
 extern int Ov020_ResolveNegateAndDestroyEffect(Ov020Effect *effect, Ov020Effect *previous);
 extern int Ov020_CountSlotsWhere(Ov020Effect *effect, Ov020SlotTest test);
-extern int Ov020_AskYesNo(int text);
-extern void func_ov020_0224e1c8(int player, int id, Ov020SlotTest test);
-extern void func_ov020_0222c508(Ov020SlotTest test);
 extern void Ov020_BeginEventGroup(void);
 extern int Ov020_DestroySlot(Ov020Effect *effect, int player, int slot);
 extern int Ov020_GetSlotAttack(int player, int slot);

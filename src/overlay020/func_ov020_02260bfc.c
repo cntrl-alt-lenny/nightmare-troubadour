@@ -1,25 +1,16 @@
+#include "game/ov020_dialog.h"
+#include "nitro/g2.h"
 #include "game/background_load.h"
 #include "game/memory_clear.h"
 
-typedef unsigned int u32;
-typedef unsigned short u16;
-
-typedef struct {
-    char pad0[8];
-    u32 unk8;
-    char padC[0x1c];
-    int unk28;
-} Ov020Dialog;
-
 extern void *func_02006d98(const char *name, int align);
 extern void func_02006d70(void *arg0);
-extern void *G2S_GetBG2ScrPtr(void);
 extern const char data_ov020_0227e9b4[];
 extern const char data_ov020_0227eb64[];
 
 void func_ov020_02260bfc(Ov020Dialog *self) {
     GraphicsLoadRequest load;
-    int row = self->unk28;
+    int row = self->row;
     int tile = row * 26 + 1;
     u16 *map;
     int i;

@@ -1,10 +1,11 @@
+#include "game/ov020_effect.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_turn_view.h"
 
 extern void func_ov020_0222d474(int activate, int reply, void *previous);
 extern void Ov020_PayChainEnergyCost(int player);
-extern void func_ov020_021dffbc(u32 effect, u16 copy, void *previous);
-extern void func_ov020_021e0254(u32 effect, u16 copy);
+extern void func_ov020_021dffbc(u32 trigger, int copy, Ov020Effect *previous);
+extern void func_ov020_021e0254(u32 trigger, int copy);
 
 void Ov020_ActivateSelectedHandMonster(void *previous) {
     if (data_ov020_0228204c.selectedId == 0xfee) {
@@ -16,11 +17,11 @@ void Ov020_ActivateSelectedHandMonster(void *previous) {
     if (previous != 0) {
         func_ov020_021dffbc((((u32)data_ov020_0228204c.selectedPlayer << 31) & 0x80000000) | 0x4e0000 |
                         (data_ov020_0228204c.selectedId & 0xffff),
-                data_ov020_0228204c.selectedCopy, previous);
+                (u16)data_ov020_0228204c.selectedCopy, previous);
     } else {
         func_ov020_021e0254((((u32)data_ov020_0228204c.selectedPlayer << 31) & 0x80000000) | 0x4e0000 |
                         (data_ov020_0228204c.selectedId & 0xffff),
-                data_ov020_0228204c.selectedCopy);
+                (u16)data_ov020_0228204c.selectedCopy);
     }
     data_ov020_0228204c.selectionDone = 0;
 }

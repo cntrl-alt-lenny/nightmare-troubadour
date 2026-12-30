@@ -1,6 +1,5 @@
+#include "game/ov020_queue.h"
 #include "game/ov020_duel.h"
-
-extern void Ov020_QueueUpdateEffectNode(int player, int slot, int index, int kind, u16 value);
 
 void func_ov020_021d6304(int player, int slot) {
     int current = Ov020_GetSlot(player, slot)->chain;

@@ -1,59 +1,10 @@
-typedef signed char s8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
-
-typedef struct Ov020BoardCard {
-    s8 active;
-    s8 extraRotation;
-    s8 angle;
-    s8 flip;
-    short moveTicks;
-    short x, y;
-    Ov020BoardLocation location;
-    int cardId;
-    int flashTicks;
-} Ov020BoardCard;
-
-typedef struct Ov020HandView {
-    Ov020BoardCard cards[8];
-    int player;
-    int count;
-    int first;
-    int arrowHold;
-    int previousHold;
-    int shuffleTicks;
-    int highlightedArrow;
-    u32 revealed[4];
-} Ov020HandView;
-
-typedef struct Ov020PileView {
-    Ov020BoardCard top, second;
-    Ov020BoardLocation location;
-    short count;
-} Ov020PileView;
-
-typedef struct Ov020BoardEntries {
-    Ov020BoardCard field[2][11];
-    Ov020BoardCard extra[2][5];
-    Ov020PileView piles[2][4];
-    Ov020HandView hands[2];
-} Ov020BoardEntries;
+#include "game/scene2d.h"
+#include "game/ov020_board.h"
 
 struct Ov020BoardMarkers;
-typedef struct SoundEntry SoundEntry;
 
-extern Ov020BoardCard *Ov020_FetchBoardCardEntry(Ov020BoardEntries *board, int player, int area, int index);
 extern int Card_IsToken(int id);
 extern void func_ov020_0225a440(Ov020PileView *pile, Ov020BoardCard *src, int onTop);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 extern void func_ov020_02259f0c(Ov020HandView *hand, Ov020BoardCard *src);
 extern void Ov020_RemoveCardFromPileView(Ov020PileView *pile);
 extern void func_ov020_02259e78(Ov020HandView *hand, int index);

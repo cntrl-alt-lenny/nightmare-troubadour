@@ -1,19 +1,10 @@
-typedef struct Point {
-    int x;
-    int y;
-} Point;
-
-typedef struct Dialog {
-    int unk0;
-    int mode;
-    char pad8[0x20];
-    int row;
-} Dialog;
+#include "game/ov020_position.h"
+#include "game/ov020_dialog.h"
 
 extern int func_ov020_021b9e2c(void);
 
-void func_ov020_0225cc10(Point *out, Dialog *dialog, int index) {
-    Point point;
+void func_ov020_0225cc10(Ov020Point *out, Ov020Dialog *dialog, int index) {
+    Ov020Point point;
 
     switch (dialog->mode) {
     case 5:

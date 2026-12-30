@@ -1,10 +1,11 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_chain.h"
 #include "game/ov020_costs.h"
 #include "game/ov020_leave_field.h"
 #include "game/ov020_piles.h"
 
-int Ov020_ResolveChaosEmperorDragonEnvoyOfTheEnd(Ov020Effect *self) {
+int Ov020_ResolveChaosEmperorDragonEnvoyOfTheEnd(Ov020Effect *self, Ov020Effect *unusedPrevious) {
  int player, i;
  switch (EFFECTS.resolveResult) {
  case 0x80:
@@ -18,13 +19,13 @@ int Ov020_ResolveChaosEmperorDragonEnvoyOfTheEnd(Ov020Effect *self) {
   return 0x7f;
  case 0x7f:
   player=self->player;
-  if(gOv020_Duel.players[player & 1].handCount==0) return 0x7e;
+  if(gOv020_HandCounts[player & 1].value==0) return 0x7e;
   func_ov020_021d4d9c(player,gOv020_Duel.players[player & 1].hand,0);
   EFFECTS.targetIndex++;
   return 0x7f;
  case 0x7e:
   player=1-self->player;
-  if(gOv020_Duel.players[player & 1].handCount==0) return 0x7d;
+  if(gOv020_HandCounts[player & 1].value==0) return 0x7d;
   func_ov020_021d4d9c(player,gOv020_Duel.players[player & 1].hand,0);
   EFFECTS.targetIndex++;
   return 0x7e;

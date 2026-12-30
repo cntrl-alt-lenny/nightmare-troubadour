@@ -4,7 +4,7 @@
 #include "game/ov020_summon.h"
 
 /* Try each fitting monster, starting with the turn player. Immunity can block the move. */
-int Ov020_ResolveEarthquake(Ov020Effect *effect) {
+int Ov020_ResolveEarthquake(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player;
     int slot;
     int i;

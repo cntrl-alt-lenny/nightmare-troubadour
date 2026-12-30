@@ -1,7 +1,7 @@
 #include "game/ov020_effect.h"
 #include "game/ov020_turn_view.h"
 
-int Ov020_CanActivateDuringEnemyTurnThroughBattle(Ov020Effect *effect) {
+int Ov020_CanActivateDuringEnemyTurnThroughBattle(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (data_ov020_0228204c.turnPlayer != 1 - effect->player) {
         return 0;
     }

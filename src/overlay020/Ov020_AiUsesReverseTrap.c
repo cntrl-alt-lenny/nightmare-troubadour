@@ -1,7 +1,7 @@
 #include "game/ov020_ai.h"
 #include "game/ov020_prediction.h"
 
-int Ov020_AiUsesReverseTrap(Ov020Effect *effect) {
+int Ov020_AiUsesReverseTrap(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int score;
     int useCard;
 

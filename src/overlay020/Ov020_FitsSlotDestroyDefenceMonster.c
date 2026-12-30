@@ -3,7 +3,7 @@
 
 extern int func_ov020_021c0274(int player, int slot);
 
-int Ov020_FitsSlotDestroyDefenceMonster(Ov020Effect *effect, int player, int slot) {
+int Ov020_FitsSlotDestroyDefenceMonster(Ov020Effect *unusedEffect, int player, int slot) {
     if (slot > 4) {
         return 0;
     }

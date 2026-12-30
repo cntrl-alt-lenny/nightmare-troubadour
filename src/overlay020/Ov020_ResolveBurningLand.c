@@ -5,7 +5,7 @@
 
 /* Requests destruction of both Field Spells, unless negated or the source is no longer the same
  * copy. */
-int Ov020_ResolveBurningLand(Ov020Effect *effect) {
+int Ov020_ResolveBurningLand(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }

@@ -1,3 +1,4 @@
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_player_types.h"
@@ -8,9 +9,8 @@ extern unsigned int Ov020_Random(unsigned int upperBound);
 extern int Ov020_AskForCoinChoice(int text);
 extern void Ov020_RequestCoinToss(int player, int slot, int count, int prediction);
 extern int Ov020_QueueEffectDraw(int player, int count);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
-int Ov020_ResolveGamble(Ov020Effect *effect) {
+int Ov020_ResolveGamble(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }

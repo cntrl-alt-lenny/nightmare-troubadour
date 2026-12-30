@@ -3,7 +3,7 @@
 
 extern int Ov020_CountActiveCards(int id);
 
-int Ov020_CanActivateJowgenTheSpiritualist(Ov020Effect *effect) {
+int Ov020_CanActivateJowgenTheSpiritualist(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (gOv020_HandCounts[effect->player & 1].value == 0) {
         return 0;
     }

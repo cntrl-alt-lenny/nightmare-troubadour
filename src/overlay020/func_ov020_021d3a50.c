@@ -1,9 +1,9 @@
+#include "game/ov020_slot_stats.h"
 #include "game/ov020_turn_view.h"
 
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int func_ov020_021c2d98(int cardId);
 extern int Card_HasSameName(int first, int second);
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 extern int Ov020_DestroySlotBySourceId(int player, int slot, int opposing, int sourceCardId);
 
 void func_ov020_021d3a50(int cardId) {

@@ -4,7 +4,7 @@
 
 extern int func_ov020_021d4a08(Ov020Effect *effect, int player, Ov020CardWord *card);
 
-int Ov020_ResolveRecoverRemovedTargets(Ov020Effect *effect) {
+int Ov020_ResolveRecoverRemovedTargets(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->choiceCount) {
         int index = Ov020_FindInRemoved(effect->player, effect->targets[effect->choiceCount - 1]);
 

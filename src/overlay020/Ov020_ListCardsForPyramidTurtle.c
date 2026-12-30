@@ -8,7 +8,7 @@ extern int func_ov020_021c9d80(int player, int cardId);
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForPyramidTurtle(int player, int card) {
+void Ov020_ListCardsForPyramidTurtle(int player, int card, int unusedFilter) {
     u32 i = 0;
     int id;
 

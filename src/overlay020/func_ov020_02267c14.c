@@ -12,7 +12,7 @@ typedef struct {
     int markFade;
 } Ov020BoardMarkers;
 
-extern void func_ov020_02267cf0(void *self, int player, int area, int index, int fusion);
+extern void func_ov020_02267cf0(Ov020BoardMarkers *self, int player, int area, int index, int fusion);
 
 void func_ov020_02267c14(Ov020BoardMarkers *self, int player, int area, int index, int fusion) {
     int i;

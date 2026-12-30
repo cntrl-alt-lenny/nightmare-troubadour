@@ -1,3 +1,4 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player.h"
 #include "game/ov020_request_values.h"
@@ -5,11 +6,10 @@
 extern void func_ov020_02238d44(int player, int low, int high);
 extern char *Card_GetAttributeName(int attribute);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern void Ov020_ShowPrompt(int player, int text);
 extern int func_ov020_021c6474(int player, int slot);
 extern int Ov020_DestroySlots(Ov020Effect *effect, int mask);
 
-int Ov020_ResolveEarthshaker(Ov020Effect *effect) {
+int Ov020_ResolveEarthshaker(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     char text[0x100];
     int shown, i, slot, side, attribute, mask;
     u16 reply;
@@ -31,7 +31,7 @@ int Ov020_ResolveEarthshaker(Ov020Effect *effect) {
             shown++;
         }
         Ov020_FormatText(text, 0x108, Card_GetAttributeName(shown));
-        Ov020_ShowPrompt(effect->player, (int)text);
+        Ov020_ShowPrompt(effect->player, Ov020_TextMessage(text));
         return 0x7d;
     case 0x7d:
         reply = data_ov020_02282a4c.replyValues[0];

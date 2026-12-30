@@ -8,7 +8,7 @@ extern int func_0202ab44(int card);
 extern int Card_IsSpecialSummonOnly(int card);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForMagiciansCircle(int player) {
+void Ov020_ListCardsForMagiciansCircle(int player, int unusedCard, int unusedFilter) {
     u32 i = 0;
 
     if (gOv020_Duel_DeckCount[player & 1].value > i) {

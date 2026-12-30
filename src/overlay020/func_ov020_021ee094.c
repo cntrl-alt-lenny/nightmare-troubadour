@@ -1,11 +1,5 @@
+#include "game/ov020_card_word.h"
 #include "game/ov020_effect.h"
-
-typedef struct {
-    u32 id : 13;
-    u32 unk0_13 : 8;
-    u32 used : 1;
-    u32 unk0_22 : 10;
-} Ov020CardWord;
 
 extern int Card_IsMonster(int id);
 extern int Card_IsEffectMonster(int id);
@@ -16,7 +10,6 @@ extern int Ov020_IsCardVisible(int player, int loc, int idx);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov020_GetBattlePositionAt(int player, int loc, int idx);
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
-extern Ov020CardWord *Ov020_GetCardWord(int player, int area, int index);
 extern int Ov020_IsCardNegatedByField(int player, int id);
 extern int func_ov020_021bec00(Ov020Effect *effect);
 

@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_choice_ids.h"
 #include "game/ov020_prompt.h"
 #include "game/ov020_list_actions.h"
@@ -16,13 +17,13 @@ int Ov020_StartOptionalSummonFromHand(Ov020Effect *effect, Ov020Effect *previous
         return -1;
     }
     i = 0;
-    if (i < DUEL.players[side & 1].handCount) {
+    if (i < gOv020_HandCounts[side & 1].value) {
         do {
             if (Ov020_CountListableCards(side, effect->id, i) != 0) {
                 return Ov020_StartOptionalActivation(effect, previous);
             }
             i++;
-        } while (i < DUEL.players[side & 1].handCount);
+        } while (i < gOv020_Duel.players[side & 1].handCount);
     }
     switch (EFFECTS.startState) {
     case 0:

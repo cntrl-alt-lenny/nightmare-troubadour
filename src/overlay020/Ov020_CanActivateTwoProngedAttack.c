@@ -2,7 +2,7 @@
 
 #include "game/ov020_effect.h"
 
-int Ov020_CanActivateTwoProngedAttack(Ov020Effect *self) {
+int Ov020_CanActivateTwoProngedAttack(Ov020Effect *self, Ov020Effect *unusedContext) {
     int n = Ov020_CountFittingSlotsOf(self, self->player);
     if (n < 2) return 0;
     {

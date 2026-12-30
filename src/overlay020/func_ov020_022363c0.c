@@ -1,11 +1,13 @@
+#include "game/ov020_field_selection.h"
+#include "game/ov020_prompt.h"
+#include "game/ov020_card_tables.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-extern int (*data_ov020_0227c6c8[])(int player);
-extern int (*data_ov020_0227c6c4[])(int player);
+extern CardPlayerAction *data_ov020_0227c6c8[];
+extern CardPlayerAction *data_ov020_0227c6c4[];
 extern int Ov020_SlotHasCurrentTurnEffect(int player, int slot, int effectId);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void func_ov020_02220e5c(int event, u32 details);
 extern void func_ov020_021ddc08(int player, u16 a, int b);
@@ -19,8 +21,6 @@ extern int Ov020_AiCompareBoards(int player);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
 extern void Ov020_FormatDialogNumber(char *destination, const char *format, int value);
-extern int Ov020_AskYesNo(const char *text);
-extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
 extern int Ov020_IsTargetPicked(void);
 extern int Ov020_TributeOwnSlot(int player, int slot);
 extern void func_ov020_0222b264(int player, int slot, int skip);
@@ -184,7 +184,7 @@ int func_ov020_022363c0(void) {
 
             Ov020_FormatText(format, 0xe8, Card_GetName(id));
             Ov020_FormatDialogNumber(text, format, func_ov020_02237290(id));
-            Ov020_AskYesNo(text);
+            Ov020_AskYesNo(Ov020_TextMessage(text));
         }
         data_ov020_0228204c.stepState++;
         return 0;
@@ -208,7 +208,7 @@ int func_ov020_022363c0(void) {
             return 0;
         }
         Ov020_FormatText(text, 0xe9, Card_GetName(Ov020_GetSlot(player, data_ov020_0228204c.scanIndex)->card.id));
-        Ov020_AskYesNo(text);
+        Ov020_AskYesNo(Ov020_TextMessage(text));
         data_ov020_0228204c.stepState++;
         return 0;
     }
@@ -262,7 +262,8 @@ int func_ov020_022363c0(void) {
                     if (skip == 0 && ((Ov020_GetSlot(player, i)->flags >> 5) & 1) == 0 &&
                         func_ov020_021bdaa4(player, i) + 1 == 2) {
                         int copy = Ov020_GetSlotEffectValue(player, i, 0x159c);
-                        int owner = ((Ov020Slot *)Ov020_GetCardWordByCopy(copy))->card.player;
+                        Ov020CardWord *word = Ov020_GetCardWordByCopy(copy);
+                        int owner = word->player;
 
                         func_ov020_021ddc08(player, 0x159c, i);
                         Ov020_DestroySlotBySourceId(player, i, 0, 0);

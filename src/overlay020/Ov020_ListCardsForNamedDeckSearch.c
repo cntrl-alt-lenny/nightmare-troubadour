@@ -4,7 +4,7 @@
 extern int Card_HasSameName(int first, int second);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForNamedDeckSearch(int player, int effectId) {
+void Ov020_ListCardsForNamedDeckSearch(int player, int effectId, int unusedFilter) {
     u32 i;
     int name; /* stays unset for any other effect, as in the original */
     Ov020CardWord *card;

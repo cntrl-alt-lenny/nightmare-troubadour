@@ -1,3 +1,4 @@
+#include "game/ov020_turn_view.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_field.h"
 #include "game/ov020_effects.h"
@@ -17,11 +18,11 @@ int Ov020_ApplyCrushCardVirus(void) {
     int pass;
 
     for (pass = 0; pass < 2; pass++) {
-        player = DUEL.turnPlayer ^ pass;
+        player = data_ov020_0228204c.turnPlayer ^ pass;
         if (Ov020_SlotHasEffectKind(player, PLAYER_EFFECTS, CRUSH_CARD, 2)) {
             nodeIndex = Ov020_GetSlot(player, PLAYER_EFFECTS)->chain;
             while (nodeIndex != 0) {
-                effect = &DUEL.nodes[nodeIndex];
+                effect = &data_ov020_022821f4[nodeIndex];
                 nodeIndex = effect->next;
                 if (effect->kind == 2 && effect->effectId == CRUSH_CARD) {
                     handIndex = Ov020_FindInHand(player, effect->value);

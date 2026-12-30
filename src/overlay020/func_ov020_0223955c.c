@@ -1,3 +1,5 @@
+#include "game/ov020_slot_effects.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_request_values.h"
@@ -7,9 +9,7 @@ extern unsigned int Ov020_Random(unsigned int upperBound);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int func_ov020_021c45c8(int player, int cardId);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov020_AskYesNo(int text);
 extern void Ov020_QueueShowActiveCardEffects(int player, u16 cardId);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov020_AddToDuelRecord(int id, int amount);
 extern int Ov020_GetDuelRecord(int id);
 extern void Ov020_UpdateDuelRecordMax(int id, int value);

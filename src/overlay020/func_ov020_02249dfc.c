@@ -1,18 +1,6 @@
+#include "game/ov020_prediction.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_duel.h"
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
-    int unk24;
-} AttackPrediction;
 
 #define EFFECT_ACTIVE(p, s) \
     (~((Ov020_GetSlot(p, s)->flags >> 1) & 1) & \
@@ -25,7 +13,7 @@ extern int func_ov020_021c45c8(int player, int cardId);
 extern int Ov020_GetSlotAttack(int player, int slot);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 
-void func_ov020_02249dfc(int player, int source, int target, AttackPrediction *out) {
+void func_ov020_02249dfc(int player, int source, int target, Ov020AttackPrediction *out) {
     Ov020Battle saved;
     int force;
     int i;

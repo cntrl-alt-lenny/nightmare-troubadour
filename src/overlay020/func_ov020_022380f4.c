@@ -1,7 +1,7 @@
+#include "game/ov020_slot_stats.h"
 #include "game/ov020_player.h"
 #include "game/ov020_turn_view.h"
 
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 extern int Ov020_CountRemovedMonstersExceptValue80(int player);
 extern void func_ov020_021ddc08(int player, u16 a, int b);
 extern void Ov020_QueueLoseLifePointsByEffect(int player, int amount, int byOpponent, u16 cardId);

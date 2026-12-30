@@ -1,3 +1,4 @@
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_card_word.h"
 
 typedef struct {
@@ -23,7 +24,6 @@ extern int Ov020_CountActiveCards(int id);
 extern void func_ov020_0222a978(int player, int amount);
 extern void func_ov020_0222a444(int player);
 extern u32 Card_GetType(int id);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void func_ov020_02220e5c(int event, u32 details);
 
 void func_ov020_021d52a4(int player, int handIndex, Ov020CardWord *record, int opposing) {

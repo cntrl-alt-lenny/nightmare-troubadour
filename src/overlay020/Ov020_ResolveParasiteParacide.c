@@ -1,3 +1,4 @@
+#include "game/ov020_card_search.h"
 #include "game/ov020_slot_stats.h"
 #include "game/ov020_slot_effects.h"
 #include "game/ov020_chain_state.h"
@@ -6,13 +7,12 @@
 
 extern int func_ov020_021d7714(Ov020Effect *effect, int player, int slot);
 extern void Ov020_QueueDeckShuffle(int player);
-extern int Ov020_FindInHand(int player, int copy);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
 extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
 extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
 
-int Ov020_ResolveParasiteParacide(Ov020Effect *effect) {
+int Ov020_ResolveParasiteParacide(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int handIndex;
     int freeSlot;
     Ov020CardWord *card;

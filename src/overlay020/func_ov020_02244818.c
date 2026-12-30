@@ -10,6 +10,7 @@ int func_ov020_02244818(int player, int cardId) {
     if (Ov020_CountInDeck(player, (u16)cardId)) {
         return 1;
     }
+    /* The lookup takes the low half of the card ID after promotion to a word. */
     if (Ov020_CountInHand(player, (u16)(u32)cardId)) {
         return 1;
     }

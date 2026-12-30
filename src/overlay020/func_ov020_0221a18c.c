@@ -1,13 +1,10 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-extern void Ov020_ShowPrompt(int player, int text);
-extern int Ov020_AskYesNo(int text);
-extern void func_ov020_0224e1c8(int player, int id, int (*fits)(Ov020Effect *effect, int player, int slot));
-extern void func_ov020_0222c53c(int (*filter)(Ov020Effect *effect, int player, int slot));
-
-int func_ov020_0221a18c(Ov020Effect *effect, int unused) {
+int func_ov020_0221a18c(Ov020Effect *effect, Ov020Effect *unused) {
     switch (gOv020_Chain.choiceState) {
     case 0:
         effect->choiceCount = effect->targetCount = 0;

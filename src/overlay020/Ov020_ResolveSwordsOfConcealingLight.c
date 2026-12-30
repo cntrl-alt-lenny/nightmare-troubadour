@@ -3,7 +3,7 @@
 
 extern void func_ov020_021d595c(int player, int slot, u16 id, int opposing);
 
-int Ov020_ResolveSwordsOfConcealingLight(Ov020Effect *effect) {
+int Ov020_ResolveSwordsOfConcealingLight(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
 
     for (i = 0; i < 2; i++) {

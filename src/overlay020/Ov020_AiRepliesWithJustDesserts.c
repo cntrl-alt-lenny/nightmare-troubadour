@@ -1,7 +1,7 @@
 #include "game/ov020_field.h"
 #include "game/ov020_field_counts.h"
 
-int Ov020_AiRepliesWithJustDesserts(Ov020Effect *effect) {
+int Ov020_AiRepliesWithJustDesserts(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int opponent = 1 - effect->player;
     int monsters = Ov020_CountMonsters(opponent);
     int lifePoints = DUEL.players[opponent & 1].lifePoints;

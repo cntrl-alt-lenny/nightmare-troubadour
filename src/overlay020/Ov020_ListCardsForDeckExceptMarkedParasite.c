@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_slot_effects.h"
@@ -9,7 +10,7 @@ void Ov020_ListCardsForDeckExceptMarkedParasite(int player, int unusedEffectId, 
     unsigned int i = 0;
     Ov020CardWord *p;
 
-    if (i < DUEL.players[player & 1].deckCount) {
+    if (i < gOv020_Duel_DeckCount[player & 1].value) {
         p = DUEL.players[player & 1].deck;
         do {
             if (Ov020_SlotHasEffectValue(player, PLAYER_EFFECTS, PARASITE_PARACIDE, p->index * 2 +
@@ -18,6 +19,6 @@ void Ov020_ListCardsForDeckExceptMarkedParasite(int player, int unusedEffectId, 
             }
             i++;
             p++;
-        } while (i < DUEL.players[player & 1].deckCount);
+        } while (i < gOv020_Duel.players[player & 1].deckCount);
     }
 }

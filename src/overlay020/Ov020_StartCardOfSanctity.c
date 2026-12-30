@@ -4,7 +4,7 @@
 extern int Ov020_RemoveSlotsFromPlay(Ov020Effect *effect, int mask, int flags);
 extern void Ov020_QueueRemoveHandCardAndCheckPenalty(int player, int handIndex);
 
-int Ov020_StartCardOfSanctity(Ov020Effect *effect) {
+int Ov020_StartCardOfSanctity(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.startState) {
     case 0:
         Ov020_RemoveSlotsFromPlay(effect, ~(1 << (effect->slot + (effect->player << 4))) & (0xffff << (effect->player << 4)), 0);

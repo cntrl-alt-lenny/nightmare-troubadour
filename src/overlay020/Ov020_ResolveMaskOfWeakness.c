@@ -2,7 +2,7 @@
 #include "game/ov020_effect_steps.h"
 #include "game/ov020_player.h"
 
-int Ov020_ResolveMaskOfWeakness(Ov020Effect *effect) {
+int Ov020_ResolveMaskOfWeakness(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (Ov020_IsTargetStillThere(effect, 0, 0) != 0) {
         int target = Ov020_GetTargetSlot(effect, 0);
         int player = target & 0xff;

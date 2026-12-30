@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_field.h"
 #include "game/ov020_effect_choices.h"
 #include "game/ov020_chain.h"
@@ -6,7 +7,7 @@
 #include "game/ov020_piles.h"
 #include "game/ov020_queue_moves.h"
 
-int Ov020_ResolveShuffleHandAndRedraw(Ov020Effect *effect) {
+int Ov020_ResolveShuffleHandAndRedraw(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int side;
 
     switch (effect->id) {
@@ -24,7 +25,7 @@ int Ov020_ResolveShuffleHandAndRedraw(Ov020Effect *effect) {
         /* The die counter flags whether the other deck also needs shuffling. */
         EFFECTS.dieAttempt = 0;
     case 0x7f:
-        if (DUEL.players[side & 1].handCount) {
+        if (gOv020_HandCounts[side & 1].value) {
             if (side != DUEL.players[side & 1].hand[0].player) {
                 EFFECTS.dieAttempt = 1;
                 if (effect->id != MIND_WIPE) {

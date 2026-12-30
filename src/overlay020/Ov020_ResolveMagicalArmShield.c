@@ -4,7 +4,7 @@
 #include "game/ov020_duel.h"
 #include "game/ov020_effect_steps.h"
 
-extern int Ov020_CanActivateOnOpposingAttack(Ov020Effect *effect, Ov020Effect *previous);
+extern int Ov020_CanActivateOnOpposingAttack(Ov020Effect *effect, Ov020Effect *unusedContext);
 extern void Ov020_QueueMoveSlot(u16 source, u16 destination);
 extern int func_ov020_021c2248(int player, int slot, int mode);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);

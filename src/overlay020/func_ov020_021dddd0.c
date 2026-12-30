@@ -1,3 +1,4 @@
+#include "game/ov020_effect_steps.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player.h"
 #include "game/ov020_shared.h"
@@ -39,7 +40,6 @@ extern int Ov020_GetSlotSpellCounterCount(int player, int slot);
 extern int Card_GetSpellCounterLimit(int card);
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
 extern void Ov020_QueueChangeCappedCounters(int player, int slot, int change);
-extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 extern void Ov020_QueueLoseLifePointsByEffect(int player, int amount, int byOpponent, u16 cardId);
 extern int func_ov020_022285e0(void);
 extern int func_ov020_021ba614(void);
@@ -107,6 +107,7 @@ int func_ov020_021dddd0(void) {
                 player = (u8)location;
                 slot = (u8)((u16)location >> 8);
                 id = Ov020_GetSlot(player, slot)->card.id;
+                /* The duel looks up both slots here and discards both results. */
                 Ov020_GetSlot(player, slot);
                 Ov020_GetSlot(player, slot);
                 if (slot <= 4 && Ov020_EffectStillFitsSlot(effect, player, slot)) {

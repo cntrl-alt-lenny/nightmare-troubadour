@@ -3,7 +3,7 @@
 
 extern int func_ov020_021c0274(int player, int slot);
 
-int Ov020_CanActivateSebeksBlessing(Ov020Effect *effect) {
+int Ov020_CanActivateSebeksBlessing(Ov020Effect *effect, Ov020Effect *unusedContext) {
     DamageEvent *event = &effect->damage;
 
     if (effect->event != 0xf) {

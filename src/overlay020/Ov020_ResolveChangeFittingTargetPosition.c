@@ -3,7 +3,7 @@
 #include "game/ov020_resolve.h"
 #include "game/ov020_summon.h"
 
-int Ov020_ResolveChangeFittingTargetPosition(Ov020Effect *effect) {
+int Ov020_ResolveChangeFittingTargetPosition(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (Ov020_IsTargetStillThere(effect, 0, 0) != 0) {
         int location = Ov020_GetTargetSlot(effect, 0);
         int player = location & 0xff;

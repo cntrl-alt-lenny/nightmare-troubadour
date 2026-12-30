@@ -1,3 +1,4 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
@@ -13,7 +14,6 @@ extern void Ov020_QueueIncrementOrResetSlotCounter(int player, int slot, int val
 extern void func_ov020_021ddc08(int player, u16 a, int b);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern int Ov020_AskYesNo(const char *text);
 extern void Ov020_RequestDiscard(s32 player, s32 count, s32 monstersOnly, s32 opposingEffect);
 extern int Ov020_DestroySlotBySourceId(int player, int slot, int opposing, int sourceCardId);
 extern int func_ov020_021bdaa4(int player, int slot);
@@ -83,7 +83,7 @@ int func_ov020_02233784(void) {
                                 data_ov020_0228204c.dialogResult = 1;
                             } else {
                                 Ov020_FormatText(text, 0xee, Card_GetName(cardId));
-                                Ov020_AskYesNo(text);
+                                Ov020_AskYesNo(Ov020_TextMessage(text));
                             }
                         } else {
                             data_ov020_0228204c.dialogResult = 0;

@@ -1,11 +1,7 @@
+#include "game/ov020_card_tables.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u32 card;
-    int (*function)(Ov020Effect *effect, Ov020Effect *previous);
-} CardFunctionEntry;
 
 extern int Ov020_CanUseFaceUpEffect(Ov020Effect *effect, Ov020Effect *other);
 extern int Ov020_CanPlayHandOrSetCard(Ov020Effect *effect, Ov020Effect *other);

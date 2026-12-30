@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_slot_stats.h"
@@ -8,7 +9,7 @@
 void Ov020_ListCardsForLightOrDarkGraveCost(int player, int unusedEffectId, int filter) {
     int side = player & 1;
     unsigned int idx = 0;
-    unsigned int count = DUEL.players[side].graveCount;
+    unsigned int count = gOv020_Duel_GraveCount[side].value;
 
     if (count > idx) {
         int id;

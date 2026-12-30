@@ -9,7 +9,7 @@ typedef struct {
 extern void *Ov020_GetCardWordByCopy(int copy);
 extern int Card_IsMonster(int id);
 
-int Ov020_CanActivateEnemyOwnedMonsterToGrave(Ov020Effect *effect) {
+int Ov020_CanActivateEnemyOwnedMonsterToGrave(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (effect->event == 0x16) {
         SlotDepartureEvent *details = &effect->departure;
         Ov020CardWord *card = Ov020_GetCardWordByCopy(details->copy);

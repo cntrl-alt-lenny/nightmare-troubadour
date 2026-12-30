@@ -2,7 +2,7 @@
 #include "game/ov020_effect_steps.h"
 #include "game/ov020_player.h"
 
-int Ov020_ResolveGain300AttackPerRemovedCard(Ov020Effect *effect) {
+int Ov020_ResolveGain300AttackPerRemovedCard(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->copy != Ov020_GetSlot(effect->player, effect->slot)->card.player +
                             Ov020_GetSlot(effect->player, effect->slot)->card.index * 2) {
         return 0;

@@ -3,7 +3,7 @@
 extern int func_ov020_021bc568(int player, int slot, int targetPlayer, int targetSlot);
 extern int Ov020_GetEquippedSlot(int player, int slot);
 
-int Ov020_ResolveTailorOfTheFickle(Ov020Effect *effect) {
+int Ov020_ResolveTailorOfTheFickle(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int equip, monster;
     int monsterPlayer, monsterSlot, equipPlayer, equipSlot;
 

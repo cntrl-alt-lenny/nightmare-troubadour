@@ -1,11 +1,11 @@
+#include "game/ov020_prompt.h"
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 
 extern int Ov020_CanActivateSpecialSummonFromList(Ov020Effect *effect, Ov020Effect *unusedContext);
 extern int Ov020_CountFreeMonsterZones(int player);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void Ov020_BeginEventGroup(void);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 extern void Ov020_EndEventGroup(void);
 
 int Ov020_ResolveSummonMultipleListChoices(Ov020Effect *effect, Ov020Effect *previous) {

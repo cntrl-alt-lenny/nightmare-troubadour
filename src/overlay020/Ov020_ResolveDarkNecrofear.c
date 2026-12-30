@@ -7,7 +7,7 @@ extern void Ov020_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int 
                                 int battlePosition);
 extern void Ov020_QueueEquipLink(int player, u16 equip, u16 target);
 
-int Ov020_ResolveDarkNecrofear(Ov020Effect *effect) {
+int Ov020_ResolveDarkNecrofear(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int targetPlayer, targetSlot, zone;
     int target;
 

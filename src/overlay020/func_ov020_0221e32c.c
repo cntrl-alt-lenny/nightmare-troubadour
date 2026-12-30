@@ -1,10 +1,10 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_effect.h"
 
 extern char *Card_GetName(int id);
 extern char *Card_GetTypeName(int type);
 /* A text is either a small text number or the address of a string. */
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern void Ov020_ShowPrompt(int player, int text);
 
 void func_ov020_0221e32c(Ov020Effect *effect, Ov020Effect *previous) {
     char message[0x100];

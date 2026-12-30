@@ -1,3 +1,4 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_types.h"
@@ -8,11 +9,10 @@ extern int func_ov020_021d46c0(int player, Ov020CardWord *card);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern int Ov020_AskYesNo(char *text);
 extern void Ov020_RequestShowOtherDeck(int player);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveSearchDeckForMoreCopies(Ov020Effect *effect) {
+int Ov020_ResolveSearchDeckForMoreCopies(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     char text[0x100];
 
     switch (gOv020_Chain.resolveResult) {
@@ -39,7 +39,7 @@ int Ov020_ResolveSearchDeckForMoreCopies(Ov020Effect *effect) {
             return 0x7d;
         }
         Ov020_FormatText(text, 0x1c, Card_GetName(0x114f));
-        Ov020_AskYesNo(text);
+        Ov020_AskYesNo(Ov020_TextMessage(text));
         return 0x7d;
     case 0x7d:
         return data_ov020_0228204c.dialogResult != 0 ? 0x7f : 0x64;

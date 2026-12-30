@@ -1,11 +1,11 @@
+#include "game/ov020_board.h"
+#include "game/ov020_core.h"
 #include "game/ov020_status.h"
 #include "game/ov020_dialog.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_view.h"
-
-extern Ov020BoardEntries data_ov020_02282ec4;
 
 extern void func_ov020_0226b624(Ov020CardInfo *info, Ov020BoardLocation *location);
 extern void func_ov020_0226b7a0(Ov020CardInfo *info, int cardId);
@@ -17,7 +17,6 @@ extern u32 Card_GetLevel(int id);
 extern u32 Card_GetAttribute(int id);
 extern u32 Card_GetType(int id);
 extern u32 Card_GetIcon(int id);
-extern void Ov020_ComputeCardStats(int player, int slot, int *stats);
 extern int func_ov020_021c6078(int player, int copy);
 extern void func_ov020_0226ba58(Ov020CardInfo *info, int attribute);
 extern void func_ov020_0226bbbc(Ov020CardInfo *info, int kind);
@@ -53,7 +52,7 @@ static inline int getStatPalette(int value, int base) {
 void func_ov020_0226adf0(Ov020CardInfo *info) {
     Ov020BoardLocation location = data_ov020_022833c4.unk90.location;
     int cardId = 0;
-    Ov020BoardCard *card = Ov020_FetchBoardCardEntry(&data_ov020_02282ec4, data_ov020_022833c4.unk90.location.player,
+    Ov020BoardCard *card = Ov020_FetchBoardCardEntry(&data_ov020_02282ec4.entries, data_ov020_022833c4.unk90.location.player,
                                                     data_ov020_022833c4.unk90.location.area, data_ov020_022833c4.unk90.location.index);
 
     if (card != 0 && card->active != 0 &&
@@ -81,7 +80,7 @@ void func_ov020_0226adf0(Ov020CardInfo *info) {
         top = G2S_GetBG0ScrPtr() + 0x2df;
         bottom = G2S_GetBG0ScrPtr() + 0x2ff;
         if (location.area + location.index <= 4 || Card_IsMonster(cardId)) {
-            int stats[6]; /* card, type, attribute, level, attack, defence */
+            Ov020CardStats stats; /* card, type, attribute, level, attack, defence */
             int attack = Card_GetAttack(cardId);
             int defence = Card_GetDefence(cardId);
             int level = Card_GetLevel(cardId);
@@ -93,60 +92,60 @@ void func_ov020_0226adf0(Ov020CardInfo *info) {
             int j;
 
             if (location.area + location.index <= 4) {
-                Ov020_ComputeCardStats(location.player, location.area + location.index, stats);
+                Ov020_ComputeCardStats(location.player, location.area + location.index, &stats);
             } else if (location.area == 11) {
-                stats[0] = cardId;
-                stats[1] = type;
-                stats[2] = attribute;
-                stats[3] = level;
-                stats[4] = attack;
-                stats[5] = defence;
-                stats[3] = func_ov020_021c6078(
+                stats.id = cardId;
+                stats.values[1] = type;
+                stats.values[2] = attribute;
+                stats.values[3] = level;
+                stats.attack = attack;
+                stats.defense = defence;
+                stats.values[3] = func_ov020_021c6078(
                     location.player, gOv020_Duel.players[location.player & 1].hand[location.index].index * 2 +
                                          gOv020_Duel.players[location.player & 1].hand[location.index].player);
             } else {
-                stats[0] = cardId;
-                stats[1] = type;
-                stats[2] = attribute;
-                stats[3] = level;
-                stats[4] = attack;
-                stats[5] = defence;
+                stats.id = cardId;
+                stats.values[1] = type;
+                stats.values[2] = attribute;
+                stats.values[3] = level;
+                stats.attack = attack;
+                stats.defense = defence;
             }
-            stats[4] = stats[4] > 99999 ? 99999 : stats[4];
-            stats[5] = stats[5] > 99999 ? 99999 : stats[5];
-            digits = ((stats[4] > stats[5] ? stats[4] : stats[5]) >= 10000) + 4;
+            stats.attack = stats.attack > 99999 ? 99999 : stats.attack;
+            stats.defense = stats.defense > 99999 ? 99999 : stats.defense;
+            digits = ((stats.attack > stats.defense ? stats.attack : stats.defense) >= 10000) + 4;
 
-            palette = getStatPalette(stats[4], attack);
+            palette = getStatPalette(stats.attack, attack);
             i = 0;
             do {
-                *top-- = (stats[4] % 10 + 2) | (palette << 12);
-                stats[4] /= 10;
+                *top-- = (stats.attack % 10 + 2) | (palette << 12);
+                stats.attack /= 10;
                 i++;
-            } while (stats[4] != 0);
+            } while (stats.attack != 0);
             while (i++ < digits) {
                 *top-- = 0;
             }
             *top-- = 0x900f;
             left -= digits + 1;
 
-            palette = getStatPalette(stats[5], defence);
+            palette = getStatPalette(stats.defense, defence);
             j = 0;
             do {
-                *bottom-- = (stats[5] % 10 + 2) | (palette << 12);
-                stats[5] /= 10;
+                *bottom-- = (stats.defense % 10 + 2) | (palette << 12);
+                stats.defense /= 10;
                 j++;
-            } while (stats[5] != 0);
+            } while (stats.defense != 0);
             while (j++ < digits) {
                 *bottom-- = 0;
             }
             *bottom-- = 0x9010;
 
-            palette = getStatPalette(stats[3], level);
+            palette = getStatPalette(stats.values[3], level);
             *top-- = 0x9011;
-            *bottom-- = (stats[3] + 2) | (palette << 12);
+            *bottom-- = (stats.values[3] + 2) | (palette << 12);
             left--;
 
-            func_ov020_0226ba58(info, stats[2]);
+            func_ov020_0226ba58(info, stats.values[2]);
             top[-1] = 0x8018;
             top[0] = 0x8019;
             bottom[-1] = 0x801a;
@@ -154,8 +153,8 @@ void func_ov020_0226adf0(Ov020CardInfo *info) {
             top -= 2;
             bottom -= 2;
             left -= 2;
-            if (stats[1] != 0 && stats[1] <= 21) {
-                func_ov020_0226bbbc(info, stats[1]);
+            if (stats.values[1] != 0 && stats.values[1] <= 21) {
+                func_ov020_0226bbbc(info, stats.values[1]);
                 top[-1] = 0x7014;
                 top[0] = 0x7015;
                 bottom[-1] = 0x7016;

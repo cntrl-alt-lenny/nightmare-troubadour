@@ -14,10 +14,8 @@ typedef struct {
     int recovery;
 } Ov020Animation;
 
-extern Ov020SpriteEffect data_ov020_02284280[16];
-extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *a, int b);
 extern void func_ov020_0226e05c(Ov020DuelStatus *status);
-extern void func_0202d7fc(int a, int b, int c, int d);
+extern void *func_0202d7fc(int a, int b, int c, int d);
 
 int func_ov020_0226edfc(Ov020Animation *self) {
     switch (self->step) {
@@ -29,7 +27,7 @@ int func_ov020_0226edfc(Ov020Animation *self) {
     case 1:
         if (self->timer == 0x28) {
             int result = self->argument;
-            Ov020SpriteEffect *effects = data_ov020_02284280;
+            Ov020SpriteEffect *effects = data_ov020_02284280.slots;
 
             func_ov020_022761e8(effects, 0x27, result == 1 ? 0 : result == 2 ? 1 : 2, 0, 0);
             func_0202d7fc(result == 1 ? 0x29 : result == 2 ? 0x2a : 0x2b, 1, 0, -1);

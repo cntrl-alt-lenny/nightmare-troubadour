@@ -9,7 +9,7 @@
 
 extern void Ov020_RequestCoinToss(int player, int slot, int arg2, int arg3);
 
-int Ov020_ResolveFairyBox(Ov020Effect *effect) {
+int Ov020_ResolveFairyBox(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }

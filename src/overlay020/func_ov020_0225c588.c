@@ -1,13 +1,10 @@
+#include "game/sprite_cell.h"
+#include "nnsys/g2d.h"
 #include "game/ov020_oam.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    u32 attr;
-    u16 tile;
-} Sprite;
 
 typedef struct {
     int unk0;
@@ -30,16 +27,14 @@ typedef struct {
     int unk44;
 } Ov020Slider;
 
-extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
-
 void func_ov020_0225c588(Ov020Slider *slider) {
     Sprite sprite;
 
     if (!slider->unk24) {
         return;
     }
-    sprite.attr = 0x80006400;
-    sprite.tile = 0x5000;
+    sprite.attr01 = 0x80006400;
+    sprite.attr2 = 0x5000;
     {
         int y = slider->unk8 + 4;
         int offset;
@@ -53,24 +48,24 @@ void func_ov020_0225c588(Ov020Slider *slider) {
         }
         x = slider->unk4 + slider->unk2c;
         x = x + offset - 1;
-        sprite.attr = (sprite.attr & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
+        sprite.attr01 = (sprite.attr01 & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
     }
-    sprite.tile = (sprite.tile & ~0x3ff) | ((0xe180 + (slider->unk1c != -1) * 0x200) / 128);
+    sprite.attr2 = (sprite.attr2 & ~0x3ff) | ((0xe180 + (slider->unk1c != -1) * 0x200) / 128);
     NNS_G2dEntryOamManagerOam(&gOv020_BoardOamManager, &sprite, 1);
     {
         int y = slider->unk8 + 4;
         int x = slider->unk4;
 
-        sprite.attr = (sprite.attr & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
+        sprite.attr01 = (sprite.attr01 & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
     }
-    sprite.tile = (sprite.tile & ~0x3ff) | ((0xe580 + (slider->unk10 == -1) * 0x200) / 128);
+    sprite.attr2 = (sprite.attr2 & ~0x3ff) | ((0xe580 + (slider->unk10 == -1) * 0x200) / 128);
     NNS_G2dEntryOamManagerOam(&gOv020_BoardOamManager, &sprite, 1);
     {
         int y = slider->unk8 + 4;
         int x = slider->unk34 + (slider->unk4 + slider->unk2c) - 2;
 
-        sprite.attr = (sprite.attr & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
+        sprite.attr01 = (sprite.attr01 & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
     }
-    sprite.tile = (sprite.tile & ~0x3ff) | ((0xe980 + (slider->unk10 == 1) * 0x200) / 128);
+    sprite.attr2 = (sprite.attr2 & ~0x3ff) | ((0xe980 + (slider->unk10 == 1) * 0x200) / 128);
     NNS_G2dEntryOamManagerOam(&gOv020_BoardOamManager, &sprite, 1);
 }

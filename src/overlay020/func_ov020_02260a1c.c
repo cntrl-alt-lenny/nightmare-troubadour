@@ -1,14 +1,6 @@
+#include "game/ov020_dialog.h"
 #include "game/text.h"
 #include <nitro/g2.h>
-
-typedef struct Dialog {
-    int unk0;
-    int unk4;
-    char pad8[0x18];
-    int count;
-    int unk24;
-    int row;
-} Dialog;
 
 extern TextState data_02093df0;
 
@@ -18,7 +10,7 @@ extern char *Card_GetName(int id);
 extern int Runtime_GetStringLength(const unsigned char *s);
 extern void func_02001364(TextState *text, const char *string, char *tiles, int x, int y, int size);
 
-int func_ov020_02260a1c(Dialog *dialog) {
+int func_ov020_02260a1c(Ov020Dialog *dialog) {
     char *longest = 0;
     int maxLength = 0;
     int i;
@@ -29,7 +21,7 @@ int func_ov020_02260a1c(Dialog *dialog) {
         if (id) {
             char *text;
             int length;
-            if (dialog->unk4 > 0) {
+            if (dialog->mode > 0) {
                 text = DialogText_Get(id);
             } else {
                 text = Card_GetName(id);

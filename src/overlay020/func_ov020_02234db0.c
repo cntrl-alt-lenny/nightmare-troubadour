@@ -1,7 +1,7 @@
+#include "game/ov020_slot_stats.h"
 #include "game/ov020_player.h"
 #include "game/ov020_turn_view.h"
 
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov020_FindFreeMonsterZone(int player);
 extern int Ov020_CanSpecialSummon(int player);

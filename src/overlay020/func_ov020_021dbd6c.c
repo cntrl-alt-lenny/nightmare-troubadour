@@ -1,3 +1,6 @@
+#include "game/ov020_piles.h"
+#include "game/ov020_events.h"
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_field.h"
 
@@ -6,12 +9,10 @@ extern void func_ov020_021dbb48(int player, int cardId, int all, int opposing);
 extern int Card_HasSameName(int first, int second);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void func_ov020_021ddbbc(int player, int area, u16 cardId, int index);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void func_ov020_0222a378(int side, int count);
 extern void func_ov020_02220e5c(int event, u32 details);
 
-void func_ov020_021dbd6c(int player, int cardId, int all, int opposing) {
+void func_ov020_021dbd6c(int player, u16 cardId, int all, int opposing) {
     int offset;
     int i;
     int count = 0;

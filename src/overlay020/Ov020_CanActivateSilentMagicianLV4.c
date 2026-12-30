@@ -7,7 +7,7 @@ extern int Ov020_CountActiveCards(int id);
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 
-int Ov020_CanActivateSilentMagicianLV4(Ov020Effect *effect) {
+int Ov020_CanActivateSilentMagicianLV4(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (effect->copy != Ov020_GetSlot(effect->player, effect->slot)->card.player +
                               Ov020_GetSlot(effect->player, effect->slot)->card.index * 2) {
         return 0;

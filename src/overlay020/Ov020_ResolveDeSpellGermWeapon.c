@@ -1,14 +1,14 @@
+#include "game/ov020_piles.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_request_values.h"
 
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void Ov020_RequestCardListChoice(int player, int effectId, int value);
-extern void func_ov020_021dbd6c(int player, u16 card, int arg2, int arg3);
 extern void Ov020_RequestShowOtherDeck(int player);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveDeSpellGermWeapon(Ov020Effect *effect) {
+int Ov020_ResolveDeSpellGermWeapon(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int amount = effect->targets[2];
     int i;
 

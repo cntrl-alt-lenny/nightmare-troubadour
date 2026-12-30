@@ -1,11 +1,11 @@
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_player.h"
 
 extern int Ov020_RemoveSlotFromPlay(Ov020Effect *effect, int player, int slot, int flags);
 extern int func_ov020_021c06bc(int player, int slot, int a);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
-int Ov020_ResolveStrikeNinja(Ov020Effect *effect) {
+int Ov020_ResolveStrikeNinja(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->category == 3) {
         int position;
         int controller;

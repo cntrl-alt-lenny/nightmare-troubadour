@@ -1,3 +1,4 @@
+#include "game/ov020_turn_view.h"
 #include "game/ov020_command_ids.h"
 #include "game/ov020_field.h"
 #include "game/ov020_battle.h"
@@ -6,8 +7,8 @@
 
 /* A cancelled replay still uses up the attack. */
 void Ov020_CancelAttackSelection(int player, int slot) {
-    DUEL.battleStep = CHOOSE_ATTACKER;
-    DUEL.battleStepState = 0;
+    data_ov020_0228204c.battleStep = CHOOSE_ATTACKER;
+    data_ov020_0228204c.battleStepState = 0;
     if (BATTLE.replay == 0) {
         return;
     }

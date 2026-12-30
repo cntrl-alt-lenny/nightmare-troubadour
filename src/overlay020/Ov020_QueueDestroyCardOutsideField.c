@@ -1,9 +1,12 @@
+#include "game/ov020_events.h"
+#include "game/ov020_slot_effects.h"
+#include "game/ov020_slot_stats.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_player.h"
 #include "game/ov020_turn_view.h"
 
 #define COPY_AT(card) ((card)->player + ((card)->index << 1))
-#define PLAYER_BIT(player) (((player) << 31) & 0x80000000)
+#define PLAYER_BIT(player) (((unsigned int)(player) << 31) & 0x80000000)
 
 extern int Ov020_CountActiveCards(int id);
 extern int Card_IsToken(int id);
@@ -11,12 +14,9 @@ extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void func_ov020_0222a378(int side, int count);
 extern int Card_IsMonster(int id);
 extern int Card_IsArchfiend(int id);
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern int Card_IsFusion(int id);
 extern int Ov020_IsCardProhibited(int cardId, int copy);
 extern void func_ov020_021ddbbc(int player, int area, u16 cardId, int index);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void func_ov020_02220e5c(int event, u32 details);
 
 void Ov020_QueueDestroyCardOutsideField(int player, int area, int unused,

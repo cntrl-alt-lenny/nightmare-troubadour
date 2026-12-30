@@ -2,7 +2,7 @@
 
 extern void Ov020_DeleteEffectNode(int index);
 
-void func_ov020_021bd6a4(int player, int slot, int source, int removeAll) {
+void func_ov020_021bd6a4(int player, int slot, u16 source, int removeAll) {
     u16 index = Ov020_GetSlot(player, slot)->chain;
 
     while (index != 0) {

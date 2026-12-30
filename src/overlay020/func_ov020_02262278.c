@@ -1,9 +1,10 @@
+#include "game/ov020_dialog.h"
 #include "game/ov020_shared.h"
 
 extern void Ov020_SetCardTextView(int view);
 extern void func_ov020_0226a980(Ov020_022834ac *menu, int active);
 
-void func_ov020_02262278(Ov020_02262278 *dialog) {
+void func_ov020_02262278(Ov020Dialog *dialog) {
     int delay;
 
     dialog->unk38 = 1;

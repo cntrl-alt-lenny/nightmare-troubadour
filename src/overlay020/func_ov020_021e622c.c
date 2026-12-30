@@ -3,7 +3,7 @@
 
 extern int func_ov020_021c0274(int player, int slot);
 
-int func_ov020_021e622c(Ov020Effect *effect, int player, int slot) {
+int func_ov020_021e622c(Ov020Effect *unusedEffect, int player, int slot) {
     if (slot >= 5) {
         return 0;
     }

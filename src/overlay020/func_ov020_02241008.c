@@ -1,7 +1,7 @@
+#include "game/ov020_card_search.h"
 #include "game/ov020_shared.h"
 
 extern int Ov020_GetCopyCardId(int copy);
-extern int Ov020_FindInHand(int player, int copy);
 extern void Ov020_PayChainEnergyCost(int player);
 extern void func_ov020_022414d4(void);
 

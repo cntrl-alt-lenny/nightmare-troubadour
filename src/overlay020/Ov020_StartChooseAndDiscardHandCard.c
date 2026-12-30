@@ -1,12 +1,12 @@
+#include "game/ov020_ai_filter.h"
+#include "game/ov020_field_selection.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-extern void Ov020_ShowPrompt(int player, int text);
 extern int func_ov020_021fbca4(int player, int slot, int index);
-extern void func_ov020_0224dcf4(int player, int id, int (*filter)(int player, int slot, int index));
-extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
 extern void func_ov020_021d520c(int player, int handIndex);
 extern int Ov020_StartMarkOncePerTurn(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 extern int func_ov020_021c6078(int player, int copy);

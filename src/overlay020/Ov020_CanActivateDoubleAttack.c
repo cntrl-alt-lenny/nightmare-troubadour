@@ -6,7 +6,7 @@
 extern int Ov020_CountActiveCards(int id);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 
-int Ov020_CanActivateDoubleAttack(Ov020Effect *effect) {
+int Ov020_CanActivateDoubleAttack(Ov020Effect *effect, Ov020Effect *unusedContext) {
     u32 i;
 
     if (data_ov020_0228204c.phase != 2) {

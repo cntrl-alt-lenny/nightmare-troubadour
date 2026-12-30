@@ -3,7 +3,7 @@
 extern int Ov020_FindFreeMonsterZoneUncapped(int player);
 extern int Ov020_CanSpecialSummon(int player);
 
-int func_ov020_021f6488(Ov020Effect *effect, Ov020Effect *previous) {
+int func_ov020_021f6488(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (Ov020_FindFreeMonsterZoneUncapped(effect->player) < 0) {
         return 0;
     }

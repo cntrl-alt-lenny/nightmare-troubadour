@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_field.h"
@@ -13,7 +14,7 @@ void Ov020_ListCardsForFulfillmentOfTheContract(int player, int unusedCard, int 
     Ov020CardWord *card;
 
     graveIndex = 0;
-    if (DUEL.players[side].graveCount <= graveIndex) {
+    if (gOv020_Duel_GraveCount[side].value <= graveIndex) {
         return;
     }
     card = DUEL.players[side].grave;
@@ -25,5 +26,5 @@ void Ov020_ListCardsForFulfillmentOfTheContract(int player, int unusedCard, int 
         }
         graveIndex++;
         card++;
-    } while (graveIndex < DUEL.players[side].graveCount);
+    } while (graveIndex < gOv020_Duel.players[side].graveCount);
 }

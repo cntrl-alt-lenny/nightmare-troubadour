@@ -5,7 +5,7 @@
 extern int Card_GetFlipKind(int id);
 extern int func_ov020_021c27a8(int player, int slot);
 
-int func_ov020_0224c5f8(Ov020Effect *effect) {
+int func_ov020_0224c5f8(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
 
     for (i = 0; i <= 4; i++) {

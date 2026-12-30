@@ -1,3 +1,4 @@
+#include "game/ov020_events.h"
 #include "game/ov020_player.h"
 #include "game/ov020_turn_view.h"
 
@@ -11,7 +12,6 @@ typedef union {
 } UnkDetail;
 
 extern void Ov020_QueueSetSlotCounter(int player, int slot, int value);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 
 int func_ov020_02229d08(void) {
     int changed = 0;

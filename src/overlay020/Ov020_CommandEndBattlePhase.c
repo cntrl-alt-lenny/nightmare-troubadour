@@ -3,7 +3,7 @@
 #include "game/ov020_duel_info.h"
 #include "game/ov020_turn_view.h"
 
-extern void func_ov020_021bd620(int player, int slot, u16 effect, int all);
+extern void func_ov020_021bd620(int player, int slot, int effectId, int removeAll);
 extern void func_ov020_021bd300(void);
 
 void Ov020_CommandEndBattlePhase(void) {

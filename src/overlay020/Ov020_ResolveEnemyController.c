@@ -3,7 +3,7 @@
 
 extern int Ov020_TryChangePosition(Ov020Effect *effect, int player, int slot, int toggleFace, int minFlipKind);
 
-int Ov020_ResolveEnemyController(Ov020Effect *effect) {
+int Ov020_ResolveEnemyController(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (Ov020_IsTargetStillThere(effect, 0, 0) != 0) {
         int target = Ov020_GetTargetSlot(effect, 0);
         int player = target & 0xff;

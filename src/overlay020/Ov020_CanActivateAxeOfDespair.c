@@ -7,6 +7,6 @@
  * recipe + arg variant.
  */
 
-int Ov020_CanActivateAxeOfDespair(Ov020Effect *self) {
+int Ov020_CanActivateAxeOfDespair(Ov020Effect *self, Ov020Effect *unusedContext) {
     return Ov020_CountTributableMonstersExcept(self->player, ~0) != 0;
 }

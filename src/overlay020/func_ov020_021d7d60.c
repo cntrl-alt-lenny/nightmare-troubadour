@@ -1,27 +1,10 @@
+#include "game/ov020_slot_stats.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
-
-typedef union {
-    struct {
-        u32 copy : 8;
-        u32 controller : 1;
-        u32 slot : 4;
-        u32 unk0_13 : 1;
-        u32 unk0_14 : 1;
-        u32 unk0_15 : 1;
-        u32 unk0_16 : 1;
-        u32 sourcePlayer : 1;
-        u32 destination : 4;
-        u32 unk0_22 : 1;
-        u32 unk0_23 : 9;
-    };
-    u32 raw;
-} SlotDepartureEvent;
 
 extern u32 Card_GetType(int id);
 extern int Ov020_IsUnaffectedBySpell(int a, int b, int c);
 extern int Card_IsToken(int id);
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void func_ov020_0222a378(int side, int count);
 extern int Card_IsMonster(int id);
@@ -63,11 +46,11 @@ int func_ov020_021d7d60(int player, int slot, int kind, int flags, int sourceId)
         event.copy = Ov020_GetSlot(player, slot)->card.player + Ov020_GetSlot(player, slot)->card.index * 2;
         event.controller = player;
         event.slot = slot;
-        event.unk0_13 = Ov020_GetSlot(player, slot)->battlePosition;
-        event.unk0_16 = Ov020_GetSlot(player, slot)->faceUp;
+        event.battlePosition = Ov020_GetSlot(player, slot)->battlePosition;
+        event.faceUp = Ov020_GetSlot(player, slot)->faceUp;
         event.sourcePlayer = player ^ byOther;
-        event.unk0_14 = unk2;
-        event.unk0_22 = unk8 == 0;
+        event.countsAsDestroyed = unk2;
+        event.skipCheck = unk8 == 0;
         event.destination = kind;
         gOv020_Duel.leavingSlots |= 1 << (slot + player * 16);
 

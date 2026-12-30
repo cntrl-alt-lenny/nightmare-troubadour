@@ -1,16 +1,12 @@
+#include "game/ov020_player_fields.h"
+#include "game/ov020_card_search.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_list.h"
 #include "game/ov020_list_entries.h"
 
-typedef struct {
-    u16 unk0[0x3e6];
-} Unk_02281758;
-
-extern Unk_02281758 data_ov020_02281758[];
 extern int Card_IsMonster(int id);
 extern int Ov020_FindInGrave(int player, int idx);
 extern int Ov020_CanSpecialSummonFromGrave(int player, int fromPlayer, int idx);
-extern int Ov020_FindInRemoved(int player, int idx);
 extern int func_ov020_021c5014(int player, int cardPlayer, int index);
 extern u32 Ov020_FindCard(u32 idx);
 
@@ -67,7 +63,7 @@ int func_ov020_021b9b64(int index) {
         u32 location = Ov020_FindCard(card->player + card->index * 2);
 
         if ((u8)((u16)location >> 8) == 15) {
-            int value = (u8)data_ov020_02281758[(u8)location & 1].unk0[(u16)(location >> 16)];
+            int value = (u8)data_ov020_02281758[(u8)location & 1].values[(u16)(location >> 16)];
 
             switch (value) {
             case 0x40:

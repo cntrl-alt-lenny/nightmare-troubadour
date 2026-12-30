@@ -1,3 +1,4 @@
+#include "nnsys/g2d.h"
 #include "game/oam_manager.h"
 #include "game/ov020_board.h"
 #include "game/ov020_duel_info.h"
@@ -6,8 +7,8 @@
 
 extern OamManager gOv020_BoardOamManager;
 extern void func_ov020_02258cc0(Ov020BoardCard *card);
-extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
 
+/* The base position uses an output pointer. Returning a point adds a copy in the area 10 call. */
 void func_ov020_0225a8d8(Ov020PileView *pile) {
     Ov020Point position;
     Sprite icon;

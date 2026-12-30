@@ -1,7 +1,7 @@
 #include "game/ov020_effect.h"
 #include "game/ov020_player.h"
 
-extern int Ov020_CanActivateWithDiscardCost(Ov020Effect *effect, Ov020Effect *previous);
+extern int Ov020_CanActivateWithDiscardCost(Ov020Effect *record, Ov020Effect *unusedContext);
 extern int Card_IsNegationException12D3Or147E(int card);
 extern u32 Card_GetType(int id);
 extern int func_ov020_021c6c50(int player, int slot);

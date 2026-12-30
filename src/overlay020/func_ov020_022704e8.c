@@ -1,3 +1,4 @@
+#include "game/scene2d.h"
 #include "game/ov020_board.h"
 #include "game/ov020_status.h"
 #include "game/ov020_shared.h"
@@ -19,13 +20,6 @@ typedef struct {
     char padbec[0xc24 - 0xbec];
     int unkc24;
 } Ov020Animation;
-
-struct SoundEntry;
-
-extern Ov020SpriteEffect data_ov020_02284280[16];
-
-extern void *func_ov020_022761e8(Ov020SpriteEffect *slots, int id, int value, Ov020EffectPoint *position, int arg4);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int clamp(int value, int low, int high) {
     if (value > high) {
@@ -73,7 +67,7 @@ int func_ov020_022704e8(Ov020Animation *self) {
         total = (u16)(self->unkbc0 >> 16);
         magnitude = clamp(magnitude, 0, 99);
         total = clamp(total, 0, 99);
-        slots = data_ov020_02284280;
+        slots = data_ov020_02284280.slots;
         if (decrease != 0) {
             magnitude += 100;
         }
@@ -84,7 +78,7 @@ int func_ov020_022704e8(Ov020Animation *self) {
         break;
     }
     case 1: {
-        Ov020SpriteEffect *slots = data_ov020_02284280;
+        Ov020SpriteEffect *slots = data_ov020_02284280.slots;
 
         if ((((u16)self->unkbc0 >> 8) & 0xff) != 0) {
             if (self->unkbcc == 57) {

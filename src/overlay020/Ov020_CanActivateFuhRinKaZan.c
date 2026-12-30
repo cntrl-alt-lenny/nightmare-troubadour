@@ -4,7 +4,7 @@
 extern int Ov020_CountFaceUpMonstersOfAttribute(int player, int attribute);
 extern int Ov020_CountFieldCardsIncludingBattle(int player);
 
-int Ov020_CanActivateFuhRinKaZan(Ov020Effect *effect) {
+int Ov020_CanActivateFuhRinKaZan(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (Ov020_CountFaceUpMonstersOfAttribute(effect->player, 3) == 0 &&
         Ov020_CountFaceUpMonstersOfAttribute(1 - effect->player, 3) == 0) {
         return 0;

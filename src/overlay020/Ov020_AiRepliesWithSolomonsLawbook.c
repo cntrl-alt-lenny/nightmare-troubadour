@@ -4,7 +4,7 @@
 
 extern int func_ov020_02237290(int id);
 
-int Ov020_AiRepliesWithSolomonsLawbook(Ov020Effect *effect) {
+int Ov020_AiRepliesWithSolomonsLawbook(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int slot;
 
     if (data_ov020_0228204c.turnPlayer == effect->player) {

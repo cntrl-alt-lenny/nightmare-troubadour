@@ -5,7 +5,7 @@
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov020_RequestDamageStep(int value);
 
-int Ov020_ResolveRedirectAttackToFittingTarget(Ov020Effect *effect) {
+int Ov020_ResolveRedirectAttackToFittingTarget(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (gOv020_Duel.flags & 1) {

@@ -1,3 +1,4 @@
+#include "game/ov020_turn_view.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_duel.h"
@@ -6,10 +7,10 @@
 
 struct Ov020Effect;
 
-int Ov020_CanActivateLastWill(Ov020Effect *self, struct Ov020Effect *arg) {
+int Ov020_CanActivateLastWill(Ov020Effect *self, Ov020Effect *arg) {
     if (arg != 0)
         return 0;
-    if (gOv020_Duel.turnPlayer != self->player)
+    if (data_ov020_0228204c.turnPlayer != self->player)
         return 0;
     if (gOv020_Duel.flags & 1)
         return 0;

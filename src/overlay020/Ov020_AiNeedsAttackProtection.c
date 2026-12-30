@@ -3,7 +3,7 @@
 extern int Ov020_CountSlotMatches(int player, int cardId);
 extern int Ov020_AiCompareBoards(int player);
 
-int Ov020_AiNeedsAttackProtection(Ov020Effect *effect) {
+int Ov020_AiNeedsAttackProtection(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int count;
 
     count = Ov020_CountSlotMatches(effect->player, 0x187c) +

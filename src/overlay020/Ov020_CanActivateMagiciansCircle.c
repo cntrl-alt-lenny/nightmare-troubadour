@@ -5,7 +5,7 @@ extern int func_ov020_021c6c50(int player, int slot);
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountFreeMonsterZones(int player);
 
-int Ov020_CanActivateMagiciansCircle(Ov020Effect *effect) {
+int Ov020_CanActivateMagiciansCircle(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int i;
 
     if (effect->event != 0x12) {

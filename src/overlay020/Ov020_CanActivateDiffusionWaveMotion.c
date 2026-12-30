@@ -4,7 +4,7 @@
 
 #include "game/ov020_effect.h"
 
-int Ov020_CanActivateDiffusionWaveMotion(Ov020Effect *self) {
+int Ov020_CanActivateDiffusionWaveMotion(Ov020Effect *self, Ov020Effect *unusedContext) {
     int result;
 
     result = Ov020_CountMonsters(1 - self->player);

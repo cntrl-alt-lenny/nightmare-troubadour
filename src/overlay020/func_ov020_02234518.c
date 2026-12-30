@@ -1,3 +1,5 @@
+#include "game/ov020_events.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
@@ -14,11 +16,8 @@ typedef struct {
 extern Unk_0227c648 data_ov020_0227c648[];
 extern Unk_0227c64c data_ov020_0227c64c[];
 
-extern int Ov020_CheckPackedEffectActivation(u32 packed, u16 copy, int value);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern int Ov020_AskYesNo(char *text);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 
 int func_ov020_02234518(int player) {
@@ -35,7 +34,7 @@ int func_ov020_02234518(int player) {
                 if (Ov020_CheckPackedEffectActivation(packed | (id & 0xffff), 0, 0) != 0) {
                     if (gOv020_PlayerTypes[player] != 1 && data_ov020_0227c64c[i].unk0 != 0) {
                         Ov020_FormatText(text, 0xfa, Card_GetName(id));
-                        Ov020_AskYesNo(text);
+                        Ov020_AskYesNo(Ov020_TextMessage(text));
                     } else {
                         data_ov020_0228204c.dialogResult = 1;
                     }

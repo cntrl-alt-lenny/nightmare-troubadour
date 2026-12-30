@@ -1,5 +1,5 @@
-extern void *func_ov020_02238554(const char *path, int mode);
+extern int func_ov020_02238554(int player, int card);
 
-void *func_ov020_02238214(const char *path) {
-    return func_ov020_02238554(path, 5312);
+int func_ov020_02238214(int player) {
+    return func_ov020_02238554(player, 0x14c0);
 }

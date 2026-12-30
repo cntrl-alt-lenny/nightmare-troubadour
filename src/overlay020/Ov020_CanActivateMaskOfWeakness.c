@@ -2,7 +2,7 @@
 
 extern int func_ov020_021c0274(int player, int slot);
 
-int Ov020_CanActivateMaskOfWeakness(Ov020Effect *effect) {
+int Ov020_CanActivateMaskOfWeakness(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int event = effect->event;
     int player = gOv020_Battle.player;
     int slot = gOv020_Battle.slot;

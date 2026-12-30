@@ -1,6 +1,7 @@
+#include "game/ov020_effect.h"
 #include "game/ov020_card_tables.h"
 
-extern int func_ov020_0224a474(int player, const CardFunctionEntry *entry, void *previous);
+extern int func_ov020_0224a474(int player, const CardFunctionEntry *entry, Ov020Effect *previous);
 extern int func_ov020_022515c0(int player);
 
 int func_ov020_0224a404(int player) {

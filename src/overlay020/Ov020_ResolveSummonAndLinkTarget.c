@@ -12,7 +12,7 @@ extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int
 extern void Ov020_QueueEquipLink(int player, u16 equip, u16 target);
 extern void Ov020_EndEventGroup(void);
 
-int Ov020_ResolveSummonAndLinkTarget(Ov020Effect *effect) {
+int Ov020_ResolveSummonAndLinkTarget(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int position;
     int copy;
     int index;

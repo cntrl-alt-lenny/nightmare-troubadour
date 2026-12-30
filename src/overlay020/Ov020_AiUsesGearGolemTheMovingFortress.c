@@ -5,7 +5,7 @@ extern int Ov020_CanStillEnterBattlePhase(int player);
 extern int func_ov020_021c1980(int player, int slot, int mode);
 extern int Ov020_CountMonsters(int player);
 
-int Ov020_AiUsesGearGolemTheMovingFortress(Ov020Effect *effect) {
+int Ov020_AiUsesGearGolemTheMovingFortress(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (Ov020_CanStillEnterBattlePhase(effect->player) == 0) {
         return 0;
     }

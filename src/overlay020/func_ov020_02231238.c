@@ -1,3 +1,4 @@
+#include "game/ov020_events.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_effect_steps.h"
 #include "game/ov020_slot_effects.h"
@@ -9,7 +10,6 @@ extern int Ov020_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sou
 extern void func_ov020_021ddc08(int player, u16 a, int b);
 extern int func_ov020_02232c54(int player);
 extern void Ov020_QueueSetDuelFlag(int a, int b);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void func_ov020_02220e5c(int event, u32 details);
 
 int func_ov020_02231238(int player) {

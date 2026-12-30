@@ -11,6 +11,7 @@ static inline int flagE(Ov020BoardLocation *v) {
 void Ov020_SwapBoardCards(Ov020BoardEntries *board, Ov020BoardLocation *src,
         Ov020BoardLocation *dst) {
     Ov020BoardCard *first, *second;
+    /* A typed card temporary changes the five-word copy into a different sequence. */
     int temporary[5];
 
     first = Ov020_FetchBoardCardEntry(board, src->player, src->area, src->index);

@@ -1,6 +1,4 @@
-typedef unsigned int u32;
-
-typedef struct SoundEntry SoundEntry;
+#include "game/scene2d.h"
 
 typedef struct {
     char pad0[0xbbc];
@@ -15,8 +13,6 @@ typedef struct {
     int unkC38;
     int unkC3C;
 } Ov020Animation;
-
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 
 int func_ov020_0226f630(Ov020Animation *self) {
     switch (self->step) {

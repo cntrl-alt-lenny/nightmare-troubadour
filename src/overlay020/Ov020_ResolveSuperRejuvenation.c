@@ -3,7 +3,7 @@
 extern int func_ov020_021bc350(int player, int slot, int effectId, int wantedKind);
 extern int Ov020_QueueEffectDraw(int player, int count);
 
-int Ov020_ResolveSuperRejuvenation(Ov020Effect *effect) {
+int Ov020_ResolveSuperRejuvenation(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         gOv020_Chain.resolveValue = func_ov020_021bc350(effect->player, 11, effect->id, 2);

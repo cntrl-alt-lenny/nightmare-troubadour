@@ -2,7 +2,7 @@
 
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 
-int Ov020_ResolveNegateAttack(Ov020Effect *effect) {
+int Ov020_ResolveNegateAttack(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int target;
     int player, slot;
 

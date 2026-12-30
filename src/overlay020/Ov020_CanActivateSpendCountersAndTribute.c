@@ -7,7 +7,7 @@ extern int Ov020_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov020_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 extern int Ov020_IsZoneUsable(int player, int slot);
 
-int Ov020_CanActivateSpendCountersAndTribute(Ov020Effect *effect) {
+int Ov020_CanActivateSpendCountersAndTribute(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int counters;
     int actingPlayer = effect->player ^ effect->swapPlayer;
 

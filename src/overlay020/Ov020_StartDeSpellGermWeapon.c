@@ -1,12 +1,12 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_turn_view.h"
 
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0222c53c(int (*filter)(Ov020Effect *effect, int player, int slot));
 extern int Ov020_TributeOwnSlot(int player, int slot);
 
-int Ov020_StartDeSpellGermWeapon(Ov020Effect *effect) {
+int Ov020_StartDeSpellGermWeapon(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int count = gOv020_Duel_DeckCount[(1 - effect->player) & 1].value;
 
     switch (gOv020_Chain.startState) {

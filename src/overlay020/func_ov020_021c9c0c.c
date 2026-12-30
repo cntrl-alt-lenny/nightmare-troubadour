@@ -24,7 +24,7 @@ int func_ov020_021c9c0c(int player) {
         }
         return 0;
     }
-    if (data_ov020_0227ff30.unk300_5 == 0) {
+    if (data_ov020_0227ff30.reply.unk300_5 == 0) {
         if (func_ov020_021bb1f8() != 0) {
             return 1;
         }

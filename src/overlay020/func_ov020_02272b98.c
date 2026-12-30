@@ -2,7 +2,7 @@
 
 extern Ov020_02276504 *func_ov020_02276504(int cardId);
 
-Ov020_02276504 *func_ov020_02272b98(int unused, int cardId, int allowFallback) {
+Ov020_02276504 *func_ov020_02272b98(void *unused, int cardId, int allowFallback) {
     Ov020_02276504 *view = func_ov020_02276504(cardId);
 
     if (allowFallback == 0) {

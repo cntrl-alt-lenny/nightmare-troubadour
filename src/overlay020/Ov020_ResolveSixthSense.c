@@ -1,3 +1,5 @@
+#include "game/ov020_request_values.h"
+#include "game/ov020_turn_view.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_effect.h"
 #include "game/ov020_chain_state.h"
@@ -7,24 +9,24 @@
 #include "game/ov020_prompt.h"
 #include "game/ov020_request.h"
 
-int Ov020_ResolveSixthSense(Ov020Effect *self) {
+int Ov020_ResolveSixthSense(Ov020Effect *self, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (gOv020_PlayerTypes[self->player] == 1) {
-            gOv020_Duel.dialogResult = 0x60;
+            data_ov020_0228204c.dialogResult = 0x60;
         } else {
             Ov020_AskForDieFaces(0x128, 2);
         }
         return 0x7f;
     case 0x7f:
-        gOv020_Chain.resolveFlags = gOv020_Duel.dialogResult;
-        Ov020_RequestCardPromptWithValue(1-self->player, self->id, gOv020_Duel.dialogResult);
+        gOv020_Chain.resolveFlags = data_ov020_0228204c.dialogResult;
+        Ov020_RequestCardPromptWithValue(1-self->player, self->id, data_ov020_0228204c.dialogResult);
         return 0x7e;
     case 0x7e:
         Ov020_RequestDieRoll(1-self->player, -1);
         return 0x7d;
     case 0x7d: {
-        int index = gOv020_Duel.replyValues[0];
+        int index = data_ov020_02282a4c.replyValues[0];
         unsigned int flags = gOv020_Chain.resolveFlags;
         if (flags & (1 << index)) {
             Ov020_QueueEffectDraw(self->player, index);

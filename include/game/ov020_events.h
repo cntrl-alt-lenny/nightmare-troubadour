@@ -14,7 +14,11 @@ void Ov020_EndEventGroup(void);
 int Ov020_MatchesArchfiendDieRoll(int id, int roll);
 int func_ov020_02235870(int player, int cardId);
 int func_ov020_02235964(int player, int cardId);
-int Ov020_TriggerAreaEffectById(int player, u32 cardId);
+int Ov020_TriggerAreaEffectById(int player, int cardId);
 void Ov020_TriggerControlChangeEffects(int from, int to);
+
+int Ov020_CheckPackedEffectActivation(u32 packed, u16 copy, int value);
+
+int func_ov020_021e04ec(u32 packed, u16 copy, int value);
 
 #endif /* GAME_OV020_EVENTS_H_ */

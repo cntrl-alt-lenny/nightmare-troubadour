@@ -2,7 +2,7 @@
 #include "game/ov020_ai_targets.h"
 #include "game/ov020_field_counts.h"
 
-int Ov020_AiRepliesWithNonAggressionArea(Ov020Effect *effect) {
+int Ov020_AiRepliesWithNonAggressionArea(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (Ov020_AiHasDiscardCandidate(effect->player) == 0) {
         return 0;
     }

@@ -5,7 +5,7 @@ extern int func_ov020_02232fec(int player);
 extern int Ov020_CountMonsters(int player);
 extern int Ov020_AiCompareBoards(int player);
 
-int Ov020_AiUsesCyberStein(Ov020Effect *effect) {
+int Ov020_AiUsesCyberStein(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (Ov020_CanStillEnterBattlePhase(effect->player) == 0) {
         return 0;
     }

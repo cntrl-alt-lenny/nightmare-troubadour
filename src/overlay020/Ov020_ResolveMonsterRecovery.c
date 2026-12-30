@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_field.h"
 #include "game/ov020_effect_choices.h"
 #include "game/ov020_chain.h"
@@ -13,7 +14,7 @@
 /* Returns the target to the Deck (a Fusion Monster to the Extra Deck) and then the hand, one card
  * per step. After the shuffle the player draws as many cards as were in the hand. The other Deck
  * is shuffled too if a card in the hand belonged to the other player. */
-int Ov020_ResolveMonsterRecovery(Ov020Effect *effect) {
+int Ov020_ResolveMonsterRecovery(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int target;
 
     if (effect->effectNegated) {
@@ -26,13 +27,13 @@ int Ov020_ResolveMonsterRecovery(Ov020Effect *effect) {
             if (!Ov020_ReturnSlotToDeck(effect, (u8)target, (u8)((u16)target >> 8))) {
                 return 0;
             }
-            DRAW_COUNT = DUEL.players[effect->player & 1].handCount;
+            DRAW_COUNT = gOv020_HandCounts[effect->player & 1].value;
             SHUFFLE_OTHER_DECK = 0;
             return 0x7f;
         }
         return 0;
     case 0x7f:
-        if (DUEL.players[effect->player & 1].handCount) {
+        if (gOv020_HandCounts[effect->player & 1].value) {
             if (effect->player != DUEL.players[effect->player & 1].hand[0].player) {
                 SHUFFLE_OTHER_DECK = 1;
             }

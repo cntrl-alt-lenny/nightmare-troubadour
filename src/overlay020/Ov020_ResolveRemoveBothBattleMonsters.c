@@ -6,7 +6,7 @@
 extern int func_ov020_021d6f18(Ov020Effect *effect, int combatant, int flags);
 extern int Ov020_RemoveSlotFromPlay(Ov020Effect *effect, int player, int slot, int flags);
 
-int Ov020_ResolveRemoveBothBattleMonsters(Ov020Effect *effect) {
+int Ov020_ResolveRemoveBothBattleMonsters(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
 
     for (i = 0; i < 2; i++) {

@@ -7,7 +7,7 @@ extern int func_ov020_02218e3c(int fusionId);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 
-int func_ov020_02254e10(Ov020Effect *effect) {
+int func_ov020_02254e10(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
     int materialCount;
 

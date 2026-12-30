@@ -1,3 +1,4 @@
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
@@ -11,9 +12,8 @@ extern int Ov020_DestroySlot(Ov020Effect *effect, int player, int slot);
 extern int Ov020_GetSlotAttack(int player, int slot);
 extern void Ov020_QueueShowHandCard(int player, int copy);
 extern int Card_IsMonster(int id);
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
-int Ov020_ResolveVirusDestruction(Ov020Effect *effect) {
+int Ov020_ResolveVirusDestruction(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
     int sign;
     int id;

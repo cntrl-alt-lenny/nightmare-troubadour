@@ -3,7 +3,7 @@
 
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForPairedExtraDeckSummon(int player, int id) {
+void Ov020_ListCardsForPairedExtraDeckSummon(int player, int id, int unusedFilter) {
     u32 i;
     int other;
 

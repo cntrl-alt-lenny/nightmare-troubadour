@@ -1,3 +1,4 @@
+#include "game/ov020_effect.h"
 #include "game/ov020_player.h"
 
 extern int func_ov020_021bfe00(int player, int slot, int cardId);
@@ -5,7 +6,7 @@ extern int Ov020_GetEquippedSlot(int player, int slot);
 extern int func_ov020_021c0274(int player, int slot);
 extern int func_ov020_021bc568(int player, int slot, int targetPlayer, int targetSlot);
 
-int Ov020_FitsSlotTailorOfTheFickle(void *effect, int player, int slot) {
+int Ov020_FitsSlotTailorOfTheFickle(Ov020Effect *unusedEffect, int player, int slot) {
     int i;
     int j;
     int link;

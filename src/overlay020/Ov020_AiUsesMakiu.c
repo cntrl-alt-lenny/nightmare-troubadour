@@ -4,7 +4,7 @@
 extern int Ov020_CountFaceUpCardsOf(int player, int id);
 extern int Ov020_GetSlotDefense(int player, int slot);
 
-int Ov020_AiUsesMakiu(Ov020Effect *effect) {
+int Ov020_AiUsesMakiu(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
 
     if (Ov020_CountFaceUpCardsOf(effect->player, 0xfbc) == 0) {

@@ -4,7 +4,7 @@
 #include "game/ov020_field_counts.h"
 #include "game/ov020_prediction.h"
 
-int Ov020_AiUsesMindControl(Ov020Effect *effect) {
+int Ov020_AiUsesMindControl(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (Ov020_CountSlotMatches(effect->player, ALTAR_FOR_TRIBUTE) != 0) {
         return 1;
     }

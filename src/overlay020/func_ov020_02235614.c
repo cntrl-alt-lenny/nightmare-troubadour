@@ -1,8 +1,9 @@
+#include "game/ov020_events.h"
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 
 extern int Ov020_GetSlotEffectValue(int player, int slot, int effectId);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);
 
 int func_ov020_02235614(int turnPlayer) {

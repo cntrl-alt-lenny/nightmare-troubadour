@@ -1,8 +1,7 @@
 #include "game/ov020_effect.h"
 #include "game/ov020_events.h"
 
-int Ov020_CheckPackedEffectActivation(u32 packed, u16 copy, int value)
-{
+int Ov020_CheckPackedEffectActivation(u32 packed, u16 copy, int value) {
     Ov020Effect effect = {0};
     effect.id = packed;
     effect.player = (packed & 0x80000000) >> 31;

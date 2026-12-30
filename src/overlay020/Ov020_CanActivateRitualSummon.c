@@ -4,7 +4,7 @@ extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountActiveCards(int id);
 extern int func_ov020_022217a4(Ov020Effect *effect, int idx);
 
-int Ov020_CanActivateRitualSummon(Ov020Effect *effect) {
+int Ov020_CanActivateRitualSummon(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int i;
 
     if (Ov020_CanSpecialSummon(effect->player) == 0) {

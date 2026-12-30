@@ -1,3 +1,4 @@
+#include "game/ov020_status.h"
 #include "game/background_load.h"
 
 typedef struct {
@@ -9,7 +10,7 @@ extern const StatusPicture data_ov020_0227dafc[12];
 extern void *func_02006d98(const char *path, int mode);
 extern void func_02006d70(void *arg0);
 
-void func_ov020_0226e73c(int unused) {
+void func_ov020_0226e73c(Ov020DuelStatus *unused) {
     GraphicsLoadRequest load;
     int i;
     void *file;

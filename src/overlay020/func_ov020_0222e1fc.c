@@ -1,3 +1,5 @@
+#include "game/ov020_effect_steps.h"
+#include "game/ov020_display_commands.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_turn_view.h"
 
@@ -5,14 +7,12 @@ extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);
 extern void func_ov020_021ddc08(int player, u16 a, int b);
 extern void func_ov020_021d5df0(int a, int b, int c, int d, int unused);
-extern void Ov020_QueueShowCardEffect(int player, int cardId);
 extern int Ov020_DestroySlotBySourceId(int player, int slot, int opposing, int sourceCardId);
 extern int Ov020_ReturnSlotToDeckBySourceId(int player, int slot, int opposingEffect, u16 sourceCardId);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int Ov020_IsLastTurnBattle(void);
 extern int Ov020_SlotHasEffectKind(int player, int slot, int effectId, int value);
 extern int func_ov020_021c1980(int player, int slot, int mode);
-extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 
 int func_ov020_0222e1fc(int player) {

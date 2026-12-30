@@ -1,9 +1,9 @@
+#include "game/ov020_core.h"
 #include "game/ov020_player.h"
 
-extern void Ov020_ComputeCardStats(int player, int slot, int *stats);
 extern u32 Card_GetLevel(int id);
 
-void func_ov020_02248210(int player, int slot, int *stats) {
+void func_ov020_02248210(int player, int slot, Ov020CardStats *stats) {
     int id;
 
     if (Ov020_GetSlot(player, slot)->faceUp == 0) {
@@ -28,17 +28,17 @@ void func_ov020_02248210(int player, int slot, int *stats) {
             Ov020_ComputeCardStats(player, slot, stats);
             return;
         }
-        stats[3] = Card_GetLevel(id);
-        if (stats[3] <= 4) {
-            stats[4] = 1200;
-            stats[5] = 1000;
+        stats->values[3] = Card_GetLevel(id);
+        if (stats->values[3] <= 4) {
+            stats->values[4] = 1200;
+            stats->values[5] = 1000;
         } else {
-            stats[4] = 2100;
-            stats[5] = 1800;
+            stats->values[4] = 2100;
+            stats->values[5] = 1800;
         }
-        stats[2] = 0;
-        stats[1] = 0;
-        stats[0] = 0;
+        stats->values[2] = 0;
+        stats->values[1] = 0;
+        stats->values[0] = 0;
     } else {
         Ov020_ComputeCardStats(player, slot, stats);
     }

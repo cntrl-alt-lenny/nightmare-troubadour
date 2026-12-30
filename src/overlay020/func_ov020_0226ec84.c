@@ -1,6 +1,4 @@
-typedef struct {
-    void *script;
-} Ov020CardText;
+#include "game/ov020_view.h"
 
 extern void func_0202905c(int arg0, int arg1);
 

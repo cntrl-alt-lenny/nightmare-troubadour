@@ -1,14 +1,11 @@
-typedef struct {
-    int unk0[32];
-    int unk80[32];
-} SmallCardCache;
+#include "game/ov020_board.h"
 
-void func_ov020_02259348(SmallCardCache *cache) {
+void func_ov020_02259348(Ov020SmallCardCache *cache) {
     int i;
 
-    for (i = 0; i < 32; i++) {
-        if (cache->unk0[i] != 0) {
-            cache->unk80[i]++;
+    for (i = 0; i < SMALL_CARD_SLOTS; i++) {
+        if (cache->cardIds[i] != 0) {
+            cache->ages[i]++;
         }
     }
 }

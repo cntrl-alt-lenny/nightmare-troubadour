@@ -1,10 +1,10 @@
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_effect.h"
 
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern int Card_GetAttack(int id);
 extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
 
-int Ov020_ResolveInfernoFireBlast(Ov020Effect *effect) {
+int Ov020_ResolveInfernoFireBlast(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     Ov020_QueueAddPlayerEffect(effect->player, effect->id, 1, 0);
     if (effect->effectNegated) {
         return 0;

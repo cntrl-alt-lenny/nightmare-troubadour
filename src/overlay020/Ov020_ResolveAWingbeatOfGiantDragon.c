@@ -1,9 +1,8 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_turn_view.h"
 
-typedef int (*TargetFilter)(Ov020Effect *effect, int player, int slot);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0222c53c(TargetFilter filter);
 extern int Ov020_ReturnSlotToHand(Ov020Effect *effect, int player, int slot);
 extern int Ov020_ResolveDestroyFittingSlots(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 

@@ -7,7 +7,7 @@ extern int Card_GetFrame(int id);
 extern int Card_GetFlipKind(int id);
 extern int func_ov020_02246b64(int id);
 
-int Ov020_AiUsesMonsterReborn(Ov020Effect *effect) {
+int Ov020_AiUsesMonsterReborn(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     Ov020CardWord *chosen;
     int id;
     int attack, defence;

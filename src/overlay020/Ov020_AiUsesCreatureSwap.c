@@ -3,7 +3,7 @@
 
 extern int Card_IsToken(int id);
 
-int Ov020_AiUsesCreatureSwap(Ov020Effect *effect) {
+int Ov020_AiUsesCreatureSwap(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
 
     for (i = 0; i < 5; i++) {

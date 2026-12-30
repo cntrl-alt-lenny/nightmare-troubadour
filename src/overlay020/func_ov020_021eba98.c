@@ -1,9 +1,9 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 
 extern int func_ov020_021eea6c(Ov020Effect *effect);
-extern void Ov020_ShowPrompt(int player, int text);
-extern int func_ov020_021e9fa0(Ov020Effect *effect, Ov020Effect *previous);
+extern int func_ov020_021e9fa0(Ov020Effect *effect, Ov020Effect *unusedPrevious);
 extern void Ov020_QueueLoseLifePointsAsCost(int player, int amount);
 
 int func_ov020_021eba98(Ov020Effect *effect, Ov020Effect *previous) {

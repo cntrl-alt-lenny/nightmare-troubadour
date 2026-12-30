@@ -1,16 +1,7 @@
+#include "game/ov020_dialog.h"
 #include <nitro/g2.h>
 
 typedef unsigned short u16;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-    int unk14;
-    int unk18;
-} Ov020Button;
 
 typedef struct {
     int palette;
@@ -23,50 +14,50 @@ typedef struct {
 
 extern const Ov020ButtonStyle data_ov020_0227d7c8[];
 
-static inline int IsPressed(Ov020Button *button) {
-    if (button->unk0 != 0 && button->unk18 != 0) {
+static inline int IsPressed(Ov020DialogButton *button) {
+    if (button->active != 0 && button->pressTicks != 0) {
         return 1;
     } else {
         return 0;
     }
 }
 
-void func_ov020_022625c8(Ov020Button *button) {
+void func_ov020_022625c8(Ov020DialogButton *button) {
     int picture;
     int tile;
     int y;
     int x;
 
-    if (button->unk0 == 0 || button->unk8 == 14) {
+    if (button->active == 0 || button->label == 14) {
         return;
     }
-    if (button->unk8 >= 15) {
+    if (button->label >= 15) {
         if (IsPressed(button)) {
-            picture = !(button->unk18 & 4);
+            picture = !(button->pressTicks & 4);
         } else {
-            picture = button->unk4;
+            picture = button->highlight;
         }
-        tile = (data_ov020_0227d7c8[button->unk8].palette << 12) | (button->unk14 / 64 + picture * 16);
+        tile = (data_ov020_0227d7c8[button->label].palette << 12) | (button->tiles / 64 + picture * 16);
         for (y = 0; y < 4; y++) {
             for (x = 0; x < 4; x++) {
                 MapRow *rows = (MapRow *)G2S_GetBG2ScrPtr();
 
-                rows[button->unk10 + y].tiles[button->unkC + x] = tile;
+                rows[button->y + y].tiles[button->x + x] = tile;
                 tile++;
             }
         }
     } else {
         if (IsPressed(button)) {
-            picture = !(button->unk18 & 4);
+            picture = !(button->pressTicks & 4);
         } else {
-            picture = button->unk4;
+            picture = button->highlight;
         }
-        tile = (data_ov020_0227d7c8[button->unk8].palette << 12) | (picture * 24 + button->unk14 / 64);
+        tile = (data_ov020_0227d7c8[button->label].palette << 12) | (picture * 24 + button->tiles / 64);
         for (y = 0; y < 4; y++) {
             for (x = 0; x < 6; x++) {
                 MapRow *rows = (MapRow *)G2S_GetBG3ScrPtr();
 
-                rows[button->unk10 + y].tiles[button->unkC + x] = tile;
+                rows[button->y + y].tiles[button->x + x] = tile;
                 tile++;
             }
         }

@@ -1,9 +1,9 @@
+#include "game/ov020_events.h"
+#include "game/ov020_slot_stats.h"
 #include "game/ov020_player.h"
 #include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
-extern int Ov020_CheckPackedEffectActivation(u32 packed, int copy, int value);
 extern void Ov020_RequestCardPrompt(int player, int id);
 extern void func_ov020_021dff9c(u32 packed, int copy);
 

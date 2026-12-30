@@ -1,19 +1,17 @@
+#include "game/ov020_ai_filter.h"
+#include "game/ov020_field_selection.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-typedef int (*TargetFilter)(int player, int area, int index);
-
 extern int func_ov020_021c2248(int player, int slot, int mode);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void func_ov020_02232e70(AttackSnapshot *snapshot);
 extern void Ov020_QueueLoseLifePointsAsCost(int player, int amount);
 extern int Ov020_AskForCoinChoice(int text);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0224dcf4(int player, int cardId, TargetFilter filter);
-extern void func_ov020_0222c5a4(TargetFilter filter);
 extern int Ov020_TributeOwnSlot(int player, int slot);
 extern int func_ov020_02232c54(int player);
 extern void Ov020_RequestCoinToss(int player, int slot, int count, int prediction);

@@ -3,7 +3,7 @@
 
 extern int Ov020_CountActiveCards(int id);
 
-int Ov020_ResolveDarknessApproaches(Ov020Effect *effect) {
+int Ov020_ResolveDarknessApproaches(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int location;
     int player;
     int slot;

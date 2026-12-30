@@ -1,11 +1,11 @@
+#include "game/ov020_summon.h"
 #include "game/ov020_card_word.h"
 #include "game/ov020_effect.h"
 
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountFreeMonsterZones(int player);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 
-int Ov020_ResolveSummonSingleToken(Ov020Effect *effect) {
+int Ov020_ResolveSummonSingleToken(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (Ov020_CanSpecialSummon(effect->player) == 0) {
         return 0;
     }

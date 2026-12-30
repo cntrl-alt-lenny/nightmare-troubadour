@@ -1,9 +1,9 @@
+#include "game/ov020_piles.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 
 extern int Ov020_RunCanActivateTest(Ov020Effect *effect, Ov020Effect *context);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_021dbd6c(int player, u16 card, int arg2, int arg3);
 extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
 extern void Ov020_RequestShowOtherDeck(int player);
 extern void Ov020_QueueDeckShuffle(int player);

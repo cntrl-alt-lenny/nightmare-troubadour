@@ -1,5 +1,8 @@
 #include "game/ov020_records.h"
 
+/* Interior label at the two flag words following the counters. */
+extern u32 data_ov020_0227f918[2];
+
 void Ov020_SetDuelRecord(int id, int value) {
     int bit;
 
@@ -9,8 +12,8 @@ void Ov020_SetDuelRecord(int id, int value) {
     }
     bit = id - FIRST_RECORD_BIT;
     if (value != 0) {
-        gOv020_DuelRecordCounters.bits[bit / 32] |= 1 << (bit % 32);
+        data_ov020_0227f918[bit / 32] |= 1u << (bit % 32);
     } else {
-        gOv020_DuelRecordCounters.bits[bit / 32] &= ~(1 << (bit % 32));
+        data_ov020_0227f918[bit / 32] &= ~(1u << (bit % 32));
     }
 }

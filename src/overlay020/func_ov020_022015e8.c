@@ -1,7 +1,7 @@
 #include "game/ov020_effect.h"
 #include "game/ov020_effect_steps.h"
 
-int func_ov020_022015e8(Ov020Effect *effect) {
+int func_ov020_022015e8(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int location;
 
     if (Ov020_IsTargetStillThere(effect, 0, &location) != 0) {

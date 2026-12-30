@@ -1,3 +1,4 @@
+#include "game/ov020_effects.h"
 #include "game/ov020_duel.h"
 
 typedef struct {
@@ -8,9 +9,7 @@ typedef struct {
 extern int func_ov020_021c0448(int player, int slot);
 extern u32 Card_GetLevel(int id);
 extern u32 Card_GetType(int id);
-extern Ov020Node *Ov020_FindSlotNodeWhere(
-        int player, int slot, int (*test)(Ov020Node *, Unk_021c61e8_b *), Unk_021c61e8_b *context);
-extern int func_ov020_021c61e8(Ov020Node *a, Unk_021c61e8_b *b);
+extern int func_ov020_021c61e8(Ov020Node *a, void *record);
 extern int func_ov020_021c63d4(int a, int b, int c);
 
 int func_ov020_021c6c60(int player, int slot) {

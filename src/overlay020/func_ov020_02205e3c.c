@@ -2,7 +2,7 @@
 
 extern int Ov020_DestroySlots(Ov020Effect *effect, int mask);
 
-int func_ov020_02205e3c(Ov020Effect *effect) {
+int func_ov020_02205e3c(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int location;
     int mask = 0;
     int i;

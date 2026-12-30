@@ -4,7 +4,7 @@
 extern int func_ov020_021c0274(int player, int slot);
 extern int Ov020_HasAttachmentFromSlot(int sourcePlayer, int sourceSlot, int player, int targetSlot);
 extern int func_ov020_021bc568(int player, int slot, int targetPlayer, int targetSlot);
-extern int Ov020_FitsSlotCardAttachedToMonster(Ov020Effect *effect, int player, int slot);
+extern int Ov020_FitsSlotCardAttachedToMonster(Ov020Effect *unusedEffect, int player, int slot);
 
 int Ov020_FitsSlotCyberRaider(Ov020Effect *effect, int player, int slot) {
     int side;

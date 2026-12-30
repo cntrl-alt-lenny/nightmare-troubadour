@@ -1,3 +1,4 @@
+#include "game/ov020_turn_view.h"
 #include "game/ov020_field.h"
 #include "game/ov020_effect_choices.h"
 #include "game/ov020_chain.h"
@@ -6,7 +7,7 @@
 #include "game/ov020_piles.h"
 
 /* targets[player] keeps how many cards each player discards, and so draws. */
-int Ov020_ResolveCardDestruction(Ov020Effect *effect) {
+int Ov020_ResolveCardDestruction(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i, j, player;
     int step;
 
@@ -16,7 +17,7 @@ int Ov020_ResolveCardDestruction(Ov020Effect *effect) {
     switch (step = EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
         for (i = 0; i < 2; i++) {
-            player = DUEL.turnPlayer ^ i;
+            player = data_ov020_0228204c.turnPlayer ^ i;
             effect->targets[player] = DUEL.players[player & 1].handCount;
             for (j = DUEL.players[player & 1].handCount - 1; j >= 0; j--) {
                 Ov020_DiscardHandCard(player, j, effect->player != player ? 1 : 0);
@@ -25,10 +26,10 @@ int Ov020_ResolveCardDestruction(Ov020Effect *effect) {
         return 0x7f;
     case 0x7f:
         Ov020_BeginEventGroup();
-        Ov020_QueueEffectDraw(DUEL.turnPlayer, effect->targets[DUEL.turnPlayer]);
+        Ov020_QueueEffectDraw(data_ov020_0228204c.turnPlayer, effect->targets[data_ov020_0228204c.turnPlayer]);
         return 0x7e;
     case 0x7e:
-        player = 1 - DUEL.turnPlayer;
+        player = 1 - data_ov020_0228204c.turnPlayer;
         Ov020_QueueEffectDraw(player, effect->targets[player]);
         Ov020_EndEventGroup();
         return 0x7d;

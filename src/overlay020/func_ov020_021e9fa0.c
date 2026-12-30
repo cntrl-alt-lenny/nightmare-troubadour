@@ -11,7 +11,7 @@ extern void func_ov020_021b88fc(int text, int first, int second, int third, int 
 extern void Ov020_RequestCardPromptWithValue(int player, int effectId, int value);
 extern void Ov020_QueueLoseLifePointsAsCost(int player, int amount);
 
-int func_ov020_021e9fa0(Ov020Effect *effect, Ov020Effect *previous) {
+int func_ov020_021e9fa0(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     u32 flags;
     int first;
 

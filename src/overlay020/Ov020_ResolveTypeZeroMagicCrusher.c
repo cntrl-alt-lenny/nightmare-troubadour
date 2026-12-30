@@ -4,7 +4,7 @@
 
 /* If the start step chose to discard a Spell (discardChoice) and the card is still in its slot,
  * requests 500 damage to the opponent, unless negated. */
-int Ov020_ResolveTypeZeroMagicCrusher(Ov020Effect *effect) {
+int Ov020_ResolveTypeZeroMagicCrusher(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }

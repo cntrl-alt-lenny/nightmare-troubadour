@@ -10,7 +10,7 @@ extern int func_ov020_021c2248(int player, int slot, int mode);
 
 #define AT_LEAST_ZERO(x) ((x) < 0 ? 0 : (x))
 
-int func_ov020_0224b388(Ov020Effect *effect) {
+int func_ov020_0224b388(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->event == 0x14) {
         int side = effect->player;
         int slot;

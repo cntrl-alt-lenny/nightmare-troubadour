@@ -1,13 +1,6 @@
-typedef unsigned short u16;
+#include "game/ov020_effects.h"
 
-typedef struct {
-    u16 unk0;
-    u16 kind : 4;
-    u16 parameter : 4;
-    u16 unk2_8 : 8;
-} Ov020Node;
-
-int func_ov020_02228dc8(Ov020Node *node) {
+int func_ov020_02228dc8(Ov020Node *node, void *unusedContext) {
     switch (node->kind) {
     case 10:
     case 11:

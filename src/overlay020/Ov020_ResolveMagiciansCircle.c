@@ -1,14 +1,8 @@
+#include "game/ov020_summon.h"
+#include "game/ov020_card_word.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u32 id : 13;
-    u32 copyLow : 1;
-    u32 unk0_14 : 8;
-    u32 copyHigh : 7;
-    u32 unk0_29 : 3;
-} Ov020CardWord;
 
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountFreeMonsterZones(int player);
@@ -16,10 +10,9 @@ extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void Ov020_RequestCardListChoice(int player, int effectId, int value);
 extern void Ov020_RequestShowOtherDeck(int player);
 extern void *Ov020_GetCardWordByCopy(int copy);
-extern void func_ov020_02241118(int player, Ov020CardWord *card, int faceUp, int position, u32 sourceAndFlags);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveMagiciansCircle(Ov020Effect *self) {
+int Ov020_ResolveMagiciansCircle(Ov020Effect *self, Ov020Effect *unusedPrevious) {
     int side = data_ov020_0228204c.turnPlayer ^ gOv020_Chain.resolveValue;
 
     switch (gOv020_Chain.resolveResult) {

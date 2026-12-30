@@ -1,49 +1,11 @@
+#include "game/main_shared.h"
+#include "game/ov020_view.h"
+#include "game/scene2d.h"
+#include "game/ov020_shared.h"
+#include "game/ov020_board.h"
 #include "game/ov020_status.h"
-typedef signed char s8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
-
-typedef struct Ov020BoardCard {
-    s8 active;
-    s8 extraRotation;
-    s8 angle;
-    s8 flip;
-    short moveTicks;
-    short x, y;
-    Ov020BoardLocation location;
-    int cardId;
-    int flashTicks;
-} Ov020BoardCard;
-
-typedef struct {
-    int x, y, z;
-} Ov020EffectPoint;
-
-typedef struct {
-    int script;
-    int effectId;
-} Ov020SpriteEffect;
-
-typedef struct {
-    int unk0;
-    char pad4[0x24];
-} Ov020Entry;
 
 typedef struct Script Script;
-
-typedef struct {
-    Script *script;
-    char pad4[0x30];
-    Ov020Entry entries[8];
-} Ov020Entries;
 
 typedef struct {
     Ov020Entries view;
@@ -70,39 +32,15 @@ typedef struct {
     int unkc74;
 } Ov020Animation;
 
-typedef struct {
-    short id;
-    char pad2[6];
-    short unk8;
-    short unka;
-    short unkc;
-    short unke;
-    short unk10;
-    short unk12;
-} Unk_0206bd90;
-
-typedef struct {
-    short id;
-    char pad2[0x16];
-} Unk_0206c0e0;
-
-typedef struct Ov020BoardEntries Ov020BoardEntries;
-struct SoundEntry;
-
-extern Ov020BoardEntries data_ov020_02282ec4;
-extern Ov020SpriteEffect data_ov020_02284280[16];
 extern const char data_ov020_0227f66c[];
 extern const char data_ov020_0227f658[];
 
-extern Ov020BoardCard *Ov020_FetchBoardCardEntry(Ov020BoardEntries *board, int player, int area, int index);
 extern int Card_IsToon(int id);
-extern Unk_0206bd90 *func_ov020_02272b98(void *unused, int cardId, int allowFallback);
-extern Unk_0206c0e0 *func_ov020_02272bd4(void *unused, int id, int allowFallback);
-extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *position, int arg4);
+extern Ov020_02276504 *func_ov020_02272b98(void *unused, int cardId, int allowFallback);
+extern Main_0206c0e0 *func_ov020_02272bd4(void *unused, int id, int allowFallback);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_ov020_02256dcc(void);
-extern int func_0202d1d0(int arg0, int arg1, int arg2);
+extern int func_0202d1d0(unsigned int id, int volume, int frames);
 extern void *Script_FindObject(Script *script, int type, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);
 extern int Script_GetSharedValue(int index);
@@ -127,7 +65,7 @@ int func_ov020_0227253c(Ov020Animation *self) {
     switch (self->step) {
     case 0: {
         Ov020BoardLocation selection = self->selected;
-        Ov020BoardCard *card = Ov020_FetchBoardCardEntry(&data_ov020_02282ec4, selection.player, selection.area, selection.index);
+        Ov020BoardCard *card = Ov020_FetchBoardCardEntry(&data_ov020_02282ec4.entries, selection.player, selection.area, selection.index);
 
         data_ov020_02283560.visible = 0;
         self->cardId = card->active ? card->cardId : 0xfe0;
@@ -142,7 +80,7 @@ int func_ov020_0227253c(Ov020Animation *self) {
         break;
     }
     case 1: {
-        Ov020SpriteEffect *array = data_ov020_02284280;
+        Ov020SpriteEffect *array = data_ov020_02284280.slots;
         int flags;
         int effectId;
 
@@ -173,7 +111,7 @@ int func_ov020_0227253c(Ov020Animation *self) {
     }
     case 2: {
         int wait;
-        Unk_0206bd90 *view;
+        Ov020_02276504 *view;
 
         if (isInRange(self->cardId)) {
             wait = 0x48;
@@ -227,7 +165,7 @@ int func_ov020_0227253c(Ov020Animation *self) {
                 break;
             }
             if (effectId >= 0) {
-                func_ov020_022761e8(data_ov020_02284280, effectId, 0, &self->position, 0);
+                func_ov020_022761e8(data_ov020_02284280.slots, effectId, 0, &self->position, 0);
             }
             self->unkc64 = 1;
             self->unkc60 = 1;
@@ -268,7 +206,7 @@ int func_ov020_0227253c(Ov020Animation *self) {
         self->timer = 0;
         break;
     case 5: {
-        Ov020SpriteEffect *array = data_ov020_02284280;
+        Ov020SpriteEffect *array = data_ov020_02284280.slots;
 
         if (self->timer == 30) {
             self->unkc70 = 1;

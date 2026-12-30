@@ -3,7 +3,7 @@
 
 extern int Ov020_IsTrapMonster(int player, int slot);
 
-int Ov020_FitsSlotDestroyOtherFaceUpSpellTrap(Ov020Effect *effect, int player, int slot) {
+int Ov020_FitsSlotDestroyOtherFaceUpSpellTrap(Ov020Effect *unusedEffect, int player, int slot) {
     if (slot < 5 && Ov020_IsTrapMonster(player, slot) == 0) {
         return 0;
     }

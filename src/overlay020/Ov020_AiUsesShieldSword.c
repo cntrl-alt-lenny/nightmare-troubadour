@@ -1,7 +1,7 @@
 #include "game/ov020_ai.h"
 #include "game/ov020_prediction.h"
 
-int Ov020_AiUsesShieldSword(Ov020Effect *effect) {
+int Ov020_AiUsesShieldSword(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int A, B, C, D;
     int max_ab;
 

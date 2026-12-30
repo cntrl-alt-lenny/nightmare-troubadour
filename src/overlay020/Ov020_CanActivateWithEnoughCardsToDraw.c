@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_effect_cards.h"
 #include "game/ov020_effect.h"
@@ -5,7 +6,7 @@
 
 /* The acting player's Deck must hold the cards drawn: 3 for Graceful Charity, 2 for Pot of
  * Greed, 1 otherwise. */
-int Ov020_CanActivateWithEnoughCardsToDraw(Ov020Effect *effect) {
+int Ov020_CanActivateWithEnoughCardsToDraw(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int needed;
     int player;
     int deckCount;
@@ -21,6 +22,6 @@ int Ov020_CanActivateWithEnoughCardsToDraw(Ov020Effect *effect) {
         break;
     }
     player = (effect->player ^ effect->swapPlayer) & 1;
-    deckCount = (int)gOv020_Duel.players[player].deckCount;
+    deckCount = (int)gOv020_Duel_DeckCount[player].value;
     return (unsigned)deckCount >= (unsigned)needed;
 }

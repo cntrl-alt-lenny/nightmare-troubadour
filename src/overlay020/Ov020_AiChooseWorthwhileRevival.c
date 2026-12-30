@@ -7,7 +7,7 @@ extern void Ov020_AiGetHighestAttackAndDefense(int player, int *attack, int *def
 extern int Card_GetFrame(int id);
 extern int Card_GetFlipKind(int id);
 
-int Ov020_AiChooseWorthwhileRevival(Ov020Effect *effect) {
+int Ov020_AiChooseWorthwhileRevival(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int score;
     int id;
     int attack, defence;

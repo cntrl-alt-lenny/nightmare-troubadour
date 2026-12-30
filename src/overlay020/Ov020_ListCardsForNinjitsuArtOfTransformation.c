@@ -9,7 +9,7 @@ extern int Card_IsSpecialSummonOnly(int card);
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
 extern void Ov020_AddToCardList(int player, int loc, int idx);
 
-void Ov020_ListCardsForNinjitsuArtOfTransformation(int player, int unusedEffectId, u32 maxLevel) {
+void Ov020_ListCardsForNinjitsuArtOfTransformation(int player, int unusedEffectId, int maxLevel) {
     u32 i;
 
     i = 0;
@@ -21,7 +21,7 @@ void Ov020_ListCardsForNinjitsuArtOfTransformation(int player, int unusedEffectI
             if (type == 10 || type == 11 || type == 16) {
                 if (func_ov020_021c6078(player,
                             gOv020_Duel.players[player & 1].hand[i].index * 2
-                                    + gOv020_Duel.players[player & 1].hand[i].player) <= maxLevel
+                                    + gOv020_Duel.players[player & 1].hand[i].player) <= (u32)maxLevel
                     && func_0202ab44(id) != 0 && Card_IsSpecialSummonOnly(id) == 0
                     && Ov020_SlotHasEffectValue(player, 0xb, 0x12a1,
                             gOv020_Duel.players[player & 1].hand[i].index * 2
@@ -39,7 +39,7 @@ void Ov020_ListCardsForNinjitsuArtOfTransformation(int player, int unusedEffectI
             u32 type = Card_GetType(id);
 
             if (type == 10 || type == 11 || type == 16) {
-                if (Card_GetLevel(id) <= maxLevel
+                if (Card_GetLevel(id) <= (u32)maxLevel
                     && func_0202ab44(id) != 0 && Card_IsSpecialSummonOnly(id) == 0
                     && Ov020_SlotHasEffectValue(player, 0xb, 0x12a1,
                             gOv020_Duel.players[player & 1].deck[i].index * 2

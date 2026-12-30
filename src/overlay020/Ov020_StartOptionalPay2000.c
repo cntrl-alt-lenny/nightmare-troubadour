@@ -1,12 +1,12 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-extern int Ov020_AskYesNo(int text);
 extern void Ov020_QueueLoseLifePointsAsCost(int player, int amount);
 
-int Ov020_StartOptionalPay2000(Ov020Effect *effect) {
+int Ov020_StartOptionalPay2000(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player = effect->player;
 
     if (gOv020_PlayerTypes[player] == 1) {

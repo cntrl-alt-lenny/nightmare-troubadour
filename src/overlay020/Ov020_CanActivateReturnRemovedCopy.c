@@ -3,7 +3,7 @@
 extern int Ov020_GetSlotEffectValue(int player, int slot, int effectId);
 extern u32 Ov020_FindCard(u32 copy);
 
-int Ov020_CanActivateReturnRemovedCopy(Ov020Effect *effect) {
+int Ov020_CanActivateReturnRemovedCopy(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int value;
     u16 location;
 

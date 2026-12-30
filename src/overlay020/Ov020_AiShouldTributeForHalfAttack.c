@@ -3,7 +3,7 @@
 #include "game/ov020_ai_targets.h"
 #include "game/ov020_slot_stats.h"
 
-int Ov020_AiShouldTributeForHalfAttack(Ov020Effect *effect) {
+int Ov020_AiShouldTributeForHalfAttack(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
     int sum = 0;
     int value;

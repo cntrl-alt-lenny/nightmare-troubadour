@@ -1,3 +1,4 @@
+#include "game/ov020_player_fields.h"
 #include "game/card_ids.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_duel.h"
@@ -7,7 +8,7 @@
 void Ov020_ListCardsForMagicalHats(int player, int unused1, int unused2) {
     unsigned int i = 0;
     Ov020CardWord *p;
-    if (gOv020_Duel.players[player & 1].deckCount > i) {
+    if (gOv020_Duel_DeckCount[player & 1].value > i) {
         p = gOv020_Duel.players[player & 1].deck;
         do {
             if (Card_IsMonster(p->id) == 0) {

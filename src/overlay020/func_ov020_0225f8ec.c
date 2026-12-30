@@ -1,41 +1,13 @@
+#include "game/ov020_rewards.h"
+#include "game/ov020_banner.h"
+#include "game/scene2d.h"
 #include "game/main_shared.h"
 #include "game/ov020_shared.h"
 #include "game/save.h"
 #include "game/shared_scene.h"
 
-typedef struct {
-    char pad0[8];
-    int unk8;
-    char padC[0x1c - 0xc];
-    int unk1c;
-    int unk20;
-    int unk24;
-    char pad28[0x3c - 0x28];
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    char pad4c[0x84 - 0x4c];
-    unsigned short unk84[1];
-} Ov020Rewards;
-
-typedef struct {
-    int mode;
-    int unk4;
-    int step;
-} Ov020Banner;
-
-typedef struct {
-    char pad0[0xf4];
-    unsigned short unkF4;
-} Unk_020974a8;
-
-struct SoundEntry;
-
-extern Ov020Banner data_ov020_02282eb4;
-extern Unk_020974a8 data_020974a8;
+extern Main_020974a8 data_020974a8;
 extern int func_ov020_02265690(Ov020Banner *banner);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern unsigned int func_02012f0c(int level);
 extern void func_ov020_022641dc(Ov020Banner *banner, int mode, int index);
 extern unsigned int Touch_IsPressed(void);
@@ -61,8 +33,8 @@ void func_ov020_0225f8ec(Ov020Rewards *rewards) {
             if (rewards->unk40 % 8 == 0) {
                 Sound_PlayEffect(0x40, -1, 0, 1);
             }
-            if (func_02012f0c(data_020974a8.unkF4) <= gSave.clothesAndDisks && data_020974a8.unkF4 < 99) {
-                data_020974a8.unkF4++;
+            if (func_02012f0c(data_020974a8.unkf4) <= gSave.clothesAndDisks && data_020974a8.unkf4 < 99) {
+                data_020974a8.unkf4++;
                 gSave.clothesAndDisks = 0;
                 rewards->unk8++;
                 func_ov020_022641dc(&data_ov020_02282eb4, 5, 0);

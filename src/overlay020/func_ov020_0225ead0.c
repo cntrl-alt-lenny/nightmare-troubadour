@@ -1,15 +1,10 @@
-typedef struct {
-    int unk0;
-    int unk4;
-    char pad8[0x24];
-    int unk2c;
-} Dialog;
+#include "game/ov020_dialog.h"
 
 extern void Touch_GetPoint(int *x, int *y);
 extern void Touch_GetStartPoint(int *x, int *y);
-extern int func_ov020_0225ed84(Dialog *dialog);
+extern int func_ov020_0225ed84(Ov020Dialog *dialog);
 
-int func_ov020_0225ead0(Dialog *dialog, int arg1) {
+int func_ov020_0225ead0(Ov020Dialog *dialog, int arg1) {
     int x, y;
     int height, top;
 
@@ -18,12 +13,12 @@ int func_ov020_0225ead0(Dialog *dialog, int arg1) {
     } else {
         Touch_GetStartPoint(&x, &y);
     }
-    height = dialog->unk2c * 8;
+    height = dialog->height * 8;
     top = func_ov020_0225ed84(dialog);
-    if (dialog->unk4 < 0) {
+    if (dialog->mode < 0) {
         return (x >= 0x18 && x < 0xe8) && (y >= top + 6 && y < top + height - 4);
     }
-    if (dialog->unk4 == 0xb) {
+    if (dialog->mode == 0xb) {
         return x >= 0x10 && x < 0xf0;
     }
     return (x >= 0x10 && x < 0xf0) && (y >= top && y < top + height);

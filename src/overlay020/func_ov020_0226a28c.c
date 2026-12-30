@@ -1,11 +1,10 @@
+#include "game/scene2d.h"
 #include "game/main_shared.h"
 #include "game/ov020_dialog.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_view.h"
 
-struct SoundEntry;
-
-extern int func_ov020_0222c148(int player, int area, int index);
+extern int func_ov020_0222c148(int player, int area, u32 index);
 extern void func_ov020_0226ab50(Ov020_022834ac *menu, int mask);
 extern void func_ov020_0226acb4(Ov020_022834ac *menu, int button, int action);
 extern void Ov020_SetCardTextView(int view);
@@ -14,12 +13,11 @@ extern void func_ov020_0226a980(Ov020_022834ac *menu, int active);
 extern void func_ov020_0222c098(int player, int slot, int index, int action);
 extern int func_ov020_0225ecec(Ov020Dialog *dialog);
 extern unsigned int Touch_IsHeld(void);
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern void Touch_GetStartPoint(int *x, int *y);
 extern int func_ov020_0226ac7c(void *unused, int x);
 extern void Touch_GetPoint(int *x, int *y);
 extern void func_ov020_0226a898(Ov020_022834ac *menu, int index);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int isSameSelection(const Ov020BoardWord *a, const Ov020BoardWord *b) {
     return a->raw == b->raw;

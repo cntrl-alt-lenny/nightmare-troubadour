@@ -3,7 +3,7 @@
 
 extern void Ov020_QueueEquipLink(int player, u16 equip, u16 target);
 
-int Ov020_ResolveBlastWithChain(Ov020Effect *effect) {
+int Ov020_ResolveBlastWithChain(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (effect->copy != Ov020_GetSlot(effect->player, effect->slot)->card.index * 2 +
             Ov020_GetSlot(effect->player, effect->slot)->card.player) {
         return 0;

@@ -1,9 +1,7 @@
+#include "game/ov020_view.h"
 #include "game/ov020_shared.h"
 
-typedef struct Unk_02282ec4 Unk_02282ec4;
-
-extern Unk_02282ec4 data_ov020_02282ec4;
-extern void func_ov020_022679bc(Unk_02282ec4 *arg0);
+extern void func_ov020_022679bc(Ov020BoardMarkers *arg0);
 
 void func_ov020_0226a980(Ov020_022834ac *menu, int active) {
     int i = 0;
@@ -18,7 +16,7 @@ void func_ov020_0226a980(Ov020_022834ac *menu, int active) {
             menu->unk54[i] = 0;
         }
         menu->unk40[0] = data_ov020_02282ac8.unkA4 + 0xd;
-        func_ov020_022679bc(&data_ov020_02282ec4);
+        func_ov020_022679bc(&data_ov020_02282ec4.markers);
     } else {
         for (i = 0; i < 5; i++) {
             menu->unk40[i] = -1;

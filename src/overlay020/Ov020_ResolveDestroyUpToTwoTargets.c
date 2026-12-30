@@ -2,7 +2,7 @@
 #include "game/ov020_leave_field.h"
 
 /* i and location have to be declared before mask to match. */
-int Ov020_ResolveDestroyUpToTwoTargets(Ov020Effect *effect) {
+int Ov020_ResolveDestroyUpToTwoTargets(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int i;
     int location;
     int mask = 0;

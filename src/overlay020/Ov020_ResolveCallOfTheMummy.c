@@ -1,3 +1,7 @@
+#include "game/ov020_ai_filter.h"
+#include "game/ov020_field_selection.h"
+#include "game/ov020_prompt.h"
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
@@ -8,14 +12,10 @@ extern int Ov020_CountMonsters(int player);
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int func_ov020_02207728(int player, int slot, int index);
-extern void func_ov020_0224dcf4(int player, int id, int (*filter)(int player, int slot, int index));
 extern char *Card_GetTypeName(int type);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
-extern void Ov020_ShowPrompt(int player, int text);
-extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 
-int Ov020_ResolveCallOfTheMummy(Ov020Effect *effect, struct Ov020Effect *previous) {
+int Ov020_ResolveCallOfTheMummy(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     char text[0x100];
     u32 i;
 
@@ -38,7 +38,7 @@ int Ov020_ResolveCallOfTheMummy(Ov020Effect *effect, struct Ov020Effect *previou
                         func_ov020_0224dcf4(effect->player, effect->id, func_ov020_02207728);
                     } else {
                         Ov020_FormatText(text, 0x24, Card_GetTypeName(2));
-                        Ov020_ShowPrompt(effect->player, (int)text);
+                        Ov020_ShowPrompt(effect->player, Ov020_TextMessage(text));
                         func_ov020_0222c5a4(func_ov020_02207728);
                     }
                     return 0x7f;

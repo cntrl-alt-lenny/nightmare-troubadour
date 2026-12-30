@@ -4,7 +4,7 @@
 extern int Ov020_AiFindExchangeCard(int player);
 extern int func_ov020_021c45c8(int player, int cardId);
 
-int Ov020_AiUsesCardDestruction(Ov020Effect *effect) {
+int Ov020_AiUsesCardDestruction(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (gOv020_HandCounts[(1 - effect->player) & 1].value < 2) {
         return 0;
     }

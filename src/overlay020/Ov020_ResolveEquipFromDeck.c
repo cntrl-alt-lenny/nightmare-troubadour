@@ -1,3 +1,4 @@
+#include "game/ov020_piles.h"
 #include "game/ov020_chain_state.h"
 
 extern int Ov020_CountInDeck(int player, int cardId);
@@ -7,10 +8,9 @@ extern int Ov020_FindFreeSpellZone(int player);
 extern int Ov020_PlaceDeckCardByName(int player, int cardId, int slot);
 extern void Ov020_QueueEquipLink(int player, u16 source, u16 target);
 extern int func_ov020_021ee454(void);
-extern void func_ov020_021dbd6c(int player, u16 card, int arg2, int arg3);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveEquipFromDeck(Ov020Effect *effect) {
+int Ov020_ResolveEquipFromDeck(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int target = Ov020_GetTargetSlot(effect, 0);
 
     switch (gOv020_Chain.resolveResult) {

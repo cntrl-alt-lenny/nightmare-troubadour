@@ -4,7 +4,7 @@
 extern int Ov020_CountMonstersInGrave(int player);
 extern int func_ov020_021c6c60(int player, int slot);
 
-int Ov020_AiRepliesWithSkullLair(Ov020Effect *effect) {
+int Ov020_AiRepliesWithSkullLair(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int graveMonsters = Ov020_CountMonstersInGrave(effect->player);
     int slot;
 

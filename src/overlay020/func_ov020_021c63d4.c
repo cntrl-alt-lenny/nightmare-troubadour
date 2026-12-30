@@ -1,7 +1,8 @@
+#include "game/ov020_slot_stats.h"
+
 typedef unsigned int u32;
 
 extern int func_ov020_021c6484(int a, int b, int *c);
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 
 int func_ov020_021c63d4(int a, int b, int c) {
     int unk;

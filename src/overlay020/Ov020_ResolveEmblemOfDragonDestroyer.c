@@ -1,12 +1,12 @@
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_piles.h"
 
-extern void Ov020_ShowPrompt(int player, int text);
 extern int func_ov020_021b9e3c(void);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveEmblemOfDragonDestroyer(Ov020Effect *effect) {
+int Ov020_ResolveEmblemOfDragonDestroyer(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     switch (gOv020_Chain.resolveResult) {
     case 0x80:
         if (Ov020_CountListableCards(effect->player, effect->id, 0) == 0) {

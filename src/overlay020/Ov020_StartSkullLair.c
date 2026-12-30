@@ -1,29 +1,19 @@
+#include "game/ov020_chain.h"
+#include "game/ov020_card_word.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_player.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-typedef int (*TargetFilter)(Ov020Effect *effect, int player, int slot);
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} UnkCard;
-
-extern int Ov020_CanActivateRemoveMonstersByLevel(Ov020Effect *effect, Ov020Effect *previous);
-extern int Ov020_AskYesNo(int text);
+extern int Ov020_CanActivateRemoveMonstersByLevel(Ov020Effect *effect, Ov020Effect *unusedContext);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov020_CountMonstersInGrave(int player);
-extern void Ov020_ShowPrompt(int player, int text);
 extern int Ov020_AiChooseOneListCard(int player, int card, int filter);
-extern void func_ov020_021d4874(int player, UnkCard *card, int opposing);
+extern void func_ov020_021d4874(int player, Ov020CardWord *card, int opposing);
 extern int Ov020_CountMonsters(int player);
 extern int func_ov020_021c6c60(int player, int slot);
-extern void func_ov020_0222c53c(TargetFilter filter);
 extern int Ov020_RemoveSlotFromPlay(Ov020Effect *effect, int player, int slot, int flags);
 extern int Ov020_IsOwnOccupiedMonsterSlot(Ov020Effect *effect, int player, int slot);
 
@@ -109,7 +99,7 @@ int Ov020_StartSkullLair(Ov020Effect *effect, Ov020Effect *previous) {
                 } else {
                     Ov020_SelectListCardByOrder(gOv020_Chain.handlerState + 1);
                 }
-                func_ov020_021d4874(effect->player, (UnkCard *)Ov020_GetChosenListCard(), 0);
+                func_ov020_021d4874(effect->player, (Ov020CardWord *)Ov020_GetChosenListCard(), 0);
                 gOv020_Chain.handlerState++;
                 return 0;
             }

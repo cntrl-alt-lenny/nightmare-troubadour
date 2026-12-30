@@ -24,7 +24,7 @@ void func_ov020_021e0254(u32 trigger, int copy) {
             effect.value = gOv020_Chain.details[i];
             if (func_ov020_0222b798(&effect, 0)) {
                 func_ov020_021e0530(0,
-                        ((effect.player << 31) & 0x80000000) | ((effect.event << 25) & 0x7e000000) |
+                        (((unsigned int)effect.player << 31) & 0x80000000) | ((effect.event << 25) & 0x7e000000) |
                                 ((effect.swapPlayer << 24) & 0x1000000) |
                                 ((effect.category << 21) & 0xe00000) |
                                 ((effect.slot << 16) & 0x1f0000) | (effect.id & 0xffff),
@@ -34,7 +34,7 @@ void func_ov020_021e0254(u32 trigger, int copy) {
         }
     } else if (func_ov020_0222b798(&effect, 0)) {
         func_ov020_021e0530(0,
-                ((effect.player << 31) & 0x80000000) | ((effect.swapPlayer << 24) & 0x1000000) |
+                (((unsigned int)effect.player << 31) & 0x80000000) | ((effect.swapPlayer << 24) & 0x1000000) |
                         ((effect.category << 21) & 0xe00000) | ((effect.slot << 16) & 0x1f0000) |
                         (effect.id & 0xffff),
                 copy, 0);

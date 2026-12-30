@@ -2,7 +2,7 @@
 
 extern int func_ov020_021c9d34(int player);
 
-int Ov020_CanActivateInfernoTempest(Ov020Effect *effect) {
+int Ov020_CanActivateInfernoTempest(Ov020Effect *effect, Ov020Effect *unusedContext) {
     if (effect->event == 0xf) {
         DamageEvent *damage = &effect->damage;
 

@@ -1,3 +1,6 @@
+#include "game/ov020_prompt.h"
+#include "game/ov020_display_commands.h"
+#include "game/ov020_piles.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list.h"
 #include "game/ov020_list_actions.h"
@@ -6,18 +9,15 @@
 extern int Ov020_FindFreeSpellZone(int player);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int func_ov020_021b9d8c(int index);
-extern void Ov020_ShowPrompt(int player, int text);
 extern int func_ov020_021b9e3c(void);
 extern void Ov020_QueueSetSlotCounter(int player, int slot, int value);
 extern void Ov020_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer, int slot, int faceUp,
                                 int battlePosition);
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
-extern void Ov020_QueueShowCardEffect(int player, int cardId);
 extern void Ov020_DealEffectDamage(Ov020Effect *effect, int side, int amount);
-extern int Ov020_PlaceDeckCardByName(int player, u16 card, int slot);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int Ov020_ResolveDestinyBoard(Ov020Effect *effect) {
+int Ov020_ResolveDestinyBoard(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player = effect->player;
     int slot = effect->slot;
     int freeSlot = Ov020_FindFreeSpellZone(player);
@@ -101,7 +101,7 @@ int Ov020_ResolveDestinyBoard(Ov020Effect *effect) {
         return 0;
     case 0x7c:
         Ov020_QueueSetSlotCounter(player, slot, placed + 1);
-        Ov020_PlaceDeckCardByName(player, messageId, freeSlot);
+        Ov020_PlaceDeckCardByName(player, (u16)messageId, freeSlot);
         Ov020_QueueCommand((player ? 0x8000 : 0) | 0x5d, placed + 1, freeSlot, 0);
         Ov020_QueueDeckShuffle(player);
         return 0;

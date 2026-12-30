@@ -3,7 +3,7 @@
 extern int Ov020_CountFaceUpCardsOf(int player, int id);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 
-int Ov020_CanActivateWithUnmarkedNamedDragon(Ov020Effect *effect) {
+int Ov020_CanActivateWithUnmarkedNamedDragon(Ov020Effect *effect, Ov020Effect *unusedContext) {
     int requiredId;
 
     switch (effect->id) {

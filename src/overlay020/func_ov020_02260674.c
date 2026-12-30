@@ -1,22 +1,14 @@
+#include "game/ov020_dialog.h"
 #include "game/main_shared.h"
 #include "game/ov020_list.h"
 #include <nnsys/fnd_heap.h>
-
-typedef struct {
-    char pad0[4];
-    int unk4;
-    char pad8[0x50];
-    int *unk58;
-    char pad5c[4];
-    int *unk60;
-} Ov020Dialog;
 
 extern void func_02007320(void *p);
 extern void func_02007564(void *arg0, int arg1);
 extern int func_ov020_021b9e2c(void);
 extern u32 Card_GetId(int index);
 extern int Card_IsToken(int id);
-extern int func_020275d8(int id);
+extern u8 func_020275d8(int id);
 extern int Card_IsFusion(int id);
 extern int Card_IsMonster(int id);
 
@@ -40,15 +32,15 @@ void func_ov020_02260674(Ov020Dialog *dialog) {
     int count;
     int written;
 
-    if (dialog->unk58 != 0) {
-        FreeBlock(dialog->unk58);
-        dialog->unk58 = 0;
+    if (dialog->entries != 0) {
+        FreeBlock(dialog->entries);
+        dialog->entries = 0;
     }
     if (dialog->unk60 != 0) {
         FreeBlock(dialog->unk60);
         dialog->unk60 = 0;
     }
-    switch (-dialog->unk4) {
+    switch (-dialog->mode) {
     case 0x4a:
     case 0x4b:
     case 0x4c:
@@ -56,14 +48,14 @@ void func_ov020_02260674(Ov020Dialog *dialog) {
         dialog->unk60 = AllocBlock(count * 4);
         break;
     default:
-        dialog->unk58 = AllocBlock(func_ov020_021b9e2c() * 4);
+        dialog->entries = AllocBlock(func_ov020_021b9e2c() * 4);
         for (i = 0; i < func_ov020_021b9e2c(); i++) {
-            dialog->unk58[i] = i;
+            dialog->entries[i] = i;
         }
         return;
     }
     written = 0;
-    switch (-dialog->unk4) {
+    switch (-dialog->mode) {
     case 0x4a:
         for (i = 1; i < count; i++) {
             id = Card_GetId(i);

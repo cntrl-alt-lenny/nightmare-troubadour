@@ -1,14 +1,6 @@
+#include "game/scene2d.h"
+#include "game/ov020_board.h"
 #include "game/ov020_status.h"
-typedef unsigned int u32;
-
-typedef struct {
-    int x, y, z;
-} Ov020EffectPoint;
-
-typedef struct {
-    void *script;
-    int effectId;
-} Ov020SpriteEffect;
 
 typedef struct {
     char pad0[0xbbc];
@@ -20,13 +12,6 @@ typedef struct {
     char padbd0[0xc24 - 0xbd0];
     int recovery;
 } Ov020Animation;
-
-typedef struct SoundEntry SoundEntry;
-
-extern Ov020SpriteEffect data_ov020_02284280[16];
-
-extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *position, int arg4);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 
 static inline int contains(Ov020SpriteEffect *p, int id) {
     int i;
@@ -50,12 +35,12 @@ int func_ov020_0226f32c(Ov020Animation *self) {
         if (self->timer < 15) {
             break;
         }
-        func_ov020_022761e8(data_ov020_02284280, 7, self->argument, 0, 0);
+        func_ov020_022761e8(data_ov020_02284280.slots, 7, self->argument, 0, 0);
         self->step = 2;
         self->timer = 0;
         break;
     case 2: {
-        Ov020SpriteEffect *effects = data_ov020_02284280;
+        Ov020SpriteEffect *effects = data_ov020_02284280.slots;
         int frame = self->timer;
 
         if (frame == 75 || frame == 90) {

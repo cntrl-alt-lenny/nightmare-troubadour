@@ -1,3 +1,4 @@
+#include "game/ov020_chain.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_duel_info.h"
@@ -8,13 +9,10 @@ extern Ov020Effect data_ov020_02280574[];
 
 extern int func_ov020_0222c638(int player, int area);
 extern int func_ov020_0222c608(int player, int area);
-/* Ov020_GetMonsterActionMask is defined with a u16 card; the original does not narrow
-   the ID before either call, so both are declared with int here. */
 extern int Ov020_GetMonsterActionMask(int card, int player, int slot);
-extern int Ov020_GetSpellTrapActionMask(int card, int player, int slot);
+extern int Ov020_GetSpellTrapActionMask(int cardId, int player, int slot);
 extern int func_ov020_0222cf80(int id, int player, int handIndex);
 extern int func_ov020_0222c774(int player, int area, u32 index);
-extern int Ov020_GetChainReplyActionMask(void *effect, int player, int area, u32 index);
 extern int func_ov020_0223cbec(int player, int copy);
 
 int func_ov020_0222c148(int player, int area, u32 index) {

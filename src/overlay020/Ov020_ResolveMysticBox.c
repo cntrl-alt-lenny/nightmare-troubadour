@@ -6,7 +6,7 @@
 extern int Ov020_TryDestroySlot(Ov020Effect *effect, int player, int slot);
 extern void Ov020_QueueMoveSlot(u16 source, u16 destination);
 
-int Ov020_ResolveMysticBox(Ov020Effect *effect) {
+int Ov020_ResolveMysticBox(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int first, second;
     int player0, slot0, player1, slot1;
 

@@ -15,7 +15,7 @@ void Ov020_RemoveLinksFromSlot(int sourcePlayer, int sourceSlot) {
         for (slot = 0; slot <= PLAYER_EFFECTS; slot++) {
             index = Ov020_GetSlot(player, slot)->chain;
             while (index != 0) {
-                node = &DUEL.nodes[index];
+                node = &data_ov020_022821f4[index];
                 next = node->next;
                 if (node->kind >= FIRST_LINK_KIND && node->source == (u16)source) {
                     Ov020_DeleteEffectNode(index);

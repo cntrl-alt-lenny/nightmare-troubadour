@@ -1,16 +1,9 @@
+#include "game/ov020_markers.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_shared.h"
 #include "game/types.h"
 
-typedef struct Ov020BoardMarkers {
-    char pad0[0x3e0];
-    Ov020HandView hands[2];
-    char pad578[0x588 - 0x578];
-    u32 selectable[2];
-} Ov020BoardMarkers;
-
-extern int func_ov020_0222c148(int player, int area, int index);
-extern void Ov020_SetBoardCursor(struct Ov020BoardMarkers *board, int player, int area, int index);
+extern int func_ov020_0222c148(int player, int area, u32 index);
 
 void func_ov020_0226784c(Ov020BoardMarkers *board, int setCursor) {
     int pass;
@@ -34,12 +27,12 @@ void func_ov020_0226784c(Ov020BoardMarkers *board, int setCursor) {
                 setCursor = 0;
             }
         }
-        count = board->hands[side].count;
+        count = board->entries.hands[side].count;
         if (count >= 8) {
             count = 8;
         }
         for (i = count - 1; i >= 0; i--) {
-            index = i + board->hands[side].first;
+            index = i + board->entries.hands[side].first;
             if (func_ov020_0222c148(side, 11, index) & 0x800) {
                 board->selectable[side] |= 1 << (i + 16);
                 if (setCursor) {

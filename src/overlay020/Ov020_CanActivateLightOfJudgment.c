@@ -6,7 +6,7 @@ extern int Ov020_CountFaceUpCards(int cardId);
 extern int Ov020_CountActiveCards(int id);
 extern int Ov020_CountListableCards(int player, int card, int filter);
 
-int Ov020_CanActivateLightOfJudgment(Ov020Effect *effect) {
+int Ov020_CanActivateLightOfJudgment(Ov020Effect *effect, Ov020Effect *unusedContext) {
     u32 i;
 
     if (Ov020_CountFaceUpCards(0x175e) == 0) {

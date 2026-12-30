@@ -4,7 +4,7 @@ extern int Ov020_AiCompareBoards(int player);
 extern int Ov020_CountMonsters(int player);
 extern int Ov020_CountMonstersWithFilters(int side, int faceUpOnly, int attackOnly);
 
-int func_ov020_02254f64(Ov020Effect *effect) {
+int func_ov020_02254f64(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (Ov020_AiCompareBoards(effect->player) <= 0) {
         return 0;
     }

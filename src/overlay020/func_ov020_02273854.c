@@ -1,16 +1,6 @@
+#include "game/ov020_board.h"
+
 typedef unsigned short u16;
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
-
-typedef struct {
-    int x, y, z;
-} Ov020EffectPoint;
 
 typedef struct {
     char pad0[0xbd2];

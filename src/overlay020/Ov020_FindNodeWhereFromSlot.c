@@ -6,16 +6,12 @@ Ov020Node *Ov020_FindNodeWhereFromSlot(
     unsigned short index = slot->chain;
     Ov020Node *node;
 
-    if (index == 0) {
-        goto ret0;
-    }
-    do {
-        node = &DUEL.nodes[index];
+    while (index != 0) {
+        node = &data_ov020_022821f4[index];
         index = node->next;
         if (test(node, context)) {
             return node;
         }
-    } while (index != 0);
-ret0:
+    }
     return 0;
 }

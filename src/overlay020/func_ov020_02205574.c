@@ -1,3 +1,4 @@
+#include "game/ov020_summon.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 
@@ -5,10 +6,9 @@ extern int Ov020_CountInDeck(int player, int cardId);
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_FindInDeckByName(int player, int cardId);
-extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int arg2, u32 arg3);
 extern void Ov020_QueueDeckShuffle(int player);
 
-int func_ov020_02205574(Ov020Effect *effect) {
+int func_ov020_02205574(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int player = effect->player ^ effect->swapPlayer;
     int cardId = effect->id;
     int index;

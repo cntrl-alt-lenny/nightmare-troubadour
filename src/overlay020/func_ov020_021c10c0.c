@@ -1,7 +1,7 @@
+#include "game/ov020_slot_stats.h"
 #include "game/ov020_player.h"
 
 extern int func_ov020_021c2d98(int cardId);
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 
 int func_ov020_021c10c0(int player) {
     int slot;

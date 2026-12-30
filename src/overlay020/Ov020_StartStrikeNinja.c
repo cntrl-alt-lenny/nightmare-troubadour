@@ -1,10 +1,10 @@
+#include "game/ov020_slot_effects.h"
+#include "game/ov020_prompt.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_list_actions.h"
 #include "game/ov020_turn_view.h"
 
-extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern int Ov020_StartMarkOncePerTurn(Ov020Effect *effect, Ov020Effect *unusedPrevious);
-extern void Ov020_ShowPrompt(int player, int text);
 extern void func_ov020_021d4874(int player, Ov020CardWord *card, int opposing);
 
 int Ov020_StartStrikeNinja(Ov020Effect *effect, Ov020Effect *previous) {

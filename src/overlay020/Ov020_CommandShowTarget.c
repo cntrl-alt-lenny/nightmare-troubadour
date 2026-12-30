@@ -1,13 +1,12 @@
+#include "game/ov020_piles.h"
+#include "game/ov020_card_search.h"
 #include "game/ov020_command.h"
 #include "game/ov020_player_fields.h"
 
 extern int Ov020_FindInGrave(int player, int idx);
-extern void Ov020_MoveGraveCopyToEnd(int player, u16 idx);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
-extern int Ov020_FindInRemoved(int player, int idx);
 extern void Ov020_MoveRemovedCopyToEnd(int player, u16 idx);
 extern int Ov020_IsScreenCommandBusy(int kind);
-extern int Ov020_FindInHand(int player, int copy);
 
 void Ov020_CommandShowTarget(void) {
     int player = (gOv020_CommandQueue.current.p & 0x8000) ? 1 : 0;
@@ -20,7 +19,7 @@ void Ov020_CommandShowTarget(void) {
     case 0:
         if (area == 0xe) {
             if (Ov020_FindInGrave(player, copy) != gOv020_Duel_GraveCount[player & 1].value - 1) {
-                Ov020_MoveGraveCopyToEnd(player, copy);
+                Ov020_MoveGraveCopyToEnd(player, (u16)copy);
                 Ov020_StartScreenCommand(0x16, player, area, Ov020_GetCopyCardId(copy));
             }
         }

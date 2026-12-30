@@ -1,19 +1,12 @@
+#include "game/ov020_events.h"
+#include "game/ov020_effect.h"
+#include "game/ov020_slot_stats.h"
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_duel_link.h"
 #include "game/ov020_player.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u32 copy : 8;
-    u32 player : 1;
-    u32 slot : 4;
-    u32 position : 1;
-    u32 faceUp : 1;
-    u32 unk0_15 : 1;
-    u32 unk0_16 : 16;
-} SummonEvent;
 
 extern int func_ov020_0223daf8(void);
 extern int func_ov020_0224351c(void);
@@ -23,8 +16,6 @@ extern int func_ov020_02242194(void);
 extern int Card_IsToon(int id);
 extern int Card_IsSpecialSummonOnly(int card);
 extern void Ov020_QueueSetSlotCounter(int player, int slot, int value);
-extern int func_ov020_021e04ec(u32 packed, int copy, int value);
-extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 extern int Card_HasSameName(int first, int second);
 extern int func_ov020_021c49e8(int player, int slot);
 extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
@@ -32,7 +23,8 @@ extern void func_ov020_02220e5c(int event, u32 details);
 
 int func_ov020_02241628(void) {
     Ov020Summon *summon = &data_ov020_0227f840;
-    SummonEvent event;
+    /* Only the low half is set. Reading through a union changes the event stores. */
+    Ov020SummonEvent event;
     int kind;
     int unkC;
     int id;
@@ -45,7 +37,7 @@ int func_ov020_02241628(void) {
     }
     if (data_ov020_0227f840.unk12_4) {
         if (data_ov020_0227f840.unk12_5 && summon->player == (gOv020_DuelInfo.localPlayer ^ 1)) {
-            if (!data_ov020_0227ff30.unk300_6) {
+            if (!data_ov020_0227ff30.reply.unk300_6) {
                 return 1;
             }
         } else {
@@ -82,9 +74,9 @@ int func_ov020_02241628(void) {
                 event.faceUp = summon->faceUp;
                 event.copy = Ov020_GetSlot(summon->player, summon->slot)->card.player
                     + Ov020_GetSlot(summon->player, summon->slot)->card.index * 2;
-                event.unk0_15 = 0;
+                event.bit15 = 0;
                 if ((summon->unk4 & 1) && (summon->card == 0x1578 || summon->card == 0x166a)) {
-                    event.unk0_15 = 1;
+                    event.bit15 = 1;
                 }
                 switch (data_ov020_0227f840.unk12_6) {
                 case 1:
@@ -172,7 +164,7 @@ int func_ov020_02241628(void) {
                         case 0x157b:
                         case 0x1586:
                         case 0x163f:
-                            func_ov020_021e04ec(((summon->player << 31) & 0x80000000) |
+                            func_ov020_021e04ec((((unsigned int)summon->player << 31) & 0x80000000) |
                                     ((kind << 25) & 0x7e000000) | 0x200000 |
                                     ((summon->slot << 16) & 0x1f0000) |
                                     (summon->card & 0xffff),
@@ -220,7 +212,7 @@ int func_ov020_02241628(void) {
 
                         for (slot = 0; slot <= 4; slot++) {
                             if (Ov020_IsCardActiveAt(1 - summon->player, slot, 0x1387)) {
-                                func_ov020_021e04ec((((1 - summon->player) << 31) & 0x80000000) |
+                                func_ov020_021e04ec((((unsigned int)(1 - summon->player) << 31) & 0x80000000) |
                                         ((kind << 25) & 0x7e000000) | 0x200000 |
                                         (((u32)slot << 16) & 0x1f0000) | 0x1387,
                                     (u16)(Ov020_GetSlot(1 - summon->player, slot)->card.player +

@@ -1,9 +1,10 @@
+#include "game/deck_cards.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_turn_view.h"
 
-extern u16 data_ov020_0227fa48[];
-extern u16 data_ov020_0227fb30[];
+extern DeckCards data_ov020_0227fa48[2];
+extern DeckCards data_ov020_0227fb30;
 
 extern void func_ov020_021b9914(void);
 extern void func_ov020_021bf3cc(int player, void *deck);
@@ -17,7 +18,7 @@ int func_ov020_021b975c(void) {
     gOv020_Duel.players[0].lifePoints = 8000;
     gOv020_Duel.players[1].lifePoints = 8000;
     func_ov020_021bf3cc(0, data_ov020_0227fa48);
-    func_ov020_021bf3cc(1, data_ov020_0227fb30);
+    func_ov020_021bf3cc(1, &data_ov020_0227fb30);
     data_ov020_0228204c.randomSeed = gOv020_DuelInfo.randomSeed;
     Ov020_ShuffleDeck(gOv020_DuelInfo.startingPlayer);
     Ov020_ShuffleDeck(1 - gOv020_DuelInfo.startingPlayer);

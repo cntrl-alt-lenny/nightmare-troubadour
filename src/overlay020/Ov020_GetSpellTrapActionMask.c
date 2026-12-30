@@ -1,3 +1,4 @@
+#include "game/ov020_turn_view.h"
 #include "game/ov020_areas.h"
 #include "game/card_ids.h"
 #include "game/ov020_field.h"
@@ -18,13 +19,13 @@ extern int Card_IsUsableByEitherPlayer(int id);
 
 /* What the local player can do with a Spell or Trap on the field: activate it or nothing. On the other
  * player's side only the face-up cards that both players may use count. */
-int Ov020_GetSpellTrapActionMask(u16 cardId, int player, int slot) {
+int Ov020_GetSpellTrapActionMask(int cardId, int player, int slot) {
     Ov020Slot *entry = Ov020_GetSlot(player, slot);
     int actions = 0;
 
     if (Ov020_IsSlotProhibited(player, slot)) {
         if (player == DUEL_INFO.localPlayer) {
-            DUEL.actionBlockReason = 0x10;
+            data_ov020_0228204c.actionBlockReason = 0x10;
         }
         return 0;
     }
@@ -38,7 +39,7 @@ int Ov020_GetSpellTrapActionMask(u16 cardId, int player, int slot) {
             effect.event = 0;
             effect.category = 3;
             effect.copy = (u16)COPY(Ov020_GetSlot(player, slot)->card);
-            DUEL.actionBlockReason = 4;
+            data_ov020_0228204c.actionBlockReason = 4;
             if (Ov020_CanUseFaceUpEffect(&effect, 0)) {
                 actions |= 1 << ACTION_ACTIVATE;
             }
@@ -50,13 +51,13 @@ int Ov020_GetSpellTrapActionMask(u16 cardId, int player, int slot) {
         case CARD_TYPE_SPELL: {
             int canActivateNow = 0;
             int phase;
-            DUEL.actionBlockReason = 4;
+            data_ov020_0228204c.actionBlockReason = 4;
             if (Card_GetIcon(cardId) == ICON_QUICK_PLAY) {
                 canActivateNow = 1;
             }
-            phase = DUEL.phase;
+            phase = data_ov020_0228204c.phase;
             if (phase == MAIN_PHASE_1 || phase == MAIN_PHASE_2) {
-                if (DUEL.turnPlayer == DUEL_INFO.localPlayer) {
+                if (data_ov020_0228204c.turnPlayer == DUEL_INFO.localPlayer) {
                     canActivateNow = 1;
                 }
             }
@@ -65,18 +66,18 @@ int Ov020_GetSpellTrapActionMask(u16 cardId, int player, int slot) {
             }
             if (canActivateNow) {
                 if (Card_GetIcon(cardId) == ICON_EQUIP) {
-                    DUEL.actionBlockReason = 10;
+                    data_ov020_0228204c.actionBlockReason = 10;
                 }
                 if (Ov020_CanPlaySetSlotById(player, slot, cardId)) {
                     actions |= 1 << ACTION_ACTIVATE;
                 }
             } else if (phase == BATTLE_PHASE) {
-                DUEL.actionBlockReason = 5;
+                data_ov020_0228204c.actionBlockReason = 5;
             }
             break;
         }
         case CARD_TYPE_TRAP:
-            DUEL.actionBlockReason = 4;
+            data_ov020_0228204c.actionBlockReason = 4;
             if (Ov020_CanPlaySetSlotById(player, slot, cardId)) {
                 actions |= 1 << ACTION_ACTIVATE;
             }
@@ -84,7 +85,7 @@ int Ov020_GetSpellTrapActionMask(u16 cardId, int player, int slot) {
         }
     } else {
         if (Ov020_HasPlayerStartedEffect(cardId)) {
-            DUEL.actionBlockReason = 4;
+            data_ov020_0228204c.actionBlockReason = 4;
             if (func_ov020_021ef208(player, slot, cardId)) {
                 actions |= 1 << ACTION_ACTIVATE;
             }

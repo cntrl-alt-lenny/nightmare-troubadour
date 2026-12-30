@@ -1,3 +1,4 @@
+#include "game/scene2d.h"
 #include "game/ov020_status.h"
 #include "game/main_shared.h"
 #include "game/shared_scene.h"
@@ -11,8 +12,6 @@ extern void func_ov020_0226e5d8(Ov020DuelStatus *status, int player, int face);
 extern void func_ov020_0226e4ac(Ov020DuelStatus *status, int player);
 extern void func_ov020_0226e3c0(Ov020DuelStatus *status, int index);
 extern void func_ov020_0226e2c0(void *unused, int kind, int number);
-
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
 
 void func_ov020_0226e7d4(Ov020DuelStatus *status, int visible) {
     u32 planes;

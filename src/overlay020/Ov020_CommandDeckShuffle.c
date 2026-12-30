@@ -1,3 +1,5 @@
+#include "game/ov020_player_fields.h"
+#include "game/ov020_turn_view.h"
 #include "game/ov020_areas.h"
 #include "game/ov020_field.h"
 #include "game/ov020_command.h"
@@ -23,7 +25,7 @@ void Ov020_CommandDeckShuffle(void) {
 
     switch (step) {
     case 0:
-        if (DUEL.players[player & 1].deckCount < 2) {
+        if (gOv020_Duel_DeckCount[player & 1].value < 2) {
             COMMAND_QUEUE.active = 0;
             return;
         }
@@ -34,7 +36,7 @@ void Ov020_CommandDeckShuffle(void) {
         if (Ov020_IsScreenCommandBusy(SCREEN_SHUFFLE_DECK) != 0) {
             return;
         }
-        DUEL.randomSeed = seed;
+        data_ov020_0228204c.randomSeed = seed;
         Ov020_ShuffleDeck(player);
         Ov020_StartScreenCommand(SCREEN_PILE_COUNT, player, DECK, 0);
         COMMAND_QUEUE.active = 0;
