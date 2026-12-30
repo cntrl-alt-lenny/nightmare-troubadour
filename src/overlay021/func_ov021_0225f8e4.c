@@ -21,14 +21,14 @@ typedef union {
 extern Unk_ov021_022622e0 data_ov021_022622e0;
 extern int G2_GetBG2ScrPtr(void);
 extern int G2S_GetBG2ScrPtr(void);
-extern void func_0204aab8(u16 value, void *dest, u32 size);
+extern void MIi_CpuClear16(u16 value, void *dest, u32 size);
 
 static inline void FillMainRow(int value, int row) {
     u16 *dest = (u16 *)G2_GetBG2ScrPtr() + row * 32;
     FillValue fill;
 
     fill.s = value;
-    func_0204aab8(fill.u, dest, 0x40);
+    MIi_CpuClear16(fill.u, dest, 0x40);
 }
 
 static inline void FillSubRow(int value, int row) {
@@ -36,7 +36,7 @@ static inline void FillSubRow(int value, int row) {
     FillValue fill;
 
     fill.s = value;
-    func_0204aab8(fill.u, dest, 0x40);
+    MIi_CpuClear16(fill.u, dest, 0x40);
 }
 
 int func_ov021_0225f8e4(void) {

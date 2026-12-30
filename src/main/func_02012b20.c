@@ -22,7 +22,7 @@ typedef union {
 } FillValue;
 
 extern void *func_02006d98(const char *path, int mode);
-extern void func_0204aab8(unsigned short value, void *dst, int size);
+extern void MIi_CpuClear16(unsigned short value, void *dst, int size);
 extern void func_02006d70(void *arg0);
 
 /* Each of the three lists starts with its own count. */
@@ -33,7 +33,7 @@ int func_02012b20(UnkOv022Deck *deck, const char *path) {
     FillValue fill;
 
     fill.s = 0;
-    func_0204aab8(fill.u,deck, sizeof(*deck));
+    MIi_CpuClear16(fill.u,deck, sizeof(*deck));
     deck->unk0 = file->count;
     next = file->data;
     for (i = 0; i < deck->unk0; i++) {

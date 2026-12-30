@@ -32,7 +32,7 @@ typedef union FillValue {
 extern SpriteQueue *data_02093e24;
 extern SpriteQueue *data_02093e28;
 
-extern void func_0204aab8(unsigned short value, void *dst, int size);
+extern void MIi_CpuClear16(unsigned short value, void *dst, int size);
 extern void SpriteList_Clear(int engine);
 extern void GXS_LoadOAM(const void *src, unsigned int offset, unsigned int size);
 extern void GX_LoadOAM(const void *src, unsigned int offset, unsigned int size);
@@ -53,7 +53,7 @@ void func_020063b0(int engine) {
         break;
     }
     fill.s = 0;
-    func_0204aab8(fill.u, queue, sizeof(*queue));
+    MIi_CpuClear16(fill.u, queue, sizeof(*queue));
     SpriteList_Clear(engine);
     queue->engine = engine;
     switch (engine) {

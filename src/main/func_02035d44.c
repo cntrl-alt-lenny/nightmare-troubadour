@@ -36,7 +36,7 @@ typedef struct OamManager {
 extern OamBuffers gNNS_G2dOamManagerBuffers[];
 extern u16 data_021ad914;
 
-extern void func_0204aab8(unsigned short value, void *dst, int size);
+extern void MIi_CpuClear16(unsigned short value, void *dst, int size);
 
 static inline int all_free(u16 *table, u16 from, u16 to) {
     u16 *p = (u16 *)((char *)table + from * 2);
@@ -53,7 +53,7 @@ static inline int all_free(u16 *table, u16 from, u16 to) {
 
 /* The search tests both endpoints, but the last one is left free here. */
 static inline void reserve(u16 *table, u16 from, u16 to, OamId id) {
-    func_0204aab8(id.value, (void *)((u32)table + from * 2), (to - from) * 2);
+    MIi_CpuClear16(id.value, (void *)((u32)table + from * 2), (to - from) * 2);
 }
 
 static inline u16 *extra_table(int engine) {

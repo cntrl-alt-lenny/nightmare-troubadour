@@ -81,7 +81,7 @@ extern void OS_HaltForever(void);
 extern int func_02053384(void);
 extern void MI_CpuCopyBytes(const void *src, void *dst, unsigned int size);
 extern void MIi_CpuCopy16(const void *src, void *dst, int size);
-extern void func_0204aab8(unsigned short value, void *dst, int size);
+extern void MIi_CpuClear16(unsigned short value, void *dst, int size);
 extern void WmClearFifoRecvFlag(void);
 extern void DC_StoreRange(const void *start, u32 size);
 
@@ -175,7 +175,7 @@ void func_02052d48(int tag, WmEvent *event, int flag) {
                     FillValue fill;
 
                     fill.s = 0;
-                    func_0204aab8(fill.u, data_021b5870, 0x18);
+                    MIi_CpuClear16(fill.u, data_021b5870, 0x18);
                 }
                 for (i = 0; i < 16; i++) {
                     data_021b584c.u.port.port = i;

@@ -5608,7 +5608,7 @@ src/main/MI_SendGXCommandAsync.c:
     complete
     .text start:0x0204a9a4 end:0x0204aab8
 
-src/main/func_0204aab8.c:
+src/main/MIi_CpuClear16.c:
     complete
     .text start:0x0204aab8 end:0x0204aad0
 

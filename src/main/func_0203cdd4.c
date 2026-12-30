@@ -54,7 +54,7 @@ typedef union {
 
 extern void *data_02093770;
 
-extern void func_0204aab8(unsigned short value, void *dst, int size);
+extern void MIi_CpuClear16(unsigned short value, void *dst, int size);
 extern int func_0203ae08(Dict *dict, DictName *name);
 
 static inline DictName *GetDictName(Dict *dict, u32 index) {
@@ -71,7 +71,7 @@ void func_0203cdd4(AnmObj *obj, MaterialAnm *anm, Model *model) {
     obj->unkC = data_02093770;
     obj->unk19 = model->unk18;
     fill.s = 0;
-    func_0204aab8(fill.u, obj->unk1A, obj->unk19 * sizeof(u16));
+    MIi_CpuClear16(fill.u, obj->unk1A, obj->unk19 * sizeof(u16));
     for (i = 0; i < anm->unk8.count; i++) {
         int index = func_0203ae08(&materials->unk4, GetDictName(&anm->unk8, i));
 

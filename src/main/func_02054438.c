@@ -44,7 +44,7 @@ extern void *WMi_GetSystemWork(void);
 extern int OS_DisableIrq(void);
 extern int OS_RestoreIrq(int state);
 extern void DC_InvalidateRange(void *p, unsigned int size);
-extern void func_0204aab8(unsigned short value, void *dst, int size);
+extern void MIi_CpuClear16(unsigned short value, void *dst, int size);
 extern int WM_SetMPDataToPortEx(WmCallback callback, void *arg, void *data, int size, unsigned short aids, unsigned short port, unsigned short priority);
 extern void func_02054914(void *event);
 
@@ -71,7 +71,7 @@ void func_02054438(WmDataSharing *sharing, int leaveOut) {
             cleared = next;
         }
         fill.s = 0;
-        func_0204aab8(fill.u, &sharing->sets[cleared], sizeof(WmSharedSet));
+        MIi_CpuClear16(fill.u, &sharing->sets[cleared], sizeof(WmSharedSet));
         sharing->sets[cleared].aids = sharing->aids & (ready | 1);
         sharing->fillIndex = next;
         sharing->sets[full].aids = sharing->aids;

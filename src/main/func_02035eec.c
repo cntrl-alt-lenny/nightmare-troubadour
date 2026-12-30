@@ -16,13 +16,13 @@ extern u16 data_021ade18[0x20];
 extern u16 data_021ae358[0x20];
 extern u16 data_021ae898[0x20];
 
-extern void func_0204aab8(unsigned short value, void *dst, int size);
+extern void MIi_CpuClear16(unsigned short value, void *dst, int size);
 
 static inline void Fill16(int value, void *dst, int size) {
     FillValue fill;
 
     fill.u = value;
-    func_0204aab8(fill.s,dst, size);
+    MIi_CpuClear16(fill.s,dst, size);
 }
 
 void func_02035eec(void) {

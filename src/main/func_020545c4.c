@@ -30,7 +30,7 @@ typedef struct {
 
 extern void *WmGetSharedDataAddress(WmDataSharing *grid, int mask, unsigned char *data, int bits);
 extern void MIi_CpuCopy16(const void *src, void *dst, int size);
-extern void func_0204aab8(unsigned short value, void *dst, int size);
+extern void MIi_CpuClear16(unsigned short value, void *dst, int size);
 extern int OS_DisableIrq(void);
 extern int OS_RestoreIrq(int state);
 
@@ -60,7 +60,7 @@ void func_020545c4(WmDataSharing *sharing, int aid, void *src) {
         FillValue fill;
 
         fill.s = 0;
-        func_0204aab8(fill.u, dst, sharing->stride);
+        MIi_CpuClear16(fill.u, dst, sharing->stride);
     }
     irq = OS_DisableIrq();
     sharing->sets[index].aids &= ~mask;

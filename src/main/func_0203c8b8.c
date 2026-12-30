@@ -33,7 +33,7 @@ typedef union {
 
 extern void *data_0209376c;
 
-extern void func_0204aab8(unsigned short value, void *dst, int size);
+extern void MIi_CpuClear16(unsigned short value, void *dst, int size);
 
 void func_0203c8b8(AnmObj *obj, JointAnm *anm, Model *model) {
     FillValue fill;
@@ -44,7 +44,7 @@ void func_0203c8b8(AnmObj *obj, JointAnm *anm, Model *model) {
     obj->unkC = data_0209376c;
     obj->unk19 = model->unk17;
     fill.s = 0;
-    func_0204aab8(fill.u, obj->unk1A, obj->unk19 * sizeof(u16));
+    MIi_CpuClear16(fill.u, obj->unk1A, obj->unk19 * sizeof(u16));
     offsets = anm->unk14;
     for (i = 0; i < anm->unk6; i++) {
         obj->unk1A[i] = (*(u32 *)((u8 *)anm + offsets[i]) >> 24) | 0x100;

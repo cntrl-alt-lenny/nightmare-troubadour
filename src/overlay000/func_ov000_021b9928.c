@@ -111,7 +111,7 @@ extern ImageName data_ov000_02257f48;
 extern PaletteName data_ov000_02257f50;
 extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
 extern void func_02007564(void *arg0, int arg1);
-extern void func_0204aab8(u16 value, void *dest, u32 size);
+extern void MIi_CpuClear16(u16 value, void *dest, u32 size);
 extern int func_ov000_021b9b1c(void *file, Texture *texture, ImageBlock **image, PaletteBlock **palette);
 
 Texture *func_ov000_021b9928(void *file)
@@ -142,7 +142,7 @@ Texture *func_ov000_021b9928(void *file)
     paletteData = &paletteEntry->unk4;
     name = (char *)imageEntry + imageEntry->unk2;
     imageFill.s = 0;
-    func_0204aab8(imageFill.u, name, 0x10);
+    MIi_CpuClear16(imageFill.u, name, 0x10);
     *(ImageName *)name = data_ov000_02257f48;
 
     texture->unk0 = 0x30584554;
@@ -161,7 +161,7 @@ Texture *func_ov000_021b9928(void *file)
     paletteEntry->unk2 = 8;
     name = (char *)paletteEntry + paletteEntry->unk2;
     paletteFill.s = 0;
-    func_0204aab8(paletteFill.u, name, 0x10);
+    MIi_CpuClear16(paletteFill.u, name, 0x10);
     *(PaletteName *)name = data_ov000_02257f50;
 
     paletteEntry->unk0 = 0x18;
