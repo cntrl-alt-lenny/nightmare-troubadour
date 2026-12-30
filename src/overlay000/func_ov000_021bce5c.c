@@ -1,7 +1,5 @@
-#include <nitro/mi.h>
 #include "game/ov000_shared.h"
-
-extern Ov000_0225c858 data_ov000_0225c858;
+#include <nitro/mi.h>
 
 extern Ov000_021bb7a0 *func_ov000_021bc934(int id);
 extern int func_ov000_021bc994(int id);

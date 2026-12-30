@@ -1,15 +1,8 @@
+#include "game/ov020_status.h"
 #include "game/background_load.h"
 #include "game/ov020_duel_info.h"
 #include "game/save.h"
 #include "game/shared_scene.h"
-
-typedef struct {
-    int unk0;
-    int unk4;
-    char pad8[0x1c];
-    int unk24[2];
-    int unk2c[2];
-} Ov020DuelStatus;
 
 extern const char *data_ov020_0227f2a8[];
 extern const char data_ov020_0227f4e0[];
@@ -26,8 +19,8 @@ void func_ov020_0226e5d8(Ov020DuelStatus *status, int player, int face) {
     GraphicsLoadRequest load;
     void *file;
 
-    status->unk2c[player] = face;
-    if (status->unk4 == 0) {
+    status->faces[player] = face;
+    if (status->visible == 0) {
         return;
     }
     if (status->unk24[player] == 0) {

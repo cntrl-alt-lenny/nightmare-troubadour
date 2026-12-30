@@ -1,21 +1,8 @@
 #include "game/ov020_duel_info.h"
+#include "game/ov020_duel_link.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u8 pad0[0x300];
-    u32 unk300_0 : 14;
-    u32 unk300_14 : 1;
-    u32 unk300_15 : 17;
-} Unk_0227ff30;
-
-typedef struct {
-    u8 pad0[0x5c];
-    u16 unk5C;
-    u16 unk5E;
-} Unk_02282a4c;
-
-extern Unk_0227ff30 data_ov020_0227ff30;
-extern Unk_02282a4c data_ov020_02282a4c;
 extern u16 data_ov020_02282ab8[];
 
 extern int func_ov020_0223abac(int player, int a, int b);
@@ -36,7 +23,6 @@ extern int func_ov020_0222d7e0(int player, int a);
 extern int func_ov020_0223955c(void);
 extern int func_ov020_022393e4(void);
 extern int func_ov020_0223afd8(int player, int effectId, int amount);
-extern void Ov020_SendLinkMessage(int message, int header, void *payload, int bytes);
 
 int func_ov020_02239144(void) {
     int finished;
@@ -52,61 +38,61 @@ int func_ov020_02239144(void) {
         case 1:
         case 2:
             finished = func_ov020_0223abac(data_ov020_0228204c.requestPlayer,
-                    data_ov020_02282a4c.unk5C, data_ov020_02282a4c.unk5E);
+                    data_ov020_02282a4c.requestValues[0], data_ov020_02282a4c.requestValues[1]);
             break;
         case 3:
             finished = func_ov020_0223aa80(data_ov020_0228204c.requestPlayer,
-                    data_ov020_02282a4c.unk5C, data_ov020_02282a4c.unk5E);
+                    data_ov020_02282a4c.requestValues[0], data_ov020_02282a4c.requestValues[1]);
             break;
         case 4:
             finished = func_ov020_0223a900(data_ov020_0228204c.requestPlayer,
-                    data_ov020_02282a4c.unk5C, data_ov020_02282a4c.unk5E);
+                    data_ov020_02282a4c.requestValues[0], data_ov020_02282a4c.requestValues[1]);
             break;
         case 5:
             finished = func_ov020_0223a558(data_ov020_0228204c.requestPlayer,
-                    data_ov020_02282a4c.unk5C, data_ov020_02282a4c.unk5E);
+                    data_ov020_02282a4c.requestValues[0], data_ov020_02282a4c.requestValues[1]);
             break;
         case 6:
             finished = func_ov020_0223a100(data_ov020_0228204c.requestPlayer,
-                    data_ov020_02282a4c.unk5C);
+                    data_ov020_02282a4c.requestValues[0]);
             break;
         case 7:
             finished = Ov020_RunShowOtherDeckRequest(data_ov020_0228204c.requestPlayer);
             break;
         case 8:
             finished = func_ov020_0223c23c(data_ov020_0228204c.requestPlayer,
-                    data_ov020_02282a4c.unk5C, data_ov020_02282a4c.unk5E);
+                    data_ov020_02282a4c.requestValues[0], data_ov020_02282a4c.requestValues[1]);
             break;
         case 9:
             finished = func_ov020_0223bc9c(data_ov020_0228204c.requestPlayer,
-                    data_ov020_02282a4c.unk5C, data_ov020_02282a4c.unk5E);
+                    data_ov020_02282a4c.requestValues[0], data_ov020_02282a4c.requestValues[1]);
             break;
         case 10:
             finished = func_ov020_0223b858(data_ov020_0228204c.requestPlayer,
-                    data_ov020_02282a4c.unk5C);
+                    data_ov020_02282a4c.requestValues[0]);
             break;
         case 11:
             finished = func_ov020_0223b654(data_ov020_0228204c.requestPlayer,
-                    data_ov020_02282a4c.unk5C);
+                    data_ov020_02282a4c.requestValues[0]);
             break;
         case 12:
             finished = func_ov020_0223b160(data_ov020_0228204c.requestPlayer,
-                    data_ov020_02282a4c.unk5C);
+                    data_ov020_02282a4c.requestValues[0]);
             break;
         case 13:
             finished = func_ov020_0223b158(data_ov020_0228204c.requestPlayer);
             break;
         case 14:
             finished = func_ov020_0223bb48(data_ov020_0228204c.requestPlayer,
-                    data_ov020_02282a4c.unk5C, data_ov020_02282a4c.unk5E);
+                    data_ov020_02282a4c.requestValues[0], data_ov020_02282a4c.requestValues[1]);
             break;
         case 15:
             finished = func_ov020_022397ac(data_ov020_0228204c.requestPlayer,
-                    data_ov020_02282a4c.unk5C, data_ov020_02282a4c.unk5E);
+                    data_ov020_02282a4c.requestValues[0], data_ov020_02282a4c.requestValues[1]);
             break;
         case 16:
             finished = func_ov020_0222d7e0(data_ov020_0228204c.requestPlayer,
-                    data_ov020_02282a4c.unk5C);
+                    data_ov020_02282a4c.requestValues[0]);
             break;
         case 17:
             finished = func_ov020_0223955c();
@@ -116,7 +102,7 @@ int func_ov020_02239144(void) {
             break;
         case 19:
             finished = func_ov020_0223afd8(data_ov020_0228204c.requestPlayer,
-                    data_ov020_02282a4c.unk5C, data_ov020_02282a4c.unk5E);
+                    data_ov020_02282a4c.requestValues[0], data_ov020_02282a4c.requestValues[1]);
             break;
         default:
             return 1;

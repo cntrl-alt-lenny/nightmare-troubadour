@@ -2,13 +2,7 @@
 #include "game/ov020_duel_info.h"
 #include "game/ov020_turn_view.h"
 #include "game/save.h"
-
-typedef struct {
-    char pad0[8];
-    int x;
-    char padc[0x1c];
-    char *rest;
-} TextState;
+#include "game/text.h"
 
 typedef struct {
     u32 unk0;
@@ -35,16 +29,11 @@ extern ResultDigit data_ov020_0227e7b4;
 
 extern void *G2S_GetBG2CharPtr(void);
 extern void *G2S_GetBG2ScrPtr(void);
-extern void Text_InitArea(TextState *text, int width, int height);
 extern int func_02012118(const DeckCards *deck);
 extern char *DialogText_Get(int index);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
 extern int func_ov020_02263db0(int bonus);
-extern int Text_IsFinished(TextState *text);
-extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 extern int func_ov020_02260038(Ov020Rewards *rewards, int kind);
-extern void Text_SetWidthModeForLanguage(int language);
 
 int func_ov020_0225fcd0(Ov020Rewards *rewards, int row, int line) {
     int used = 1;

@@ -1,7 +1,6 @@
 #include "game/ov020_shared.h"
 #include "game/ov020_status.h"
 
-extern Ov020StatusPanel data_ov020_02283560;
 extern void func_ov020_0226acb4(Ov020_0226a7bc *menu, int button, int action);
 extern void Ov020_SetCardTextView(int view);
 

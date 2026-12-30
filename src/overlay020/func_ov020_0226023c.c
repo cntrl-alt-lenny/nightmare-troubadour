@@ -1,15 +1,6 @@
-#include <nitro/g2.h>
 #include "game/memory_clear.h"
-
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct TextState {
-    int unk0;
-    int unk4;
-    int x;
-    u32 y;
-} TextState;
+#include "game/text.h"
+#include <nitro/g2.h>
 
 typedef struct Dialog {
     int unk0;
@@ -21,10 +12,7 @@ typedef struct Dialog {
 extern TextState data_02093df0;
 
 extern char *DialogText_Get(int index);
-extern void Text_InitArea(TextState *text, int width, int height);
-extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
 extern void func_02001364(TextState *text, const char *string, char *tiles, int x, int y, int size);
-extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 
 /* text is an address, or the number of a text when its upper half is 0. */
 void func_ov020_0226023c(Dialog *dialog, char *text) {
@@ -47,5 +35,5 @@ void func_ov020_0226023c(Dialog *dialog, char *text) {
             Text_WriteMap(&data_02093df0, (u16 *)((char *)G2S_GetBG2ScrPtr() + 0x46), 1, 0);
         }
     }
-    dialog->row = ((data_02093df0.y + 0x14) >> 3) + 1;
+    dialog->row = (((u32)data_02093df0.y + 0x14) >> 3) + 1;
 }

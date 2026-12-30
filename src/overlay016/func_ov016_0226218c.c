@@ -1,25 +1,7 @@
 #include "game/background_load.h"
 #include "game/memory_clear.h"
+#include "game/ov000_shared.h"
 
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct GraphicsFile GraphicsFile;
-
-typedef struct {
-    char pad0[0x110];
-    GraphicsFile *unk110;
-    char pad114[0x14];
-    int unk128;
-    u32 unk12c_0 : 2;
-    u32 unk12c_2 : 8;
-    u32 phase : 8;
-    u32 unk12c_18 : 2;
-    u32 waitsForKey : 1;
-    u32 choice : 4;
-    u32 unk12c_25 : 7;
-} Story;
-
-extern Story data_ov000_0225cf5c;
 extern u16 *Layer_GetMap(int layer);
 extern const char data_ov016_0226903c[];
 extern const char data_ov016_0226905c[];
@@ -28,9 +10,6 @@ extern void func_02006d70(void *arg0);
 extern void *G2_GetBG3CharPtr(void);
 extern void *G2_GetBG3ScrPtr(void);
 extern void *G2_GetBG2ScrPtr(void);
-
-#define REG_BG2CNT (*(volatile u16 *)0x0400000c)
-#define REG_BG3CNT (*(volatile u16 *)0x0400000e)
 
 int func_ov016_0226218c(void) {
     GraphicsLoadRequest load;

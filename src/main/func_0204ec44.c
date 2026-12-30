@@ -1,5 +1,7 @@
-extern void *func_0204dc48(const char *path, int mode);
+#include "game/file_system.h"
 
-void *func_0204ec44(const char *path) {
-    return func_0204dc48(path, 0);
+extern void func_0204dc48(FSArchive *archive, int result);
+
+void func_0204ec44(void *archive) {
+    func_0204dc48(archive, FS_RESULT_OK);
 }

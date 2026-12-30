@@ -1,12 +1,7 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
+#include "game/ov020_request_values.h"
 
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountListableCards(int player, int card, int filter);
@@ -29,12 +24,12 @@ int Ov020_ChooseGraveTargetsForBothPlayers(Ov020Effect *effect) {
             Ov020_RequestGraveCardChoice(player, effect->id, effect->copy);
             gOv020_Chain.choiceState++;
         } else {
-            data_ov020_02282a4c.unk6c = 0;
+            data_ov020_02282a4c.replyValues[0] = 0;
             gOv020_Chain.choiceState += 2;
         }
         return 0;
     case 2: {
-        int index = Ov020_FindInGrave(player, data_ov020_02282a4c.unk6c);
+        int index = Ov020_FindInGrave(player, data_ov020_02282a4c.replyValues[0]);
         Ov020CardWord *cards = gOv020_Duel.players[player & 1].grave;
 
         Ov020_QueueShowTargetCopy(cards[index].player, 14, cards[index].index * 2 + cards[index].player);
@@ -42,7 +37,7 @@ int Ov020_ChooseGraveTargetsForBothPlayers(Ov020Effect *effect) {
         return 0;
     }
     case 3:
-        effect->targets[player] = data_ov020_02282a4c.unk6c;
+        effect->targets[player] = data_ov020_02282a4c.replyValues[0];
         effect->choiceCount = 2;
         if (++gOv020_Chain.handlerState >= 2) {
             gOv020_Chain.choiceState++;

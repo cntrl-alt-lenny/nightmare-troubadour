@@ -1,15 +1,9 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel_info.h"
+#include "game/ov020_duel_link.h"
 #include "game/ov020_player.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u8 pad0[0x300];
-    u32 unk300_0 : 6;
-    u32 unk300_6 : 1;
-    u32 unk300_7 : 25;
-} Unk_0227ff30;
 
 typedef struct {
     u32 copy : 8;
@@ -20,8 +14,6 @@ typedef struct {
     u32 unk0_15 : 1;
     u32 unk0_16 : 16;
 } SummonEvent;
-
-extern Unk_0227ff30 data_ov020_0227ff30;
 
 extern int func_ov020_0223daf8(void);
 extern int func_ov020_0224351c(void);
@@ -37,7 +29,6 @@ extern int Card_HasSameName(int first, int second);
 extern int func_ov020_021c49e8(int player, int slot);
 extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 extern void func_ov020_02220e5c(int event, u32 details);
-extern void Ov020_SendShortLinkMessage(int message, int first, int second, int third);
 
 int func_ov020_02241628(void) {
     Ov020Summon *summon = &data_ov020_0227f840;

@@ -1,7 +1,6 @@
 #include "game/ov000_shared.h"
 #include "game/ov011_shared.h"
 
-extern Ov011_0226d06c data_ov011_0226d06c;
 extern Ov000_021be924 *func_ov000_021be924(int index);
 extern u32 func_ov000_021bd090(void);
 extern void func_ov000_021bce5c(u32 value);

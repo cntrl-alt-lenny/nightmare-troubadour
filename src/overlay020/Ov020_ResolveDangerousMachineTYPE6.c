@@ -1,5 +1,6 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_types.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
 typedef struct {
@@ -10,13 +11,6 @@ typedef struct {
 } Ov020EffectView;
 
 typedef int (*Ov020SlotTest)(Ov020EffectView *effect, int player, int slot);
-
-typedef struct {
-    char pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 
 extern void Ov020_RequestDieRoll(int player, int effectId);
 extern void Ov020_RequestDiscard(s32 player, s32 count, s32 monstersOnly, s32 opposingEffect);
@@ -34,7 +28,7 @@ int Ov020_ResolveDangerousMachineTYPE6(Ov020EffectView *effect) {
         Ov020_RequestDieRoll(effect->player, effect->slot);
         return 0x7f;
     case 0x7f:
-        switch (data_ov020_02282a4c.unk6c) {
+        switch (data_ov020_02282a4c.replyValues[0]) {
         case 1:
             Ov020_RequestDiscard(effect->player, 1, 0, 0);
             return 0;

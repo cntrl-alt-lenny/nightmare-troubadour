@@ -1,14 +1,7 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-    u16 unk6e;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
+#include "game/ov020_request_values.h"
 
 extern int Ov020_CountFreeMonsterZones(int player);
 extern int Ov020_CanSpecialSummon(int player);
@@ -37,7 +30,7 @@ int Ov020_ResolveAHeroEmerges(Ov020Effect *effect) {
         Ov020_RequestChooseOtherHandCard(1 - effect->player, effect->id, 0);
         return 0x7f;
     case 0x7f:
-        handIndex = data_ov020_02282a4c.unk6c;
+        handIndex = data_ov020_02282a4c.replyValues[0];
         cardId = gOv020_Duel.players[effect->player & 1].hand[handIndex].id;
         if (Card_IsMonster(cardId) != 0 && Card_IsSpecialSummonOnly(cardId) == 0 && func_0202ab44(cardId) != 0) {
             Ov020_StartSpecialSummonAskPosition(effect->player,

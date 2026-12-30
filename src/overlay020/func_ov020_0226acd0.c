@@ -1,14 +1,8 @@
-typedef unsigned int u32;
-
-typedef struct {
-    int unk0;
-    int keys[5];
-    u32 ages[5];
-} Ov020ButtonPanel;
+#include "game/ov020_shared.h"
 
 extern void func_ov020_0226ad6c(void *unused, int slot, int action);
 
-int func_ov020_0226acd0(Ov020ButtonPanel *menu, int action) {
+int func_ov020_0226acd0(Ov020_022834ac *menu, int action) {
     int i, oldest;
 
     for (i = oldest = 0; i < 5; i++) {

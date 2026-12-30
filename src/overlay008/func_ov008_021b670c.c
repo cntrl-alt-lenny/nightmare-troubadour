@@ -1,3 +1,4 @@
+#include "game/ov008_shared.h"
 #include "game/memory_clear.h"
 #include "game/shared_scene.h"
 
@@ -26,7 +27,7 @@ extern void Text_SetSpacing(TextState *text, int advance, int lineHeight);
 extern void Text_SetSpaceWidth(TextState *text, int width);
 extern void Text_Draw(TextState *text, const char *string, char *tiles, int x, int y, int size);
 
-int func_ov008_021b670c(void) {
+int func_ov008_021b670c(Ov008_021b6980 *unusedState) {
     char *string;
     char *tiles;
     Unk021b6e30 *entry;

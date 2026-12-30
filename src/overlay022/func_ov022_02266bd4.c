@@ -1,8 +1,5 @@
 #include "game/memory_clear.h"
-
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int BOOL;
+#include "game/save.h"
 
 typedef struct TextState TextState;
 typedef struct GraphicsFile GraphicsFile;
@@ -51,14 +48,6 @@ typedef struct {
     Unk_ov021_0225f894 unk2be8;
 } UnkOv022_02267e44;
 
-typedef struct {
-    char pad0[4];
-    u32 unk4_0 : 3;
-    char pad8[0x5c4];
-    unsigned char unk5cc_0 : 3;
-    unsigned char unk5cc_3 : 3;
-} Struct_02096fa8;
-
 extern UnkOv022_02267e44 data_ov022_02267e44;
 extern const char data_ov022_02267d7c[];
 extern const char data_ov022_02267d8c[];
@@ -70,7 +59,6 @@ extern u16 data_02060934[];
 extern TextState data_02093df0;
 extern char data_02094d08[];
 extern char data_02094d0a[];
-extern Struct_02096fa8 gSave;
 extern char data_02097575[];
 
 extern void func_ov022_022675c0(void);
@@ -198,13 +186,13 @@ void func_ov022_02266bd4(void) {
     Text_SetWidthModeForLanguage(data_02094d08[Wireless_IsParent()]);
     parent = Wireless_IsParent();
     Text_DrawWithOutline(&data_02093df0, data_02094d0a + parent * 24, (char *)Vram_GetSubBg1TileBase() + 0x20, 1, 6, 12);
-    Text_SetWidthModeForLanguage(gSave.unk4_0);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_WriteMap(&data_02093df0, G2S_GetBG1ScrPtr() + 0x27, 1, 0);
     Text_InitArea(&data_02093df0, 16, 3);
     MI_CpuClearFast((char *)Vram_GetSubBg1TileBase() + 0x620, 0x600);
     Text_SetWidthModeForLanguage(gSave.unk5cc_3);
     Text_DrawWithOutline(&data_02093df0, data_02097575, (char *)Vram_GetSubBg1TileBase() + 0x620, 1, 6, 12);
-    Text_SetWidthModeForLanguage(gSave.unk4_0);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_WriteMap(&data_02093df0, G2S_GetBG1ScrPtr() + 0x147, 0x31, 0);
     func_ov022_02267260(1);
 

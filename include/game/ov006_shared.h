@@ -9,13 +9,14 @@ typedef struct Ov006NodeEntry Ov006NodeEntry;
 typedef struct Ov006NodeEntry_2 Ov006NodeEntry_2;
 typedef struct Ov006_021bc9d8_2 Ov006_021bc9d8_2;
 typedef struct Ov006_021bd748 Ov006_021bd748;
+typedef struct Ov006_021bf234 Ov006_021bf234;
 
 typedef struct Ov006_021bb7dc {
     void *script;
     int unk4;
     int unk8;
     int unkC;
-    u8 pad10[4];
+    int unk10;
     int unk14;
     int unk18;
     int unk1C;
@@ -52,7 +53,7 @@ struct Ov006_021bd748 {
     Ov006_021bd748 *child;
     int unk8;
     Ov006_021bd748 *next;
-    u8 pad10[4];
+    Ov006_021bf234 *unk10;
     short id;
     u16 unk16_0 : 1;
     u16 unk16_1 : 1;
@@ -110,14 +111,14 @@ struct Ov006_021bc9d8_2 {
 };                                  /* 0x18 bytes */
 
 /* data_ov006_021bf234 */
-typedef struct Ov006_021bf234 {
+struct Ov006_021bf234 {
     short unk0;
     short unk2;
     short unk4;
     short unk6;
     int unk8;
     int unkc;
-} Ov006_021bf234;                   /* 0x10 bytes */
+};                                  /* 0x10 bytes */
 
 extern Ov006_021bf234 data_ov006_021bf234[];
 extern Ov006_021bb7dc data_ov006_021c0370;

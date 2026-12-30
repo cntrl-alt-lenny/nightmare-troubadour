@@ -1,18 +1,10 @@
 #include "game/object3d.h"
 
-typedef struct {
-    char pad0[0x40];
-    u16 unk40;
-    u16 unk42;
-} UploadQueue;
-
-extern UploadQueue data_02186228;
-
 int TextureVram_CancelObjectUploads(void *key) {
     TextureVram *state = &gTextureVram;
-    u16 i = data_02186228.unk40;
+    u16 i = data_02186228.firstUpload;
 
-    if (i != data_02186228.unk42) {
+    if (i != data_02186228.nextUpload) {
         do {
             VramUpload *upload = &state->uploads[i];
             if (upload->object == key) {

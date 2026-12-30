@@ -1,17 +1,12 @@
-#include "game/ov020_prompt.h"
-#include "game/ov020_duel.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_chain_state.h"
+#include "game/ov020_duel.h"
 #include "game/ov020_effect_steps.h"
 #include "game/ov020_player_types.h"
+#include "game/ov020_prompt.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u8 pad0[0x6e];
-    u16 unk6e;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 extern void Ov020_RequestCoinToss(int player, int slot, int arg2, int arg3);
 
 int Ov020_ResolveFairyBox(Ov020Effect *effect) {
@@ -40,7 +35,7 @@ int Ov020_ResolveFairyBox(Ov020Effect *effect) {
         Ov020_RequestCoinToss(effect->player, effect->slot, 1, data_ov020_0228204c.dialogResult == 0);
         return 0x7e;
     case 0x7e:
-        if (data_ov020_02282a4c.unk6e != 0) {
+        if (data_ov020_02282a4c.replyValues[1] != 0) {
             Ov020_QueueAddSlotEffect(gOv020_Battle.player, gOv020_Battle.slot,
                                      (u16)((u8)effect->player | ((u8)effect->slot << 8)), 7, 0);
         }

@@ -1,15 +1,8 @@
 #include "game/ov020_chain_state.h"
+#include "game/ov020_duel_link.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    char pad0[0x300];
-    unsigned int unk300_0 : 10;
-    unsigned int unk300_10 : 1;
-    unsigned int unk300_11 : 21;
-} Unk_0227ff30;
-
-extern Unk_0227ff30 data_ov020_0227ff30;
 extern char data_ov020_0227e064[];
 
 extern int func_ov020_021ba614(void);

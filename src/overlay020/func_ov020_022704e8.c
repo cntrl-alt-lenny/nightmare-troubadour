@@ -22,7 +22,6 @@ typedef struct {
 
 struct SoundEntry;
 
-extern Ov020StatusPanel data_ov020_02283560;
 extern Ov020SpriteEffect data_ov020_02284280[16];
 
 extern void *func_ov020_022761e8(Ov020SpriteEffect *slots, int id, int value, Ov020EffectPoint *position, int arg4);

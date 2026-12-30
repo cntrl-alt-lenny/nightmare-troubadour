@@ -1,33 +1,18 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov022_shared.h"
 
 typedef void (*SceneStep)(void);
 
-typedef struct {
-    int unk0;
-    char pad4[0x3c];
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-} UnkOv022_02267e44;
-
-extern UnkOv022_02267e44 data_ov022_02267e44;
-
 extern int func_ov022_0225e630(void);
 extern int func_ov022_02265aac(void);
-extern int func_ov022_022618f8(void);
-extern int func_ov022_02262ed4(void);
-extern int func_ov022_022642d8(void);
-extern int func_ov022_02266bd4(void);
+extern void func_ov022_022618f8(void);
+extern void func_ov022_02262ed4(void);
+extern void func_ov022_022642d8(void);
+extern void func_ov022_02266bd4(void);
 extern void Wireless_Close(void);
 extern int func_ov022_0225fb60(void);
 extern int func_ov022_02262158(void);
 extern int func_ov022_02263504(void);
 extern int func_ov022_02265730(void);
-extern void SpriteList_Send(int engine);
-extern void SpriteList_Clear(int engine);
 extern void NNS_G3dGlbFlushP(void);
 extern void NNS_G3dGeFlushBuffer(void);
 extern void G2x_SetBlendAlpha_(volatile unsigned short *reg, int planes1, int planes2, int weight1, int weight2);
@@ -37,7 +22,7 @@ extern void Scene_SetFunction(SceneStep scene);
 extern int func_0201e4f8(void);
 
 int func_ov022_0225e660(void) {
-    UnkOv022_02267e44 *scene = &data_ov022_02267e44;
+    Ov022_02267e44 *scene = &data_ov022_02267e44;
 
     scene->unk50 = 0;
     if (scene->unk40 != scene->unk44) {

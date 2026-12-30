@@ -14,7 +14,7 @@ typedef struct {
     int turnPlayer;                 /* 0x9b0 */
     u32 turnCount;
     u32 phase;
-    char unk9bc[0x4];
+    int unk9bc;
     int winner;                     /* 0x9c0 */
     int puzzle;
     int linked;                     /* 0x9c8 */
@@ -28,7 +28,8 @@ typedef struct {
     u32 scanIndex;
     u32 battleStep;
     int battleStepState;            /* 0x9f0 */
-    char unk9f4[8];
+    int unk9f4;
+    int unk9f8;
     int recheckField;
     int unka00;
     int dialogResult;
@@ -48,7 +49,7 @@ typedef struct {
         int (*filter)(int player, int area, int index); /* kinds 7 and 9 */
         int (*slotTest)(struct Ov020Effect *, int player, int slot); /* kinds 8 and 10 */
     };
-    char unka44[4];
+    int unka44;
     int requestRemote;              /* 0xa48 */
     int requestActive;
     int requestPlayer;

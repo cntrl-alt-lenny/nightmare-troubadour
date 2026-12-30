@@ -1,7 +1,5 @@
 #include "game/memory_clear.h"
-
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/save.h"
 
 typedef struct {
     char pad0[0x40];
@@ -20,13 +18,7 @@ typedef struct {
     u16 unk2228[][0x80];
 } UnkOv022_02267e44;
 
-typedef struct {
-    int unk0;
-    u32 language : 3;
-} Struct_02096fa8;
-
 extern UnkOv022_02267e44 data_ov022_02267e44;
-extern Struct_02096fa8 gSave;
 
 extern u16 *G2S_GetBG2ScrPtr(void);
 extern void MIi_CpuCopyFast(const void *src, void *dst, u32 size);

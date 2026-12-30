@@ -1,12 +1,6 @@
+#include "game/ov020_status.h"
 #include "game/angle_tables.h"
 #include "game/ov020_duel_info.h"
-
-typedef struct {
-    u8 pad0[0x44];
-    int change[2];
-    int changeTimer;
-    int changeMode;
-} Ov020StatusPanel;
 
 typedef struct {
     u32 attr;
@@ -22,7 +16,7 @@ extern void func_020420c8(int *matrix, int x, int y);
 extern int NNS_G2dEntryOamManagerAffine(OamManager *s, int *values);
 extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
 
-void func_ov020_0226d510(Ov020StatusPanel *self, int side) {
+void func_ov020_0226d510(Ov020DuelStatus *self, int side) {
     int digits[7];
     int matrix[4];
     Sprite sprite;

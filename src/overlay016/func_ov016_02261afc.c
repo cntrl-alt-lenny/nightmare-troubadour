@@ -13,7 +13,7 @@ typedef struct {
 extern UnkStruct_02019a88 *func_02019a88(void);
 extern int func_020192f8(void);
 extern int func_ov016_02260300(void);
-extern int func_0201345c(int id);
+extern void func_0201345c(int id);
 extern int func_02013834(void);
 extern void func_0202d7fc(int a, int b, int c, int d);
 extern int func_0202e214(int, int);

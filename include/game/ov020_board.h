@@ -14,6 +14,11 @@ typedef struct {
     u16 battlePosition : 1;
 } Ov020BoardLocation;
 
+typedef union {
+    u16 raw;
+    Ov020BoardLocation location;
+} Ov020BoardWord;
+
 typedef struct Ov020BoardCard {
     s8 active;
     s8 extraRotation;
@@ -21,7 +26,7 @@ typedef struct Ov020BoardCard {
     s8 flip;
     short moveTicks;
     short x, y;
-    Ov020BoardLocation location; /* 0x0a */
+    union { Ov020BoardLocation location; u16 rawLocation; }; /* 0x0a */
     int cardId;
     int flashTicks;
 } Ov020BoardCard;               /* 0x14 */

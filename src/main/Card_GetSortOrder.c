@@ -2,5 +2,5 @@
 #include "game/card_data.h"
 
 u16 Card_GetSortOrder(int id) {
-    return gCardData.cards->sortOrder[Card_GetIndex(id)];
+    return gCardData->sortOrder[Card_GetIndex(id)];
 }

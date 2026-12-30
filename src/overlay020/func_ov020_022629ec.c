@@ -1,15 +1,5 @@
 #include "game/background_load.h"
-
-typedef struct DialogButton {
-    int active;
-    int unk4;
-    int label;
-    int x;
-    int y;
-    int tiles;
-    int unk18;
-    int unk1c;
-} DialogButton;
+#include "game/ov020_dialog.h"
 
 typedef struct DialogButtonStyle {
     const char *name;
@@ -23,15 +13,15 @@ extern int OS_SPrintf(char *dst, const char *format, ...);
 extern void *func_02006d98(const char *path, int mode);
 extern void func_02006d70(void *arg0);
 
-void func_ov020_022629ec(DialogButton *button, int x, int y, int label, int tiles, int value) {
+void func_ov020_022629ec(Ov020DialogButton *button, int x, int y, int label, int tiles, int value) {
     char path[0x20];
     GraphicsLoadRequest load;
 
     button->active = 1;
-    button->unk18 = 0;
-    button->unk4 = 0;
+    button->pressTicks = 0;
+    button->highlight = 0;
     button->unk1c = value;
-    button->unk18 = 0;
+    button->pressTicks = 0;
     button->x = x;
     button->y = y;
     button->label = label;

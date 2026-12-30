@@ -1,14 +1,8 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_player_types.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u8 pad0[0x6e];
-    u16 unk6e;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 
 extern unsigned int Ov020_Random(unsigned int upperBound);
 extern int Ov020_AskForCoinChoice(int text);
@@ -32,7 +26,7 @@ int Ov020_ResolveGamble(Ov020Effect *effect) {
         Ov020_RequestCoinToss(effect->player, effect->slot, 1, data_ov020_0228204c.dialogResult == 0);
         return 0x7e;
     case 0x7e:
-        if (data_ov020_02282a4c.unk6e) {
+        if (data_ov020_02282a4c.replyValues[1]) {
             u32 player = effect->player;
             u32 handCount = gOv020_HandCounts[player & 1].value;
 

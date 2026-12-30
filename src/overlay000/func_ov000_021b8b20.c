@@ -1,29 +1,6 @@
 #include "game/memory_clear.h"
+#include "game/ov000_shared.h"
 
-typedef unsigned int u32;
-
-typedef struct {
-    int x, y, z;
-} Vec3;
-
-typedef struct {
-    Vec3 position, target, up;
-} CameraView;
-
-typedef struct {
-    int fovySin, fovyCos, aspect, nearClip, farClip;
-    int unk14, unk18, unk1c, unk20;
-    CameraView view;
-    char pad48[0xd8];
-    int distance;
-    char pad124[0x1c];
-    int mode : 4;
-    u32 unk140_4 : 2;
-} Ov000Work;
-
-typedef Ov000Work Unk0225a6fc;
-
-extern Unk0225a6fc data_ov000_0225a6fc;
 typedef struct {
     short sine, cosine;
 } SinCos;

@@ -1,6 +1,4 @@
-#include "game/main_shared.h"
-
-typedef unsigned int u32;
+#include "game/save.h"
 
 typedef struct {
     char pad0[0xb4];
@@ -12,7 +10,6 @@ typedef struct {
     int unk1d0;
 } UnkStruct;
 
-extern Main_02096fa8 gSave;
 extern u32 data_02097b0c[];
 extern int func_020274c8(int arg0);
 extern void func_02027538(int arg0, int arg1);
@@ -57,11 +54,11 @@ int func_ov005_021bc030(UnkStruct *self) {
     for (i = 0; i < 5; i++) {
         func_02027538(self->unk1b4[i], 1);
     }
-    points = gSave.unk5fc - 0x96;
+    points = gSave.titles[0] - 0x96;
     if (points < 0) {
         points = 0;
     }
-    gSave.unk5fc = points;
+    gSave.titles[0] = points;
     data_02097b0c[self->unkb4[self->unk1ac]] |= 1 << self->unk1b0;
     gSave.unkc54 |= 1 << self->unkb4[self->unk1ac];
     return 1;

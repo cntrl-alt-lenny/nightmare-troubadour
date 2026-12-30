@@ -1,7 +1,5 @@
 #include "game/ov011_shared.h"
 
-extern Ov011_0226d06c data_ov011_0226d06c;
-
 int func_ov011_02262fe0(void) {
     Ov011_0226d06c *data = &data_ov011_0226d06c;
     int result = 1;

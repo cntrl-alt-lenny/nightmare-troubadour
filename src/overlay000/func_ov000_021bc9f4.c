@@ -1,7 +1,5 @@
 #include "game/ov000_shared.h"
 
-extern Ov000_0225c858 data_ov000_0225c858;
-
 extern int Card_IsFusion(int id);
 extern int func_ov000_021bcd7c(void);
 extern int func_ov000_021bcbd8(int id);

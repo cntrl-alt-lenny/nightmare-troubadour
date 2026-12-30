@@ -1,14 +1,6 @@
 #include "game/memory_clear.h"
-
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    char pad0[4];
-    u32 language : 3;
-    u32 unk4_3 : 1;
-    u32 unk4_4 : 28;
-} Struct_02096fa8;
+#include "game/ov010_shared.h"
+#include "game/save.h"
 
 typedef struct CardData CardData;
 typedef struct {
@@ -16,16 +8,13 @@ typedef struct {
 } Struct_02026c5c;
 
 typedef struct Struct_ov010_021bfc3c Struct_ov010_021bfc3c;
-typedef struct Unk021bf7c0 Unk021bf7c0;
 
 extern u32 data_02093e54;
 extern u32 data_02067c84;
-extern Struct_02096fa8 gSave;
 extern CardData data_ov010_021bfbe8;
 extern Struct_02026c5c data_ov010_021bfc24;
 extern char data_ov010_021bfc3c[];
 extern char data_ov010_021c0844[];
-extern char data_ov010_021c0870[];
 
 extern void Screen_Reset(void);
 extern void GX_SetBankForLCDC(int banks);
@@ -53,7 +42,7 @@ extern void func_0200ecf8(void);
 extern int func_02010240(int textureBanks, int paletteBanks, u32 compressedEnd, u32 compressedStart, u32 paletteStart);
 extern int func_ov010_021be654(Struct_ov010_021bfc3c *self);
 extern int func_ov010_021bec10(void *self);
-extern void func_ov010_021bf81c(Unk021bf7c0 *self);
+extern void func_ov010_021bf81c(Ov010_021bf204 *self);
 
 int func_ov010_021bb4e4(void) {
     MI_CpuFillFast((void *)0x07000000, 0xc0, 0x400);
@@ -93,6 +82,6 @@ int func_ov010_021bb4e4(void) {
     func_02010240(3, 0x10, 0x18000, 0, 0x3000);
     func_ov010_021be654((Struct_ov010_021bfc3c *)data_ov010_021bfc3c);
     func_ov010_021bec10(data_ov010_021c0844);
-    func_ov010_021bf81c((Unk021bf7c0 *)data_ov010_021c0870);
+    func_ov010_021bf81c(&data_ov010_021c0870);
     return 1;
 }

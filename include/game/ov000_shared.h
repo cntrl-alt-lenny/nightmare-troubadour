@@ -103,14 +103,15 @@ typedef struct Ov000State {
     u8 pad10[8];
     u32 unk18_0 : 9;
     u32 unk18_9 : 2;
-    u32 : 8;
-    u32 unk18_19 : 8;
+    int brightFrom : 8;
+    int brightTo : 8;
     u32 unk18_27 : 5;
-    u8 pad1C[1];
-    u8 unk1d;
-    u8 pad1E[1];
-    unsigned char unk1F;
-    u8 pad20[8];
+    s8 blendFrom, blendTo;
+    u8 fadeStep, fadeLeft;
+    u32 fadeKind : 1;
+    u32 fadeScreens : 2;
+    u32 : 29;
+    u8 pad24[4];
     int unk28;
     unsigned char unk2c;
     int unk30;
@@ -228,16 +229,19 @@ typedef struct Ov000_021bb0d0 {
 
 /* data_ov000_0225cf5c */
 typedef struct Ov000_0225cf5c {
-    u8 pad0[0x40];
+    struct AnimationBank *iconAnimations;
+    CellBank *iconCells;
+    CellAnimation *icons[8];
+    void *iconsLoaded[2];
+    union { int unk30; void (*callback30)(int x, int y, int state); };
+    union { int unk34; void (*callback34)(int kind); };
+    union { int unk38; int (*callback38)(void); };
+    union { int unk3c; void (*callback3c)(void); };
     TextState unk40;
-    union {
-        TextState unk74;
-        struct {
-            u8 pad74_1[0x28];
-            int unk9c;
-        };
-    };
-    u8 padA8[0x6c];
+    TextState unk74;
+    TextState unka8;
+    TextState unkdc;
+    GraphicsFile *unk110;
     char *unk114;
     char *unk118;
     char *unk11c;
@@ -245,10 +249,10 @@ typedef struct Ov000_0225cf5c {
     int unk124;
     int unk128;
     u32 unk12c_0 : 2;
-    u32 unk12c_2 : 8;
     u32 phase : 8;
+    u32 fade : 8;
     u32 unk12c_18 : 1;
-    u32 : 1;
+    u32 hurry : 1;
     u32 waitsForKey : 1;
     u32 choice : 4;
     u32 unk12c_25 : 7;
@@ -261,7 +265,7 @@ typedef struct Ov000_0225cf5c {
             u32 unk130_18 : 14;
         };
         struct {
-            u8 pad130_1[1];
+            u8 unk130;
             u8 unk131;
         };
     };
@@ -356,6 +360,12 @@ typedef struct Ov000_0225cf3c {
             u32 unk1c_21 : 1;
             u32 unk1c_22 : 10;
         };
+        struct {
+            u32 wipeTime : 8;
+            u32 wipePattern : 4;
+            u32 wipeUncovers : 1;
+            u32 : 19;
+        };
         u8 unk1c;
     };
 } Ov000_0225cf3c;                   /* 0x20 bytes */
@@ -364,10 +374,14 @@ typedef struct Ov000_0225cf3c {
 typedef struct Ov000_0225c858 {
     u8 pad0[0x678];
     u32 unk678;
-    u8 pad67C[0x38];
+    u8 pad67C[0x34];
+    int unk6B0;
     int unk6B4;
     u32 unk6B8;
-    u8 pad6BC[0x14];
+    int unk6BC;
+    u8 pad6C0[4];
+    int unk6C4, unk6C8;
+    u8 pad6CC[4];
     int unk6D0;
     u32 unk6D4;
     u32 unk6D8_0 : 1;
@@ -375,19 +389,31 @@ typedef struct Ov000_0225c858 {
     u32 unk6D8_2 : 1;
 } Ov000_0225c858;                   /* 0x6dc bytes */
 
+typedef struct {
+    int x, y, z;
+} Ov000Vector;
+
+typedef struct {
+    Ov000Vector position, target, up;
+} Ov000CameraView;
+
 /* data_ov000_0225a6fc */
 typedef struct Ov000Work {
-    u8 pad0[0x14];
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    u8 pad24[0x11a];
+    int fovySin, fovyCos, aspect, nearClip, farClip;
+    int unk14, unk18, unk1c, unk20;
+    Ov000CameraView view;           /* 0x24 */
+    u8 pad48[0xd8];
+    int distance;
+    int unk124, unk128;
+    short angleX, angleY, angleZ;   /* 0x12c */
+    short unk132, unk134, unk136;
+    short unk138, unk13a, unk13c;
     unsigned short unk13e;
-    int unk140_0 : 4;
-    unsigned int unk140_4 : 3;
+    int mode : 4;
+    unsigned int unk140_4 : 2;
+    unsigned int : 1;
     unsigned int unk140_7 : 1;
-    int unk144;
+    void (*unk144)(unsigned short *);
 } Ov000Work;                        /* 0x148 bytes */
 
 /* data_ov000_0225a844 */
@@ -487,8 +513,10 @@ extern Ov000_0225a7fc data_ov000_0225a7fc;
 extern Ov000_0225a858 data_ov000_0225a858;
 extern Ov000_021bb7a0 data_ov000_0225bd80[];
 extern Ov000_021be924 data_ov000_0225ced4[];
+extern Ov000_0225c858 data_ov000_0225c858;
 extern Ov000_0225cf34 data_ov000_0225cf34;
 extern Ov000_0225cf3c data_ov000_0225cf3c;
+extern Ov000_0225cf5c data_ov000_0225cf5c;
 extern Ov000_0225d090 data_ov000_0225d090;
 extern Ov000State data_ov000_0225d1d4;
 extern Ov000_0225d1ec data_ov000_0225d1ec;

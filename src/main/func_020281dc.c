@@ -1,45 +1,13 @@
+#include "game/card_text.h"
 #include "game/memory_clear.h"
-
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct TextState {
-    int unk0;
-    int unk4;
-    int x;
-    int y;
-} TextState;
+#include "game/save.h"
 
 typedef struct {
     int halfWidth;
 } TextSettings;
 
-typedef struct {
-    int unk0;
-    u32 language : 3;
-    u32 unk4_3 : 1;
-    u32 unk4_4 : 28;
-} Struct_02096fa8;
-
-typedef struct CardText {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-    int unk14;
-    char pad18[0x8];
-    int unk20;
-    char pad24[0x34];
-    int unk58;
-    int unk5C;
-    int unk60;
-} CardText;
-
-extern CardText gCardText;
 extern TextState data_02093df0;
 extern TextSettings gTextSettings;
-extern Struct_02096fa8 gSave;
 extern char data_02069cf4[9];
 extern const char data_02069d00[];
 extern char data_02069d08[9];
@@ -47,22 +15,14 @@ extern const char data_02069d14[];
 
 extern void *__memcpy(void *dst, void *src, unsigned long n);
 extern u32 Card_GetAttribute(int id);
-extern u16 *Layer_GetMap(int layer);
-extern void *Layer_GetTiles(int layer);
 extern void func_02028594(int attribute);
 extern void func_02028688(int icon);
-extern void Text_InitArea(TextState *text, int width, int height);
-extern char *Card_GetAttributeName(int attribute);
-extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
-extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
-extern int Card_IsMonster(int id);
 extern int Card_GetAttackOrUnknown(int id);
 extern int Card_GetDefenceOrUnknown(int id);
 extern int sprintf(char *dst, const char *fmt, ...);
 extern void Text_SetSpacing(TextState *text, int advance, int lineHeight);
 extern void Text_SetWidthModeForLanguage(int language);
 extern u32 Card_GetIcon(int id);
-extern char *Card_GetIconName(int icon);
 
 void func_020281dc(void) {
     char atkText[32];
@@ -70,7 +30,7 @@ void func_020281dc(void) {
     char *tiles;
 
     {
-        int attribute = Card_GetAttribute(gCardText.unk4);
+        int attribute = Card_GetAttribute(gCardText.unk04);
         u16 *icon = Layer_GetMap(gCardText.unk60) + 0x2c0;
 
         func_02028594(attribute);
@@ -81,14 +41,14 @@ void func_020281dc(void) {
     }
     MI_CpuClearFast(tiles = (char *)Layer_GetTiles(gCardText.unk60) + 0x1660, 0x280);
     Text_InitArea(&data_02093df0, 10, 2);
-    Text_DrawWithOutline(&data_02093df0, Card_GetAttributeName(Card_GetAttribute(gCardText.unk4)),
+    Text_DrawWithOutline(&data_02093df0, Card_GetAttributeName(Card_GetAttribute(gCardText.unk04)),
         tiles, 2, 2, 12);
     Text_WriteMap(&data_02093df0, Layer_GetMap(gCardText.unk60) + 0x2c2, 0xb3, 10);
     MI_CpuClearFast(tiles = (char *)Layer_GetTiles(gCardText.unk60) + 0x1220, 0x440);
-    if (Card_IsMonster(gCardText.unk4) != 0) {
+    if (Card_IsMonster(gCardText.unk04) != 0) {
         int halfWidth = gTextSettings.halfWidth;
-        int atk = Card_GetAttackOrUnknown(gCardText.unk4);
-        int def = Card_GetDefenceOrUnknown(gCardText.unk4);
+        int atk = Card_GetAttackOrUnknown(gCardText.unk04);
+        int def = Card_GetDefenceOrUnknown(gCardText.unk04);
         u16 *map;
 
         if (atk == 0xffff) {
@@ -111,7 +71,7 @@ void func_020281dc(void) {
         Text_WriteMap(&data_02093df0, map + 0x2ce, 0x91, 10);
         Text_SetWidthModeForLanguage(gSave.language);
     } else {
-        int kind = Card_GetIcon(gCardText.unk4);
+        int kind = Card_GetIcon(gCardText.unk04);
         u16 *icon = Layer_GetMap(gCardText.unk60) + 0x2ce;
 
         func_02028688(kind);

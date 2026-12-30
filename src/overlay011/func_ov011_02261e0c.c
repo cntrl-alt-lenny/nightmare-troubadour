@@ -1,6 +1,5 @@
 #include "game/ov011_shared.h"
 
-extern Ov011_0226d06c data_ov011_0226d06c;
 extern int func_ov011_02262750(Ov011_02262328 *entry, int count);
 extern int func_ov011_02262328(Ov011_02262328 *entry, int count);
 extern int func_ov011_0226251c(Ov011_0227269c *list, int count);

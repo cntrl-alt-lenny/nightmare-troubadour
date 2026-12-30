@@ -1,6 +1,5 @@
 #include "game/ov011_shared.h"
 
-extern Ov011_0226d06c data_ov011_0226d06c;
 extern int func_ov000_021bcdf0(int id, int index);
 extern int func_ov000_021bc994(int id);
 extern unsigned short func_ov000_021bb784(int arg0, int index);

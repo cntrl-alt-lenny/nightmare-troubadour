@@ -58,7 +58,7 @@ extern const Vec data_ov015_02269cdc;
 extern Ov015State data_ov015_0226b4a8;
 extern Ov015Work data_ov015_0226a4a8;
 extern IndexTable data_ov015_02269ecc;
-extern int func_0203aad4(void *obj, int value);
+extern void func_0203aad4(void *obj, int value);
 extern int func_ov015_02261a1c(void);
 extern int func_ov015_02261280(void);
 extern int func_ov015_02260418(void);

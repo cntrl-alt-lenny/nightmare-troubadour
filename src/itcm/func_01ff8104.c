@@ -1,10 +1,9 @@
+#include "game/irq_callback.h"
+
 typedef struct {
     short sample;
     unsigned char index;
 } AdpcmState;
-
-extern short data_027e0010[][89];
-extern signed char gDtcmStart[];
 
 void func_01ff8104(AdpcmState *state, const int *in, int count) {
     int sample;

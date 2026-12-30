@@ -1,14 +1,7 @@
 #include "game/ov020_player_types.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-    u16 unk6e;
-    u16 unk70;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 extern int Ov020_CountTributableMonstersExcept(int tributingPlayer, int excludeKey);
 extern void Ov020_ShowPrompt(int player, int text);
 extern void func_ov020_0224dcf4(int player, int id, int (*filter)(int player, int slot, int index));
@@ -23,8 +16,8 @@ int func_ov020_0223c23c(int player, int excludeKey, int count) {
         if (Ov020_CountTributableMonstersExcept(player, excludeKey) == 0) {
             return 1;
         }
-        data_ov020_02282a4c.unk6e = count;
-        data_ov020_02282a4c.unk70 = excludeKey;
+        data_ov020_02282a4c.replyValues[1] = count;
+        data_ov020_02282a4c.replyValues[2] = excludeKey;
         data_ov020_0228204c.requestState++;
         return 0;
     case 1:
@@ -44,16 +37,16 @@ int func_ov020_0223c23c(int player, int excludeKey, int count) {
             data_ov020_0228204c.requestState = 1;
             return 0;
         }
-        data_ov020_02282a4c.unk6c = (u8)data_ov020_0228204c.selectedPlayer |
+        data_ov020_02282a4c.replyValues[0] = (u8)data_ov020_0228204c.selectedPlayer |
                 ((u8)(data_ov020_0228204c.selectedArea + data_ov020_0228204c.selectedIndex) << 8);
         data_ov020_0228204c.requestState++;
         return 0;
     case 4:
         if (count != 0) {
-            Ov020_TributeOwnSlot((u8)data_ov020_02282a4c.unk6c, (u8)(data_ov020_02282a4c.unk6c >> 8));
+            Ov020_TributeOwnSlot((u8)data_ov020_02282a4c.replyValues[0], (u8)(data_ov020_02282a4c.replyValues[0] >> 8));
         }
-        if (data_ov020_02282a4c.unk6e > 1) {
-            data_ov020_02282a4c.unk6e--;
+        if (data_ov020_02282a4c.replyValues[1] > 1) {
+            data_ov020_02282a4c.replyValues[1]--;
             data_ov020_0228204c.requestState = 2;
             return 0;
         }

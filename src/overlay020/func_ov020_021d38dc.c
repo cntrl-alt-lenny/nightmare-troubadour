@@ -1,6 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_duel_link.h"
 
 struct Ov020Command {
     u16 unk0;
@@ -10,18 +8,10 @@ struct Ov020Command {
 };
 
 typedef struct {
-    u8 pad0[0x300];
-    u32 unk300;
-    u8 pad304[0x38];
-    u8 unk33c;
-} Unk_0227ff30;
-
-typedef struct {
     u8 pad0[0x34];
     struct Ov020Command unk34;
 } Unk_02280230;
 
-extern Unk_0227ff30 data_ov020_0227ff30;
 extern Unk_02280230 data_ov020_02280230;
 extern struct Ov020Command data_ov020_02280264;
 extern void Ov020_StoreCommandStub(struct Ov020Command *unused0);

@@ -1,17 +1,8 @@
 #include "game/memory_clear.h"
+#include "game/ov004_shared.h"
+#include "game/save.h"
 
-typedef unsigned short u16;
-typedef unsigned int u32;
 typedef struct CardData CardData;
-
-typedef struct {
-    char pad0[4];
-    u32 unk4_0 : 3;
-    u32 unk4_3 : 29;
-} Struct_02096fa8;
-
-typedef struct Struct_ov004_021bdadc Struct_ov004_021bdadc;
-typedef struct Unk021bdcc8 Unk021bdcc8;
 
 #define REG_DISPCNT (*(volatile u32 *)0x04000000)
 #define REG_POWCNT1 (*(volatile u16 *)0x04000304)
@@ -19,11 +10,7 @@ typedef struct Unk021bdcc8 Unk021bdcc8;
 
 extern u32 data_02093e54;
 extern u32 data_02067c84;
-extern Struct_02096fa8 gSave;
 extern CardData data_ov004_021bece8;
-extern char data_ov004_021bed30[];
-extern char data_ov004_021beda4[];
-extern char data_ov004_021bedd4[];
 
 extern void Screen_Reset(void);
 extern void GX_SetBankForLCDC(int banks);
@@ -49,8 +36,8 @@ extern int ScriptPlayer_SetOption(int option, int value);
 extern void func_0200ecf8(void);
 extern int func_02010240(int textureBanks, int paletteBanks, u32 compressedEnd, u32 compressedStart, u32 paletteStart);
 extern int func_ov004_021bd180(void *self);
-extern int func_ov004_021bdadc(Struct_ov004_021bdadc *self);
-extern int func_ov004_021bdcc8(Unk021bdcc8 *self);
+extern int func_ov004_021bdadc(Ov004_021bd310 *self);
+extern int func_ov004_021bdcc8(Ov004_021bedd4 *self);
 
 int func_ov004_021bb550(void) {
     MI_CpuFillFast((void *)0x07000000, 0xc0, 0x400);
@@ -81,16 +68,16 @@ int func_ov004_021bb550(void) {
     data_02067c84 = 0;
     func_02005c1c(8);
 
-    Text_SetWidthModeForLanguage(gSave.unk4_0);
+    Text_SetWidthModeForLanguage(gSave.language);
     func_02027eb8(&data_ov004_021bece8);
-    func_02027d90(gSave.unk4_0);
-    func_02026fd4(gSave.unk4_0);
+    func_02027d90(gSave.language);
+    func_02026fd4(gSave.language);
     func_0201f308();
     ScriptPlayer_SetOption(0, 1);
     func_0200ecf8();
     func_02010240(0xc, 0x10, 0x18000, 0, 0x3000);
-    func_ov004_021bd180(data_ov004_021bed30);
-    func_ov004_021bdadc((Struct_ov004_021bdadc *)data_ov004_021beda4);
-    func_ov004_021bdcc8((Unk021bdcc8 *)data_ov004_021bedd4);
+    func_ov004_021bd180(&data_ov004_021bed30);
+    func_ov004_021bdadc(&data_ov004_021beda4);
+    func_ov004_021bdcc8(&data_ov004_021bedd4);
     return 1;
 }

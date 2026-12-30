@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/card_data.h"
 
 typedef struct {
     char pad0[0x20];
@@ -9,23 +8,10 @@ typedef struct {
     char pad2c[0x18];
 } File;
 
-typedef struct {
-    int unk0;
-    int unk4;
-} TextOffsets;
-
-typedef struct {
-    int unk0;
-    char pad4[4];
-    TextOffsets *unk8;
-} CardData;
-
-extern CardData *gCardData;
 extern const char *data_020631c0[];
 extern const char data_02069b5c[];
 extern char data_021ab29c[];
 
-extern u16 Card_GetIndex(int id);
 extern int OS_SPrintf(char *dst, const char *format, ...);
 extern void FS_InitFile(void *file);
 extern int FS_OpenFile(void *file, const char *name);
@@ -38,12 +24,12 @@ char *func_02027aa4(int id) {
     File file;
     char path[32];
     int index = Card_GetIndex(id);
-    TextOffsets *offsets = &gCardData->unk8[index];
-    int start = offsets[0].unk4;
-    int length = offsets[1].unk4 - start;
+    TextOffsets *offsets = &gCardData->offsets[index];
+    int start = offsets[0].unk04;
+    int length = offsets[1].unk04 - start;
 
     FS_InitFile(&file);
-    OS_SPrintf(path, data_02069b5c, data_020631c0[gCardData->unk0][0]);
+    OS_SPrintf(path, data_02069b5c, data_020631c0[gCardData->unk00][0]);
     FS_OpenFile(&file, path);
     FS_SeekFile(&file, start, 0);
     DC_FlushRange(data_021ab29c, 0x200);

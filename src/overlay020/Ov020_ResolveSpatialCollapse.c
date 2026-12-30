@@ -1,12 +1,7 @@
 #include "game/ov020_chain_state.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 extern int Ov020_CountFieldCardsIncludingBattle(int player);
 extern void Ov020_RequestCardPrompt(int player, int effectId);
 extern void Ov020_RequestChooseEffectTarget(int player, int effectId, int value);
@@ -32,7 +27,7 @@ int Ov020_ResolveSpatialCollapse(Ov020Effect *effect) {
         Ov020_RequestChooseEffectTarget(player, effect->id, (u16)((u8)effect->player | ((u8)effect->slot << 8)));
         return 0x7d;
     case 0x7d:
-        Ov020_SendSlotToGrave(effect, player, (data_ov020_02282a4c.unk6c >> 8) & 0xff);
+        Ov020_SendSlotToGrave(effect, player, (data_ov020_02282a4c.replyValues[0] >> 8) & 0xff);
         return 0x7e;
     case 0x78:
         if (player == data_ov020_0228204c.turnPlayer) {

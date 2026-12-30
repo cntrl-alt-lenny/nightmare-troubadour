@@ -1,5 +1,6 @@
+#include "game/oam_buffers.h"
+
 typedef unsigned short u16;
-typedef unsigned int u32;
 
 typedef union {
     short s;
@@ -9,7 +10,6 @@ typedef union {
 extern u16 data_021ada18[0x200];
 extern u16 data_021adf58[0x200];
 extern u16 data_021ae498[0x200];
-extern u16 gNNS_G2dOamManagerBuffers[0x80];
 extern u16 data_021ade58[0x80];
 extern u16 data_021ae398[0x80];
 extern u16 data_021ade18[0x20];
@@ -22,14 +22,14 @@ static inline void Fill16(int value, void *dst, int size) {
     FillValue fill;
 
     fill.u = value;
-    MIi_CpuClear16(fill.s,dst, size);
+    MIi_CpuClear16(fill.s, dst, size);
 }
 
 void func_02035eec(void) {
     Fill16(0xc0, data_021ada18, sizeof(data_021ada18));
     Fill16(0xc0, data_021adf58, sizeof(data_021adf58));
     Fill16(0xc0, data_021ae498, sizeof(data_021ae498));
-    Fill16(0xffff, gNNS_G2dOamManagerBuffers, sizeof(gNNS_G2dOamManagerBuffers));
+    Fill16(0xffff, gNNS_G2dOamManagerBuffers[0].spriteOwner, sizeof(gNNS_G2dOamManagerBuffers[0].spriteOwner));
     Fill16(0xffff, data_021ade58, sizeof(data_021ade58));
     Fill16(0xffff, data_021ae398, sizeof(data_021ae398));
     Fill16(0xffff, data_021ade18, sizeof(data_021ade18));

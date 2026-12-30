@@ -1,14 +1,7 @@
 #include "game/ov020_shared.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    char pad0[0x2c];
-    int actions[5];
-    int unk40[5];
-    int unk54[5];
-} Ov020ActionMenu;
-
-void func_ov020_0226ab50(Ov020ActionMenu *menu, int mask) {
+void func_ov020_0226ab50(Ov020_022834ac *menu, int mask) {
     int button;
     int action;
 

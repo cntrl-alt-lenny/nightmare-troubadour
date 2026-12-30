@@ -1,52 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct ScriptObjectState {
-    u32 *pc;
-    int timer;
-    char pad8[0x60];
-} ScriptObjectState;
-
-typedef struct ScriptVec {
-    int x;
-    int y;
-    int z;
-} ScriptVec;
-
-typedef struct ScriptMotion {
-    ScriptVec from;
-    short slot;
-    char kind;
-    u8 active : 1;
-} ScriptMotion;
-
-typedef struct ScriptEffect {
-    ScriptObjectState state;
-    ScriptVec brightness;
-    ScriptVec windowStart;
-    ScriptVec windowEnd;
-    ScriptVec blend;
-    ScriptMotion brightnessMotion;
-    ScriptMotion windowStartMotion;
-    ScriptMotion windowEndMotion;
-    ScriptMotion blendMotion;
-    int mode;
-    short window;
-    u16 windowInside;
-    u16 windowOutside;
-    short engine;
-    short blendFirst;
-    short blendSecond;
-    short blendType;
-    u16 active : 1;
-} ScriptEffect;
+#include "game/script_objects.h"
 
 extern int func_0201fbf8(ScriptObjectState *object, ScriptMotion *motion, ScriptVec *value);
-extern int ScriptObject_ReadOperand(ScriptObjectState *object, int mode, int operand);
-extern int Script_EnableWindowEffect(ScriptEffect *effect);
-extern int Script_DisableWindowEffect(ScriptEffect *effect);
-extern int Script_SetWindowMasks(ScriptEffect *effect);
 extern int func_02020324(ScriptObjectState *object);
 extern int func_0201fa80(ScriptObjectState *object, ScriptMotion *motion, ScriptVec *value);
 

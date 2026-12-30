@@ -1,14 +1,5 @@
 #include "game/memory_clear.h"
-
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    char pad0[4];
-    u32 language : 3;
-    u32 unk4_3 : 1;
-    u32 unk4_4 : 28;
-} Struct_02096fa8;
+#include "game/save.h"
 
 typedef struct CardData CardData;
 typedef struct {
@@ -22,7 +13,6 @@ typedef struct Unk021b7a04 Unk021b7a04;
 
 extern u32 data_02093e54;
 extern u32 data_02067c84;
-extern Struct_02096fa8 gSave;
 extern CardData data_ov005_021c0828;
 extern Struct_02026c5c data_ov005_021c0864;
 extern char data_ov005_021c087c[];

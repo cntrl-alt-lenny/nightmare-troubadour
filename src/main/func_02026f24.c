@@ -1,19 +1,5 @@
-typedef struct {
-    char pad0[0x18];
-    int *gameOffsets;
-    char *gameText;
-    int *unk20;
-    char *unk24;
-    char *unk28;
-} CardData;
-
-typedef struct {
-    char pad0[0x2c];
-    void *unk2c;
-} HeapInfo;
-
-extern CardData *gCardData;
-extern HeapInfo data_02096f64;
+#include "game/card_data.h"
+#include "game/main_shared.h"
 
 extern void func_02007320(void *p);
 extern void NNS_FndFreeToExpHeap(void *heap, void *block);

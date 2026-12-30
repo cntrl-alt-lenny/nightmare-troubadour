@@ -1,7 +1,7 @@
 #include "game/card_data.h"
 
 char *Card_GetName(int id) {
-    CardFiles *files = gCardData.cards;
+    CardFiles *files = gCardData;
     int index = Card_GetIndex(id);
 
     /* Indexing the pairs as words keeps the original two shifts. */

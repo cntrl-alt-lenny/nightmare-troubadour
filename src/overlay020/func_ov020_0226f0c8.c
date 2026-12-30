@@ -1,3 +1,4 @@
+#include "game/ov020_status.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -14,11 +15,6 @@ typedef struct {
 } Ov020Animation;
 
 typedef struct {
-    int unk0;
-    int unk4;
-} Unk_02283560;
-
-typedef struct {
     int script;
     int effectId;
 } Ov020SpriteEffect;
@@ -26,7 +22,6 @@ typedef struct {
 typedef struct Ov020EffectPoint Ov020EffectPoint;
 typedef struct SoundEntry SoundEntry;
 
-extern Unk_02283560 data_ov020_02283560;
 extern Ov020SpriteEffect data_ov020_02284280[16];
 extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *position, int arg4);
 extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
@@ -47,7 +42,7 @@ static inline int coinPlaying(Ov020SpriteEffect *effect, int i) {
 int func_ov020_0226f0c8(Ov020Animation *self) {
     switch (self->unkbc8) {
     case 0:
-        data_ov020_02283560.unk4 = 0;
+        data_ov020_02283560.visible = 0;
         self->unkbc8 = 1;
         self->unkbcc = 0;
         break;
@@ -109,7 +104,7 @@ int func_ov020_0226f0c8(Ov020Animation *self) {
         }
         break;
     case 4:
-        data_ov020_02283560.unk4 = 1;
+        data_ov020_02283560.visible = 1;
         self->unkc24 = 12;
         self->unkbbc = 0;
         return 0;

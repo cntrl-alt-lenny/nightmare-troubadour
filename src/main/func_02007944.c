@@ -1,10 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    char unk0;
-    char name[0xff];
-} NamedDeck;
+#include "game/named_deck.h"
 
 #define RECIPE_MAGIC 0x59475243
 #define RECIPE_ADDRESS(slot) ((slot) * 0x108 + 0xca8)

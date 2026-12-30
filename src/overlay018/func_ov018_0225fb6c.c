@@ -1,5 +1,6 @@
 #include "game/memory_clear.h"
 #include "game/ov000_object.h"
+#include "game/text.h"
 
 typedef struct GraphicsFile GraphicsFile;
 
@@ -21,13 +22,6 @@ typedef struct GraphicsLoadRequest {
     char pad18[8];
     HalfPair unk20;
 } GraphicsLoadRequest;
-
-typedef struct {
-    u32 width, height;
-    char pad8[0x14];
-    u8 delay;
-    char pad1d[0x17];
-} TextState;
 
 typedef struct {
     u8 x, y, width, height;
@@ -71,11 +65,6 @@ extern void *func_02006d98(const char *name, int align);
 extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern void func_02007320(Ov000TextureNode *p);
 extern void NNS_FndFreeToExpHeap(char *o, void *p);
-extern void Text_InitArea(TextState *text, int width, int height);
-extern void Text_SetSpacing(TextState *text, int advance, int lineHeight);
-extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
-extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
-extern char *GameText_Get(int id);
 extern char *strcpy(char *dst, const char *src);
 extern unsigned char *strcat(unsigned char *dst, const unsigned char *src);
 

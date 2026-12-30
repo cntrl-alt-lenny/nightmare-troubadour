@@ -1,26 +1,15 @@
-typedef struct {
-    char pad0[0x28];
-    void (*callback)(void *argument);
-    void *callbackArg;
-    char pad30[4];
-    unsigned int flags;
-    char pad38[4];
-    char taskThread[0x94];
-    void *requestThread;
-    void *busyQueue[2];
-} CardService;
+#include "game/card_service.h"
+#include <nitro/os_sync.h>
 
 extern int OS_DisableIrq(void);
 extern int OS_RestoreIrq(int state);
-extern void OS_WakeupThreadDirect(void *thread);
-extern void OS_WakeupThread(void *queue);
 
 void func_02052370(CardService *service) {
     void (*callback)(void *argument) = service->callback;
     void *argument = service->callbackArg;
     int saved = OS_DisableIrq();
 
-    service->flags &= ~0xc;
+    service->flags &= ~(CARD_FLAG_BUSY | CARD_FLAG_TASK_SET);
     OS_WakeupThread(&service->busyQueue);
     if (service->flags & 0x10) {
         OS_WakeupThreadDirect(&service->taskThread);

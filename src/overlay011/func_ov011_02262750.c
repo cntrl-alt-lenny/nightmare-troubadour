@@ -26,7 +26,7 @@ extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int
 extern void func_0203abf4(void *obj, int value);
 extern void func_ov000_021bb68c(Ov000Object *model, u32 value);
 /* Its definition names only the first parameter; r1 is set for it here. */
-extern int func_ov000_021bb710(Ov000Object *model, int value);
+extern void func_ov000_021bb710(Ov000Object *model, int value);
 extern void func_ov000_021b9fdc(Ov000Object *model);
 
 int func_ov011_02262750(Ov011_02262328 *record, int message)

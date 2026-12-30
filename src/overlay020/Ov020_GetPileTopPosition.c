@@ -3,11 +3,11 @@
 #include "game/ov020_duel_info.h"
 #include "game/ov020_view.h"
 
-/* The definition takes Ov020PilePoint *out first. Returning the point keeps the stack layout. */
-extern Ov020Point Ov020_GetPileBasePosition(int player, int area);
-
 void Ov020_GetPileTopPosition(Ov020Point *out, Ov020PileView *pile) {
-    Ov020Point pos = Ov020_GetPileBasePosition(pile->location.player, pile->location.area);
+    Ov020Point pos, base;
+
+    Ov020_GetPileBasePosition(&base, pile->location.player, pile->location.area);
+    pos = base;
     int height = pile->count / 10;
     int flip;
 

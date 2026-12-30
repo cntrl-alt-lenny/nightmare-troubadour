@@ -1,63 +1,7 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_battle.h"
+#include "game/ov020_turn_view.h"
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    int unk8;
-    int unkC;
-    u32 unk10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-typedef struct {
-    int player;
-    int slot;
-    int mode;
-    int unkC;
-    u32 id;
-    u32 atk;
-    u32 def;
-    int destroy;
-    int unk20;
-    int unk24;
-} Unk_0227f948;
-
-typedef struct {
-    u32 amount;
-    int source;
-    int slot;
-    int target;
-    int targetSlot;
-} Unk_0227f998;
-
-typedef struct {
-    int player;
-    int other;
-    int direct;
-    u8 padC[0x1c - 0xc];
-    int slot;
-    int otherSlot;
-    int unk24;
-    Unk_0227f948 sides[2];
-    Unk_0227f998 damage[2];
-} Ov020Battle;
-
-typedef struct {
-    u8 pad0[0x9b0];
-    int unk9b0;
-    u8 pad9b4[0x9b8 - 0x9b4];
-    int unk9b8;
-} Unk_0228204c;
-
-extern Ov020Battle gOv020_Battle;
-extern Unk_0227f948 data_ov020_0227f948[];
-extern Unk_0227f998 gOv020_BattleDamage[];
-extern Unk_0228204c data_ov020_0228204c;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
-extern void func_ov020_021b7a84(Unk_0227f948 *source, Unk_0227f948 *target, int amount);
+extern void func_ov020_021b7a84(Ov020BattleCard *source, Ov020BattleCard *target, int amount);
 extern int Ov020_SlotHasEffect(int player, int slot, int effectId);
 extern int func_ov020_021c6c50(int player, int slot);
 extern int func_ov020_021c45c8(int player, int cardId);
@@ -82,11 +26,11 @@ extern int func_ov020_021bce70(int player, int slot, int sourceId);
 void func_ov020_021b6430(int apply, int cached) {
     int player = gOv020_Battle.player;
     int other = gOv020_Battle.other;
-    Unk_0227f948 *attacker = &data_ov020_0227f948[player];
-    Unk_0227f948 *target = &data_ov020_0227f948[1 - player];
-    int attackerNegated = (Ov020_GetSlot(player, gOv020_Battle.slot)->unk14 >> 5) & 1;
+    Ov020BattleCard *attacker = &data_ov020_0227f948[player];
+    Ov020BattleCard *target = &data_ov020_0227f948[1 - player];
+    int attackerNegated = (Ov020_GetSlot(player, gOv020_Battle.slot)->flags >> 5) & 1;
     int targetNegated = gOv020_Battle.direct != 0
-        ? 0 : (Ov020_GetSlot(other, gOv020_Battle.otherSlot)->unk14 >> 5) & 1;
+        ? 0 : (Ov020_GetSlot(other, gOv020_Battle.otherSlot)->flags >> 5) & 1;
     int i;
 
     for (i = 0; i < 2; i++) {
@@ -208,13 +152,13 @@ void func_ov020_021b6430(int apply, int cached) {
     }
 
     for (i = 0; i < 2; i++) {
-        Unk_0227f998 *damage = &gOv020_BattleDamage[i];
+        Ov020BattleDamage *damage = &gOv020_BattleDamage[i];
 
         if (damage->amount == 0) {
             continue;
         }
         if (damage->source != damage->target &&
-                ((Ov020_GetSlot(damage->target, 0xb)->unk14 >> 22) & 1) != 0) {
+                ((Ov020_GetSlot(damage->target, 0xb)->flags >> 22) & 1) != 0) {
             damage->amount = 0;
             continue;
         }
@@ -292,7 +236,7 @@ void func_ov020_021b6430(int apply, int cached) {
                 }
                 break;
             case 0x13cb:
-                if (data_ov020_0228204c.unk9b0 == player && data_ov020_0228204c.unk9b8 == 3) {
+                if (data_ov020_0228204c.turnPlayer == player && data_ov020_0228204c.phase == 3) {
                     attacker->destroy = 0;
                     for (i = 0; i < 2; i++) {
                         if (player == gOv020_Battle.damage[i].target &&
@@ -357,7 +301,7 @@ void func_ov020_021b6430(int apply, int cached) {
                 }
                 break;
             case 0x1743:
-                if (Ov020_GetSlot(player, gOv020_Battle.slot)->unk8 == 0) {
+                if (Ov020_GetSlot(player, gOv020_Battle.slot)->battlePosition == 0) {
                     attacker->destroy = 0;
                     if (apply != 0) {
                         func_ov020_021ddc08(player, (u16)attacker->id, gOv020_Battle.slot);
@@ -385,7 +329,7 @@ void func_ov020_021b6430(int apply, int cached) {
                 }
             }
         }
-        if (player != other && ((Ov020_GetSlot(player, 0xb)->unk14 >> 22) & 1) != 0) {
+        if (player != other && ((Ov020_GetSlot(player, 0xb)->flags >> 22) & 1) != 0) {
             attacker->destroy = 0;
         }
         if (player != other && Ov020_SlotHasEffect(player, 0xb, 0x1805) != 0) {
@@ -426,7 +370,7 @@ void func_ov020_021b6430(int apply, int cached) {
                 }
                 break;
             case 0x13cb:
-                if (data_ov020_0228204c.unk9b0 == other && data_ov020_0228204c.unk9b8 == 3) {
+                if (data_ov020_0228204c.turnPlayer == other && data_ov020_0228204c.phase == 3) {
                     target->destroy = 0;
                     for (i = 0; i < 2; i++) {
                         if (other == gOv020_Battle.damage[i].target &&
@@ -493,7 +437,7 @@ void func_ov020_021b6430(int apply, int cached) {
                 }
                 break;
             case 0x1743:
-                if (Ov020_GetSlot(other, gOv020_Battle.otherSlot)->unk8 == 0) {
+                if (Ov020_GetSlot(other, gOv020_Battle.otherSlot)->battlePosition == 0) {
                     target->destroy = 0;
                     if (apply != 0) {
                         func_ov020_021ddc08(other, (u16)target->id, gOv020_Battle.otherSlot);
@@ -521,7 +465,7 @@ void func_ov020_021b6430(int apply, int cached) {
                 }
             }
         }
-        if (player != other && ((Ov020_GetSlot(other, 0xb)->unk14 >> 22) & 1) != 0) {
+        if (player != other && ((Ov020_GetSlot(other, 0xb)->flags >> 22) & 1) != 0) {
             target->destroy = 0;
         }
         if (player != other && Ov020_SlotHasEffect(other, 0xb, 0x1805) != 0) {

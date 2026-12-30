@@ -1,11 +1,5 @@
 #include "game/ov020_chain_state.h"
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 replyValues[2];
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
+#include "game/ov020_request_values.h"
 
 extern void func_ov020_02238d44(int player, int low, int high);
 extern void Ov020_RequestCardPromptWithValue(int player, int effectId, int value);

@@ -1,17 +1,9 @@
+#include "game/ov020_duel_link.h"
 #include "game/ov020_player.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_shared.h"
 
-typedef struct {
-    u8 pad0[0x300];
-    u32 unk300_0 : 6;
-    u32 unk300_6 : 1;
-    u32 unk300_7 : 25;
-} Unk_0227ff30;
-
-extern Unk_0227ff30 data_ov020_0227ff30;
 extern void Ov020_QueueSetPlayerFlag(int player, int bit, int enabled);
-extern void Ov020_SendLinkMessage(int message, int header, void *payload, int bytes);
 
 void func_ov020_022414d4(void) {
     int i;

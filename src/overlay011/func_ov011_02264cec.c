@@ -6,7 +6,6 @@ typedef struct {
 } Ov011_0227926c;
 
 extern Ov011_0227926c data_ov011_0227926c;
-extern Ov011_0226d06c data_ov011_0226d06c;
 extern int func_ov000_021bc994(int id);
 extern int func_ov000_021bb808(int id);
 

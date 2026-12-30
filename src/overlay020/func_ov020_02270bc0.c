@@ -1,3 +1,4 @@
+#include "game/ov020_status.h"
 typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -60,16 +61,10 @@ typedef struct {
     int unkC2C;
 } Ov020Animation;
 
-typedef struct {
-    int enabled;
-    int visible;
-} Ov020DuelStatus;
-
 typedef struct Ov020BoardEntries Ov020BoardEntries;
 typedef struct SoundEntry SoundEntry;
 
 extern Ov020BoardEntries data_ov020_02282ec4;
-extern Ov020DuelStatus data_ov020_02283560;
 extern Ov020SpriteEffect data_ov020_02284280[16];
 extern const char data_ov020_0227f66c[];
 

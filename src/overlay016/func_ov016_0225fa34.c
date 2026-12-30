@@ -11,9 +11,9 @@ extern int func_ov000_021c3fe0(int row, int column);
 extern void func_ov000_021c3e7c(int arg0);
 extern int func_ov016_02260354(void);
 extern void func_020141cc(void);
-extern int func_020189c8(int id);
+extern void func_020189c8(int id);
 extern int func_ov016_022602ac(void);
-extern int func_0201345c(int id);
+extern void func_0201345c(int id);
 extern int *func_0201312c(void);
 extern int func_ov000_021c3fa8(int arg0, int arg1);
 

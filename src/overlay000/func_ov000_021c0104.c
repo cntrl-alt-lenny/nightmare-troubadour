@@ -1,9 +1,4 @@
-typedef struct {
-    char pad0[0x3c];
-    int unk3c;
-} Ov000State;
-
-extern Ov000State data_ov000_0225cf5c;
+#include "game/ov000_shared.h"
 
 void func_ov000_021c0104(int arg0)
 {

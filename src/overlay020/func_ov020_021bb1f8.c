@@ -1,15 +1,7 @@
 #include "game/ov020_command.h"
 #include "game/ov020_duel_info.h"
+#include "game/ov020_duel_link.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u8 pad0[0x300];
-    int unk300 : 20;
-    int unk300_20 : 4;
-    int unk300_24 : 8;
-} Unk_0227ff30;
-
-extern Unk_0227ff30 data_ov020_0227ff30;
 
 int func_ov020_021bb1f8(void) {
     int remoteTurn;

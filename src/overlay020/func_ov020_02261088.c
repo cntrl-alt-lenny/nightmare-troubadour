@@ -1,39 +1,9 @@
-typedef struct GraphicsLoadRequest {
-    void *file;
-    int unk4;
-    void *map;
-    int tileOffset;
-    short paletteOffset;
-    unsigned short spriteCount;
-    unsigned short layer : 4;
-    unsigned short useExtendedPalette : 1;
-    unsigned short unk14_5 : 11;
-    unsigned short unk16;
-    unsigned int unk18_0 : 14;
-    unsigned int extendedSlot : 3;
-    unsigned int unk18_17 : 15;
-    int unk1c;
-    int unk20;
-} GraphicsLoadRequest;
+#include "game/background_load.h"
+#include "game/ov020_dialog.h"
+#include <nitro/g2.h>
 
-typedef struct {
-    unsigned short tiles[32];
-} ScreenRow;
-
-typedef struct {
-    char pad0[4];
-    int mode;
-    char pad8[0x24];
-    int height;
-    char pad30[0x54];
-    ScreenRow frameRows[3];
-} Ov020Dialog;
-
-extern int func_0201bafc(void *dest);
 extern void *func_02006d98(const char *path, int mode);
-extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern void func_02006d70(void *arg0);
-extern ScreenRow *G2S_GetBG3ScrPtr(void);
 extern void MIi_CpuCopyFast(const void *src, void *dst, unsigned int size);
 extern const char data_ov020_0227ea40[];
 extern const char data_ov020_0227ebd4[];
@@ -47,7 +17,7 @@ void func_ov020_02261088(Ov020Dialog *dialog, int rows) {
     int paletteSlot;
     const char *path;
     int i;
-    ScreenRow *dest;
+    u16 *dest;
 
     func_0201bafc(&load);
     switch (dialog->mode) {
@@ -80,7 +50,7 @@ void func_ov020_02261088(Ov020Dialog *dialog, int rows) {
     }
     load.file = func_02006d98(path, 4);
     load.layer = 8;
-    load.map = direct ? G2S_GetBG3ScrPtr() : &dialog->frameRows[0];
+    load.mapBuffer = direct ? G2S_GetBG3ScrPtr() : dialog->frameRows[0];
     load.tileOffset = 0xdc40;
     load.extendedSlot = 7;
     load.paletteOffset = paletteSlot << 9;
@@ -91,16 +61,16 @@ void func_ov020_02261088(Ov020Dialog *dialog, int rows) {
         return;
     }
     if (dialog->mode == 0x20) {
-        MIi_CpuCopyFast(&dialog->frameRows[0], G2S_GetBG3ScrPtr(), 0x80);
+        MIi_CpuCopyFast(dialog->frameRows[0], G2S_GetBG3ScrPtr(), 0x80);
         return;
     }
     dialog->height = rows;
-    MIi_CpuCopyFast(&dialog->frameRows[0], G2S_GetBG3ScrPtr(), 0x40);
+    MIi_CpuCopyFast(dialog->frameRows[0], G2S_GetBG3ScrPtr(), 0x40);
     rows -= 2;
     for (i = 0; i < rows; i++) {
-        dest = G2S_GetBG3ScrPtr() + (i + 1);
-        MIi_CpuCopyFast(&dialog->frameRows[1], dest, 0x40);
+        dest = G2S_GetBG3ScrPtr() + (i + 1) * 32;
+        MIi_CpuCopyFast(dialog->frameRows[1], dest, 0x40);
     }
-    dest = G2S_GetBG3ScrPtr() + (i + 1);
-    MIi_CpuCopyFast(&dialog->frameRows[2], dest, 0x40);
+    dest = G2S_GetBG3ScrPtr() + (i + 1) * 32;
+    MIi_CpuCopyFast(dialog->frameRows[2], dest, 0x40);
 }

@@ -1,34 +1,18 @@
-#include "game/main_shared.h"
 #include "game/ov006_shared.h"
-
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct Node {
-    struct Node *parent;
-    struct Node *child;
-    int unk8;
-    struct Node *next;
-    char pad10[4];
-    short id;
-    u16 unk16_0 : 1;
-    u16 unk16_1 : 1;
-} Node;
-
-extern Main_02096fa8 gSave;
+#include "game/save.h"
 
 extern void *func_ov006_021bcf00(Ov006_021bb7dc *self, int arg);
-extern int func_ov006_021bcc2c(Ov006_021bb7dc *self, Node *node);
+extern int func_ov006_021bcc2c(Ov006_021bb7dc *self, Ov006_021bd748 *node);
 
 int func_ov006_021bcc84(Ov006_021bb7dc *self) {
     int i;
-    Node *node;
+    Ov006_021bd748 *node;
 
     if (self->unk50 == 0) {
         for (i = 0; i < 0xc0U; i++) {
             node = func_ov006_021bcf00(self, i);
             if (node != 0) {
-                node->unk16_1 = (gSave.unkC64[i / 32] & (1u << (i % 32))) ? 1 : 0;
+                node->unk16_1 = (gSave.unkc64[i / 32] & (1u << (i % 32))) ? 1 : 0;
             }
         }
         node = func_ov006_021bcf00(self, 0);
@@ -55,7 +39,7 @@ int func_ov006_021bcc84(Ov006_021bb7dc *self) {
         for (i = 0; i < 0x24U; i++) {
             node = func_ov006_021bcf00(self, i);
             if (node != 0) {
-                node->unk16_1 = (gSave.unkC84[i / 32] & (1u << (i % 32))) ? 1 : 0;
+                node->unk16_1 = (gSave.unkc84[i / 32] & (1u << (i % 32))) ? 1 : 0;
             }
         }
         node = func_ov006_021bcf00(self, 0);

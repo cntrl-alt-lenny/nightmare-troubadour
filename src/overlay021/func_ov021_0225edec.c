@@ -1,8 +1,5 @@
 #include "game/memory_clear.h"
-
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
+#include "game/save.h"
 
 typedef struct {
     char pad0[0x2c];
@@ -13,12 +10,6 @@ typedef struct {
     char pad0[0xfc];
     u32 unkFC;
 } State;
-
-typedef struct {
-    char pad0[4];
-    u32 unk4_0 : 3;
-    u32 unk4_3 : 1;
-} Struct_02096fa8;
 
 typedef struct {
     char pad0[0x2c];
@@ -32,7 +23,6 @@ extern HeapInfo data_02096f64;
 extern Allocator data_ov021_0226239c;
 extern int gG3dGlobal_ProjectionMatrix[];
 extern State gG3dGlobal;
-extern Struct_02096fa8 gSave;
 extern CardData data_ov021_022622f0;
 extern Struct_02094160 gSharedState;
 
@@ -143,9 +133,9 @@ int func_ov021_0225edec(void) {
     GX_SetBankForSubOBJExtPltt(0x100);
     GXS_SetGraphicsMode(0);
     *subDisplay |= 0x10000;
-    Text_SetWidthModeForLanguage(gSave.unk4_0);
+    Text_SetWidthModeForLanguage(gSave.language);
     func_02027eb8(&data_ov021_022622f0);
-    func_02026fd4(gSave.unk4_0);
+    func_02026fd4(gSave.language);
     *mainDisplay = (*mainDisplay & 0xffcfffef) | 0x200010;
     Layer_SetSpriteMapping(4, 2);
     *subDisplay = (*subDisplay & 0xffcfffef) | 0x200010;

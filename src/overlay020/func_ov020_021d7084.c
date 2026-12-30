@@ -1,16 +1,9 @@
 #include "game/ov020_battle.h"
 #include "game/ov020_saved_slots.h"
 
-typedef struct {
-    int player;
-    int slot;
-    u8 pad8[0x28 - 0x8];
-} Unk_0227f948;
-
-extern Unk_0227f948 data_ov020_0227f948[];
 extern int Ov020_CountActiveCards(int id);
 extern int Card_IsToken(int id);
-extern int func_ov020_021c491c(Unk_0227f948 *side);
+extern int func_ov020_021c491c(Ov020BattleCard *side);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void func_ov020_0222a378(int side, int count);
 extern int Card_IsMonster(int id);

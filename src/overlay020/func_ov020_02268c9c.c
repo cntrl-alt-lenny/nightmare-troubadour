@@ -1,30 +1,12 @@
+#include "game/ov020_board.h"
 #include "game/ov020_duel_info.h"
+#include "game/ov020_position.h"
 #include "game/save.h"
-
-typedef struct {
-    int x;
-    int y;
-} Ov020Point;
-
-typedef struct {
-    char pad0[0x2c];
-} Ov020PileView;
-
-typedef struct {
-    char pad0[0xcc];
-} Ov020HandView;
-
-typedef struct {
-    char pad0[0x280];
-    Ov020PileView piles[2][4];
-    Ov020HandView hands[2];
-} Ov020BoardEntries;
 
 extern int data_ov020_0227d9c0[2];
 extern int data_ov020_0227d9b0[2];
 extern Ov020Point data_ov020_0227d9b8;
 
-extern void Ov020_GetPileBasePosition(Ov020Point *out, int player, int area);
 extern void Ov020_GetPileTopPosition(Ov020Point *out, Ov020PileView *pile);
 extern void func_ov020_02259d40(Ov020Point *out, Ov020HandView *hand, int index);
 

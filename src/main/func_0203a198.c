@@ -1,10 +1,6 @@
-#include "game/model_commands.h"
-#include "game/model_callbacks.h"
 #include "game/memory_clear.h"
-
-extern JointScale data_020937e4[];
-extern SendJointSrt data_020937d8[];
-extern SendTexMtx data_020937f0[];
+#include "game/model_callbacks.h"
+#include "game/model_commands.h"
 
 void func_0203a198(G3dRenderState *state, G3dRenderObj *obj) {
     MI_CpuClearFast(state, sizeof(G3dRenderState));

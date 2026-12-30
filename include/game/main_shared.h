@@ -5,32 +5,6 @@
 
 #include "types.h"
 
-/* gSave */
-typedef struct Main_02096fa8 {
-    u32 unk0;
-    u32 language : 3;
-    u32 unk4_3 : 1;
-    u32 unk4_4 : 1;
-    u32 unk4_5 : 27;
-    u8 pad8[0x5c4];
-    u8 unk5cc_0 : 3;
-    u8 unk5cc_3 : 3;
-    u8 pad5CD[0x2f];
-    int unk5fc;
-    u8 unk600;
-    u8 pad601[0x17];
-    int unk618;
-    u8 pad61C[0xe4];
-    int unk700;
-    u8 pad704[0x500];
-    u32 unkc04[0x14];
-    u32 unkc54;
-    u8 padC58[8];
-    u32 unkc60;
-    u32 unkC64[8];
-    u32 unkC84[2];
-} Main_02096fa8;                    /* 0xc8c bytes */
-
 /* data_02096f64 */
 typedef struct HeapInfo {
     u8 pad0[0x2c];
@@ -48,7 +22,8 @@ typedef struct Main_02094d80 {
 
 /* data_02094c60 */
 typedef struct Main_02094c60 {
-    u8 pad0[0x44];
+    u8 pad0[0x42];
+    u16 unk42;
     u16 unk44;
     u16 unk46;
 } Main_02094c60;                    /* 0x48 bytes */

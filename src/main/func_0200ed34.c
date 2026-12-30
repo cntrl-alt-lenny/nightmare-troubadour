@@ -1,58 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct VramBlock VramBlock;
-
-typedef struct {
-    char pad0[0x18];
-    u32 address;
-} ModelTexture;
-
-typedef struct {
-    const void *colours;
-    char pad4[4];
-    u32 address;
-} ModelPalette;
-
-typedef struct {
-    char pad0[0x68];
-    u32 unk68_0 : 1;
-    u32 uploading : 1;
-    u32 unk68_2 : 22;
-    u32 uploadCount : 6;
-    u32 unk68_30 : 2;
-} Object;
-
-typedef struct {
-    void *item;
-    int kind;
-    Object *object;
-    u32 useExistingAddress : 1;
-    u32 offset : 22;
-    u32 unkc_23 : 7;
-    u32 compressedExtra : 1;
-    u32 acquire : 1;
-    void *source;
-    u32 size;
-} VramUpload;
-
-typedef struct {
-    char pad0[0x1940];
-    VramUpload uploads[0x100];
-    u16 firstUpload;
-    u16 nextUpload;
-    u16 uploadCount;
-} TextureVram;
-
-typedef struct {
-    char pad0[0x40];
-    u16 firstUpload;
-    u16 nextUpload;
-    u16 uploadCount;
-} UploadQueue;
-
-extern UploadQueue data_02186228;
-extern TextureVram gTextureVram;
+#include "game/object3d.h"
 
 extern VramBlock *TextureVram_FindReusableTexture(ModelTexture *query);
 extern VramBlock *func_0200fef0(ModelPalette *query);
@@ -60,7 +6,7 @@ extern int func_0200fbe0(void *item, VramBlock *block, int kind, int unk3, int u
 extern unsigned int TextureVram_FindTextureSpace(ModelTexture *texture);
 extern u32 func_0200f750(ModelPalette *palette);
 extern void func_0200ed30(void);
-extern void DC_FlushRange(void *start, u32 size);
+extern void DC_FlushRange(const void *start, u32 size);
 extern void GX_BeginLoadTex(void);
 extern void GX_LoadTex(const void *src, u32 offset, u32 size);
 extern void GX_EndLoadTex(void);

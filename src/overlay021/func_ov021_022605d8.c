@@ -1,11 +1,6 @@
 #include "game/memory_clear.h"
 #include "game/ov000_object.h"
-
-typedef struct TextState {
-    u32 width, height;
-    int x, y;
-    char pad10[0x24];
-} TextState;
+#include "game/text.h"
 
 typedef struct {
     int unk0;
@@ -33,7 +28,6 @@ typedef struct {
 
 extern TextState data_02093df0;
 extern Unk_ov021_022622e0 data_ov021_022622e0;
-extern char *GameText_Get(int id);
 
 extern void *data_02096f90;
 extern const char data_ov021_02262154[];
@@ -41,7 +35,6 @@ extern const char data_ov021_02262164[];
 
 extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
 extern void func_02007564(void *block, int group);
-extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
 extern void func_ov021_0226191c(char *src, int offset);
 extern void func_02007320(Ov000TextureNode *p);
 extern void NNS_FndFreeToExpHeap(char *heap, void *p);

@@ -1,13 +1,6 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-    u16 unk6e;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
+#include "game/ov020_request_values.h"
 
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void Ov020_RequestCardListChoice(int player, int effectId, int value);
@@ -31,12 +24,12 @@ int Ov020_ResolveAbyssalDesignator(Ov020Effect *effect) {
         Ov020_RequestCardListChoice(1 - effect->player, effect->id, declared);
         return 0x7f;
     case 0x7f:
-        handIndex = Ov020_FindInHand(1 - effect->player, data_ov020_02282a4c.unk6e);
+        handIndex = Ov020_FindInHand(1 - effect->player, data_ov020_02282a4c.replyValues[1]);
         if (handIndex >= 0) {
             func_ov020_021d4d9c(1 - effect->player,
                     &gOv020_Duel.players[(1 - effect->player) & 1].hand[handIndex], 1);
         } else {
-            func_ov020_021dbd6c(1 - effect->player, data_ov020_02282a4c.unk6c, 0, 1);
+            func_ov020_021dbd6c(1 - effect->player, data_ov020_02282a4c.replyValues[0], 0, 1);
         }
         Ov020_QueueDeckShuffle(1 - effect->player);
         return 0;

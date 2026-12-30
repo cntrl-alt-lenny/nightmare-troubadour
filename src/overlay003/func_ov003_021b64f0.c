@@ -1,18 +1,5 @@
 #include "game/memory_clear.h"
-
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    char pad0[4];
-    u32 unk4_0 : 3;
-    u32 unk4_3 : 29;
-    char pad8[0x5c4];
-    u8 unk5cc_0 : 3;
-    u8 unk5cc_3 : 3;
-    u8 unk5cc_6 : 2;
-} Struct_02096fa8;
+#include "game/save.h"
 
 typedef struct {
     char pad0[0x18];
@@ -45,7 +32,6 @@ typedef struct {
 
 extern u32 data_02093e54;
 extern u32 data_02067c84;
-extern Struct_02096fa8 gSave;
 extern CardData data_ov003_021ba6c8;
 extern char data_ov003_021ba710[];
 extern char data_ov003_021bb224[];
@@ -89,9 +75,9 @@ int func_ov003_021b64f0(void) {
     data_02067c84 = 0;
 
     func_02005c1c(4);
-    Text_SetWidthModeForLanguage(gSave.unk4_0);
+    Text_SetWidthModeForLanguage(gSave.language);
     func_02027eb8(&data_ov003_021ba6c8);
-    func_02027d90(gSave.unk4_0);
+    func_02027d90(gSave.language);
     func_0201f308();
     ScriptPlayer_SetOption(0, 1);
     func_0200ecf8();

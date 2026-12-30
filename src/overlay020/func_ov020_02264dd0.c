@@ -1,3 +1,4 @@
+#include "game/ov020_status.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
 
@@ -12,8 +13,6 @@ struct Mtx22 {
 };
 
 struct SoundEntry;
-
-typedef struct Unk_02283560 Unk_02283560;
 
 #define REG_DISPCNT (*(volatile u32 *)0x04000000)
 #define REG_BG3CNT (*(volatile u16 *)0x0400000e)
@@ -32,14 +31,13 @@ typedef struct Unk_02283560 Unk_02283560;
 
 extern u32 data_ov020_02282b5c[];
 extern u32 data_ov020_02282b4c[];
-extern Unk_02283560 data_ov020_02283560;
 
 extern void func_020420c8(int *matrix, int x, int y);
 extern void G2x_SetBGyAffine_(void *reg, const struct Mtx22 *mtx, int centerX, int centerY, int scrollX, int scrollY);
 extern void G2x_SetPlaneBrightness(volatile u16 *reg, int planes, int brightness);
 extern void G2x_SetBlendAlpha_(volatile unsigned short *reg, int planes1, int planes2, int weight1, int weight2);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern void func_ov020_0226e934(Unk_02283560 *arg0, int arg1);
+extern void func_ov020_0226e934(Ov020DuelStatus *arg0, int arg1);
 
 #define SET_LAYER(reg, y) G2x_SetBGyAffine_((reg), &matrix, 0x80, 0x18, 0, (y))
 #define SET_OFFSET(reg, y) ((reg) = ((y) << 16) & 0x1ff0000)

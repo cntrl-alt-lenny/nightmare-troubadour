@@ -1,16 +1,7 @@
 #include "game/memory_clear.h"
-
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/save.h"
 
 typedef struct TextState TextState;
-
-typedef struct {
-    char pad0[4];
-    u32 language : 3;
-    u32 unk4_3 : 1;
-    u32 unk4_4 : 28;
-} Struct_02096fa8;
 
 typedef struct ScriptHolder ScriptHolder;
 typedef ScriptHolder Struct_ov003_021b97a0;
@@ -38,7 +29,6 @@ extern int func_ov003_021b97a0(Struct_ov003_021b97a0 *self);
 extern u32 data_02093e54;
 extern u32 data_02067c84;
 extern TextState data_02093df0;
-extern Struct_02096fa8 gSave;
 extern ScriptHolder data_ov003_021bb3a8;
 
 int func_ov003_021b9080(void) {

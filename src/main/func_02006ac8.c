@@ -1,30 +1,12 @@
+#include "game/gx_dma.h"
 #include "game/memory_clear.h"
+#include "game/shared_scene.h"
+#include "game/thread_state.h"
 
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int (*SceneStep)(void);
 typedef void (*IrqCallback)(void);
-
-typedef struct {
-    char pad0[0xd08];
-    int unkd08;
-    char padd0c[0xf8];
-} Struct_02094160;
-
-typedef struct Thread Thread;
-typedef struct ThreadInfo {
-    u16 unk0, unk2, unk4, unk6;
-    Thread *unk8;
-    Thread *unkc;
-    void (*unk10)(Thread *old, Thread *next);
-} ThreadInfo;
 
 #define REG_IME (*(volatile u16 *)0x4000208)
 #define REG_POWCNT1 (*(volatile u16 *)0x4000304)
-
-extern Struct_02094160 gSharedState;
-extern u32 gGxDmaChannel;
-extern ThreadInfo gOsThreadInfo;
 extern void *data_02093e58;
 extern int data_02093e5c[];
 
@@ -62,7 +44,7 @@ void func_02006ac8(void) {
     RTC_Init();
     REG_POWCNT1 &= ~0x8000;
     func_020067fc();
-    data_02093e58 = gOsThreadInfo.unk8;
+    data_02093e58 = gOsThreadInfo.current;
     OS_SetIrqFunction(1, func_02006a34);
     OS_EnableIrqMask(0x40000);
     OS_EnableIrqMask(1);

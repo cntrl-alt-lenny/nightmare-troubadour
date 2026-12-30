@@ -1,19 +1,12 @@
-typedef struct {
-    char unk0[0x100];
-} UnkRequest;
-
-typedef struct {
-    char pad0[0x700];
-    int unk700;
-} Struct_02096fa8;
+#include "game/named_deck.h"
+#include "game/save.h"
 
 extern int data_02094f5c[];
-extern Struct_02096fa8 gSave;
 
-extern int func_02007aa4(int group, int index, UnkRequest *request);
+extern int func_02007aa4(int group, int index, NamedDeck *request);
 
 void func_02007e64(void) {
-    UnkRequest request;
+    NamedDeck request;
     int group;
     int i;
     int *mask = data_02094f5c;

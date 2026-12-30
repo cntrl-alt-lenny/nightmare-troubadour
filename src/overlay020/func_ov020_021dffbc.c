@@ -1,34 +1,10 @@
-#include "game/ov020_effect.h"
-
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 category : 2;
-    u16 swapPlayer : 1;
-    u16 unk2_15 : 1;
-    u16 copyFlags;
-    u16 unk6;
-    u32 unk8[3];
-    u32 value;
-} Ov020EffectView;
-
-typedef struct {
-    u8 pad0[0x4c8];
-    u32 eventCount;
-    u8 pad4cc[4];
-    u8 events[0x20];
-    u32 details[1];
-} UnkState;
-
-extern UnkState gOv020_Chain;
-extern u32 gOv020_Chain_EventDetails[];
+#include "game/ov020_chain_state.h"
+#include "game/ov020_event_detail.h"
 
 extern void func_ov020_021e0530(int queue, u32 trigger, int copy, u32 value);
 
-void func_ov020_021dffbc(u32 trigger, int copy, Ov020EffectView *previous) {
-    Ov020EffectView effect = {0};
+void func_ov020_021dffbc(u32 trigger, int copy, Ov020Effect *previous) {
+    Ov020Effect effect = {0};
     u32 i;
     u16 player, swapPlayer, category, slot;
 
@@ -46,17 +22,17 @@ void func_ov020_021dffbc(u32 trigger, int copy, Ov020EffectView *previous) {
         for (i = 0; i < gOv020_Chain.eventCount; i++) {
             effect.event = gOv020_Chain.events[i];
             effect.value = gOv020_Chain.details[i];
-            if (func_ov020_0222b798((Ov020Effect *)&effect, (Ov020Effect *)previous)) {
+            if (func_ov020_0222b798(&effect, previous)) {
                 func_ov020_021e0530(1,
                         ((effect.player << 31) & 0x80000000) | ((effect.event << 25) & 0x7e000000) |
                                 ((effect.swapPlayer << 24) & 0x1000000) |
                                 ((effect.category << 21) & 0xe00000) |
                                 ((effect.slot << 16) & 0x1f0000) | (effect.id & 0xffff),
-                        copy, gOv020_Chain_EventDetails[i]);
+                        copy, gOv020_Chain_EventDetails[i].raw);
                 return;
             }
         }
-    } else if (func_ov020_0222b798((Ov020Effect *)&effect, (Ov020Effect *)previous)) {
+    } else if (func_ov020_0222b798(&effect, previous)) {
         func_ov020_021e0530(1,
                 ((effect.player << 31) & 0x80000000) | ((effect.swapPlayer << 24) & 0x1000000) |
                         ((effect.category << 21) & 0xe00000) | ((effect.slot << 16) & 0x1f0000) |

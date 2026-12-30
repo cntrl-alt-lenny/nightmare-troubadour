@@ -1,13 +1,7 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
+#include "game/ov020_request_values.h"
 
 extern void Ov020_RequestChooseOtherHandCard(int player, int effectId, int value);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
@@ -27,13 +21,13 @@ int Ov020_ResolveExchange(Ov020Effect *effect) {
         return 0x7f;
     case 0x7f:
         card = gOv020_Duel.players[(1 - effect->player) & 1].hand;
-        card += data_ov020_02282a4c.unk6c;
+        card += data_ov020_02282a4c.replyValues[0];
         effect->targets[0] = card->player + card->index * 2;
         Ov020_RequestChooseOtherHandCard(1 - effect->player, effect->id, 1);
         return 0x7e;
     case 0x7e:
         card = gOv020_Duel.players[effect->player & 1].hand;
-        card += data_ov020_02282a4c.unk6c;
+        card += data_ov020_02282a4c.replyValues[0];
         effect->targets[1] = card->player + card->index * 2;
         Ov020_QueueCommand(0x3e,
                 ((1 - effect->player) & 1) | 0x16 | ((effect->targets[0] & 0xff) << 6),

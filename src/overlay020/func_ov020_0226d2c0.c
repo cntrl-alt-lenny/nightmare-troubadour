@@ -1,10 +1,6 @@
+#include "game/ov020_status.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_duel_info.h"
-
-typedef struct {
-    u8 pad0[0x58];
-    int unk58;
-} Ov020StatusPanel;
 
 typedef struct {
     int unk0;
@@ -27,7 +23,7 @@ extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries,
 extern int Card_GetDefence(int id);
 extern int Card_GetAttack(int id);
 
-void func_ov020_0226d2c0(Ov020StatusPanel *status, int side) {
+void func_ov020_0226d2c0(Ov020DuelStatus *status, int side) {
     Sprite sprite;
     int x, player, defending, i, value, baseValue, tile;
 

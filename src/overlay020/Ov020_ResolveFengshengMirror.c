@@ -1,13 +1,7 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 replyValues[2];
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
+#include "game/ov020_request_values.h"
 
 extern int Card_IsSpirit(int id);
 extern void Ov020_RequestChooseOtherHandCard(int player, int effectId, int value);

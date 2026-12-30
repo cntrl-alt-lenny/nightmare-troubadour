@@ -1,62 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-    u32 unk4;
-    int unk8;
-    int unkC;
-    u32 unk10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-typedef struct {
-    int player;
-    int slot;
-    int mode;
-    int unkC;
-    u32 id;
-    u32 atk;
-    u32 def;
-    int destroy;
-    int unk20;
-    int unk24;
-} Unk_0227f948;
-
-typedef struct {
-    u32 amount;
-    int source;
-    int slot;
-    int target;
-    int targetSlot;
-} Unk_0227f998;
-
-typedef struct {
-    int player;
-    int other;
-    int direct;
-    u8 padC[0x14 - 0xc];
-    int unk14;
-    u8 pad18[0x1c - 0x18];
-    int slot;
-    int otherSlot;
-    int unk24;
-    Unk_0227f948 sides[2];
-    Unk_0227f998 damage[2];
-} Ov020Battle;
-
-typedef struct {
-    u8 pad0[0x9b0];
-    int unk9b0;
-    u8 pad9b4[0x9ec - 0x9b4];
-    int unk9ec;
-    u32 unk9f0;
-} Unk_0228204c;
+#include "game/ov020_battle.h"
+#include "game/ov020_turn_view.h"
 
 typedef struct {
     int unk0;
@@ -69,12 +12,9 @@ typedef struct {
 } BattleDetails;
 
 #define EFFECT_ACTIVE(p, s) \
-    (~((Ov020_GetSlot(p, s)->unk14 >> 1) & 1) & \
-     (Ov020_GetSlot(p, s)->unkC & ~((Ov020_GetSlot(p, s)->unk14 >> 5) & 1)))
+    (~((Ov020_GetSlot(p, s)->flags >> 1) & 1) & \
+     (Ov020_GetSlot(p, s)->faceUp & ~((Ov020_GetSlot(p, s)->flags >> 5) & 1)))
 
-extern Unk_0228204c data_ov020_0228204c;
-extern Ov020Battle gOv020_Battle;
-extern Unk_0227f948 data_ov020_0227f948[];
 extern Unk_0227f964 data_ov020_0227f950[];
 extern Unk_0227f964 data_ov020_0227f95c[];
 extern Unk_0227f964 data_ov020_0227f960[];
@@ -82,7 +22,6 @@ extern Unk_0227f964 data_ov020_0227f964[];
 
 extern int func_ov020_02232b2c(void);
 extern void Ov020_RefreshBattleStats(int apply);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int func_ov020_021c63d4(int a, int b, int c);
 extern void func_ov020_021ddc08(int player, u16 a, int b);
 extern void Ov020_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kind, u16 value);
@@ -94,14 +33,14 @@ extern void Ov020_CalculateLiveBattleDamage(int apply);
 
 int func_ov020_0222fdc8(int player) {
     int other = gOv020_Battle.other;
-    Unk_0227f948 *attacker = &data_ov020_0227f948[player];
-    Unk_0227f948 *target = &data_ov020_0227f948[1 - player];
+    Ov020BattleCard *attacker = &data_ov020_0227f948[player];
+    Ov020BattleCard *target = &data_ov020_0227f948[1 - player];
 
-    switch (data_ov020_0228204c.unk9f0) {
+    switch (data_ov020_0228204c.battleStepState) {
     case 0:
         if (func_ov020_02232b2c()) {
-            data_ov020_0228204c.unk9ec = 11;
-            data_ov020_0228204c.unk9f0 = 0;
+            data_ov020_0228204c.battleStep = 11;
+            data_ov020_0228204c.battleStepState = 0;
             return 0;
         }
         Ov020_RefreshBattleStats(0);
@@ -144,7 +83,7 @@ int func_ov020_0222fdc8(int player) {
                 if (gOv020_Battle.direct == 0 && player != other) {
                     func_ov020_021ddc08(player, (u16)attacker->id, gOv020_Battle.slot);
                     Ov020_QueueAddSlotEffect(other, gOv020_Battle.otherSlot, (u16)attacker->id,
-                            (u16)(2 | ((u8)((other != data_ov020_0228204c.unk9b0) + 2) << 4)), 0);
+                            (u16)(2 | ((u8)((other != data_ov020_0228204c.turnPlayer) + 2) << 4)), 0);
                 }
                 break;
             }
@@ -152,7 +91,7 @@ int func_ov020_0222fdc8(int player) {
         if (Ov020_SlotHasEffect(player, 11, 0x1512)) {
             Ov020_QueueAddSlotEffect(player, gOv020_Battle.slot, 0x1512, 2, 0);
         }
-        data_ov020_0228204c.unk9f0++;
+        data_ov020_0228204c.battleStepState++;
         return 0;
     case 1:
         if (gOv020_Battle.direct == 0) {
@@ -175,13 +114,13 @@ int func_ov020_0222fdc8(int player) {
                     Ov020_QueueAddSlotEffect(other, gOv020_Battle.otherSlot, (u16)target->id, 4, 0);
                     break;
                 case 0x1621:
-                    if (data_ov020_0228204c.unk9b0 != other) {
+                    if (data_ov020_0228204c.turnPlayer != other) {
                         func_ov020_021ddc08(other, (u16)target->id, gOv020_Battle.otherSlot);
                         Ov020_QueueAddSlotEffect(player, gOv020_Battle.slot, (u16)target->id, 4, 0);
                     }
                     break;
                 case 0x1749:
-                    if (Ov020_GetSlot(other, gOv020_Battle.otherSlot)->unk8 != 0) {
+                    if (Ov020_GetSlot(other, gOv020_Battle.otherSlot)->battlePosition != 0) {
                         Ov020_QueueAddSlotEffect(player, gOv020_Battle.slot, (u16)target->id, 1, 0);
                     }
                     break;
@@ -195,7 +134,7 @@ int func_ov020_0222fdc8(int player) {
                     if (player != other) {
                         func_ov020_021ddc08(other, (u16)target->id, gOv020_Battle.otherSlot);
                         Ov020_QueueAddSlotEffect(player, gOv020_Battle.slot, (u16)target->id,
-                                (u16)(2 | ((u8)((player != data_ov020_0228204c.unk9b0) + 2) << 4)), 0);
+                                (u16)(2 | ((u8)((player != data_ov020_0228204c.turnPlayer) + 2) << 4)), 0);
                     }
                     break;
                 }
@@ -208,21 +147,21 @@ int func_ov020_0222fdc8(int player) {
                 player != other) {
             func_ov020_021e04ec(((other << 31) & 0x80000000) | 0x200000 |
                     ((gOv020_Battle.otherSlot << 16) & 0x1f0000) | (target->id & 0xffff),
-                    (u16)(Ov020_GetSlot(other, gOv020_Battle.otherSlot)->player +
-                          Ov020_GetSlot(other, gOv020_Battle.otherSlot)->index * 2), 0);
+                    (u16)(Ov020_GetSlot(other, gOv020_Battle.otherSlot)->card.player +
+                          Ov020_GetSlot(other, gOv020_Battle.otherSlot)->card.index * 2), 0);
         }
-        data_ov020_0228204c.unk9f0++;
+        data_ov020_0228204c.battleStepState++;
         return 0;
     case 2:
         if (func_ov020_02232b2c()) {
-            data_ov020_0228204c.unk9ec = 11;
-            data_ov020_0228204c.unk9f0 = 0;
+            data_ov020_0228204c.battleStep = 11;
+            data_ov020_0228204c.battleStepState = 0;
             return 0;
         }
         Ov020_QueueCommand((gOv020_Battle.player ? 0x8000 : 0) | 0x15,
                 gOv020_Battle.sides[0].id, gOv020_Battle.sides[1].id, 0);
         Ov020_RefreshBattleStats(1);
-        if (gOv020_Battle.unk14 == 0) {
+        if (gOv020_Battle.shortRoute == 0) {
             BattleDetails details;
 
             details.unk0 = data_ov020_0227f95c[player].unk0;
@@ -230,20 +169,20 @@ int func_ov020_0222fdc8(int player) {
                 ? data_ov020_0227f960[1 - player].unk0 : data_ov020_0227f95c[1 - player].unk0;
             func_ov020_02220e5c(13, *(u32 *)&details);
         }
-        data_ov020_0228204c.unk9f0++;
+        data_ov020_0228204c.battleStepState++;
         return 0;
     case 3:
         if (func_ov020_02232b2c()) {
-            data_ov020_0228204c.unk9ec = 11;
-            data_ov020_0228204c.unk9f0 = 0;
+            data_ov020_0228204c.battleStep = 11;
+            data_ov020_0228204c.battleStepState = 0;
             return 0;
         }
         Ov020_RefreshBattleStats(0);
-        data_ov020_0228204c.unk9f0++;
+        data_ov020_0228204c.battleStepState++;
         return 0;
     case 4:
         Ov020_CalculateLiveBattleDamage(1);
-        data_ov020_0228204c.unk9f0++;
+        data_ov020_0228204c.battleStepState++;
         return 0;
     case 5: {
         u16 amounts[2];
@@ -272,7 +211,7 @@ int func_ov020_0222fdc8(int player) {
                 ((u8)((gOv020_Battle.sides[1].mode & 1) |
                       ((gOv020_Battle.sides[1].destroy & 1) << 1) |
                       (otherDamaged << 2)) << 8));
-        data_ov020_0228204c.unk9f0++;
+        data_ov020_0228204c.battleStepState++;
         return 0;
     }
     case 6:

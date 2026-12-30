@@ -1,9 +1,4 @@
-typedef struct {
-    int unk0;
-    int mode;
-    char pad8[0x50];
-    int *entries;
-} Ov020Dialog;
+#include "game/ov020_dialog.h"
 
 extern int func_ov020_021b9d8c(int index);
 

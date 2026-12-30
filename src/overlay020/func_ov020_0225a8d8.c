@@ -4,18 +4,11 @@
 #include "game/ov020_position.h"
 #include "game/sprite_cell.h"
 
-typedef struct {
-    Ov020BoardCard top, second;
-    Ov020BoardLocation location;
-    short count;
-} Ov020PileViewView;
-
 extern OamManager gOv020_BoardOamManager;
 extern void func_ov020_02258cc0(Ov020BoardCard *card);
-extern Ov020Point Ov020_GetPileBasePosition(int player, int area);
 extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
 
-void func_ov020_0225a8d8(Ov020PileViewView *pile) {
+void func_ov020_0225a8d8(Ov020PileView *pile) {
     Ov020Point position;
     Sprite icon;
     Ov020Point result;
@@ -36,7 +29,7 @@ void func_ov020_0225a8d8(Ov020PileViewView *pile) {
     if (height == 0) {
         return;
     }
-    result = Ov020_GetPileBasePosition(pile->location.player, pile->location.area);
+    Ov020_GetPileBasePosition(&result, pile->location.player, pile->location.area);
     position = result;
     x = pile->location.area == 12;
     x ^= pile->location.player == (gOv020_DuelInfo.localPlayer ^ 1);

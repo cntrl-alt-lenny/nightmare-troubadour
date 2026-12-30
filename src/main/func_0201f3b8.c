@@ -1,23 +1,4 @@
-typedef struct {
-    char pad0[0x14];
-    short unk14;
-    short unk16;
-} ScriptQueue;
-
-typedef struct {
-    char pad0[0x38];
-    void *data;
-} ScriptLoadRequest;
-
-typedef struct {
-    char pad0[0x1314];
-    ScriptLoadRequest loads[0x80];
-    short unk3114;
-    short unk3116;
-} ScriptShared;
-
-extern ScriptQueue data_021908f4; /* lies inside gScriptShared, at 0x3100 */
-extern ScriptShared gScriptShared;
+#include "game/script_state.h"
 
 extern void func_02006d70(void *arg0);
 
@@ -34,7 +15,7 @@ int func_0201f3b8(void) {
                 entry->data = 0;
             }
             shared->unk3114++;
-            if (shared->unk3114 >= 0x80) {
+            if (shared->unk3114 >= SCRIPT_LOADS) {
                 shared->unk3114 = 0;
             }
             index = shared->unk3116;

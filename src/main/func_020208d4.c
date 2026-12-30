@@ -1,17 +1,5 @@
 #include "game/memory_clear.h"
-
-typedef struct {
-    const void *commands;
-    int timer;
-    char pad8[0x60];
-} ScriptObjectState;
-
-typedef struct {
-    char pad0[0x1044];
-    ScriptObjectState objects[2];
-} ScriptShared;
-
-extern ScriptShared gScriptShared;
+#include "game/script_state.h"
 
 ScriptObjectState *func_020208d4(const void *script) {
     ScriptShared *base = &gScriptShared;

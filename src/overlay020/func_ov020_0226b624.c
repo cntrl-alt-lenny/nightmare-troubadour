@@ -1,12 +1,6 @@
 #include "game/memory_clear.h"
 #include "game/ov020_duel_info.h"
-
-typedef struct TextState {
-    int unk0;
-    int unk4;
-    int x;
-    int y;
-} TextState;
+#include "game/text.h"
 
 typedef struct {
     int name;
@@ -21,8 +15,6 @@ typedef struct {
 
 extern TextState data_02093df0;
 extern void *Vram_GetSubBg0TileBase(void);
-extern void Text_InitArea(TextState *text, int width, int height);
-extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
 extern unsigned short *G2S_GetBG0ScrPtr(void);
 
 typedef struct {

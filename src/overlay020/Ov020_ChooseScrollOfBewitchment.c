@@ -1,11 +1,5 @@
 #include "game/ov020_chain_state.h"
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
+#include "game/ov020_request_values.h"
 
 extern int Ov020_ChooseEquipTarget(Ov020Effect *effect, Ov020Effect *previous);
 extern int func_ov020_021c6474(int player, int slot);
@@ -31,7 +25,7 @@ int Ov020_ChooseScrollOfBewitchment(Ov020Effect *effect, Ov020Effect *previous) 
         return 0;
     case 3:
         attribute = 1;
-        while ((data_ov020_02282a4c.unk6c & (1 << (attribute - 1))) == 0) {
+        while ((data_ov020_02282a4c.replyValues[0] & (1 << (attribute - 1))) == 0) {
             attribute++;
         }
         Ov020_AppendEffectChoice(effect, attribute);

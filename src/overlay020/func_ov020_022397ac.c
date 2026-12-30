@@ -1,14 +1,9 @@
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_player_types.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6C;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 extern int Ov020_CountMonsters(int player);
 extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
@@ -35,28 +30,28 @@ int func_ov020_022397ac(int player, int effectId, int value) {
             case 0xfe0:
             case 0x140d:
             case 0x1488:
-                data_ov020_02282a4c.unk6C = 1;
+                data_ov020_02282a4c.replyValues[0] = 1;
                 break;
             case 0x1544:
-                data_ov020_02282a4c.unk6C = gOv020_HandCounts[player & 1].value == 0;
+                data_ov020_02282a4c.replyValues[0] = gOv020_HandCounts[player & 1].value == 0;
                 break;
             case 0x153f:
-                data_ov020_02282a4c.unk6C = Ov020_Random(3);
+                data_ov020_02282a4c.replyValues[0] = Ov020_Random(3);
                 break;
             case 0x167a:
-                data_ov020_02282a4c.unk6C =
+                data_ov020_02282a4c.replyValues[0] =
                     gOv020_Duel.players[player & 1].lifePoints < gOv020_Duel.players[(1 - player) & 1].lifePoints;
                 break;
             case 0x1300:
-                data_ov020_02282a4c.unk6C =
+                data_ov020_02282a4c.replyValues[0] =
                     data_ov020_0228204c.turnPlayer != player &&
                     Ov020_CountMonsters(player) > Ov020_CountMonsters(1 - player);
                 break;
             case 0x12fd:
-                data_ov020_02282a4c.unk6C = gOv020_Duel.players[player & 1].lifePoints < 2000;
+                data_ov020_02282a4c.replyValues[0] = gOv020_Duel.players[player & 1].lifePoints < 2000;
                 break;
             default:
-                data_ov020_02282a4c.unk6C = 0;
+                data_ov020_02282a4c.replyValues[0] = 0;
                 break;
             }
             return 1;
@@ -191,7 +186,7 @@ int func_ov020_022397ac(int player, int effectId, int value) {
         data_ov020_0228204c.requestState++;
         return 0;
     default:
-        data_ov020_02282a4c.unk6C = data_ov020_0228204c.dialogResult;
+        data_ov020_02282a4c.replyValues[0] = data_ov020_0228204c.dialogResult;
         return 1;
     }
 }

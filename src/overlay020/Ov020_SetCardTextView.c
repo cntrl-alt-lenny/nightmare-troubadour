@@ -1,12 +1,7 @@
+#include "game/ov020_status.h"
 #include "game/ov020_shared.h"
 
-typedef struct {
-    int enabled;
-    int visible;
-} Ov020DuelStatus;
-
 typedef struct Ov020CardText Ov020CardText;
-extern Ov020DuelStatus data_ov020_02283560;
 extern Ov020CardText data_ov020_022835c4;
 extern u32 data_02093e54;
 extern u32 data_02067c84;

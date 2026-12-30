@@ -72,7 +72,8 @@ typedef union {
         u32 slot : 4;
         u32 : 2;
         u32 bit15 : 1;
-        u32 : 16;
+        u32 unk0_16 : 1;
+        u32 : 15;
     };
     u32 raw;
     DamageEvent damage;

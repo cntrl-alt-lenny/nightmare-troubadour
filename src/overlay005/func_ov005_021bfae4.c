@@ -1,14 +1,5 @@
 #include "game/memory_clear.h"
-
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    char pad0[8];
-    int unk8;
-    int unkc;
-    char pad10[0x18];
-} TextState;
+#include "game/text.h"
 
 typedef struct {
     char pad0[0x20];
@@ -29,8 +20,6 @@ extern TextState data_02093df0;
 extern void *G2_GetBG2CharPtr(void);
 extern void *G2_GetBG2ScrPtr(void);
 extern char *func_02026aac(int index);
-extern void Text_InitArea(TextState *text, int width, int height);
-extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
 
 int func_ov005_021bfae4(UnkStruct *self) {
     char *tiles = (char *)G2_GetBG2CharPtr() + 0x220;
@@ -50,7 +39,7 @@ int func_ov005_021bfae4(UnkStruct *self) {
         }
         tile += 32;
     }
-    self->unk28 = data_02093df0.unk8;
+    self->unk28 = data_02093df0.x;
     self->unk30 = 0;
     if (self->unk28 > self->unk2c) {
         REG_BG2OFS = 0;

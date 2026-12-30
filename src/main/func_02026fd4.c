@@ -1,13 +1,5 @@
-typedef struct {
-    char pad0[0x18];
-    int *gameOffsets;
-    char *gameText;
-    int *unk20;
-    char pad24[4];
-    char *unk28;
-} CardData;
+#include "game/card_data.h"
 
-extern CardData *gCardData;
 extern const char data_02069af8[];
 extern const char data_02069b0c[];
 

@@ -1,16 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 unk0;
-    u32 unk4_0 : 3;
-    u32 unk4_3 : 29;
-    char pad8[0xc8c];
-} Struct_02096fa8;
+#include "game/save.h"
 
 extern int data_02096f98;
-extern Struct_02096fa8 gSave;
 
 extern int func_020081ac(void);
 extern void func_02008568(void);
@@ -26,7 +16,7 @@ extern int func_020085dc(void);
 
 int func_02008030(void) {
     int lock;
-    u8 buffer[sizeof(Struct_02096fa8)];
+    u8 buffer[sizeof(Save)];
     u32 size;
 
     if (func_020081ac() == 0) {
@@ -51,6 +41,6 @@ int func_02008030(void) {
             func_02007e64();
         }
     }
-    gSave.unk4_0 = func_020085dc();
+    gSave.language = func_020085dc();
     return data_02096f98 == 0;
 }

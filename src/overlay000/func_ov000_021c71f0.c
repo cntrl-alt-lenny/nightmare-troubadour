@@ -1,16 +1,11 @@
 #include "game/memory_clear.h"
 #include "game/ov000_curve.h"
+#include "game/save.h"
 #include "game/types.h"
 
 #define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
 
 typedef struct TextState TextState;
-
-typedef struct {
-    int unk0;
-    u32 unk4_0 : 3;
-    u32 unk4_3 : 29;
-} Struct_02096fa8;
 
 typedef struct {
     char pad0[0x40];
@@ -31,7 +26,6 @@ typedef struct {
 } WideChar;
 
 extern Struct_ov000_0225dcc4 data_ov000_0225dcc4;
-extern Struct_02096fa8 gSave;
 extern TextState data_02093df0;
 
 extern char *func_ov000_021c7438(int page);
@@ -57,7 +51,7 @@ void func_ov000_021c71f0(int page) {
     text = (const u8 *)func_ov000_021c7438(page);
     vram = GetSubObjTiles();
     MI_CpuClearFast(vram + 0xa00, 0x2680);
-    if (gSave.unk4_0 == 0) {
+    if (gSave.language == 0) {
         length = (u32)Runtime_GetStringLength(text) / 2;
         for (row = 0; row < 7; row++) {
             for (col = 0; col < 11; col++) {

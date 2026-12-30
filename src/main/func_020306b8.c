@@ -48,11 +48,6 @@ typedef struct {
 } SndWaveArcView;
 
 typedef struct {
-    int instNo;
-    int subNo;
-} SndInstCursorView;
-
-typedef struct {
     unsigned short waveNo;
     unsigned short waveArcSlot;
     unsigned char unk4[6];
@@ -68,7 +63,7 @@ extern int SND_GetWaveDataCount(SndWaveArc *waveArc);
 extern void Copy32(const void *src, void *dst, unsigned int size);
 extern void DC_StoreRange(const void *start, u32 size);
 extern u32 func_02033638(FndExpHeap *heap, void *memory, u32 size);
-extern void Snd_ResetInstrumentCursor(SndInstCursorView *cursor, SndBank *bank);
+extern void Snd_ResetInstrumentCursor(SndInstCursor *cursor, SndBank *bank);
 extern int SND_GetNextInstData(SndBank *bank, SndInstData *inst, SndInstCursor *cursor);
 extern Block *func_020310b4(Block *block, SndWaveArcView *waveArc, int waveArcNo, unsigned int waveNo, int flags);
 extern void SND_SetWaveDataAddress(SndWaveArc *waveArc, int index, int address);
@@ -81,7 +76,7 @@ int func_020306b8(Request *request, int flags) {
     SndWaveArcView *waveArc;
     Block *block;
     int i;
-    SndInstCursorView cursor;
+    SndInstCursor cursor;
     SndInstDataView inst;
 
     if (request->unk10 && request->unk10->unk19 != 1) {
@@ -129,7 +124,7 @@ int func_020306b8(Request *request, int flags) {
         first = work->unk0;
         waveArcNo = work->unkc;
         Snd_ResetInstrumentCursor(&cursor, bank);
-        while (SND_GetNextInstData(bank, (SndInstData *)&inst, (SndInstCursor *)&cursor)) {
+        while (SND_GetNextInstData(bank, (SndInstData *)&inst, &cursor)) {
             if (inst.type == 1 && !inst.param.waveArcSlot) {
                 unsigned int waveNo = inst.param.waveNo;
                 if (!waves[waveNo]) {

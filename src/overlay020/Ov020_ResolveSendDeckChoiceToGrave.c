@@ -1,11 +1,5 @@
 #include "game/ov020_chain_state.h"
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
+#include "game/ov020_request_values.h"
 
 extern void Ov020_RequestCardListChoice(int player, int effectId, int value);
 extern void func_ov020_021dbd6c(int player, u16 card, int arg2, int arg3);
@@ -18,10 +12,10 @@ int Ov020_ResolveSendDeckChoiceToGrave(Ov020Effect *effect) {
         Ov020_RequestCardListChoice(1 - effect->player, effect->id, 0);
         return 0x7f;
     case 0x7f:
-        if (data_ov020_02282a4c.unk6c == 0) {
+        if (data_ov020_02282a4c.replyValues[0] == 0) {
             return 0x7e;
         }
-        func_ov020_021dbd6c(1 - effect->player, data_ov020_02282a4c.unk6c, 0, 1);
+        func_ov020_021dbd6c(1 - effect->player, data_ov020_02282a4c.replyValues[0], 0, 1);
         return 0x7d;
     case 0x7e:
         Ov020_RequestShowOtherDeck(effect->player);

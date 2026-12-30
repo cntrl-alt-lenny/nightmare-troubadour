@@ -1,7 +1,18 @@
 #ifndef GAME_THREAD_STATE_H_
 #define GAME_THREAD_STATE_H_
 
-#include <nitro/os_thread.h>
+typedef struct OSThread OSThread;
+
+/* The scheduler's state, gOsThreadInfo. Evidence: OSi_RescheduleThread. */
+typedef struct OSThreadInfo {
+    unsigned short unk00;
+    char unk02[2];
+    unsigned short unk04;
+    char unk06[2];
+    OSThread *current; /* 0x08 */
+    OSThread *list;    /* 0x0c: the first that can run is next, OS_SelectThread */
+    void (*onSwitch)(OSThread *from, OSThread *to);
+} OSThreadInfo;
 
 extern OSThreadInfo gOsThreadInfo;
 

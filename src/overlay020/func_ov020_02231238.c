@@ -1,9 +1,7 @@
-#include "game/ov020_slot_effects.h"
 #include "game/ov020_battle.h"
 #include "game/ov020_effect_steps.h"
+#include "game/ov020_slot_effects.h"
 #include "game/ov020_turn_view.h"
-
-extern AttackSnapshot data_ov020_0227f9f0;
 
 extern void func_ov020_02232e70(AttackSnapshot *snapshot);
 extern int Ov020_CountActiveCards(int id);

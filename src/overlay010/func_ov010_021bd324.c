@@ -1,7 +1,6 @@
-#include <nnsys/fnd_heap.h>
+#include "game/ov010_shared.h"
 #include "game/shared_scene.h"
-
-typedef struct Script Script;
+#include <nnsys/fnd_heap.h>
 
 typedef struct {
     Script *script;
@@ -24,15 +23,6 @@ typedef struct {
     char pad2bc[0x40];
     char unk2fc[0x48][0x20];
 } UnkStruct;
-
-typedef struct {
-    short unk0;
-    short unk2;
-    short unk4;
-    short unk6;
-    int unk8;
-    int unkc;
-} Unk021bfb20;
 
 typedef struct {
     char pad0[0x2c];
@@ -61,18 +51,13 @@ typedef struct {
 
 typedef int (*Compare)(const int *a, const int *b);
 
-extern Unk021bfb20 data_ov010_021bfb20[];
 extern HeapInfo data_02096f64;
 extern ScrollBar data_ov003_021bb310;
 extern RectTable data_ov010_021bfa38;
-extern char data_ov010_021c0870[];
 extern char data_ov010_021c0844[];
 extern char data_020900a0[];
 extern char data_ov010_021bfb90[];
 
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
-extern int ScriptObject_GetValueThunk(void *object, int index);
 extern int func_ov010_021bc47c(UnkStruct *arg0);
 extern void func_02007320(void *p);
 extern int func_02027984(int arg0, int *cards, int max);
@@ -91,7 +76,6 @@ extern int func_ov010_021bf268(void *self, int value);
 extern int func_ov010_021bf35c(void *self, int value);
 extern int func_ov010_021beb20(void *self, int value);
 extern Script *func_0201f130(void *entry);
-extern int Script_Start(Script *script);
 extern int sprintf(char *dst, const char *fmt, ...);
 
 int func_ov010_021bd324(UnkStruct *self) {
@@ -109,7 +93,7 @@ int func_ov010_021bd324(UnkStruct *self) {
     {
         int value;
         int i;
-        Unk021bfb20 *entry;
+        Ov010_021bfb20 *entry;
 
         for (i = 0, entry = data_ov010_021bfb20; i < 7; i++, entry++) {
             if (entry->unk8 == 1) {
@@ -187,7 +171,7 @@ int func_ov010_021bd324(UnkStruct *self) {
     func_02057ab0(self->unk2b0, self->unk2b4, sizeof(int), func_ov010_021bb77c);
     {
         int index = (self->unk24 + self->unk20) * 12 + self->unk1c;
-        void *detail = data_ov010_021c0870;
+        void *detail = &data_ov010_021c0870;
         void *picture = data_ov010_021c0844;
         int card = index < self->unk2b4 ? self->unk2b0[index] : 0;
 

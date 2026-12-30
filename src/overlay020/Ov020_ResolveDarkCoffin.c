@@ -1,12 +1,6 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_fields.h"
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
+#include "game/ov020_request_values.h"
 
 extern int Ov020_CountMonsters(int player);
 extern void Ov020_RequestCardPrompt(int player, int effectId);
@@ -29,11 +23,11 @@ int Ov020_ResolveDarkCoffin(Ov020Effect *effect) {
         }
         return 0;
     case 0x7f:
-        Ov020_FormatText(text, 0x108, func_ov020_021ed0c0(effect->id, data_ov020_02282a4c.unk6c));
+        Ov020_FormatText(text, 0x108, func_ov020_021ed0c0(effect->id, data_ov020_02282a4c.replyValues[0]));
         Ov020_ShowPrompt(effect->player, text);
         return 0x7e;
     case 0x7e:
-        switch (data_ov020_02282a4c.unk6c) {
+        switch (data_ov020_02282a4c.replyValues[0]) {
         case 0:
             Ov020_RequestRandomDiscard(1 - effect->player, 1, 1);
             return 0;
@@ -43,7 +37,7 @@ int Ov020_ResolveDarkCoffin(Ov020Effect *effect) {
         }
         return 0x7d;
     case 0x7d: {
-        int target = data_ov020_02282a4c.unk6c;
+        int target = data_ov020_02282a4c.replyValues[0];
 
         Ov020_DestroySlot(effect, target & 0xff, (target >> 8) & 0xff);
         return 0;

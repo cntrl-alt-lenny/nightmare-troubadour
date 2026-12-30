@@ -1,3 +1,4 @@
+#include <nitro/os_thread.h>
 #include "game/thread_state.h"
 #include <nitro/os_irq.h>
 

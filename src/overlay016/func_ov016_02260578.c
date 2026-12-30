@@ -1,7 +1,5 @@
-#include "game/main_shared.h"
 #include "game/ov016_shared.h"
-
-typedef unsigned int u32;
+#include "game/save.h"
 
 typedef struct {
     char pad0[0x3c];
@@ -11,7 +9,6 @@ typedef struct {
     char pad0[0xc];
 } Struct_02026c5c;
 
-extern Main_02096fa8 gSave;
 extern void func_02027eb8(Struct_02027eb8 *arg0);
 extern void func_02027d90(int arg0);
 extern void func_02026c5c(Struct_02026c5c *arg0);

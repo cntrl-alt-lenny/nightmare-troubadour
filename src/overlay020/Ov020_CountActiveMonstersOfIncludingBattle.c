@@ -1,12 +1,7 @@
 #include "game/ov020_battle.h"
 #include "game/ov020_duel.h"
 
-typedef struct {
-    u8 pad0[0x28];
-} Unk_0227f948;
-
-extern Unk_0227f948 data_ov020_0227f948[];
-extern int func_ov020_021c491c(Unk_0227f948 *side);
+extern int func_ov020_021c491c(Ov020BattleCard *side);
 
 int Ov020_CountActiveMonstersOfIncludingBattle(int player, int cardId) {
     int slot;

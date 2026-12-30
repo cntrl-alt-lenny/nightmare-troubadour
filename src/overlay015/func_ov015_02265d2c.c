@@ -1,8 +1,5 @@
 #include "game/memory_clear.h"
-
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov000_shared.h"
 
 typedef struct {
     u8 pad0[0x58];
@@ -21,18 +18,6 @@ typedef struct {
 } UnkStruct;
 
 extern UnkStruct data_ov015_0226b9c4;
-
-typedef int s32;
-typedef struct GraphicsFile GraphicsFile;
-
-typedef struct {
-    char pad0[0x130];
-    u32 unk130_0 : 8;
-    u32 menuPhase : 8;
-    u32 unk130_16 : 1;
-    u32 open : 1;
-    u32 unk130_18 : 14;
-} Story;
 
 typedef struct GraphicsLoadRequest {
     GraphicsFile *file;
@@ -67,12 +52,8 @@ struct Mtx22 {
     int m[4];
 };
 
-#define REG_DB_BG1CNT (*(volatile u16 *)0x0400100a)
-#define REG_DB_BG2CNT (*(volatile u16 *)0x0400100c)
-#define REG_DB_BG3CNT (*(volatile u16 *)0x0400100e)
 #define REG_DB_BG3PA 0x04001030
 
-extern Story data_ov000_0225cf5c;
 extern const char data_ov015_0226a060[];
 extern const char data_ov015_0226a07c[];
 extern const SinCosPair gSinCosTable_QuarterTurn[1476];

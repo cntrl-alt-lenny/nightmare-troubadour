@@ -1,6 +1,6 @@
-typedef unsigned short u16;
+#include "game/ov010_shared.h"
+#include "game/shared_scene.h"
 
-typedef struct Script Script;
 struct SoundEntry;
 
 typedef struct {
@@ -49,21 +49,14 @@ typedef struct {
     u16 unk46;
 } Unk02094c60;
 
-typedef struct {
-    char pad0[0x1c];
-    int unk1c;
-} Struct_02094160;
-
 /* Is there an entry at this column and line of the list? */
 #define HAS_ENTRY(self, column, line) \
     ((column) >= 0 && (column) < 12 && (line) * 12 + (column) < (self)->unk2b4)
 
 extern Unk02094c60 data_02094c60;
 extern ScrollBar data_ov003_021bb310;
-extern char data_ov010_021c0870[];
 extern char data_ov010_021c0844[];
 extern char data_ov010_021bfb90[];
-extern Struct_02094160 gSharedState;
 
 extern int func_ov003_021b805c(ScrollBar *bar);
 extern unsigned int Touch_IsHeld(void);
@@ -82,9 +75,6 @@ extern int func_02027480(int arg0);
 extern int func_ov010_021beb20(void *self, int value);
 extern int func_020274a4(int id);
 extern int func_ov010_021bc00c(UnkStruct *arg0, int arg1);
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
-extern int ScriptObject_GetValueThunk(void *object, int index);
 extern int sprintf(char *dst, const char *fmt, ...);
 extern int func_ov010_021bb7cc(UnkStruct *arg0);
 
@@ -119,7 +109,7 @@ int func_ov010_021bc5b4(UnkStruct *self) {
     pressed = data_02094c60.unk44;
     repeated = data_02094c60.unk46;
     bar = &data_ov003_021bb310;
-    detail = data_ov010_021c0870;
+    detail = &data_ov010_021c0870;
     picture = data_ov010_021c0844;
     if (self->unk44 != 0 && bar->unk40 != 0) {
         locked = 1;
@@ -423,7 +413,7 @@ int func_ov010_021bc5b4(UnkStruct *self) {
         if (!redraw) {
             self->unk2c = 5;
         }
-        gSharedState.unk1c = 1;
+        gSharedState.finishLoads = 1;
     }
     return 1;
 }

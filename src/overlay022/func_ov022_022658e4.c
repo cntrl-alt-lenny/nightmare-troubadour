@@ -1,36 +1,14 @@
-typedef int BOOL;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct SoundEntry SoundEntry;
-
-typedef struct {
-    char pad0[0x40];
-    int unk40;
-    int unk44;
-    int unk48;
-    char pad4c[0x1178];
-    int unk11c4[2];
-    int unk11cc[7];
-    int unk11e8[7];
-    int unk1204[2];
-    int unk120c[2];
-    int unk1214[2];
-    int unk121c;
-} UnkOv022_02267e44;
-
-extern UnkOv022_02267e44 data_ov022_02267e44;
+#include "game/ov022_shared.h"
 
 extern int func_0201a42c(int sender, u16 *dst);
 extern void Ov022_LoadTradeCard(int slot, int card);
 extern void func_ov022_022668fc(int isDone);
 extern BOOL Wireless_IsParent(void);
 extern BOOL Wireless_Send(int channel, void *buffer, int size);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 
 int func_ov022_022658e4(void) {
     u16 packet[256];
-    UnkOv022_02267e44 *scene = &data_ov022_02267e44;
+    Ov022_02267e44 *scene = &data_ov022_02267e44;
 
     if (func_0201a42c(6, packet) == 0) {
         return 0;

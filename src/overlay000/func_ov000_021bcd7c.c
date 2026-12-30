@@ -7,7 +7,6 @@ typedef struct {
     u32 unk0_27 : 5;
 } Entry;
 
-extern Ov000_0225c858 data_ov000_0225c858;
 extern Entry data_ov000_0225b8e8[];
 
 extern int Card_IsFusion(int id);

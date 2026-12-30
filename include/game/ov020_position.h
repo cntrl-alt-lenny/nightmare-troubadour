@@ -4,4 +4,6 @@
 
 typedef struct { int x, y; } Ov020Point;
 
+void Ov020_GetPileBasePosition(Ov020Point *out, int player, int area);
+
 #endif

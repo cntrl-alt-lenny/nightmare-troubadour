@@ -1,36 +1,7 @@
+#include "game/main_shared.h"
+#include "game/sprite_list.h"
 #include <nnsys/fnd_heap.h>
 
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct Sprite {
-    u16 attr0;
-    u16 attr1;
-    u16 attr2;
-    u16 affine;
-} Sprite;
-
-typedef struct SpriteEntry {
-    Sprite sprite;
-    short next;
-    short unka;
-} SpriteEntry;
-
-typedef struct SpriteQueue {
-    Sprite output[0x80];
-    SpriteEntry entries[0x80];
-    short count;
-    short first[0x20];
-    int engine;
-    void (*send)(const void *src, u32 offset, u32 size);
-} SpriteQueue;
-
-typedef struct HeapInfo {
-    char pad0[0x2c];
-    void *unk2c;
-} HeapInfo;
-
-extern HeapInfo data_02096f64;
 extern SpriteQueue *data_02093e24;
 extern SpriteQueue *data_02093e28;
 

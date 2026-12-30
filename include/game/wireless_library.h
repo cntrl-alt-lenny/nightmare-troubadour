@@ -75,7 +75,7 @@ enum {
     WM_COMMAND_MEASURE_CHANNEL = 30,
     WM_COMMAND_START_SCAN_EX = 38,
     WM_COMMAND_SET_WEP_KEY_EX = 39,
-    WM_COMMAND_COUNT = 44,
+    WM_COMMAND_COUNT = 41,
     /* Not commands: events that come without one. */
     WM_EVENT_INDICATION = 0x80, /* to the callback of WM_SetIndCallback */
     WM_EVENT_DATA_SENT = 0x81,  /* passed on as WM_COMMAND_SET_MP_DATA */
@@ -106,9 +106,9 @@ typedef struct {
     char unk10[0x2c];
     unsigned short mpSendSize;  /* 0x3c */
     unsigned short mpReceiveSize; /* 0x3e: from one console */
-    unsigned char unk40[0x32];
-    unsigned short receivedSize; /* 0x72: how much of a received buffer leaves the cache */
-    char unk74[0x48];
+    unsigned char unk40[6];
+    unsigned short receivedSize; /* 0x46: bytes invalidated by func_02052d48 */
+    char unk48[0x74];
     unsigned short linkLevel;   /* 0xbc */
     char unkbe[0x3a];
     unsigned short maxChildren; /* 0xf8 (guess): packets the parent makes room for */
@@ -129,12 +129,15 @@ typedef struct {
     unsigned short dma;         /* 0x14 */
     unsigned short skipStatusInvalidate; /* 0x16 */
     WmCallback callbacks[WM_COMMAND_COUNT]; /* 0x18: by command */
-    WmCallback indicationCallback; /* 0xc8 */
-    WmCallback portCallbacks[WM_PORT_COUNT]; /* 0xcc */
-    int portArgs[WM_PORT_COUNT]; /* 0x10c */
+    WmCallback indicationCallback; /* 0xbc */
+    WmCallback portCallbacks[WM_PORT_COUNT]; /* 0xc0 */
+    int portArgs[WM_PORT_COUNT]; /* 0x100 */
+    char unk140[0xc];
     unsigned int unk14c;
     unsigned short aid;         /* 0x150: this console's */
-} WmWork;                       /* 0x154 bytes; the next area starts at 0x200 */
+    char unk152[0xa];
+    int unk15c;
+} WmWork;                       /* 0x160 bytes */
 
 extern WmWork *gWmSystemWork;
 extern unsigned short gWmInitialized;
@@ -145,7 +148,7 @@ void WMi_SetCallbackTable(int index, WmCallback callback);
 int WMi_SendCommand(int command, unsigned short count, ...);
 void WmClearFifoRecvFlag(void);
 
-int WM_Init(void *memory, int dma);
+int WM_Init(void *memory, unsigned int dma);
 int WM_Initialize(void *work, WmCallback callback, int dma);
 int WM_Reset(WmCallback callback);
 int WM_End(WmCallback callback);

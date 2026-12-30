@@ -4,6 +4,7 @@
 #define GAME_OV000_OBJECT_H_
 
 #include "types.h"
+#include <nitro/vec.h>
 
 typedef struct G3dTex G3dTex;
 
@@ -24,8 +25,13 @@ typedef struct Ov000Object {
     void *unk54;
     Ov000Texture *unk58;
     u32 unk5c, unk60;               /* size */
-    int unk64, unk68;               /* centre */
-    int unk6c;                      /* depth */
+    union {
+        Vec3 position;
+        struct {
+            int unk64, unk68;       /* centre */
+            int unk6c;              /* depth */
+        };
+    };
     int unk70[9];                   /* rotation */
     Ov000TextureArea unk94;
     char padA8[0xc];

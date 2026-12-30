@@ -1,3 +1,4 @@
+#include "game/ov020_status.h"
 typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -70,11 +71,6 @@ typedef struct {
 } Ov020Animation;
 
 typedef struct {
-    int unk0;
-    int unk4;
-} Unk_02283560;
-
-typedef struct {
     short id;
     char pad2[6];
     short unk8;
@@ -94,7 +90,6 @@ typedef struct Ov020BoardEntries Ov020BoardEntries;
 struct SoundEntry;
 
 extern Ov020BoardEntries data_ov020_02282ec4;
-extern Unk_02283560 data_ov020_02283560;
 extern Ov020SpriteEffect data_ov020_02284280[16];
 extern const char data_ov020_0227f66c[];
 extern const char data_ov020_0227f658[];
@@ -134,7 +129,7 @@ int func_ov020_0227253c(Ov020Animation *self) {
         Ov020BoardLocation selection = self->selected;
         Ov020BoardCard *card = Ov020_FetchBoardCardEntry(&data_ov020_02282ec4, selection.player, selection.area, selection.index);
 
-        data_ov020_02283560.unk4 = 0;
+        data_ov020_02283560.visible = 0;
         self->cardId = card->active ? card->cardId : 0xfe0;
         self->unkc60 = 0;
         self->unkc64 = 0;
@@ -291,7 +286,7 @@ int func_ov020_0227253c(Ov020Animation *self) {
         break;
     }
     case 6:
-        data_ov020_02283560.unk4 = 1;
+        data_ov020_02283560.visible = 1;
         self->recovery = 12;
         self->mode = 0;
         self->unkc68 = 0;

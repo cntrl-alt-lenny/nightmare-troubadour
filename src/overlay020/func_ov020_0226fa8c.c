@@ -1,3 +1,4 @@
+#include "game/ov020_status.h"
 typedef unsigned int u32;
 
 typedef struct Script Script;
@@ -13,11 +14,6 @@ typedef struct {
 } Ov020SpriteEffect;
 
 typedef struct {
-    int unk0;
-    int unk4;
-} Unk_02283560;
-
-typedef struct {
     char pad0[0xbbc];
     int mode;
     int argument;
@@ -28,7 +24,6 @@ typedef struct {
     int recovery;
 } Ov020Animation;
 
-extern Unk_02283560 data_ov020_02283560;
 extern Ov020SpriteEffect data_ov020_02284280[16];
 
 extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *start, Ov020EffectPoint *end);
@@ -50,7 +45,7 @@ static inline int contains(Ov020SpriteEffect *p, int id) {
 int func_ov020_0226fa8c(Ov020Animation *self) {
     switch (self->step) {
     case 0:
-        data_ov020_02283560.unk4 = 0;
+        data_ov020_02283560.visible = 0;
         self->step = 1;
         self->timer = 0;
         break;
@@ -93,7 +88,7 @@ int func_ov020_0226fa8c(Ov020Animation *self) {
         }
         break;
     case 4:
-        data_ov020_02283560.unk4 = 1;
+        data_ov020_02283560.visible = 1;
         self->recovery = 12;
         self->mode = 0;
         return 0;

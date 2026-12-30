@@ -1,21 +1,5 @@
-typedef unsigned short u16;
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
-
-typedef union {
-    u16 raw;
-    Ov020BoardLocation location;
-} Ov020Selection;
-
-typedef struct {
-    int x, y, z;
-} Ov020EffectPoint;
+#include "game/ov020_shared.h"
+#include "game/ov020_view.h"
 
 typedef struct {
     char pad0[0xbbc];
@@ -24,8 +8,8 @@ typedef struct {
     char padBC4[4];
     int unkBC8;
     int unkBCC;
-    Ov020Selection selected;
-    Ov020Selection from;
+    Ov020BoardWord selected;
+    Ov020BoardWord from;
     Ov020BoardLocation to;
     char padBD6[4];
     Ov020BoardLocation current[2];
@@ -46,13 +30,6 @@ typedef struct {
     void *unkC94[2];
 } Ov020Animation;
 
-typedef struct {
-    char pad0[0x90];
-    Ov020Selection unk90;
-    Ov020Selection unk92;
-} Unk_022833c4;
-
-extern Unk_022833c4 data_ov020_022833c4;
 extern int func_ov020_022736c8(void *unused, int player, int area, int index, Ov020EffectPoint *out);
 extern int func_0201efbc(void *ptr);
 
@@ -77,7 +54,7 @@ int func_ov020_022738f8(Ov020Animation *self, int mode, int argument) {
     case 20:
     case 21:
     case 22: {
-        Ov020Selection selection;
+        Ov020BoardWord selection;
 
         selection.raw = data_ov020_022833c4.unk90.raw;
         self->selected.raw = selection.raw;
@@ -88,7 +65,7 @@ int func_ov020_022738f8(Ov020Animation *self, int mode, int argument) {
     case 5:
     case 10:
     case 14: {
-        Ov020Selection selection;
+        Ov020BoardWord selection;
 
         selection.raw = data_ov020_022833c4.unk92.raw;
         self->selected.raw = selection.raw;
@@ -97,7 +74,7 @@ int func_ov020_022738f8(Ov020Animation *self, int mode, int argument) {
         break;
     }
     case 12: {
-        Ov020Selection selection;
+        Ov020BoardWord selection;
 
         selection.raw = self->from.raw;
         self->selected.raw = selection.raw;

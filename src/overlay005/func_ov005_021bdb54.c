@@ -1,3 +1,5 @@
+#include "game/ov003_shared.h"
+
 typedef struct UnkStruct {
     char pad0[4];
     int unk4;
@@ -35,7 +37,6 @@ extern UnkEntry data_ov005_021c0b6c[];
 extern char data_ov005_021c0dec[];
 extern char data_ov005_021c0608[];
 extern char data_ov005_021c0a94[];
-extern int data_ov003_021bb378;
 
 extern int Script_GetSharedValue(int index);
 extern int func_020202fc(int, int);

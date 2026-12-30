@@ -2,6 +2,7 @@
 #include "game/ov020_list_actions.h"
 #include "game/ov020_player.h"
 #include "game/ov020_player_types.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
 typedef struct {
@@ -22,14 +23,7 @@ typedef struct {
     u32 unk0_29 : 3;
 } Ov020CardWordView;
 
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-    u16 unk6e;
-} Unk_02282a4c;
-
 typedef int (*Ov020SlotTest)(Ov020EffectView *effect, int player, int slot);
-extern Unk_02282a4c data_ov020_02282a4c;
 
 extern unsigned int Ov020_Random(unsigned int upperBound);
 extern int Ov020_AskForCoinChoice(int text);
@@ -69,7 +63,7 @@ int Ov020_ResolveTimeWizard(Ov020EffectView *effect) {
         Ov020_RequestCoinToss(effect->player, effect->slot, 1, data_ov020_0228204c.dialogResult == 0);
         return 0x7e;
     case 0x7e:
-        if (data_ov020_02282a4c.unk6e) {
+        if (data_ov020_02282a4c.replyValues[1]) {
             Ov020_DestroySlots((Ov020Effect *)effect, 0x1f << ((1 - effect->player) * 16));
             if (Ov020_CountListableCards(effect->player, effect->id, 0) > 0 &&
                     Ov020_CanSpecialSummon(effect->player) &&

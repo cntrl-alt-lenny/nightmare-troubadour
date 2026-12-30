@@ -1,4 +1,5 @@
 #include "game/ov020_chain_state.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
 typedef struct {
@@ -8,13 +9,6 @@ typedef struct {
     u32 copyHigh : 7;
     u32 unk0_29 : 3;
 } Ov020CardWord;
-
-typedef struct {
-    u8 pad0[0x6e];
-    u16 unk6e;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 
 extern int Ov020_CanSpecialSummon(int player);
 extern int Ov020_CountFreeMonsterZones(int player);
@@ -47,7 +41,7 @@ int Ov020_ResolveMagiciansCircle(Ov020Effect *self) {
         Ov020_RequestCardListChoice(side, self->id, 0);
         return 0x7e;
     case 0x7e:
-        self->targets[side] = data_ov020_02282a4c.unk6e;
+        self->targets[side] = data_ov020_02282a4c.replyValues[1];
         return 0x78;
     case 0x79:
         Ov020_RequestShowOtherDeck(1 - side);

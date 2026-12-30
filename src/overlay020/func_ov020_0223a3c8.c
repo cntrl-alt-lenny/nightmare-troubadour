@@ -1,14 +1,7 @@
 #include "game/ov020_duel.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u8 pad0[0x5e];
-    u16 unk5E;
-    u8 pad60[0x6e - 0x60];
-    u16 unk6E;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 extern int Card_IsMonster(int id);
 extern int func_ov020_021ca0fc(int player);
 extern int Ov020_IsSpellTrapSetBlocked(int cardId);
@@ -23,7 +16,7 @@ int func_ov020_0223a3c8(int player, int area, int index) {
     if (player == data_ov020_0228204c.requestPlayer && area == 11) {
         id = gOv020_Duel.players[player & 1].hand[index].id;
         eligible = 0;
-        switch (data_ov020_02282a4c.unk6E) {
+        switch (data_ov020_02282a4c.replyValues[1]) {
         case 0x132b:
             eligible = 1;
             break;
@@ -33,10 +26,10 @@ int func_ov020_0223a3c8(int player, int area, int index) {
             break;
         case 0x135b:
         case 0x1579:
-            eligible = Ov020_CountListableCards(player, data_ov020_02282a4c.unk6E, index);
+            eligible = Ov020_CountListableCards(player, data_ov020_02282a4c.replyValues[1], index);
             break;
         case 0x16d3:
-            eligible = Card_HasSameName(id, data_ov020_02282a4c.unk5E);
+            eligible = Card_HasSameName(id, data_ov020_02282a4c.requestValues[1]);
             break;
         case 0x1888:
             eligible = Ov020_SlotHasEffectValue(player, 11, 0x12a1,

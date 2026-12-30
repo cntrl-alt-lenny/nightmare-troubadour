@@ -1,14 +1,8 @@
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_player_types.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6C;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 
 extern int Ov020_FilterOtherHandCard(int player, int slot, int index);
 extern int Ov020_FilterOtherHandMonster(int player, int slot, int index);
@@ -51,9 +45,9 @@ int func_ov020_0223a558(int player, int effectId, int reveal) {
             opponent = 1 - player;
             Ov020_QueueCommand((opponent ? 0x8000 : 0) | 0x51, 0, 0, 0);
             if (reveal) {
-                data_ov020_02282a4c.unk6C = func_ov020_022448b4(player, filter);
+                data_ov020_02282a4c.replyValues[0] = func_ov020_022448b4(player, filter);
             } else {
-                data_ov020_02282a4c.unk6C = Ov020_Random(gOv020_HandCounts[opponent & 1].value);
+                data_ov020_02282a4c.replyValues[0] = Ov020_Random(gOv020_HandCounts[opponent & 1].value);
             }
             data_ov020_0228204c.requestState = 4;
             return 0;
@@ -66,12 +60,12 @@ int func_ov020_0223a558(int player, int effectId, int reveal) {
             data_ov020_0228204c.requestState = 0;
             return 0;
         }
-        data_ov020_02282a4c.unk6C = data_ov020_0228204c.selectedIndex;
+        data_ov020_02282a4c.replyValues[0] = data_ov020_0228204c.selectedIndex;
         data_ov020_0228204c.requestState++;
         return 0;
     case 4:
         opponent = 1 - player;
-        card = &gOv020_Duel.players[opponent & 1].hand[data_ov020_02282a4c.unk6C];
+        card = &gOv020_Duel.players[opponent & 1].hand[data_ov020_02282a4c.replyValues[0]];
         Ov020_QueueShowTargetCopy(opponent, 0xb, card->player + card->index * 2);
         data_ov020_0228204c.requestState++;
         return 0;

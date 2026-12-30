@@ -13,8 +13,8 @@ void func_ov000_021c3e7c(int arg0) {
     func_ov000_021c3f34(arg0);
     data_ov000_0225d1d4.unk30 = 0;
     data_ov000_0225d1d4.unk2c = 0;
-    data_ov000_0225d1d4.unk18_19 = 0;
-    data_ov000_0225d1d4.unk1d = 0x10;
+    data_ov000_0225d1d4.brightTo = 0;
+    data_ov000_0225d1d4.blendTo = 0x10;
     func_ov000_021bee20(&variant, &picture, &partOfDay, &effect);
     data_ov000_0225d1d4.unk34_0 = variant;
     data_ov000_0225d1d4.unk34_8 = picture;

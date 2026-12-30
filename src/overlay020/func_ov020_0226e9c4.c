@@ -8,7 +8,9 @@ extern void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int 
 
 #define HW(a) (*(volatile u32 *)(a))
 
-void func_ov020_0226e9c4(void) {
+struct Ov020CardText;
+
+void func_ov020_0226e9c4(struct Ov020CardText *unusedView) {
     if (!func_02027ef0()) {
         return;
     }

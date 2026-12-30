@@ -28,20 +28,29 @@ typedef struct {
 } ScriptItemState;
 
 enum { LOAD_TEXTURE, LOAD_BACKGROUND, LOAD_SPRITE };    /* ScriptLoadRequest.type */
-enum { SCRIPT_LOADS = 0x90 };
+enum { SCRIPT_LOADS = 0x80 };
 
 #include "script_load_request.h"
 
 typedef struct {
     u32 frame;
-    char unk04[0x44];
+    char unk04[0x40];
     ScriptItemState items[SCRIPT_ITEMS];
-    ScriptObjectState objects[1];   /* 0x1048: the shared ones; limit says how many are used */
-    char unk10b0[0x204];
-    ScriptLoadRequest loads[SCRIPT_LOADS];      /* 0x12b4: a ring */
-    char unk3474[0x34];
-} ScriptShared;                     /* 0x34a8 bytes */
+    ScriptObjectState objects[2];   /* 0x1044 */
+    char unk1114[0x200];
+    ScriptLoadRequest loads[SCRIPT_LOADS];      /* 0x1314: a ring */
+    short unk3114, unk3116;
+    char unk3118[0x30];
+} ScriptShared;                     /* 0x3148 bytes */
 extern ScriptShared gScriptShared;
+
+/* Interior labels used directly by the motion and load routines. */
+extern ScriptItemState data_0218d838[]; /* gScriptShared.items */
+typedef struct {
+    char unk00[0x14];
+    short unk14, unk16;
+} ScriptQueue;
+extern ScriptQueue data_021908f4;       /* gScriptShared + 0x3100 */
 
 extern int Script_CountFrame(void);
 extern int ScriptObject_GetValue(ScriptObjectState *object, int index);

@@ -1,6 +1,7 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
 typedef struct {
@@ -13,14 +14,6 @@ typedef struct {
     u16 unk6;
     u16 targets[5];
 } Ov020EffectView;
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-    u16 unk6e;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 
 extern int Ov020_ReturnSlotsToHand(Ov020Effect *effect, int mask);
 extern int Card_IsMonster(int id);
@@ -99,7 +92,7 @@ int Ov020_ResolveMajorRiot(Ov020EffectView *effect) {
         Ov020_QueueSetHandOpen(player, 1);
         return 0x79;
     case 0x7b:
-        func_ov020_02241118(player, &gOv020_Duel.players[player & 1].hand[data_ov020_02282a4c.unk6c], 0, 1, 0);
+        func_ov020_02241118(player, &gOv020_Duel.players[player & 1].hand[data_ov020_02282a4c.replyValues[0]], 0, 1, 0);
         effect->targets[player + 2] |= 1 << Ov020_FindFreeMonsterZone(player);
         effect->targets[player]--;
         return effect->targets[player] != 0 ? 0x7c : 0x78;

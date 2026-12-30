@@ -1,11 +1,4 @@
-typedef unsigned char u8;
-
-typedef struct Object3d {
-    u8 pad0[0xa94];
-    void *unka94;
-    int unka98;
-    u8 pada9c[0x2cc];
-} Object3d;
+#include "game/object3d.h"
 
 extern Object3d *func_0200ab2c(void *model, Object3d *parent);
 extern Object3d *func_0200ad58(Object3d *object);
@@ -23,8 +16,8 @@ Object3d *func_0200aab4(void *model, Object3d *parent, void *tracks, int mode) {
     }
     active = func_0200ad58(object);
     if (active != 0 && tracks != 0) {
-        active->unka94 = tracks;
-        active->unka98 = mode;
+        active->textureTracks = tracks;
+        active->textureTracksOn = mode;
         func_0200a2a8(active, 0, 0, 0);
         func_0200a2a8(active, 1, 0, 0);
     }

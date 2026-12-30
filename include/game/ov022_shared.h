@@ -72,12 +72,13 @@ typedef struct Ov022_02267e44 {
     int unk44;
     int unk48;
     int unk4c;
-    u8 pad50[4];
+    int unk50;
     int unk54;
     int unk58;
     int unk5c;
     int unk60;
-    u8 pad64[8];
+    u8 pad64[4];
+    int unk68;
     int unk6c;
     int unk70;
     u8 pad74[4];
@@ -114,7 +115,8 @@ typedef struct Ov022_02267e44 {
     };
     int unk120c[2];
     int unk1214[2];
-    u8 pad121C[0x128c];
+    int unk121c;
+    u8 pad1220[0x1288];
     union {
         u16 unk24a8[0xa][0x80];
         struct {
@@ -140,7 +142,8 @@ typedef struct Ov022_02268e44 {
     int unk190;
     u8 pad194[0x74];
     int unk208;
-    u8 pad20C[8];
+    int unk20c;
+    int unk210;
     int unk214;
     u8 pad218[8];
     int unk220;

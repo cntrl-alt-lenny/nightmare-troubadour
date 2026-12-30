@@ -1,32 +1,6 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    int enabled;
-    int visible;
-    int unk8;
-    int turnPlayer;
-    int unk10;
-    char pad14[0x10];
-    int unk24[2];
-    int unk2c[2];
-    char pad34[0x28];
-    int unk5c;
-    int unk60;
-} Ov020DuelStatus;
-
-typedef struct {
-    char pad0[0x42];
-    u16 unk42;
-} Unk02094c60;
-
-typedef struct {
-    char pad0[0xb84];
-    int unkB84;
-} SharedState;
-
-extern Unk02094c60 data_02094c60;
-extern SharedState gSharedState;
+#include "game/ov020_status.h"
+#include "game/main_shared.h"
+#include "game/shared_scene.h"
 
 extern int Vram_ResetBgBanks(void);
 extern int Vram_ResetObjBanks(void);
@@ -57,12 +31,12 @@ void func_ov020_0226e7d4(Ov020DuelStatus *status, int visible) {
         REG_DISPCNT = (REG_DISPCNT & 0xffcfffef) | 0x10;
         Layer_SetSpriteMapping(4, 0);
         func_ov020_0226e73c(status);
-        func_ov020_0226e5d8(status, 0, status->unk2c[0]);
-        func_ov020_0226e5d8(status, 1, status->unk2c[1]);
+        func_ov020_0226e5d8(status, 0, status->faces[0]);
+        func_ov020_0226e5d8(status, 1, status->faces[1]);
         func_ov020_0226e4ac(status, status->turnPlayer);
-        func_ov020_0226e3c0(status, status->unk10);
-        if (status->unk60) {
-            func_ov020_0226e2c0(status, gSharedState.unkB84, 1);
+        func_ov020_0226e3c0(status, status->phase);
+        if (status->resultBanner) {
+            func_ov020_0226e2c0(status, gSharedState.duelResult, 1);
         }
         planes = (REG_DISPCNT & 0x1f00) >> 8;
         REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | ((planes | 0x10) << 8);

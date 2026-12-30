@@ -1,12 +1,5 @@
-typedef struct {
-    char pad0[0x34];
-    void (*unk34)(int kind);
-    char pad38[4];
-    void (*unk3c)(void);
-} Story;
-
-extern Story data_ov000_0225cf5c;
+#include "game/ov000_shared.h"
 
 void func_ov000_021c0fac(int kind) {
-    data_ov000_0225cf5c.unk34(kind);
+    data_ov000_0225cf5c.callback34(kind);
 }

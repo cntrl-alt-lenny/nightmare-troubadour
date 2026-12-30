@@ -107,11 +107,16 @@ typedef struct Ov015_0226b9c4 {
     u32 unk60_11 : 8;
     u32 unk60_19 : 8;
     int unk64;
-    u32 unk68_0 : 9;
-    u32 unk68_9 : 2;
-    u32 unk68_11 : 8;
-    u32 unk68_19 : 8;
-    u32 unk68_27 : 5;
+    union {
+        u32 unk68;
+        struct {
+            u32 unk68_0 : 9;
+            u32 unk68_9 : 2;
+            u32 unk68_11 : 8;
+            u32 unk68_19 : 8;
+            u32 unk68_27 : 5;
+        };
+    };
     u8 unk6C;
     char *unk70;
 } Ov015_0226b9c4;                   /* 0x74 bytes */

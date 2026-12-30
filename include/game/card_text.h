@@ -9,10 +9,9 @@ typedef struct CardTextState {
     int nameWidth, unk0c, scroll;   /* pixels */
     int phase, unk18;
     int unk1c, icon;
-    int unk24, unk28, unk2c;
-    TextState description;
-    char unk64[0xc];
-} CardTextState;                            /* 0x70 bytes */
+    TextState description;          /* 0x24, also addressed as data_021ab6c0 */
+    int unk58, unk5c, unk60;
+} CardTextState;                            /* 0x64 bytes */
 extern CardTextState gCardText;
 
 extern u16 *Layer_GetMap(int layer);

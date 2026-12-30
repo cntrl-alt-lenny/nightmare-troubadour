@@ -1,13 +1,6 @@
-#include "game/types.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_shared.h"
-
-typedef struct {
-    char pad0[0xa4];
-    int count;
-    int first;
-    char padAC[0xcc - 0xac];
-} Ov020HandView;
+#include "game/types.h"
 
 typedef struct Ov020BoardMarkers {
     char pad0[0x3e0];

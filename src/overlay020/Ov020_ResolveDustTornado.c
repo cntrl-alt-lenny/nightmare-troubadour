@@ -2,14 +2,9 @@
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_player_types.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 extern int Ov020_TryDestroyFirstTarget(Ov020Effect *effect);
 extern int Ov020_FindFreeSpellZone(int player);
 extern int Card_IsMonster(int id);
@@ -67,7 +62,7 @@ int Ov020_ResolveDustTornado(Ov020Effect *effect) {
         Ov020_RequestChooseHandCard(effect->player, effect->id);
         return 0x7d;
     case 0x7d:
-        func_ov020_021daf00(effect->player, data_ov020_02282a4c.unk6c, 0);
+        func_ov020_021daf00(effect->player, data_ov020_02282a4c.replyValues[0], 0);
         return 0;
     }
     return 0;

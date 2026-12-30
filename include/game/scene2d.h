@@ -147,7 +147,7 @@ extern void NNS_G2dInitAnimCtrl(AnimationControl *self); /* initialises */
 
 /* The other way: whole sprite sets, and one list of sprites for each engine. */
 typedef struct SpriteFiles {
-    char *unk00, *unk04, *unk08, *unk0c;
+    const char *cells, *animations, *picture, *palette;
 } SpriteFiles;
 extern void func_020062a8(int engine);                       /* frees the list */
 extern void SpriteList_Send(int engine);                      /* sends the list to the hardware */
@@ -170,11 +170,11 @@ struct TextState {
     union {
         u32 flags;                  /* 0x20: TEXT_... */
         struct {
-            u32 : 9;
+            u32 unk20_0 : 9;
             u32 startY : 9;
             u32 size : 4;
             u32 full : 1;           /* there was no room for the next line */
-            u32 : 1;
+            u32 unk20_23 : 1;
             u32 : 1, : 7;
         };
     };

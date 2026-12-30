@@ -1,5 +1,6 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_turn_view.h"
 
@@ -18,13 +19,7 @@ typedef struct {
     u16 unk80;
 } Unk_02280674;
 
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
 extern Unk_02280674 data_ov020_02280674;
-extern Unk_02282a4c data_ov020_02282a4c;
 extern u16 data_ov020_0227c788[];
 extern int Ov020_CanPlayHandOrSetCard(Ov020Effect *effect, Ov020Effect *other);
 extern void Ov020_RequestCardPrompt(int player, int id);
@@ -52,7 +47,7 @@ int func_ov020_022441e8(int event) {
         if (Ov020_GetSlot(message.player, message.slot)->card.id == 0) {
             return 1;
         }
-        data_ov020_02282a4c.unk6c = 0;
+        data_ov020_02282a4c.replyValues[0] = 0;
         gOv020_Chain.eventCount = 0;
         data_ov020_0227f840.unk15 = data_ov020_0228204c.turnPlayer;
         data_ov020_0227f840.unk16 = 0;
@@ -90,7 +85,7 @@ int func_ov020_022441e8(int event) {
         }
         return 0;
     case 5:
-        if (data_ov020_02282a4c.unk6c != 0) {
+        if (data_ov020_02282a4c.replyValues[0] != 0) {
             data_ov020_0227f840.phase++;
             return 0;
         }

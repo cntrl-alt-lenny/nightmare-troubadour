@@ -7,7 +7,7 @@ extern int Ov020_FindInGrave(int player, int idx);
 extern int Ov020_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern void Ov020_StartSpecialSummonAskPosition(int player, Ov020CardWord *card, int faceUp, u32 sourceAndFlags);
 
-int Ov020_ResolveReviveSelf(Ov020Effect *effect) {
+int Ov020_ResolveReviveSelf(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     int graveIndex;
 
     if (Ov020_CountFreeMonsterZones(effect->player) == 0) {

@@ -1,3 +1,4 @@
+#include "game/ov020_status.h"
 typedef unsigned int u32;
 
 typedef struct {
@@ -8,11 +9,6 @@ typedef struct {
     int script;
     int effectId;
 } Ov020SpriteEffect;
-
-typedef struct {
-    int enabled;
-    int visible;
-} Ov020DuelStatus;
 
 typedef struct {
     char pad0[0xbbc];
@@ -27,7 +23,6 @@ typedef struct {
 
 typedef struct SoundEntry SoundEntry;
 
-extern Ov020DuelStatus data_ov020_02283560;
 extern Ov020SpriteEffect data_ov020_02284280[16];
 
 extern void *func_ov020_022761e8(Ov020SpriteEffect *effects, int effectId, int flags, Ov020EffectPoint *position, int arg4);

@@ -1,28 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct CellAnimation CellAnimation;
-
-typedef struct {
-    char pad0[0x11];
-    u8 animationCount;
-    char pad12[0x1a];
-} ScriptCellData;
-
-typedef struct {
-    char pad0[8];
-    CellAnimation *cellAnimations[32];
-    char pad88[8];
-    u16 paused[32];
-    u16 playbackFlags[32];
-    int mask;
-} ScriptCellSet;
-
-typedef struct {
-    char pad0[0x68];
-    ScriptCellData data;
-    ScriptCellSet set;
-} ScriptSprite;
+#include "game/script_objects.h"
 
 extern void NNS_G2dTickCellAnimation(CellAnimation *animation, int step);
 extern int CellAnimation_IsPlaying(CellAnimation *sprite);
@@ -32,13 +8,13 @@ extern void CellAnimation_SetActive(CellAnimation *sprite, int active);
 
 int func_02024e74(ScriptSprite *sprite) {
     CellAnimation *cell;
-    ScriptCellData *data = &sprite->data;
-    ScriptCellSet *set = &sprite->set;
+    ScriptAnimationData *data = &sprite->animated.data;
+    ScriptCellSet *set = &sprite->animated.set;
     u16 playbackFlags;
     u16 paused;
     int i;
 
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < SCRIPT_SPRITE_CELLS; i++) {
         if (i >= data->animationCount) {
             continue;
         }

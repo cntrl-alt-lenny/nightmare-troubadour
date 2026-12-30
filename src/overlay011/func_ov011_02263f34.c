@@ -9,7 +9,6 @@ typedef struct {
     unsigned short unk1586;
 } Obj;
 
-extern Ov011_0226d06c data_ov011_0226d06c;
 extern int func_ov000_021bdad8(int id, Ov000Texture **out);
 extern void func_ov000_021ba074(Ov000Object *model, Ov000Texture *res);
 extern void func_ov000_021bda5c(int id);

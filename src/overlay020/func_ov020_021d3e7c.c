@@ -1,23 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov020_player.h"
+#include "game/ov020_turn_view.h"
 
-typedef struct {
-    u32 unk0 : 13;
-    u32 unk0_13 : 19;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-typedef struct {
-    u8 pad0[0xa00];
-    u32 unkA00;
-} Unk_0228204c;
-
-extern Unk_0228204c data_ov020_0228204c;
-
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 extern void Ov020_QueueRemoveSlotEffect(int player, int slot, int effectId, int value);
 extern void Ov020_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
@@ -32,12 +15,12 @@ extern void Ov020_RefreshProhibitionExceptions(int player, int slot);
 void func_ov020_021d3e7c(int player, int slot, int disabled) {
     int cardId;
 
-    if (disabled == ((Ov020_GetSlot(player, slot)->unk14 >> 5) & 1)) {
+    if (disabled == ((Ov020_GetSlot(player, slot)->flags >> 5) & 1)) {
         return;
     }
-    cardId = Ov020_GetSlot(player, slot)->unk0;
+    cardId = Ov020_GetSlot(player, slot)->card.id;
     Ov020_QueueSetSlotFlag(player, slot, 5, disabled);
-    if (Ov020_GetSlot(player, slot)->unkC == 0) {
+    if (Ov020_GetSlot(player, slot)->faceUp == 0) {
         return;
     }
     if (slot <= 4) {
@@ -99,8 +82,8 @@ void func_ov020_021d3e7c(int player, int slot, int disabled) {
         switch (cardId) {
         case 0x1360:
         case 0x1495:
-            if (++data_ov020_0228204c.unkA00 >= 20) {
-                data_ov020_0228204c.unkA00 = 0;
+            if (++data_ov020_0228204c.unka00 >= 20u) {
+                data_ov020_0228204c.unka00 = 0;
                 func_ov020_021d5ee8(player, slot, 0, 0, 0);
             }
             return;

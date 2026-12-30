@@ -1,3 +1,4 @@
+#include "game/ov020_status.h"
 #include "game/ov020_board.h"
 #include "game/ov020_shared.h"
 
@@ -28,18 +29,6 @@ typedef struct {
 } Dialog;
 
 typedef struct {
-    char pad0[0xc];
-    int turnPlayer;
-    int phase;
-    char pad14[4];
-    int playerScale;
-    char pad1c[0x30];
-    int changeTimer;
-    char pad50[0x10];
-    int resultBanner;
-} Ov020DuelStatus;
-
-typedef struct {
     int mode;
     int unk4;
     int step;
@@ -48,7 +37,6 @@ typedef struct {
 extern Ov020BoardView data_ov020_02282ec4;
 extern Unk_022835d4 data_ov020_022835d4;
 extern Dialog data_ov020_02282c80;
-extern Ov020DuelStatus data_ov020_02283560;
 extern Ov020Banner data_ov020_02282eb4;
 
 extern int func_ov020_0225ec08(Dialog *dialog);

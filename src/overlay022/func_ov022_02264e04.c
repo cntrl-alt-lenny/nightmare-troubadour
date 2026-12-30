@@ -1,7 +1,5 @@
+#include "game/save.h"
 #include <nitro/mi.h>
-
-typedef unsigned short u16;
-typedef unsigned int u32;
 
 typedef struct TextState TextState;
 struct SoundEntry;
@@ -44,11 +42,6 @@ typedef struct {
 } Unk02094c60;
 
 typedef struct {
-    int unk0;
-    u32 unk4 : 3;
-} Struct_02096fa8;
-
-typedef struct {
     char pad0[0xfc];
     u32 unkFC;
 } State;
@@ -67,7 +60,6 @@ extern Unk02094e60 data_02094e60;
 extern Struct_02094160 gSharedState;
 extern Unk02094c60 data_02094c60;
 extern TextState data_02093df0;
-extern Struct_02096fa8 gSave;
 extern const short gSinCosTable[];
 extern const Vec data_ov022_02267ce0;
 extern const Vec data_ov022_02267cd4;
@@ -136,7 +128,7 @@ int func_ov022_02264e04(void) {
 
         Text_InitArea(&data_02093df0, 26, 7);
         tiles = (char *)Layer_GetTiles(6) + 0x20;
-        if (gSave.unk4) {
+        if (gSave.language) {
             char *format = GameText_Get(0xd8);
             char *name = Card_GetName(card);
 

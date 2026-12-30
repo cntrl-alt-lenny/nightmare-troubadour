@@ -1,16 +1,5 @@
-typedef short s16;
-typedef unsigned int u32;
-
-typedef struct Script Script;
-
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-} Entry_021be730;
+#include "game/ov004_shared.h"
+#include "game/save.h"
 
 typedef struct {
     Script *script;
@@ -29,41 +18,14 @@ typedef struct {
     int unk58;
 } Unk021bc36c;
 
-typedef struct {
-    char pad0[0x5fc];
-    u32 unk5FC;
-    char pad600[0x660];
-    int unkC60;
-} Struct_02096fa8;
-
-typedef struct {
-    char pad0[0xc];
-    int unkc;
-} Unk021b7a04;
-
-typedef struct {
-    Script *script;
-    char pad4[8];
-    int unkC;
-} Unk021bd990;
-
-extern Entry_021be730 data_ov004_021be730[][5];
-extern Struct_02096fa8 gSave;
-extern Unk021b7a04 data_ov004_021bedd4;
-extern Unk021bd990 data_ov004_021beda4;
-
-extern int Script_GetSharedValue(int index);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_02018ce0(void);
 extern int func_020278f4(int code);
 extern u32 Card_GetPack(int id);
 extern int func_020274a4(int id);
-extern int func_ov004_021bdb38(Unk021b7a04 *self, int value);
+extern int func_ov004_021bdb38(Ov004_021bedd4 *self, int value);
 extern int func_020202fc(int index, int value);
-extern void *Script_FindObject(Script *script, int type, int index);
-extern void ScriptObject_SetValue(void *object, int index, int value);
-extern int ScriptObject_GetValueThunk(void *object, int index);
-extern int func_ov004_021bd990(Unk021bd990 *self, int index);
+extern int func_ov004_021bd990(Ov004_021bd310 *self, int index);
 
 int func_ov004_021bc36c(Unk021bc36c *self) {
     int i;
@@ -72,7 +34,7 @@ int func_ov004_021bc36c(Unk021bc36c *self) {
     int mask = 0;
     int code = 0;
     int scale = 1;
-    Entry_021be730 *entry;
+    Ov004_021be730 *entry;
 
     for (i = 7; i >= 0; i--) {
         code += scale * self->unk38[i];
@@ -94,7 +56,7 @@ int func_ov004_021bc36c(Unk021bc36c *self) {
                 flags |= 0x502;
                 self->unkC = 3;
             } else {
-                int enough = gSave.unk5FC >= 1000;
+                int enough = gSave.titles[0] >= 1000;
                 int id = func_020278f4(code);
                 int available;
                 int owned;
@@ -102,7 +64,7 @@ int func_ov004_021bc36c(Unk021bc36c *self) {
                 if (id >= 0) {
                     int pack = Card_GetPack(id);
 
-                    available = pack >= 0 && ((1 << (pack - 1)) & gSave.unkC60);
+                    available = pack >= 0 && ((1 << (pack - 1)) & gSave.unkc60);
                     owned = func_020274a4(id) != 0;
                 } else {
                     available = 0;
@@ -164,7 +126,7 @@ int func_ov004_021bc36c(Unk021bc36c *self) {
             self->unk24 = 1;
             for (i = 0; i < 4; i++) {
                 for (j = 0; j < 5; j++) {
-                    Entry_021be730 *other = &data_ov004_021be730[i][j];
+                    Ov004_021be730 *other = &data_ov004_021be730[i][j];
 
                     if (other->unk4 >= 0 && other->unk10 == 10) {
                         object = Script_FindObject(self->script, 5, other->unk4 + 2);

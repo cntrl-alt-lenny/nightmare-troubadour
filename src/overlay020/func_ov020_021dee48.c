@@ -1,17 +1,9 @@
 #include "game/ov020_chain.h"
-#include "game/ov020_slot_stats.h"
+#include "game/ov020_duel_link.h"
 #include "game/ov020_effect_steps.h"
 #include "game/ov020_player.h"
+#include "game/ov020_slot_stats.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u8 pad0[0x300];
-    u32 unk300_0 : 16;
-    u32 unk300_16 : 1;
-    u32 unk300_17 : 1;
-    u32 unk300_18 : 1;
-    u32 unk300_19 : 13;
-} Unk_0227ff30;
 
 typedef struct {
     u8 pad0[0x80];
@@ -28,7 +20,6 @@ typedef struct {
 
 extern Unk_02280674 data_ov020_02280674;
 extern Ov020Effect data_ov020_02280574[];
-extern Unk_0227ff30 data_ov020_0227ff30;
 extern UnkLinkLocation data_ov020_02280576[];
 
 extern int func_ov020_021ba614(void);
@@ -38,9 +29,7 @@ extern int func_ov020_021dff78(Ov020Effect *effect);
 extern void func_ov020_021ddbbc(int player, int area, u16 cardId, int index);
 extern u32 Card_GetType(int id);
 extern int func_0202a61c(int id);
-extern int Ov020_IsRemoteEffect(Ov020Effect *effect);
 extern void Ov020_CopyDuelBytes(void *dst, const void *src, unsigned int size);
-extern void Ov020_SendLinkMessage(int message, int header, void *payload, int bytes);
 extern int func_ov020_0222b748(Ov020Effect *effect, Ov020Effect *previous);
 extern int func_ov020_0222b6bc(Ov020Effect *effect, Ov020Effect *previous);
 extern void func_ov020_021ddc08(int player, u16 a, int b);

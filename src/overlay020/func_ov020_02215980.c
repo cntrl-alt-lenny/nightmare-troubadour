@@ -1,12 +1,7 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player_fields.h"
+#include "game/ov020_request_values.h"
 
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6C;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 extern int Ov020_CountInGraveByExactId(int side, u32 id);
 extern int Ov020_QueueEffectDraw(int player, int count);
 extern void Ov020_RequestChooseHandCard(int player, int id);
@@ -23,7 +18,7 @@ int func_ov020_02215980(Ov020Effect *effect) {
         }
         return 0x7e;
     case 0x7e:
-        Ov020_QueueMoveCopyHandToDeck(effect->player, data_ov020_02282a4c.unk6C, 0);
+        Ov020_QueueMoveCopyHandToDeck(effect->player, data_ov020_02282a4c.replyValues[0], 0);
         return 0;
     }
     return 0;

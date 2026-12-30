@@ -1,7 +1,6 @@
 #include "game/ov000_object.h"
 #include "game/ov011_shared.h"
 
-extern Ov011_0226d06c data_ov011_0226d06c;
 extern char *Card_GetName(int id);
 extern Ov000Texture *func_ov000_021ba398(int a, int b, int index, const char *text, int d, int e, int f);
 extern int func_ov000_021b92ac(Ov000Texture *texture);

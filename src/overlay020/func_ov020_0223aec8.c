@@ -1,19 +1,14 @@
 #include "game/ov020_duel.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u8 pad0[0x5e];
-    u16 unk5e;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 extern int Card_IsMonster(int id);
 extern u32 Card_GetType(int id);
 extern int Ov020_SlotHasEffectValue(int player, int slot, int effectId, int value);
 
 int func_ov020_0223aec8(int player, int area, int index) {
     if (player == data_ov020_0228204c.requestPlayer && area == 0xb) {
-        u16 flags = data_ov020_02282a4c.unk5e;
+        u16 flags = data_ov020_02282a4c.requestValues[1];
         int monstersOnly = flags & 1;
         int trapsOnly = flags & 4;
         int spellsOnly = flags & 8;

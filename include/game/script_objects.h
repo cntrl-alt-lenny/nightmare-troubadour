@@ -159,17 +159,17 @@ typedef struct ScriptBackground {
 
 /* A sprite of one picture, in the script data. */
 typedef struct {
-    const char *unk00;
+    const char *file;
     u8 colourMode, size;            /* size: the number of a shape and size */
     u16 unk06;
-    int pictureOffset, paletteOffset;       /* 0x08: in video memory */
+    u32 pictureOffset, paletteOffset;       /* 0x08: in video memory */
     ScriptVec pos;                  /* 0x10 */
     u32 flags;
 } ScriptSpriteData;                 /* 0x20 bytes */
 
 /* A sprite with cell animations, in the script data. */
 typedef struct {
-    char *unk00, *unk04, *unk08, *unk0c;
+    const char *picture, *palette, *cells, *animations;
     u8 colourMode;                  /* 0x10 */
     u8 animationCount;              /* 0x11: how many of ScriptCellSet.cellAnimations are used */
     u8 unk12[2];
@@ -178,44 +178,38 @@ typedef struct {
     u32 flags;                      /* 1: extended palette, 2: load neither pictures nor palette */
 } ScriptAnimationData;              /* 0x2c bytes */
 
-enum { SCRIPT_SPRITE_CELLS = 24 };
+enum { SCRIPT_SPRITE_CELLS = 32 };
 
 /* The loaded cell animations of a sprite. */
 typedef struct {
     AnimationBank *animations;
     CellBank *cells;
     CellAnimation *cellAnimations[SCRIPT_SPRITE_CELLS];     /* 0x08 */
-    void *loaded[2];                /* 0x68: the files */
+    void *loaded[2];                /* 0x88: the files */
     u16 paused[SCRIPT_SPRITE_CELLS];
     u16 playbackFlags[SCRIPT_SPRITE_CELLS];  /* bit 0 restarts the animation */
-    u32 mask;                       /* 0xd0: bit n: animation n is drawn */
-} ScriptCellSet;                    /* 0xd4 bytes */
+    u32 mask;                       /* 0x110: bit n: animation n is drawn */
+} ScriptCellSet;                    /* 0x114 bytes */
 
 typedef struct ScriptSprite {
     ScriptObjectState state;
     union {
-        struct {                    /* when isStill */
+        struct {
             ScriptSpriteData data;                  /* 0x68 */
-            char unk88[0x8];
-            GraphicsLoadRequest load;    /* 0x90 */
-        } unk68;
+            GraphicsLoadRequest load;               /* 0x88 */
+        } still;
         struct {
             ScriptAnimationData data;               /* 0x68 */
-            const ScriptAnimationData *unk94;
-            ScriptCellSet set;                      /* 0x98 */
-        } unk68_b;
+            ScriptCellSet set;                      /* 0x94 */
+        } animated;
     };
-    ScriptVec pos;                  /* 0x16c: x and y in 16ths of a pixel */
-    ScriptMotion motion;            /* 0x178 */
-    u16 *unk188;
-    short screen;
-    short priority;                 /* 0x18e */
-    short order;                    /* 0x190: in the sprite list */
-    short unk192, unk194, unk196;
-    u16 unk198;
-    u16 active : 1, visible : 1, isStill : 1, : 1;            /* 0x19a */
-    u16 : 1, : 1, : 1;
-} ScriptSprite;                     /* 0x19c bytes */
+    ScriptVec pos;                  /* 0x1a8: x and y in 16ths of a pixel */
+    ScriptMotion motion;            /* 0x1b4 */
+    short screen;                   /* 0x1c4 */
+    short priority;
+    short order;
+    u16 active : 1, visible : 1, isStill : 1, loading : 1;
+} ScriptSprite;                     /* 0x1cc bytes */
 
 enum { SCRIPT_EFFECT_NONE, SCRIPT_EFFECT_BRIGHTNESS, SCRIPT_EFFECT_WINDOW, SCRIPT_EFFECT_BLEND };
 

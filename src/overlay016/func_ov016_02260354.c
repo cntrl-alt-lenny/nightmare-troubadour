@@ -6,7 +6,7 @@ typedef unsigned int u32;
 
 extern int func_ov000_021c3748(void);
 extern int func_ov016_02260300(void);
-extern int func_0201345c(int id);
+extern void func_0201345c(int id);
 extern int func_ov000_021c384c(void);
 extern Main_020192dc *func_020192dc(void);
 extern void func_ov016_0225f7a0(void);

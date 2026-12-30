@@ -1,17 +1,9 @@
 #include "game/ov020_command.h"
+#include "game/ov020_duel_link.h"
 
-typedef struct {
-    u8 pad0[0x300];
-    u32 unk300;
-    u8 pad304[0x38];
-    u8 unk33c;
-} Unk_0227ff30;
-
-extern Unk_0227ff30 data_ov020_0227ff30;
 extern struct Ov020Command data_ov020_02280264;
 extern void Ov020_CopyDuelBytes(void *dst, const void *src, unsigned int size);
 extern void func_ov020_021d2f9c(void);
-extern void Ov020_SendShortLinkMessage(int message, int first, int second, int third);
 
 int func_ov020_021d2ebc(void) {
     switch (data_ov020_0227ff30.unk33c) {

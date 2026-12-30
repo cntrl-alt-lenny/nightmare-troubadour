@@ -1,20 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov020_duel_link.h"
 
-typedef struct {
-    u8 pad0[0x300];
-    u32 unk300_0 : 9;
-    u32 unk300_9 : 1;
-    u32 unk300_10 : 5;
-    u32 unk300_15 : 1;
-    u32 unk300_16 : 1;
-    u32 unk300_17 : 1;
-    u32 unk300_18 : 1;
-    u32 unk300_19 : 1;
-    u32 unk300_20 : 12;
-} Unk_0227ff30;
-
-extern Unk_0227ff30 data_ov020_0227ff30;
 extern int func_ov020_02238b0c(void);
 extern int func_ov020_02238a20(void);
 extern int func_ov020_0221f798(void);

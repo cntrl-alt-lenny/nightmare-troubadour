@@ -24,7 +24,7 @@ extern int func_02006590(void);
 extern void Touch_GetPoint(int *x, int *y);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_020202fc(int index, int value);
-extern int func_ov004_021bd990(Ov004_021bdaa8 *self, int index);
+extern int func_ov004_021bd990(Ov004_021bd310 *self, int index);
 extern int func_ov004_021bc36c(Unk021bc36c *self);
 
 int func_ov004_021bc80c(Unk021bc36c *self) {

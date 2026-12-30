@@ -65,16 +65,14 @@ typedef struct Model {
     char unk00[0x8];
     ModelNode *nodes;
     int *matrixNodes;               /* 0x0c: the node whose matrix has this number */
-    char unk10[0x8];
-    ModelTexture *textures;         /* 0x18 */
+    char *unk10;
+    ModelTexture *textures;         /* 0x14 */
     ModelPalette *palettes;
-    int matrixCount;                /* 0x20 */
+    int matrixCount;                /* 0x1c */
     int textureCount, paletteCount;
-    int unk2c;
-    /* 0x30: above 0, the first nine values of the position matrices (not the translation) are
-     * shifted left by this */
-    int scaleShift;
-} Model;                            /* 0x34 bytes */
+    int unk28;
+    int scaleShift;                 /* 0x2c: shift the basis of each position matrix */
+} Model;                            /* 0x30 bytes */
 
 /* Where the nine curves of a node are: the step is how far a frame goes, and period and start
  * count values. */
@@ -146,73 +144,53 @@ typedef struct {
 } PaletteOverride;                  /* 0x10 bytes */
 #define OVERRIDE_COUNT 8
 
+typedef struct {
+    u32 address;
+    int index;
+} PendingMove;
+
+/* The allocator clears 0xd68 bytes. The model is copied into its first 0x30 bytes.
+ * The upload queue increments and decrements bits 24 to 29 of the word at 0x68. */
 typedef struct Object3d Object3d;
 struct Object3d {
-    Model unk00;
-    int x, y, z;                    /* 0x34 */
-    u16 rotationX, rotationY, rotationZ;    /* 0x40 */
-    short unk46;
-    int scaleX, scaleY, scaleZ;     /* 0x48 */
+    Model model;
+    int x, y, z;                    /* 0x30 */
+    u16 rotationX, rotationY, rotationZ;
+    short unk42;
+    int scaleX, scaleY;             /* 0x44 */
+    char unk4c[0x10];
     void (*draw)(Object3d *object, int node);
-    int (*unk58)(Object3d *object);
-    Object3d *unk5c;
-    u32 used : 1;                   /* 0x60 */
-    u32 uploading : 1;              /* not drawn before its textures are in video memory */
-    u32 ready : 1;                  /* cleared when the object is given up */
-    u32 : 1;
-    u32 : 1;
-    u32 : 1;
-    u32 scaleAlpha : 1;             /* for the materials in alphaScaleMask */
-    u32 : 1;
-    u32 : 1, : 1;
-    u32 : 1;
-    u32 : 1;
-    u32 rotateXFirst : 1;           /* the order X, Y, Z instead of Z, Y, X */
-    u32 ownDiffuse : 1, : 1, : 1, : 1;
-    u32 lightMask : 4;              /* bit 17 */
-    u32 : 4;
-    u32 uploadCount : 5;            /* bit 25: entries in the upload queue */
-    u32 : 2;
-    u16 ownColours[4];              /* 0x64: diffuse, ambient, specular, emission */
-    char unk6c[0x8];
-    u32 alphaScaleMask;
-    u32 zeroAlphaMask;              /* 0x78: materials whose alpha starts at 0 */
-    struct {
-        u32 alpha : 5;          /* 0x7c: for scaleAlpha, 31 changes nothing */
-        u32 : 6, : 5;
-        u32 : 5;
-        u32 view : 4;           /* bit 21: the view it is drawn in */
-        u32 billboard : 1;
-        u32 textureMovePending : 1, paletteMovePending : 1;
-        u32 paletteAdjusted : 1;
-        u32 : 1;
-        u32 : 1;
-        u32 : 1;
-    };
-    NodeAnimation *nodeAnimation;   /* 0x80 */
-    s32 nodeAnimationOn : 1;        /* 0x84 */
-    s32 : 1, : 1;
-    s32 : 1, : 1;
-    s32 : 1;
-    s32 nodeFrame : 16, : 10;
-    MatrixTracks *matrixTracks;     /* 0x88 */
-    void *matrixStates;             /* 0x8c bytes for each track */
-    ColourTracks *colourTracks;     /* 0x90 */
-    void *colourStates;             /* 0x94 bytes for each track */
-    TextureTracks *textureTracks;   /* 0x98 */
-    int unk9c;
-    void *textureStates;            /* 0xa0: 8 bytes for each track */
-    char unka4[0x18];
-    TextureOverride textureOverrides[OVERRIDE_COUNT];       /* 0xbc */
-    char unk1dc[0x88];
-    u32 newPaletteAddress;          /* 0x264: with paletteMovePending */
-    int movedPalette;
-    char unk26c[0x8];
-    u16 *paletteBackup;
+    int (*free)(Object3d *object);
+    Object3d *freeArgument;
+    u32 used : 1, uploading : 1, ready : 1;      /* 0x68 */
+    u32 : 3, unk68_6 : 1, : 3;
+    u32 rotateXFirst : 1, : 4;
+    u32 lightMask : 4;
+    u32 removalFrames : 5;
+    u32 uploadCount : 6, : 2;
+    char unk6c[8];
+    u32 alphaScaleMask, zeroAlphaMask;
+    int unk7c;
+    u32 : 21, view : 4;
+    u32 textureMovePending : 1, paletteMovePending : 1, paletteAdjusted : 1, : 4;
+    NodeAnimation *nodeAnimation;   /* 0x84 */
+    s32 nodeAnimationOn : 1, : 5, nodeFrame : 16, : 10;
+    MatrixTracks *matrixTracks;     /* 0x8c */
+    char matrixStates[32][0x18];
+    ColourTracks *colourTracks;     /* 0x390 */
+    char colourStates[32][0x38];
+    TextureTracks *textureTracks;   /* 0xa94 */
+    int textureTracksOn;
+    char textureStates[32][8];
+    int unkb9c, unkba0, unkba4, unkba8;
+    TextureOverride textureOverrides[OVERRIDE_COUNT];  /* 0xbac */
+    PaletteOverride paletteOverrides[OVERRIDE_COUNT];  /* 0xccc */
+    PendingMove textureMove, paletteMove;              /* 0xd4c */
+    void *paletteBackup;
     int adjustedPalette;
-    Object3d *parent;               /* 0x27c: lends its textures and palettes; hides this one too */
-    Matrix44 **unk280;
-};                                  /* 0x284 bytes */
+    Object3d *parent;
+};
+extern Object3d data_02117d28[0x80];
 
 /* Views. */
 enum { VIEW_CAMERA, VIEW_FLAT, VIEW_COUNT };
@@ -279,6 +257,14 @@ typedef struct {
     u16 unk3146;
 } TextureVram;                      /* 0x3148 bytes */
 extern TextureVram gTextureVram;
+
+/* Labels inside gTextureVram. The latter starts 0x40 bytes before the queue indices. */
+extern VramUpload data_02184a68[256];
+typedef struct {
+    char pad0[0x40];
+    u16 firstUpload, nextUpload, uploadCount;
+} UploadQueue;
+extern UploadQueue data_02186228;
 
 extern Object3dView *Object3d_GetView(int index);
 extern int Object3d_SetOrthographicView(Object3dView *view);

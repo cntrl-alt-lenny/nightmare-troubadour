@@ -1,43 +1,16 @@
 #include "game/main_shared.h"
-
-typedef struct CellAnimation CellAnimation;
-
-typedef struct {
-    char pad0[8];
-    CellAnimation *cellAnimations[32];
-    void *loaded[2];
-    u16 paused[32];
-    u16 playbackFlags[32];
-    int mask;
-} ScriptCellSet;
-
-typedef struct {
-    short slot;
-    u8 unk2;
-    u8 flags;
-} ScriptMotion;
-
-typedef struct {
-    char pad0[0x94];
-    ScriptCellSet set;
-    char pad1a8[0x18];
-    ScriptMotion motion;
-    char pad1c4[6];
-    u16 active : 1;
-    u16 unk1ca_1 : 15;
-} ScriptSprite;
+#include "game/script_objects.h"
 
 extern void func_02007320(void *p);
 extern void NNS_FndFreeToExpHeap(void *heap, void *block);
 extern void func_02006d70(void *arg0);
-extern int Script_FreeMotionSlot(int slot);
 
 int func_02024f4c(ScriptSprite *sprite) {
-    ScriptCellSet *set = &sprite->set;
+    ScriptCellSet *set = &sprite->animated.set;
     u8 *motionFlags;
     int i;
 
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < SCRIPT_SPRITE_CELLS; i++) {
         if (set->cellAnimations[i] != 0) {
             CellAnimation *cell = set->cellAnimations[i];
 

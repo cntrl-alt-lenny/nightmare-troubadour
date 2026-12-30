@@ -1,7 +1,7 @@
 #include "game/ov020_command.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_shared.h"
 
-extern Ov020_02282a4c data_ov020_02282a4c;
 extern u16 data_ov020_02282ab8[];
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern int Ov020_IsScreenCommandBusy(int kind);
@@ -17,8 +17,8 @@ void Ov020_CommandRecordFusionMaterial(void) {
 
         Ov020_StartScreenCommand(0x2d, player, slot, index);
         cardId = Ov020_GetRawCardIdAt(player, slot, index);
-        data_ov020_02282a4c.unk6c++;
-        data_ov020_02282ab8[data_ov020_02282a4c.unk6c] = cardId;
+        data_ov020_02282a4c.replyValues[0]++;
+        data_ov020_02282ab8[data_ov020_02282a4c.replyValues[0]] = cardId;
         gOv020_CommandQueue.step++;
     }
     if (Ov020_IsScreenCommandBusy(0x2d) == 0) {

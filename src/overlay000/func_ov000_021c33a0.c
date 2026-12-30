@@ -1,22 +1,5 @@
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "game/ov000_shared.h"
 
-typedef struct {
-    char pad0[0x18];
-    u32 unk18_0 : 11;
-    int brightFrom : 8;
-    int brightTo : 8;
-    u32 unk18_27 : 5;
-    signed char blendFrom;
-    signed char blendTo;
-    u8 fadeStep;
-    u8 fadeLeft;
-    u32 fadeKind : 1;
-    u32 fadeScreens : 2;
-    u32 unk20_3 : 29;
-} Script;
-
-extern Script data_ov000_0225d1d4;
 extern const short gSinCosTable[];
 
 extern void Ov000_SetBrightness(int screen, int brightness);
@@ -27,7 +10,7 @@ extern void Ov000_SetBlendWeights(int screen, int first, int second);
     ((from) + (((to) - (from)) * gSinCosTable[((((255 - (left)) << 14) / 255) >> 4) * 2] >> 12))
 
 int func_ov000_021c33a0(void) {
-    Script *script = &data_ov000_0225d1d4;
+    Ov000State *script = &data_ov000_0225d1d4;
     int left;
     int value;
 

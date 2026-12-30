@@ -1,7 +1,6 @@
 #include "game/memory_clear.h"
+#include "game/save.h"
 
-typedef unsigned short u16;
-typedef unsigned int u32;
 typedef struct TextState TextState;
 typedef struct CellAnimation CellAnimation;
 
@@ -39,14 +38,8 @@ typedef struct {
     Unk_021c7a10 unk2b40;
 } UnkOv022_02267e44;
 
-typedef struct {
-    char pad0[4];
-    u32 language : 3;
-} Struct_02096fa8;
-
 extern UnkOv022_02267e44 data_ov022_02267e44;
 extern TextState data_02093df0;
-extern Struct_02096fa8 gSave;
 
 extern int func_ov022_02264c3c(void);
 extern void Text_InitArea(TextState *text, int width, int height);

@@ -19,7 +19,6 @@ typedef struct {
     int unk69e8_13 : 19;
 } Ov011_0227269cView;
 
-extern Ov011_0226d06c data_ov011_0226d06c;
 extern const PathList data_ov011_0226bd88;
 
 extern void *func_02006d98(const char *path, int mode);

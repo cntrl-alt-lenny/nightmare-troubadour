@@ -1,30 +1,11 @@
-#include <nitro/g2.h>
 #include "game/memory_clear.h"
+#include "game/ov022_shared.h"
+#include <nitro/g2.h>
 
-typedef unsigned short u16;
-typedef struct TextState TextState;
-
-typedef struct {
-    char pad0[0x48];
-    int unk48;
-    char pad4c[0xc];
-    int unk58;
-    int unk5c;
-    int unk60;
-    char pad64[4];
-    int unk68;
-} UnkOv022_02267e44;
-
-extern UnkOv022_02267e44 data_ov022_02267e44;
 extern TextState data_02093df0;
 
-extern char *GameText_Get(int id);
-extern void Text_InitArea(TextState *text, int width, int height);
-extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
-extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
-
 void func_ov022_02261834(int text) {
-    UnkOv022_02267e44 *scene = &data_ov022_02267e44;
+    Ov022_02267e44 *scene = &data_ov022_02267e44;
     char *tiles;
     u16 *map;
 

@@ -1,65 +1,14 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/script_objects.h"
 
-typedef struct ScriptObjectState {
-    u32 *pc;
-    int timer;
-    char pad8[0x60];
-} ScriptObjectState;
-
-typedef struct ScriptVec {
-    int x;
-    int y;
-    int z;
-} ScriptVec;
-
-typedef struct ScriptMotion {
-    ScriptVec from;
-    short slot;
-    char kind;
-    u8 active : 1;
-} ScriptMotion;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int x;
-    int y;
-    int unk10[4];
-} ScriptSpriteDef;
-
-typedef struct {
-    int unk0[5];
-    int x;
-    int y;
-    int unk1c[4];
-} ScriptCellDef;
-
-typedef struct {
-    ScriptObjectState state;
-    int unk68;
-    char pad6c[0x13c];
-    ScriptVec position;
-    ScriptMotion motion;
-    u16 unk1c4;
-    u16 unk1c6;
-    u16 unk1c8;
-    u16 unk1ca_0 : 1;
-    u16 unk1ca_1 : 1;
-    u16 unk1ca_2 : 1;
-} ScriptSprite;
-
-extern int ScriptObject_ReadOperand(ScriptObjectState *object, int mode, int operand);
-extern int func_0202542c(void *sprite, void *def);
-extern int func_0202502c(void *sprite, void *def);
+extern int func_0202542c(ScriptSprite *sprite, ScriptSpriteData *def);
+extern int func_0202502c(ScriptSprite *sprite, ScriptAnimationData *def);
 extern int func_020253c8(ScriptSprite *sprite);
 extern int func_02024f4c(ScriptSprite *sprite);
 extern int func_0201fbf8(ScriptObjectState *object, ScriptMotion *motion, ScriptVec *value);
 extern int func_02024cbc(ScriptSprite *sprite, int paused, int playbackFlags, int index, int frame);
 extern int func_02024c6c(ScriptSprite *sprite, int index, int on);
 extern int func_020202a8(int index);
-extern int func_02025240(void *sprite);
+extern int func_02025240(ScriptSprite *sprite);
 extern int func_02020324(ScriptObjectState *object);
 extern int func_02024e74(ScriptSprite *sprite);
 extern int func_0201fa80(ScriptObjectState *object, ScriptMotion *motion, ScriptVec *value);
@@ -83,16 +32,16 @@ int func_0202566c(ScriptSprite *sprite) {
         case 0x80: {
             int index = OPERAND(*sprite->state.pc);
 
-            func_0202542c(sprite, &((ScriptSpriteDef *)sprite->state.pc[1])[index]);
+            func_0202542c(sprite, &((ScriptSpriteData *)sprite->state.pc[1])[index]);
             sprite->state.pc += 2;
             break;
         }
         case 0x81: {
             int index = OPERAND(*sprite->state.pc);
-            ScriptSpriteDef def = ((ScriptSpriteDef *)sprite->state.pc[1])[index];
+            ScriptSpriteData def = ((ScriptSpriteData *)sprite->state.pc[1])[index];
 
-            def.x += sprite->state.pc[2];
-            def.y += sprite->state.pc[3];
+            def.pictureOffset += sprite->state.pc[2];
+            def.paletteOffset += sprite->state.pc[3];
             func_0202542c(sprite, &def);
             sprite->state.pc += 4;
             break;
@@ -100,22 +49,22 @@ int func_0202566c(ScriptSprite *sprite) {
         case 0x82: {
             int index = OPERAND(*sprite->state.pc);
 
-            func_0202502c(sprite, &((ScriptCellDef *)sprite->state.pc[1])[index]);
+            func_0202502c(sprite, &((ScriptAnimationData *)sprite->state.pc[1])[index]);
             sprite->state.pc += 2;
             break;
         }
         case 0x83: {
             int index = OPERAND(*sprite->state.pc);
-            ScriptCellDef def = ((ScriptCellDef *)sprite->state.pc[1])[index];
+            ScriptAnimationData def = ((ScriptAnimationData *)sprite->state.pc[1])[index];
 
-            def.x += sprite->state.pc[2];
-            def.y += sprite->state.pc[3];
+            def.pictureOffset += sprite->state.pc[2];
+            def.paletteOffset += sprite->state.pc[3];
             func_0202502c(sprite, &def);
             sprite->state.pc += 4;
             break;
         }
         case 0x84:
-            if (sprite->unk1ca_2) {
+            if (sprite->isStill) {
                 func_020253c8(sprite);
             } else {
                 func_02024f4c(sprite);
@@ -123,15 +72,15 @@ int func_0202566c(ScriptSprite *sprite) {
             sprite->state.pc++;
             break;
         case 0x85:
-            sprite->unk1c4 = OPERAND(*sprite->state.pc);
+            sprite->screen = OPERAND(*sprite->state.pc);
             sprite->state.pc++;
             break;
         case 0x86:
-            sprite->unk1ca_1 = OPERAND(*sprite->state.pc);
+            sprite->visible = OPERAND(*sprite->state.pc);
             sprite->state.pc++;
             break;
         case 0x87: {
-            ScriptVec *position = &sprite->position;
+            ScriptVec *position = &sprite->pos;
             ScriptMotion *motion = &sprite->motion;
 
             position->x = (short)OPERAND(sprite->state.pc[1]) << 4;
@@ -141,7 +90,7 @@ int func_0202566c(ScriptSprite *sprite) {
             break;
         }
         case 0x88:
-            if (func_0201fbf8(&sprite->state, &sprite->motion, &sprite->position)) {
+            if (func_0201fbf8(&sprite->state, &sprite->motion, &sprite->pos)) {
                 stop = 1;
             }
             break;
@@ -149,8 +98,8 @@ int func_0202566c(ScriptSprite *sprite) {
             int first = OPERAND(sprite->state.pc[1]);
             int second = OPERAND(sprite->state.pc[1] >> 16);
 
-            sprite->unk1c6 = first;
-            sprite->unk1c8 = second;
+            sprite->priority = first;
+            sprite->order = second;
             sprite->state.pc += 2;
             break;
         }
@@ -174,18 +123,18 @@ int func_0202566c(ScriptSprite *sprite) {
         case 0x4e:
             switch ((*sprite->state.pc >> 16) & 0xf) {
             case 0:
-                sprite->unk68 = sprite->state.pc[1];
+                sprite->still.data.file = (const char *)sprite->state.pc[1];
                 sprite->state.pc += 2;
                 break;
             case 1: {
                 int index = OPERAND4(*sprite->state.pc);
 
-                sprite->unk68 = ((int *)sprite->state.pc[1])[index];
+                sprite->still.data.file = ((const char **)sprite->state.pc[1])[index];
                 sprite->state.pc += 2;
                 break;
             }
             case 2:
-                sprite->unk68 = func_020202a8(OPERAND4(*sprite->state.pc));
+                sprite->still.data.file = (const char *)func_020202a8(OPERAND4(*sprite->state.pc));
                 sprite->state.pc++;
                 break;
             }
@@ -196,11 +145,11 @@ int func_0202566c(ScriptSprite *sprite) {
             sprite->state.timer = 0;
         }
     }
-    if (sprite->unk1ca_0 && !sprite->unk1ca_2) {
+    if (sprite->active && !sprite->isStill) {
         func_02024e74(sprite);
     }
-    if (sprite->unk1ca_0 && sprite->motion.active) {
-        func_0201fa80(&sprite->state, &sprite->motion, &sprite->position);
+    if (sprite->active && sprite->motion.active) {
+        func_0201fa80(&sprite->state, &sprite->motion, &sprite->pos);
     }
     sprite->state.timer++;
     return 1;

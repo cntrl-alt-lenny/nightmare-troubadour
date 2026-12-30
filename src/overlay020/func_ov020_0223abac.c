@@ -1,17 +1,10 @@
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_player_types.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
 typedef int (*TargetFilter)(int player, int area, int index);
-
-typedef struct {
-    u8 pad0[0x6e];
-    u16 unk6e;
-    u16 unk70;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 
 extern int func_ov020_0223aec8(int player, int area, int index);
 extern int Ov020_ShowHandCardPrompt(int text);
@@ -54,7 +47,7 @@ int func_ov020_0223abac(int player, int count, int flags) {
     }
     switch (data_ov020_0228204c.requestState) {
     case 0:
-        data_ov020_02282a4c.unk6e = count;
+        data_ov020_02282a4c.replyValues[1] = count;
         data_ov020_0228204c.requestState++;
         if (gOv020_PlayerTypes[player] != 1) {
             if (send) {
@@ -69,7 +62,7 @@ int func_ov020_0223abac(int player, int count, int flags) {
         }
         return 0;
     case 1:
-        if (data_ov020_02282a4c.unk6e == 0) {
+        if (data_ov020_02282a4c.replyValues[1] == 0) {
             return 1;
         }
         if (gOv020_PlayerTypes[player] == 1) {
@@ -86,7 +79,7 @@ int func_ov020_0223abac(int player, int count, int flags) {
         return 0;
     case 2:
         if (Ov020_IsTargetPicked()) {
-            data_ov020_02282a4c.unk70 = data_ov020_0228204c.selectedIndex;
+            data_ov020_02282a4c.replyValues[2] = data_ov020_0228204c.selectedIndex;
             data_ov020_0228204c.requestState++;
             return 0;
         }
@@ -94,7 +87,7 @@ int func_ov020_0223abac(int player, int count, int flags) {
         return 0;
     case 3:
         if (send) {
-            int selected = data_ov020_02282a4c.unk70;
+            int selected = data_ov020_02282a4c.replyValues[2];
             if (asCost) {
                 func_ov020_021d4cfc(player, selected);
             } else {
@@ -102,14 +95,14 @@ int func_ov020_0223abac(int player, int count, int flags) {
                         opposingEffect != 0);
             }
         } else {
-            int selected = data_ov020_02282a4c.unk70;
+            int selected = data_ov020_02282a4c.replyValues[2];
             if (asCost) {
                 func_ov020_021d520c(player, selected);
             } else {
                 Ov020_DiscardHandCard(player, selected, opposingEffect);
             }
         }
-        data_ov020_02282a4c.unk6e--;
+        data_ov020_02282a4c.replyValues[1]--;
         data_ov020_0228204c.requestState -= 2;
         return 0;
     }

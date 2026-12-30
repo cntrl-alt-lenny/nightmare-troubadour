@@ -4,7 +4,7 @@ int CardText_Update(void) {
     if (gCardText.visible == 0) {
         return 0;
     }
-    gCardText.description.rest++;
+    gCardText.unk58++;
     if (gCardText.icon != 0) {
         gCardText.scroll++;
         if (gCardText.scroll >= gCardText.nameWidth + 0x60) {

@@ -1,46 +1,9 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Ov020CardWord;
-
-typedef struct {
-    Ov020CardWord card;
-    u32 pad4[2];
-    int unkC;
-    u32 pad10;
-    u32 unk14;
-} Unk_021ca8b8;
-
-typedef struct {
-    u8 pad0[0x9b0];
-    int unk9B0;
-    u8 pad9B4[4];
-    int unk9B8;
-} Unk_0228204c;
-
-typedef union {
-    u32 raw;
-    struct {
-        u32 copy : 8;
-        u32 player : 1;
-        u32 bit9 : 1;
-        u32 sourcePlayer : 1;
-        u32 destination : 4;
-        u32 unk0_15 : 17;
-    } bits;
-} Ov020PileDeparture;
+#include "game/ov020_effect.h"
+#include "game/ov020_player.h"
+#include "game/ov020_turn_view.h"
 
 #define COPY_AT(card) ((card)->player + ((card)->index << 1))
 #define PLAYER_BIT(player) (((player) << 31) & 0x80000000)
-
-extern Unk_0228204c data_ov020_0228204c;
 
 extern int Ov020_CountActiveCards(int id);
 extern int Card_IsToken(int id);
@@ -49,7 +12,6 @@ extern void func_ov020_0222a378(int side, int count);
 extern int Card_IsMonster(int id);
 extern int Card_IsArchfiend(int id);
 extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
-extern Unk_021ca8b8 *Ov020_GetSlot(int player, int slot);
 extern int func_ov020_021e04ec(u32 packed, int copy, int value);
 extern int Card_IsFusion(int id);
 extern int Ov020_IsCardProhibited(int cardId, int copy);
@@ -75,22 +37,22 @@ void Ov020_QueueDestroyCardOutsideField(int player, int area, int unused,
         Ov020PileDeparture event = {0};
 
         pending = 0;
-        event.bits.copy = COPY_AT(card);
-        event.bits.player = player;
-        event.bits.bit9 = 1;
-        event.bits.sourcePlayer = player ^ opposing;
+        event.copy = COPY_AT(card);
+        event.player = player;
+        event.bit9 = 1;
+        event.sourcePlayer = player ^ opposing;
         flags = 2;
         if (skipGrave) {
             destination = 0xf;
         } else {
             destination = 0xe;
         }
-        event.bits.destination = destination;
+        event.destination = destination;
         if (opposing) {
             flags |= 1;
         }
         Ov020_QueueCommand((u16)((player ? 0x8000 : 0) | 0x30),
-                (u16)((u8)area | (event.bits.copy << 8)), (u16)skipGrave, (u16)flags);
+                (u16)((u8)area | (event.copy << 8)), (u16)skipGrave, (u16)flags);
         if (nonTokenToGrave) {
             func_ov020_0222a378(card->player, 1);
         }
@@ -169,8 +131,8 @@ void Ov020_QueueDestroyCardOutsideField(int player, int area, int unused,
             if (player == card->player && nonTokenToGrave && opposing) {
                 int turns;
 
-                if (card->player == data_ov020_0228204c.unk9B0) {
-                    turns = (data_ov020_0228204c.unk9B8 != 0) << 1;
+                if (card->player == data_ov020_0228204c.turnPlayer) {
+                    turns = (data_ov020_0228204c.phase != 0) << 1;
                 } else {
                     turns = 1;
                 }
@@ -182,8 +144,8 @@ void Ov020_QueueDestroyCardOutsideField(int player, int area, int unused,
             if (nonTokenToGrave) {
                 int turns;
 
-                if (card->player == data_ov020_0228204c.unk9B0) {
-                    turns = (data_ov020_0228204c.unk9B8 != 0) << 1;
+                if (card->player == data_ov020_0228204c.turnPlayer) {
+                    turns = (data_ov020_0228204c.phase != 0) << 1;
                 } else {
                     turns = 1;
                 }

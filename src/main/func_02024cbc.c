@@ -1,36 +1,12 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-typedef struct CellAnimation CellAnimation;
-
-typedef struct {
-    char pad0[0x11];
-    u8 animationCount;
-    char pad12[0x1a];
-} ScriptCellData;
-
-typedef struct {
-    char pad0[8];
-    CellAnimation *cellAnimations[32];
-    char pad88[8];
-    u16 paused[32];
-    u16 playbackFlags[32];
-    int mask;
-} ScriptCellSet;
-
-typedef struct {
-    char pad0[0x68];
-    ScriptCellData data;
-    ScriptCellSet set;
-} ScriptSprite;
+#include "game/script_objects.h"
 
 extern void CellAnimation_SetFrame(CellAnimation *sprite, u16 frame);
 extern void CellAnimation_SetActive(CellAnimation *sprite, int active);
 
 int func_02024cbc(ScriptSprite *sprite, int paused, int playbackFlags, int index, int frame) {
     CellAnimation *cell;
-    ScriptCellData *data = &sprite->data;
-    ScriptCellSet *set = &sprite->set;
+    ScriptAnimationData *data = &sprite->animated.data;
+    ScriptCellSet *set = &sprite->animated.set;
     int i;
 
     if (index < 0) {

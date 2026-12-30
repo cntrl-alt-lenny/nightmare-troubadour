@@ -1,7 +1,6 @@
+#include "game/card_data.h"
+#include "game/main_shared.h"
 #include <nnsys/fnd_heap.h>
-
-typedef unsigned short u16;
-typedef unsigned int u32;
 
 typedef struct {
     char pad0[0x20];
@@ -11,21 +10,8 @@ typedef struct {
     char pad2c[0x18];
 } File;
 
-typedef struct {
-    char pad0[0x2c];
-    int *unk2c;
-} CardData;
-
-typedef struct {
-    char pad0[0x2c];
-    void *unk2c;
-} HeapInfo;
-
-extern CardData *gCardData;
-extern HeapInfo data_02096f64;
 extern const char data_02069b20[];
 
-extern u16 Card_GetIndex(int id);
 extern void FS_InitFile(void *file);
 extern int FS_OpenFile(void *file, const char *name);
 extern void func_02007564(void *block, int group);

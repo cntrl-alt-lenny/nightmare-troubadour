@@ -1,22 +1,12 @@
 #include "game/memory_clear.h"
+#include "game/ov006_shared.h"
 
-typedef struct {
-    char pad0[4];
-    int unk4;
-    char pad8[4];
-    int unkC;
-    char pad10[0x40];
-    int unk50;
-} UnkStruct;
-
-extern char data_ov006_021c0370[];
-
-extern int func_ov006_021bd00c(UnkStruct *self);
-extern int func_ov006_021bcc84(UnkStruct *self);
+extern int func_ov006_021bd00c(Ov006_021bb7dc *self);
+extern int func_ov006_021bcc84(Ov006_021bb7dc *self);
 extern void *func_0202d7fc(int a, int b, int c, int d);
 
-int func_ov006_021be710(UnkStruct *self) {
-    MI_CpuClear32(data_ov006_021c0370, 0x78);
+int func_ov006_021be710(Ov006_021bb7dc *self) {
+    MI_CpuClear32(&data_ov006_021c0370, sizeof(data_ov006_021c0370));
     self->unk4 = 0;
     self->unkC = 0;
     self->unk50 = 0;

@@ -1,7 +1,5 @@
 #include "game/memory_clear.h"
-
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/save.h"
 
 typedef struct CellAnimation CellAnimation;
 typedef struct TextState TextState;
@@ -55,15 +53,9 @@ typedef struct {
     Unk_0225fb84 unk2b40;
 } UnkOv022_02267e44;
 
-typedef struct {
-    int unk0;
-    u32 unk4 : 3;
-} Struct_02096fa8;
-
 extern UnkOv022_02267e44 data_ov022_02267e44;
 extern ListRow data_ov022_02267ee0[];
 extern TextState data_02093df0;
-extern Struct_02096fa8 gSave;
 
 extern int memcmp(const void *left, const void *right, unsigned int count);
 extern void *Vram_GetSubBg1TileBase(void);
@@ -113,7 +105,7 @@ void func_ov022_02260474(int index) {
                 Text_WriteMap(&data_02093df0, map, slot * 0x36 + 0x101, 0);
             }
         }
-        Text_SetWidthModeForLanguage(gSave.unk4);
+        Text_SetWidthModeForLanguage(gSave.language);
         frame = row->unk0 - 1;
         if (row->unk0 == 5) {
             frame = 0;

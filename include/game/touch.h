@@ -8,9 +8,8 @@ typedef struct {
     int x, y, previousX, previousY;
     int startX, startY, releaseX, releaseY;
     u32 history;
-    int unk24;
     u32 held : 1, pressed : 1, released : 1, pending : 1, : 28;
-} TouchState;                       /* 0x2c bytes */
+} TouchState;                       /* 0x28 bytes */
 extern TouchState gTouchState;
 
 extern void Touch_GetStartPoint(int *x, int *y);

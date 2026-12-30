@@ -1,12 +1,7 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_player.h"
+#include "game/ov020_request_values.h"
 
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 extern void Ov020_RequestDieRoll(int player, int effectId);
 extern int Ov020_TryAddSlotEffect(Ov020Effect *effect, int player, int slot, u16 keyOrSource,
         u16 kindAndParameter, u16 value);
@@ -35,7 +30,7 @@ int Ov020_ResolveRollForMonsterStatChange(Ov020Effect *effect) {
             if (Ov020_GetSlot(player, slot)->faceUp != 0
                     && Ov020_GetSlot(player, slot)->card.id != 0) {
                 Ov020_TryAddSlotEffect(effect, player, slot, effect->id, 2,
-                        data_ov020_02282a4c.unk6c);
+                        data_ov020_02282a4c.replyValues[0]);
             }
         }
         return 0;

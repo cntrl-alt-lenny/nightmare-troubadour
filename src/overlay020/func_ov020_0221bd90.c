@@ -1,11 +1,6 @@
 #include "game/ov020_chain_state.h"
+#include "game/ov020_request_values.h"
 
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 extern void Ov020_RequestMonsterType(int player, int effectId);
 extern void Ov020_QueueSetSlotCounter(int player, int slot, int value);
 extern void Ov020_RequestCardPromptWithValue(int player, int effectId, int value);
@@ -18,12 +13,12 @@ int func_ov020_0221bd90(Ov020Effect *effect) {
         gOv020_Chain.choiceState++;
         return 0;
     case 1:
-        Ov020_QueueSetSlotCounter(effect->player, effect->slot, data_ov020_02282a4c.unk6c + 1);
-        Ov020_AppendEffectChoice(effect, data_ov020_02282a4c.unk6c + 1);
+        Ov020_QueueSetSlotCounter(effect->player, effect->slot, data_ov020_02282a4c.replyValues[0] + 1);
+        Ov020_AppendEffectChoice(effect, data_ov020_02282a4c.replyValues[0] + 1);
         gOv020_Chain.choiceState++;
         return 0;
     case 2:
-        Ov020_RequestCardPromptWithValue(1 - effect->player, 0x1357, data_ov020_02282a4c.unk6c + 1);
+        Ov020_RequestCardPromptWithValue(1 - effect->player, 0x1357, data_ov020_02282a4c.replyValues[0] + 1);
         gOv020_Chain.choiceState++;
         return 0;
     default:

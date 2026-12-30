@@ -1,19 +1,6 @@
 #include "game/ov020_player.h"
+#include "game/ov020_shared.h"
 
-typedef struct {
-    u8 pad0[0x24];
-    int unk24[5];
-    u8 pad38[4];
-    int unk3C;
-    int unk40;
-    u8 pad44[0xc];
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5C;
-} Ov020AiState;
-
-extern Ov020AiState data_ov020_0227f858;
 extern int data_ov020_0227f890[10];
 
 extern int func_ov020_021c2248(int player, int slot, int mode);
@@ -38,7 +25,7 @@ int func_ov020_022493c4(int player, int mandatory) {
     int slot;
 
     data_ov020_0227f858.unk40 = 0;
-    data_ov020_0227f858.unk3C = 0;
+    data_ov020_0227f858.unk3c = 0;
     data_ov020_0227f858.unk58 = 0;
     data_ov020_0227f858.unk5C = 0;
     data_ov020_0227f858.unk50 = 0;

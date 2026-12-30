@@ -1,14 +1,5 @@
 #include "game/memory_clear.h"
-
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    char pad0[8];
-    int unk8;
-    int unkc;
-    char pad10[0x18];
-} TextState;
+#include "game/text.h"
 
 #define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
 #define REG_DB_BG3CNT (*(volatile u16 *)0x0400100e)
@@ -17,10 +8,6 @@ typedef struct {
 extern u16 *G2S_GetBG3ScrPtr(void);
 extern void *G2S_GetBG3CharPtr(void);
 extern void GXS_LoadBGPltt(const void *src, unsigned int offset, unsigned int size);
-extern void Text_InitArea(TextState *text, int width, int height);
-extern char *GameText_Get(int id);
-extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
-extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 extern u16 data_02060934[];
 extern TextState data_02093df0;
 

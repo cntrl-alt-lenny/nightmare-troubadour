@@ -1,12 +1,6 @@
 #include "game/memory_clear.h"
 #include "game/ov020_dialog.h"
-
-typedef struct TextState {
-    int unk0;
-    int unk4;
-    int x;
-    int y;
-} TextState;
+#include "game/text.h"
 
 typedef struct {
     int unk0;
@@ -38,10 +32,8 @@ extern const char data_ov020_0227eaf8[];
 extern void *G2S_GetBG2CharPtr(void);
 extern void *G2S_GetBG2ScrPtr(void);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern void Text_InitArea(TextState *text, int width, int height);
 extern void func_02001320(TextState *text, const char *string, char *tiles, int x, int y, int size);
 extern void func_02001364(TextState *text, const char *string, char *tiles, int x, int y, int size);
-extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 extern char *Card_GetTypeName(int type);
 extern char *Card_GetAttributeName(int attribute);
 extern char *Card_GetName(int id);

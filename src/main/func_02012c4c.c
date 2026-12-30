@@ -1,16 +1,10 @@
-typedef unsigned char u8;
-
-typedef struct {
-    char pad0[0x4b8];
-    int unk4b8;
-} Struct_02096fa8;
+#include "game/save.h"
 
 typedef struct {
     char pad0[4];
     u8 unk4[12];
 } UnkStruct_02060d1c;
 
-extern Struct_02096fa8 gSave;
 extern UnkStruct_02060d1c data_02060d1c[];
 extern char *data_02068d4c[];
 

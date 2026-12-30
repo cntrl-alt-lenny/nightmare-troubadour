@@ -15,10 +15,6 @@ typedef struct {
 } Archive;
 
 typedef struct {
-    int x, y, z;
-} Vec3;
-
-typedef struct {
     char pad0[0x68];
     u32 unk68_0 : 6;
     u32 unk68_6 : 1;

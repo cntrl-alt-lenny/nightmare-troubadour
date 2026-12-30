@@ -1,17 +1,5 @@
 #include "game/memory_clear.h"
-
-typedef struct Model {
-    unsigned char pad0[0x30];
-} Model;
-
-typedef struct Object3d {
-    Model model;
-    unsigned char pad30[0x38];
-    unsigned int used : 1;
-    unsigned char pad6c[0xcfc];
-} Object3d;
-
-extern Object3d data_02117d28[0x80];
+#include "game/object3d.h"
 
 Object3d *func_0200ae48(void) {
     int i;

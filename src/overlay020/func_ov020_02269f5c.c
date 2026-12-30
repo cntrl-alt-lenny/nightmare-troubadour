@@ -8,22 +8,6 @@ typedef struct {
     u16 tile;
 } Sprite;
 
-typedef struct {
-    u16 active;
-    u16 unk2_0 : 1;
-    u16 area : 5;
-    u16 unk2_6 : 10;
-    char pad4[0x14];
-    int unk18[5];
-    int actions[5];
-    int unk40[5];
-    int unk54[5];
-    int unk68;
-    int unk6c;
-    int unk70;
-    u16 unk74[16];
-} Ov020ActionMenu;
-
 extern const char data_ov020_0227da14[];
 
 extern unsigned int Touch_IsHeld(void);
@@ -31,9 +15,9 @@ extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries,
 extern int NNS_G2dEntryOamManagerAffine(OamManager *s, int *values);
 extern void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 extern void func_020420c8(int *matrix, int x, int y);
-extern int func_ov020_0226acd0(Ov020ActionMenu *menu, int action);
+extern int func_ov020_0226acd0(Ov020_022834ac *menu, int action);
 
-void func_ov020_02269f5c(Ov020ActionMenu *menu) {
+void func_ov020_02269f5c(Ov020_022834ac *menu) {
     Sprite sprite;
     int x;
     int j;
@@ -41,16 +25,16 @@ void func_ov020_02269f5c(Ov020ActionMenu *menu) {
     int frame;
 
     for (j = 0; j < 5; j++) {
-        menu->unk18[j]++;
+        menu->ages[j]++;
     }
     x = gSave.unk4_3 ? 0xd0 : 0;
     sprite.attr = 0xc0004000;
     sprite.tile = 0x1400;
     if (menu->active != 0 && data_ov020_02282ac8.unkA8 == 1 &&
-            (!Touch_IsHeld() || menu->unk6c != 0)) {
+            (!Touch_IsHeld() || menu->pressed != 0)) {
         u16 colors[16];
         int fade;
-        int y = menu->unk68 * 0x24;
+        int y = menu->current * 0x24;
 
         sprite.attr = (sprite.attr & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
         sprite.tile = (sprite.tile & ~0x3ff) | 0x28;
@@ -81,8 +65,8 @@ void func_ov020_02269f5c(Ov020ActionMenu *menu) {
 
             frame = 0;
             if (menu->unk54[i] >= 4) {
-                if (menu->unk68 == i && (menu->unk6c != 0 || menu->unk70 != 0)) {
-                    frame = 1 - menu->unk70 / 2 % 2;
+                if (menu->current == i && (menu->pressed != 0 || menu->timer != 0)) {
+                    frame = 1 - menu->timer / 2 % 2;
                 }
                 sprite.attr = sprite.attr & 0xc1fffcff;
             } else {

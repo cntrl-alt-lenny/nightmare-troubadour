@@ -1,6 +1,8 @@
-#include <nnsys/fnd_heap.h>
+#include "game/ov020_dialog.h"
 #include "game/ov020_duel_info.h"
+#include "game/ov020_status.h"
 #include "game/shared_scene.h"
+#include <nnsys/fnd_heap.h>
 
 #define REG_BLDCNT (*(volatile u16 *)0x04000050)
 #define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
@@ -11,12 +13,6 @@ typedef struct {
     int unkA8;
     int unkAC;
 } Unk_02282ac8;
-
-typedef struct {
-    char pad0[0x24];
-    int unk24;
-    int unk28;
-} Unk_02283560;
 
 typedef struct {
     int unk0;
@@ -36,33 +32,30 @@ typedef struct Unk_02282b80 Unk_02282b80;
 typedef struct Unk_02282ec4 Unk_02282ec4;
 typedef struct Unk_02283540 Unk_02283540;
 typedef struct Unk_022834ac Unk_022834ac;
-typedef struct Unk_02282c80 Unk_02282c80;
 
 extern char data_02094d6c[];
 extern Unk_02282ac8 data_ov020_02282ac8;
 extern Unk_022835c4 data_ov020_022835c4;
 extern Unk_022835d4 data_ov020_022835d4;
 extern Unk_02284280 data_ov020_02284280;
-extern Unk_02283560 data_ov020_02283560;
 extern Unk_02282b80 data_ov020_02282b80;
 extern Ov020Banner data_ov020_02282eb4;
 extern Unk_02282ec4 data_ov020_02282ec4;
 extern Unk_02283540 data_ov020_02283540;
 extern Unk_022834ac data_ov020_022834ac;
-extern Unk_02282c80 data_ov020_02282c80;
 extern HeapInfo data_02096f64;
 
 extern void Copy32(const void *src, void *dst, unsigned int size);
 extern void func_ov020_0226ec84(Unk_022835c4 *arg0);
 extern void func_ov020_02275e90(Unk_022835d4 *arg0);
 extern void Ov020_InitSpriteEffects(Unk_02284280 *arg0);
-extern void func_ov020_0226e964(Unk_02283560 *arg0);
+extern void func_ov020_0226e964(Ov020DuelStatus *arg0);
 extern void func_ov020_02259440(Unk_02282b80 *arg0);
 extern void func_ov020_022656a4(Ov020Banner *banner);
 extern void func_ov020_02269c58(Unk_02282ec4 *arg0);
 extern void func_ov020_0226bc6c(Unk_02283540 *arg0);
 extern void func_ov020_0226aa28(Unk_022834ac *arg0);
-extern void func_ov020_022622d4(Unk_02282c80 *arg0);
+extern void func_ov020_022622d4(Ov020Dialog *arg0);
 extern void Ov020_SetCardTextView(int view);
 extern void *func_02012c0c(int index);
 extern void *func_02006d98(const char *path, int mode);
@@ -94,8 +87,8 @@ int func_ov020_022568dc(void) {
     func_ov020_0226aa28(&data_ov020_022834ac);
     func_ov020_022622d4(&data_ov020_02282c80);
     Ov020_SetCardTextView(0);
-    data_ov020_02283560.unk24 = gSharedState.duelists[0];
-    data_ov020_02283560.unk28 = gSharedState.duelists[1];
+    data_ov020_02283560.unk24[0] = gSharedState.duelists[0];
+    data_ov020_02283560.unk24[1] = gSharedState.duelists[1];
     if (gSharedState.duelType == 3) {
         script = func_02006d98((const char *)func_02012c0c(gSharedState.puzzle), 4);
         func_ov020_021b96fc(script);

@@ -1,37 +1,8 @@
+#include "game/background_load.h"
+#include "game/ov020_dialog.h"
 #include <nitro/g2.h>
 
-typedef unsigned int u32;
-typedef unsigned char u8;
-
-typedef struct GraphicsLoadRequest {
-    void *file;
-    int unk4;
-    void *map;
-    int tileOffset;
-    short paletteOffset;
-    unsigned short spriteCount;
-    unsigned short layer : 4;
-    unsigned short useExtendedPalette : 1;
-    unsigned short unk14_5 : 11;
-    unsigned short unk16;
-    u32 unk18_0 : 14;
-    u32 extendedSlot : 3;
-    u32 unk18_17 : 15;
-    int unk1c;
-    int unk20;
-    int unk24;
-} GraphicsLoadRequest;
-
-typedef struct {
-    u8 pad0[0x28];
-    int unk28;
-    u8 pad2c[0x58];
-    u8 unk84[3][0x40];
-} Ov020Dialog;
-
-extern int func_0201bafc(void *dest);
 extern void *func_02006d98(const char *path, int mode);
-extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern void func_02006d70(void *arg0);
 extern void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 extern const char data_ov020_0227eb10[];
@@ -46,7 +17,7 @@ void func_ov020_022608cc(Ov020Dialog *self, int lines) {
 
     func_0201bafc(&load);
     load.file = func_02006d98(data_ov020_0227eb10, 4);
-    load.map = self->unk84;
+    load.mapBuffer = self->frameRows;
     offset = 0xc440;
     load.tileOffset = offset;
     load.layer = 8;
@@ -62,12 +33,12 @@ void func_ov020_022608cc(Ov020Dialog *self, int lines) {
     load.paletteOffset = -1;
     GraphicsLoad_Run(&load);
     func_02006d70(load.file);
-    top = self->unk28 + 2;
-    MIi_CpuCopyFast(self->unk84[0], (u8 *)G2S_GetBG3ScrPtr() + top * 0x40, 0x40);
+    top = self->row + 2;
+    MIi_CpuCopyFast(self->frameRows[0], (u8 *)G2S_GetBG3ScrPtr() + top * 0x40, 0x40);
     for (i = 0; i < lines; i++) {
         line = (u8 *)G2S_GetBG3ScrPtr() + (top + 1 + i) * 0x40;
-        MIi_CpuCopyFast(self->unk84[1], line, 0x40);
+        MIi_CpuCopyFast(self->frameRows[1], line, 0x40);
     }
     line = (u8 *)G2S_GetBG3ScrPtr() + (top + 1 + i) * 0x40;
-    MIi_CpuCopyFast(self->unk84[2], line, 0x40);
+    MIi_CpuCopyFast(self->frameRows[2], line, 0x40);
 }

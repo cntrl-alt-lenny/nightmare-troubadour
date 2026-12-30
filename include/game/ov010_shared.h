@@ -15,7 +15,9 @@ typedef struct Ov010_021bf204 {
     int unk14;
     int unk18;
     int unk1c;
-    u8 pad20[0x50];
+    u8 pad20[0x10];
+    int unk30;
+    u8 pad34[0x3c];
     int unk70;
     int unk74;
     int unk78;

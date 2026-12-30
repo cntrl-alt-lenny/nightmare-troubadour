@@ -6,8 +6,8 @@
 extern Ov015Entry *func_ov015_022647a0(Ov015Entry *entries, int count);
 extern u8 func_ov015_02264838(Ov015Entry *entry);
 extern void func_ov015_0226481c(Ov015Entry *self, u32 value);
-extern int func_0201345c(int id);
-extern int *func_0201312c(int arg0);
+extern void func_0201345c(int id);
+extern int *func_0201312c(void);
 extern void func_ov000_021c3e7c(int value);
 extern void func_ov000_021b643c(Ov000Button *item);
 
@@ -23,7 +23,8 @@ void func_ov015_02261764(void) {
     func_ov015_02264838(entry);
     value = 0;
     func_ov015_0226481c(entry, 1);
-    found = *func_0201312c(func_0201345c(10));
+    func_0201345c(10);
+    found = *func_0201312c();
     if (found != 0) {
         value = found;
     }

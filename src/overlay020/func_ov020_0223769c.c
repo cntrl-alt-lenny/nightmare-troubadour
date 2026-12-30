@@ -1,12 +1,7 @@
 #include "game/ov020_player.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 extern int Ov020_IsCardActiveAt(int a, int b, u32 c);
 extern int Ov020_CheckPackedEffectActivation(u32 packed, int copy, int value);
 extern void Ov020_RequestCardPrompt(int player, int id);
@@ -30,7 +25,7 @@ int func_ov020_0223769c(int player, int card) {
             }
             data_ov020_0228204c.scanIndex++;
         }
-    } else if (data_ov020_02282a4c.unk6c != 0) {
+    } else if (data_ov020_02282a4c.replyValues[0] != 0) {
         int slot = data_ov020_0228204c.scanIndex;
         int id = Ov020_GetSlot(player, slot)->card.id;
 

@@ -1,5 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/touch.h"
 
 typedef struct TouchSample {
     u16 x;
@@ -7,18 +6,6 @@ typedef struct TouchSample {
     u16 touch;
     u16 validity;
 } TouchSample;
-
-typedef struct TouchState {
-    int x, y, previousX, previousY;
-    int startX, startY, releaseX, releaseY;
-    u32 history;
-    u32 held : 1;
-    u32 pressed : 1;
-    u32 released : 1;
-    u32 pending : 1;
-} TouchState;
-
-extern TouchState gTouchState;
 
 extern void TP_RequestSamplingAsync(void);
 extern int TP_WaitRawResult(TouchSample *out);

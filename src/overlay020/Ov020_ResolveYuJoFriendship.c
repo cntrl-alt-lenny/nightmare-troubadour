@@ -1,13 +1,7 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 
 extern void Ov020_RequestCardPrompt(int player, int effectId);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
@@ -29,7 +23,7 @@ int Ov020_ResolveYuJoFriendship(Ov020Effect *effect) {
         Ov020_RequestCardPrompt(1 - effect->player, effect->id);
         return 0x7f;
     case 0x7f:
-        if (data_ov020_02282a4c.unk6c != 0) {
+        if (data_ov020_02282a4c.replyValues[0] != 0) {
             return 0x78;
         }
         Ov020_QueueCommand((u16)((effect->player ? 0x8000 : 0) | 0x5c), 0, 0, 0);

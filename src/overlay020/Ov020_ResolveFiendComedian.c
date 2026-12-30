@@ -2,14 +2,9 @@
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
 #include "game/ov020_player_types.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u8 pad0[0x6c];
-    u16 replyValues[2];
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 extern int Ov020_AskForCoinChoice(int text);
 extern void Ov020_RequestCoinToss(int player, int slot, int count, int prediction);
 extern void Ov020_BeginEventGroup(void);

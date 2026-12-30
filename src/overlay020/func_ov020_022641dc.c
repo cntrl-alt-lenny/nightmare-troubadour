@@ -1,18 +1,14 @@
 #include "game/background_load.h"
 #include "game/ov020_shared.h"
 
-typedef struct {
-    int mode;
-    int unk4;
-    int step;
-} Ov020Banner;
+#include "game/ov020_banner.h"
 
 struct SoundEntry;
 extern const char *data_ov020_0227ed48[];
 extern const char data_ov020_0227ed60[];
 extern const char data_ov020_0227ed78[];
 extern const char data_ov020_0227ed90[];
-extern void func_ov020_02265370(Ov020Banner *banner);
+extern void func_ov020_02265370(void);
 extern void func_ov020_02264c24(Ov020Banner *banner);
 extern void func_ov020_02264694(Ov020Banner *banner);
 extern void Ov020_SetCardTextView(int view);
@@ -23,11 +19,11 @@ extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int f
 
 void func_ov020_022641dc(Ov020Banner *banner, int mode, int index) {
     banner->mode = mode;
-    banner->unk4 = index;
+    banner->index = index;
     banner->step = 0;
     switch (mode) {
     case 1:
-        func_ov020_02265370(banner);
+        func_ov020_02265370();
         return;
     case 2:
         func_ov020_02264c24(banner);

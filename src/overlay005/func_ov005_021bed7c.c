@@ -2,7 +2,7 @@
 
 typedef struct Script Script;
 
-typedef struct {
+typedef struct Unk021beb4c {
     Script *script;
     char pad4[8];
     char unkc[5][0x20];

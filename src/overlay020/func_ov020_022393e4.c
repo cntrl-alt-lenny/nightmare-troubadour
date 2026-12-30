@@ -1,13 +1,6 @@
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u8 pad0[0x5c];
-    u16 unk5C;
-    u8 pad5E[0x6c - 0x5e];
-    u16 unk6C;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 extern unsigned int Ov020_Random(unsigned int upperBound);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int Ov020_SlotHasEffectKind(int player, int slot, int effectId, int value);
@@ -17,12 +10,12 @@ extern void Ov020_QueueAddPlayerEffect(int player, int effectKey, int kindAndPar
 
 int func_ov020_022393e4(void) {
     int player = data_ov020_0228204c.requestPlayer;
-    int slotOrId = data_ov020_02282a4c.unk5C;
+    int slotOrId = data_ov020_02282a4c.requestValues[0];
 
     switch (data_ov020_0228204c.requestState) {
     case 0:
-        data_ov020_02282a4c.unk6C = Ov020_Random(6) + 1;
-        Ov020_QueueCommand((player ? 0x8000 : 0) | 0x5b, slotOrId, data_ov020_02282a4c.unk6C, 0);
+        data_ov020_02282a4c.replyValues[0] = Ov020_Random(6) + 1;
+        Ov020_QueueCommand((player ? 0x8000 : 0) | 0x5b, slotOrId, data_ov020_02282a4c.replyValues[0], 0);
         data_ov020_0228204c.requestState++;
         return 0;
     case 1:

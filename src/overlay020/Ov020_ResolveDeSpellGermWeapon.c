@@ -1,12 +1,6 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
+#include "game/ov020_request_values.h"
 
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void Ov020_RequestCardListChoice(int player, int effectId, int value);
@@ -25,7 +19,7 @@ int Ov020_ResolveDeSpellGermWeapon(Ov020Effect *effect) {
         Ov020_RequestCardListChoice(1 - effect->player, effect->id, amount);
         return 0x7f;
     case 0x7f:
-        for (i = 0; i < data_ov020_02282a4c.unk6c; i++) {
+        for (i = 0; i < data_ov020_02282a4c.replyValues[0]; i++) {
             func_ov020_021dbd6c(1 - effect->player,
                     Ov020_GetCopyCardId(gOv020_Duel.replyValues[i + 1]), 0, 1);
         }

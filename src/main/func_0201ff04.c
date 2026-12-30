@@ -1,15 +1,4 @@
-typedef struct ScriptMotionItem {
-    int id;
-    int motionData[3];
-} ScriptMotionItem;
-
-typedef struct ScriptShared {
-    char pad0[0x44];
-    ScriptMotionItem items[1]; /* real count unknown */
-} ScriptShared;
-
-extern ScriptMotionItem data_0218d838[];
-extern ScriptShared gScriptShared;
+#include "game/script_state.h"
 
 int func_0201ff04(int slot, int *src, int count) {
     int i;

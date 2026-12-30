@@ -21,7 +21,7 @@ extern Node *data_021ad904;
 extern int func_02034900(Node **list, Node **freeList, u32 *addr, u32 size, u32 align);
 extern int func_020347a4(Node **list, Node **freeList, u32 a, u32 b);
 
-u32 func_02034f90(u32 bytes, int low) {
+u32 func_02034f90(u32 bytes, int low, int unusedDirection) {
     u32 addr;
     int result;
     u32 size;

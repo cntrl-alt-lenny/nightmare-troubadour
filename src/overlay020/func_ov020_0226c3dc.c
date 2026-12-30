@@ -1,3 +1,4 @@
+#include "game/ov020_status.h"
 #include "game/shared_scene.h"
 
 typedef struct OamManager OamManager;
@@ -6,14 +7,6 @@ typedef struct {
     u32 attr;
     u16 tile;
 } Sprite;
-
-typedef struct {
-    int unk0;
-    int pad4;
-    int unk8;
-    char padc[0x54];
-    int unk60;
-} Ov020StatusPanel;
 
 extern OamManager data_ov020_02282b14;
 extern void func_020420c8(int *matrix, int x, int y);
@@ -37,20 +30,20 @@ static inline void set_position(Sprite *sprite, int x, int y) {
     sprite->attr = (sprite->attr & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
 }
 
-void func_ov020_0226c3dc(Ov020StatusPanel *self) {
+void func_ov020_0226c3dc(Ov020DuelStatus *self) {
     int matrix[4];
     Sprite sprite;
     int amount;
 
-    if (self->unk0 == 0) {
+    if (self->enabled == 0) {
         return;
     }
-    amount = self->unk60;
+    amount = self->resultBanner;
     if (amount == 0) {
         return;
     }
-    if (self->unk8 * 4 <= amount) {
-        amount = self->unk8 * 4;
+    if (self->slide * 4 <= amount) {
+        amount = self->slide * 4;
     }
     if (amount > 16) {
         amount = 16;
@@ -58,13 +51,13 @@ void func_ov020_0226c3dc(Ov020StatusPanel *self) {
     func_020420c8(matrix, 0x1000, 0x10000 / (amount > 1 ? amount : 1));
     sprite.attr = 0xc0006100 | (NNS_G2dEntryOamManagerAffine(&data_ov020_02282b14, matrix) << 25);
     sprite.tile = 0;
-    if (self->unk60 <= 48) {
-        int offset = (16 - self->unk60 % 16) * 256 / 16;
+    if (self->resultBanner <= 48) {
+        int offset = (16 - self->resultBanner % 16) * 256 / 16;
         int i;
 
         for (i = 0; i < 3; i++) {
             sprite.tile = (sprite.tile & ~0x3ff) | ((0x5080 + i * 0x800) / 32);
-            if (self->unk60 >= 16) {
+            if (self->resultBanner >= 16) {
                 set_position(&sprite, 32 + i * 64, 0x50);
                 NNS_G2dEntryOamManagerOam(&data_ov020_02282b14, &sprite, 1);
             }
@@ -76,10 +69,10 @@ void func_ov020_0226c3dc(Ov020StatusPanel *self) {
     } else {
         int i;
 
-        if (self->unk60 == 49) {
+        if (self->resultBanner == 49) {
             func_ov020_0226e2c0(self, gSharedState.duelResult, 1);
         }
-        if (self->unk60 < 64) {
+        if (self->resultBanner < 64) {
             sprite.attr = (sprite.attr & ~0xc00) | 0x400;
             sprite.tile &= ~0xf000;
         }
@@ -95,9 +88,9 @@ void func_ov020_0226c3dc(Ov020StatusPanel *self) {
         *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0xe000) | 0x2000;
         *(volatile u16 *)0x04000040 = 0x1ff;
         *(volatile u16 *)0x04000044 = (((96 - amount) << 8) & 0xff00) | ((96 + amount) & 0xff);
-        if (self->unk60 > 48 && self->unk60 < 64) {
+        if (self->resultBanner > 48 && self->resultBanner < 64) {
             Blend_SetWeightsAndBrightness((volatile u16 *)0x04000050, 0x2f, 1, 16,
-                    64 - self->unk60, -12);
+                    64 - self->resultBanner, -12);
         } else {
             G2x_SetPlaneBrightness((volatile u16 *)0x04000050, 0x2f, -12);
         }
@@ -105,5 +98,5 @@ void func_ov020_0226c3dc(Ov020StatusPanel *self) {
         *(volatile u32 *)0x04000000 &= ~0xe000;
         *(volatile u16 *)0x04000050 = 0;
     }
-    self->unk60 += 2;
+    self->resultBanner += 2;
 }

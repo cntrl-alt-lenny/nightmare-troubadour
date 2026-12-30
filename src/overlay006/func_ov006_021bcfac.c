@@ -15,7 +15,9 @@ typedef struct Node {
 extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
 extern void func_02007564(void *block, int group);
 
-Node *func_ov006_021bcfac(void) {
+struct Menu;
+
+Node *func_ov006_021bcfac(struct Menu *unusedMenu) {
     Node *node = NNS_FndAllocFromExpHeapEx(data_02096f64.unk2c, sizeof(Node), 4);
 
     if (node != 0) {

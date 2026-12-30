@@ -1,58 +1,9 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_chain_state.h"
+#include "game/ov020_duel.h"
+#include "game/ov020_player_types.h"
+#include "game/ov020_turn_view.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 slot : 5;
-    u16 event : 6;
-    u16 unk2_12 : 2;
-    u16 swapPlayer : 1;
-    u16 unk2_15 : 1;
-    u16 unk4_0 : 2;
-    u16 effectNegated : 1;
-    u16 unk4_3 : 13;
-} Ov020Effect;
-
-typedef struct {
-    u32 id : 13;
-    u32 player : 1;
-    u32 unk0_14 : 8;
-    u32 index : 7;
-    u32 unk0_29 : 3;
-} Ov020CardWord;
-
-typedef struct {
-    u8 pad0[0x4a0];
-    int resolveResult;
-    int targetIndex;
-    u8 pad4A8[0xec];
-    int fusionId;
-    u32 materialCount;
-    u32 materialIndex;
-    int unk5A0;
-    u8 pad5A4[0xc];
-    u32 materials[3];
-} UnkState;
-
-typedef struct {
-    u8 pad0[0xa2c];
-    int chosenPlayer;
-    int chosenSlot;
-    int chosenIndex;
-} Unk_0228204c;
-
-typedef struct {
-    u8 pad0[0x158];
-    Ov020CardWord hand[0x19d];
-} UnkPlayer;
-
-extern UnkState gOv020_Chain;
 extern u32 data_ov020_02280824[];
-extern int gOv020_PlayerTypes[];
-extern Unk_0228204c data_ov020_0228204c;
-extern UnkPlayer gOv020_Duel[];
 
 extern int Ov020_CanActivateFusionFromList(Ov020Effect *effect, Ov020Effect *previous);
 extern void Ov020_ShowPrompt(int player, int text);
@@ -65,7 +16,6 @@ extern int Ov020_GetOwnFusionMaterialAction(int player, int slot, int index);
 extern void func_ov020_0222c5a4(int (*filter)(int player, int slot, int index));
 extern int Ov020_IsTargetPicked(void);
 extern int Ov020_GetRawCardIdAt(int player, int slot, int index);
-extern Ov020CardWord *Ov020_GetCardWord(int player, int area, int index);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern void func_ov020_02218d20(int card);
 extern int func_0202a3b0(int id);
@@ -101,14 +51,14 @@ int Ov020_ResolveFusionSummon(Ov020Effect *effect, Ov020Effect *previous) {
         if (func_ov020_022188c0(player, (u16)gOv020_Chain.fusionId) == 0) {
             return 0;
         }
-        gOv020_Chain.materialCount = func_ov020_02218e3c((u16)gOv020_Chain.fusionId);
-        gOv020_Chain.unk5A0 = 0;
-        gOv020_Chain.materialIndex = 0;
+        gOv020_Chain.required = func_ov020_02218e3c((u16)gOv020_Chain.fusionId);
+        gOv020_Chain.blockSubstitutes = 0;
+        gOv020_Chain.index = 0;
         if (gOv020_PlayerTypes[player] == 1) {
             return 0x64;
         }
         func_ov020_02218de4();
-        switch (gOv020_Chain.materialCount) {
+        switch (gOv020_Chain.required) {
         case 2:
             Ov020_ShowPrompt(player, 0x5c);
             break;
@@ -122,42 +72,42 @@ int Ov020_ResolveFusionSummon(Ov020Effect *effect, Ov020Effect *previous) {
         return 0x7c;
     case 0x7c:
         if (Ov020_IsTargetPicked() != 0) {
-            int card = Ov020_GetRawCardIdAt(data_ov020_0228204c.chosenPlayer,
-                    data_ov020_0228204c.chosenSlot, data_ov020_0228204c.chosenIndex);
-            u32 copy = Ov020_GetCardWord(data_ov020_0228204c.chosenPlayer,
-                    data_ov020_0228204c.chosenSlot, data_ov020_0228204c.chosenIndex)->player
-                    + Ov020_GetCardWord(data_ov020_0228204c.chosenPlayer,
-                    data_ov020_0228204c.chosenSlot, data_ov020_0228204c.chosenIndex)->index * 2;
+            int card = Ov020_GetRawCardIdAt(data_ov020_0228204c.selectedPlayer,
+                    data_ov020_0228204c.selectedArea, data_ov020_0228204c.selectedIndex);
+            u32 copy = ((Ov020CardWord *)Ov020_GetCardWord(data_ov020_0228204c.selectedPlayer,
+                    data_ov020_0228204c.selectedArea, data_ov020_0228204c.selectedIndex))->player
+                    + ((Ov020CardWord *)Ov020_GetCardWord(data_ov020_0228204c.selectedPlayer,
+                    data_ov020_0228204c.selectedArea, data_ov020_0228204c.selectedIndex))->index * 2;
 
-            Ov020_StartScreenCommand(0x2b, data_ov020_0228204c.chosenPlayer,
-                    data_ov020_0228204c.chosenSlot, data_ov020_0228204c.chosenIndex);
+            Ov020_StartScreenCommand(0x2b, data_ov020_0228204c.selectedPlayer,
+                    data_ov020_0228204c.selectedArea, data_ov020_0228204c.selectedIndex);
             func_ov020_02218d20(card);
-            data_ov020_02280824[gOv020_Chain.materialIndex] = copy;
+            data_ov020_02280824[gOv020_Chain.index] = copy;
             if (func_0202a3b0(card) != 0) {
-                gOv020_Chain.unk5A0 = 1;
+                gOv020_Chain.blockSubstitutes = 1;
             }
-            gOv020_Chain.materialIndex++;
-            if (gOv020_Chain.materialIndex < gOv020_Chain.materialCount) {
+            gOv020_Chain.index++;
+            if (gOv020_Chain.index < gOv020_Chain.required) {
                 return 0x7d;
             }
-            gOv020_Chain.materialIndex = 0;
+            gOv020_Chain.index = 0;
             return 0x64;
         }
         Ov020_StartScreenCommand(0x2c, 0, 0, 0);
         return 0x7e;
     case 0x64:
-        if (gOv020_Chain.materialIndex == 0) {
+        if (gOv020_Chain.index == 0) {
             int i;
 
-            for (i = gOv020_Chain.materialCount - 1; i >= 0; i--) {
-                u32 location = Ov020_FindCard(gOv020_Chain.materials[i]);
+            for (i = gOv020_Chain.required - 1; i >= 0; i--) {
+                u32 location = Ov020_FindCard(gOv020_Chain.chosenCopies[i]);
 
                 Ov020_QueueCommand((u16)((player != 0 ? 0x8000 : 0) | 0x49),
                         (u8)((u16)location >> 8), (u16)(location >> 16), 0);
             }
         }
-        if (gOv020_Chain.materialIndex < gOv020_Chain.materialCount) {
-            u32 location = Ov020_FindCard(data_ov020_02280824[gOv020_Chain.materialIndex]);
+        if (gOv020_Chain.index < gOv020_Chain.required) {
+            u32 location = Ov020_FindCard(data_ov020_02280824[gOv020_Chain.index]);
             int area = (u8)((u16)location >> 8);
 
             if ((u8)area == 11) {
@@ -166,9 +116,9 @@ int Ov020_ResolveFusionSummon(Ov020Effect *effect, Ov020Effect *previous) {
                 Ov020_QueueCommand((u16)((player != 0 ? 0x8000 : 0) | 0x4a), 11, (u16)index, 0);
                 Ov020_PayChainEnergyCost(player);
                 if (effect->id != 0x149c) {
-                    func_ov020_021d4d9c(player, &gOv020_Duel[player & 1].hand[index], 0x20);
+                    func_ov020_021d4d9c(player, &gOv020_Duel.players[player & 1].hand[index], 0x20);
                 } else {
-                    Ov020_QueueRemoveFromPlayByHandCopy(player, &gOv020_Duel[player & 1].hand[index], 0x10);
+                    Ov020_QueueRemoveFromPlayByHandCopy(player, &gOv020_Duel.players[player & 1].hand[index], 0x10);
                 }
             } else {
                 int slot = (u8)area + (u16)(location >> 16);
@@ -180,22 +130,22 @@ int Ov020_ResolveFusionSummon(Ov020Effect *effect, Ov020Effect *previous) {
                     Ov020_RemoveSlotFromPlay(effect, player, slot, 0x10);
                 }
             }
-            gOv020_Chain.materialIndex++;
+            gOv020_Chain.index++;
             return 0x64;
         }
         return 0x63;
     case 0x63:
         Ov020_QueueCommand((u16)((player != 0 ? 0x8000 : 0) | 0x4b),
-                (u16)gOv020_Chain.fusionId, (u16)gOv020_Chain.materialCount, 0);
+                (u16)gOv020_Chain.fusionId, (u16)gOv020_Chain.required, 0);
         gOv020_Chain.targetIndex = Ov020_FindFreeMonsterZone(player);
         Ov020_StartSpecialSummonAskPosition(player, Ov020_GetChosenListCard(), 1, 1);
         return 0x62;
     case 0x62: {
         u32 i;
 
-        for (i = 0; i < gOv020_Chain.materialCount; i++) {
+        for (i = 0; i < gOv020_Chain.required; i++) {
             Ov020_QueueAddSlotEffect(player, gOv020_Chain.targetIndex, 0x12e5, 5,
-                    (u16)gOv020_Chain.materials[i]);
+                    (u16)gOv020_Chain.chosenCopies[i]);
         }
         return 0;
     }

@@ -53,10 +53,13 @@ typedef struct CardService {
     void *callbackArg;          /* 0x2c */
     void (*task)(struct CardService *service); /* 0x30: what the thread runs next */
     volatile unsigned int flags; /* 0x34: CARD_FLAG_... */
-    unsigned char taskThread[0x98]; /* 0x38 */
+    unsigned int taskPriority;  /* 0x38 */
+    OSThread taskThread;        /* 0x3c */
     OSThread *requestThread;    /* 0xd0: woken by the other processor's answer */
     OSThreadQueue busyQueue;    /* 0xd4: waiting until CARD_FLAG_BUSY is off */
-} CardService;                  /* what follows is not known yet */
+    char unkd6[0xa];
+    unsigned char buffer[0x20]; /* 0xe0 */
+} CardService;
 
 typedef struct CardRomReader {
     void (*read)(struct CardRomReader *reader);
@@ -85,7 +88,8 @@ extern void CARD_UnlockRom(unsigned short lockId);
 extern void CARDi_PulledOutCallback(int tag, unsigned int data, int flag);
 extern void CARDi_ReadCard(CardRomReader *req);
 extern int CARDi_ReadFromCache(CardRomReader *request);
-extern void CARDi_ReadRom(unsigned int a, int b, void *c, int d, void (*e)(void *), void *f, int g);
+extern void CARDi_ReadRom(unsigned int dma, unsigned int source, void *dest, unsigned int length,
+    void (*callback)(void *argument), void *argument, int async);
 extern void CARDi_SetCardDma(void);
 extern void CARDi_SetRomOp(unsigned int cmd, unsigned int arg);
 extern int CARDi_WaitAsync(void);

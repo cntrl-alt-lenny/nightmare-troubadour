@@ -1,57 +1,28 @@
 #include "game/main_shared.h"
+#include "game/ov020_dialog.h"
 #include "game/ov020_shared.h"
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 unkE : 2;
-} Ov020Selection;
-
-typedef struct {
-    u16 active;
-    Ov020Selection selection;
-    char pad4[0x28];
-    int actions[5];
-    int unk40[5];
-    int unk54[5];
-    int current;
-    int pressed;
-    int timer;
-} Ov020ActionMenu;
-
-typedef struct {
-    char pad0[0x90];
-    Ov020Selection unk90;
-} Unk_022833c4;
-
-typedef struct {
-    int unk0;
-} Unk_02282c80;
+#include "game/ov020_view.h"
 
 struct SoundEntry;
 
-extern Unk_022833c4 data_ov020_022833c4;
-extern Unk_02282c80 data_ov020_02282c80;
-
 extern int func_ov020_0222c148(int player, int area, int index);
-extern void func_ov020_0226ab50(Ov020ActionMenu *menu, int mask);
-extern void func_ov020_0226acb4(Ov020ActionMenu *menu, int button, int action);
+extern void func_ov020_0226ab50(Ov020_022834ac *menu, int mask);
+extern void func_ov020_0226acb4(Ov020_022834ac *menu, int button, int action);
 extern void Ov020_SetCardTextView(int view);
 extern void Ov020_ClearSelectionAction(void);
-extern void func_ov020_0226a980(Ov020ActionMenu *menu, int active);
+extern void func_ov020_0226a980(Ov020_022834ac *menu, int active);
 extern void func_ov020_0222c098(int player, int slot, int index, int action);
-extern int func_ov020_0225ecec(Unk_02282c80 *dialog);
+extern int func_ov020_0225ecec(Ov020Dialog *dialog);
 extern unsigned int Touch_IsHeld(void);
 extern int func_02006590(void);
 extern void Touch_GetStartPoint(int *x, int *y);
 extern int func_ov020_0226ac7c(void *unused, int x);
 extern void Touch_GetPoint(int *x, int *y);
-extern void func_ov020_0226a898(Ov020ActionMenu *menu, int index);
+extern void func_ov020_0226a898(Ov020_022834ac *menu, int index);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
-static inline int isSameSelection(const Ov020Selection *a, const Ov020Selection *b) {
-    return *(const u16 *)a == *(const u16 *)b;
+static inline int isSameSelection(const Ov020BoardWord *a, const Ov020BoardWord *b) {
+    return a->raw == b->raw;
 }
 
 static inline int isBusy(void) {
@@ -67,18 +38,18 @@ static inline void setMinimumDelay(int minimum) {
     data_ov020_02282ac8.unkAC = delay;
 }
 
-void func_ov020_0226a28c(Ov020ActionMenu *menu) {
+void func_ov020_0226a28c(Ov020_022834ac *menu) {
     int i;
     int old;
 
     if (menu->active != 0) {
-        Ov020Selection selection = data_ov020_022833c4.unk90;
+        Ov020BoardWord selection = data_ov020_022833c4.unk90;
 
         if (!isSameSelection(&menu->selection, &selection)) {
             menu->selection = selection;
             menu->current = 0;
-            func_ov020_0226ab50(menu, func_ov020_0222c148(selection.player, selection.area,
-                    selection.index));
+            func_ov020_0226ab50(menu, func_ov020_0222c148(selection.location.player, selection.location.area,
+                    selection.location.index));
             setMinimumDelay(1);
         }
     }
@@ -119,8 +90,8 @@ void func_ov020_0226a28c(Ov020ActionMenu *menu) {
             if (action >= 0xd) {
                 return;
             }
-            func_ov020_0222c098(menu->selection.player, menu->selection.area,
-                    menu->selection.index, action);
+            func_ov020_0222c098(menu->selection.location.player, menu->selection.location.area,
+                    menu->selection.location.index, action);
             func_ov020_0226a980(menu, 0);
         }
         return;
@@ -145,7 +116,7 @@ void func_ov020_0226a28c(Ov020ActionMenu *menu) {
             int row;
 
             if (data_ov020_02282ac8.unkA8 != 1) {
-                if (data_ov020_02282c80.unk0 == 0) {
+                if (data_ov020_02282c80.active == 0) {
                     old = -1;
                 }
                 data_ov020_02282ac8.unkA8 = 1;

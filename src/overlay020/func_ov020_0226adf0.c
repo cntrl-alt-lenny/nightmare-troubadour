@@ -1,43 +1,8 @@
+#include "game/ov020_dialog.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_duel_info.h"
 #include "game/ov020_shared.h"
-
-typedef struct {
-    u16 player : 1;
-    u16 area : 5;
-    u16 index : 8;
-    u16 faceUp : 1;
-    u16 battlePosition : 1;
-} Ov020BoardLocation;
-
-typedef union {
-    Ov020BoardLocation bits;
-    u16 raw;
-} Ov020LocationWord;
-
-typedef struct Ov020BoardCard {
-    s8 active;
-    s8 extraRotation;
-    s8 angle;
-    s8 flip;
-    short moveTicks;
-    short x, y;
-    Ov020LocationWord location;
-    int cardId;
-    int flashTicks;
-} Ov020BoardCard;
-
-typedef struct Ov020BoardEntries Ov020BoardEntries;
-
-typedef struct {
-    u8 pad0[0x90];
-    Ov020BoardLocation unk90;
-} Unk_022833c4;
-
-typedef struct {
-    u8 pad0[0xc];
-    int unkC;
-} Unk_02282c80;
+#include "game/ov020_view.h"
 
 typedef struct {
     int unk0;
@@ -50,11 +15,8 @@ typedef struct {
     int unk1C;
 } Ov020CardInfo;
 
-extern Unk_022833c4 data_ov020_022833c4;
 extern Ov020BoardEntries data_ov020_02282ec4;
-extern Unk_02282c80 data_ov020_02282c80;
 
-extern Ov020BoardCard *Ov020_FetchBoardCardEntry(Ov020BoardEntries *board, int player, int area, int index);
 extern void func_ov020_0226b624(Ov020CardInfo *info, Ov020BoardLocation *location);
 extern void func_ov020_0226b7a0(Ov020CardInfo *info, int cardId);
 extern unsigned short *G2S_GetBG0ScrPtr(void);
@@ -75,17 +37,17 @@ extern int func_ov020_021bdaa4(int player, int slot);
 extern int Ov020_GetSlotSpellCounterCount(int player, int slot);
 
 static inline int isFaceUp(u16 raw) {
-    Ov020LocationWord location;
+    Ov020BoardWord location;
 
     location.raw = raw;
-    return location.bits.faceUp;
+    return location.location.faceUp;
 }
 
 static inline int getPlayer(u16 raw) {
-    Ov020LocationWord location;
+    Ov020BoardWord location;
 
     location.raw = raw;
-    return location.bits.player;
+    return location.location.player;
 }
 
 static inline int getStatPalette(int value, int base) {
@@ -99,13 +61,13 @@ static inline int getStatPalette(int value, int base) {
 }
 
 void func_ov020_0226adf0(Ov020CardInfo *info) {
-    Ov020BoardLocation location = data_ov020_022833c4.unk90;
+    Ov020BoardLocation location = data_ov020_022833c4.unk90.location;
     int cardId = 0;
-    Ov020BoardCard *card = Ov020_FetchBoardCardEntry(&data_ov020_02282ec4, data_ov020_022833c4.unk90.player,
-                                                    data_ov020_022833c4.unk90.area, data_ov020_022833c4.unk90.index);
+    Ov020BoardCard *card = Ov020_FetchBoardCardEntry(&data_ov020_02282ec4, data_ov020_022833c4.unk90.location.player,
+                                                    data_ov020_022833c4.unk90.location.area, data_ov020_022833c4.unk90.location.index);
 
     if (card != 0 && card->active != 0 &&
-        (isFaceUp(card->location.raw) || gOv020_DuelInfo.localPlayer == getPlayer(card->location.raw))) {
+        (isFaceUp(card->rawLocation) || gOv020_DuelInfo.localPlayer == getPlayer(card->rawLocation))) {
         cardId = card->cardId;
     }
     if (data_ov020_02282ac8.unkA8 == 2 && data_ov020_02282c80.unkC > 0) {

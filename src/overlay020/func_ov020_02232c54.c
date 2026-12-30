@@ -1,8 +1,6 @@
 #include "game/ov020_battle.h"
 #include "game/ov020_turn_view.h"
 
-extern AttackSnapshot data_ov020_0227f9f0;
-
 extern void func_ov020_02232e70(AttackSnapshot *snapshot);
 extern int func_ov020_021c2248(int player, int slot, int mode);
 extern int memcmp(const void *left, const void *right, unsigned int count);
@@ -15,7 +13,7 @@ extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int Ov020_StartScreenCommand(int kind, int a, int b, int c);
 extern void Ov020_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
-int func_ov020_02232c54(void) {
+int func_ov020_02232c54(int unusedPlayer) {
     AttackSnapshot current;
     int replay = 0;
 

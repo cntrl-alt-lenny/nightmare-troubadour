@@ -1,6 +1,6 @@
 #include "game/memory_clear.h"
+#include "game/script_player.h"
 
-typedef unsigned int u32;
 typedef struct ScriptObjectState ScriptObjectState;
 typedef struct ScriptCamera ScriptCamera;
 typedef struct ScriptModel ScriptModel;
@@ -8,31 +8,6 @@ typedef struct ScriptBackground ScriptBackground;
 typedef struct ScriptSprite ScriptSprite;
 typedef struct ScriptEffect ScriptEffect;
 
-typedef struct ScriptEntry {
-    int type;
-    void *object;
-    u32 unk8;
-} ScriptEntry;
-
-typedef struct Script {
-    int unk0;
-    const u32 *commands;
-    int requests;
-    void (*callback)(void *arg);
-    void *arg;
-    int count;
-    ScriptEntry entries[0x80];
-} Script;
-
-typedef struct ScriptPlayer {
-    int state;
-    int current;
-    int users;
-    int options[2];
-    Script slots[];
-} ScriptPlayer;
-
-extern ScriptPlayer gScriptPlayer;
 extern int func_020208b8(ScriptObjectState *object);
 extern int Script_ReleaseCamera(ScriptCamera *camera);
 extern int func_02021a4c(ScriptObjectState *object);

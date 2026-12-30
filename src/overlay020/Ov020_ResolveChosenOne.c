@@ -1,13 +1,7 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 
 extern int Ov020_CanActivateSummonOneWithTwoNonMonsters(Ov020Effect *effect, void *context);
 extern void Ov020_ShowPrompt(int player, int text);
@@ -95,7 +89,7 @@ int Ov020_ResolveChosenOne(Ov020Effect *effect, void *context) {
         return 0x79;
     case 0x79:
         for (i = 0; i < 3; i++) {
-            if (data_ov020_02282a4c.unk6c == Ov020_GetRawCardIdAt(effect->player, 0xb, effect->targets[i])) {
+            if (data_ov020_02282a4c.replyValues[0] == Ov020_GetRawCardIdAt(effect->player, 0xb, effect->targets[i])) {
                 gOv020_Chain.resolveValue = i;
                 break;
             }

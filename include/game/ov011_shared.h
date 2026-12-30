@@ -52,7 +52,8 @@ typedef struct Ov011Row {
             u8 unk1589;
         };
         struct {
-            u32 : 16;
+            u32 unk1588_0 : 8;
+            u32 unk1588_8 : 8;
             u32 unk1588_16 : 1;
             u32 unk1588_17 : 3;
             u32 unk1588_20 : 3;
@@ -309,7 +310,8 @@ typedef struct Ov011_02262328 {
     unsigned int unk29c_0 : 4;
     u32 unk29c_4 : 8;
     u32 unk29c_12 : 8;
-    u32 unk29c_20 : 12;
+    u32 unk29c_20 : 1;
+    u32 : 11;
 } Ov011_02262328;                   /* 0x2a0 bytes */
 
 /* data_ov011_0227269c */
@@ -341,6 +343,7 @@ typedef struct Ov011_0227b6b0 {
     int unk0;
 } Ov011_0227b6b0;
 
+extern Ov011_0226d06c data_ov011_0226d06c;
 extern Ov011_0227269c data_ov011_0227269c;
 extern Ov011_0227906c data_ov011_0227906c;
 extern Ov011_0227996c data_ov011_0227996c;

@@ -2,7 +2,7 @@
 #include "game/card_data.h"
 
 char *DialogText_Get(int index) {
-    CardFiles *files = gCardData.cards;
+    CardFiles *files = gCardData;
 
     return files->dialog + files->dialogOffsets[index];
 }

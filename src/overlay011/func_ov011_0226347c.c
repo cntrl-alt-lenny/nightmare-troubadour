@@ -8,7 +8,6 @@ typedef struct {
 
 extern int data_ov011_0226c2e4[];
 extern Ov000Object data_ov011_02279088[];
-extern Ov011_0226d06c data_ov011_0226d06c;
 extern const char data_ov011_0226be74[];
 extern const char data_ov011_0226be8c[];
 extern const char data_ov011_0226bea4[];

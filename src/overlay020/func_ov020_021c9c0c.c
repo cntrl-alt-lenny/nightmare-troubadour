@@ -1,16 +1,8 @@
 #include "game/ov020_command.h"
 #include "game/ov020_duel_info.h"
+#include "game/ov020_duel_link.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u8 pad0[0x300];
-    u32 unk300_0 : 5;
-    u32 unk300_5 : 1;
-    u32 unk300_6 : 26;
-} Unk_0227ff30;
-
-extern Unk_0227ff30 data_ov020_0227ff30;
 
 extern int Ov020_IsScreenCommandBusy(int kind);
 extern int func_ov020_021bb1f8(void);

@@ -1,50 +1,10 @@
+#include "game/animation_bank.h"
 #include "game/background_load.h"
 #include "game/main_shared.h"
 #include "game/memory_clear.h"
 #include "game/ov000_object.h"
+#include "game/ov000_shared.h"
 
-typedef struct GraphicsFile GraphicsFile;
-typedef struct AnimationBank AnimationBank;
-typedef struct CellBank CellBank;
-typedef struct CellAnimation CellAnimation;
-
-typedef struct {
-    const char *cells;
-    const char *animations;
-    const char *picture;
-    const char *palette;
-} SpriteFiles;
-
-typedef struct {
-    AnimationBank *iconAnimations;
-    CellBank *iconCells;
-    CellAnimation *icons[8];
-    void *iconsLoaded[4];
-    char pad38[0xd8];
-    GraphicsFile *unk110;
-    char pad114[0x18];
-    u32 unk12c_0 : 10;
-    u32 phase : 8;
-    u32 unk12c_18 : 2;
-    u32 waitsForKey : 1;
-    u32 choice : 4;
-    u32 unk12c_25 : 7;
-    u32 unk130_0 : 8;
-    u32 menuPhase : 8;
-    u32 unk130_16 : 1;
-    u32 open : 1;
-    u32 unk130_18 : 14;
-} Story;
-
-#define REG_BG2CNT (*(volatile u16 *)0x0400000c)
-#define REG_BG3CNT (*(volatile u16 *)0x0400000e)
-#define REG_DB_BG1CNT (*(volatile u16 *)0x0400100a)
-#define REG_DB_BG2CNT (*(volatile u16 *)0x0400100c)
-#define REG_DB_BG3CNT (*(volatile u16 *)0x0400100e)
-#define REG_DB_BG2OFS (*(volatile u32 *)0x04001018)
-#define REG_DB_BG3OFS (*(volatile u32 *)0x0400101c)
-
-extern Story data_ov000_0225cf5c;
 extern const char data_ov000_02258068[];
 extern const char data_ov000_02258080[];
 extern const char data_ov000_022580a0[];
@@ -71,7 +31,7 @@ int func_ov000_021c11a8(void) {
     GraphicsLoadRequest colours;
     GraphicsLoadRequest menu;
     SpriteFiles files;
-    Story *story = &data_ov000_0225cf5c;
+    Ov000_0225cf5c *story = &data_ov000_0225cf5c;
 
     Ov000_HidePlanes(1, 0xc);
     Ov000_UpdateScreens();

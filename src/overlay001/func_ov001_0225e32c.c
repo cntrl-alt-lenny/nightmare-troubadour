@@ -1,3 +1,4 @@
+#include "game/main_shared.h"
 #include "game/memory_clear.h"
 #include "game/named_deck.h"
 
@@ -13,14 +14,8 @@ extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette)
 extern char *strcpy(char *dst, const char *src);
 
 typedef struct {
-    u8 language;
-    char name[25];
-    char pad1a[0xe6];
-} NamedDeckView;
-
-typedef struct {
     int unk0;
-    NamedDeckView unk4;
+    NamedDeck unk4;
 } UnkEntry;
 
 typedef struct {
@@ -47,11 +42,6 @@ typedef struct {
     char unkbdb;
 } Struct_02094160;
 
-typedef struct {
-    char pad0[0x42];
-    u16 unk42;
-} Unk02094c60;
-
 #define REG_DB_DISPCNT (*(volatile u32 *)0x4001000)
 #define REG_DB_BG2CNT (*(volatile u16 *)0x400100c)
 #define REG_DB_BLDCNT ((volatile u16 *)0x4001050)
@@ -63,7 +53,6 @@ extern UnkOv001 data_ov001_022631e8;
 extern Struct_02094160 gSharedState;
 extern char data_02094d54[];
 extern u16 data_02060934[];
-extern Unk02094c60 data_02094c60;
 
 extern int func_ov001_022620dc(void);
 extern int Recipe_Save(int group, int slot, const NamedDeck *recipe);

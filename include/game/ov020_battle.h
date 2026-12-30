@@ -31,7 +31,7 @@ enum {
 };
 
 #define CARD_TRIGGER(bits, p, s, id) \
-    ((((u32)(p) << 31) & 0x80000000) | (bits) | (((u32)(s) << 16) & 0x1f0000) | (u16)(id))
+    ((((u32)(p) << 31) & 0x80000000) | (bits) | (((u32)(s) << 16) & 0x1f0000) | ((id) & 0xffff))
 
 /* One of the two cards in the battle. */
 typedef struct {
@@ -39,10 +39,10 @@ typedef struct {
     int slot;
     int mode;                       /* 0x08: not 0 when the card defends */
     int packed;                     /* 0x0c: the copy of the card, index * 2 + player */
-    int id;
-    char unk14[0x8];
+    u32 id;
+    u32 atk, def;
     int destroy;                    /* 0x1c */
-    char unk20[0x8];
+    int unk20, unk24;
 } Ov020BattleCard;                  /* 0x28 bytes */
 
 typedef struct {
@@ -108,6 +108,8 @@ void Ov020_RefreshBattleStats(int apply);
 int Ov020_RunBattleStep(int player);
 int func_ov020_02235b44(void);
 
+extern Ov020BattleCard data_ov020_0227f948[];
+extern AttackSnapshot data_ov020_0227f9f0;
 extern Ov020BattleDamage gOv020_BattleDamage[];
 
 #endif /* GAME_OV020_BATTLE_H_ */

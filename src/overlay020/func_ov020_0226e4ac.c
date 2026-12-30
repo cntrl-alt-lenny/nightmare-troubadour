@@ -1,12 +1,6 @@
+#include "game/ov020_status.h"
 #include "game/background_load.h"
 #include "game/ov020_duel_info.h"
-
-typedef struct {
-    int unk0;
-    int visible;
-    int unk8;
-    int turnPlayer;
-} Ov020StatusPanel;
 
 extern const char data_ov020_0227f4a8[];
 extern const char data_ov020_0227f4c4[];
@@ -14,7 +8,7 @@ extern int OS_SPrintf(char *dst, const char *format, ...);
 extern void *func_02006d98(const char *path, int mode);
 extern void func_02006d70(void *arg0);
 
-void func_ov020_0226e4ac(Ov020StatusPanel *panel, int player) {
+void func_ov020_0226e4ac(Ov020DuelStatus *panel, int player) {
     if (panel->visible == 0) {
         return;
     }

@@ -1,7 +1,5 @@
 #include "game/memory_clear.h"
-
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "game/ov020_turn_view.h"
 
 typedef struct GraphicsLoadRequest {
     void *file;
@@ -56,13 +54,11 @@ typedef struct {
 typedef Ov020Dialog Dialog;
 typedef Ov020Dialog Ov020Results;
 typedef struct { int step; u32 unk4; char pad8[0xa0]; int unka8, unkac; } Unk_02282ac8;
-typedef struct { char pad0[0x9c4]; int unk9c4, unk9c8; } Unk_0228204c;
 typedef struct { char pad0[0x1e4]; int unk1e4; char pad1e8[4]; } Ov020DuelInfo;
 typedef struct Ov020ActionMenu Ov020ActionMenu;
 typedef Ov020ActionMenu Unk_022834ac;
 
 extern Unk_02282ac8 data_ov020_02282ac8;
-extern Unk_0228204c data_ov020_0228204c;
 extern Ov020DuelInfo gOv020_DuelInfo;
 extern Unk_022834ac data_ov020_022834ac;
 extern int data_ov020_02282a04;
@@ -258,7 +254,7 @@ void func_ov020_02261258(Ov020Dialog *d, int mode, char *text, u32 arg)
         d->unk34 = 1;
         break;
     case 11:
-        if (data_ov020_0228204c.unk9c4 && gOv020_DuelInfo.unk1e4 != 1) {
+        if (data_ov020_0228204c.puzzle && gOv020_DuelInfo.unk1e4 != 1) {
             d->unk0 = 0;
             return;
         }

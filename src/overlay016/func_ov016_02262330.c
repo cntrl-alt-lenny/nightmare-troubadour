@@ -1,8 +1,5 @@
 #include "game/memory_clear.h"
-
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct GraphicsFile GraphicsFile;
+#include "game/ov000_shared.h"
 
 typedef struct {
     u16 unk0;
@@ -33,21 +30,6 @@ typedef struct {
     MenuArea area;
 } GraphicsLoadRequest;
 
-typedef struct {
-    char pad0[0x110];
-    GraphicsFile *unk110;
-    char pad114[0x14];
-    int unk128;
-    u32 unk12c_0 : 2;
-    u32 unk12c_2 : 8;
-    u32 phase : 8;
-    u32 unk12c_18 : 2;
-    u32 waitsForKey : 1;
-    u32 choice : 4;
-    u32 unk12c_25 : 7;
-} Story;
-
-extern Story data_ov000_0225cf5c;
 extern const MenuAreas data_ov016_022685bc;
 extern u16 *Layer_GetMap(int layer);
 extern int func_0201bafc(void *dest);

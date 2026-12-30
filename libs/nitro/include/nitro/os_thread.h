@@ -35,17 +35,9 @@ struct OSThread {
     u32 unk74;
     OSMutex *wantedMutex; /* 0x78: set by OS_LockMutex while it waits */
     OSMutexQueue mutexes; /* 0x7c: the mutexes it holds */
-    char unk84[0x2c];
-};
+    char unk84[0x10];
+}; /* 0x94 bytes, from gOsIdleThread to the next label and within CardService */
 
 #define OS_THREAD_READY 1
-
-/* The scheduler's state, gOsThreadInfo. Evidence: OSi_RescheduleThread. */
-typedef struct OSThreadInfo {
-    char unk00[0x8];
-    OSThread *current; /* 0x08 */
-    OSThread *list;    /* 0x0c: the first that can run is next, OS_SelectThread */
-    void (*onSwitch)(OSThread *from, OSThread *to);
-} OSThreadInfo;
 
 #endif

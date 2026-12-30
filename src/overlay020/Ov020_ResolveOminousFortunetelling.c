@@ -1,6 +1,7 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_types.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
 typedef struct {
@@ -13,13 +14,6 @@ typedef struct {
     u8 pad4[4];
     u16 targets[1];
 } Ov020EffectView;
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 
 extern int Ov020_RunCanActivateTest(Ov020Effect *effect, Ov020Effect *context);
 extern void Ov020_RequestRandomHandIndexOrRemoval(int player, int value);
@@ -43,7 +37,7 @@ int Ov020_ResolveOminousFortunetelling(Ov020EffectView *effect, Ov020EffectView 
         Ov020_RequestRandomHandIndexOrRemoval(1 - effect->player, 0);
         return 0x7f;
     case 0x7f:
-        gOv020_Chain.targetIndex = data_ov020_02282a4c.unk6c;
+        gOv020_Chain.targetIndex = data_ov020_02282a4c.replyValues[0];
         if (gOv020_PlayerTypes[effect->player] == 1) {
             data_ov020_0228204c.dialogResult = 0;
         } else {

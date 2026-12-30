@@ -1,19 +1,4 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    char padc[0xdc];
-} Deck;
-
-typedef struct {
-    u8 unk0;
-    char unk1[0x17];
-    Deck unk18;
-} NamedDeck;
+#include "game/named_deck.h"
 
 extern int data_02096f98;
 
@@ -45,8 +30,8 @@ int func_02007b34(int index, NamedDeck *entry) {
             if (data_02096f98 == 0 && header[0] == 0x59475243) {
                 data_02096f98 |= !func_02052128(address + 8, entry, sizeof(NamedDeck), 0, 0, 0);
                 if (data_02096f98 == 0) {
-                    if (entry->unk1[0] && entry->unk18.unk0 <= 80 &&
-                        entry->unk18.unk8 <= 15 && entry->unk18.unk4 <= 15 &&
+                    if (entry->name[0] && entry->deck.count <= 80 &&
+                        entry->deck.fusionCount <= 15 && entry->deck.sideCount <= 15 &&
                         header[1] == func_02009154(entry, sizeof(NamedDeck))) {
                         result = 1;
                     } else {

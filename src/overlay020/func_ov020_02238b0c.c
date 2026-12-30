@@ -1,17 +1,9 @@
 #include "game/ov020_chain_state.h"
+#include "game/ov020_duel_link.h"
 
-typedef struct {
-    u8 pad0[0x33d];
-    u8 unk33d;
-    u8 unk33e;
-    u8 unk33f;
-} Unk_0227ff30;
-
-extern Unk_0227ff30 data_ov020_0227ff30;
 extern Ov020Effect data_ov020_02280234;
 extern Ov020Effect data_ov020_0228024c;
 extern int func_ov020_0222b748(Ov020Effect *effect, Ov020Effect *previous);
-extern void Ov020_SendLinkMessage(int message, int header, void *payload, int bytes);
 
 int func_ov020_02238b0c(void) {
     Ov020Effect *effect = &data_ov020_02280234;

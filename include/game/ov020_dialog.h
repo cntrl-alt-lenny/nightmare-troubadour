@@ -5,12 +5,12 @@
 #include "ov020_rewards.h"
 
 typedef struct {
-    int active, highlight, unk08;
-    int x, y, unk14;
+    int active, highlight, label;
+    int x, y, tiles;
     int pressTicks, unk1c;
 } Ov020DialogButton;            /* 0x20 */
 
-/* Starts at 0x1f8 in the dialogue. The C++ draw method supplies the first word. */
+/* Starts at 0x1e8 in the dialogue. The C++ draw method supplies the first word. */
 typedef struct {
     void *unk00;
     int x, y;
@@ -29,43 +29,35 @@ typedef union {
     struct { u16 unk00_b, unk02;};
 } Ov020SortEntry;
 
-typedef struct Ov020ListView {
-    int active, mode;
-    char unk08[0x18];
-    int index, count, unk28;
-    char unk2c[0x3c];
-    Ov020SortEntry *entries, *unk6c, *unk70;
-    char unk74[0x1d0];
-} Ov020ListView;
-
 typedef struct Ov020Dialog {
-    /* C++ constructs the slider directly. The other views belong to the C callers. */
     union {
-        Ov020ListView unk00;
-        Ov020Rewards unk00_b;
+        Ov020Rewards rewards;
         struct {
             int active, mode;
-            char unk08[0xc];
-            int selection, invalid, unk1c;
-            int index, count, unk28, unk2c;
-            int row, height, fade, unk3c;
-            int unk40, unk44, unk48, total;
-            char unk50[0x10];
-            int cursor, unk64;           /* cursor 0 for cards, 1 for choices, 2..9 for sorting */
-            int *entries;               /* 0x68, display order to list index */
-            char unk6c[0x8];
-            u16 cursorPalette[16];     /* 0x74 */
+            u32 unk8;
+            int unkC;
+            int selection, invalid, cancel, index;
+            int count, unk24, row, height;
+            int fade, unk34, unk38, total;
+            int unk40, unk44;
+            char pad48[8];
+            int cursor, sort;           /* 0x50 */
+            union { int *entries; Ov020SortEntry *sorted; };
+            Ov020SortEntry *unk5c;
+            union { int *unk60; Ov020SortEntry *sorted60; };
+            u16 cursorPalette[16];
             union {
-                char unk94[0x100];
-                u16 unk94_b[128];
-                u16 unk94_c[128];
-                int frameRows[3][16];
+                u16 frameRows[4][32];  /* 0x84, one 32-tile screen row each */
+                u16 unk84[128];
+                struct { char pad84[0x80]; u16 unk104, unk106, unk108, unk10a; };
             };
-            int unk194;
+            int options;                /* 0x184 */
             Ov020DialogButton buttons[3];
-            Ov020Slider unk1f8;
+            Ov020Slider slider;
         };
     };
-} Ov020Dialog;
+} Ov020Dialog;                          /* 0x234 bytes */
+
+extern Ov020Dialog data_ov020_02282c80;
 
 #endif /* GAME_OV020_DIALOG_H_ */

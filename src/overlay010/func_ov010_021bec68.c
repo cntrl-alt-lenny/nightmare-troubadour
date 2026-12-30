@@ -1,12 +1,6 @@
 #include "game/memory_clear.h"
 #include "game/save.h"
-
-typedef struct TextState {
-    int unk0;
-    int unk4;
-    int x;
-    int y;
-} TextState;
+#include "game/text.h"
 
 typedef struct {
     char pad0[0x20];
@@ -21,13 +15,9 @@ extern unsigned char data_ov010_021bfbbc[];
 
 extern char *G2_GetBG3CharPtr(void);
 extern void *G2_GetBG3ScrPtr(void);
-extern char *GameText_Get(int id);
 extern int OS_SPrintf(char *dst, const char *format, ...);
 extern unsigned char *strcat(unsigned char *dst, const unsigned char *src);
 extern int func_02000d5c(const char *string, int size);
-extern void Text_InitArea(TextState *text, int width, int height);
-extern void Text_Draw(TextState *text, const char *string, char *tiles, int x, int y, int size);
-extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 
 int func_ov010_021bec68(PackInfo *info) {
     char text[64];

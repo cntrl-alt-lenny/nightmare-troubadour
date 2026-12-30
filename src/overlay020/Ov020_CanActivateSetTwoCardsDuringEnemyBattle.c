@@ -5,7 +5,7 @@
 extern int Ov020_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 extern int Ov020_CanSpecialSummon(int player);
 
-int Ov020_CanActivateSetTwoCardsDuringEnemyBattle(Ov020Effect *effect) {
+int Ov020_CanActivateSetTwoCardsDuringEnemyBattle(Ov020Effect *effect, Ov020Effect *unusedPrevious) {
     if (data_ov020_0228204c.turnPlayer == effect->player) {
         return 0;
     }

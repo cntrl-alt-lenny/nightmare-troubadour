@@ -1,12 +1,8 @@
-typedef struct CardRomReader {
-    void (*read)(struct CardRomReader *request);
-} CardRomReader;
+#include "game/card_service.h"
 
-extern CardRomReader gCardRomReader;
-extern int CARDi_ReadFromCache(CardRomReader *request);
 extern void func_02052990(void);
 
-void func_0205259c(void) {
+void func_0205259c(CardService *unusedService) {
     CardRomReader *request = &gCardRomReader;
 
     if (CARDi_ReadFromCache(request)) {

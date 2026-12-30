@@ -28,7 +28,9 @@ typedef struct Ov005_021c0ef4 {
     int unk18;
     int unk1c;
     int unk20;
-    u8 pad24[0x48];
+    u8 pad24[8];
+    int unk2c;
+    u8 pad30[0x3c];
     int unk6c;
     int unk70;
 } Ov005_021c0ef4;                   /* 0x74 bytes */

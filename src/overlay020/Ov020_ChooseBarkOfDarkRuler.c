@@ -1,13 +1,7 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
+#include "game/ov020_request_values.h"
 
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6C;
-    u16 unk6E;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 extern int Ov020_ChooseFieldTarget(Ov020Effect *effect, Ov020Effect *previous);
 extern void Ov020_ComputeCardStats(int player, int slot, int *stats);
 extern void Ov020_RequestNumber(int player, int effectId, int selection);
@@ -45,7 +39,7 @@ int Ov020_ChooseBarkOfDarkRuler(Ov020Effect *effect, Ov020Effect *previous) {
         gOv020_Chain.choiceState++;
         return 0;
     case 11:
-        amount = data_ov020_02282a4c.unk6C * 100;
+        amount = data_ov020_02282a4c.replyValues[0] * 100;
         Ov020_QueueLoseLifePointsAsCost(effect->player, amount);
         effect->targets[2] = amount;
         return 1;

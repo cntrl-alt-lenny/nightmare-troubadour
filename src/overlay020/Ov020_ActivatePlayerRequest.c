@@ -1,20 +1,14 @@
 #include "game/ov020_duel_info.h"
+#include "game/ov020_duel_link.h"
 #include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u8 pad0[0x300];
-    u32 unk300;
-} Unk_0227ff30;
 
 typedef struct {
     u16 unk0;
     u8 unk2[0x10];
 } UnkMessage;
 
-extern Unk_0227ff30 data_ov020_0227ff30;
 extern void Ov020_CopyDuelBytes(void *dst, const void *src, unsigned int size);
-extern void Ov020_SendLinkMessage(int message, int header, void *payload, int bytes);
 
 void Ov020_ActivatePlayerRequest(void) {
     UnkMessage message;

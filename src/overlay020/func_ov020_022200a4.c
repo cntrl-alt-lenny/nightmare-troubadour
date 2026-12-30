@@ -1,54 +1,10 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov020_battle.h"
+#include "game/ov020_chain_state.h"
+#include "game/ov020_duel_info.h"
+#include "game/ov020_event_detail.h"
+#include "game/ov020_turn_view.h"
 
-typedef struct {
-    char pad0[0x4c8];
-    int eventCount;
-} UnkState;
-
-typedef struct {
-    u32 unk0_0 : 14;
-    u32 countsAsDestroyed : 1;
-    u32 unk0_15 : 3;
-    u32 destination : 4;
-    u32 unk0_22 : 10;
-} UnkDeparture;
-
-typedef struct {
-    u32 unk0_0 : 8;
-    u32 player : 1;
-    u32 unk0_9 : 7;
-    u32 bit16 : 1;
-    u32 unk0_17 : 15;
-} UnkEventDetail;
-
-typedef struct {
-    u32 unk0_0 : 21;
-    u32 target : 1;
-    u32 unk0_22 : 10;
-} UnkDamage;
-
-typedef struct {
-    char pad0[0x9b0];
-    int turnPlayer;
-} Unk_0228204c;
-
-typedef struct {
-    int unk0;
-    int localPlayer;
-} Ov020DuelInfo;
-
-typedef struct {
-    int player;
-} Ov020Battle;
-
-extern UnkState gOv020_Chain;
 extern u8 data_ov020_02280744[];
-extern u32 gOv020_Chain_EventDetails[];
-extern Unk_0228204c data_ov020_0228204c;
-extern Ov020DuelInfo gOv020_DuelInfo;
-extern Ov020Battle gOv020_Battle;
 extern char data_ov020_0227e064[];
 
 extern void Ov020_CopyDialogText(char *destination, unsigned int text);
@@ -62,7 +18,7 @@ void func_ov020_022200a4(char *prompt) {
     *prompt = 0;
     if (gOv020_Chain.eventCount != 0) {
         event = data_ov020_02280744[gOv020_Chain.eventCount - 1];
-        details = gOv020_Chain_EventDetails[gOv020_Chain.eventCount - 1];
+        details = gOv020_Chain_EventDetails[gOv020_Chain.eventCount - 1].raw;
         switch (event) {
         case 1:
             Ov020_CopyDialogText(prompt, 0x3e);
@@ -91,7 +47,7 @@ void func_ov020_022200a4(char *prompt) {
         case 8:
         case 9:
         case 10: {
-            UnkEventDetail *selection = (UnkEventDetail *)&details;
+            Ov020EventDetail *selection = (Ov020EventDetail *)&details;
             switch (event) {
             case 6:
                 message = 0xfc;
@@ -128,7 +84,7 @@ void func_ov020_022200a4(char *prompt) {
             Ov020_CopyDialogText(prompt, 0x105);
             break;
         case 15:
-            Ov020_CopyDialogText(prompt, 0xb9 + (((UnkDamage *)&details)->target == (gOv020_DuelInfo.localPlayer ^ 1)));
+            Ov020_CopyDialogText(prompt, 0xb9 + (((DamageEvent *)&details)->bits.target == (gOv020_DuelInfo.localPlayer ^ 1)));
             break;
         case 22:
             Ov020_CopyDialogText(prompt, 0xb8);
@@ -140,17 +96,17 @@ void func_ov020_022200a4(char *prompt) {
             Ov020_CopyDialogText(prompt, 0xb3);
             break;
         case 16:
-            Ov020_CopyDialogText(prompt, 0xbd + (((UnkEventDetail *)&details)->bit16 == (gOv020_DuelInfo.localPlayer ^ 1)));
+            Ov020_CopyDialogText(prompt, 0xbd + (((Ov020EventDetail *)&details)->unk0_16 == (gOv020_DuelInfo.localPlayer ^ 1)));
             break;
         case 24:
             Ov020_CopyDialogText(prompt, 0xc4);
             break;
         case 25:
-            Ov020_CopyDialogText(prompt, 0xc5 + (((UnkEventDetail *)&details)->player == (gOv020_DuelInfo.localPlayer ^ 1)));
+            Ov020_CopyDialogText(prompt, 0xc5 + (((Ov020EventDetail *)&details)->player == (gOv020_DuelInfo.localPlayer ^ 1)));
             break;
         case 27: {
-            UnkEventDetail *selection = (UnkEventDetail *)&details;
-            UnkDeparture *departure = (UnkDeparture *)selection;
+            Ov020EventDetail *selection = (Ov020EventDetail *)&details;
+            SlotDepartureEvent *departure = &selection->departure;
             if (departure->countsAsDestroyed) {
                 Ov020_CopyDialogText(prompt, 0x10b);
             } else {
@@ -169,7 +125,7 @@ void func_ov020_022200a4(char *prompt) {
             Ov020_CopyDialogText(prompt, 0xc8);
             break;
         case 29:
-            Ov020_CopyDialogText(prompt, 0xc9 + (((UnkEventDetail *)&details)->player == (gOv020_DuelInfo.localPlayer ^ 1)));
+            Ov020_CopyDialogText(prompt, 0xc9 + (((Ov020EventDetail *)&details)->player == (gOv020_DuelInfo.localPlayer ^ 1)));
             break;
         case 30:
             Ov020_CopyDialogText(prompt, 0xcb);

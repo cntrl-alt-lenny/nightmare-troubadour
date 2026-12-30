@@ -1,6 +1,6 @@
+#include "game/save.h"
+
 typedef signed short s16;
-typedef unsigned short u16;
-typedef unsigned int u32;
 
 typedef struct Item {
     s16 unk0;
@@ -31,12 +31,6 @@ typedef struct Menu {
     int unk60;
 } Menu;
 
-typedef struct Struct_02096fa8 {
-    char pad0[0xc64];
-    u32 unkC64[8];
-    u32 unkC84[2];
-} Struct_02096fa8;
-
 typedef struct Unk_020974a8 {
     char pad0[0xf4];
     u16 unkF4;
@@ -48,7 +42,6 @@ extern Item data_ov006_021bf204[3];
 extern Item data_ov006_021bf284[36];
 extern Item data_ov006_021bf4c4[3][12];
 extern Item data_ov006_021bf704[192];
-extern Struct_02096fa8 gSave;
 extern Unk_020974a8 data_020974a8;
 
 extern Node *func_ov006_021bcfac(Menu *self);
@@ -120,7 +113,7 @@ int func_ov006_021bd00c(Menu *self) {
                     node = node->next;
                 }
                 func_ov006_021bcf20(self, node, added, 0);
-                if (((1 << (i % 32)) & gSave.unkC64[i / 32]) == 0) {
+                if (((1 << (i % 32)) & gSave.unkc64[i / 32]) == 0) {
                     self->unk5C = 1;
                 }
             }
@@ -154,7 +147,7 @@ int func_ov006_021bd00c(Menu *self) {
                     node = node->next;
                 }
                 func_ov006_021bcf20(self, node, added, 0);
-                if (((1 << (i % 32)) & gSave.unkC84[i / 32]) == 0) {
+                if (((1 << (i % 32)) & gSave.unkc84[i / 32]) == 0) {
                     self->unk60 = 1;
                 }
             }

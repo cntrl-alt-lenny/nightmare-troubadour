@@ -4,8 +4,6 @@
 
 struct SoundEntry;
 
-extern Ov011_0226d06c data_ov011_0226d06c;
-
 extern void func_ov011_02261b54(void);
 extern void func_ov011_02261b80(void);
 extern int func_ov011_02264ba4(int from, int index, int to);

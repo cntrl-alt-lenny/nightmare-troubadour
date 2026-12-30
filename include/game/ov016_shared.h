@@ -73,7 +73,7 @@ typedef struct Ov016Record {
         };
         struct {
             u8 pad8_3[0xe8];
-            int unkf0;
+            void (*unkf0)(unsigned short *);
         };
     };
 } Ov016Record;                      /* 0xf8 bytes */

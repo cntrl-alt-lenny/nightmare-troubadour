@@ -1,36 +1,20 @@
-typedef unsigned short u16;
-
-typedef struct File {
-    char pad0[0x14];
-    int result;
-} File;
-
-typedef struct Archive {
-    char pad0[0xc];
-    u16 syncQueue;
-    u16 waitQueue;
-    unsigned int flags;
-    char pad14[4];
-    File *pendingList;
-} Archive;
+#include "game/file_system.h"
 
 extern int OS_DisableIrq(void);
-extern void OS_WakeupThread(u16 *queue);
+extern void OS_WakeupThread(OSThreadQueue *queue);
 extern int OS_RestoreIrq(int state);
-extern void FSi_ReleaseCommand(File *file, int result);
-extern File *FSi_NextCommand(Archive *archive);
-extern void FSi_ExecuteAsyncCommand(File *self);
+extern void FSi_ReleaseCommand(FsFile *file, int result);
 
-static inline int is_async(Archive *archive) {
-    return (archive->flags & 0x100) ? 1 : 0;
+static inline int is_async(FSArchive *archive) {
+    return (archive->flags & FS_ARCHIVE_ASYNC_WAIT) ? 1 : 0;
 }
 
-void func_0204dc48(Archive *archive, int result) {
+void func_0204dc48(FSArchive *archive, int result) {
     if (is_async(archive) != 0U) {
-        File *file = archive->pendingList;
-        File *next;
+        FsFile *file = archive->pendingList;
+        FsFile *next;
 
-        archive->flags &= ~0x100;
+        archive->flags &= ~FS_ARCHIVE_ASYNC_WAIT;
         FSi_ReleaseCommand(file, result);
         next = FSi_NextCommand(archive);
         if (next == 0) {
@@ -38,11 +22,11 @@ void func_0204dc48(Archive *archive, int result) {
         }
         FSi_ExecuteAsyncCommand(next);
     } else {
-        File *file = archive->pendingList;
+        FsFile *file = archive->pendingList;
         int irq = OS_DisableIrq();
 
         file->result = result;
-        archive->flags &= ~0x200;
+        archive->flags &= ~FS_ARCHIVE_SYNC_WAIT;
         OS_WakeupThread(&archive->syncQueue);
         OS_RestoreIrq(irq);
     }

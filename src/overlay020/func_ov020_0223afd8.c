@@ -1,13 +1,8 @@
 #include "game/ov020_duel.h"
 #include "game/ov020_player_types.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 extern void func_ov020_021b8808(int text, int low, int high);
 
 int func_ov020_0223afd8(int player, int effectId, int amount) {
@@ -42,7 +37,7 @@ int func_ov020_0223afd8(int player, int effectId, int amount) {
         data_ov020_0228204c.requestState++;
         return 0;
     default:
-        data_ov020_02282a4c.unk6c = data_ov020_0228204c.dialogResult;
+        data_ov020_02282a4c.replyValues[0] = data_ov020_0228204c.dialogResult;
         return 1;
     }
 }

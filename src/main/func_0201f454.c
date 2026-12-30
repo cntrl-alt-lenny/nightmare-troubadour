@@ -1,17 +1,4 @@
-typedef struct {
-    char pad0[0x14];
-    short unk14;
-    short unk16;
-} ScriptQueue;
-
-typedef struct {
-    char pad0[0x3114];
-    short unk3114;
-    short unk3116;
-} ScriptShared;
-
-extern ScriptQueue data_021908f4; /* lies inside gScriptShared, at 0x3100 */
-extern ScriptShared gScriptShared;
+#include "game/script_state.h"
 
 int func_0201f454(void) {
     ScriptShared *shared = &gScriptShared;

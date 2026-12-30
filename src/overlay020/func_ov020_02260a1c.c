@@ -1,13 +1,5 @@
+#include "game/text.h"
 #include <nitro/g2.h>
-
-typedef unsigned int u32;
-
-typedef struct TextState {
-    int unk0;
-    int unk4;
-    int x;
-    int y;
-} TextState;
 
 typedef struct Dialog {
     int unk0;
@@ -24,7 +16,6 @@ extern int func_ov020_021b9da4(int index);
 extern char *DialogText_Get(int index);
 extern char *Card_GetName(int id);
 extern int Runtime_GetStringLength(const unsigned char *s);
-extern void Text_InitArea(TextState *text, int width, int height);
 extern void func_02001364(TextState *text, const char *string, char *tiles, int x, int y, int size);
 
 int func_ov020_02260a1c(Dialog *dialog) {

@@ -1,9 +1,5 @@
 #include "game/ov020_chain_state.h"
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6C;
-} Unk_02282a4c;
+#include "game/ov020_request_values.h"
 
 typedef struct {
     u32 id : 13;
@@ -12,8 +8,6 @@ typedef struct {
     u32 index : 7;
     u32 unk0_29 : 3;
 } Unk_Card;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 
 extern void Ov020_RequestChooseHandCard(int player, int effectId);
 extern void Ov020_RequestChooseOtherHandCard(int player, int effectId, int value);
@@ -38,7 +32,7 @@ int Ov020_ResolveTheForcefulSentry(Ov020Effect *effect) {
         }
         return 0x7f;
     case 0x7f:
-        index = data_ov020_02282a4c.unk6C;
+        index = data_ov020_02282a4c.replyValues[0];
         owner = Ov020_GetCardWord(handPlayer, 0xb, index)->player;
         Ov020_QueueMoveCopyHandToDeck(handPlayer, index, 1);
         Ov020_QueueDeckShuffle(owner);

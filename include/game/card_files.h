@@ -18,16 +18,22 @@ typedef struct {
 typedef struct CardFiles {
     int unk00;
     char *names;
-    int *words;
+    union {
+        int *words;
+        TextOffsets *offsets;
+    };
     u16 *sortOrder;
     int *dialogOffsets;
     char *dialog;
     int *gameOffsets;
     char *gameText;
-    char unk20[0x10];
+    int *unk20;
+    char *unk24;
+    char *unk28;
+    int *unk2c;
     CardRecord *cards;
+    int *unk34;
     u16 *indices;
-    CardLink *unk38;
 } CardFiles;                        /* 0x3c bytes */
 
 #endif

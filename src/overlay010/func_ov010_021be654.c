@@ -1,6 +1,6 @@
 #include "game/memory_clear.h"
-
-typedef unsigned int u32;
+#include "game/ov003_shared.h"
+#include "game/save.h"
 
 typedef struct {
     void *unk0;
@@ -18,31 +18,14 @@ typedef struct {
     int unk164[23];
 } Struct_ov010_021bfc3c;
 
-typedef struct {
-    char pad0[0xc60];
-    int unkC60;
-} Struct_02096fa8;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-    int unk14;
-    int unk18;
-} UnkStruct_021b8df4;
-
 extern char data_ov010_021bfc3c[];
-extern Struct_02096fa8 gSave;
-extern UnkStruct_021b8df4 data_ov003_021bb378;
 
 extern int func_02027984(u32 pack, int *out, int capacity);
 extern void *func_020274c8(const char *arg0);
 extern u32 Card_GetId(int index);
 extern int Card_IsToken(int id);
 extern int func_ov003_021b8fb8(void *arg0);
-extern int func_ov003_021b8df4(UnkStruct_021b8df4 *arg0, int arg1, int arg2, int arg3);
+extern int func_ov003_021b8df4(Ov003_021b8e4c *arg0, int arg1, int arg2, int arg3);
 
 int func_ov010_021be654(Struct_ov010_021bfc3c *self) {
     int cards[60];
@@ -62,7 +45,7 @@ int func_ov010_021be654(Struct_ov010_021bfc3c *self) {
     self->unk10 = 0;
     self->unk4C = 0;
     for (i = 0; i < 22; i++) {
-        if ((1 << i) & gSave.unkC60) {
+        if ((1 << i) & gSave.unkc60) {
             self->unk50[self->unk4C] = i + 1;
             count = func_02027984(self->unk50[self->unk4C], cards, 60);
             owned = 0;

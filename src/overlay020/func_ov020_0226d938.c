@@ -1,11 +1,5 @@
+#include "game/ov020_status.h"
 #include "game/ov020_duel_info.h"
-
-typedef struct {
-    char pad0[8];
-    int slide;
-    char padc[0x10];
-    int lifePoints[2];
-} Ov020StatusPanel;
 
 typedef struct {
     u32 attr;
@@ -17,7 +11,7 @@ extern OamManager data_ov020_02282b14;
 
 extern int NNS_G2dEntryOamManagerOam(OamManager *manager, const Sprite *entries, int count);
 
-void func_ov020_0226d938(Ov020StatusPanel *self, int side) {
+void func_ov020_0226d938(Ov020DuelStatus *self, int side) {
     int digits[5];
     Sprite digit, icon, bar;
     int y, x, value, i, n, cursor, reverse;

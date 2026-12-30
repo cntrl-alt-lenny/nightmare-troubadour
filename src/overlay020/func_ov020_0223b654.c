@@ -1,14 +1,7 @@
 #include "game/ov020_player.h"
 #include "game/ov020_player_types.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-    u16 unk6e;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 
 extern int func_ov020_02245108(int player, int target, int slot, int a, int b);
 extern u32 Card_GetAttribute(int id);
@@ -68,8 +61,8 @@ int func_ov020_0223b654(int player, int options) {
         while (!(mask & (1 << (first - 1)))) {
             first++;
         }
-        data_ov020_02282a4c.unk6c = mask;
-        data_ov020_02282a4c.unk6e = first;
+        data_ov020_02282a4c.replyValues[0] = mask;
+        data_ov020_02282a4c.replyValues[1] = first;
         return 1;
     }
     return 1;

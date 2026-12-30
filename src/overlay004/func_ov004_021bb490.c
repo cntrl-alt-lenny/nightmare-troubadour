@@ -5,7 +5,7 @@
 extern void func_020274b4(int id, int count);
 extern void func_02027538(int id, int count);
 extern int func_ov004_021bd154(void **handle);
-extern int func_ov004_021bdaa8(Ov004_021bdaa8 *self);
+extern int func_ov004_021bdaa8(Ov004_021bd310 *self);
 extern int func_ov004_021bdc8c(Ov004_021bedd4 *self);
 extern int func_0201f2cc(void);
 extern void func_02026f24(void);

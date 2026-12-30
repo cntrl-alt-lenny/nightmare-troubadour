@@ -1,5 +1,6 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
+#include "game/ov020_request_values.h"
 
 typedef struct {
     u16 id;
@@ -15,14 +16,6 @@ typedef struct {
     u16 unk6;
     u16 targets[5];
 } Ov020EffectView;
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-    u16 unk6e;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 
 extern int Ov020_CanActivateWithFiveListableCards(Ov020Effect *self, Ov020Effect *unused1);
 extern void Ov020_ShowPrompt(int player, int text);
@@ -63,11 +56,11 @@ int Ov020_ResolvePainfulChoice(Ov020EffectView *effect, Ov020EffectView *previou
         func_ov020_02238c94(1 - effect->player, effect->id, cards, 5);
         return 0x7c;
     case 0x7c:
-        Ov020_FormatText(text, 0x108, Card_GetName(data_ov020_02282a4c.unk6c));
+        Ov020_FormatText(text, 0x108, Card_GetName(data_ov020_02282a4c.replyValues[0]));
         Ov020_ShowPrompt(effect->player, (int)text);
         return 0x7b;
     case 0x7b:
-        func_ov020_021d46c0(effect->player, Ov020_GetCardWordByCopy(data_ov020_02282a4c.unk6e));
+        func_ov020_021d46c0(effect->player, Ov020_GetCardWordByCopy(data_ov020_02282a4c.replyValues[1]));
         return 0x7a;
     case 0x7a:
         Ov020_SendDeckTopToGrave(effect->player, 4, 0);

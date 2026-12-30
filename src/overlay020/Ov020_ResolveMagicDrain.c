@@ -1,11 +1,6 @@
 #include "game/ov020_chain_state.h"
+#include "game/ov020_request_values.h"
 
-typedef struct {
-    char pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 extern int Ov020_HasDiscardCostCards(int player, int count, int excludedCopy, int monstersOnly, int spellsOnly);
 extern void Ov020_RequestCardPrompt(int player, int effectId);
 extern void Ov020_RequestDiscardAsCost(int player, int count, int monstersOnly, int spellsOnly);
@@ -25,7 +20,7 @@ int Ov020_ResolveMagicDrain(Ov020Effect *effect, Ov020Effect *previous) {
         Ov020_RequestCardPrompt(1 - effect->player, effect->id);
         return 0x7f;
     case 0x7f:
-        if (data_ov020_02282a4c.unk6c == 0) {
+        if (data_ov020_02282a4c.replyValues[0] == 0) {
             return 0x7e;
         }
         Ov020_RequestDiscardAsCost(1 - effect->player, 1, 0, 1);

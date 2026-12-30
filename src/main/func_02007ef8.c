@@ -1,28 +1,10 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u32 unk0;
-    u32 unk4_0 : 3;
-    u32 unk4_3 : 29;
-    char pad8[0xc8c];
-} Struct_02096fa8;
-
-typedef struct {
-    char unk0[8];
-    u16 unk8 : 8;
-    u16 unk9 : 1;
-} Unk02096f9c;
+#include "game/save.h"
 
 typedef struct {
     u32 unk0;
     u32 unk4;
-    u8 unk8[sizeof(Struct_02096fa8)];
+    u8 unk8[sizeof(Save)];
 } SaveBlock;
-
-extern Struct_02096fa8 gSave;
-extern Unk02096f9c data_02096f9c;
 
 extern void Scene_RecordCurrent(void);
 extern void func_02007e48(void);
@@ -47,7 +29,7 @@ int func_02007ef8(void) {
 
     Scene_RecordCurrent();
     func_02007e48();
-    gSave.unk0 = 0x59474454;
+    gSave.unk00 = 0x59474454;
     data = block.unk8;
     size = func_0204b174(&gSave, sizeof(gSave), data);
     if (size == 0) {
@@ -66,7 +48,7 @@ int func_02007ef8(void) {
                 if (result != 0) {
                     func_02009190();
                     data_02096f9c.unk9 = 1;
-                    result = func_02052058(0, &data_02096f9c, 12, 0, 0, 0);
+                    result = func_02052058(0, &data_02096f9c, sizeof(data_02096f9c), 0, 0, 0);
                 }
             }
             Cartridge_UnlockBackup(lock);

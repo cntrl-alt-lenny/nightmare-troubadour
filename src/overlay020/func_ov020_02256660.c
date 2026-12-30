@@ -1,4 +1,6 @@
+#include "game/ov020_dialog.h"
 #include "game/ov020_oam.h"
+#include "game/ov020_status.h"
 #include "game/shared_scene.h"
 
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
@@ -28,11 +30,9 @@ typedef struct {
 
 typedef struct Unk_02282b80 Unk_02282b80;
 typedef struct Ov020Banner Ov020Banner;
-typedef struct Unk_02282c80 Unk_02282c80;
 typedef struct Unk_022834ac Unk_022834ac;
 typedef struct Unk_02282ec4 Unk_02282ec4;
 typedef struct Unk_02283540 Unk_02283540;
-typedef struct Ov020StatusPanel Ov020StatusPanel;
 typedef struct Ov020CardText Ov020CardText;
 typedef struct Unk_022835d4 Unk_022835d4;
 typedef struct Ov020SpriteEffect Ov020SpriteEffect;
@@ -40,11 +40,9 @@ typedef struct Ov020SpriteEffect Ov020SpriteEffect;
 extern Unk_02282ac8 data_ov020_02282ac8;
 extern Unk_02282b80 data_ov020_02282b80;
 extern Ov020Banner data_ov020_02282eb4;
-extern Unk_02282c80 data_ov020_02282c80;
 extern Unk_022834ac data_ov020_022834ac;
 extern Unk_02282ec4 data_ov020_02282ec4;
 extern Unk_02283540 data_ov020_02283540;
-extern Ov020StatusPanel data_ov020_02283560;
 extern Ov020CardText data_ov020_022835c4;
 extern Unk_022835d4 data_ov020_022835d4;
 extern Ov020SpriteEffect data_ov020_02284280;
@@ -56,11 +54,11 @@ extern void func_02005d1c(void);
 extern void func_020065f8(void);
 extern void func_ov020_02259348(Unk_02282b80 *self);
 extern void func_ov020_02264160(Ov020Banner *banner);
-extern void func_ov020_0225cf54(Unk_02282c80 *self);
+extern void func_ov020_0225cf54(Ov020Dialog *self);
 extern void func_ov020_0226a28c(Unk_022834ac *self);
 extern void func_ov020_02266fe4(Unk_02282ec4 *self);
 extern void func_ov020_0226b620(void *self);
-extern void func_ov020_0226dcf4(Ov020StatusPanel *self);
+extern void func_ov020_0226dcf4(Ov020DuelStatus *self);
 extern void Ov020_UpdateCardText(Ov020CardText *view);
 extern void func_ov020_02273c68(Unk_022835d4 *self);
 extern void Ov020_UpdateSpriteEffects(Ov020SpriteEffect *effects);
@@ -68,11 +66,11 @@ extern int ScriptPlayer_Update(void);
 extern void func_0200b2dc(void);
 extern int func_ov020_021ba040(void);
 extern void func_ov020_02263e00(Ov020Banner *banner);
-extern void func_ov020_0225ad7c(Unk_02282c80 *self);
+extern void func_ov020_0225ad7c(Ov020Dialog *self);
 extern void func_ov020_02269f5c(Unk_022834ac *self);
 extern void func_ov020_02266f90(Unk_02282ec4 *self);
 extern void func_ov020_0226adf0(Unk_02283540 *self);
-extern void func_ov020_0226c340(Ov020StatusPanel *self);
+extern void func_ov020_0226c340(Ov020DuelStatus *self);
 extern void func_ov020_0226e9c4(Ov020CardText *view);
 extern void func_ov020_02273c64(void *self);
 extern void func_ov020_022763f8(Ov020SpriteEffect *effects);

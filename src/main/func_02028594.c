@@ -1,6 +1,5 @@
+#include "game/card_text.h"
 #include "game/memory_clear.h"
-
-typedef unsigned short u16;
 
 typedef struct {
     char pad0[0xc];
@@ -23,23 +22,6 @@ typedef struct {
     int unk20;
 } GraphicsLoadRequest;
 
-typedef struct CardText {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
-    char pad24[0x34];
-    int unk58;
-    int unk5C;
-    int unk60;
-} CardText;
-
-extern CardText gCardText;
 extern const char *data_02063330[];
 extern const char data_02069d1c[];
 extern int OS_SPrintf(char *dst, const char *format, ...);
@@ -47,7 +29,6 @@ extern int func_0201bafc(void *dest);
 extern void *func_02006d98(const char *name, int align);
 extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern void func_02006d70(void *arg0);
-extern void *Layer_GetTiles(int layer);
 
 void func_02028594(int attribute) {
     char path[32];

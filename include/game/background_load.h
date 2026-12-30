@@ -5,7 +5,10 @@
 typedef struct GraphicsLoadRequest {
     void *file;
     char *spriteData;
-    int map;                        /* 0: that of the layer; -1: none */
+    union {
+        int map;                    /* 0: that of the layer; -1: none */
+        void *mapBuffer;
+    };
     int tileOffset;                 /* in the memory of the layer */
     short paletteOffset;            /* -1: no palette */
     unsigned short spriteCount;

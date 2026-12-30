@@ -2,14 +2,8 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_types.h"
+#include "game/ov020_request_values.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 replyValues[2];
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
 
 extern int Ov020_RunCanActivateTest(Ov020Effect *effect, Ov020Effect *context);
 extern void func_ov020_0224dcf4(int player, int cardId, Ov020AiFilter filter);

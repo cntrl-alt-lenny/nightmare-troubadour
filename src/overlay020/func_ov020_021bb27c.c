@@ -1,34 +1,9 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel_info.h"
+#include "game/ov020_duel_link.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_shared.h"
 #include "game/ov020_turn_view.h"
-
-typedef struct {
-    u16 message;
-    u16 args[0x17f];
-    u32 unk300_0 : 3;
-    u32 unk300_3 : 1;
-    u32 unk300_4 : 1;
-    u32 unk300_5 : 1;
-    u32 unk300_6 : 1;
-    u32 unk300_7 : 1;
-    u32 unk300_8 : 1;
-    u32 unk300_9 : 1;
-    u32 unk300_10 : 1;
-    u32 unk300_11 : 3;
-    u32 unk300_14 : 1;
-    u32 unk300_15 : 1;
-    u32 unk300_16 : 1;
-    u32 unk300_17 : 1;
-    u32 unk300_18 : 1;
-    u32 unk300_19 : 1;
-    u32 unk300_20 : 12;
-    u8 pad304[0x33d - 0x304];
-    u8 unk33D;
-    u8 unk33E;
-    u8 unk33F;
-} Unk_0227ff30;
 
 typedef struct {
     u8 pad0[0x1c];
@@ -43,7 +18,6 @@ typedef struct {
     u16 unk80;
 } Unk_02280674;
 
-extern Unk_0227ff30 data_ov020_0227ff30;
 extern u16 data_ov020_0227ff32[];
 extern u16 data_ov020_0227ff34[];
 extern Ov020Effect data_ov020_02280574[];
@@ -55,8 +29,6 @@ extern Unk_02280674 data_ov020_02280674;
 extern int func_ov020_02256e24(void *message);
 extern int func_ov020_02256e00(void);
 extern int func_ov020_021bb26c(void);
-extern void Ov020_AdjustLinkMessageBalance(int message, int sent);
-extern void Ov020_SendShortLinkMessage(int message, int first, int second, int third);
 extern int Ov020_ShowResultPrompt(void);
 extern void Ov020_CopyDuelBytes(void *dst, const void *src, unsigned int size);
 extern void func_ov020_0224149c(void);
@@ -204,7 +176,7 @@ int func_ov020_021bb27c(void) {
     case 27:
         data_ov020_02280230.unk1C = 0;
         Ov020_CopyDuelBytes(&data_ov020_02280234, data_ov020_0227ff32, size);
-        data_ov020_0227ff30.unk33D = 0;
+        data_ov020_0227ff30.unk33d = 0;
         data_ov020_0227ff30.unk300_17 = 1;
         return 1;
     case 28:
@@ -215,7 +187,7 @@ int func_ov020_021bb27c(void) {
     case 25:
         data_ov020_02280230.unk1C = 0;
         Ov020_CopyDuelBytes(&data_ov020_02280234, data_ov020_0227ff32, size);
-        data_ov020_0227ff30.unk33E = 0;
+        data_ov020_0227ff30.unk33e = 0;
         data_ov020_0227ff30.unk300_15 = 1;
         return 1;
     case 26:
@@ -227,7 +199,7 @@ int func_ov020_021bb27c(void) {
         data_ov020_02280230.unk42 = data_ov020_0227ff30.args[0];
         data_ov020_02280230.unk40 = data_ov020_02280230.unk42 > 1 ? 1 : 0;
         Ov020_CopyDuelBytes(&data_ov020_02280234, data_ov020_0227ff34, 2 * sizeof(Ov020Effect));
-        data_ov020_0227ff30.unk33F = 0;
+        data_ov020_0227ff30.unk33f = 0;
         data_ov020_0227ff30.unk300_19 = 1;
         return 1;
     case 24:

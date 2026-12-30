@@ -1,40 +1,10 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0x54];
-    void *unk54;
-    char pad58[0x84];
-} Ov000Object;
-
-typedef struct {
-    Ov000Object unk0[25];
-    char pad157c[8];
-    u16 unk1584;
-    char pad1586[2];
-    u32 unk1588_0 : 8;
-    u32 unk1588_8 : 8;
-    u32 unk1588_16 : 1;
-    u32 unk1588_17 : 3;
-    u32 unk1588_20 : 3;
-    u32 unk1588_23 : 3;
-    u32 unk1588_26 : 6;
-} Ov011Row;
-
-typedef struct {
-    char pad0[0xc9d8];
-    int unkc9d8;
-    int unkc9dc;
-    int unkc9e0;
-} Ov011_0226d06c;
+#include "game/ov011_shared.h"
 
 typedef struct {
     u8 unk0;
     u8 unk1;
 } Offset;
 
-extern Ov011_0226d06c data_ov011_0226d06c;
 extern Offset data_ov011_0226bb54[];
 
 extern void func_ov000_021bb6b4(Ov000Object *obj, int value);

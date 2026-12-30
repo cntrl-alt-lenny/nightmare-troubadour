@@ -1,22 +1,6 @@
 #include "game/angle_tables.h"
 #include "game/main_shared.h"
-
-typedef struct {
-    char pad0[0x30];
-    void (*unk30)(int x, int y, int state);
-    char pad34[0x74];
-    char unka8[0x34];
-    char unkdc[0x40];
-    void *unk11c;
-    void *unk120;
-    char pad124[8];
-    u32 kind : 2;
-    u32 unk12c_2 : 19;
-    u32 choice : 4;
-    u32 unk12c_25 : 7;
-    u8 unk130;
-    u8 menuPhase;
-} Story;
+#include "game/ov000_shared.h"
 
 typedef struct {
     u8 x;
@@ -30,7 +14,6 @@ typedef struct {
     Window window;
 } Menu;
 
-extern Story data_ov000_0225cf5c;
 extern Menu data_ov000_021c7c04[];
 
 extern void func_ov000_021c1c6c(int value);
@@ -44,20 +27,15 @@ extern void func_ov000_021c0ac0(void *arg0, void *arg1);
 extern void func_02007320(void *p);
 extern void NNS_FndFreeToExpHeap(void *heap, void *p);
 extern unsigned int Touch_IsHeld(void);
-extern void Touch_GetPoint(int *x, int *y);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_02000b40(void *arg0);
 extern void func_ov000_021c0e6c(void);
 extern int func_02006590(void);
 extern void Ov000_HidePlanes(int screen, int planes);
 extern void func_ov000_021c1c5c(void);
 
-#define REG_BG2OFS (*(volatile u32 *)0x4000018)
-#define REG_BG3OFS (*(volatile u32 *)0x400001c)
-
 void func_ov000_021c0460(void)
 {
-    Story *story = &data_ov000_0225cf5c;
+    Ov000_0225cf5c *story = &data_ov000_0225cf5c;
     int phase = story->menuPhase;
 
     switch (phase) {
@@ -75,7 +53,7 @@ void func_ov000_021c0460(void)
             func_ov000_021b7ce8(0, 4, 0x13);
             Ov000_SetBlendWeights(0, 0, 0x10);
             Ov000_UpdateScreens();
-            func_ov000_021c0fac(story->kind);
+            func_ov000_021c0fac(story->unk12c_0);
             func_ov000_021c0ac0(story->unk11c, story->unk120);
             func_ov000_021c1c6c(0);
             p = story->unk11c;
@@ -112,9 +90,9 @@ void func_ov000_021c0460(void)
         break;
     }
     case 4: {
-        Window *window = &data_ov000_021c7c04[story->kind].window;
+        Window *window = &data_ov000_021c7c04[story->unk12c_0].window;
         int choice = story->choice;
-        int count = story->kind == 0 ? 2 : 3;
+        int count = story->unk12c_0 == 0 ? 2 : 3;
         int touched = 0;
 
         if (Touch_IsHeld()) {
@@ -141,17 +119,17 @@ void func_ov000_021c0460(void)
             Sound_PlayEffect(0x4c, -1, 0, 1);
         }
 
-        func_02000b40(story->unka8);
-        func_02000b40(story->unkdc);
-        if (story->unk30 != 0) {
+        func_02000b40(&story->unka8);
+        func_02000b40(&story->unkdc);
+        if (story->callback30 != 0) {
             int i;
             int x = window->x * 8 - 10;
             int y = window->y * 8 + choice * 16 + 0x22;
 
             for (i = 0; i < count; i++) {
-                story->unk30(x, window->y * 8 + 0x22 + i * 16, 0);
+                story->callback30(x, window->y * 8 + 0x22 + i * 16, 0);
             }
-            story->unk30(x, y, touched + 1);
+            story->callback30(x, y, touched + 1);
         }
 
         if (data_02094c60.unk44 & 3) {
@@ -159,7 +137,7 @@ void func_ov000_021c0460(void)
                 Sound_PlayEffect(0x3a, -1, 0, 1);
                 func_ov000_021c0e6c();
                 phase++;
-            } else if ((data_02094c60.unk44 & 2) && story->kind == 0) {
+            } else if ((data_02094c60.unk44 & 2) && story->unk12c_0 == 0) {
                 Sound_PlayEffect(0x46, -1, 0, 1);
                 func_ov000_021c0e6c();
                 phase++;

@@ -1,7 +1,4 @@
-typedef struct {
-    int enabled;
-    int visible;
-} Ov020DuelStatus;
+#include "game/ov020_status.h"
 
 extern void func_ov020_0226e7d4(Ov020DuelStatus *status, int visible);
 

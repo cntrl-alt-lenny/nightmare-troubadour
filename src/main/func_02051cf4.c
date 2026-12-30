@@ -1,16 +1,8 @@
-typedef struct CardService {
-    char pad0[0x30];
-    void (*task)(struct CardService *service);
-    unsigned int flags;
-    char pad38[4];
-    char taskThread[0x94];
-    void *requestThread;
-} CardService;
+#include "game/card_service.h"
+#include <nitro/os_sync.h>
 
-extern CardService gCartridgeState;
 extern int OS_DisableIrq(void);
 extern int OS_RestoreIrq(int state);
-extern void OS_SleepThread(void *queue);
 
 void func_02051cf4(void) {
     CardService *service = &gCartridgeState;
@@ -19,7 +11,7 @@ void func_02051cf4(void) {
         int saved = OS_DisableIrq();
 
         for (;;) {
-            if (service->flags & 8) {
+            if (service->flags & CARD_FLAG_TASK_SET) {
                 break;
             }
             service->requestThread = &service->taskThread;

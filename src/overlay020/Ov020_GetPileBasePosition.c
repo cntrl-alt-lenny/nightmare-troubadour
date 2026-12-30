@@ -1,10 +1,6 @@
 #include "game/ov020_duel_info.h"
+#include "game/ov020_position.h"
 #include "game/save.h"
-
-typedef struct {
-    int x;
-    int y;
-} Ov020Point;
 
 extern int data_ov020_0227d7ac[2];
 extern int data_ov020_0227d7a4[2];

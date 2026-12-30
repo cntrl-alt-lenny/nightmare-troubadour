@@ -4,53 +4,9 @@
 #define GAME_OV020_SHARED_H_
 
 #include "types.h"
+#include "game/ov020_board.h"
 #include "game/ov020_card_word.h"
 #include "game/ov020_effect.h"
-
-/* data_ov020_0228204c */
-typedef struct Ov020DuelView {
-    u8 pad0[0x9a8];
-    int unk9A8;
-    int unk9AC;
-    int turnPlayer;
-    int turnCount;
-    int phase;
-    u8 pad9BC[4];
-    int winner;
-    int unk9C4;
-    int linked;
-    u8 pad9CC[0xc];
-    int duelStep;
-    int unk9DC;
-    int stepState;
-    u8 pad9E4[4];
-    u32 unk9E8;
-    int unk9EC;
-    int unk9F0;
-    u8 pad9F4[0x10];
-    int dialogResult;
-    u32 selectedId;
-    int selectedCopy;
-    int unkA10;
-    int unkA14;
-    int selectionDone;
-    int actionRunning;
-    int unkA20;
-    int actionState;
-    int selectionPlayer;
-    int selectedPlayer;
-    int selectedArea;
-    int selectedIndex;
-    int actionSlot;
-    int unkA3C;
-    int unkA40;
-    u8 padA44[4];
-    int unka48;
-    int unka4c;
-    int unka50;
-    int unka54;
-    int unka58;
-} Ov020DuelView;                    /* 0xa5c bytes */
 
 /* data_ov020_02280574 */
 typedef struct Ov020QueuedEffect {
@@ -112,18 +68,6 @@ typedef struct Ov020PlayerCount {
     u8 pad4[0x7c8];
 } Ov020PlayerCount;                 /* 0x7cc bytes */
 
-/* data_ov020_02282a4c */
-typedef struct Ov020_02282a4c {
-    u8 pad0[0x5c];
-    u16 unk5C;
-    u16 unk5e;
-    u8 pad60[0xc];
-    u16 unk6c;
-    u16 unk6E;
-    u16 unk70;
-    u16 unk72;
-} Ov020_02282a4c;                   /* 0x74 bytes */
-
 /* data_ov020_0227f840 */
 typedef struct Ov020Summon {
     u32 player : 1;
@@ -160,34 +104,29 @@ typedef struct Ov020_0227f858 {
     int unk10;
     int unk14;
     int unk18;
-    u8 pad1C[8];
+    int unk1c, unk20;
     int unk24[5];
-    u8 pad38[8];
+    u8 pad38[4];
+    int unk3c;
     int unk40;
     u8 pad44[4];
     int unk48;
     int unk4C;
     int unk50;
     int unk54;
-    u8 pad58[4];
+    int unk58;
     int unk5C;
 } Ov020_0227f858;                   /* 0x60 bytes */
 
 /* data_ov020_022834ac */
 typedef struct Ov020_022834ac {
     u16 active;
-    u16 unk2_0 : 1;
-    u16 area : 5;
-    u16 unk2_6 : 10;
-    int unk4[5];
-    u8 pad18[0x14];
-    int actions[5];
-    int unk40[5];
-    int unk54[5];
-    int unk68;
-    int unk6c;
-    int unk70;
-    char unk74[0x20];
+    Ov020BoardWord selection;
+    int keys[5];
+    u32 ages[5];
+    int actions[5], unk40[5], unk54[5];
+    int current, pressed, timer;
+    u16 unk74[16];
 } Ov020_022834ac;                   /* 0x94 bytes */
 
 /* gOv020_Chain_EventDetails */
@@ -203,7 +142,8 @@ typedef struct Ov020_02280764 {
 
 /* data_ov020_02282ac8 */
 typedef struct Ov020_02282ac8 {
-    u8 pad0[0x84];
+    int step, unk4;
+    u8 pad8[0x7c];
     u32 unk84;
     u32 unk88;
     u32 unk8c;
@@ -262,22 +202,6 @@ typedef struct Ov020EffectPoint {
     int y;
     int z;
 } Ov020EffectPoint;                 /* 0xc bytes */
-
-/* data_ov020_0227ff30 */
-typedef struct Ov020_0227ff30 {
-    u8 pad0[0x300];
-    union {
-        u32 unk300;
-        struct {
-            u32 : 6;
-            u32 unk300_6 : 1;
-            u32 : 13;
-            int unk300_20 : 4;
-        };
-    };
-    u8 pad304[0x3b];
-    u8 unk33f;
-} Ov020_0227ff30;                   /* 0x340 bytes */
 
 /* data_ov020_0227f948 */
 typedef struct Ov020_0227f948 {

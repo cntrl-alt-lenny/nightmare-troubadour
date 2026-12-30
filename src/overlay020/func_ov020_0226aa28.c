@@ -1,21 +1,8 @@
 #include "game/background_load.h"
-
-typedef unsigned int u32;
+#include "game/ov020_shared.h"
 
 /* the second row of the sub screen's object palette */
 #define OBJ_PALETTE_B_ROW_1 ((void *)0x05000620)
-
-typedef struct {
-    int unk0;
-    int unk4[5];
-    char pad18[0x2c - 0x18];
-    int unk2c[5];
-    int unk40[5];
-    char pad54[0x68 - 0x54];
-    int unk68;
-    char pad6c[0x74 - 0x6c];
-    char unk74[0x20];
-} Ov020ActionMenu;
 
 extern const char data_ov020_0227f0a4[];
 extern const char *data_ov020_0227da08[];
@@ -23,16 +10,16 @@ extern void *func_02006d98(const char *path, int mode);
 extern void func_02006d70(void *arg0);
 extern void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 
-void func_ov020_0226aa28(Ov020ActionMenu *self) {
+void func_ov020_0226aa28(Ov020_022834ac *self) {
     int i;
     void *file;
     GraphicsLoadRequest cursor;
     GraphicsLoadRequest load;
     u32 j;
 
-    self->unk68 = -1;
+    self->current = -1;
     for (i = 0; i < 5; i++) {
-        self->unk4[i] = self->unk2c[i] = self->unk40[i] = -1;
+        self->keys[i] = self->actions[i] = self->unk40[i] = -1;
     }
     file = func_02006d98(data_ov020_0227f0a4, 4);
     func_0201bafc(&cursor);

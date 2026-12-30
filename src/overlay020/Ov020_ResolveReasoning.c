@@ -1,13 +1,7 @@
 #include "game/ov020_chain_state.h"
 #include "game/ov020_duel.h"
 #include "game/ov020_player_fields.h"
-
-typedef struct {
-    u8 pad0[0x6c];
-    u16 unk6c;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
+#include "game/ov020_request_values.h"
 
 extern int Ov020_CountMonstersInDeck(int player);
 extern void Ov020_RequestNumber(int player, int effectId, int selection);
@@ -50,9 +44,9 @@ int Ov020_ResolveReasoning(Ov020Effect *effect) {
         Ov020_RequestNumber(1 - effect->player, effect->id, 0);
         return 0x7f;
     case 0x7f:
-        gOv020_Chain.resolveValue = data_ov020_02282a4c.unk6c;
+        gOv020_Chain.resolveValue = data_ov020_02282a4c.replyValues[0];
         /* A format below 0x10000 is a dialog text number. */
-        Ov020_FormatDialogNumber(number, (const char *)0x130, data_ov020_02282a4c.unk6c);
+        Ov020_FormatDialogNumber(number, (const char *)0x130, data_ov020_02282a4c.replyValues[0]);
         Ov020_FormatText(message, 0x108, number);
         Ov020_ShowPrompt(effect->player, (int)message);
         return 0x7e;

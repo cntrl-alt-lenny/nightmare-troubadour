@@ -1,7 +1,7 @@
 #include "game/memory_clear.h"
+#include "game/save.h"
+#include "game/text.h"
 
-typedef unsigned short u16;
-typedef unsigned int u32;
 typedef struct Script Script;
 
 typedef struct {
@@ -37,33 +37,14 @@ typedef struct {
     int unk70;
 } UnkStruct;
 
-typedef struct {
-    int unk0;
-    u32 language : 3;
-    u32 unk4_3 : 29;
-    char pad8[0xc7c];
-    u32 unkC84[2];
-    u32 unkC8C[2];
-} Struct_02096fa8;
-
-typedef struct {
-    char pad0[0x20];
-    u32 flags;
-} TextState;
-
-extern Struct_02096fa8 gSave;
 extern int data_ov006_021bf194[];
 extern int data_ov006_021bf17c[];
 extern TextState data_02093df0;
 extern void *G2S_GetBG3CharPtr(void);
 extern void *Script_FindObject(Script *script, int type, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);
-extern char *GameText_Get(int id);
-extern void Text_SetSpaceWidth(TextState *text, int width);
 extern int func_02000d5c(const char *string, int size);
-extern void Text_SetSpacing(TextState *text, int advance, int lineHeight);
 extern int Text_GetWidthWithSpaces(char *string, int size, int spaceWidth);
-extern void Text_Draw(TextState *text, const char *string, char *tiles, int x, int y, int size);
 
 int func_ov006_021bba3c(UnkStruct *self) {
     int limit;
@@ -133,7 +114,7 @@ int func_ov006_021bba3c(UnkStruct *self) {
             ScriptObject_SetValue(object, 3, x - 3);
             ScriptObject_SetValue(object, 4, y + 4);
             ScriptObject_SetValue(object, 12, 0);
-            ScriptObject_SetValue(object, 13, (gSave.unkC8C[id / 32] & (1 << (id % 32))) ? 0x2a : (gSave.unkC84[id / 32] & (1 << (id % 32))) ? 0x29 : 0x28);
+            ScriptObject_SetValue(object, 13, (gSave.unkc8c[id / 32] & (1 << (id % 32))) ? 0x2a : (gSave.unkc84[id / 32] & (1 << (id % 32))) ? 0x29 : 0x28);
             ScriptObject_SetValue(object, 0, flags);
         } else {
             ScriptObject_SetValue(object, 0, 0);
@@ -159,7 +140,7 @@ int func_ov006_021bba3c(UnkStruct *self) {
         string = GameText_Get(entry->node->unk10->unk8 + 0x28a);
         if (gSave.language == 0) {
             Text_SetSpaceWidth(&data_02093df0, 6);
-            limit = ((1 << (id % 32)) & gSave.unkC84[id / 32]) ? 0xa8 : 0x9c;
+            limit = ((1 << (id % 32)) & gSave.unkc84[id / 32]) ? 0xa8 : 0x9c;
             Text_SetSpacing(&data_02093df0, func_02000d5c(string, 12) > limit ? 11 : 12, 12);
         } else {
             int width;

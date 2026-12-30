@@ -14,7 +14,9 @@ extern void GXS_LoadBGPltt(const void *src, unsigned int offset, unsigned int si
 extern void *G2S_GetBG2CharPtr(void);
 extern u16 data_02060934[];
 
-int func_ov005_021bea54(void) {
+struct Unk021beb4c;
+
+int func_ov005_021bea54(struct Unk021beb4c *unusedState) {
     REG_DB_BG2CNT &= ~3;
     REG_DB_BG2CNT = (REG_DB_BG2CNT & 0x43) | 0x404;
     REG_DB_BG2OFS = 0;

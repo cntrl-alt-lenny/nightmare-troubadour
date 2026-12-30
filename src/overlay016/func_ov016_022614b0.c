@@ -26,7 +26,7 @@ extern int func_0205f840(float x);
 extern void func_ov000_021b8b20(int, int, int);
 extern void func_ov000_021b85d0(int, int, int);
 extern void func_ov000_021b861c(int arg0, int arg1, int arg2);
-extern void func_ov000_021b8c0c(int value);
+extern void func_ov000_021b8c0c(void (*value)(unsigned short *));
 
 void func_ov016_022614b0(void) {
     int index = data_ov016_02269080.unk898_0;

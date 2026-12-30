@@ -55,10 +55,6 @@ typedef struct Ov004_021be730 {
     int unk10;
 } Ov004_021be730;                   /* 0x14 bytes */
 
-typedef struct Ov004_021bdaa8 {
-    void *unk0;
-} Ov004_021bdaa8;                   /* 0x4 bytes */
-
 /* data_ov004_021be8c0 */
 typedef struct Ov004_021be8c0 {
     short unk0;
@@ -80,7 +76,7 @@ typedef struct Ov004_021bed30 {
 extern Ov004_021be730 data_ov004_021be730[][5];
 extern Ov004_021be8c0 data_ov004_021be8c0[][5];
 extern Ov004_021bed30 data_ov004_021bed30;
-extern Ov004_021bdaa8 data_ov004_021beda4;
+extern Ov004_021bd310 data_ov004_021beda4;
 extern Ov004_021bedd4 data_ov004_021bedd4;
 
 #endif /* GAME_OV004_SHARED_H_ */

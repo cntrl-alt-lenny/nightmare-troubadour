@@ -1,11 +1,5 @@
 #include "game/ov020_chain_state.h"
-
-typedef struct {
-    u8 pad0[0x6e];
-    u16 unk6e;
-} Unk_02282a4c;
-
-extern Unk_02282a4c data_ov020_02282a4c;
+#include "game/ov020_request_values.h"
 
 extern int Ov020_CountListableCards(int player, int card, int filter);
 extern void Ov020_RequestCardListChoice(int player, int effectId, int value);
@@ -27,7 +21,7 @@ int Ov020_ResolveJadeInsectWhistle(Ov020Effect *effect) {
     case 0x7f:
         Ov020_QueueDeckShuffle(1 - effect->player);
         Ov020_QueueCommand((u16)(((1 - effect->player) ? 0x8000 : 0) | 0x55), 0xd,
-                data_ov020_02282a4c.unk6e, 0);
+                data_ov020_02282a4c.replyValues[1], 0);
         Ov020_QueueFlipDeckTopDisplay(1 - effect->player);
         Ov020_QueueShowTargetAtDeckTop(1 - effect->player);
         Ov020_QueueFlipDeckTopDisplay(1 - effect->player);

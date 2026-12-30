@@ -1,44 +1,8 @@
+#include "game/animation_bank.h"
 #include "game/background_load.h"
 #include "game/memory_clear.h"
+#include "game/ov000_shared.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct GraphicsFile GraphicsFile;
-typedef struct {
-    u16 count;
-} AnimationBank;
-
-typedef struct CellBank CellBank;
-
-typedef struct {
-    char pad0[0x54];
-} CellAnimation;
-
-typedef struct {
-    const char *cells;
-    const char *animations;
-    const char *picture;
-    const char *palette;
-} SpriteFiles;
-typedef struct {
-    AnimationBank *unk0;
-    CellBank *unk4;
-    CellAnimation *unk8[8];
-    void *unk28[2];
-    u8 pad30[0xe0];
-    GraphicsFile *unk110;
-    u8 pad114[0x14];
-    int unk128;
-    u8 pad12c[4];
-    u32 unk130_0 : 8;
-    u32 menuPhase : 8;
-    u32 unk130_16 : 1;
-    u32 open : 1;
-    u32 unk130_18 : 14;
-} Story;
-
-extern Story data_ov000_0225cf5c;
 extern const SpriteFiles data_ov016_0226860c;
 extern const char data_ov016_02269024[];
 extern const char data_ov016_0226903c[];
@@ -71,7 +35,7 @@ extern void func_ov000_021c10fc(u32 open);
 #define REG32(addr) (*(volatile u32 *)(addr))
 
 int func_ov016_02261d08(void) {
-    Story *story = &data_ov000_0225cf5c;
+    Ov000_0225cf5c *story = &data_ov000_0225cf5c;
     GraphicsLoadRequest a, b, c;
     SpriteFiles files;
 
@@ -129,12 +93,12 @@ int func_ov016_02261d08(void) {
     MI_CpuClearFast(Layer_GetMap(2), 0x800);
     REG16(0x400000c) = (REG16(0x400000c) & ~3) | 1;
     REG16(0x400000e) &= ~3;
-    if (data_ov000_0225cf5c.unk0) {
-        func_0201bc9c(story->unk0, (void **)story->unk8, story->unk28);
+    if (data_ov000_0225cf5c.iconAnimations) {
+        func_0201bc9c(story->iconAnimations, (void **)story->icons, story->iconsLoaded);
     }
     files = data_ov016_0226860c;
     func_0201c2f8();
-    func_0201bb2c(&story->unk0, &story->unk4, story->unk8, 0x1f800, 0x40, 2, &files, 0, 0x20, story->unk28);
+    func_0201bb2c(&story->iconAnimations, &story->iconCells, story->icons, 0x1f800, 0x40, 2, &files, 0, 0x20, story->iconsLoaded);
     MI_CpuClearFast(Layer_GetMap(8), 0x800);
     MI_CpuClearFast(Layer_GetTiles(8), 0x20);
     func_0201345c(func_ov016_02260300());

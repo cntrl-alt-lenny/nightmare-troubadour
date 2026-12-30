@@ -2,8 +2,6 @@
 #include "game/ov000_core.h"
 #include "game/ov011_shared.h"
 
-extern Ov011_0226d06c data_ov011_0226d06c;
-
 extern int func_ov000_021bb1ec(Ov000Object *obj);
 extern void func_ov011_022606b4(void);
 

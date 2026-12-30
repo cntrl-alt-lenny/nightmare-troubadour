@@ -1,4 +1,5 @@
 #include "game/ov020_chain_state.h"
+#include "game/ov020_duel_link.h"
 #include "game/ov020_player_types.h"
 #include "game/ov020_turn_view.h"
 
@@ -7,16 +8,8 @@ typedef struct {
     u16 unk80;
 } Unk_02280674;
 
-typedef struct {
-    char pad0[0x300];
-    u32 unk300_0 : 10;
-    u32 unk300_10 : 1;
-    u32 unk300_11 : 21;
-} Unk_0227ff30;
-
 extern char data_ov020_0227de40[];
 extern Unk_02280674 data_ov020_02280674;
-extern Unk_0227ff30 data_ov020_0227ff30;
 
 extern int func_ov020_02220474(Ov020Effect *effect, int player, int applyFilter);
 extern int func_ov020_0224a318(int player, Ov020Effect *effect);
@@ -27,7 +20,6 @@ extern char *Card_GetName(int id);
 extern void Ov020_FormatText(char *destination, int format, const char *replacement);
 extern void func_ov020_021b89c8(int text);
 extern void func_ov020_0222c5d8(int kind);
-extern void Ov020_SendShortLinkMessage(int message, int first, int second, int third);
 extern void Ov020_ActivateSelectedHandMonster(void *previous);
 extern void func_ov020_0222d474(int activate, int reply, void *previous);
 extern void func_ov020_0222d6bc(void *previous);

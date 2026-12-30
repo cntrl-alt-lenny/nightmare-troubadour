@@ -2,24 +2,11 @@
 #include "game/ov020_effect_steps.h"
 #include "game/ov020_turn_view.h"
 
-typedef struct {
-    int player;
-    int slot;
-    int unk8;
-    int unkC;
-    u32 id;
-    u8 pad14[0x1c - 0x14];
-    int unk1C;
-    u8 pad20[0x28 - 0x20];
-} Unk_0227f948;
-
 #define AFTER_DAMAGE_EVENT(player, slot, id) \
     ((((player) << 31) & 0x80000000) | 0x2a200000 | (((slot) << 16) & 0x1f0000) | ((id) & 0xffff))
 
-extern Unk_0227f948 data_ov020_0227f948[];
-
 extern int func_ov020_021e04ec(u32 packed, int copy, int value);
-extern int func_ov020_021c491c(Unk_0227f948 *side);
+extern int func_ov020_021c491c(Ov020BattleCard *side);
 extern void func_ov020_021ddc08(int player, u16 a, int b);
 extern void Ov020_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int func_ov020_021c6c50(int player, int slot);
@@ -28,8 +15,8 @@ extern int Ov020_CheckPackedEffectActivation(u32 packed, int copy, int value);
 
 int func_ov020_0222f3e4(int player) {
     int other = gOv020_Battle.other;
-    Unk_0227f948 *attacker = &data_ov020_0227f948[player];
-    Unk_0227f948 *target = &data_ov020_0227f948[1 - player];
+    Ov020BattleCard *attacker = &data_ov020_0227f948[player];
+    Ov020BattleCard *target = &data_ov020_0227f948[1 - player];
     u32 event;
     int trigger;
     FlipEvent flip;
@@ -42,7 +29,7 @@ int func_ov020_0222f3e4(int player) {
     case 0:
         event = AFTER_DAMAGE_EVENT(other, gOv020_Battle.otherSlot, target->id);
         if (target->id == 0x1770 && gOv020_Battle.revealedId != 0) {
-            func_ov020_021e04ec(event, (u16)target->unkC, 0);
+            func_ov020_021e04ec(event, (u16)target->packed, 0);
         }
         data_ov020_0228204c.battleStepState++;
         return 0;
@@ -62,7 +49,7 @@ int func_ov020_0222f3e4(int player) {
             }
             break;
         case 0x172c:
-            trigger = attacker->unk1C != 0 && player != other;
+            trigger = attacker->destroy != 0 && player != other;
             break;
         case 0x1657:
             if (player != other) {
@@ -71,7 +58,7 @@ int func_ov020_0222f3e4(int player) {
             break;
         }
         if (trigger) {
-            func_ov020_021e04ec(event, (u16)attacker->unkC, 0);
+            func_ov020_021e04ec(event, (u16)attacker->packed, 0);
         }
 
         event = AFTER_DAMAGE_EVENT(other, gOv020_Battle.otherSlot, target->id);
@@ -94,10 +81,10 @@ int func_ov020_0222f3e4(int player) {
             }
             break;
         case 0x13b1:
-            trigger = attacker->unk1C != 0 && player != other;
+            trigger = attacker->destroy != 0 && player != other;
             break;
         case 0x172c:
-            trigger = target->unk1C != 0 && player != other;
+            trigger = target->destroy != 0 && player != other;
             break;
         case 0x1657:
             if (player != other) {
@@ -112,19 +99,19 @@ int func_ov020_0222f3e4(int player) {
             break;
         }
         if (trigger) {
-            func_ov020_021e04ec(event, (u16)target->unkC, 0);
+            func_ov020_021e04ec(event, (u16)target->packed, 0);
         }
         if (gOv020_Battle.revealedId != 0 && Card_GetFlipKind(gOv020_Battle.revealedId) != 0) {
-            flip.bits.copy = target->unkC;
+            flip.bits.copy = target->packed;
             flip.bits.player = other;
             flip.bits.slot = target->slot;
             flip.bits.revealed = 1;
-            flip.bits.mode = target->unk8;
+            flip.bits.mode = target->mode;
             flip.bits.unk15 = 0;
             if (Ov020_CheckPackedEffectActivation(event, flip.bits.copy, flip.packed) != 0) {
                 Ov020_QueueCommand((u16)((other ? 0x8000 : 0) | 0x5f),
                         (u16)gOv020_Battle.revealedId, 1, 0);
-                func_ov020_021e04ec(event, (u16)target->unkC, flip.packed);
+                func_ov020_021e04ec(event, (u16)target->packed, flip.packed);
             }
         }
         return 1;

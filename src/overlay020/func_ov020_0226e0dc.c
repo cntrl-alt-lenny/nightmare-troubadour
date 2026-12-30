@@ -1,14 +1,7 @@
+#include "game/ov020_status.h"
 #include "game/background_load.h"
 
 typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0x3c];
-    int remaining[2];
-    int change[2];
-    int changeTimer;
-    int changeMode;
-} Ov020StatusPanel;
 
 typedef struct SoundEntry SoundEntry;
 
@@ -19,7 +12,7 @@ extern void *func_02006d98(const char *path, int mode);
 extern void func_02006d70(void *arg0);
 extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 
-void func_ov020_0226e0dc(Ov020StatusPanel *self, int side, int delta, int mode) {
+void func_ov020_0226e0dc(Ov020DuelStatus *self, int side, int delta, int mode) {
     GraphicsLoadRequest load;
 
     if (delta == 0) {

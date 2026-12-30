@@ -1,8 +1,5 @@
 #include "game/memory_clear.h"
-
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/save.h"
 
 #define REG_DISPCNT (*(volatile u32 *)0x04000000)
 #define REG_BG3CNT (*(volatile u16 *)0x0400000e)
@@ -41,14 +38,6 @@ typedef struct GraphicsLoadRequest {
 typedef struct Unk_0225f470 Unk_0225f470;
 
 typedef struct {
-    char pad0[4];
-    u32 unk4_0 : 3;
-    char pad8[0x5c4];
-    u8 unk5cc_0 : 3;
-    u8 unk5cc_3 : 3;
-} Struct_02096fa8;
-
-typedef struct {
     char pad0[0x184];
     int unk184;
     int unk188;
@@ -62,7 +51,6 @@ extern const char data_ov022_02267ca0[];
 extern const char data_ov022_02267cbc[];
 extern Unk_0225f470 data_ov022_0226a984;
 extern TextState data_02093df0;
-extern Struct_02096fa8 gSave;
 extern char data_02097575[];
 extern UnkOv022_02268e44 data_ov022_02268e44;
 extern Ov000Curve data_ov022_02268ff4;
@@ -91,7 +79,6 @@ extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette)
 extern void func_ov022_022647f4(void);
 extern int func_ov022_02264c3c(void);
 extern void func_ov000_021b6ccc(Ov000Curve *bar, int x, int y, int width, int height, int arrowHeight, int thumbHeight, int total, int page);
-
 
 void func_ov022_022642d8(void) {
     char *tiles;
@@ -200,7 +187,7 @@ void func_ov022_022642d8(void) {
     MI_CpuClearFast(tiles, 0x400);
     Text_SetWidthModeForLanguage(gSave.unk5cc_3);
     Text_DrawWithOutline(&data_02093df0, data_02097575, tiles, 1, 3, 12);
-    Text_SetWidthModeForLanguage(gSave.unk4_0);
+    Text_SetWidthModeForLanguage(gSave.language);
     Text_WriteMap(&data_02093df0, G2S_GetBG1ScrPtr() + 0x22, 1, 0);
 
     data_ov022_02268e44.unk188 = -6;

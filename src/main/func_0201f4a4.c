@@ -1,12 +1,4 @@
-typedef unsigned short u16;
-
-enum { LOAD_TEXTURE, LOAD_BACKGROUND, LOAD_SPRITE };
-
-typedef struct {
-    char pad0[0x14];
-    short unk14;
-    short unk16;
-} ScriptQueue;
+#include "game/script_state.h"
 
 typedef struct {
     char pad0[0xc];
@@ -14,32 +6,6 @@ typedef struct {
     u16 count;
 } GraphicsFile;
 
-typedef struct {
-    GraphicsFile *file;
-    char pad4[0xc];
-    short paletteOffset;
-} GraphicsLoadRequest;
-
-typedef struct {
-    int type;
-    char name[0x20];
-    int texture;
-    int palette;
-    GraphicsLoadRequest *out;
-    void (*callback)(void *arg);
-    void *arg;
-    void *data;
-} ScriptLoadRequest;
-
-typedef struct {
-    char pad0[0x1314];
-    ScriptLoadRequest loads[0x80];
-    short unk3114;
-    short unk3116;
-} ScriptShared;
-
-extern ScriptQueue data_021908f4; /* lies inside gScriptShared, at 0x3100 */
-extern ScriptShared gScriptShared;
 extern const char data_02069984[];
 extern const char data_02069990[];
 extern const char data_0206999c[];
@@ -50,7 +16,6 @@ extern void *func_02027028(int id);
 extern void *func_02006d98(const char *path, int mode);
 extern void *func_02027188(int id);
 extern int func_0201a80c(GraphicsFile *file, int texture, int palette);
-extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern void func_02006d70(void *arg0);
 
 /* Mode 1 stops after reading. Mode 2 only processes data already in memory. */
@@ -114,7 +79,7 @@ int func_0201f4a4(int mode) {
         entry->callback(entry->arg);
     }
     shared->unk3116++;
-    if (shared->unk3116 >= 0x80) {
+    if (shared->unk3116 >= SCRIPT_LOADS) {
         shared->unk3116 = 0;
     }
     return 1;

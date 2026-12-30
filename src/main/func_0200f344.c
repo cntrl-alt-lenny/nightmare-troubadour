@@ -1,62 +1,5 @@
 #include "game/memory_clear.h"
-
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    char format;
-    char pad1[7];
-    char *pixels;
-    u32 pixelBytes;
-    char *extra;
-    u32 extraBytes;
-} ModelTexture;
-
-typedef struct {
-    char *colours;
-    u32 size;
-} ModelPalette;
-
-typedef struct {
-    char pad0[0x68];
-    u32 unk68_0 : 1;
-    u32 uploading : 1;
-    u32 unk68_2 : 22;
-    u32 uploadCount : 6;
-    u32 unk68_30 : 2;
-} Object3d;
-
-typedef struct {
-    void *item;
-    int kind;
-    Object3d *object;
-    u32 useExistingAddress : 1;
-    u32 offset : 22;
-    u32 unkc_23 : 7;
-    u32 compressedExtra : 1;
-    u32 acquire : 1;
-    char *source;
-    u32 size;
-} VramUpload;
-
-typedef struct {
-    char pad0[0x1940];
-    VramUpload uploads[0x100];
-    u16 firstUpload;
-    u16 nextUpload;
-    u16 uploadCount;
-} TextureVram;
-
-typedef struct {
-    char pad0[0x40];
-    u16 firstUpload;
-    u16 nextUpload;
-    u16 uploadCount;
-} UploadQueue;
-
-extern UploadQueue data_02186228;
-extern VramUpload data_02184a68[0x100];
-extern TextureVram gTextureVram;
+#include "game/object3d.h"
 
 int func_0200f344(void *item, Object3d *object, int kind, int useExistingAddress) {
     VramUpload *entry = &data_02184a68[data_02186228.nextUpload];
@@ -99,7 +42,7 @@ int func_0200f344(void *item, Object3d *object, int kind, int useExistingAddress
     }
     size = entry->size;
     if (size > 0x4000) {
-        char *start = entry->source;
+        const char *start = entry->source;
         int remain = size - 0x4000;
         u32 offset = 0x4000;
 
