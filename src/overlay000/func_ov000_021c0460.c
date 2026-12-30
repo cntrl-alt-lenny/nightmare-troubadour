@@ -1,6 +1,7 @@
 #include "game/angle_tables.h"
 #include "game/main_shared.h"
 #include "game/ov000_shared.h"
+#include "game/scene2d.h"
 
 typedef struct {
     u8 x;
@@ -27,9 +28,9 @@ extern void func_ov000_021c0ac0(void *arg0, void *arg1);
 extern void func_02007320(void *p);
 extern void NNS_FndFreeToExpHeap(void *heap, void *p);
 extern unsigned int Touch_IsHeld(void);
-extern int func_02000b40(void *arg0);
+extern int func_02000b40(TextState *text);
 extern void func_ov000_021c0e6c(void);
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern void Ov000_HidePlanes(int screen, int planes);
 extern void func_ov000_021c1c5c(void);
 
@@ -83,7 +84,7 @@ void func_ov000_021c0460(void)
         }
         level = fade * 13 / 255;
         Ov000_SetBlendWeights(0, level, 0x10 - level);
-        scroll = (offset << 16) & 0x1ff0000;
+        scroll = ((u32)offset << 16) & 0x1ff0000;
         REG_BG2OFS = scroll;
         REG_BG3OFS = scroll;
         story->unk130 = fade;
@@ -176,7 +177,7 @@ void func_ov000_021c0460(void)
             level = fade * 13 / 255;
             Ov000_SetBlendWeights(0, level, 0x10 - level);
         }
-        scroll = (offset << 16) & 0x1ff0000;
+        scroll = ((u32)offset << 16) & 0x1ff0000;
         REG_BG2OFS = scroll;
         REG_BG3OFS = scroll;
         story->unk130 = fade;

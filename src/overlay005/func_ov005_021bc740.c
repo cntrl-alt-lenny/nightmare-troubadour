@@ -1,26 +1,11 @@
 #include "game/main_shared.h"
+#include "game/scene2d.h"
+#include "game/ov005_shared.h"
 
 typedef short s16;
 
 typedef struct Script Script;
 struct SoundEntry;
-
-typedef struct {
-    Script *unk0;
-    char pad4[4];
-    int unk8;
-    char padc[0x1bc];
-    int unk1c8;
-    char pad1cc[0x10];
-    int unk1dc;
-    int unk1e0;
-    char pad1e4[0xc];
-    int unk1f0;
-    u32 unk1f4;
-    char pad1f8[4];
-    int unk1fc;
-    int unk200;
-} UnkStruct;
 
 typedef struct {
     s16 unk0;
@@ -32,13 +17,12 @@ extern s16 data_ov005_021c041a[][2];
 extern unsigned int Touch_IsHeld(void);
 extern unsigned int Touch_IsPressed(void);
 extern void Touch_GetPoint(int *x, int *y);
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern int func_02006498(void);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern void *Script_FindObject(Script *script, int type, int index);
 extern void ScriptObject_SetValue(void *object, int index, int value);
 
-int func_ov005_021bc740(UnkStruct *self) {
+int func_ov005_021bc740(Ov005_021c087c *self) {
     int x;
     int y;
     int moved = 0;
@@ -149,7 +133,7 @@ int func_ov005_021bc740(UnkStruct *self) {
         Sound_PlayEffect(0x38, -1, 0, 1);
     }
 
-    object = Script_FindObject(self->unk0, 5, 15);
+    object = Script_FindObject(self->script, 5, 15);
     value = self->unk1f4 ? 0x71 : 0;
     ScriptObject_SetValue(object, 3, data_ov005_021c0418[self->unk1dc].unk0 - 3);
     ScriptObject_SetValue(object, 4, data_ov005_021c041a[self->unk1dc][0] - 8);
@@ -159,7 +143,7 @@ int func_ov005_021bc740(UnkStruct *self) {
     ScriptObject_SetValue(object, 13, self->unk1e0 == 0 ? 0x24 : 0x23);
     ScriptObject_SetValue(object, 0, value);
 
-    object = Script_FindObject(self->unk0, 5, 23);
+    object = Script_FindObject(self->script, 5, 23);
     flags = 0x41;
     if (confirm) {
         flags |= 2;
@@ -173,7 +157,7 @@ int func_ov005_021bc740(UnkStruct *self) {
     ScriptObject_SetValue(object, 13, value);
     ScriptObject_SetValue(object, 0, flags);
 
-    object = Script_FindObject(self->unk0, 5, 24);
+    object = Script_FindObject(self->script, 5, 24);
     flags = 0x41;
     if (cancel) {
         flags |= 2;

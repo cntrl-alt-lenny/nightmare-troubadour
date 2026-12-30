@@ -1,16 +1,10 @@
 #include "game/ov016_shared.h"
 #include "game/shared_scene.h"
-
-typedef struct {
-    char pad0[4];
-    unsigned int unk4;
-    char pad8[8];
-    unsigned char unk10;
-} Struct_020192dc;
+#include "game/main_shared.h"
 
 extern int func_ov000_021c384c(void);
 extern int func_ov000_021c383c(void);
-extern Struct_020192dc *func_020192dc(void);
+extern Main_020192dc *func_020192dc(void);
 
 void func_ov016_0225f7a0(void) {
     Ov016Work *work = &data_ov016_02269080;
@@ -40,7 +34,7 @@ void func_ov016_0225f7a0(void) {
         return;
     }
 
-    switch (func_020192dc()->unk4) {
+    switch ((u32)func_020192dc()->unk4) {
     case 1:
         gSharedState.result = 0x32;
         gSharedState.unk038 = func_020192dc()->unk10;

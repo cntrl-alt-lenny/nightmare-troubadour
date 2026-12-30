@@ -1,15 +1,9 @@
 #include "game/model_globals.h"
 #include "game/model_projection.h"
 #include "game/ov022_shared.h"
-
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
-#define REG_BG0CNT (*(volatile u16 *)0x04000008)
-#define REG_BG1CNT (*(volatile u16 *)0x0400000a)
-#define REG_BG2CNT (*(volatile u16 *)0x0400000c)
-#define REG_DISP3DCNT (*(volatile u16 *)0x04000060)
-#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
-#define REG_VIEWPORT (*(volatile u32 *)0x04000580)
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
+#include "game/display_load.h"
+#include "game/ov000_core.h"
+#include "game/scene2d.h"
 
 extern const char data_ov022_02267e1c[];
 extern void *data_ov022_0226aa9c;
@@ -29,7 +23,6 @@ extern void NNS_GfdInitFrmTexVramManager(unsigned int slots, int callbacks);
 extern void NNS_GfdInitFrmPlttVramManager(int size, int flag);
 extern void OS_InitTick(void);
 extern void NNS_G3dGlbInit(void);
-extern void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, int scale, int load, int *out);
 extern void NNS_G3dGlbMaterialColorDiffAmb(int diffuse, int ambient, int isVertexColour);
 extern void NNS_G3dGlbMaterialColorSpecEmi(int specular, int emission, int useShininessTable);
 extern void NNS_G3dGlbLightVector(unsigned int a, int x, int y, int z);

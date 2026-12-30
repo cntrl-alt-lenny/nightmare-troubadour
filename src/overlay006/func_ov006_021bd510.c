@@ -1,5 +1,6 @@
 #include "game/ov003_shared.h"
 #include "game/ov006_shared.h"
+#include "game/scene2d.h"
 
 typedef enum { OFF, ON } Toggle;
 typedef enum { MODE_0, MODE_1 } Mode;
@@ -12,7 +13,6 @@ extern int func_ov006_021bb9bc(Ov006_021bb7dc *self);
 extern int func_ov006_021bc138(Ov006_021bb7dc *self);
 extern int func_ov006_021bba3c(Ov006_021bb7dc *self);
 extern int func_ov006_021bb7dc(Ov006_021bb7dc *self);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 extern char *func_02026d90(int id);
 extern char *func_02026d68(int index);
 

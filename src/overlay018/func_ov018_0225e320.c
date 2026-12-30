@@ -1,9 +1,6 @@
 #include "game/ov018_shared.h"
 #include "game/shared_scene.h"
-
-#define REG_BLDCNT (*(volatile u16 *)0x04000050)
-#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
-#define REG_DB_BG0OFS (*(volatile u32 *)0x04001010)
+#include "game/scene2d.h"
 
 extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness);
 extern void func_02026f24(void);

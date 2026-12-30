@@ -1,31 +1,15 @@
 #include "game/main_shared.h"
+#include "game/ov007_shared.h"
+#include "game/scene2d.h"
 
 typedef struct Script Script;
 
-typedef struct {
-    Script *script;
-    int state;
-    int timer;
-    int unkC;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2C;
-} ScriptHolder;
-
-#define REG_DB_BG3OFS (*(volatile u32 *)0x0400101c)
-
 extern int data_ov007_021b8868[];
 extern int Script_GetSharedValue(int index);
-extern int func_ov007_021b6768(ScriptHolder *holder, int row, int line);
 extern int func_020202fc(int index, int value);
 extern u32 func_02006590(void);
 
-int func_ov007_021b6994(ScriptHolder *holder) {
+int func_ov007_021b6994(Ov007_021b8e90 *holder) {
     int flags = Script_GetSharedValue(0);
 
     holder->unk28++;

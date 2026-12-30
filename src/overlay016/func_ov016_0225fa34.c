@@ -1,11 +1,8 @@
 #include "game/ov016_shared.h"
 #include "game/shared_scene.h"
+#include "game/main_shared.h"
 
-typedef struct {
-    int unk0;
-} Struct_020192dc;
-
-extern Struct_020192dc *func_020192dc(void);
+extern Main_020192dc *func_020192dc(void);
 extern void func_ov016_0226045c(int index);
 extern int func_ov000_021c3fe0(int row, int column);
 extern void func_ov000_021c3e7c(int arg0);
@@ -14,7 +11,7 @@ extern void func_020141cc(void);
 extern void func_020189c8(int id);
 extern int func_ov016_022602ac(void);
 extern void func_0201345c(int id);
-extern int *func_0201312c(void);
+extern Main_020192dc *func_0201312c(void);
 extern int func_ov000_021c3fa8(int arg0, int arg1);
 
 void func_ov016_0225fa34(void) {
@@ -33,7 +30,7 @@ void func_ov016_0225fa34(void) {
         case 2:
             switch (work->unk896) {
             case 0: {
-                Struct_020192dc *entry = func_020192dc();
+                Main_020192dc *entry = func_020192dc();
 
                 func_ov016_0226045c(work->unk890);
                 entry->unk0 = func_ov000_021c3fe0(0, 0x77);
@@ -71,7 +68,7 @@ void func_ov016_0225fa34(void) {
                     break;
                 }
                 func_0201345c(func_ov016_022602ac());
-                unk0 = *func_0201312c();
+                unk0 = func_0201312c()->unk0;
                 if (unk0 != 0) {
                     func_ov000_021c3e7c(unk0);
                 }
@@ -89,7 +86,7 @@ void func_ov016_0225fa34(void) {
         if (work->unk890_16 == 0) {
             switch (work->unk896) {
             case 0: {
-                Struct_020192dc *entry = func_020192dc();
+                Main_020192dc *entry = func_020192dc();
 
                 func_ov016_0226045c(0);
                 entry->unk0 = func_ov000_021c3fe0(0, 0x78);
@@ -139,7 +136,7 @@ void func_ov016_0225fa34(void) {
             }
             func_0201345c(func_ov016_022602ac());
             if (skip == 0) {
-                unk0 = *func_0201312c();
+                unk0 = func_0201312c()->unk0;
                 if (unk0 != 0) {
                     func_ov000_021c3e7c(unk0);
                 }

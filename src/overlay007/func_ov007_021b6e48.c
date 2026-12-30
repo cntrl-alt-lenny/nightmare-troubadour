@@ -1,17 +1,8 @@
 #include <nitro/g2.h>
 #include "game/memory_clear.h"
+#include "game/ov007_shared.h"
 
 typedef struct TextState TextState;
-
-typedef struct {
-    char pad0[0x10];
-    int unk10;
-    int unk14;
-    char pad18[0x14];
-    int unk2c[5];
-    int unk40[10];
-    int unk68[10];
-} Struct_ov007_021b6e48;
 
 extern TextState data_02093df0;
 
@@ -20,7 +11,7 @@ extern char *Card_GetName(int id);
 extern void Text_InitArea(TextState *text, int width, int height);
 extern void Text_Draw(TextState *text, const char *string, char *tiles, int x, int y, int size);
 
-int func_ov007_021b6e48(Struct_ov007_021b6e48 *arg0) {
+int func_ov007_021b6e48(Ov007_021b8ecc *arg0) {
     char *tiles = (char *)G2_GetBG3CharPtr() + 0xa0;
     int tile;
     int card;
@@ -29,7 +20,7 @@ int func_ov007_021b6e48(Struct_ov007_021b6e48 *arg0) {
     MI_CpuClearFast(tiles, 0x800);
     tile = arg0->unk10 + arg0->unk14 * 5;
     if (arg0->unk68[tile] != 0 && (Script_GetSharedValue(0) & 1) == 0) {
-        card = arg0->unk2c[arg0->unk40[tile]];
+        card = arg0->unk2C[arg0->unk40[tile]];
     } else {
         card = 0;
     }

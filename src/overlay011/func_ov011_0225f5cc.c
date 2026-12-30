@@ -1,4 +1,5 @@
 #include "game/ov011_work.h"
+#include "game/ov000_object.h"
 
 typedef struct {
     const char *paths[1];
@@ -7,7 +8,6 @@ typedef struct {
 extern const PathList data_ov011_0226bc00;
 
 extern void *func_02006d98(const char *path, int mode);
-extern Ov000Texture *func_ov000_021b9650(int unk0, void *file);
 extern int func_ov000_021b91b4(Ov000Texture *texture);
 
 void func_ov011_0225f5cc(void) {

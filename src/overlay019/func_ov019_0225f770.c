@@ -1,9 +1,7 @@
 #include "game/angle_tables.h"
+#include "game/scene2d.h"
 
 typedef unsigned short u16;
-
-#define DB_BG_PALETTE ((u16 *)0x05000400)
-#define BG_PALETTE ((u16 *)0x05000000)
 
 extern int data_ov019_0225ff20;
 extern int data_ov019_0225fdc0;
@@ -20,6 +18,6 @@ void func_ov019_0225f770(void) {
     data_ov019_0225fdc0 <<= 12;
     func_ov000_021c1f2c(&red, &green, &blue, data_ov019_0225fdc0, 0x4da, 0xd3d);
     data_ov019_0225ff20 %= 0xffff;
-    DB_BG_PALETTE[0] = (((red * 31 / 255) >> 12) & 0x1f) | ((u16)((((blue * 31 / 255) >> 12) & 0x1f) << 10) | (((green * 31 / 255) >> 12) & 0x1f) << 5);
-    BG_PALETTE[0] = DB_BG_PALETTE[0];
+    DB_BG_PALETTE(0)[0] = (((red * 31 / 255) >> 12) & 0x1f) | ((u16)((((blue * 31 / 255) >> 12) & 0x1f) << 10) | (((green * 31 / 255) >> 12) & 0x1f) << 5);
+    BG_PALETTE(0)[0] = DB_BG_PALETTE(0)[0];
 }

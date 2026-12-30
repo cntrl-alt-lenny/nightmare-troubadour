@@ -2,11 +2,10 @@
 
 #define REG_VCOUNT (*(volatile unsigned short *)0x04000006)
 
-extern Ov000_0225a844 *data_ov000_0225a844;
 extern int func_ov000_021ba73c(Ov000_0225a844 *node);
 extern void Wireless_Update(void);
 extern void func_020091d8(void);
-extern void OS_SleepThread(void *arg0);
+extern void OS_SleepThread(u16 *queue);
 
 static inline int getVCount(void)
 {

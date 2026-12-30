@@ -1,7 +1,7 @@
 #include <nitro/g2.h>
 #include "game/ov003_shared.h"
 
-int func_ov003_021b7718(Ov003_021b7460 *self) {
+int func_ov003_021b7718(Ov003_021bb224 *self) {
     u16 *scr = G2_GetBG2ScrPtr();
     int width = self->unk84;
     int tile;

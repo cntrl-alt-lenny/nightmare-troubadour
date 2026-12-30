@@ -2,7 +2,6 @@
 #include "game/main_shared.h"
 #include "game/ov000_shared.h"
 
-extern Ov000_0225a844 *data_ov000_0225a844;
 extern void func_02007320(void *p);
 
 void func_ov000_021ba5b0(void)

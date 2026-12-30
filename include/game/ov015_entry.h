@@ -25,4 +25,10 @@ typedef struct {
 
 extern Ov015Entry data_ov015_0226b424[];
 
+typedef struct {
+    u32 unk0[7];
+} Ov015_0226505c;
+extern int func_ov015_0226505c(Ov015_0226505c *self);
+extern void func_ov015_022647f4(Ov015Entry *self, u32 value);
+
 #endif /* GAME_OV015_ENTRY_H_ */

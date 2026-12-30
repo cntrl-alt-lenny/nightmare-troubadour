@@ -1,23 +1,20 @@
 #include "game/background_load.h"
 #include "game/memory_clear.h"
+#include "game/ov015_shared.h"
+
+/* Declaring the table as a record changes the address loads for its members. */
+extern u8 data_ov015_0226b854[];
 
 typedef unsigned char u8;
 extern void *func_02006d98(const char *name, int align);
 
-typedef struct {
-    GraphicsLoadRequest load;
-    char unk24[16];
-    u8 pad34[0x14];
-} Unk0226b854;
-
-extern u8 data_ov015_0226b854[];
 extern const char data_ov015_02269f58[];
 
 void func_ov015_02264d24(void) {
-    Unk0226b854 *table;
+    Ov015_0226b854 *table;
     int i;
 
-    MI_CpuClear32(table = (Unk0226b854 *)data_ov015_0226b854, sizeof(*table));
+    MI_CpuClear32(table = (Ov015_0226b854 *)data_ov015_0226b854, sizeof(*table));
     func_0201bafc(&table->load);
     table->load.file = func_02006d98(data_ov015_02269f58, 4);
     table->load.layer = 4;

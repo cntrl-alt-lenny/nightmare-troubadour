@@ -1,18 +1,15 @@
 #include "game/main_shared.h"
 #include "game/ov000_shared.h"
 #include "game/ov015_shared.h"
+#include "game/ov000_curve.h"
 
 struct SoundEntry;
 
-extern int func_02006590(void);
-extern void func_ov000_021b6b8c(Ov000_02279324 *bar);
-extern void func_ov000_021b6ba0(Ov000_02279324 *bar);
-extern void func_ov000_021b6b54(Ov000_02279324 *bar);
-extern void func_ov000_021b6b34(Ov000_02279324 *bar);
+extern u32 func_02006590(void);
 
 void func_ov015_0226717c(void) {
     Ov015_0226ba90 *work = &data_ov015_0226ba90;
-    Ov000_02279324 *bar = &data_ov015_0226bf10;
+    Ov000Curve *bar = &data_ov015_0226bf10;
     int row = work->unkBCA;
 
     if (work->unkBCC_9 != 1) {

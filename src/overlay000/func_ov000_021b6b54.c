@@ -1,6 +1,7 @@
 #include "game/ov000_shared.h"
+#include "game/ov000_curve.h"
 
-void func_ov000_021b6b54(Ov000_02279324 *bar) {
+void func_ov000_021b6b54(Ov000Curve *bar) {
     int last;
 
     bar->value += bar->page;

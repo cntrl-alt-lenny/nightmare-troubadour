@@ -1,8 +1,6 @@
 #include "game/ov007_shared.h"
 #include "game/save.h"
 
-extern int func_ov007_021b6cf4(Ov007_021b8e90 *arg0);
-extern int func_ov007_021b7c38(Ov007_021b8ecc *arg0);
 extern int func_0201f2cc(void);
 extern void func_02026f24(void);
 extern void func_02027bd4(void);

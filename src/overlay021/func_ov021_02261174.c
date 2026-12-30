@@ -3,6 +3,7 @@
 #include "game/ov000_object.h"
 #include "game/ov021_shared.h"
 #include "game/shared_scene.h"
+#include <nnsys/fnd_heap.h>
 
 typedef struct {
     int unk0;
@@ -21,11 +22,9 @@ extern void *data_02096f90;
 extern TextState data_02093df0;
 
 extern void func_ov021_02261f40(Unk_021c7b80 *arg0, const char *name, int arg2, int arg3, int arg4);
-extern void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align);
 extern void func_02007564(void *block, int group);
 extern void func_ov021_0226191c(char *src, int offset);
-extern void func_02007320(Ov000TextureNode *p);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
+extern void func_02007320(void *block);
 extern void *func_02006d98(const char *name, int align);
 
 void func_ov021_02261174(void) {

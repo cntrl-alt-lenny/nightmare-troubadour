@@ -11,7 +11,7 @@ int func_ov005_021bf3d8(Ov005_021bf1e8 *self) {
     if (self->unk380 == 0) {
         if (Script_GetSharedValue(0) & 2) {
             for (i = 0; i < 6; i++) {
-                sprintf(self->unk2ac[i], data_ov005_021c07ec, i == 0 ? 0 : data_ov005_021c087c.unk1b0[i]);
+                sprintf(self->unk2ac[i], data_ov005_021c07ec, i == 0 ? 0 : data_ov005_021c087c.displayValues[i]);
             }
             self->unk380 = 1;
         }
@@ -20,7 +20,7 @@ int func_ov005_021bf3d8(Ov005_021bf1e8 *self) {
     }
     for (i = 0; i < self->unk36c; i++) {
         value = 1;
-        if (i == self->unk370) {
+        if (i == self->unk370.value) {
             value |= 4;
         }
         ScriptObject_SetValue(Script_FindObject(self->script, 3, i + 2), 0, value);

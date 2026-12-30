@@ -1,55 +1,35 @@
 #include <nnsys/fnd_heap.h>
 #include "game/main_shared.h"
+#include <nnsys/g2d_load.h>
+#include "game/sprite_palette.h"
+#include "game/ov000_story.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct {
-    char pad0[0x70];
-    void *unk70;
-    void *unk74;
-    int unk78;
-    int unk7c;
-    int unk80;
-    int unk84;
-    char pad88[0x10];
-    u32 unk98_0 : 8;
-    u32 unk98_8 : 4;
-    u32 unk98_12 : 5;
-    u32 unk98_17 : 2;
-    u32 unk98_19 : 5;
-    u32 unk98_24 : 3;
-    u32 unk98_27 : 1;
-    u32 unk98_28 : 1;
-    u32 unk98_29 : 1;
-    u32 unk98_30 : 2;
-    u16 unk9c;
-    u16 unk9e;
-} Portrait;
-
-extern void NNS_G2dInitImageProxy(int *p);
-extern void func_02036278(PaletteProxy *proxy);
+extern void func_02036278(SpritePaletteLocation *proxy);
 extern int func_0201bd28(int layer);
-extern void func_0201bd54(void *colours, int offset, int engine, PaletteProxy *proxy, int size);
+extern void func_0201bd54(SpritePalette *palette, int offset, int engine,
+    SpritePaletteLocation *location, int size);
 extern void func_02007320(void *p);
 
 void func_ov000_021c18d4(Portrait *portrait) {
     int image[9];
-    PaletteProxy palette;
+    SpritePaletteLocation palette;
     void *file;
 
-    if (!portrait->unk98_29) {
+    if (!portrait->separateColours) {
         return;
     }
-    if (portrait->unk70 == 0) {
+    if (portrait->coloursFile == 0) {
         return;
     }
     NNS_G2dInitImageProxy(image);
     func_02036278(&palette);
-    func_0201bd54(portrait->unk74, portrait->unk7c, func_0201bd28(portrait->unk98_12), &palette,
-        portrait->unk9e);
-    file = portrait->unk70;
+    func_0201bd54(portrait->colours, portrait->paletteOffset, func_0201bd28(portrait->layer), &palette,
+        portrait->paletteSize);
+    file = portrait->coloursFile;
     func_02007320(file);
     NNS_FndFreeToExpHeap(data_02096f64.unk2c, file);
-    portrait->unk70 = 0;
+    portrait->coloursFile = 0;
 }

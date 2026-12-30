@@ -1,31 +1,13 @@
 #include "game/memory_clear.h"
 #include "game/save.h"
-
-typedef struct {
-    char pad0[0x40];
-    int unk40;
-    char pad44[4];
-    int unk48;
-    char pad4c[0x2c];
-    int unk78;
-    char pad7c[0x1150];
-    int unk11cc[2][7];
-    int unk1204[2];
-    char pad120c[0x1c];
-    u16 unk1228[2][0x280];
-    u16 unk1c28[0x280];
-    u16 unk2128[0x80];
-    u16 unk2228[][0x80];
-} UnkOv022_02267e44;
-
-extern UnkOv022_02267e44 data_ov022_02267e44;
+#include <nitro/mi.h>
+#include "game/ov022_shared.h"
 
 extern u16 *G2S_GetBG2ScrPtr(void);
 extern void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
-extern void MIi_CpuCopy16(const void *src, void *dst, int size);
 
 void func_ov022_0226797c(int screen) {
-    UnkOv022_02267e44 *scene = &data_ov022_02267e44;
+    Ov022_02267e44 *scene = &data_ov022_02267e44;
     int row;
 
     if (screen < 2) {

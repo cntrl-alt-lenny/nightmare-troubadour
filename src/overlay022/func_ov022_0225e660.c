@@ -1,6 +1,7 @@
 #include "game/ov022_shared.h"
-
-typedef void (*SceneStep)(void);
+#include "game/scene.h"
+#include "game/ov000_core.h"
+#include "game/scene2d.h"
 
 extern int func_ov022_0225e630(void);
 extern int func_ov022_02265aac(void);
@@ -18,7 +19,6 @@ extern void NNS_G3dGeFlushBuffer(void);
 extern void G2x_SetBlendAlpha_(volatile unsigned short *reg, int planes1, int planes2, int weight1, int weight2);
 extern void GXx_SetMasterBrightness_(unsigned short *reg, int brightness);
 extern int func_020091c8(void);
-extern void Scene_SetFunction(SceneStep scene);
 extern int func_0201e4f8(void);
 
 int func_ov022_0225e660(void) {
@@ -102,12 +102,12 @@ int func_ov022_0225e660(void) {
     SpriteList_Clear(2);
     NNS_G3dGlbFlushP();
     NNS_G3dGeFlushBuffer();
-    *(volatile u32 *)0x4000540 = 0;
-    G2x_SetBlendAlpha_((volatile u16 *)0x4000050, 1, 0x3f, 0x10, 0);
-    GXx_SetMasterBrightness_((u16 *)0x400006c, -scene->unk4c);
-    GXx_SetMasterBrightness_((u16 *)0x400106c, -scene->unk4c);
+    REG_SWAP_BUFFERS = 0;
+    G2x_SetBlendAlpha_(&REG_BLDCNT, 1, 0x3f, 0x10, 0);
+    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -scene->unk4c);
+    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -scene->unk4c);
     if (func_020091c8() != 0) {
-        Scene_SetFunction((SceneStep)func_0201e4f8);
+        Scene_SetFunction(func_0201e4f8);
         return 0;
     }
     return 0;

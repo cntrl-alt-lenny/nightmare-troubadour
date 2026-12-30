@@ -1,28 +1,13 @@
 #include "game/memory_clear.h"
+#include <nitro/g2.h>
+#include "game/scene2d.h"
+#include "game/ov010_shared.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct TextState {
-    u32 width, height;
-    int x, y;
-    char pad10[0x18];
-    char *rest;
-    char *tiles;
-    void *draw;
-} TextState;
-
-typedef struct {
-    char pad0[0x1c];
-    int unk1c;
-    char pad20[0x18];
-    TextState unk38;
-    int unk6c;
-} Unk021beeac;
-
 extern char data_ov010_021bfbc0[];
 extern void *G2_GetBG3CharPtr(void);
-extern void *G2_GetBG3ScrPtr(void);
 extern char *func_02026a88(int index);
 extern void Text_InitArea(TextState *text, int width, int height);
 extern void Text_SetSpaceWidth(TextState *text, int width);
@@ -30,7 +15,7 @@ extern void Text_Draw(TextState *text, const char *string, char *tiles, int x, i
 extern int Text_IsFinished(TextState *text);
 extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 
-int func_ov010_021beeac(Unk021beeac *arg0, int arg1) {
+int func_ov010_021beeac(Ov010_021bf204 *arg0, int arg1) {
     char *tiles;
     char *string;
 

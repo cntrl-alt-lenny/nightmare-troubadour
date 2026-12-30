@@ -1,10 +1,9 @@
 #include "game/ov008_shared.h"
+#include "game/scene2d.h"
 
 typedef struct {
     u16 colors[16][16];
 } Palette;
-
-#define DB_BG_PLTT ((Palette *)0x05000400)
 
 extern u16 data_ov008_021b6dc0[];
 
@@ -25,7 +24,7 @@ int func_ov008_021b69e8(Ov008_021b6980 *arg0) {
         colors[i] = (r & 0x1f) | ((u16)((b & 0x1f) << 10) | ((g & 0x1f) << 5));
     }
     for (i = 0; i < 16; i++) {
-        DB_BG_PLTT->colors[1][i] = colors[i];
+        DB_BG_PALETTE(1)[i] = colors[i];
     }
     return 1;
 }

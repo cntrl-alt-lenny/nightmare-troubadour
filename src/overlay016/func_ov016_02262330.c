@@ -10,6 +10,7 @@ typedef struct {
     MenuArea areas[2];
 } MenuAreas;
 
+/* The shared load request lacks the flag at bit 15 of offset 0x16. Splitting the area changes the stores. */
 typedef struct {
     GraphicsFile *file;
     char pad4[4];

@@ -1,13 +1,9 @@
 #include <nitro/g2.h>
 #include "game/memory_clear.h"
 #include "game/save.h"
+#include "game/ov005_shared.h"
 
 typedef struct TextState TextState;
-
-typedef struct {
-    char pad0[0x24];
-    int unk24;
-} UnkStruct;
 
 extern TextState data_02093df0;
 extern unsigned char data_ov005_021c0800[];
@@ -20,7 +16,7 @@ extern void Text_InitArea(TextState *text, int width, int height);
 extern void Text_Draw(TextState *text, const char *string, char *tiles, int x, int y, int size);
 extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 
-int func_ov005_021bf8ac(UnkStruct *self) {
+int func_ov005_021bf8ac(Ov005_021c0ef4 *self) {
     char string[0x40];
     int x;
 

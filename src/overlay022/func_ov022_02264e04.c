@@ -3,28 +3,18 @@
 #include "game/model_globals.h"
 #include "game/save.h"
 #include <nitro/mi.h>
+#include "game/scene2d.h"
+#include <nitro/vec.h>
+#include "game/model_matrices.h"
+#include "game/angle_tables.h"
+#include "game/ov000_core.h"
 
 typedef struct TextState TextState;
 struct SoundEntry;
 
-typedef struct {
-    int x, y, z;
-} Vec;
-
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
-#define REG_BLDCNT (*(volatile u16 *)0x04000050)
-#define REG_MASTER_BRIGHT ((u16 *)0x0400006c)
-#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
-#define REG_DB_BG2OFS (*(volatile u32 *)0x04001018)
-#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
-#define REG_DB_MASTER_BRIGHT ((u16 *)0x0400106c)
-
 extern TextState data_02093df0;
-extern const short gSinCosTable[];
-extern const Vec data_ov022_02267ce0;
-extern const Vec data_ov022_02267cd4;
-extern int gG3dGlobal_ModelRotation[];
+extern const Vec3 data_ov022_02267ce0;
+extern const Vec3 data_ov022_02267cd4;
 extern unsigned int Touch_IsPressed(void);
 extern void func_ov022_02267528(int card);
 extern void Text_InitArea(TextState *text, int width, int height);
@@ -36,16 +26,15 @@ extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int
 extern u16 *Layer_GetMap(int layer);
 extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 extern void func_02027538(int arg0, int arg1);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern int func_02000b40(void *arg0);
+extern int func_02000b40(TextState *text);
 extern void func_ov022_022674e0(void);
 extern void func_ov022_0226731c(int arg0);
-extern void MTX_Identity33_(int *matrix);
-extern void func_02037754(Vec *scale);
-extern void func_0203777c(Vec *position);
+struct MtxFx33;
+extern void MTX_Identity33_(struct MtxFx33 *dst);
+extern void func_02037754(const Vec3 *src);
+extern void func_0203777c(const Vec3 *src);
 extern void NNS_G3dGlbFlushP(void);
 extern void func_0203a024(G3dRenderObj *obj);
-extern void func_ov022_0225f3e4(Ov022_02267e44Part2B40 *arg0, int arg1, int x, int y, int arg4, int arg5);
 extern void SpriteList_Send(int list);
 extern void SpriteList_Clear(int list);
 extern void NNS_G3dGeFlushBuffer(void);
@@ -114,12 +103,12 @@ int func_ov022_02264e04(void) {
     }
     func_ov022_0226731c(gSinCosTable[((width << 9) >> 4) * 2]);
     {
-        Vec scale = data_ov022_02267ce0;
-        Vec position = data_ov022_02267cd4;
+        Vec3 scale = data_ov022_02267ce0;
+        Vec3 position = data_ov022_02267cd4;
         int rotation[9];
 
-        MTX_Identity33_(rotation);
-        MI_Copy36B(rotation, gG3dGlobal_ModelRotation);
+        MTX_Identity33_((struct MtxFx33 *)rotation);
+        MI_Copy36B(rotation, &gG3dGlobal_ModelRotation);
         gG3dGlobal.flags &= ~0xa4;
         func_02037754(&scale);
         func_0203777c(&position);
@@ -127,7 +116,7 @@ int func_ov022_02264e04(void) {
         func_0203a024(&data_ov022_0226aaa0);
     }
     if (scene->unk0 > 0x20 && done == 0) {
-        func_ov022_0225f3e4(&scene->unk2b40, 2, 0xdc, 0x64, 0, (scene->unk0 & 0x10) ? 0 : 1);
+        func_ov022_0225f3e4(&scene->unk2B40, 2, 0xdc, 0x64, 0, (scene->unk0 & 0x10) ? 0 : 1);
     }
     scene->unk0++;
     SpriteList_Send(1);

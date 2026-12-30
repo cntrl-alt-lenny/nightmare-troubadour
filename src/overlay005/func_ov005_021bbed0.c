@@ -1,9 +1,7 @@
 #include "game/memory_clear.h"
 #include "game/text.h"
-
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
-#define REG_DB_BG3CNT (*(volatile u16 *)0x0400100e)
-#define REG_DB_BG3OFS (*(volatile u32 *)0x0400101c)
+#include "game/ov005_shared.h"
+#include "game/scene2d.h"
 
 extern u16 *G2S_GetBG3ScrPtr(void);
 extern void *G2S_GetBG3CharPtr(void);

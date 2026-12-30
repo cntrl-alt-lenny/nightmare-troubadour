@@ -1,4 +1,5 @@
 #include "game/ov011_shared.h"
+#include "game/ov000_shared.h"
 
 typedef struct {
     u8 unk0[4][2];
@@ -7,8 +8,6 @@ typedef struct {
 extern const Ov011_0226bf30 data_ov011_0226bf30;
 
 extern u32 func_ov011_02263070(void);
-extern Ov000_021be924 *func_ov000_021be924(int index);
-extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
 extern int func_ov011_0225f2c4(Ov000Object *model, int arg1, int index, int arg3);
 extern void func_ov000_021bb670(Ov000Object *self, int x, int y);
 extern void func_ov000_021bb654(Ov000Object *self, int x, int y);

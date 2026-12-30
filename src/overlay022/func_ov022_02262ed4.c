@@ -2,25 +2,13 @@
 #include "game/memory_clear.h"
 #include "game/ov022_shared.h"
 #include "game/save.h"
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkc;
-    char unk10[0x80];
-    void *unk90[2];
-} Unk_0225f470;
-
-typedef struct {
-    char pad0[0xf4];
-    u16 unkf4;
-} Unk_020974a8;
+#include <nitro/g2.h>
+#include "game/scene2d.h"
+#include "game/main_shared.h"
 
 extern char *GameText_Get(int id);
 extern int sprintf(char *dst, const char *fmt, ...);
 extern unsigned short *G2S_GetBG1ScrPtr(void);
-extern void *G2S_GetBG2ScrPtr(void);
 extern void *G2S_GetBG3CharPtr(void);
 extern void *G2_GetBG3CharPtr(void);
 extern void *Vram_GetSubBg1TileBase(void);
@@ -29,17 +17,16 @@ extern const char data_ov022_02267c38[];
 extern const char data_ov022_02267c50[];
 extern const char data_ov022_02267c6c[];
 extern const char data_ov022_02267c80[];
-extern Unk_0225f470 data_ov022_0226a984;
+extern Ov022_02267e44Part2B40 data_ov022_0226a984;
 extern TextState data_02093df0;
 extern char data_02097575[];
-extern Unk_020974a8 data_020974a8;
+extern Main_020974a8 data_020974a8;
 
 extern void func_ov022_0225ece4(void);
 extern void *func_02006d98(const char *name, int align);
 extern void func_ov022_0225f6b4(void);
 extern void func_ov022_0225f628(int text);
 extern void func_ov022_0225f590(int text);
-extern void func_ov022_0225f470(Unk_0225f470 *arg0, const char *path, int engine, int arg3, int arg4);
 extern int func_02000d5c(const char *string, int size);
 extern BOOL Wireless_Send(int channel, void *buffer, int size);
 
@@ -57,9 +44,9 @@ void func_ov022_02262ed4(void) {
     Ov022_02267e44 *scene = &data_ov022_02267e44;
 
     func_ov022_0225ece4();
-    *(volatile u16 *)0x400000e = (*(volatile u16 *)0x400000e & ~3) | 3;
-    *(volatile u32 *)0x400001c = 0xc00000;
-    *(volatile u16 *)0x400000e = (*(volatile u16 *)0x400000e & 0x43) | 0x684;
+    REG_BG3CNT = (REG_BG3CNT & ~3) | 3;
+    REG_BG3OFS = 0xc00000;
+    REG_BG3CNT = (REG_BG3CNT & 0x43) | 0x684;
     MI_CpuClearFast(G2_GetBG3CharPtr(), 0x40);
     file = func_02006d98(data_ov022_02267c38, 4);
     func_0201bafc(&upper);
@@ -72,17 +59,17 @@ void func_ov022_02262ed4(void) {
     upper.paletteOffset = 0;
     GraphicsLoad_Run(&upper);
     func_02006d70(file);
-    planes = (*(volatile u32 *)0x4000000 & 0x1f00) >> 8;
-    *(volatile u32 *)0x4000000 = (*(volatile u32 *)0x4000000 & ~0x1f00) | ((planes | 8) << 8);
+    planes = (REG_DISPCNT & 0x1f00) >> 8;
+    REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | ((planes | 8) << 8);
 
     func_ov022_0225f6b4();
     func_ov022_0225f628(15);
     func_ov022_0225f590(23);
-    planes = (*(volatile u32 *)0x4001000 & 0x1f00) >> 8;
-    *(volatile u32 *)0x4001000 = (*(volatile u32 *)0x4001000 & ~0x1f00) | ((planes & ~15) << 8);
-    *(volatile u16 *)0x400100c = (*(volatile u16 *)0x400100c & ~3) | 3;
-    *(volatile u32 *)0x4001018 = 0;
-    *(volatile u16 *)0x400100c = (*(volatile u16 *)0x400100c & 0x43) | 0x48c;
+    planes = (REG_DB_DISPCNT & 0x1f00) >> 8;
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | ((planes & ~15) << 8);
+    REG_DB_BG2CNT = (REG_DB_BG2CNT & ~3) | 3;
+    REG_DB_BG2OFS = 0;
+    REG_DB_BG2CNT = (REG_DB_BG2CNT & 0x43) | 0x48c;
     MI_CpuClearFast(G2S_GetBG2ScrPtr(), 0x800);
     file = func_02006d98(data_ov022_02267c50, 4);
     func_0201bafc(&frame);
@@ -97,17 +84,17 @@ void func_ov022_02262ed4(void) {
     func_02006d70(file);
 
     Palette_MakeGradient(palette, 0x7fff, 0x3128);
-    MIi_CpuCopyFast(palette, (void *)0x5000400, 0x20);
+    MIi_CpuCopyFast(palette, DB_BG_PALETTE(0), 0x20);
     Palette_MakeGradient(palette, 0, 0x7fff);
-    MIi_CpuCopyFast(palette, (void *)0x5000420, 0x20);
+    MIi_CpuCopyFast(palette, DB_BG_PALETTE(1), 0x20);
 
-    *(volatile u16 *)0x400100a = (*(volatile u16 *)0x400100a & ~3) | 1;
-    *(volatile u32 *)0x4001014 = 0x1fa0000;
-    *(volatile u16 *)0x400100a = (*(volatile u16 *)0x400100a & 0x43) | 0x208;
+    REG_DB_BG1CNT = (REG_DB_BG1CNT & ~3) | 1;
+    REG_DB_BG1OFS = 0x1fa0000;
+    REG_DB_BG1CNT = (REG_DB_BG1CNT & 0x43) | 0x208;
     MI_CpuClearFast(G2S_GetBG1ScrPtr(), 0x800);
-    *(volatile u16 *)0x400100e = (*(volatile u16 *)0x400100e & ~3) | 3;
-    *(volatile u32 *)0x400101c = 0xc00000;
-    *(volatile u16 *)0x400100e = (*(volatile u16 *)0x400100e & 0x43) | 0x684;
+    REG_DB_BG3CNT = (REG_DB_BG3CNT & ~3) | 3;
+    REG_DB_BG3OFS = 0xc00000;
+    REG_DB_BG3CNT = (REG_DB_BG3CNT & 0x43) | 0x684;
     MI_CpuClearFast(G2S_GetBG3CharPtr(), 0x40);
     file = func_02006d98(data_ov022_02267c38, 4);
     func_0201bafc(&background);
@@ -120,8 +107,8 @@ void func_ov022_02262ed4(void) {
     background.paletteOffset = 0;
     GraphicsLoad_Run(&background);
     func_02006d70(file);
-    planes = (*(volatile u32 *)0x4001000 & 0x1f00) >> 8;
-    *(volatile u32 *)0x4001000 = (*(volatile u32 *)0x4001000 & ~0x1f00) | ((planes | 14) << 8);
+    planes = (REG_DB_DISPCNT & 0x1f00) >> 8;
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | ((planes | 14) << 8);
     func_ov022_0225f470(&data_ov022_0226a984, data_ov022_02267c6c, 2, 0, 1);
 
     tiles = (char *)Vram_GetSubBg1TileBase() + 0x20;

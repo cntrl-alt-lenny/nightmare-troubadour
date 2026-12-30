@@ -1,7 +1,6 @@
 #include "game/ov006_shared.h"
 #include "game/save.h"
 
-extern void *func_ov006_021bcf00(Ov006_021bb7dc *self, int arg);
 extern int func_ov006_021bcc2c(Ov006_021bb7dc *self, Ov006_021bd748 *node);
 
 int func_ov006_021bcc84(Ov006_021bb7dc *self) {

@@ -12,7 +12,7 @@ int func_ov022_02264b38(int row) {
     }
     row -= 2;
     if (row < scene->unk204) {
-        return scene->unk208[row].unk0;
+        return scene->unk208[row].language;
     }
     return gSave.language;
 }

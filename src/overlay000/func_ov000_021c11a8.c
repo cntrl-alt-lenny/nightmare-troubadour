@@ -4,6 +4,7 @@
 #include "game/memory_clear.h"
 #include "game/ov000_object.h"
 #include "game/ov000_shared.h"
+#include <nnsys/fnd_heap.h>
 
 extern const char data_ov000_02258068[];
 extern const char data_ov000_02258080[];
@@ -17,8 +18,7 @@ extern u16 *Layer_GetMap(int layer);
 extern void *Layer_GetTiles(int layer);
 extern void *func_02006d98(const char *name, int align);
 extern void func_02006d70(void *arg0);
-extern void func_02007320(Ov000TextureNode *p);
-extern void NNS_FndFreeToExpHeap(char *o, void *p);
+extern void func_02007320(void *block);
 extern void func_0201bc9c(AnimationBank *animations, void *sprites, void *loaded);
 extern void func_0201c2f8(void);
 extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,

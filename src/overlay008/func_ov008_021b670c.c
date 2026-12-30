@@ -1,6 +1,7 @@
 #include "game/ov008_shared.h"
 #include "game/memory_clear.h"
 #include "game/shared_scene.h"
+#include "game/scene2d.h"
 
 typedef struct TextState TextState;
 
@@ -11,8 +12,6 @@ typedef struct {
     short unk6;
     int unk8;
 } Unk021b6e30;
-
-#define REG_DB_BG0OFS (*(volatile u32 *)0x04001010)
 
 extern char data_ov008_021b6f14[];
 extern Unk021b6e30 data_ov008_021b6e30[];

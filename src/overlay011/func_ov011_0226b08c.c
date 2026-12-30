@@ -1,11 +1,11 @@
 #include "game/ov011_shared.h"
+#include "game/ov000_shared.h"
 
-extern char data_020975a8[];
+extern NamedDeck data_020975a8;
 /* Its definition ignores the argument that is passed here. */
 extern void func_ov011_022662b8(int arg0);
 extern void func_ov000_021bd9ac(void);
 extern void func_ov000_021bd858(void);
-extern void func_ov000_021bd3e0(char *arg0, int arg1);
 extern void func_ov000_021bde20(int mode, int index, int arg2);
 extern void func_ov000_021bb868(int index);
 extern void func_ov011_022604c4(void);
@@ -31,14 +31,14 @@ int func_ov011_0226b08c(u32 index) {
     case 3:
         func_ov000_021bd9ac();
         func_ov000_021bd858();
-        func_ov000_021bd3e0(data_020975a8, 1);
+        func_ov000_021bd3e0(&data_020975a8, 1);
         func_ov000_021bde20(1, 0, 0);
         func_ov000_021bde20(7, 1, 0);
         func_ov000_021bde20(7, 2, 0);
         func_ov000_021bb868(1);
         func_ov000_021bb868(2);
         func_ov011_022604c4();
-        func_ov011_02265500((u8 *)data_020975a8);
+        func_ov011_02265500((u8 *)&data_020975a8);
         func_ov011_02265530();
         break;
     case 4:

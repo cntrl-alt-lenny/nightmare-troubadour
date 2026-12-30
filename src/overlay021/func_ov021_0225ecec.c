@@ -11,7 +11,7 @@ struct SoundEntry;
 extern BOOL Wireless_HasActivity(void);
 extern BOOL Wireless_IsConnected(void);
 extern BOOL func_02019c5c(void);
-extern BOOL func_0201a42c(int channel, void *buffer);
+extern int func_0201a42c(int sender, u16 *dst);
 
 int func_ov021_0225ecec(void) {
     Ov021SceneState *work;
@@ -27,13 +27,13 @@ int func_ov021_0225ecec(void) {
         return 0;
     }
     work = &data_ov021_022622e0;
-    if (!func_0201a42c(4, &msg)) {
+    if (!func_0201a42c(4, &msg.type)) {
         return 1;
     }
     switch (msg.type) {
     case 0:
         work->unk5c = 1;
-        work->unk50 = msg.value;
+        work->unk4c[1] = msg.value;
         break;
     case 1:
         work->unk54 = msg.value ^ 1;

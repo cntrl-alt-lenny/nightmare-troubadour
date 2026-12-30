@@ -6,6 +6,7 @@
 #include <nitro/vec.h>
 #include "game/types.h"
 #include "game/angle_tables.h"
+#include "game/animation_bank.h"
 
 typedef long long s64;
 #define FX_MUL(a, b) ((int)(((s64)(a) * (b) + 0x800) >> 12))
@@ -80,7 +81,8 @@ extern u32 Ov000_FindScrollValue(Ov000Curve *bar);
 enum { PART_PERSON, PART_EYES, PART_MOUTH, PARTS };         /* three sprites for each */
 #include "sprite_palette.h"
 typedef struct Portrait {
-    char unk00[0x8];
+    AnimationBank *animations;
+    CellBank *cells;
     CellAnimation *sprites[EXPRESSIONS * PARTS];            /* 0x08 */
     void *loaded[2];                /* 0x68 */
     void *coloursFile;
@@ -217,5 +219,11 @@ typedef struct {
 typedef struct {
     const char *paths[WIPE_PATTERNS];
 } WipeFiles;
+
+extern Portrait data_ov000_0225d094[];
+
+extern void func_ov000_021c1894(Portrait *portrait);
+
+extern void func_ov000_021c197c(Portrait *portrait, char **paths, int paletteSize);
 
 #endif /* GAME_OV000_STORY_H_ */

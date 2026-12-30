@@ -1,29 +1,10 @@
 #include "game/ov010_shared.h"
 #include "game/shared_scene.h"
+#include "game/scene2d.h"
+#include "game/main_shared.h"
+#include "game/ov003_shared.h"
 
 struct SoundEntry;
-
-typedef struct {
-    Script *script;
-    Script *unk4;
-    char pad8[4];
-    int unkc;
-    char pad10[0xc];
-    int unk1c;
-    int unk20;
-    int unk24;
-    char pad28[4];
-    int unk2c;
-    int unk30;
-    char pad34[0x10];
-    int unk44;
-    char pad48[0x268];
-    int *unk2b0;
-    int unk2b4;
-    int unk2b8;
-    char pad2bc[0x40];
-    char unk2fc[0x48][0x20];
-} UnkStruct;
 
 typedef struct {
     short unk0;
@@ -32,69 +13,41 @@ typedef struct {
     short unk6;
 } Rect;
 
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-    Rect unk14[5];
-    char pad3c[4];
-    int unk40;
-} ScrollBar;
-
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-    u16 unk46;
-} Unk02094c60;
-
 /* Is there an entry at this column and line of the list? */
 #define HAS_ENTRY(self, column, line) \
-    ((column) >= 0 && (column) < 12 && (line) * 12 + (column) < (self)->unk2b4)
+    ((column) >= 0 && (column) < 12 && (line) * 12 + (column) < (self)->unk2B4)
 
-extern Unk02094c60 data_02094c60;
-extern ScrollBar data_ov003_021bb310;
-extern char data_ov010_021c0844[];
 extern char data_ov010_021bfb90[];
 
-extern int func_ov003_021b805c(ScrollBar *bar);
+extern int func_ov003_021b805c(Ov003ScrollBar *bar);
 extern unsigned int Touch_IsHeld(void);
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern void Touch_GetPoint(int *x, int *y);
 extern char *func_ov010_021bf298(void *self);
 extern int func_ov010_021bf2ac(void *arg0, int arg1);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern char *func_ov010_021beb18(void *self);
-extern char *func_ov010_021beafc(void *self);
-extern int func_ov010_021beb04(void *self, int value);
-extern int func_020274c8(int arg0);
-extern int func_ov010_021bf268(void *self, int value);
+extern int func_020274c8(int cardId);
 extern int func_ov010_021bf35c(void *self, int value);
-extern int func_02027480(int arg0);
-extern int func_ov010_021beb20(void *self, int value);
-extern int func_020274a4(int id);
-extern int func_ov010_021bc00c(UnkStruct *arg0, int arg1);
+extern int func_02027480(int cardId);
+extern int func_020274a4(int cardId);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern int func_ov010_021bb7cc(UnkStruct *arg0);
 
-int func_ov010_021bc5b4(UnkStruct *self) {
+int func_ov010_021bc5b4(Ov010_021bbeb0 *self) {
     int x;
     int y;
     int scrolled;
     int redraw;
     int cancel;
-    ScrollBar *bar;
+    Ov003ScrollBar *bar;
     int locked;
     void *detail;
     int pressed;
     int repeated;
     int changed;
     int delta;
-    void *picture;
+    Ov010_021bea8c *picture;
 
-    if (self->unk2c > 0) {
-        self->unk2c--;
+    if (self->unk2C > 0) {
+        self->unk2C--;
         if (self->unk44 != 0) {
             func_ov003_021b805c(&data_ov003_021bb310);
         }
@@ -110,7 +63,7 @@ int func_ov010_021bc5b4(UnkStruct *self) {
     repeated = data_02094c60.unk46;
     bar = &data_ov003_021bb310;
     detail = &data_ov010_021c0870;
-    picture = data_ov010_021c0844;
+    picture = &data_ov010_021c0844;
     if (self->unk44 != 0 && bar->unk40 != 0) {
         locked = 1;
     } else {
@@ -160,17 +113,17 @@ int func_ov010_021bc5b4(UnkStruct *self) {
             if (x >= 0xe0 && x < 0xf8 && y >= 4 && y < 0x1c) {
                 cancel = 1;
                 if (func_02006590()) {
-                    self->unkc = 1;
+                    self->unkC = 1;
                     self->unk30 = 1;
                 }
             }
         }
     } else if ((pressed & 1) && !locked) {
-        self->unkc = 0;
+        self->unkC = 0;
         cancel = 1;
         self->unk30 = 1;
     } else if ((pressed & 2) && !locked) {
-        self->unkc = 1;
+        self->unkC = 1;
         cancel = 1;
         self->unk30 = 1;
     } else if ((pressed & 0x400) && !locked) {
@@ -180,7 +133,7 @@ int func_ov010_021bc5b4(UnkStruct *self) {
         if (func_ov010_021beb18(picture) != 0) {
             func_ov010_021beb04(picture, func_ov010_021beafc(picture) == 0 ? 1 : 0);
         }
-    } else if ((repeated & 0xf0) && self->unk2b4 > 0 && !locked) {
+    } else if ((repeated & 0xf0) && self->unk2B4 > 0 && !locked) {
         if (self->unk20 < 0) {
             scrolled = 1;
             redraw = 1;
@@ -269,7 +222,7 @@ int func_ov010_021bc5b4(UnkStruct *self) {
         unsigned int card;
         int shown;
 
-        if (index < self->unk2b4) {
+        if (index < self->unk2B4) {
             shown = self->unk2b0[index];
         } else {
             shown = 0;
@@ -300,7 +253,7 @@ int func_ov010_021bc5b4(UnkStruct *self) {
                 char *text;
 
                 value = 0;
-                if (entry < self->unk2b4) {
+                if (entry < self->unk2B4) {
                     value |= 0x521;
                 }
                 object = Script_FindObject(self->unk4, 5, index + 1);
@@ -311,7 +264,7 @@ int func_ov010_021bc5b4(UnkStruct *self) {
                 ScriptObject_SetValue(object, 0, value);
                 text = self->unk2fc[index];
                 sprintf(text, data_ov010_021bfb90,
-                        entry < self->unk2b4 && func_020274c8(self->unk2b0[entry]) ? self->unk2b0[entry] : 0);
+                        entry < self->unk2B4 && func_020274c8(self->unk2b0[entry]) ? self->unk2b0[entry] : 0);
             }
         }
     } else if (scrolled) {
@@ -343,8 +296,8 @@ int func_ov010_021bc5b4(UnkStruct *self) {
                     ScriptObject_SetValue(object, 4, fromY);
                     text = self->unk2fc[row * 12 + column];
                     sprintf(text, data_ov010_021bfb90,
-                            entry < self->unk2b4 && func_020274c8(self->unk2b0[entry]) ? self->unk2b0[entry] : 0);
-                    if (entry < self->unk2b4) {
+                            entry < self->unk2B4 && func_020274c8(self->unk2b0[entry]) ? self->unk2b0[entry] : 0);
+                    if (entry < self->unk2B4) {
                         value |= 1;
                     } else {
                         value = 0;
@@ -411,7 +364,7 @@ int func_ov010_021bc5b4(UnkStruct *self) {
         self->unk24 += delta;
         func_ov010_021bb7cc(self);
         if (!redraw) {
-            self->unk2c = 5;
+            self->unk2C = 5;
         }
         gSharedState.finishLoads = 1;
     }

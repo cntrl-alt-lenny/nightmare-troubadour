@@ -1,12 +1,7 @@
 #include "game/memory_clear.h"
 #include "game/save.h"
-
-typedef struct {
-    char pad0[0x28];
-    char *unk28;
-    void *tiles;
-    char pad30[4];
-} TextState;
+#include <nitro/g2.h>
+#include "game/scene2d.h"
 
 typedef struct {
     char pad0[0x10];
@@ -18,7 +13,6 @@ typedef struct {
     int unk54;
 } UnkStruct;
 
-extern char *G2_GetBG3CharPtr(void);
 extern u16 *G2_GetBG3ScrPtr(void);
 extern void Text_InitArea(TextState *text, int width, int height);
 extern void Text_SetSpacing(TextState *text, int advance, int lineHeight);
@@ -33,9 +27,9 @@ int func_ov006_021be8b4(UnkStruct *self, int flag) {
     char *string;
     int hasText;
 
-    MI_CpuClearFast(tiles = G2_GetBG3CharPtr() + 0xa0, 0x4100);
-    *(volatile u32 *)0x0400001c = 0x01f000e0;
-    if (flag && (string = self->unk18.unk28, hasText = 0,
+    MI_CpuClearFast(tiles = (char *)G2_GetBG3CharPtr() + 0xa0, 0x4100);
+    REG_BG3OFS = 0x01f000e0;
+    if (flag && (string = self->unk18.rest, hasText = 0,
                  string && *string && (hasText = 1), hasText)) {
         Text_InitArea(&self->unk18, 0x1a, 0x14);
         Text_SetSpacing(&self->unk18, 0, 0x10);

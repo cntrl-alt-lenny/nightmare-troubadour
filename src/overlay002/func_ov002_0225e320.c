@@ -1,6 +1,6 @@
-typedef unsigned short u16;
+#include "game/scene2d.h"
 
-#define REG_POWCNT1 (*(volatile u16 *)0x04000304)
+typedef unsigned short u16;
 
 extern void func_020062a8(int);
 extern void func_020074b8(void);

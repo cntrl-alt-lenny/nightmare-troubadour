@@ -80,7 +80,7 @@ int func_ov006_021bc138(Ov006_021bb7dc *self) {
                 ScriptObject_SetValue(object, 3, x - 3);
                 ScriptObject_SetValue(object, 4, y + 4);
                 ScriptObject_SetValue(object, 12, 0);
-                ScriptObject_SetValue(object, 13, ((1 << (id % 32)) & gSave.unkc64[id / 32]) ? 0x26 : 0x25);
+                ScriptObject_SetValue(object, 13, ((1u << (id % 32)) & gSave.unkc64[id / 32]) ? 0x26 : 0x25);
                 ScriptObject_SetValue(object, 0, flags);
             } else {
                 ScriptObject_SetValue(object, 0, 0);

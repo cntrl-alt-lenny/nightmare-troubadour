@@ -1,14 +1,6 @@
-typedef struct {
-    char pad0[0x24];
-    int *unk24;
-    int unk28;
-    int unk2C[5];
-    int unk40[10];
-} UnkStruct;
+#include "game/ov007_shared.h"
 
-extern int func_ov007_021b7040(UnkStruct *self);
-
-int func_ov007_021b7070(UnkStruct *self) {
+int func_ov007_021b7070(Ov007_021b8ecc *self) {
     int i;
     int j;
     int again;

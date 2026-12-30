@@ -1,12 +1,13 @@
 #include "game/main_shared.h"
 #include "game/ov021_shared.h"
+#include "game/sprite_cell.h"
 
-extern int func_0201c010(int arg0, void *arg1, Main_0201c010 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, unsigned short affine, int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode, int mosaic);
 
-void func_ov021_02261ebc(Ov021_02261ebc *arg0, void *arg1, int x, int y, int arg4, int arg5) {
-    Main_0201c010 pos;
+void func_ov021_02261ebc(Ov021_02262028 *arg0, int engine, int x, int y, int arg4, int arg5) {
+    int pos[2];
 
-    pos.x = x << 12;
-    pos.y = y << 12;
-    func_0201c010((int)arg1, arg0->unk10[arg5]->cell, &pos, 0, 0, 0, arg4 + 8, arg4, arg0->unk4, arg0->unk0 < 0 ? -arg0->unk0 << 5 : arg0->unk0 << 9, 0, 0);
+    pos[0] = x << 12;
+    pos[1] = y << 12;
+    func_0201c010(engine, arg0->unk10[arg5]->currentCell, pos, 0, 0, 0, arg4 + 8, arg4, arg0->unk4, arg0->unk0 < 0 ? -arg0->unk0 << 5 : arg0->unk0 << 9, 0, 0);
 }

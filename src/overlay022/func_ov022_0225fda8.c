@@ -4,7 +4,7 @@
 
 extern char data_02094d22[];
 
-extern int func_0201a42c(int channel, void *buffer);
+extern int func_0201a42c(int sender, u16 *dst);
 
 int func_ov022_0225fda8(void) {
     u16 packet[256];

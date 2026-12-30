@@ -1,18 +1,7 @@
 #include "game/main_shared.h"
 #include "game/ov000_object.h"
-
-typedef struct {
-    Ov000Object unk0[4];
-    u32 unk370_0 : 1;
-    u32 unk370_1 : 4;
-    u32 unk370_5 : 4;
-    int unk370_9 : 8;
-    u32 unk370_17 : 15;
-    int unk374;
-    int unk378;
-    int unk37c;
-    int unk380;
-} UnkStruct_0227d0cc;
+#include "game/scene2d.h"
+#include "game/ov011_shared.h"
 
 typedef struct {
     u32 columns : 8;
@@ -42,35 +31,33 @@ extern const UnkStruct_0226c004 data_ov011_0226c004;
 
 extern int Ov000_IsFadeOver(void);
 extern unsigned int Touch_IsHeld(void);
-extern int func_02006590(void);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
+extern u32 func_02006590(void);
 extern u32 func_ov000_021bda0c(void);
-extern void func_ov011_02269ea0(UnkStruct_0227d0cc *self);
 extern void func_ov011_02268360(void);
 extern void func_ov011_0226a060(Ov000Object *objs, int x, int y, int stepX, int stepY);
 
-static inline void moveUp(UnkStruct_0227d0cc *self, const GridSize *size) {
+static inline void moveUp(Ov011_0226a278 *self, const GridSize *size) {
     self->unk370_9 -= size->columns;
     if (self->unk370_9 < 0) {
         self->unk370_9 += size->columns * size->rows;
     }
 }
 
-static inline void moveDown(UnkStruct_0227d0cc *self, const GridSize *size) {
+static inline void moveDown(Ov011_0226a278 *self, const GridSize *size) {
     self->unk370_9 += size->columns;
     if (self->unk370_9 >= size->columns * size->rows) {
         self->unk370_9 -= size->columns * size->rows;
     }
 }
 
-static inline void moveRight(UnkStruct_0227d0cc *self, const GridSize *size) {
+static inline void moveRight(Ov011_0226a278 *self, const GridSize *size) {
     self->unk370_9++;
     if (self->unk370_9 != 0 && self->unk370_9 % size->columns == 0) {
         self->unk370_9 -= size->columns;
     }
 }
 
-static inline void moveLeft(UnkStruct_0227d0cc *self, const GridSize *size) {
+static inline void moveLeft(Ov011_0226a278 *self, const GridSize *size) {
     if (self->unk370_9 % size->columns == 0) {
         self->unk370_9 += size->columns - 1;
     } else {
@@ -78,7 +65,7 @@ static inline void moveLeft(UnkStruct_0227d0cc *self, const GridSize *size) {
     }
 }
 
-void func_ov011_02269244(UnkStruct_0227d0cc *self) {
+void func_ov011_02269244(Ov011_0226a278 *self) {
     UnkStruct_0226c044 sizes = data_ov011_0226c044;
     UnkStruct_0226c004 moves = data_ov011_0226c004;
     const GridSize *size = &sizes.unk0[self->unk370_5 - 1];

@@ -1,5 +1,6 @@
 #include <nitro/g2.h>
 #include "game/memory_clear.h"
+#include "game/scene2d.h"
 
 typedef unsigned int u32;
 
@@ -13,5 +14,5 @@ void func_ov015_02268c5c(int flags) {
     if (flags & 8) {
         MI_CpuClear32((char *)G2_GetBG1CharPtr() + 0x1ba0, 0x1e00);
     }
-    *(volatile u32 *)0x4000014 = 0x1fe0000;
+    REG_BG1OFS = 0x1fe0000;
 }

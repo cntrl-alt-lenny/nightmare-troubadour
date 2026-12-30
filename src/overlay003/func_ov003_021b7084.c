@@ -1,10 +1,6 @@
 #include "game/background_load.h"
 #include "game/memory_clear.h"
-
-typedef struct {
-    char pad0[0xc];
-    unsigned short headerSize, count;
-} GraphicsFile;
+#include "game/graphics_file.h"
 
 typedef struct {
     char pad0[0x80];

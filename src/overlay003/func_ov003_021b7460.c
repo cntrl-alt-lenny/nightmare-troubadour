@@ -7,9 +7,9 @@ typedef struct {
 
 extern const FrameTable data_ov003_021b9a1c;
 
-int func_ov003_021b7460(Ov003_021b7460 *self, int visible) {
+int func_ov003_021b7460(Ov003_021bb224 *self, int visible) {
     FrameTable table = data_ov003_021b9a1c;
-    int frame = table.unk0[(u32)(self->unkd4 / 4) % 20];
+    int frame = table.unk0[(u32)(self->unkD4 / 4) % 20];
     u16 *dest = G2_GetBG2ScrPtr() + 0x27b;
     int y;
     int x;

@@ -15,9 +15,6 @@ extern int func_ov000_021bb228(Ov000Object *obj);
 extern int func_ov011_0226afc0(void);
 extern void func_ov011_0226b1c8(void);
 extern int func_ov011_0226b08c(u32 index);
-extern void func_ov000_021bb6b4(Ov000Object *obj, int value);
-extern void func_ov000_021b64ac(Ov000Button *button);
-extern int func_ov000_021bb0e0(Ov000_021bb0d0 *owner);
 
 int func_ov011_0226add4(void) {
     Ov011_0227da00 *ptr = &data_ov011_0227da00;

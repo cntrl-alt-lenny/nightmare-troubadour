@@ -2,15 +2,12 @@
 #include "game/memory_clear.h"
 #include "game/ov000_shared.h"
 #include "game/save.h"
+#include <nitro/g2.h>
+#include <nitro/gx_load.h>
+#include "game/scene2d.h"
 
-#define REG16(addr) (*(volatile u16 *)(addr))
-#define REG32(addr) (*(volatile u32 *)(addr))
-
-extern void GX_LoadBGPltt(void *src, int offset, unsigned int size);
 extern void *G2_GetBG1CharPtr(void);
-extern void *G2_GetBG1ScrPtr(void);
 extern void *G2_GetBG2CharPtr(void);
-extern void *G2_GetBG2ScrPtr(void);
 extern const char data_ov000_0225a5c8[];
 extern const char data_ov000_0225a5e0[];
 extern const char data_ov000_0225a5f8[];
@@ -25,12 +22,12 @@ void func_ov000_021c5e68(void) {
     u32 planes;
     char *string;
 
-    REG16(0x400000e) = (REG16(0x400000e) & ~3) | 3;
-    REG32(0x400001c) = 0;
-    REG16(0x400000e) = (REG16(0x400000e) & 0x43) | 0x684;
-    REG16(0x400100e) = (REG16(0x400100e) & ~3) | 3;
-    REG32(0x400101c) = 0;
-    REG16(0x400100e) = (REG16(0x400100e) & 0x43) | 0x684;
+    REG_BG3CNT = (REG_BG3CNT & ~3) | 3;
+    REG_BG3OFS = 0;
+    REG_BG3CNT = (REG_BG3CNT & 0x43) | 0x684;
+    REG_DB_BG3CNT = (REG_DB_BG3CNT & ~3) | 3;
+    REG_DB_BG3OFS = 0;
+    REG_DB_BG3CNT = (REG_DB_BG3CNT & 0x43) | 0x684;
     {
         GraphicsFile *file = func_02006d98(data_ov000_0225a5c8, 4);
         GraphicsLoadRequest load;
@@ -48,9 +45,9 @@ void func_ov000_021c5e68(void) {
         GraphicsLoad_Run(&load);
         func_02006d70(file);
     }
-    REG16(0x400000c) = REG16(0x400000c) & ~3;
-    REG32(0x4000018) = 0;
-    REG16(0x400000c) = (REG16(0x400000c) & 0x43) | 0x410;
+    REG_BG2CNT = REG_BG2CNT & ~3;
+    REG_BG2OFS = 0;
+    REG_BG2CNT = (REG_BG2CNT & 0x43) | 0x410;
     MI_CpuClearFast(G2_GetBG2CharPtr(), 0x20);
     MI_CpuClearFast(G2_GetBG2ScrPtr(), 0x800);
     {
@@ -66,9 +63,9 @@ void func_ov000_021c5e68(void) {
         GraphicsLoad_Run(&load);
         func_02006d70(file);
     }
-    REG16(0x400000a) = REG16(0x400000a) & ~3;
-    REG32(0x4000014) = 0;
-    REG16(0x400000a) = (REG16(0x400000a) & 0x43) | 0x218;
+    REG_BG1CNT = REG_BG1CNT & ~3;
+    REG_BG1OFS = 0;
+    REG_BG1CNT = (REG_BG1CNT & 0x43) | 0x218;
     MI_CpuClearFast(G2_GetBG1CharPtr(), 0x13a0);
     MI_CpuClearFast(G2_GetBG1ScrPtr(), 0x800);
     GX_LoadBGPltt(data_02060934, 0, 0x20);
@@ -81,9 +78,9 @@ void func_ov000_021c5e68(void) {
     string = GameText_Get(group * 2 + 0xf2);
     Text_DrawWithOutline(&data_02093df0, string, (char *)G2_GetBG1CharPtr() + 0x7a0, 12, 5, 12);
     Text_WriteMap(&data_02093df0, (u16 *)G2_GetBG1ScrPtr() + 0x2a0, 0x3d, 0);
-    REG16(0x400100c) = (REG16(0x400100c) & ~3) | 3;
-    REG32(0x4001018) = 0;
-    REG16(0x400100c) = (REG16(0x400100c) & 0x43) | 0x490;
+    REG_DB_BG2CNT = (REG_DB_BG2CNT & ~3) | 3;
+    REG_DB_BG2OFS = 0;
+    REG_DB_BG2CNT = (REG_DB_BG2CNT & 0x43) | 0x490;
     {
         GraphicsFile *file = func_02006d98(data_ov000_0225a5f8, 4);
         GraphicsLoadRequest load;
@@ -100,9 +97,9 @@ void func_ov000_021c5e68(void) {
         func_02006d70(file);
     }
     if (gSave.language == 0) {
-        REG16(0x400100a) = (REG16(0x400100a) & ~3) | 3;
-        REG32(0x4001014) = 0;
-        REG16(0x400100a) = (REG16(0x400100a) & 0x43) | 0x298;
+        REG_DB_BG1CNT = (REG_DB_BG1CNT & ~3) | 3;
+        REG_DB_BG1OFS = 0;
+        REG_DB_BG1CNT = (REG_DB_BG1CNT & 0x43) | 0x298;
         {
             GraphicsFile *file = func_02006d98(data_ov000_0225a610, 4);
             GraphicsLoadRequest load;
@@ -119,8 +116,8 @@ void func_ov000_021c5e68(void) {
             func_02006d70(file);
         }
     }
-    planes = (REG32(0x4000000) & 0x1f00) >> 8;
-    REG32(0x4000000) = (REG32(0x4000000) & ~0x1f00) | ((planes | 0xe) << 8);
-    planes = (REG32(0x4001000) & 0x1f00) >> 8;
-    REG32(0x4001000) = (REG32(0x4001000) & ~0x1f00) | ((planes | 0xc) << 8);
+    planes = (REG_DISPCNT & 0x1f00) >> 8;
+    REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | ((planes | 0xe) << 8);
+    planes = (REG_DB_DISPCNT & 0x1f00) >> 8;
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | ((planes | 0xc) << 8);
 }

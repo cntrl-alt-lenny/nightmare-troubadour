@@ -1,23 +1,11 @@
 #include "game/ov022_shared.h"
 #include "game/memory_clear.h"
 #include "game/save.h"
+#include "game/background_load.h"
+#include "game/scene2d.h"
 
 typedef struct TextState TextState;
 typedef struct GraphicsFile GraphicsFile;
-typedef struct {
-    GraphicsFile *file;
-    char pad4[4];
-    void *map;
-    int tileOffset;
-    short paletteOffset;
-    char pad12[2];
-    u16 layer : 4;
-    u16 useExtendedPalette : 1;
-    u32 : 0;
-    u32 : 14;
-    u32 extendedSlot : 3;
-    char pad1c[8];
-} GraphicsLoadRequest;
 
 extern const char data_ov022_02267d7c[];
 extern const char data_ov022_02267d8c[];
@@ -34,7 +22,6 @@ extern char data_02097575[];
 extern void func_ov022_022675c0(void);
 extern void func_ov022_0225f214(Ov022_0225f320 *arg0, const char *name);
 extern void *func_02006d98(const char *name, int align);
-extern int func_0201bafc(void *dest);
 extern int GraphicsLoad_Run(GraphicsLoadRequest *load);
 extern void func_02006d70(void *arg0);
 extern void func_ov022_0226797c(int screen);
@@ -42,7 +29,6 @@ extern void Palette_MakeGradient(u16 *palette, u16 to, u16 from);
 extern void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 extern unsigned short *G2S_GetBG1ScrPtr(void);
 extern void *G2S_GetBG3CharPtr(void);
-extern void func_ov022_0225f470(Ov022_02267e44Part2B40_ *arg0, const char *path, int engine, int arg3, int arg4);
 extern void Text_InitArea(TextState *text, int width, int height);
 extern void *Vram_GetSubBg1TileBase(void);
 extern BOOL Wireless_IsParent(void);
@@ -71,9 +57,9 @@ void func_ov022_02266bd4(void) {
     func_ov022_022675c0();
     func_ov022_0225f214(&scene->unk2be8, data_ov022_02267d7c);
 
-    *(volatile u16 *)0x400000e = (*(volatile u16 *)0x400000e & ~3) | 3;
-    *(volatile u32 *)0x400001c = 0;
-    *(volatile u16 *)0x400000e = (*(volatile u16 *)0x400000e & 0x43) | 0x684;
+    REG_BG3CNT = (REG_BG3CNT & ~3) | 3;
+    REG_BG3OFS = 0;
+    REG_BG3CNT = (REG_BG3CNT & 0x43) | 0x684;
     file = func_02006d98(data_ov022_02267d8c, 4);
     func_0201bafc(&upper);
     upper.layer = 3;
@@ -85,19 +71,19 @@ void func_ov022_02266bd4(void) {
     upper.useExtendedPalette = 1;
     GraphicsLoad_Run(&upper);
     func_02006d70(file);
-    planes = (*(volatile u32 *)0x4000000 & 0x1f00) >> 8;
-    *(volatile u32 *)0x4000000 = (*(volatile u32 *)0x4000000 & ~0x1f00) | ((planes | 8) << 8);
-    planes = (*(volatile u32 *)0x4001000 & 0x1f00) >> 8;
-    *(volatile u32 *)0x4001000 = (*(volatile u32 *)0x4001000 & ~0x1f00) | ((planes & ~7) << 8);
+    planes = (REG_DISPCNT & 0x1f00) >> 8;
+    REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | ((planes | 8) << 8);
+    planes = (REG_DB_DISPCNT & 0x1f00) >> 8;
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | ((planes & ~7) << 8);
 
-    *(volatile u16 *)0x400100c = (*(volatile u16 *)0x400100c & ~3) | 3;
-    *(volatile u32 *)0x4001018 = 0;
-    *(volatile u16 *)0x400100c = (*(volatile u16 *)0x400100c & 0x43) | 0x48c;
+    REG_DB_BG2CNT = (REG_DB_BG2CNT & ~3) | 3;
+    REG_DB_BG2OFS = 0;
+    REG_DB_BG2CNT = (REG_DB_BG2CNT & 0x43) | 0x48c;
     func_0201bafc(&lower);
     lower.file = func_02006d98(data_ov022_02267da4, 4);
     lower.layer = 7;
     lower.tileOffset = 0x40;
-    lower.map = scene->unk1228;
+    lower.mapBuffer = scene->unk1228;
     lower.extendedSlot = 2;
     lower.useExtendedPalette = 1;
     lower.paletteOffset = 0;
@@ -107,7 +93,7 @@ void func_ov022_02266bd4(void) {
     lower.file = func_02006d98(data_ov022_02267dbc, 4);
     lower.layer = 7;
     lower.tileOffset = 0x6040;
-    lower.map = scene->unk2128;
+    lower.mapBuffer = scene->unk2128;
     lower.extendedSlot = 2;
     lower.useExtendedPalette = 1;
     lower.paletteOffset = 0x400;
@@ -117,7 +103,7 @@ void func_ov022_02266bd4(void) {
     lower.file = func_02006d98(data_ov022_02267dd8, 4);
     lower.layer = 7;
     lower.tileOffset = 0x7840;
-    lower.map = scene->unk2228;
+    lower.mapBuffer = scene->unk2228;
     lower.extendedSlot = 2;
     lower.useExtendedPalette = 1;
     lower.paletteOffset = 0x600;
@@ -125,16 +111,16 @@ void func_ov022_02266bd4(void) {
     func_02006d70(lower.file);
     func_ov022_0226797c(0);
     Palette_MakeGradient(palette, 0x7fff, 0x3128);
-    MIi_CpuCopyFast(palette, (void *)0x5000400, 0x20);
-    MIi_CpuCopyFast(data_02060934, (void *)0x5000420, 0x20);
+    MIi_CpuCopyFast(palette, DB_BG_PALETTE(0), 0x20);
+    MIi_CpuCopyFast(data_02060934, DB_BG_PALETTE(1), 0x20);
 
-    *(volatile u16 *)0x400100a = (*(volatile u16 *)0x400100a & ~3) | 3;
-    *(volatile u32 *)0x4001014 = 0;
-    *(volatile u16 *)0x400100a = (*(volatile u16 *)0x400100a & 0x43) | 0x208;
+    REG_DB_BG1CNT = (REG_DB_BG1CNT & ~3) | 3;
+    REG_DB_BG1OFS = 0;
+    REG_DB_BG1CNT = (REG_DB_BG1CNT & 0x43) | 0x208;
     MI_CpuClearFast(G2S_GetBG1ScrPtr(), 0x800);
-    *(volatile u16 *)0x400100e = (*(volatile u16 *)0x400100e & ~3) | 3;
-    *(volatile u32 *)0x400101c = 0xc00000;
-    *(volatile u16 *)0x400100e = (*(volatile u16 *)0x400100e & 0x43) | 0x684;
+    REG_DB_BG3CNT = (REG_DB_BG3CNT & ~3) | 3;
+    REG_DB_BG3OFS = 0xc00000;
+    REG_DB_BG3CNT = (REG_DB_BG3CNT & 0x43) | 0x684;
     MI_CpuClearFast(G2S_GetBG3CharPtr(), 0x40);
     file = func_02006d98(data_ov022_02267d8c, 4);
     func_0201bafc(&background);
@@ -147,8 +133,8 @@ void func_ov022_02266bd4(void) {
     background.useExtendedPalette = 1;
     GraphicsLoad_Run(&background);
     func_02006d70(file);
-    planes = (*(volatile u32 *)0x4001000 & 0x1f00) >> 8;
-    *(volatile u32 *)0x4001000 = (*(volatile u32 *)0x4001000 & ~0x1f00) | ((planes | 0xe) << 8);
+    planes = (REG_DB_DISPCNT & 0x1f00) >> 8;
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | ((planes | 0xe) << 8);
     func_ov022_0225f470(&scene->unk2B40, data_ov022_02267df4, 2, 0, 1);
 
     Text_InitArea(&data_02093df0, 16, 3);
@@ -168,6 +154,7 @@ void func_ov022_02266bd4(void) {
 
     Ov022_LoadTradeCard(14, 0);
     for (player = 0; player < 2; player++) {
+        /* Indexing unk11c4 directly changes how the player offset is calculated. */
         for (i = 0; i < ((int *)scene + player)[0x471]; i++) {
             Ov022_LoadTradeCard(i + player * 7, scene->unk11CC[player][i].id);
         }

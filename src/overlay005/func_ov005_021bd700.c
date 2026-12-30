@@ -1,44 +1,7 @@
 #include "game/ov003_shared.h"
 #include "game/ov005_shared.h"
 #include "game/save.h"
-
-typedef struct {
-    Script *script;
-    char pad4[0x10];
-    char unk14[5][0x20];
-    int unkb4[20];
-    int unk104[20];
-    int unk154[20];
-    int unk1a4;
-    char pad1a8[4];
-    int unk1ac;
-    char pad1b0[0x18];
-    int unk1c8;
-    int unk1cc;
-    int unk1d0;
-    int unk1d4;
-    int unk1d8;
-    char pad1dc[0x10];
-    int unk1ec;
-    char pad1f0[0x14];
-    int unk204;
-    int unk208;
-} UnkStruct;
-
-typedef struct {
-    int unk0;
-} UnkIndex;
-
-/* The old index is copied as a struct: the original reads it again for the copy. */
-typedef struct {
-    char pad0[0x36c];
-    int unk36c;
-    UnkIndex unk370;
-    UnkIndex unk374;
-    int unk378;
-    char pad37c[8];
-    int unk384;
-} Unk021c0b60;
+#include "game/script_player.h"
 
 typedef struct {
     Ov003ScrollBarPart14 rects[5];
@@ -47,23 +10,16 @@ typedef struct {
 extern char data_0208cad0[];
 extern char data_ov005_021c05e8[];
 extern char *data_ov005_021c0468[];
-extern Unk021c0b60 data_ov005_021c0b60;
-extern char data_ov005_021c0b6c[][0x20];
 extern char data_ov005_021c05f8[];
 extern char data_ov005_021c0dec[];
 extern char data_ov005_021c0608[];
 extern RectTable data_ov005_021c0440;
 
-extern int func_02027984(int arg0, int *cards, int max);
-extern int func_020274c8(int arg0);
+extern int func_02027984(u32 pack, int *out, int capacity);
+extern int func_020274c8(int cardId);
 extern Script *func_0201f130(void *entry);
 extern int sprintf(char *dst, const char *fmt, ...);
-extern int func_020202b8(int index, char *text);
-extern int func_ov005_021bbca0(UnkStruct *self);
-extern int func_ov005_021bbba8(UnkStruct *self);
-extern int func_ov005_021bba00(UnkStruct *self);
-extern int func_ov005_021bbd9c(UnkStruct *self, int value);
-extern int func_ov005_021bfd3c(Ov005_021c0ef4 *self, int value);
+extern int func_020202b8(int option, char *value);
 extern int func_ov003_021b8ab4(Ov003ScrollBar *bar);
 
 static inline void setText(int index, char *name) {
@@ -73,7 +29,7 @@ static inline void setText(int index, char *name) {
     sprintf(text, data_ov005_021c05f8, name);
 }
 
-int func_ov005_021bd700(UnkStruct *self) {
+int func_ov005_021bd700(Ov005_021c087c *self) {
     int cards[60];
     int count;
     int owned;
@@ -129,9 +85,9 @@ int func_ov005_021bd700(UnkStruct *self) {
     func_ov005_021bbd9c(self, self->unk1c8);
     data_ov005_021c0b60.unk36c = self->unk1a4;
     index = self->unk1ac;
-    if (index != data_ov005_021c0b60.unk370.unk0) {
+    if (index != data_ov005_021c0b60.unk370.value) {
         data_ov005_021c0b60.unk374 = data_ov005_021c0b60.unk370;
-        data_ov005_021c0b60.unk370.unk0 = index;
+        data_ov005_021c0b60.unk370.value = index;
         data_ov005_021c0b60.unk384 = 1;
     }
     for (i = 0; i < self->unk1a4; i++) {

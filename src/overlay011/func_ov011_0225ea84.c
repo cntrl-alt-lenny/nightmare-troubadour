@@ -1,7 +1,7 @@
 #include "game/ov000_object.h"
 #include "game/ov011_work.h"
-
-#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
+#include "game/ov000_shared.h"
+#include "game/scene2d.h"
 
 extern Ov000Object data_ov011_0226c3c8;
 extern const char data_ov011_0226bd54[];
@@ -9,16 +9,13 @@ extern const char data_ov011_0226bd6c[];
 
 extern void func_ov011_0225f5cc(void);
 extern void *func_02006d98(const char *path, int mode);
-extern Ov000Texture *func_ov000_021b9650(int unk0, void *file);
 extern int func_ov000_021b91b4(Ov000Texture *texture);
-extern void func_ov000_021ba204(Ov000Object *obj, Ov000Texture *texture);
 extern void func_ov000_021ba2fc(Ov000Object *obj, int a, int b, int c, int d);
 extern void func_ov000_021ba2f0(Ov000Object *obj, int x, int y);
 extern void func_ov000_021ba354(Ov000Object *obj, int x, int y);
 extern void func_ov000_021ba344(Ov000Object *obj, int z);
 extern void func_ov000_021bb318(Ov000Object *obj, Ov000Texture *texture);
 extern int func_ov011_0225f2c4(Ov000Object *obj, int, int, int);
-extern void func_ov000_021bb5d8(Ov000Object *obj, int value);
 extern void func_ov000_021bb6cc(Ov000Object *obj, u32 value);
 extern void func_ov000_021bb310(Ov000Object *obj, u32 value);
 extern void func_ov011_022663d8(void);
@@ -38,7 +35,6 @@ extern int func_ov011_022658f0(void);
 extern int func_ov011_0226554c(void);
 extern void func_ov011_022617d0(void);
 extern void func_ov011_0225ea6c(int value);
-extern void func_ov011_0225fba4(Ov011ObjectGroup *group);
 extern void func_ov000_021ba600(void);
 extern void GX_DispOn(void);
 

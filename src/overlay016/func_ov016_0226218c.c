@@ -1,6 +1,7 @@
 #include "game/background_load.h"
 #include "game/memory_clear.h"
 #include "game/ov000_shared.h"
+#include <nitro/g2.h>
 
 extern u16 *Layer_GetMap(int layer);
 extern const char data_ov016_0226903c[];
@@ -8,8 +9,6 @@ extern const char data_ov016_0226905c[];
 extern void *func_02006d98(const char *name, int align);
 extern void func_02006d70(void *arg0);
 extern void *G2_GetBG3CharPtr(void);
-extern void *G2_GetBG3ScrPtr(void);
-extern void *G2_GetBG2ScrPtr(void);
 
 int func_ov016_0226218c(void) {
     GraphicsLoadRequest load;

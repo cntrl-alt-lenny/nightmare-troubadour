@@ -1,30 +1,17 @@
 #include "game/memory_clear.h"
 #include "game/save.h"
-
-typedef struct {
-    char pad0[0x2c];
-    char *unk2c;
-} HeapInfo;
-
-typedef struct {
-    char pad0[0xfc];
-    u32 unkFC;
-} State;
-
-typedef struct {
-    char pad0[0x2c];
-    u32 unk2c;
-} Struct_02094160;
+#include "game/display_load.h"
+#include "game/model_globals.h"
+#include "game/shared_scene.h"
+#include "game/model_projection.h"
+#include "game/main_shared.h"
+#include "game/ov000_core.h"
+#include "game/scene2d.h"
 
 typedef struct CardData CardData;
-typedef struct Allocator Allocator;
 
-extern HeapInfo data_02096f64;
 extern Allocator data_ov021_0226239c;
-extern int gG3dGlobal_ProjectionMatrix[];
-extern State gG3dGlobal;
 extern CardData data_ov021_022622f0;
-extern Struct_02094160 gSharedState;
 
 extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness);
 extern void Screen_Reset(void);
@@ -42,7 +29,6 @@ extern void NNS_GfdInitFrmTexVramManager(unsigned int slots, int callbacks);
 extern void NNS_GfdInitFrmPlttVramManager(int size, int flag);
 extern void OS_InitTick(void);
 extern void NNS_G3dGlbInit(void);
-extern void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, int scale, int load, int *out);
 extern void NNS_G3dGlbMaterialColorDiffAmb(int diffuse, int ambient, int isVertexColour);
 extern void NNS_G3dGlbMaterialColorSpecEmi(int specular, int emission, int useShininessTable);
 extern void NNS_G3dGlbLightVector(unsigned int a, int x, int y, int z);
@@ -70,23 +56,23 @@ extern void func_ov021_02261d48(void);
 extern void Runtime_SetRandomSeed(u32 seed);
 
 int func_ov021_0225edec(void) {
-    volatile u32 *mainDisplay = (volatile u32 *)0x04000000;
-    volatile u32 *subDisplay = (volatile u32 *)0x04001000;
-    volatile u16 *disp3d = (volatile u16 *)0x04000060;
+    volatile u32 *mainDisplay = &REG_DISPCNT;
+    volatile u32 *subDisplay = &REG_DB_DISPCNT;
+    volatile u16 *disp3d = &REG_DISP3DCNT;
     u32 planes;
 
-    *(volatile u16 *)0x04000304 |= 0x8000;
-    G2x_SetPlaneBrightness((volatile u16 *)0x04000050, 0x3f, -16);
-    G2x_SetPlaneBrightness((volatile u16 *)0x04001050, 0x3f, -16);
-    MI_CpuFillFast((void *)0x07000000, 0xc0, 0x400);
-    MI_CpuFillFast((void *)0x07000400, 0xc0, 0x400);
-    MI_CpuClearFast((void *)0x05000000, 0x400);
-    MI_CpuClearFast((void *)0x05000400, 0x400);
+    REG_POWCNT1 |= 0x8000;
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
+    MI_CpuFillFast(MAIN_OAM, 0xc0, 0x400);
+    MI_CpuFillFast(SUB_OAM, 0xc0, 0x400);
+    MI_CpuClearFast(BG_PALETTE(0), 0x400);
+    MI_CpuClearFast(DB_BG_PALETTE(0), 0x400);
     *mainDisplay &= ~0x1f00;
     *subDisplay &= ~0x1f00;
     Screen_Reset();
     GX_SetBankForLCDC(0x1ff);
-    MI_CpuClearFast((void *)0x06800000, 0xa4000);
+    MI_CpuClearFast(VRAM_LCDC, 0xa4000);
     func_02043820();
     GX_SetBankForBG(0x10);
     GX_SetBankForOBJ(2);
@@ -99,8 +85,8 @@ int func_ov021_0225edec(void) {
     *disp3d = (*disp3d & ~0x3000) | 0x10;
     *disp3d &= 0xcffb;
     *disp3d = (*disp3d & ~0x3000) | 8;
-    *(volatile u32 *)0x04000540 = 2;
-    *(volatile u32 *)0x04000580 = 0xbfff0000;
+    REG_SWAP_BUFFERS = 2;
+    REG_VIEWPORT = 0xbfff0000;
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
 
     NNS_FndInitAllocatorForExpHeap(&data_ov021_0226239c, data_02096f64.unk2c, 4);
@@ -108,8 +94,8 @@ int func_ov021_0225edec(void) {
     NNS_GfdInitFrmPlttVramManager(0x4000, 1);
     OS_InitTick();
     NNS_G3dGlbInit();
-    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 0, gG3dGlobal_ProjectionMatrix);
-    gG3dGlobal.unkFC &= ~0x50;
+    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 0, (int *)&gG3dGlobal_ProjectionMatrix);
+    gG3dGlobal.flags &= ~0x50;
     NNS_G3dGlbMaterialColorDiffAmb(0x7fff, 0x7fff, 1);
     NNS_G3dGlbMaterialColorSpecEmi(0x4210, 0, 0);
     NNS_G3dGlbLightVector(0, -0x93d, -0x93d, -0x93d);
@@ -124,7 +110,7 @@ int func_ov021_0225edec(void) {
     NNS_G3dGlbFlushP();
     NNS_G3dGeFlushBuffer();
 
-    *(volatile u16 *)0x04000008 = (*(volatile u16 *)0x04000008 & ~3) | 2;
+    REG_BG0CNT = (REG_BG0CNT & ~3) | 2;
     planes = (*mainDisplay & 0x1f00) >> 8;
     *mainDisplay = (*mainDisplay & ~0x1f00) | ((planes | 1) << 8);
     GX_DispOn();
@@ -152,8 +138,8 @@ int func_ov021_0225edec(void) {
     func_ov021_02261d48();
     planes = (*subDisplay & 0x1f00) >> 8;
     *subDisplay = (*subDisplay & ~0x1f00) | ((planes | 0x12) << 8);
-    G2x_SetPlaneBrightness((volatile u16 *)0x04000050, 2, -16);
-    G2x_SetPlaneBrightness((volatile u16 *)0x04001050, 0x12, -16);
-    Runtime_SetRandomSeed(gSharedState.unk2c);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 2, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x12, -16);
+    Runtime_SetRandomSeed(gSharedState.frame);
     return 1;
 }

@@ -1,33 +1,14 @@
 #include "game/main_shared.h"
 #include "game/ov004_shared.h"
-
-typedef struct {
-    Script *script;
-    char pad4[8];
-    int unkC;
-    int unk10;
-    int unk14;
-    int unk18;
-    char pad1C[4];
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2C;
-    int unk30;
-    char pad34[4];
-    int unk38[8];
-    int unk58;
-} Unk021bc36c;
+#include "game/scene2d.h"
 
 extern unsigned int Touch_IsHeld(void);
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern void Touch_GetPoint(int *x, int *y);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int func_020202fc(int index, int value);
 extern int func_ov004_021bd990(Ov004_021bd310 *self, int index);
-extern int func_ov004_021bc36c(Unk021bc36c *self);
 
-int func_ov004_021bc80c(Unk021bc36c *self) {
+int func_ov004_021bc80c(Ov004_021bb7d0 *self) {
     void *object;
     int x;
     int y;

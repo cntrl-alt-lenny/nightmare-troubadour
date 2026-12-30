@@ -1,7 +1,5 @@
 #include "game/ov000_shared.h"
 
-extern void func_ov000_021c7a10(Ov000_021c7a10 *arg0, void *arg1, int x, int y, int arg4, int frame);
-
 void func_ov000_021c4924(void) {
     Ov000_0225dcc4 *state = &data_ov000_0225dcc4;
     int x = state->unk54 % 11 * 16 + 0x31;
@@ -34,10 +32,10 @@ void func_ov000_021c4924(void) {
     offset = (state->unk4c >> 4) & 1;
     top = y - 3 + offset;
     left = x - 3 + offset;
-    func_ov000_021c7a10(&state->unk4cc, (void *)2, left, top, 1, 12);
+    func_ov000_021c7a10(&state->unk4cc, 2, left, top, 1, 12);
     bottom = y + height - 5 - offset;
-    func_ov000_021c7a10(&state->unk4cc, (void *)2, left, bottom, 1, 13);
+    func_ov000_021c7a10(&state->unk4cc, 2, left, bottom, 1, 13);
     right = x + width - 5 - offset;
-    func_ov000_021c7a10(&state->unk4cc, (void *)2, right, top, 1, 14);
-    func_ov000_021c7a10(&state->unk4cc, (void *)2, right, bottom, 1, 15);
+    func_ov000_021c7a10(&state->unk4cc, 2, right, top, 1, 14);
+    func_ov000_021c7a10(&state->unk4cc, 2, right, bottom, 1, 15);
 }

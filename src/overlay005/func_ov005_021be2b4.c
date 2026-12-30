@@ -1,11 +1,12 @@
 #include "game/background_load.h"
+#include "game/ov005_shared.h"
 
 extern int OS_SPrintf(char *dst, const char *format, ...);
 extern void *func_02006d98(const char *path, int mode);
 extern void func_02006d70(void *arg0);
 extern char data_ov005_021c0778[];
 
-int func_ov005_021be2b4(int unused) {
+int func_ov005_021be2b4(void *unused) {
     char path[32];
     GraphicsLoadRequest load;
     void *file;

@@ -1,11 +1,9 @@
 #include "game/memory_clear.h"
+#include "game/scene2d.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct TextState TextState;
-
-#define REG_DB_BG0CNT (*(volatile u16 *)0x04001008)
-#define REG_DB_BG0OFS (*(volatile u32 *)0x04001010)
 
 extern TextState data_02093df0;
 extern unsigned short *G2S_GetBG0ScrPtr(void);

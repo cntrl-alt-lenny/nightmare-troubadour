@@ -1,6 +1,8 @@
 #include "game/ov015_shared.h"
 
+/* Declaring the table as a record changes the address loads for its members. */
 extern u8 data_ov015_0226b854[];
+
 extern void func_ov015_02264cd4(int slot, int id);
 
 static inline int FindSlot(Ov015_0226b854 *table, int id) {

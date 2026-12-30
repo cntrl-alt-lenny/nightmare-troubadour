@@ -1,5 +1,6 @@
 #include "game/ov015_shared.h"
 
+/* Declaring the table as a record changes the address loads for its members. */
 extern u8 data_ov015_0226b854[];
 
 void func_ov015_02264bac(int id) {

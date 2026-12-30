@@ -1,5 +1,7 @@
 #include <nitro/os_format.h>
 #include "game/ov000_shared.h"
+#include "game/scene2d.h"
+#include "game/animation_bank.h"
 
 typedef struct {
     const char *unk0[4];
@@ -8,8 +10,10 @@ typedef struct {
 extern const Unk_0225a494 data_ov000_0225a494;
 extern const char data_ov000_0225a690[];
 
-extern void func_ov000_021c7b80(Ov000_021c7b80 *arg0);
-extern void func_0201bb2c(int *arg0, int *arg1, void *arg2, int arg3, int arg4, int arg5, char **arg6, int arg7, int arg8, void **arg9);
+/* The four paths are filled by index. Named SpriteFiles assignments change the loop. */
+extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
+    int pictureOffset, int paletteOffset, int engine, char **files, int extended,
+    int paletteSize, void **loaded);
 
 void func_ov000_021c7a9c(Ov000_021c7b80 *arg0, const char *arg1, int arg2, int arg3, int arg4) {
     char names[4][0x20];

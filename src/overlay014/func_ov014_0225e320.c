@@ -4,12 +4,6 @@
 #include "game/ov014_shared.h"
 #include "game/shared_scene.h"
 
-#define REG_BLDCNT (*(volatile u16 *)0x04000050)
-#define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
-#define REG_MASTER_BRIGHT ((u16 *)0x0400006c)
-#define REG_DB_MASTER_BRIGHT ((u16 *)0x0400106c)
-#define REG_POWCNT1 (*(volatile u16 *)0x04000304)
-
 int func_ov014_0225e320(void)
 {
     Ov014_022601e0 *work = &data_ov014_022601e0;

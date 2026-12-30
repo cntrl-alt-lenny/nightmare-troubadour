@@ -1,14 +1,13 @@
 #include "game/ov015_shared.h"
 #include "game/shared_scene.h"
+#include "game/ov000_core.h"
 
 struct SoundEntry;
 
 extern Ov000Button data_ov015_0226b3a8;
-extern int func_ov000_021b6458(Ov000Button *self);
 extern int func_02006498(void);
 extern int VEC_Distance(Vec3 *a, Vec3 *b);
 extern void func_ov015_0226171c(int value);
-extern void func_ov000_021b643c(Ov000Button *item);
 extern Ov015Entry *func_ov015_022647a0(Ov015Entry *entries, int count);
 
 static inline void Vec3_Set(Vec3 *vec, int x, int y, int z) {

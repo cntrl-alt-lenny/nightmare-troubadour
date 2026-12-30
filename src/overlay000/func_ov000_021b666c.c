@@ -1,10 +1,6 @@
-typedef unsigned char u8;
+#include "game/ov000_core.h"
 
-typedef struct {
-    u8 pad0[6];
-    u8 animation;
-    u8 frame;
-} Ov000Button;
+typedef unsigned char u8;
 
 void func_ov000_021b666c(Ov000Button *button, int animation, int frame) {
     button->animation = animation;

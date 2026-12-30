@@ -1,11 +1,6 @@
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkc;
-    char unk10[0x80];
-    void *unk90[2];
-} Unk_0225f470;
+#include "game/scene2d.h"
+#include "game/animation_bank.h"
+#include "game/ov022_shared.h"
 
 typedef struct {
     char *names[4];
@@ -14,11 +9,13 @@ typedef struct {
 extern Names data_ov022_02267adc;
 extern const char data_ov022_02267b40[];
 
-extern void func_ov022_0225f554(Unk_0225f470 *arg0);
 extern int OS_SPrintf(char *dst, const char *format, ...);
-extern void func_0201bb2c(int *arg0, int *arg1, void *arg2, int arg3, int arg4, int arg5, char **arg6, int arg7, int arg8, void **arg9);
+/* The four paths are filled by index. Named SpriteFiles assignments change the loop. */
+extern void func_0201bb2c(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
+    int pictureOffset, int paletteOffset, int engine, char **files, int extended,
+    int paletteSize, void **loaded);
 
-void func_ov022_0225f470(Unk_0225f470 *arg0, const char *path, int engine, int arg3, int arg4) {
+void func_ov022_0225f470(Ov022_02267e44Part2B40 *arg0, const char *path, int engine, int arg3, int arg4) {
     char *paths[4];
     Names endings;
     char buffers[4][32];
@@ -36,7 +33,7 @@ void func_ov022_0225f470(Unk_0225f470 *arg0, const char *path, int engine, int a
     }
     vram = engine == 1 ? 1 : 2;
     func_0201bb2c(&arg0->unk8, &arg0->unkc, arg0->unk10, arg3, arg4 << 9, vram, paths,
-                  arg4 > 0 ? 1 : 0, 0x200, arg0->unk90);
+                  arg4 > 0 ? 1 : 0, 0x200, &arg0->unk90);
     arg0->unk4 = arg3;
     arg0->unk0 = arg4;
 }

@@ -1,4 +1,6 @@
 #include "game/memory_clear.h"
+#include <nitro/g2.h>
+#include "game/scene2d.h"
 
 typedef unsigned int u32;
 typedef struct TextState TextState;
@@ -10,7 +12,6 @@ typedef struct {
 } Unk021bd1dc;
 
 extern TextState data_02093df0;
-extern char *G2_GetBG3CharPtr(void);
 extern void Text_InitArea(TextState *text, int width, int height);
 extern void Text_SetSpaceWidth(TextState *text, int width);
 extern int Text_GetWidthWithSpaces(char *string, int size, int spaceWidth);
@@ -18,7 +19,7 @@ extern void Text_Draw(TextState *text, const char *string, char *tiles, int x, i
 
 int func_ov004_021bd1dc(Unk021bd1dc *self, char *string, int arg) {
     MI_CpuClearFast(G2_GetBG3CharPtr(), 0x800);
-    *(volatile u32 *)0x0400001c = 0x01ae01e0;
+    REG_BG3OFS = 0x01ae01e0;
     if (string) {
         int width;
         Text_InitArea(&data_02093df0, 32, 2);

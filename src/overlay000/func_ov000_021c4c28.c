@@ -1,62 +1,19 @@
 #include "game/save.h"
+#include "game/ov000_curve.h"
+#include "game/scene2d.h"
+#include "game/main_shared.h"
+#include "game/ov000_shared.h"
 
 struct SoundEntry;
 
-typedef struct {
-    int unk0;
-    int unk4[2];
-    void **unkC;
-    int unk10[2];
-    int unk18;
-    int unk1c;
-} Unk_021c7770;
-
-typedef struct {
-    char pad0[0x48];
-    int unk48;
-    char pad4c[8];
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
-    int unk64;
-    int unk68;
-    char pad6c[4];
-    int unk70[(0x420 - 0x70) / 4];
-    char pad420[0xa];
-    u16 unk42a;
-    char pad42c[0x574 - 0x42c];
-    Unk_021c7770 unk574;
-} Struct_ov000_0225dcc4;
-
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-    u16 unk46;
-} Unk02094c60;
-
-typedef struct {
-    char pad0[0xa];
-    u16 unka;
-    u32 unkc_0 : 8;
-    int unkc_8 : 18;
-    int unkc_26 : 4;
-} UnkScrollBar;
-
-extern Struct_ov000_0225dcc4 data_ov000_0225dcc4;
-extern UnkScrollBar data_ov000_0225e0e4;
-extern Unk02094c60 data_02094c60;
+extern Ov000Curve data_ov000_0225e0e4;
 extern const char data_ov000_0225a57c[];
 
-extern void func_ov000_021b6bc0(void *list, int value);
-extern void func_ov000_021b671c(void *list);
-extern int func_ov000_021b6bc8(void *list);
 extern void func_ov000_021c7020(int arg0);
 extern unsigned int Touch_IsHeld(void);
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern void Touch_GetStartPoint(int *x, int *y);
 extern int func_ov000_021c52d4(int x, int y);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern void Touch_GetPoint(int *x, int *y);
 extern void func_ov000_021c5360(int key);
 extern unsigned int Touch_IsPressed(void);
@@ -64,10 +21,10 @@ extern void func_ov000_021c71f0(int arg0);
 extern int func_ov000_021c6628(int arg0);
 extern void func_ov000_021c693c(void);
 extern int func_ov000_021c66a4(void);
-extern void func_ov000_021c7770(Unk_021c7770 *arg0, const char *name);
+extern void func_ov000_021c7770(Ov000_021c798c *arg0, const char *name);
 
 void func_ov000_021c4c28(void) {
-    Struct_ov000_0225dcc4 *state = &data_ov000_0225dcc4;
+    Ov000_0225dcc4 *state = &data_ov000_0225dcc4;
 
     func_ov000_021b6bc0(&data_ov000_0225e0e4, state->unk64);
     func_ov000_021b671c(&data_ov000_0225e0e4);
@@ -164,7 +121,7 @@ void func_ov000_021c4c28(void) {
     } else if (data_02094c60.unk46 & 0x80) {
         if (state->unk54 / 11 < 6) {
             state->unk54 += 11;
-        } else if (state->unk64 + 7 < state->unk42a) {
+        } else if (state->unk64 + 7 < state->unk420.total) {
             func_ov000_021c7020(state->unk64 + 1);
         }
         if (state->unk5c != 3) {

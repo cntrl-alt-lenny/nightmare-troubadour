@@ -1,7 +1,7 @@
 #include "game/main_shared.h"
 #include "game/ov022_shared.h"
 
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern void Touch_GetStartPoint(int *x, int *y);
 extern void func_ov022_02261574(void);
 extern void func_ov022_02261508(void);

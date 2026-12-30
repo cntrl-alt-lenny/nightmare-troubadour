@@ -1,5 +1,6 @@
 #include "game/ov000_object.h"
 #include "game/ov011_shared.h"
+#include "game/ov000_shared.h"
 
 typedef struct {
     const char *paths[1];
@@ -10,12 +11,10 @@ extern Ov000Object data_ov011_0227dae0;
 extern Ov000Object data_ov011_0227e520;
 
 extern void *func_02006d98(const char *path, int mode);
-extern Ov000Texture *func_ov000_021b9650(int unk0, void *file);
 extern int func_ov000_021b92ac(Ov000Texture *texture);
 extern Ov000Texture *func_ov000_021ba390(Ov000Object *model);
 extern void func_ov000_021bb588(Ov000Object *model, Ov000Texture *res);
 extern void func_ov000_021bb5c0(Ov000Object *model, int width, int height);
-extern void func_ov000_021bb5d8(Ov000Object *model, int value);
 extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int height);
 extern void func_ov000_021bb654(Ov000Object *model, int x, int y);
 extern int func_ov011_0225f2c4(Ov000Object *model, int arg1, int index, int arg3);

@@ -1,6 +1,6 @@
 #include "game/ov000_shared.h"
 
-extern int func_02018b28(int arg0);
+extern unsigned int func_02018b28(int index);
 extern int func_ov015_02266284(int x, int y);
 extern u8 func_ov015_02264dec(int row, int column);
 

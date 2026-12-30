@@ -11,7 +11,7 @@ extern int data_02094d74[];
 
 extern int rand(void);
 extern void func_ov021_022604c0(int arg0, int arg1);
-extern int func_02006590(void);
+extern u32 func_02006590(void);
 extern Point func_ov021_02260574(int arg0);
 
 int func_ov021_022602c8(void) {

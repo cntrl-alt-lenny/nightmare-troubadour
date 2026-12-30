@@ -13,6 +13,7 @@ typedef struct {
 
 extern Menu data_ov000_021c7c04[];
 extern u16 *Layer_GetMap(int layer);
+/* Pointer addition reverses the operands of the tile address calculation. */
 extern void *Layer_GetTiles(int layer);
 extern void Ov000_ShowPlanes(int screen, int planes);
 

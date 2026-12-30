@@ -1,14 +1,14 @@
 #include "game/ov000_object.h"
 #include "game/library_objects.h"
 #include "game/model_matrices.h"
+#include "game/ov000_shared.h"
+#include "game/model_globals.h"
 
-extern G3dGlobal gG3dGlobal;
 extern void func_02037754(Vec3 *);
 extern void func_0203777c(Vec3 *);
 extern void MI_Copy36B(const void *, void *);
 extern void NNS_G3dGlbFlushP(void);
 extern void NNS_G3dGeFlushBuffer(void);
-extern void func_ov000_021b8cc0(Ov000Object *);
 
 void func_ov000_021ba118(Ov000Object *obj)
 {
@@ -27,5 +27,5 @@ void func_ov000_021ba118(Ov000Object *obj)
     gG3dGlobal.flags &= ~0xa4;
     NNS_G3dGlbFlushP();
     NNS_G3dGeFlushBuffer();
-    func_ov000_021b8cc0(obj);
+    func_ov000_021b8cc0(&obj->render);
 }

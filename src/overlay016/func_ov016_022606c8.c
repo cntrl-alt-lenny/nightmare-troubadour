@@ -7,7 +7,7 @@
 typedef struct {
     u16 sizeUnit;
     u16 ofsName;
-    u8 data[4];
+    u8 data[4]; /* First entry. The dictionary stores sizeUnit bytes per entry. */
 } G3dDictEntryHeader;
 
 typedef struct {
@@ -29,7 +29,7 @@ extern void func_02007320(void *p);
 extern void *func_ov000_021b8ff8(const char *path);
 extern unsigned char func_ov000_021b8f6c(G3dResFile *file);
 extern void *NNS_G3dGetMdlSet(G3dResFile *file);
-extern void func_020373f4(Ov000RenderObj *obj, void *model);
+extern void func_020373f4(G3dRenderObj *object, G3dModel *model);
 
 static inline void *GetDictData(const G3dDict *dict, u32 index) {
     G3dDictEntryHeader *header = (G3dDictEntryHeader *)((u8 *)dict + dict->ofsEntry);
@@ -59,6 +59,6 @@ void func_ov016_022606c8(int index) {
     work->unk670 = file;
     for (i = first; i < first + count; i++) {
         work->unk5e8[i] = GetModel(NNS_G3dGetMdlSet(file), i - first);
-        func_020373f4((Ov000RenderObj *)&work->unk0[i], work->unk5e8[i]);
+        func_020373f4(&work->unk0[i], work->unk5e8[i]);
     }
 }

@@ -1,6 +1,7 @@
 #include "game/main_shared.h"
 #include "game/ov003_shared.h"
 #include "game/ov006_shared.h"
+#include "game/scene2d.h"
 
 typedef enum { MODE_0, MODE_1 } Mode;
 typedef struct SoundEntry SoundEntry;
@@ -12,7 +13,6 @@ extern int func_ov003_021b805c(Ov003ScrollBar *bar);
 extern int func_02006498(void);
 extern int func_ov006_021bd510(Ov006_021bb7dc *self);
 extern u32 Touch_IsPressed(void);
-extern SoundEntry *Sound_PlayEffect(u32 id, int slot, int value, int flags);
 extern int func_ov006_021bcac0(Ov006_021bb7dc *self);
 extern int func_ov006_021bb794(Ov006_021bb7dc *self);
 extern int func_ov006_021bd43c(Ov006_021bb7dc *self, int arg1);
@@ -91,6 +91,7 @@ int func_ov006_021bd8bc(Ov006_021bb7dc *self) {
             int column = (x + 190) / 208 - 1;
             int row = (y - 32) / 16 - 1;
 
+            /* The extra comparison and the enum preserve the branch and the order of the conditional moves. */
             if (column == 0 && row >= 0 && row >= 0 &&
                 row < (self->unk70 - 1 < 8 ? self->unk70 - 1 : 8)) {
                 if (row != cursor) {
@@ -299,7 +300,7 @@ int func_ov006_021bd8bc(Ov006_021bb7dc *self) {
     {
         void *object = Script_FindObject(self->script, 5, 0x18);
         int flags = ScriptObject_GetValueThunk(object, 0) | 0x80;
-    
+
         if (confirm) {
             flags |= 0x10;
         }
@@ -310,7 +311,7 @@ int func_ov006_021bd8bc(Ov006_021bb7dc *self) {
     {
         void *object = Script_FindObject(self->script, 5, 0x19);
         int flags = ScriptObject_GetValueThunk(object, 0) | 0x80;
-    
+
         if (cancel) {
             flags |= 0x10;
         }
@@ -323,7 +324,7 @@ int func_ov006_021bd8bc(Ov006_021bb7dc *self) {
             int pressed = bar->unk40 == 2;
             void *object = Script_FindObject(self->script, 5, 0x1a);
             int flags = ScriptObject_GetValueThunk(object, 0);
-        
+
             if (pressed) {
                 flags |= 0x10;
             }
@@ -333,7 +334,7 @@ int func_ov006_021bd8bc(Ov006_021bb7dc *self) {
             int pressed = bar->unk40 == 3;
             void *object = Script_FindObject(self->script, 5, 0x1b);
             int flags = ScriptObject_GetValueThunk(object, 0);
-        
+
             if (pressed) {
                 flags |= 0x10;
             }
@@ -343,7 +344,7 @@ int func_ov006_021bd8bc(Ov006_021bb7dc *self) {
             int pressed = bar->unk40 == 1;
             void *object = Script_FindObject(self->script, 5, 0x1c);
             int flags = ScriptObject_GetValueThunk(object, 0) | 0x80;
-        
+
             if (pressed) {
                 flags |= 0x10;
             }

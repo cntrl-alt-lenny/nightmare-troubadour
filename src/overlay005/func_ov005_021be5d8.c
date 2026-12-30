@@ -1,13 +1,8 @@
 #include <nitro/g2.h>
+#include "game/ov005_shared.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0xb0];
-    int unkb0;
-    int unkb4;
-} Unk021be5d8;
 
 extern int Card_IsMonster(int id);
 extern u32 Card_GetAttribute(int id);
@@ -16,13 +11,8 @@ extern u32 Card_GetIcon(int id);
 extern u32 Card_GetLevel(int id);
 extern int Card_GetAttack(int id);
 extern int Card_GetDefence(int id);
-extern int func_ov005_021be334(Unk021be5d8 *arg0, u32 attribute);
-extern int func_ov005_021be4f8(Unk021be5d8 *arg0, u32 type);
-extern int func_ov005_021be414(Unk021be5d8 *arg0, u32 icon);
-extern int func_ov005_021be2b4(void *unused);
-extern int func_ov005_021be238(void *unused);
 
-int func_ov005_021be5d8(Unk021be5d8 *arg0) {
+int func_ov005_021be5d8(Ov005_021c0a94 *arg0) {
     int offset;
     int x;
     u16 *map;

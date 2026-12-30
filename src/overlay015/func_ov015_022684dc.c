@@ -1,12 +1,8 @@
+#include "game/ov015_shared.h"
 #include <nitro/g2.h>
 #include "game/save.h"
-
-#define REG_BG1OFS (*(volatile u32 *)0x04000014)
-#define REG_BG0OFS_SUB (*(volatile u32 *)0x04001010)
-
-typedef struct {
-    char pad0[0x34];
-} TextState;
+#include "game/ov000_curve.h"
+#include "game/scene2d.h"
 
 typedef struct {
     u8 x;
@@ -21,30 +17,8 @@ typedef struct {
     char *unk0[6];
 } Strings;
 
-typedef struct {
-    u8 pad0[0x480];
-    u8 unk480[0x190];
-    u8 unk610[0x4b0];
-    TextState unkac0[3];
-    TextState unkb5c;
-    TextState unkb90;
-    u32 unkBC4_0 : 17;
-    u32 unkBC4_17 : 8;
-    u32 unkBC4_25 : 7;
-    u8 unkBC8;
-    u8 unkBC9;
-    u8 unkBCA;
-    u8 unkBCB;
-    u32 unkBCC_0 : 8;
-    u32 unkBCC_8 : 1;
-    u32 unkBCC_9 : 8;
-    u32 unkBCC_17 : 8;
-    u32 unkBCC_25 : 7;
-} Unk0226ba90;
-
 extern const BytePairs data_ov015_0226a110;
 extern const Strings data_ov015_0226a1ec;
-extern Unk0226ba90 data_ov015_0226ba90;
 extern char data_02097575[];
 extern const char data_ov015_0226a474[];
 extern const char data_ov015_0226a478[];
@@ -60,15 +34,14 @@ extern int func_02019154(int arg0);
 extern void Text_DrawMixed4bpp(TextState *text, char *string, char *tiles, int x, int y, int size);
 extern int func_02000d5c(const char *text, int size);
 extern int func_020190d8(int id);
-extern int func_ov000_021b6bc8(void *);
 extern int func_02018a04(int arg0, int arg1);
 extern void Text_SetSpacing(TextState *text, int advance, int lineHeight);
 extern int sprintf(char *dst, const char *fmt, ...);
 extern void func_02001698(TextState *text, const char *string, char *tiles, int x, int y, int size);
-extern void func_02058f7c(char *dst, const char *src, int size);
+extern unsigned char *func_02058f7c(unsigned char *dst, const unsigned char *src, unsigned int n);
 
 void func_ov015_022684dc(int flags, int first, int selected, int keep) {
-    Unk0226ba90 *work = &data_ov015_0226ba90;
+    Ov015_0226ba90 *work = &data_ov015_0226ba90;
     int count;
     int offset;
     char *unknown;
@@ -89,6 +62,7 @@ void func_ov015_022684dc(int flags, int first, int selected, int keep) {
         func_02018640(id);
         for (j = 0; j < 3; text++, j++) {
             string = 0;
+            /* Pointer addition reverses the operands of the tile address calculation. */
             tiles = (char *)(offset + (u32)Vram_GetSubBg0TileBase());
 
             switch (j) {
@@ -160,7 +134,7 @@ void func_ov015_022684dc(int flags, int first, int selected, int keep) {
 
         tiles = (char *)G2_GetBG1CharPtr() + 0x20;
         for (i = 0; i < count; i++) {
-            id = work->unk610[i + func_ov000_021b6bc8(work->unk480)];
+            id = work->unk610[i + func_ov000_021b6bc8(&work->scroll)];
             value0 = func_02018a04(id, 0);
             value1 = func_02018a04(id, 1);
             value2 = func_02018a04(id, 2);
@@ -205,17 +179,17 @@ void func_ov015_022684dc(int flags, int first, int selected, int keep) {
 
         tiles = (char *)G2_GetBG1CharPtr() + 0x1ba0;
         for (i = 0; i < count; i++) {
-            id = work->unk610[i + func_ov000_021b6bc8(work->unk480)];
+            id = work->unk610[i + func_ov000_021b6bc8(&work->scroll)];
             string = id == 0 ? data_02097575 : GameText_Get(id + 0x33);
             func_02018640(id);
             if (func_020191d8(id) != 0) {
                 string = GameText_Get(0x13a);
             }
-            func_02058f7c(name, string, 0x10);
+            func_02058f7c((unsigned char *)name, (const unsigned char *)string, 0x10);
             name[0x10] = 0;
             Text_Draw(text, name, tiles, 0, i * 20, 12);
         }
     }
     REG_BG1OFS = 0x1fe0000;
-    REG_BG0OFS_SUB = 0x1fd0000;
+    REG_DB_BG0OFS = 0x1fd0000;
 }

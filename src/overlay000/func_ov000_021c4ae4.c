@@ -1,8 +1,9 @@
 #include <nitro/mi.h>
 #include "game/ov000_shared.h"
 #include "game/save.h"
+#include "game/sprite_cell.h"
 
-extern void *func_020060f0(int arg0, int arg1);
+extern Sprite *func_020060f0(int engine, int order);
 
 void func_ov000_021c4ae4(void) {
     Ov000_0225dcc4 *state = &data_ov000_0225dcc4;

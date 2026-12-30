@@ -1,4 +1,8 @@
 #include "game/angle_tables.h"
+#include "game/scene2d.h"
+#include "game/sprite_cell.h"
+#include "game/main_shared.h"
+#include "game/ov018_shared.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -12,38 +16,13 @@ typedef struct {
 } Vec2;
 
 typedef struct {
-    char pad0[0x2c];
-} AnimationControl;
-
-typedef struct {
-    AnimationControl control;
-    void *unk2c;
-} CellAnimation;
-
-typedef struct {
-    char pad0[0xd0];
-    CellAnimation *unkd0;
-    char padd4[0x1fc];
-    int unk2d0;
-    int unk2d4;
-    int unk2d8;
-} Struct_ov018_022602c0;
-
-typedef struct {
     u8 x;
     u8 y;
     u8 width;
     u8 unk3;
 } Window;
 
-typedef struct {
-    char pad0[0x44];
-    u16 unk44;
-} Unk02094c60;
-
-extern Struct_ov018_022602c0 data_ov018_022602c0;
 extern Window data_ov000_021c7c08;
-extern Unk02094c60 data_02094c60;
 
 extern void func_ov000_021b7ce8(int screen, int first, int second);
 extern void Ov000_SetBlendWeights(int screen, int first, int second);
@@ -51,17 +30,13 @@ extern void Ov000_ShowPlanes(int screen, int planes);
 extern void Ov000_HidePlanes(int screen, int planes);
 extern unsigned int Touch_IsHeld(void);
 extern void Touch_GetPoint(int *x, int *y);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern void G2d_ApplyCellFrame(CellAnimation *sprite, int frame);
-extern int func_0201c010(void *arg0, void *arg1, Vec2 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
-extern int func_02006590(void);
-
-#define REG_BG2OFS (*(volatile u32 *)0x4000018)
-#define REG_BG3OFS (*(volatile u32 *)0x400001c)
+extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, unsigned short affine, int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode, int mosaic);
+extern u32 func_02006590(void);
 
 void func_ov018_0225f6b0(void)
 {
-    Struct_ov018_022602c0 *state = &data_ov018_022602c0;
+    Ov018_022602c0 *state = &data_ov018_022602c0;
 
     switch (state->unk2d0) {
     case 0:
@@ -87,7 +62,7 @@ void func_ov018_0225f6b0(void)
         }
         level = fade * 13 / 255;
         Ov000_SetBlendWeights(0, level, 0x10 - level);
-        scroll = (offset << 16) & 0x1ff0000;
+        scroll = ((u32)offset << 16) & 0x1ff0000;
         REG_BG2OFS = scroll;
         REG_BG3OFS = scroll;
         state->unk2d8 = (u8)fade;
@@ -126,12 +101,12 @@ void func_ov018_0225f6b0(void)
         spriteX = window->x * 8 - 10;
         for (i = 0; i < 2; i++) {
             CellAnimation *sprite = state->unkd0;
-            Vec2 pos;
+            int pos[2];
 
             G2d_ApplyCellFrame(sprite, (u16)(i == choice ? touched + 1 : 0));
-            pos.x = spriteX << 12;
-            pos.y = (window->y * 8 + 0x22 + i * 16) << 12;
-            func_0201c010((void *)1, sprite->unk2c, &pos, 0, 0, 0, 0, 0, 0x8000, 0x400, 0, 0);
+            pos[0] = spriteX << 12;
+            pos[1] = (window->y * 8 + 0x22 + i * 16) << 12;
+            func_0201c010(1, sprite->currentCell, pos, 0, 0, 0, 0, 0, 0x8000, 0x400, 0, 0);
         }
 
         if (data_02094c60.unk44 & 1) {
@@ -174,7 +149,7 @@ void func_ov018_0225f6b0(void)
             level = fade * 13 / 255;
             Ov000_SetBlendWeights(0, level, 0x10 - level);
         }
-        scroll = (offset << 16) & 0x1ff0000;
+        scroll = ((u32)offset << 16) & 0x1ff0000;
         REG_BG2OFS = scroll;
         REG_BG3OFS = scroll;
         state->unk2d8 = (u8)fade;

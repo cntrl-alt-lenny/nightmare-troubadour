@@ -6,18 +6,18 @@ typedef struct {
     u32 unk0_19 : 13;
 } Entry;
 
-typedef int (*CompareFunc)(const u16 *a, const u16 *b);
+typedef int (*CompareFunc)(const void *left, const void *right);
 
 extern void func_ov000_021be808(int order, void *base, int count);
-extern int func_ov000_021be528(const u16 *a, const u16 *b);
-extern int func_ov000_021be4d0(const u16 *a, const u16 *b);
-extern int func_ov000_021be478(const u16 *a, const u16 *b);
-extern int func_ov000_021be424(const u16 *a, const u16 *b);
-extern int func_ov000_021be3f4(const u16 *a, const u16 *b);
-extern int func_ov000_021be3c0(const u16 *a, const u16 *b);
-extern int func_ov000_021be380(const u16 *a, const u16 *b);
-extern int func_ov000_021be350(const u16 *a, const u16 *b);
-extern int func_ov000_021be320(const u16 *a, const u16 *b);
+extern int func_ov000_021be528(const void *left, const void *right);
+extern int func_ov000_021be4d0(const void *left, const void *right);
+extern int func_ov000_021be478(const void *left, const void *right);
+extern int func_ov000_021be424(const void *left, const void *right);
+extern int func_ov000_021be3f4(const void *left, const void *right);
+extern int func_ov000_021be3c0(const void *left, const void *right);
+extern int func_ov000_021be380(const void *left, const void *right);
+extern int func_ov000_021be350(const void *left, const void *right);
+extern int func_ov000_021be320(const void *left, const void *right);
 extern void DC_StoreRange(const void *start, u32 size);
 
 void func_ov000_021be684(int mode, void *record, int count, int arg3) {
@@ -69,7 +69,7 @@ void func_ov000_021be684(int mode, void *record, int count, int arg3) {
                 break;
             }
             while (end < count) {
-                while (end < count && compare((const u16 *)&entries[start], (const u16 *)&entries[end]) == 0) {
+                while (end < count && compare(&entries[start], &entries[end]) == 0) {
                     end++;
                 }
                 func_ov000_021be808(mode, &entries[start], end - start);

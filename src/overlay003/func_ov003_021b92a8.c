@@ -1,5 +1,6 @@
 #include "game/main_shared.h"
 #include "game/memory_clear.h"
+#include "game/scene2d.h"
 
 typedef struct TextState TextState;
 
@@ -123,10 +124,10 @@ int func_ov003_021b92a8(Unk021b92a8 *self) {
     func_020202fc(4, self->unk18);
     func_020202fc(5, self->unk1C);
 
-    *(volatile u32 *)0x04001014 = 0;
-    *(volatile u16 *)0x0400100a = (*(volatile u16 *)0x0400100a & 0x43) | 0x2604;
-    planes = (*(volatile u32 *)0x04001000 & 0x1f00) >> 8;
-    *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((planes | 2) << 8);
+    REG_DB_BG1OFS = 0;
+    REG_DB_BG1CNT = (REG_DB_BG1CNT & 0x43) | 0x2604;
+    planes = (REG_DB_DISPCNT & 0x1f00) >> 8;
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | ((planes | 2) << 8);
     DC_FlushRange(data_02060934, 0x20);
     GXS_LoadBGPltt(data_02060934, 0x1e0, 0x20);
     Text_WriteMap(&data_02093df0, G2S_GetBG1ScrPtr(), 0, 15);

@@ -1,58 +1,17 @@
 #include "game/memory_clear.h"
+#include "game/background_load.h"
+#include "game/ov000_story.h"
+#include "game/ov015_shared.h"
+#include "game/angle_tables.h"
+#include "game/ov000_core.h"
+#include "game/scene2d.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct {
-    u8 pad0[0x58];
-    int unk58;
-    void *unk5C;
-    u32 unk60_0 : 4;
-    u32 unk60_4 : 4;
-    u32 unk60_8 : 3;
-    u32 unk60_11 : 8;
-    u32 unk60_19 : 8;
-    int unk64;
-    u32 unk68_0 : 9;
-    u32 unk68_9 : 2;
-    u32 unk68_11 : 8;
-    u32 unk68_19 : 8;
-} UnkStruct;
-
-extern UnkStruct data_ov015_0226b9c4;
-
 typedef int s32;
 typedef struct GraphicsFile GraphicsFile;
-typedef struct BackgroundBlock BackgroundBlock;
-typedef struct {
-    GraphicsFile *file;
-    void *cells;
-    u16 *map;
-    u32 tileOffset;
-    short paletteOffset;
-    u16 spriteCount;
-    u16 layer : 4;
-    u16 unk14_4 : 1;
-    u16 unk14_5 : 4;
-    u16 largePalette : 1;
-    u16 priority : 2;
-    u16 shapeSize : 4;
-    u16 mapWidth : 7;
-    u16 mapHeight : 7;
-    u16 useArea : 1;
-    u16 unk16_15 : 1;
-    u32 x : 7;
-    u32 y : 7;
-    u32 extendedSlot : 3;
-    u32 unk18_17 : 15;
-    char pad1c[4];
-    u8 left, top, right, bottom;
-} GraphicsLoadRequest;
-
-typedef struct {
-    short left, top, right, bottom;
-} ScreenRect;
 
 struct Mtx22 {
     int m[4];
@@ -60,12 +19,10 @@ struct Mtx22 {
 
 extern const ScreenRect data_ov015_02269c84;
 extern int data_ov015_0226b984;
-extern const short gSinCosTable[];
 
 extern int func_ov015_022658f0(void);
 extern int func_ov015_022658d0(void);
 extern u16 *Layer_GetMap(int layer);
-extern int func_0201bafc(void *dest);
 extern void *GraphicsFile_FindBlock(GraphicsFile *file, u32 tag);
 extern void func_0201b154(GraphicsLoadRequest *load, BackgroundBlock *block);
 extern void func_ov000_021b7e2c(int screen, int mode);
@@ -81,7 +38,7 @@ extern void func_ov000_021b7c9c(int screen, int first, int second);
 extern void func_ov015_02265fd0(int value, int y);
 
 void func_ov015_02265928(int value) {
-    UnkStruct *work = &data_ov015_0226b9c4;
+    Ov015_0226b9c4 *work = &data_ov015_0226b9c4;
     int rows = 0;
     int timer = work->unk68_19;
     GraphicsLoadRequest load;
@@ -91,7 +48,7 @@ void func_ov015_02265928(int value) {
         int y = 5 - data_ov015_02269c84.top;
         data_ov015_0226b984++;
         data_ov015_0226b984 &= 0xff;
-        *(volatile u32 *)0x04001018 = data_ov015_0226b984 | (((u32)y << 16) & 0x1ff0000);
+        REG_DB_BG2OFS = data_ov015_0226b984 | (((u32)y << 16) & 0x1ff0000);
     }
     if (work->unk68_19 == 0) {
         rows = 3;
@@ -123,7 +80,7 @@ void func_ov015_02265928(int value) {
             load.useArea = 1;
             load.map = 0;
             load.tileOffset = work->unk58;
-            load.unk14_4 = 1;
+            load.useExtendedPalette = 1;
             load.paletteOffset = 0;
             load.extendedSlot = 2;
             func_0201b154(&load, block);
@@ -144,7 +101,7 @@ void func_ov015_02265928(int value) {
             int base = (step ? 0x40 : 0) + 0x1000;
             SpriteList_MakeMatrix(base + ((gSinCosTable[(step * 0xc000 / 64 >> 4) * 2] << 12) >> 12),
                                   base - ((gSinCosTable[(step * 0x4000 / 64 >> 4) * 2] << 12) >> 12), 0, matrix.m);
-            G2x_SetBGyAffine_((void *)0x04001030, &matrix, 128, 96, 0, 0);
+            G2x_SetBGyAffine_(REG_DB_BG3PA, &matrix, 128, 96, 0, 0);
             func_ov000_021b7df8(1, 1);
             Ov000_HidePlanes(1, 4);
             func_ov000_021b7c9c(1, 8, 0);

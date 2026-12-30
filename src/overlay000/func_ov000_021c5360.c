@@ -1,17 +1,17 @@
 #include "game/ov000_shared.h"
 #include "game/save.h"
+#include "game/runtime_length.h"
 
 struct SoundEntry;
 extern const char data_ov000_0225a57c[];
 extern const u8 data_ov000_0225a58c[];
-extern int Runtime_GetStringLength(const char *text);
 extern int func_ov000_021c66a4(void);
 extern void func_ov000_021c693c(void);
 extern int func_ov000_021c6c30(int code);
 extern void func_ov000_021c71f0(int arg0);
 extern char *func_ov000_021c7438(int arg0);
 extern int func_ov000_021c7500(int arg0);
-extern void func_ov000_021c7770(Ov000_021c7770 *arg0, const char *name);
+extern void func_ov000_021c7770(Ov000_021c798c *arg0, const char *name);
 
 void func_ov000_021c5360(int key) {
     Ov000_0225dcc4 *state = &data_ov000_0225dcc4;

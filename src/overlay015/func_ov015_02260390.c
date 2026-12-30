@@ -1,7 +1,7 @@
 #include "game/ov015_entry.h"
 #include "game/ov015_shared.h"
+#include "game/angle_tables.h"
 
-extern const short gSinCosTable[];
 extern int rand(void);
 extern void func_ov015_02264150(Ov015Entry *obj, Ov015_02264150 *src);
 

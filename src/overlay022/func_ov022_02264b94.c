@@ -14,7 +14,7 @@ char *func_ov022_02264b94(int row) {
     }
     row -= 2;
     if (row < scene->unk204) {
-        return scene->unk208[row].unk1;
+        return scene->unk208[row].name;
     }
     if (row - scene->unk204 < scene->unk1108) {
         return func_02012c24(scene->unk110c[row - scene->unk204]);

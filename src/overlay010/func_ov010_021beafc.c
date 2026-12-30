@@ -1,8 +1,5 @@
-typedef struct {
-    char pad0[0x18];
-    char *unk18;
-} Unk020059a4;
+#include "game/ov010_shared.h"
 
-char *func_ov010_021beafc(Unk020059a4 *self) {
-    return self->unk18;
+int func_ov010_021beafc(Ov010_021bea8c *self) {
+    return self->isSecondView;
 }

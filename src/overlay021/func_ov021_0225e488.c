@@ -1,38 +1,7 @@
 #include "game/shared_scene.h"
-
-typedef struct {
-    char pad0[8];
-    int active;
-    char padc[4];
-    int speed;
-} CellAnimation;
-
-typedef struct {
-    char pad0[0x64];
-} Unk_ov021_0225f894;
-
-typedef struct {
-    char pad0[4];
-    int step;
-    int unk8;
-    char padc[0x40];
-    int unk4c[2];
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
-    int unk64;
-    int unk68;
-    char pad6c[0x10];
-    int unk7c;
-    int unk80;
-    int unk84;
-    int unk88;
-    char pad8c[0x40];
-    Unk_ov021_0225f894 unkcc[2];
-    char pad194[0x10];
-    CellAnimation *unk1a4;
-} Unk_ov021_022622e0;
+#include "game/scene2d.h"
+#include "game/ov021_shared.h"
+#include "game/ov000_core.h"
 
 typedef struct {
     u16 type;
@@ -41,13 +10,6 @@ typedef struct {
 
 struct SoundEntry;
 
-#define REG_BG1OFS (*(volatile u32 *)0x04000014)
-#define REG_DB_BG1OFS (*(volatile u32 *)0x04001014)
-#define REG_BLDCNT ((volatile u16 *)0x04000050)
-#define REG_DB_BLDCNT ((volatile u16 *)0x04001050)
-#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
-
-extern Unk_ov021_022622e0 data_ov021_022622e0;
 extern int data_ov021_022620cc[];
 
 extern int func_ov021_0225ecec(void);
@@ -56,13 +18,12 @@ extern void G2x_SetPlaneBrightness(volatile u16 *reg, s32 planes, s32 brightness
 extern void NNS_G2dTickCellAnimation(CellAnimation *animation, int step);
 extern int CellAnimation_IsPlaying(CellAnimation *sprite);
 extern int func_ov021_02260d60(void);
-extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern void func_ov021_0225fd34(int arg0);
 extern BOOL Wireless_HasActivity(void);
 extern int rand(void);
 extern void NNS_GfdResetFrmTexVramState(void);
 extern void NNS_GfdResetFrmPlttVramState(void);
-extern void func_ov021_0225f788(Unk_ov021_0225f894 *arg0, int arg1);
+extern void func_ov021_0225f788(Ov021_0225f894 *arg0, int arg1);
 extern BOOL Wireless_Send(int channel, void *buffer, int size);
 extern int func_ov021_022602c8(void);
 extern void func_ov021_022604c0(int arg0, int arg1);
@@ -83,12 +44,12 @@ extern void NNS_G3dGlbFlushP(void);
 extern void NNS_G3dGeFlushBuffer(void);
 
 static inline void SetStep(int step) {
-    data_ov021_022622e0.step = step;
+    data_ov021_022622e0.unk4 = step;
     data_ov021_022622e0.unk8 = 0;
 }
 
 static inline void NextStep(void) {
-    data_ov021_022622e0.step++;
+    data_ov021_022622e0.unk4++;
     data_ov021_022622e0.unk8 = 0;
 }
 
@@ -98,16 +59,16 @@ static inline BOOL AdvanceTimer(int *timer, int limit, int speed) {
 }
 
 int func_ov021_0225e488(void) {
-    Unk_ov021_022622e0 *work = &data_ov021_022622e0;
+    Ov021SceneState *work = &data_ov021_022622e0;
     int i;
 
     work->unk7c = 0;
     if (!func_ov021_0225ecec()) {
         return 1;
     }
-    switch (work->step) {
+    switch (work->unk4) {
     case 0:
-        CellAnimation_SetFrame(work->unk1a4, 0);
+        CellAnimation_SetFrame(work->unk194[0].unk10[0], 0);
         work->unk68 = 0;
         work->unk84 = 0;
         work->unk80 = 0x60;
@@ -115,32 +76,32 @@ int func_ov021_0225e488(void) {
         NextStep();
         break;
     case 1:
-        G2x_SetPlaneBrightness(REG_BLDCNT, 2, -(16 - work->unk68 / 16));
-        G2x_SetPlaneBrightness(REG_DB_BLDCNT, 0x12, -(16 - work->unk68 / 16));
+        G2x_SetPlaneBrightness(&REG_BLDCNT, 2, -(16 - work->unk68 / 16));
+        G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x12, -(16 - work->unk68 / 16));
         if (work->unk68 == 0x100) {
             NextStep();
-            *REG_BLDCNT = 0;
-            *REG_DB_BLDCNT = 0;
-            work->unk1a4->speed = 0x1000;
-            work->unk1a4->active = 1;
+            REG_BLDCNT = 0;
+            REG_DB_BLDCNT = 0;
+            work->unk194[0].unk10[0]->control.speed = 0x1000;
+            work->unk194[0].unk10[0]->control.active = 1;
         }
         break;
     case 2:
-        NNS_G2dTickCellAnimation(work->unk1a4, 0x1000);
-        if (!CellAnimation_IsPlaying(work->unk1a4)) {
+        NNS_G2dTickCellAnimation(work->unk194[0].unk10[0], 0x1000);
+        if (!CellAnimation_IsPlaying(work->unk194[0].unk10[0])) {
             NextStep();
         }
         break;
     case 3:
         if (AdvanceTimer(&work->unk8, 0x200, 8)) {
             NextStep();
-            work->unk1a4->speed = -0x1000;
-            work->unk1a4->active = 1;
+            work->unk194[0].unk10[0]->control.speed = -0x1000;
+            work->unk194[0].unk10[0]->control.active = 1;
         }
         break;
     case 4:
-        NNS_G2dTickCellAnimation(work->unk1a4, 0x1000);
-        if (!CellAnimation_IsPlaying(work->unk1a4)) {
+        NNS_G2dTickCellAnimation(work->unk194[0].unk10[0], 0x1000);
+        if (!CellAnimation_IsPlaying(work->unk194[0].unk10[0])) {
             switch (gSharedState.firstPlayer) {
             case 3:
                 work->unk58 = 1;
@@ -168,7 +129,7 @@ int func_ov021_0225e488(void) {
             work->unk84 += 8;
         } else {
             work->unk84 = 0;
-            *REG_BLDCNT = 0;
+            REG_BLDCNT = 0;
             NextStep();
         }
         break;

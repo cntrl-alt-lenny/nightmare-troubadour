@@ -1,31 +1,22 @@
 #include "game/ov021_shared.h"
 #include <nitro/g2.h>
+#include "game/memory_clear.h"
 
 typedef short s16;
 
-typedef union {
-    s16 s;
-    u16 u;
-} FillValue;
-
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
-extern void MIi_CpuClear16(u16 value, void *dest, u32 size);
 
 static inline void FillMainRow(int value, int row) {
     u16 *dest = G2_GetBG2ScrPtr() + row * 32;
-    FillValue fill;
 
-    fill.s = value;
-    MIi_CpuClear16(fill.u, dest, 0x40);
+    MI_CpuFill16(dest, value, 0x40);
 }
 
 static inline void FillSubRow(int value, int row) {
     u16 *dest = G2S_GetBG2ScrPtr() + row * 32;
-    FillValue fill;
 
-    fill.s = value;
-    MIi_CpuClear16(fill.u, dest, 0x40);
+    MI_CpuFill16(dest, value, 0x40);
 }
 
 int func_ov021_0225f8e4(void) {

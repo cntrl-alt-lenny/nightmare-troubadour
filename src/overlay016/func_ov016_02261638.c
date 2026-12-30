@@ -4,6 +4,9 @@
 #include "game/main_shared.h"
 #include "game/save.h"
 #include "game/card_files.h"
+#include "game/ov000_shared.h"
+#include "game/ov000_core.h"
+#include "game/scene2d.h"
 
 extern const u16 data_ov016_0226332c;
 extern Main_02019a88 *func_02019a88(void);
@@ -40,10 +43,6 @@ extern int func_02013834(void);
 extern void func_ov016_02260578(void);
 extern void func_ov000_021c1580(void);
 extern void func_ov000_021c00e4(int arg0);
-extern void func_ov000_021c0124(int arg0);
-extern void func_ov000_021c0114(int arg0);
-extern void func_ov000_021c00f4(int arg0);
-extern void func_ov000_021c0104(int arg0);
 extern int func_ov000_021c111c(void);
 extern void func_ov000_021c3658(int arg0);
 extern void func_ov000_021c1c90(int value);
@@ -61,13 +60,13 @@ static inline void InitGraphics(Ov016Work *work) {
     NNS_G3dGlbInit();
     Screen_Reset();
     GX_SetBankForLCDC(0x1ff);
-    MI_CpuClearFast((void *)0x06800000, 0xa4000);
+    MI_CpuClearFast(VRAM_LCDC, 0xa4000);
     func_02043820();
 }
 
 static inline void ClearPalettes(void) {
-    MI_CpuClearFast((void *)0x05000000, 0x400);
-    MI_CpuClearFast((void *)0x05000400, 0x400);
+    MI_CpuClearFast(BG_PALETTE(0), 0x400);
+    MI_CpuClearFast(DB_BG_PALETTE(0), 0x400);
 }
 
 int func_ov016_02261638(void) {
@@ -94,8 +93,8 @@ int func_ov016_02261638(void) {
     }
 
     InitGraphics(work);
-    MI_CpuFillFast((void *)0x07000000, 0xc0, 0x400);
-    MI_CpuFillFast((void *)0x07000400, 0xc0, 0x400);
+    MI_CpuFillFast(MAIN_OAM, 0xc0, 0x400);
+    MI_CpuFillFast(SUB_OAM, 0xc0, 0x400);
     ClearPalettes();
     func_ov000_021b81b4();
     G3X_InitMtxStack();
@@ -104,21 +103,21 @@ int func_ov016_02261638(void) {
     GX_SetBankForBG(0x20);
     GX_SetBankForOBJ(0x40);
     GX_SetGraphicsMode(1, 0, 1);
-    G2x_SetPlaneBrightness((volatile u16 *)0x04000050, 0x3f, -16);
-    G2x_SetPlaneBrightness((volatile u16 *)0x04001050, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
     Ov000_ShowPlanes(0, 7);
-    *(volatile u32 *)0x04000000 &= ~0x07000000;
-    *(volatile u32 *)0x04000000 &= ~0x38000000;
-    *(volatile u16 *)0x0400000a = (*(volatile u16 *)0x0400000a & 0x43) | 0x14;
-    *(volatile u16 *)0x0400000c = (*(volatile u16 *)0x0400000c & 0x43) | 0x184;
-    *(volatile u16 *)0x04000008 = (*(volatile u16 *)0x04000008 & ~3) | 3;
-    *(volatile u16 *)0x0400000a &= ~3;
-    *(volatile u16 *)0x04000060 &= ~0x3002;
-    *(volatile u16 *)0x04000060 = (*(volatile u16 *)0x04000060 & ~0x3000) | 0x10;
-    *(volatile u16 *)0x04000060 &= 0xcffb;
-    *(volatile u16 *)0x04000060 = (*(volatile u16 *)0x04000060 & ~0x3000) | 8;
-    *(volatile u32 *)0x04000540 = 2;
-    *(volatile u32 *)0x04000580 = 0xbfff0000;
+    REG_DISPCNT &= ~0x07000000;
+    REG_DISPCNT &= ~0x38000000;
+    REG_BG1CNT = (REG_BG1CNT & 0x43) | 0x14;
+    REG_BG2CNT = (REG_BG2CNT & 0x43) | 0x184;
+    REG_BG0CNT = (REG_BG0CNT & ~3) | 3;
+    REG_BG1CNT &= ~3;
+    REG_DISP3DCNT &= ~0x3002;
+    REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 0x10;
+    REG_DISP3DCNT &= 0xcffb;
+    REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 8;
+    REG_SWAP_BUFFERS = 2;
+    REG_VIEWPORT = 0xbfff0000;
     func_ov016_02261c04();
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
@@ -160,15 +159,15 @@ int func_ov016_02261638(void) {
     }
     func_ov000_021c1580();
     func_ov000_021c00e4(0x100);
-    func_ov000_021c0124((int)func_ov016_02261cc0);
-    func_ov000_021c0114((int)func_ov016_02262330);
-    func_ov000_021c00f4((int)func_ov016_02261d08);
-    func_ov000_021c0104((int)func_ov016_0226218c);
+    func_ov000_021c0124(func_ov016_02261cc0);
+    func_ov000_021c0114(func_ov016_02262330);
+    func_ov000_021c00f4(func_ov016_02261d08);
+    func_ov000_021c0104(func_ov016_0226218c);
     func_ov000_021c111c();
     func_ov000_021c3658(1);
     func_ov000_021c1c90(0);
     func_02005c1c(4);
-    *(volatile u16 *)0x04000304 &= ~0x8000;
+    REG_POWCNT1 &= ~0x8000;
     if (work->unk898 == 0) {
         work->unk898_19 = 1;
     }

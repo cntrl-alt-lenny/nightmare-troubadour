@@ -11,7 +11,7 @@ int func_ov022_02264ad4(int row) {
     }
     row -= 2;
     if (row < scene->unk204) {
-        return scene->unk208[row].unk18.unk4 != 0 ? 2 : 1;
+        return scene->unk208[row].deck.sideCount != 0 ? 2 : 1;
     }
     if (row - scene->unk204 < scene->unk1108) {
         return 3;

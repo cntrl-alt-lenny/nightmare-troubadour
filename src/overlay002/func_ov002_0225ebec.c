@@ -1,3 +1,5 @@
+#include "game/ov000_shared.h"
+
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned int u32;
@@ -8,14 +10,7 @@ typedef struct {
     int unk8;
 } Struct_ov002_0225edec;
 
-typedef struct {
-    int x;
-    int y;
-    int z;
-} Vec;
-
 extern Struct_ov002_0225edec data_ov002_0225edec;
-extern Vec data_ov000_0225a720;
 
 extern int func_ov000_021b86c4(void);
 extern void func_ov000_021b8668(int arg0, int arg1, int arg2);
@@ -55,9 +50,9 @@ int func_ov002_0225ebec(u16 *timer)
     z = FX32(rot[zIndex]);
     func_ov000_021b8668((s16)DEG_TO_IDX(x), (s16)DEG_TO_IDX(y), (s16)DEG_TO_IDX(z));
 
-    data_ov000_0225a720.x = FX32(pos[frame]);
-    data_ov000_0225a720.y = FX32(pos[yIndex]);
+    data_ov000_0225a720.position.x = FX32(pos[frame]);
+    data_ov000_0225a720.position.y = FX32(pos[yIndex]);
     zIndex = frame + count * 2;
-    data_ov000_0225a720.z = FX32(pos[zIndex]);
+    data_ov000_0225a720.position.z = FX32(pos[zIndex]);
     return 0;
 }

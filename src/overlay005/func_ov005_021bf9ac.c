@@ -1,8 +1,10 @@
 #include "game/memory_clear.h"
+#include <nitro/g2.h>
 
 typedef unsigned short u16;
 typedef unsigned int u32;
 
+/* The shared text layout changes the loads at offset 0x0c. */
 typedef struct {
     char pad0[8];
     int unk8;
@@ -23,7 +25,6 @@ typedef struct {
     int unk68;
 } UnkStruct;
 
-extern char *G2_GetBG3CharPtr(void);
 extern u16 *G2_GetBG3ScrPtr(void);
 extern char *func_02026a88(int index);
 extern void Text_InitArea(TextState *text, int width, int height);
@@ -33,7 +34,7 @@ extern int Text_IsFinished(TextState *text);
 extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 
 int func_ov005_021bf9ac(UnkStruct *self, int arg1) {
-    char *tiles = G2_GetBG3CharPtr() + 0x1b20;
+    char *tiles = (char *)G2_GetBG3CharPtr() + 0x1b20;
     char *string;
 
     MI_CpuClearFast(tiles, 0x2ac0);

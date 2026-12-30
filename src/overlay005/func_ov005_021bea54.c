@@ -1,15 +1,10 @@
 #include "game/memory_clear.h"
+#include <nitro/g2.h>
+#include "game/scene2d.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-#define REG_DB_BG2CNT (*(volatile u16 *)0x0400100c)
-#define REG_DB_BG3CNT (*(volatile u16 *)0x0400100e)
-#define REG_DB_BG2OFS (*(volatile u32 *)0x04001018)
-#define REG_DB_BG3OFS (*(volatile u32 *)0x0400101c)
-
-extern void *G2S_GetBG2ScrPtr(void);
-extern void *G2S_GetBG3ScrPtr(void);
 extern void GXS_LoadBGPltt(const void *src, unsigned int offset, unsigned int size);
 extern void *G2S_GetBG2CharPtr(void);
 extern u16 data_02060934[];

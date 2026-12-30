@@ -6,7 +6,12 @@
 
 typedef struct {
     Ov000Object unk0[4];
-    char pad370[4];
+    u32 unk370_0 : 1;
+    u32 unk370_1 : 4;
+    u32 unk370_5 : 4;
+    u32 unk370_9 : 8;
+    u32 unk370_17 : 4;
+    u32 unk370_21 : 4;
     int unk374, unk378, unk37c, unk380;     /* x, y, width and height, as 0225f994 gives them */
 } Ov011ObjectGroup;                 /* 0x384 bytes */
 
@@ -29,5 +34,7 @@ typedef struct {
 } Ov011Work;                        /* 0xd48 bytes */
 
 extern Ov011Work data_ov011_0226c2e4;
+extern void func_ov011_0225f818(Ov011ObjectGroup *work);
+extern void func_ov011_0225fba4(Ov011ObjectGroup *work);
 
 #endif /* GAME_OV011_WORK_H_ */

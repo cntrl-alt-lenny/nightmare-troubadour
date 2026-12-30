@@ -1,9 +1,7 @@
 #include "game/ov010_shared.h"
-
-#define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
+#include "game/ov000_core.h"
 
 extern char data_ov010_021bfc3c[];
-extern char data_ov010_021c0844[];
 extern u32 data_02067c84;
 extern u32 data_02093e54;
 
@@ -21,12 +19,12 @@ int func_ov010_021bb3e0(void) {
     int second;
 
     first = func_ov010_021be3b4(data_ov010_021bfc3c);
-    second = func_ov010_021beb34((Ov010_021bea8c *)data_ov010_021c0844);
+    second = func_ov010_021beb34(&data_ov010_021c0844);
     func_ov010_021bf514(&data_ov010_021c0870);
     ScriptPlayer_Update();
     func_0200b2dc();
     func_ov010_021be3ac(data_ov010_021bfc3c);
-    func_ov010_021beb2c(data_ov010_021c0844);
+    func_ov010_021beb2c(&data_ov010_021c0844);
     func_ov010_021bf4e4(&data_ov010_021c0870);
     ScriptPlayer_Draw();
     func_0200aec4();

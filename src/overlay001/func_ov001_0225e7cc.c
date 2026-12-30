@@ -1,9 +1,14 @@
 #include "game/ov001_shared.h"
 #include "game/save.h"
 #include "game/sprite_cell.h"
+#include "game/ov000_core.h"
+#include "game/ov000_curve.h"
+#include <nitro/mi.h>
+#include "game/named_deck.h"
 
 typedef int (*SceneStep)(void);
 
+/* The shared Point changes the generated loads for these coordinates. */
 typedef struct {
     u16 x, y;
 } Point;
@@ -20,9 +25,6 @@ extern PointTable data_ov001_02262d7c;
 extern Point data_ov001_02262d64;
 extern Position data_ov001_02262d74;
 
-extern void func_ov000_021b64ac(Ov000Button *button);
-extern u32 func_ov000_021b6458(Ov000Button *button);
-extern void func_ov000_021b643c(Ov000Button *button);
 extern char *GameText_Get(int id);
 extern void func_ov001_02262ab0(char *string);
 extern u32 Touch_IsHeld(void);
@@ -35,22 +37,13 @@ extern void func_ov001_02261b90(void);
 extern void func_ov001_0226179c(int force);
 extern void func_ov001_0225f7fc(void);
 extern void func_ov001_02260918(void);
-extern void func_ov000_021b671c(Ov000Curve *bar);
-extern u32 func_ov000_021b6cbc(Ov000Curve *bar);
-extern u32 func_ov000_021b6bf8(Ov000Curve *flags);
 extern void G2d_ApplyCellFrame(CellAnimation *sprite, int frame);
-extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, u16 affine,
-    int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset,
-    int paletteOffset, int mode, int mosaic);
-extern void func_ov001_0225fe48(void *arg0, CellAnimation *sprite, int firstFrame, int value,
-    int x, unsigned int y, int width, int digits, int showZeros, int arg9, int arg10);
-extern u32 func_ov000_021b6bc8(Ov000Curve *bar);
+extern Sprite *func_0201c010(int engine, const SpriteCell *cell, const int *position, unsigned short affine, int doubleSize, const SpriteMatrix *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode, int mosaic);
 extern void func_ov001_02262544(void);
 extern int func_ov001_02260828(int allowHeld);
 extern BOOL Wireless_HasActivity(void);
 extern int Wireless_GetLinkLevel(void);
 extern Sprite *func_020060f0(int engine, int order);
-extern void MIi_CpuCopy16(const void *src, void *dst, int size);
 extern void NNS_G2dTickCellAnimation(CellAnimation *animation, int step);
 extern void func_ov001_0225f954(void);
 extern int Recipe_Delete(int group, int slot);
@@ -259,7 +252,7 @@ int func_ov001_0225e7cc(void) {
 
         PointTable table = data_ov001_02262d7c;
         for (u32 i = 0; i < 2; i++) {
-            func_ov001_0225fe48((void *)2, work->unk38[0], 14, work->unka35c[i],
+            func_ov001_0225fe48(2, work->unk38[0], 14, work->unka35c[i],
                 table.unk0[i].x << 12, table.unk0[i].y << 12, 4, 2, 0, 0, 0);
         }
 
@@ -285,7 +278,7 @@ int func_ov001_0225e7cc(void) {
             if (slot->index < 0) {
                 value = 0;
             }
-            func_ov001_0225fe48((void *)2, sprite, 26, value, origin.x << 12, (origin.y + i * 20) << 12, 5, 3, 0, 0, 0);
+            func_ov001_0225fe48(2, sprite, 26, value, origin.x << 12, (origin.y + i * 20) << 12, 5, 3, 0, 0, 0);
         }
     }
     if (work->unk0 == 0 || work->unk0 == 2) {
@@ -410,7 +403,7 @@ int func_ov001_0225e7cc(void) {
     NNS_G3dGeFlushBuffer();
     G3d_ResetDrawingState();
     func_ov000_021b81f4();
-    func_ov001_022613e8(&work->unka33c, 0, 0);
+    func_ov001_022613e8(&work->unka33c.unk0, 0, 0);
     for (u32 i = 0; i < 110; i++) {
         func_ov000_021bb228(&work->unk3f50[i].unk0);
     }

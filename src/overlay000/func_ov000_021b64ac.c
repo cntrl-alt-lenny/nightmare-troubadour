@@ -1,29 +1,14 @@
+#include "game/ov000_core.h"
+
 typedef unsigned char u8;
 typedef unsigned int u32;
-
-typedef struct Button {
-    u32 active : 1;
-    u32 unk0_1 : 1;
-    u32 chosen : 1;
-    u32 state : 4;
-    u32 x : 9;
-    u32 y : 9;
-    u32 unk0_25 : 7;
-    u8 width;
-    u8 height;
-    u8 pad6[2];
-    u32 unk8 : 16;
-    u32 held : 1;
-    u32 cleared : 1;
-    u32 unk8_18 : 14;
-} Button;
 
 extern void Touch_GetPoint(int *x, int *y);
 extern u32 Touch_IsPressed(void);
 extern u32 Touch_IsHeld(void);
 extern u32 func_02006590(void);
 
-void func_ov000_021b64ac(Button *button) {
+void func_ov000_021b64ac(Ov000Button *button) {
     int x, y;
     int hit = 0;
     int height;
@@ -63,10 +48,10 @@ void func_ov000_021b64ac(Button *button) {
             button->state = 0;
         }
     } else {
-        if (!Touch_IsHeld() || button->cleared) {
+        if (!Touch_IsHeld() || button->released) {
             button->state = 0;
             button->held = 0;
-            button->cleared = 0;
+            button->released = 0;
         }
     }
 }

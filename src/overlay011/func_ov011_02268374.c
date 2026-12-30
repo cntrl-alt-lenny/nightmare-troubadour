@@ -1,5 +1,7 @@
 #include "game/ov000_object.h"
 #include "game/ov011_shared.h"
+#include "game/runtime_length.h"
+#include "game/ov000_shared.h"
 
 typedef struct {
     Ov000Object unk0;
@@ -25,21 +27,17 @@ typedef void (*DrawText)(TextState *text, const char *string, char *tiles, int x
 
 extern void func_02000fd0(TextState *text, const char *string, char *tiles, int x, int y, int size);
 extern void func_020011ec(TextState *text, const char *string, char *tiles, int x, int y, int size);
-extern int Runtime_GetStringLength(const char *text);
 extern int func_02000d5c(const char *text, int size);
 extern unsigned int func_ov000_021bacec(int index);
 extern Ov000Texture *func_ov000_021ba414(int, int, const char *, int, int, int, int, unsigned int, unsigned int, int, DrawText);
 extern int func_ov000_021b92ac(Ov000Texture *arg0);
 extern Ov000Texture *func_ov000_021ba390(Ov000Object *self);
 extern void func_ov000_021ba008(Ov000Object *model, Ov000Texture *res);
-extern int func_ov000_021b90cc(Ov000Texture *texture);
 extern void *func_ov000_021b90b4(void *arg);
 extern void func_ov000_021b9fdc(Ov000Object *model);
 extern void func_ov000_021bb628(Ov000Object *model, int x, int y, int width, int height);
 extern void func_ov000_021bb5c0(Ov000Object *model, int width, int height);
 extern void func_ov000_021bb654(Ov000Object *model, int x, int y);
-extern void func_ov000_021bb6b4(Ov000Object *model, int value);
-extern void func_ov000_021bb5d8(Ov000Object *model, int value);
 
 int func_ov011_02268374(int message) {
     UnkStruct_0227c9b0 *obj = data_ov011_0227c9b0;

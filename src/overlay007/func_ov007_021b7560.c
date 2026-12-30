@@ -1,19 +1,7 @@
 #include "game/main_shared.h"
+#include "game/ov007_shared.h"
 
 typedef struct Script Script;
-
-typedef struct {
-    Script *unk0;
-    char pad4[4];
-    int unk8;
-    char padC[4];
-    int unk10;
-    int unk14;
-    char pad18[4];
-    int unk1C;
-    char pad20[0x48];
-    int unk68[10];
-} Unk021b71b8;
 
 extern int Script_GetSharedValue(int index);
 extern void *Script_FindObject(Script *script, int type, int index);
@@ -22,10 +10,8 @@ extern void ScriptObject_SetValue(void *object, int index, int value);
 extern u32 Touch_IsHeld(void);
 extern u32 func_02006590(void);
 extern void Touch_GetPoint(int *x, int *y);
-extern int func_ov007_021b6e48(Unk021b71b8 *arg0);
-extern int func_ov007_021b71b8(Unk021b71b8 *arg0);
 
-int func_ov007_021b7560(Unk021b71b8 *arg0) {
+int func_ov007_021b7560(Ov007_021b8ecc *arg0) {
     int x;
     int y;
     int column;
@@ -38,18 +24,18 @@ int func_ov007_021b7560(Unk021b71b8 *arg0) {
     int chosen;
 
     if (Script_GetSharedValue(0) & 1) {
-        ScriptObject_SetValue(Script_FindObject(arg0->unk0, 3, 2), 0xb, 0);
+        ScriptObject_SetValue(Script_FindObject(arg0->script, 3, 2), 0xb, 0);
         func_ov007_021b6e48(arg0);
         return 1;
     }
     if (arg0->unk1C > 0) {
         arg0->unk1C--;
-        ScriptObject_SetValue(Script_FindObject(arg0->unk0, 3, 2), 0xb, 0);
+        ScriptObject_SetValue(Script_FindObject(arg0->script, 3, 2), 0xb, 0);
         func_ov007_021b6e48(arg0);
         return 1;
     }
 
-    ScriptObject_SetValue(Script_FindObject(arg0->unk0, 3, 2), 0xb, 0x1f);
+    ScriptObject_SetValue(Script_FindObject(arg0->script, 3, 2), 0xb, 0x1f);
     pressed = data_02094c60.unk44;
     repeated = data_02094c60.unk46;
     moved = 0;
@@ -94,7 +80,7 @@ int func_ov007_021b7560(Unk021b71b8 *arg0) {
     }
 
     if (moved) {
-        object = Script_FindObject(arg0->unk0, 3, 2);
+        object = Script_FindObject(arg0->script, 3, 2);
         flags = ScriptObject_GetValueThunk(object, 0) | 0x10;
         ScriptObject_SetValue(object, 3, (arg0->unk10 - 2) * 0x48);
         ScriptObject_SetValue(object, 4, arg0->unk14 == 0 ? 0x38 : -0x38);
@@ -102,7 +88,7 @@ int func_ov007_021b7560(Unk021b71b8 *arg0) {
     }
     if (chosen && arg0->unk68[arg0->unk10 + arg0->unk14 * 5] == 0) {
         func_ov007_021b71b8(arg0);
-        ScriptObject_SetValue(Script_FindObject(arg0->unk0, 3, 2), 0xb, 0);
+        ScriptObject_SetValue(Script_FindObject(arg0->script, 3, 2), 0xb, 0);
         arg0->unk8 = 1;
     }
     func_ov007_021b6e48(arg0);

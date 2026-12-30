@@ -1,14 +1,8 @@
 #include "game/background_load.h"
+#include "game/scene2d.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-
-#define REG_DISPCNT (*(volatile u32 *)0x4000000)
-#define REG_BG1CNT (*(volatile u16 *)0x400000a)
-#define REG_BG1OFS (*(volatile u32 *)0x4000014)
-#define REG_DB_DISPCNT (*(volatile u32 *)0x4001000)
-#define REG_DB_BG1CNT (*(volatile u16 *)0x400100a)
-#define REG_DB_BG1OFS (*(volatile u32 *)0x4001014)
 
 extern const char data_ov021_0226229c[];
 extern const char data_ov021_022622b4[];

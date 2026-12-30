@@ -1,6 +1,5 @@
 #include "game/ov005_shared.h"
-
-#define REG_DISPCNT (*(volatile u32 *)0x04000000)
+#include "game/scene2d.h"
 
 int func_ov005_021bfcd8(Ov005_021c0ef4 *self, int show) {
     self->unk70 = show;

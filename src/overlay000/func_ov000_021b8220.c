@@ -1,9 +1,8 @@
 #include "game/ov000_shared.h"
+#include "game/angle_tables.h"
 
-extern Ov000CameraView data_ov000_0225a720;
 extern Ov000CameraView data_ov000_0225a774;
 extern Ov000CameraView data_ov000_0225a7c8;
-extern const short gSinCosTable[];
 extern void func_ov000_021b8668(int x, int y, int z);
 
 #define COSINE(angle) gSinCosTable[((angle) >> 4) * 2 + 1]
